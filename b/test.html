@@ -36,8 +36,7 @@ function pauseAudio() {
 // Mute a singular HTML5 element
 function muteMe(elem) {
     if (elem.muted = true) {
-        elem.muted = false;
-        elem.play();
+        location.reload();
     }
     elem.muted = true;
     elem.pause();
