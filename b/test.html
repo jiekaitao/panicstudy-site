@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>elem.muted = false;</script>
+<audio id="myAudio">
+  <source src="bell.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<p>Click the buttons to play or pause the audio.</p>
+
+<button onclick="playAudio()" type="button">Play Audio</button>
+<button onclick="pauseAudio()" type="button">Pause Audio</button> 
+
+<script>
+var x = document.getElementById("myAudio"); 
+
+function playAudio() { 
+  x.play(); 
+} 
+
+function pauseAudio() { 
+  x.pause(); 
+} 
+</script>
+
+
+
+<audio id="background_audio" autoplay="autoplay">
+    <source src="http://www.jplayer.org/audio/m4a/Miaow-07-Bubble.m4a" />
+  </audio> 
+  
+  <button onclick="muteMe(myAudio)">Click me</button>
+
+  <script>
+// Mute a singular HTML5 element
+function muteMe(elem) {
+    if (elem.muted = true) {
+        elem.muted = false;
+        elem.play();
+    }
+    elem.muted = true;
+    elem.pause();
+}
+
+// Try to mute all video and audio elements on the page
+function mutePage() {
+    var elems = document.querySelectorAll("video, audio");
+
+    [].forEach.call(elems, function(elem) { muteMe(elem); });
+}
+  </script>
+
+</body>
+</html>
