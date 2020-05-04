@@ -51,17 +51,21 @@
               <li><a href="index.html" class="nav-link active">Home</a></li>
               <li><a href="about.html">About</a></li>
               <li class="has-children">
-                <a href="job-listings.html">Job Listings</a>
+                <a href="job-listings.html">Subjects</a>
                 <ul class="dropdown">
-                  <li><a href="job-single.html">Job Single</a></li>
-                  <li><a href="post-job.html">Post a Job</a></li>
+                  <li><a href="job-single.html">English</a></li>
+                  <li><a href="post-job.html">Math</a></li>
+                  <li><a href="job-single.html">Memes</a></li>
+                  <li><a href="post-job.html">Physuics</a></li>
+                  <li><a href="job-single.html">History</a></li>
+                  <li><a href="post-job.html">Programming</a></li>
                 </ul>
               </li>
               <li class="has-children">
-                <a href="services.html">Pages</a>
+                <a href="services.html">Portal</a>
                 <ul class="dropdown">
-                  <li><a href="services.html">Services</a></li>
-                  <li><a href="service-single.html">Service Single</a></li>
+                  <li><a href="services.html">Course Guides</a></li>
+                  <li><a href="service-single.html">Tutorial Videos</a></li>
                   <li><a href="blog-single.html">Blog Single</a></li>
                   <li><a href="portfolio.html">Portfolio</a></li>
                   <li><a href="portfolio-single.html">Portfolio Single</a></li>
