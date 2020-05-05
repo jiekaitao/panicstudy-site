@@ -2,9 +2,9 @@
 // Works
               require './sendgrid/vendor/autoload.php'; 
               $email = new \SendGrid\Mail\Mail();
-              $email->setFrom("no-reply@panicstudy.com", "Panic Study");
-              $email->setSubject("test");
-              $email->addTo("jietao@rivieraschools.com", "Jack");
+              $email->setFrom("barackobama@panicstudy.com", "Panic Study");
+              $email->setSubject("test yeet");
+              $email->addTo("martinsemenzato@rivieraschools.com", "Its a test");
               $email->addContent(
                   "text/html", "
                   <html>
@@ -24,9 +24,9 @@
             <center> <img src='https://cmdbook.com/assets/img/logo/logo.png' style='width: 12em;'></img> </center> <br>
             <div style='width: 90%; margin-left: auto; margin-right: auto; background-color: #fff; padding: 10px 15px; border-radius: 35px;'>
                  <br>
-                 All the best wishes,
+                 test
                  <br>
-                 Some ninja
+                 emails will look different
                  <br>
                  <br>
                  <br>
