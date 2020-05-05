@@ -1,4 +1,5 @@
 <?php
+// Works
               require './sendgrid/vendor/autoload.php'; 
               $email = new \SendGrid\Mail\Mail();
               $email->setFrom("no-reply@panicstudy.com", "Panic Study");
