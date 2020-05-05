@@ -72,7 +72,6 @@
               </li>
               <li class="has-children">
               <?php if($_SESSION['page']=='portal' || 'memes') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
-              <a href="#" class='dropdown'>Misc.</a>
               <ul class="dropdown">
                   <li><a href="services.php">Course Guides</a></li>
                   <li><a href="service-single.php">Tutorial Videos</a></li>
