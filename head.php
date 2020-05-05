@@ -1,5 +1,6 @@
 
   <head>
+  <?php session_start(); ?>
   <title>Panic Study &mdash; Home</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -56,7 +57,7 @@
         <div class="site-logo col-6"><a href="/index.php">Panic Study <span style='color: orange;'> !</a></span></div>
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
-<li><a href="index.php" <?php if($page='home') { ?> class='nav-link active' <?php } ?>> Home</a></li>
+            <?php if($_SESSION['page']=='main') { ?><li><a href="index.php"  class='nav-link active'> Home</a></li><?php } else { ?><li><a href="index.php" class="nav-link"> Home</a> <?php } ?>
               <li><a href="about.php">About</a></li>
               <li class="has-children">
                 <a href="job-listings.php">Subjects</a>

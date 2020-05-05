@@ -7,9 +7,7 @@ $page = "portal";
 include('head.php'); 
 ?>
 
-
-<!DOCTYPE html> 
-<html> 
+ 
   
 <head> 
     <title>full screen iframe</title> 

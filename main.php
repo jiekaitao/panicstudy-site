@@ -5,7 +5,8 @@
 
 
 <?php 
-$page = "home";
+session_start();
+$_SESSION["page"] = "main";
 include('head.php'); 
 ?>
 
