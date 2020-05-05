@@ -3,10 +3,10 @@
 
 
 <?php 
-$page = "portal";
+session_start();
+$_SESSION["page"] = "portal";
 include('head.php'); 
 ?>
-
  
   
 <head> 
