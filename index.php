@@ -1,1 +1,1 @@
-<?php header( 'https://panicstudy.com/main' ) ;  ?>
+<?php header( 'http://panicstudy.com/main' ) ;  ?>
