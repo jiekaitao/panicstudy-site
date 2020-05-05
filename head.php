@@ -7,6 +7,14 @@
     <meta name="keywords" content="" />
     <meta name="author" content="CMD Book" />
     <link rel="shortcut icon" href="ftco-32x32.png">
+    <meta name="title" content="Panic Study - Your online portal for efficient studying! ">
+    <meta name="description" content="Sometimes studying last minute is mandatory. Efficient studying is available here when you need it!">
+    <meta name="keywords" content="Study, sparknotes, gradesaver, scene, scene one, scene two, homework help, homework, online study">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="language" content="English">
+    <meta name="author" content="CMD Book">
+    <meta name="memes" content="yeet">
     
     <link rel="stylesheet" href="css/custom-bs.css">
     <link rel="stylesheet" href="css/jquery.fancybox.min.css">
@@ -45,46 +53,46 @@
     <header class="site-navbar mt-3">
       <div class="container-fluid">
         <div class="row align-items-center">
-        <div class="site-logo col-6"><a href="/index.html">Panic Study <span style='color: orange;'> !</a></span></div>
+        <div class="site-logo col-6"><a href="/index.php">Panic Study <span style='color: orange;'> !</a></span></div>
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
-              <li><a href="index.html" class="nav-link active">Home</a></li>
-              <li><a href="about.html">About</a></li>
+<li><a href="index.php" <?php if($page='home') { ?> class='nav-link active' <?php } ?>> Home</a></li>
+              <li><a href="about.php">About</a></li>
               <li class="has-children">
-                <a href="job-listings.html">Subjects</a>
+                <a href="job-listings.php">Subjects</a>
                 <ul class="dropdown">
-                  <li><a href="job-single.html">English</a></li>
-                  <li><a href="post-job.html">Math</a></li>
-                  <li><a href="job-single.html">Memes</a></li>
-                  <li><a href="post-job.html">Physuics</a></li>
-                  <li><a href="job-single.html">History</a></li>
-                  <li><a href="post-job.html">Programming</a></li>
+                  <li><a href="job-single.php">English</a></li>
+                  <li><a href="post-job.php">Math</a></li>
+                  <li><a href="job-single.php">Memes</a></li>
+                  <li><a href="post-job.php">Physuics</a></li>
+                  <li><a href="job-single.php">History</a></li>
+                  <li><a href="post-job.php">Programming</a></li>
                 </ul>
               </li>
               <li class="has-children">
-                <a href="services.html">Portal</a>
+                <a href="services.php">Portal</a>
                 <ul class="dropdown">
-                  <li><a href="services.html">Course Guides</a></li>
-                  <li><a href="service-single.html">Tutorial Videos</a></li>
-                  <li><a href="blog-single.html">Blog Single</a></li>
-                  <li><a href="portfolio.html">Portfolio</a></li>
-                  <li><a href="portfolio-single.html">Portfolio Single</a></li>
-                  <li><a href="testimonials.html">Testimonials</a></li>
-                  <li><a href="faq.html">Frequently Ask Questions</a></li>
-                  <li><a href="gallery.html">Gallery</a></li>
+                  <li><a href="services.php">Course Guides</a></li>
+                  <li><a href="service-single.php">Tutorial Videos</a></li>
+                  <li><a href="blog-single.php">Blog Single</a></li>
+                  <li><a href="portfolio.php">Portfolio</a></li>
+                  <li><a href="portfolio-single.php">Portfolio Single</a></li>
+                  <li><a href="testimonials.php">Testimonials</a></li>
+                  <li><a href="faq.php">Frequently Ask Questions</a></li>
+                  <li><a href="gallery.php">Gallery</a></li>
                 </ul>
               </li>
-              <li><a href="blog.html">Blog</a></li>
-              <li><a href="contact.html">Contact</a></li>
-              <li class="d-lg-none"><a href="post-job.html"><span class="mr-2">+</span> Post a Job</a></li>
-              <li class="d-lg-none"><a href="login.html">Log In</a></li>
+              <li><a href="blog.php">Blog</a></li>
+              <li><a href="contact.php">Contact</a></li>
+              <li class="d-lg-none"><a href="post-job.php"><span class="mr-2">+</span> Visit Portal</a></li>
+              <li class="d-lg-none"><a href="login.php">Log In</a></li>
             </ul>
           </nav>
           
           <div class="right-cta-menu text-right d-flex aligin-items-center col-6">
             <div class="ml-auto">
-              <a href="post-job.html" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Post a Job</a>
-              <a href="login.html" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
+              <a href="portal.php" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
+              <a href="login.php" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
             </div>
             <a href="#" class="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"><span class="icon-menu h3 m-0 p-0 mt-2"></span></a>
           </div>

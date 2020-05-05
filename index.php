@@ -1,1 +1,1 @@
-<?php header( 'Location: /main.php' ) ;  ?>
+<?php header( 'https://panicstudy.com/main' ) ;  ?>
