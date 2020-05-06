@@ -162,8 +162,11 @@ jQuery(function($) {
       e.preventDefault();
 
       var hash = this.hash;
+	  window.location.hash = hash;
 
+	  
       $('html, body').animate({
+        'scrollTop': $(hash).offset().top,
       }, 600, 'easeInOutCirc', function(){
         window.location.hash = hash;
       });
