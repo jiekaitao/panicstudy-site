@@ -72,7 +72,6 @@
 
 <script src="js/bootstrap-select.min.js"></script>
 
-<script src="js/custom.js"></script>
 
 <script src="https://apis.google.com/js/platform.js" async defer></script>
 
