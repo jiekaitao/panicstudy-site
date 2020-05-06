@@ -2,6 +2,7 @@
   <head>
   <?php session_start(); ?>
   <title>Panic Study &mdash; Home</title>
+  <script src="https://apis.google.com/js/platform.js" async defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="" />
@@ -60,7 +61,7 @@
             <?php if($_SESSION['page']=='main') { ?><li><a href="index.php"  class='nav-link active'> Home</a></li><?php } else { ?><li><a href="index.php" class="nav-link"> Home</a> <?php } ?>
             <?php if($_SESSION['page']=='about') { ?><li><a href="about.php" class="active">About</a></li><?php } else { ?><li><a href="about.php"> About</a> <?php } ?>
               <li class="has-children">
-                <?php if($_SESSION['page']=='') { ?><a href="job-listings.php" class='active'>Subjects</a><?php } else { ?><a href="job-listings.php">Subjects</a> <?php } ?>
+                <?php if($_SESSION['page']=='schedule') { ?><a href="job-listings.php" class='active'>Subjects</a><?php } else { ?><a href="job-listings.php">Subjects</a> <?php } ?>
                 <ul class="dropdown">
                   <li><a href="job-single.php">English</a></li>
                   <li><a href="post-job.php">Math</a></li>
@@ -71,16 +72,10 @@
                 </ul>
               </li>
               <li class="has-children">
-              <?php if($_SESSION['page']=='portal') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
+              <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
               <ul class="dropdown">
-                  <li><a href="services.php">Course Guides</a></li>
-                  <li><a href="service-single.php">Tutorial Videos</a></li>
-                  <li><a href="blog-single.php">Blog Single</a></li>
-                  <li><a href="portfolio.php">Portfolio</a></li>
-                  <li><a href="portfolio-single.php">Portfolio Single</a></li>
-                  <li><a href="testimonials.php">Testimonials</a></li>
-                  <li><a href="faq.php">Frequently Ask Questions</a></li>
-                  <li><a href="gallery.php">Gallery</a></li>
+                  <li><a href="login.php">Login/Signup</a></li>
+                  <li><a href="portal.php">Portal</a></li>
                 </ul>
               </li>
               <li><a href="blog.php">Blog</a></li>
