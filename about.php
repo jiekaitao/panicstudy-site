@@ -4,7 +4,7 @@
 
 
 <?php 
-$page = "about";
+$_SESSION['page'] = "about";
 include('head.php'); 
 ?>
 
