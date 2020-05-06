@@ -18,6 +18,9 @@
     <meta name="author" content="CMD Book">
     <meta name="memes" content="yeet">
     
+    <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
+
+    
     <link rel="stylesheet" href="css/custom-bs.css">
     <link rel="stylesheet" href="css/jquery.fancybox.min.css">
     <link rel="stylesheet" href="css/bootstrap-select.min.css">
@@ -26,6 +29,7 @@
     <link rel="stylesheet" href="css/owl.carousel.min.css">
     <link rel="stylesheet" href="css/animate.min.css">
 
+    
     <!-- MAIN CSS -->
     <link rel="stylesheet" href="css/style.css">    
   </head>
