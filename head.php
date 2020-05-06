@@ -58,7 +58,7 @@
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <?php if($_SESSION['page']=='main') { ?><li><a href="index.php"  class='nav-link active'> Home</a></li><?php } else { ?><li><a href="index.php" class="nav-link"> Home</a> <?php } ?>
-              <li><a href="about.php">About</a></li>
+            <?php if($_SESSION['page']=='about') { ?><li><a href="about.php" class="active">About</a></li><?php } else { ?><li><a href="about.php"> About</a> <?php } ?>
               <li class="has-children">
                 <a href="job-listings.php">Subjects</a>
                 <ul class="dropdown">
