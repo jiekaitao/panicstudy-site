@@ -368,11 +368,11 @@ a:hover { color:red; background:yellow; }
                     <input id="phone" name="phone" type="text" autofocus/>
             </li>
             <li><p style="margin-top: 45px;font-size: 32pt;float:right">
-                <a href="#" style="color:white;text-decoration:none" id="signup">Sign up</a></p></li>
+                <a href="#" style="color:white;text-decoration:none" id="signup">Let's do this! </a></p></li>
         
             
         </ol>
-        <div id="next-page" alt="Oval"></div>
+        <div id="next-page" alt="Kiwi standing on oval"></div>
         <div class="error-message"></div>
         
     </form>
