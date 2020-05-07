@@ -25,7 +25,7 @@
 
     <script type="text/javascript" src="js/redirection-mobile.js"></script><script type="text/javascript">// <![CDATA[
     SA.redirection_mobile ({
-    mobile_url : "http://panicstudy.com/mobile.php",
+    mobile_url : "panicstudy.com/mobile",
     });
     
     </script>
