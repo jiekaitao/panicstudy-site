@@ -17,6 +17,15 @@
     <meta name="language" content="English">
     <meta name="author" content="CMD Book">
     <meta name="memes" content="yeet">
+
+
+    <!-- Redirect if mobile -->
+    <script type="text/javascript">
+    if (screen.width <= 699) {
+    document.location = "mobile.php";
+    }
+    </script>
+
     
     <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
 
