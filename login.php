@@ -34,7 +34,7 @@ include('head.php');
 
   <head>
     <meta name="google-signin-scope" content="profile email">
-    <meta name="google-signin-client_id" content="573315493219-2grh04arg1a1jstf75krtkjtee531hje.apps.googleusercontent.com">
+    <meta name="google-signin-client_id" content="698664263836-3mvjmn0qhiki8k3k7riv9fkjglpbr1ln.apps.googleusercontent.com">
     <script src="https://apis.google.com/js/platform.js" async defer></script>
   </head>
   <body>
