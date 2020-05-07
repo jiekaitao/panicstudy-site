@@ -1,7 +1,7 @@
 <?php
 // Works
               require './sendgrid/vendor/autoload.php'; 
-              $email = new \SendGrid\Mail\Mail();
+              //$email = new \SendGrid\Mail\Mail();
               $email->setFrom("barackobama@panicstudy.com", "Panic Study");
               $email->setSubject("test yeet");
               $email->addTo("martinsemenzato@rivieraschools.com", "Its a test");
