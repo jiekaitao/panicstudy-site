@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="fonts/line-icons/style.css">
     <link rel="stylesheet" href="css/owl.carousel.min.css">
     <link rel="stylesheet" href="css/animate.min.css">
-
+    <link rel="stylesheet" href="css/slicknav.css">
     
     <!-- MAIN CSS -->
     <link rel="stylesheet" href="css/style.css">    
