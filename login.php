@@ -31,7 +31,9 @@ include('head.php');
             <form action="#" class="p-4 border rounded">
 
 
-            <div class="g-signin2" data-onsuccess="onSignIn"></div>
+  <meta name="google-signin-client_id" content="your-client-id-goes-here">
+  <script src="https://apis.google.com/js/platform.js" async defer></script>
+  <div class="g-signin2"></div>
 
 
 
