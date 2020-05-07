@@ -166,7 +166,7 @@ jQuery(function($) {
 
 
       $('html, body').animate({
-        'scrollTop': $(hash).offset().top,
+        'scrollTop': $(hash).offset(),
       }, 600, 'easeInOutCirc', function(){
         window.location.hash = hash;
       });
