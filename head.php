@@ -20,7 +20,12 @@
 
 
     <!-- Redirect if mobile -->
+    
     <script type="text/javascript">
+    if ((navigator.userAgent.match(/iPhone/i)) || (navigator.userAgent.match(/iPod/i))) {
+    document.location("mobile.php");
+    }
+
     if (screen.width <= 699) {
     document.location = "mobile.php";
     }
