@@ -40,6 +40,19 @@
     }
     </script>
 
+
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-165859904-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-165859904-1');
+    </script>
+
+
     
     <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
 
@@ -80,8 +93,13 @@
       </div>
       <div class="site-mobile-menu-body"></div>
     </div> <!-- .site-mobile-menu -->
-    
 
+
+
+
+    
+    <!-- Header -->
+    <!-- Header -->
     <!-- Header -->
     <header class="site-navbar mt-3">
       <div class="container-fluid">
