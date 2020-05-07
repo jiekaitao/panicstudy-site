@@ -20,7 +20,21 @@
 
 
     <!-- Redirect if mobile -->
-    
+
+    <br />
+    &lt;!--?php &lt;br ?--&gt;   $iphone =      strpos($_SERVER['HTTP_USER_AGENT'],&quot;iPhone&quot;);<br />
+    $android = strpos($_SERVER['HTTP_USER_AGENT'],&quot;Android&quot;);<br />
+    $berry =      strpos($_SERVER['HTTP_USER_AGENT'],&quot;BlackBerry&quot;);<br />
+    $ipod = strpos($_SERVER['HTTP_USER_AGENT'],&quot;iPod&quot;);<br />
+    if ($iphone || $android || $palmpre || $ipod || $berry == true)<br />
+    {<br />
+    echo &quot;&lt;script&gt;// &lt;![CDATA[<br />
+    window.location='http://panicstudy.com/mobile'<br />
+    // ]]&gt;&lt;/script&gt;&quot;;<br />
+    }<br />
+    ?&gt;<br />
+
+
     <script type="text/javascript">
     if ((navigator.userAgent.match(/iPhone/i)) || (navigator.userAgent.match(/iPod/i))) {
     document.location("mobile.php");

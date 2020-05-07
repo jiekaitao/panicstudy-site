@@ -32,7 +32,7 @@ include('head.php');
   <span
      class="txt-rotate"
      data-period="2000"
-     data-rotate='[ "more fun.", "enjoyable.", "effective.", "rewarding." ]'></span>
+     data-rotate='[ "more fun.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours." ]'></span>
 </h1>
 <p>It's time for <u>online study club.</u></p>
 
