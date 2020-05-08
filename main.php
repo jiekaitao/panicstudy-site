@@ -28,7 +28,9 @@ include('head.php');
               <!--h1 class="text-white font-weight-bold">The Easiest Way To Make Study Time Count</h1>
               <p>It's time for <u>online study club.</u></p>
             </div-->
-            <h1>Make studying 
+
+<?php if(rand(1,2)==1) { ?>
+<h1>Make studying 
   <span
      class="txt-rotate"
      data-period="2000"
@@ -37,6 +39,17 @@ include('head.php');
 <p>It's time for <u>online study club.</u></p>
 
 
+<?php } else { ?>
+
+
+  <h1>
+  <span
+     class="txt-rotate"
+     data-period="2000"
+     data-rotate='[ "Introducting community service opportunities for student educators." ]'></span>
+</h1>
+<p>It's time for <u>online study club.</u></p>
+<?php } ?>
 <script>
 
 var TxtRotate = function(el, toRotate, period) {
