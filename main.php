@@ -31,7 +31,7 @@ include('head.php');
 
 <?php 
 //if(rand(1,2)==1) {
-if(1==1) { 
+if(1==2) { 
 ?>
 <h1 style='font-size: 2.5rem'>Make studying 
   <span
