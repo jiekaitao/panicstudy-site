@@ -52,10 +52,8 @@ if(1==2) {
      data-period="10000000"
      data-rotate='[ "Online community service opportunities for student educators. 🤯" ]'>
   </span>
-  <hr style='border: 3px solid gray;
-  border-radius: 3px;'>
-
 </h1>
+<hr class="style18">
 <p>It's time for <u>online study club.</u></p>
 <?php } ?>
 

@@ -84,6 +84,24 @@
     <!-- Navbar jQuery Workaround -->
     <style>
     button.linkcss { background:none;border:none; }
+
+    hr.style18 { 
+    height: 30px; 
+    border-style: solid; 
+    border-color: #b3b3b3; 
+    border-width: 1px 0 0 0; 
+    border-radius: 20px; 
+    } 
+    hr.style18:before { 
+      display: block; 
+      content: ""; 
+      height: 30px; 
+      margin-top: -31px; 
+      border-style: solid; 
+      border-color: #b3b3b3; 
+      border-width: 0 0 1px 0; 
+      border-radius: 20px; 
+    }
     </style>
     
     <!-- MAIN CSS -->
