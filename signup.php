@@ -1,5 +1,14 @@
 <html>
     <!DOCTYPE html>
+    <?php
+
+    if($_SESSION['redirected']!='yes') {
+    $_SESSION['redirected'] = 'yes';
+    header("Location: https://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"], true, 301);
+    } else {
+      $_SESSION['redirected'] = 'null';
+    }
+    ?>
     <title>Panic Study - Sign Up</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
