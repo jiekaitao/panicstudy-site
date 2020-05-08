@@ -388,9 +388,9 @@ a:hover { color:red; background:yellow; }
 
 <div id="message">
   <p style='font-size: 0.8em; opacity: 0.8; color: white'>👮‍♂️ Oh no! Its the password police!</i>
-  <p id="letter" class="invalid">A <b>lowercase</b> letter</p>
+  <!--p id="letter" class="invalid">A <b>lowercase</b> letter</p-->
   <p id="capital" class="invalid">A <b>capital (uppercase)</b> letter</p>
-  <p id="number" class="invalid">A <b>number</b></p>
+  <!--p id="number" class="invalid">A <b>number</b></p-->
   <p id="length" class="invalid">Minimum of <b>6 characters</b></p>
 </div>
 <br>
