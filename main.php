@@ -29,7 +29,10 @@ include('head.php');
               <p>It's time for <u>online study club.</u></p>
             </div-->
 
-<?php if(rand(1,2)==1) { ?>
+<?php 
+//if(rand(1,2)==1) {
+if(1==1) { 
+?>
 <h1>Make studying 
   <span
      class="txt-rotate"
@@ -47,7 +50,7 @@ include('head.php');
   <span
      class="txt-rotate"
      data-period="10000000"
-     data-rotate='[ "Community service opportunities for student educators. 🤯" ]'>
+     data-rotate='[ "Online community service opportunities for student educators. 🤯" ]'>
   </span>
 </h1>
 <p>It's time for <u>online study club.</u></p>
