@@ -54,7 +54,7 @@ if(1==2) {
 </h1>
 <hr class="style18">
 <?php } ?>
-<p style='position: relative; margin-top: -50px;'>It's time for <u>online study club.</u></p>
+<p style='position: relative; margin-top: -25px;'>It's time for <u>online study club.</u></p>
 
 <script>
 
@@ -114,6 +114,7 @@ window.onload = function() {
   css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
   document.body.appendChild(css);
 };
+
             </script>
             <form method="post" class="search-jobs-form">
               <div class="row mb-5">
@@ -121,13 +122,11 @@ window.onload = function() {
                   <input type="text" class="form-control form-control-lg" placeholder="Study Club ID">
                 </div>
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  - OR -
-                </div>
-                <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select Region">
-                    <option>Algebra</option>
-                    <option>English Literature</option>
-                    <option>Music</option>
+                  <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select School" onchange="javascript:location.href = this.value;">
+                    <option value="#">Riviera Prepratory School</option>
+                    <option disabled></option>
+                    <option disabled>Don't see your school?</option>
+                    <option value="https://panicstudy.com/school-invite">Click here</option>
                   </select>
                 </div>
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
@@ -154,7 +153,6 @@ window.onload = function() {
           </div>
         </div>
       </div>
-
       <a href="#next" class="scroll-button smoothscroll">
         <span class=" icon-keyboard_arrow_down"></span>
       </a>
