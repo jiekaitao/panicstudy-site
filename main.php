@@ -46,8 +46,8 @@ include('head.php');
   <h1>
   <span
      class="txt-rotate"
-     data-period="300"
-     data-rotate='[ "Introducting community service opportunities for student educators." ]'>
+     data-period="10000000"
+     data-rotate='[ "Community service opportunities for student educators. 🤯" ]'>
   </span>
 </h1>
 <p>It's time for <u>online study club.</u></p>
@@ -79,7 +79,7 @@ TxtRotate.prototype.tick = function() {
   this.el.innerHTML = '<span class="wrap">'+this.txt+'</span>';
 
   var that = this;
-  var delta = 300 - Math.random() * 100;
+  var delta = 150 - Math.random() * 50;
 
   if (this.isDeleting) { delta /= 2; }
 
