@@ -40,7 +40,6 @@ if(1==2) {
      data-rotate='[ "more fun.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours." ]'>
   </span>
 </h1>
-<p>It's time for <u>online study club.</u></p>
 
 
 <?php } else { ?>
@@ -54,9 +53,8 @@ if(1==2) {
   </span>
 </h1>
 <hr class="style18">
-<p>It's time for <u>online study club.</u></p>
 <?php } ?>
-
+<p style='position: relative; margin-top: -50px;'>It's time for <u>online study club.</u></p>
 
 <script>
 
@@ -121,9 +119,10 @@ window.onload = function() {
               <div class="row mb-5">
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
                   <input type="text" class="form-control form-control-lg" placeholder="Study Club ID">
-                  Or
                 </div>
-
+                <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                  - OR -
+                </div>
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
                   <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select Region">
                     <option>Algebra</option>
