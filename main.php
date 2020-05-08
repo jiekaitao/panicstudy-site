@@ -34,7 +34,8 @@ include('head.php');
   <span
      class="txt-rotate"
      data-period="2000"
-     data-rotate='[ "more fun.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours." ]'></span>
+     data-rotate='[ "more fun.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours." ]'>
+  </span>
 </h1>
 <p>It's time for <u>online study club.</u></p>
 
@@ -46,7 +47,8 @@ include('head.php');
   <span
      class="txt-rotate"
      data-period="300"
-     data-rotate='[ "Introducting community service opportunities for student educators." ]'></span>
+     data-rotate='[ "Introducting community service opportunities for student educators." ]'>
+  </span>
 </h1>
 <p>It's time for <u>online study club.</u></p>
 <?php } ?>
