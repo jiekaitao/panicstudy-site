@@ -19,13 +19,12 @@
     <meta name="memes" content="yeet">
 
     <?php
-        //If the HTTPS is not found to be "on"
-    if(!isset($_SERVER["HTTPS"]) || $_SERVER["HTTPS"] != "on")
-    {
-        //Tell the browser to redirect to the HTTPS URL.
-        header("Location: https://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"], true, 301);
-        //Prevent the rest of the script from executing.
-        exit;
+    $_SESSION['redirected'] = 'yes';
+
+    if($_SESSION['redirected']!='yes') {
+    header("Location: https://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"], true, 301);
+    } else {
+      $_SESSION['redirected'] = 'null';
     }
     ?>
 
