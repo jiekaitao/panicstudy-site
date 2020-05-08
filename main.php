@@ -33,7 +33,7 @@ include('head.php');
 //if(rand(1,2)==1) {
 if(1==1) { 
 ?>
-<h1>Make studying 
+<h1 style='font-size: 2.5rem'>Make studying 
   <span
      class="txt-rotate"
      data-period="2000"
