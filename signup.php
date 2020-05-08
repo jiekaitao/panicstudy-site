@@ -15,14 +15,6 @@
     <meta name="language" content="English">
     <meta name="author" content="CMD Book">
     <meta name="memes" content="yeet">
-        <!-- SSL DATA -->
-        <script type="text/javascript"> //<![CDATA[
-        var tlJsHost = ((window.location.protocol == "https:") ? "https://secure.trust-provider.com/" : "http://www.trustlogo.com/");
-        document.write(unescape("%3Cscript src='" + tlJsHost + "trustlogo/javascript/trustlogo.js' type='text/javascript'%3E%3C/script%3E"));
-      //]]></script>
-      <script language="JavaScript" type="text/javascript">
-        TrustLogo("https://www.positivessl.com/images/seals/positivessl_trust_seal_lg_222x54.png", "POSDV", "none");
-      </script>
     <style>
     * {
         margin: 0;
@@ -286,7 +278,7 @@ a:hover { color:red; background:yellow; }
   border-radius: 20px;
   align: center;
   display:none;
-  background: #727fa8;
+  background: #263d87;
   color: #000;
   position: relative;
   padding: 20px;
@@ -312,7 +304,7 @@ a:hover { color:red; background:yellow; }
 
 /* Add a red text color and an "x" when the requirements are wrong */
 .invalid {
-  color: #C0C0C0;
+  color: #375acc;
 }
 
 .invalid:before {
@@ -386,7 +378,7 @@ a:hover { color:red; background:yellow; }
     </form>
 
 <div id="message">
-  <p style='font-size: 0.8em; opacity: 0.8;'>👮‍♂️ Oh no! Its the password police!</i>
+  <p style='font-size: 0.8em; opacity: 0.8; color: white'>👮‍♂️ Oh no! Its the password police!</i>
   <p id="letter" class="invalid">A <b>lowercase</b> letter</p>
   <p id="capital" class="invalid">A <b>capital (uppercase)</b> letter</p>
   <p id="number" class="invalid">A <b>number</b></p>
@@ -650,4 +642,16 @@ myInput.onkeyup = function() {
           return re.test(phone);
         }
 </script>
+
+<div style='position: relative; margin-top: -138px; opacity: 0.2; margin-bottom: 80px;'>
+        <!-- SSL DATA -->
+        <script type="text/javascript"> //<![CDATA[
+        var tlJsHost = ((window.location.protocol == "https:") ? "https://secure.trust-provider.com/" : "http://www.trustlogo.com/");
+        document.write(unescape("%3Cscript src='" + tlJsHost + "trustlogo/javascript/trustlogo.js' type='text/javascript'%3E%3C/script%3E"));
+      //]]></script>
+      <script language="JavaScript" type="text/javascript">
+        TrustLogo("https://www.positivessl.com/images/seals/positivessl_trust_seal_lg_222x54.png", "POSDV", "none");
+      </script>
+      </style>
+      </div>
 </html>
