@@ -45,11 +45,13 @@ include('head.php');
   <h1>
   <span
      class="txt-rotate"
-     data-period="2000"
+     data-period="300"
      data-rotate='[ "Introducting community service opportunities for student educators." ]'></span>
 </h1>
 <p>It's time for <u>online study club.</u></p>
 <?php } ?>
+
+
 <script>
 
 var TxtRotate = function(el, toRotate, period) {
