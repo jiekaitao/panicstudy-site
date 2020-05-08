@@ -33,7 +33,7 @@ include('head.php');
 //if(rand(1,2)==1) {
 if(1==2) { 
 ?>
-<h1 style='font-size: 2.5rem'>Make studying 
+<h1>Make studying 
   <span
      class="txt-rotate"
      data-period="2000"
@@ -46,12 +46,15 @@ if(1==2) {
 <?php } else { ?>
 
 
-  <h1>
+  <h1 style='font-size: 2.4rem'>
   <span
      class="txt-rotate"
      data-period="10000000"
      data-rotate='[ "Online community service opportunities for student educators. 🤯" ]'>
   </span>
+  <hr style='border: 3px solid gray;
+  border-radius: 3px;'>
+
 </h1>
 <p>It's time for <u>online study club.</u></p>
 <?php } ?>
@@ -82,7 +85,7 @@ TxtRotate.prototype.tick = function() {
   this.el.innerHTML = '<span class="wrap">'+this.txt+'</span>';
 
   var that = this;
-  var delta = 150 - Math.random() * 50;
+  var delta = 100 - Math.random() * 30;
 
   if (this.isDeleting) { delta /= 2; }
 
@@ -120,7 +123,9 @@ window.onload = function() {
               <div class="row mb-5">
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
                   <input type="text" class="form-control form-control-lg" placeholder="Study Club ID">
+                  Or
                 </div>
+
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
                   <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select Region">
                     <option>Algebra</option>
