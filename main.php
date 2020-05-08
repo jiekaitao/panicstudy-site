@@ -37,7 +37,7 @@ include('head.php');
 <p>It's time for <u>online study club.</u></p>
 
 
-            <script>
+<script>
 
 var TxtRotate = function(el, toRotate, period) {
   this.toRotate = toRotate;
