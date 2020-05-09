@@ -10,7 +10,7 @@ include('head.php');
  
   
 <head> 
-    <title>full screen iframe</title> 
+    <title>Panic Study: Full screen iframe</title> 
     <style type="text/css"> 
     ::-webkit-scrollbar {
     display: none;

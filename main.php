@@ -159,11 +159,11 @@ window.onload = function() {
 
     </section>
     
-    <section class="py-5 bg-image overlay-primary fixed overlay" id="next" style="background-image: url('images/hero_1.jpg');">
+    <!--section class="py-5 bg-image overlay-primary fixed overlay" id="next" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
         <div class="row mb-5 justify-content-center">
           <div class="col-md-7 text-center">
-            <h2 class="section-title mb-2 text-white">JobBoard Site Stats</h2>
+            <h2 class="section-title mb-2 text-white">Panic Study Cumulative Stats</h2>
             <p class="lead text-white">Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita unde officiis recusandae sequi excepturi corrupti.</p>
           </div>
         </div>
@@ -200,7 +200,7 @@ window.onload = function() {
             
         </div>
       </div>
-    </section>
+    </section-->
 
     
 
