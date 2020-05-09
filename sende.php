@@ -1,6 +1,6 @@
 <?php
 // Works
-              require './sendgrid/vendor/autoload.php'; 
+              //require './sendgrid/vendor/autoload.php'; 
               //$email = new \SendGrid\Mail\Mail();
               $email->setFrom("barackobama@panicstudy.com", "Panic Study");
               $email->setSubject("test yeet");
