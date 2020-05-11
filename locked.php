@@ -18,6 +18,7 @@ For quality and insurance purposes, this website is locked by the creator/founde
 The presentation of this website will take place in approximately 3 months.<br>
 Questions? Contact the server owner at this email address: jack@panicstudy.com
 <br>
+<?php htmlspecialchars($_SESSION['webpass']) ?>
 <br>
 Enter webmaster password:
 <br>
