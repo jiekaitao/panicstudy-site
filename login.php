@@ -306,7 +306,9 @@ footer a {
 }
 </style>
 <body>
-<h2>Weekly Coding Challenge #1: Sign in/up Form</h2>
+<div style='position: relative; margin-top: -160px;'>
+<h2><img src='./images/logo-black.png'></img></h2>
+<br>
 <div class="container" id="container">
 	<div class="form-container sign-up-container">
 		<form action="#">
@@ -365,7 +367,6 @@ footer a {
 	</p>
 </footer>
 </body>
-<script src='./js/particles.js/particles.js-master/src/particles.js'></script>
 <script>
 const signUpButton = document.getElementById('signUp');
 const signInButton = document.getElementById('signIn');
