@@ -265,7 +265,6 @@ document.location = "index.php";
 </script>
 
 <body>
-<!-- BASEN ON DRIBBBLE SHOT: https://dribbble.com/shots/2209627-UI8-Nav -->
 
 <div class="container">
   <span class="menu-trigger">
@@ -307,12 +306,8 @@ document.location = "index.php";
   </div>
 </div>
 <!-- -->
-<div id='links'>
-<a id='twitter' href="https://twitter.com/karlovidek" target="_blank"><span class='fa fa-twitter'></span></a>
-<div id='pens'><a href="https://codepen.io/karlovidek/" target="_blank"><span class='fa fa-codepen'></span></a> my other Pens</div>
-</div>
 </body>
-
+<footer>
 <script>
 //OPEN TRIGGER
 var openTrigger = $('.menu-trigger');
@@ -459,5 +454,5 @@ closeTrigger.on('click', function(){
             }
 });
 </script>
-
+</footer>
 </html>
