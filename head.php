@@ -1,6 +1,13 @@
 
   <head>
-  <?php session_start(); ?>
+  <?php 
+  session_start(); 
+
+  if($_SESSION['webpass']!="bG7XcgD6PmQzS{'8<[6'm@6%T]xD") {
+    header("Location: locked.php");
+    
+}
+  ?>
   <title>Panic Study &mdash; <?php $_SESSION["page"] ?></title>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
     <meta charset="utf-8">
