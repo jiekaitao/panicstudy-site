@@ -25,7 +25,7 @@ Enter webmaster password:
 <br>
 <form method="post" action="<?php echo $_SERVER['PHP_SELF']; ?>">
    <input type="text" name="name"><br>
-   <input type="submit" name="submit" value="submit"><br>
+   <input type="password" name="submit" value="submit"><br>
 </form>
 <br>
 <br>
