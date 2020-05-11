@@ -9,7 +9,7 @@ if($_SESSION['redirected']!='yes') {
     } else {
       $_SESSION['redirected'] = 'null';
     }
-    
+
 ?>
 <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -268,11 +268,11 @@ if($_SESSION['redirected']!='yes') {
     </style>
 </head>
 
-<script type="text/javascript">
+<!--script type="text/javascript">
 if (screen.width > 699) {
 document.location = "index.php";
 }
-</script>
+</script-->
 
 <body>
 
