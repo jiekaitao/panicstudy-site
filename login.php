@@ -290,8 +290,6 @@ footer a {
 
 .wrapper {
   position: relative;
-  width: 174px;
-  margin-bottom: 20px;
 }
 
 .toggler-ico {
@@ -306,7 +304,9 @@ footer a {
 }
 </style>
 <body>
-<h2>Weekly Coding Challenge #1: Sign in/up Form</h2>
+<div style='position: relative; margin-top: -160px;'>
+<h2><img src='./images/logo-black.png'></img></h2>
+<br>
 <div class="container" id="container">
 	<div class="form-container sign-up-container">
 		<form action="#">
@@ -319,8 +319,10 @@ footer a {
 			<span>or use your email for registration</span>
 			<input type="text" placeholder="Name" />
 			<input type="email" placeholder="Email" />
+			<div class="wrapper">
 			<input type="password" id="password" placeholder="Password" />
             <button id="toggleBtn" class="glyphicon glyphicon-eye-open toggler-ico" type="button">&nbsp;</button>
+			</div>
 
 			<button>Sign Up</button>
 		</form>
@@ -335,8 +337,10 @@ footer a {
 			</div>
 			<span>or use your account</span>
 			<input type="email" placeholder="Email" />
+			<div class="wrapper">
 			<input type="password" id="password" placeholder="Password" />
             <button id="toggleBtn" class="glyphicon glyphicon-eye-open toggler-ico" type="button">&nbsp;</button>
+			</div>
 			<a href="#">Forgot your password?</a>
 			<button>Sign In</button>
 		</form>
@@ -356,7 +360,7 @@ footer a {
 		</div>
 	</div>
 </div>
-
+</div>
 <footer style='opacity: 0.9;'>
 	<p>
     CMD Book | &copy;<script type="text/javascript">document.write(new Date().getFullYear());</script> All rights reserved 
@@ -365,7 +369,6 @@ footer a {
 	</p>
 </footer>
 </body>
-<script src='./js/particles.js/particles.js-master/src/particles.js'></script>
 <script>
 const signUpButton = document.getElementById('signUp');
 const signInButton = document.getElementById('signIn');
