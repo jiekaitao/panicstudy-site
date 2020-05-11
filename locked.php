@@ -11,6 +11,7 @@ if(isset($_POST['submit']))
 { 
     $name = $_POST['name'];
     $_SESSION['webpass']=$name;
+    header("Location: index.php");
 }
 ?>
 <html>
