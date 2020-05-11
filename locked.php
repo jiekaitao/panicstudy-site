@@ -14,7 +14,7 @@ if(isset($_POST['submit']))
 }
 ?>
 <html>
-For quality and insurance purposes, this website is locked by the creator/founder (owner) to insure it is secure before accessible.<br>
+For quality and insurance purposes, this website is locked by the creator/founder/owner/admin/webmaster/{ADD.GROUP} to insure it is secure before accessible.<br>
 The presentation of this website will take place in approximately 3 months.<br>
 Questions? Contact the server owner at this email address: jack@panicstudy.com
 <br>
@@ -26,7 +26,18 @@ Enter webmaster password:
    <input type="text" name="name"><br>
    <input type="submit" name="submit" value="submit"><br>
 </form>
-
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+PROUDLY PROTECTED BY <a href='https://www.bravenet.com/passwordprotect'>BRAVE NET</a>
 
 <html>
 <?php } ?>
