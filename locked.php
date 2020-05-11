@@ -23,7 +23,7 @@ Questions? Contact the server owner at this email address: jack@panicstudy.com
 Enter webmaster password:
 <br>
 <form method="post" action="<?php echo $_SERVER['PHP_SELF']; ?>">
-   <input type="text" name="WEB MASTER PASSWORD"><br>
+   <input type="text" name="name"><br>
    <input type="submit" name="submit" value="submit"><br>
 </form>
 
