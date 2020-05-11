@@ -15,6 +15,40 @@ include('head.php');
 
 
 
+<div class="FABMenu">
+  <input type="checkbox" checked/>
+  <div class="hamburger">
+    <div class="dots">
+      <span class="first"></span>
+      <span class="second"></span>
+      <span class="third"></span>
+    </div>
+  </div>
+  <div class="action_items_bar">
+    <div class="action_items">
+      <span class="first_item">
+        <i class="material-icons">
+        favorite
+        </i>
+      </span>
+      <span class="second_item">
+        <i class="material-icons">
+        chat
+        </i>
+      </span>
+      <span class="third_item">
+        <i class="material-icons">
+        get_app
+        </i>
+      </span>
+      <span class="fourth_item">
+        <i class="material-icons">
+        share
+        </i>
+      </span>
+    </div>
+  </div>
+</div>
     <!-- HOME -->
 
 
@@ -31,7 +65,7 @@ include('head.php');
 
 <?php 
 //if(rand(1,2)==1) {
-if(1==2) { 
+if(1==1) { 
 ?>
 <h1>Make studying 
   <span
@@ -54,7 +88,8 @@ if(1==2) {
 </h1>
 <hr class="style18">
 <?php } ?>
-<p style='position: relative; margin-top: -25px;'>It's time for <u>online study club.</u></p>
+<br>
+<p style='position: relative; margin-top: -25px;'>It's time for <a href='about.php'><u>online study club.</u></q></a></p>
 
 <script>
 
@@ -116,6 +151,15 @@ window.onload = function() {
 };
 
             </script>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
             <form method="post" class="search-jobs-form">
               <div class="row mb-5">
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
