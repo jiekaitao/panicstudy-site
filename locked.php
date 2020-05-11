@@ -9,8 +9,12 @@ if($_SESSION['webpass']=="bG7XcgD6PmQzS{'8<[6'm@6%T]xD") {
 
 if(isset($_POST['submit'])) 
 { 
-    $name = $_POST['name'];
-    $_SESSION['webpass']=$name;
+    if($_POST['username']!='admin') {
+        exit();
+        die("You are not authorized");
+    }
+    $password = $_POST['key'];
+    $_SESSION['webpass']=$password;
     header("Location: index.php");
 }
 ?>
@@ -24,8 +28,9 @@ Questions? Contact the server owner at this email address: jack@panicstudy.com
 Enter webmaster password:
 <br>
 <form method="post" action="<?php echo $_SERVER['PHP_SELF']; ?>">
-   <input type="text" name="name"><br>
-   <input type="password" name="submit" value="submit"><br>
+   <input type="username" name="username"><br>
+   <input type="password" name="key"><br>
+   <input type="submit" name="submit" value="submit"><br>
 </form>
 <br>
 <br>
