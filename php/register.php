@@ -59,7 +59,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     } else{
         // Prepare a select statement
         $sql = "SELECT id FROM users WHERE email = ?";
-        
+                // Close statement
+                mysqli_stmt_close($stmt);
         if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
             mysqli_stmt_bind_param($stmt, "s", $param_email);
@@ -119,8 +120,9 @@ $timestamp = $timee->format('U');
      // $sql = "INSERT INTO users (username, password, email, firstname, lastname, gradyear) VALUES (?, ?, ?, ?, ?, ?)";
       $sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
-
       echo "position special2";
+              // Close statement
+              mysqli_stmt_close($stmt);
       $stmt = mysqli_prepare($link, $sql);
       if(1==1){
         echo "position special2@#$!";
