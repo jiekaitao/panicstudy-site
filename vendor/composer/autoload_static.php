@@ -20,6 +20,10 @@ class ComposerStaticInite47d8da9c22c8a0bca71eb3335ac0328
             'SendGrid\\Contacts\\' => 18,
             'SendGrid\\' => 9,
         ),
+        'E' => 
+        array (
+            'EmailChecker\\' => 13,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
@@ -38,6 +42,10 @@ class ComposerStaticInite47d8da9c22c8a0bca71eb3335ac0328
         'SendGrid\\' => 
         array (
             0 => __DIR__ . '/..' . '/sendgrid/php-http-client/lib',
+        ),
+        'EmailChecker\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/mattketmo/email-checker/src/EmailChecker',
         ),
     );
 

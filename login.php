@@ -323,7 +323,7 @@ footer a {
 <br>
 <div class="container" id="container">
 	<div class="form-container sign-up-container">
-		<form action="#">
+		<form method="post" action="./php/register.php">
 			<h1>Create Account</h1>
 			<div class="social-container">
 				<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
@@ -331,16 +331,15 @@ footer a {
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='postion: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your email for registration</span>
-			<input type="text" placeholder="Name" />
-			<input type="email" placeholder="Email" />
-			<input type="password" id="password" placeholder="Password" />
+			<input type="text" placeholder="Name" name="name" />
+			<input type="email" placeholder="Email" name="email" />
+			<input type="password" id="password" placeholder="Password" name="password" />
             <button id="toggleBtn" class="glyphicon glyphicon-eye-open toggler-ico" type="button">&nbsp;</button>
-
 			<button>Sign Up</button>
 		</form>
 	</div>
 	<div class="form-container sign-in-container">
-		<form action="#">
+	<form method="post" action="./php/login.php">
 			<h1>Sign in</h1>
 			<div class="social-container">
 			<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
@@ -348,8 +347,8 @@ footer a {
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='postion: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your account</span>
-			<input type="email" placeholder="Email" />
-			<input type="password" id="password" placeholder="Password" />
+			<input type="email" placeholder="Email" name="email"/>
+			<input type="password" id="password" placeholder="Password" name="password" />
             <button id="toggleBtn" class="glyphicon glyphicon-eye-open toggler-ico" type="button">&nbsp;</button>
 			<a href="#">Forgot your password?</a>
 			<button>Sign In</button>
