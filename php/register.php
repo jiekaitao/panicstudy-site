@@ -105,8 +105,8 @@ $timestamp = $timee->format('U');
 
 
       echo "position special2";
-      $stmt = mysqli_prepare($link, $sql);
-      if(1==1){
+      //$stmt = mysqli_prepare($link, $sql)
+      if($stmt = mysqli_prepare($link, $sql)){
           // Bind variables to the prepared statement as parameters
          // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
          mysqli_stmt_bind_param($stmt, "ssssssss", $param_username, $param_password, $param_name, $param_email, $param_domain, $param_created_at, $param_verhash, $param_passresethash);
