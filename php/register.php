@@ -103,7 +103,10 @@ $timestamp = $timee->format('U');
      // $sql = "INSERT INTO users (username, password, email, firstname, lastname, gradyear) VALUES (?, ?, ?, ?, ?, ?)";
       $sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
-      if($stmt = mysqli_prepare($link, $sql)){
+
+      echo "position special2";
+      $stmt = mysqli_prepare($link, $sql);
+      if(1==1){
           // Bind variables to the prepared statement as parameters
          // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
          mysqli_stmt_bind_param($stmt, "ssssssss", $param_username, $param_password, $param_name, $param_email, $param_domain, $param_created_at, $param_verhash, $param_passresethash);
@@ -118,17 +121,20 @@ $timestamp = $timee->format('U');
           $param_created_at = $timestamp;
           $param_passresethash = $passresethash;
 
+
+          echo "position special";
           // Attempt to execute the prepared statement
           if(mysqli_stmt_execute($stmt)){
               $_SESSION["username"] = $username;
               $_SESSION["email"] = $email;
               $_SESSION["name"] = $name;
               $_SESSION["verhash"] = $verhash;
-              echo "position -2";
+              echo "position -21231";
 
               list($userName, $mailDomain) = split("@", $email); 
               if (checkdnsrr($mailDomain, "MX")) { 
-                  echo "position -2";
+                //if (1==1) { 
+                  echo "position -3";
 
                         // this is a valid email domain! 
                     
