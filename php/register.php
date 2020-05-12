@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     echo "position 5";
     //get domain
     $getdomain = $_POST['email'];
-    $domain    = explode('@', $getdomain);
+    $domain    = explode('@', $getdomain)[1];
     
     $checker = new EmailChecker();
     $checker->isValid($_POST['email']);
@@ -50,7 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             mysqli_stmt_bind_param($stmt, "s", $param_email);
             echo "position 4";
             // Set parameters
-            $param_email = trim($_POST["email"]);
+            $param_email = $_POST["email"];
             
             // Attempt to execute the prepared statement
             if (mysqli_stmt_execute($stmt)) {
@@ -67,10 +67,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 echo "Oops! Something went wrong. Please try again later.";
             }
         }
-        
-        
+        // Close statement
+        mysqli_stmt_close($stmt);
     }
-    //salt: *]9y^MDk.6:ic.*dcN;Fx=fcTN{%
+    //salt: *]9y^MDk.6:ic.*dcN;Fx=fcTN{%DH9_)=-;1@Jack
     // Validate password
     if (empty(trim($_POST["password"]))) {
         $password_err = "Please enter a password.";
@@ -103,12 +103,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Prepare an insert statement
         // $sql = "INSERT INTO users (username, password, email, firstname, lastname, gradyear) VALUES (?, ?, ?, ?, ?, ?)";
         $sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-        
+
         echo "position special2";
-        // Close statement
-        mysqli_stmt_close($stmt);
-        $stmt2 = mysqli_prepare($link, $sql);
-        if ($stmt2 == true) {
+
+        $stmt = mysqli_prepare($link, $sql);
+
+
+        if($stmt == false) {
+            die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
+        }
+
+
+        if ($stmt == true) {
             echo "position special2@#$!";
             //if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
@@ -425,7 +431,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
         echo "Success Code 2";
         // Close statement
-        mysqli_stmt_close($stmt2);
+        mysqli_stmt_close($stmt);
         
     }
     
