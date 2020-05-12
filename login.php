@@ -319,16 +319,16 @@ footer a {
 </head>
 <body>
 <div style='position: relative; margin-top: -160px;'>
-<h2><img src='./images/logo-black.png'></img></h2>
+<h2><a href='https://panicstudy.com'><img src='./images/logo-black.png'></img></h2></a>
 <br>
 <div class="container" id="container">
 	<div class="form-container sign-up-container">
 		<form action="#">
 			<h1>Create Account</h1>
 			<div class="social-container">
-				<a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
-				<a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
-				<a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+				<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
+				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
+				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='postion: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your email for registration</span>
 			<input type="text" placeholder="Name" />
@@ -343,9 +343,9 @@ footer a {
 		<form action="#">
 			<h1>Sign in</h1>
 			<div class="social-container">
-				<a href="#" class="social">G<i class="fab fa-facebook-f"></i></a>
-				<a href="#" class="social">F<i class="fab fa-google-plus-g"></i></a>
-				<a href="#" class="social">L<i class="fab fa-linkedin-in"></i></a>
+			<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
+				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
+				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='postion: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your account</span>
 			<input type="email" placeholder="Email" />
@@ -454,6 +454,17 @@ function onSignIn(googleUser) {
 }
 
 </script>
-
+<div style='position: relative; margin-top: -138px; opacity: 0.2; margin-bottom: 80px;'>
+<!--div style='opacity: 0.2; margin-bottom: 80px; margin-left: 20px; left: 0; bottom: 0; position: absolute;'-->
+        <!-- SSL DATA -->
+        <script type="text/javascript"> //<![CDATA[
+        var tlJsHost = ((window.location.protocol == "https:") ? "https://secure.trust-provider.com/" : "http://www.trustlogo.com/");
+        document.write(unescape("%3Cscript src='" + tlJsHost + "trustlogo/javascript/trustlogo.js' type='text/javascript'%3E%3C/script%3E"));
+      //]]></script>
+      <script language="JavaScript" type="text/javascript">
+        TrustLogo("https://www.positivessl.com/images/seals/positivessl_trust_seal_lg_222x54.png", "POSDV", "none");
+      </script>
+      </style>
+      </div>
 </footer>
 </html>
