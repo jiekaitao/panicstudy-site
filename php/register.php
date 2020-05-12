@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (isset($_SESSION['username']) && !empty($_SESSION['username'])) {
-    header("Location: index.php");
+    header("Location: https://panicstudy.com");
     exit();
 }
 
@@ -119,7 +119,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             //if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
             // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
-            mysqli_stmt_bind_param($stmt2, "ssssssss", $param_username, $param_password, $param_name, $param_email, $param_domain, $param_created_at, $param_verhash, $param_passresethash);
+            mysqli_stmt_bind_param($stmt, "ssssssss", $param_username, $param_password, $param_name, $param_email, $param_domain, $param_created_at, $param_verhash, $param_passresethash);
             
             // Set parameters
             $param_verhash       = $verhash;
@@ -134,22 +134,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             
             echo "position special";
             // Attempt to execute the prepared statement
-            if (mysqli_stmt_execute($stmt2)) {
+            if (mysqli_stmt_execute($stmt)) {
                 $_SESSION["username"] = $username;
                 $_SESSION["email"]    = $email;
                 $_SESSION["name"]     = $name;
                 $_SESSION["verhash"]  = $verhash;
                 echo "position -21231";
                 
-                list($userName, $mailDomain) = split("@", $email);
-                if (checkdnsrr($mailDomain, "MX")) {
+
+                $domain_name = substr(strrchr($email, "@"), 1);
+                echo "Domain name is :" . $domain_name;
+                if (checkdnsrr($domain_name, "MX")) {
                     //if (1==1) { 
                     echo "position -3";
                     
                     // this is a valid email domain! 
                     
                     
-                    require '/sendgrid/vendor/autoload.php';
+                    require './vendor/autoload.php';
                     $email = new \SendGrid\Mail\Mail();
                     $email->setFrom("no-reply@panicstudy.com", "Panic Study");
                     $email->setSubject("Account Verification for " . $_SESSION['username'] . "");
