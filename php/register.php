@@ -5,7 +5,7 @@ if(isset($_SESSION['username'])&&!empty($_SESSION['username'])){
 }
 
 
-require '/vendor/autoload.php';
+require './vendor/autoload.php';
 
 use EmailChecker\EmailChecker;
 
@@ -16,11 +16,24 @@ require_once "config.php";
 $email = $password = $name = "";
 $email_err = $password_err = $name_err = "";
 
+$name = $_POST['name'];
+$email = $_POST['email'];
+$password = $_POST['password'];
+echo "position 6";
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST"){
 
+    // Get Username
+    $mailid  = $email;
+
+    $username = strstr($mailid, '@', true);
+    echo "position 5";
+    //get domain
+    $getdomain = $_POST['email'];
+    $domain = explode('@',$getdomain)[1];
+
     $checker = new EmailChecker();
-    $checker->isValid($emailver);
+    $checker->isValid($_POST['email']);
     if($checker==false) {
         $email_err = "Sorry! We don't accept this email domain.";
     }
@@ -34,7 +47,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
             mysqli_stmt_bind_param($stmt, "s", $param_email);
-            
+            echo "position 4";
             // Set parameters
             $param_email = trim($_POST["email"]);
             
@@ -46,7 +59,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 if(mysqli_stmt_num_rows($stmt) == 1){
                     $username_err = "Sorry! This email is already taken. Please sign in.";
                 } else{
-                    $username = trim($_POST["username"]);
+                    echo "Success Code 1";
                 }
             } else{
                 echo "Oops! Something went wrong. Please try again later.";
@@ -67,7 +80,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         $password_sweet = trim($_POST["password"]);
         $password = md5($salt . $password_sweet);
     }
-
+    echo "position 3";
 // Validate Name
 if(empty(trim($_POST["name"]))){
   $name_err = "Please enter your first and last name";     
@@ -75,15 +88,7 @@ if(empty(trim($_POST["name"]))){
   $name = trim($_POST["name"]);
 }
 
-// Get Username
-$mailid  = $email;
-
-$username = strstr($mailid, '@', true);
-
-//get domain
-$getdomain = $_POST['email'];
-$domain = explode('@',$emailver)[1];
-
+echo "position 2";
 
 //break
 $verhash = md5(rand(0,99192));
@@ -91,8 +96,9 @@ $passresethash = md5(rand(0,99192));
 $timee = new Datetime("now");
 $timestamp = $timee->format('U');
     // Check input errors before inserting in database
+    echo "position 1";
     if(empty($name_err) && empty($password_err) && empty($email_err)){
-        
+        echo "position -1";
       // Prepare an insert statement
      // $sql = "INSERT INTO users (username, password, email, firstname, lastname, gradyear) VALUES (?, ?, ?, ?, ?, ?)";
       $sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -118,7 +124,11 @@ $timestamp = $timee->format('U');
               $_SESSION["email"] = $email;
               $_SESSION["name"] = $name;
               $_SESSION["verhash"] = $verhash;
-              if (checkdnsrr($domain, "MX")) { 
+              echo "position -2";
+
+              list($userName, $mailDomain) = split("@", $email); 
+              if (checkdnsrr($mailDomain, "MX")) { 
+                  echo "position -2";
 
                         // this is a valid email domain! 
                     
@@ -128,6 +138,7 @@ $timestamp = $timee->format('U');
                     $email->setFrom("no-reply@panicstudy.com", "Panic Study");
                     $email->setSubject("Account Verification for ".$_SESSION['username']."");
                     $email->addTo($_SESSION['email'], $_SESSION['name']);
+                    echo "Success Code 5";
                     $email->addContent(
                         "text/html", "
                         <!DOCTYPE html PUBLIC '-//W3C//DTD XHTML 1.0 Transitional//EN' 'http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd'>
@@ -396,13 +407,14 @@ $timestamp = $timee->format('U');
                     } catch (Exception $e) {
                         echo 'Caught exception: ',  $e->getMessage(), "\n";
                     }
-                    
+                    echo "Success Code 4";
                     header("location: https://bell.ninja/d/landing/welcome.php?signup=successful");
+                    echo "Success Code 3";
             } 
 
           }
       }
-      
+      echo "Success Code 2";
       // Close statement
       mysqli_stmt_close($stmt);
       
