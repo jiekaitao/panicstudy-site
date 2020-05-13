@@ -391,23 +391,6 @@ signUpButton.addEventListener('click', () => {
 signInButton.addEventListener('click', () => {
 	container.classList.remove("right-panel-active");
 });
-
-var open = 'glyphicon-eye-open';
-var close = 'glyphicon-eye-close';
-var ele = document.getElementById('password');
-var ele2 = document.getElementById('password2');
-
-document.getElementById('toggleBtn').onclick = function() {
-	if( this.classList.contains(open) ) {
-  	ele.type="text";
-    this.classList.remove(open);
-    this.className += ' '+close;
-  } else {
-  	ele.type="password";
-    this.classList.remove(close);
-    this.className += ' '+open;
-  }
-}
 </script>
 
 
@@ -456,8 +439,8 @@ function onSignIn(googleUser) {
 </script>
 <div style='position: relative; margin-top: -138px; opacity: 0.2; margin-bottom: 80px;'>
 <!--div style='opacity: 0.2; margin-bottom: 80px; margin-left: 20px; left: 0; bottom: 0; position: absolute;'-->
-        <!-- SSL DATA -->
-		<script type="text/javascript"> //<![CDATA[
+<!-- SSL DATA -->
+<script type="text/javascript"> //<![CDATA[
   var tlJsHost = ((window.location.protocol == "https:") ? "https://secure.trust-provider.com/" : "http://www.trustlogo.com/");
   document.write(unescape("%3Cscript src='" + tlJsHost + "trustlogo/javascript/trustlogo.js' type='text/javascript'%3E%3C/script%3E"));
 //]]></script>
