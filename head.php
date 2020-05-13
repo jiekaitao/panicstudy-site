@@ -81,7 +81,7 @@
   }
 }
   ?>
-  <title>Panic Study &mdash; <?php htmlspecialchars($_SESSION["page"]); ?></title>
+  <title>Panic Study &mdash; <?php echo htmlspecialchars($_SESSION["page"]); ?></title>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -432,7 +432,7 @@
 
             <?php if($_SESSION['loggedin']==true) { ?>
               <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
-              <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline">abcF</span><?php htmlspecialchars($_SESSION['username']); ?>abcF</a>
+              <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
             <?php } else { ?>
               <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
               <a href="login" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
