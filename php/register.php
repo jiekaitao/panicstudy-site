@@ -25,11 +25,40 @@ echo "position 6";
 // Processing form data when form is submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
-    // Get Username
-    $mailid = $email;
-    
-    $username = strstr($mailid, '@', true);
-    echo "position 5";
+    function defUsername() {
+        // Get Username
+        $mailid = $email;
+        $random_id = rand(1231, 9999);
+        $username_naked = strstr($mailid, '@', true);
+        $username = $username_naked."#".$random_id; 
+
+        // Prepare a select statement to check if their is (SOMEHOW) someone with the same username.
+        $sql = "SELECT username FROM users WHERE username = ?";
+        if ($stmt = mysqli_prepare($link, $sql)) {
+            // Bind variables to the prepared statement as parameters
+            mysqli_stmt_bind_param($stmt, "s", $param_username);
+
+            // Set parameters
+            $param_username = $username;
+            
+            // Attempt to execute the prepared statement
+            if (mysqli_stmt_execute($stmt)) {
+                /* store result */
+                mysqli_stmt_store_result($stmt);
+                
+                if (mysqli_stmt_num_rows($stmt) == 1) {
+                    defUsername();
+                } else {
+                    
+                }
+            } else {
+                echo "Oops! Something went wrong. Please try again later.";
+            }
+        }
+        // Close statement
+        mysqli_stmt_close($stmt);
+    }
+}
     //get domain
     $getdomain = $_POST['email'];
     $domain    = explode('@', $getdomain)[1];
