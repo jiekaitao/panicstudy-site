@@ -98,16 +98,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Close statement
         mysqli_stmt_close($stmt);
     }
-    //salt: *]9y^MDk.6:ic.*dcN;Fx=fcTN{%DH9_)=-;1@Jack
+    //salt1: *]9y^MDk.6:ic.*dcN;Fx=fcTN{%DH9_)=-;1@Jack
+    //salt2: =]P+m%6CR7~p(;NfjGD5M,tJ5B[<#69LMA-O1A1~
     // Validate password
     if (empty(trim($_POST["password"]))) {
         $password_err = "Please enter a password.";
     } elseif (strlen(trim($_POST["password"])) < 6) {
         $password_err = "Password must have at least 6 characters.";
     } else {
-        $salt           = "*]9y^MDk.6:ic.*dcN;Fx=fcTN{%DH9_)=-;1@Jack";
-        $password_sweet = trim($_POST["password"]);
-        $password       = md5($salt . $password_sweet);
+        $salt             = "*]9y^MDk.6:ic.*dcN;Fx=fcTN{%DH9_)=-;1@Jack";
+        $salt2            = "=]P+m%6CR7~p(;NfjGD5M,tJ5B[<#69LMA-O1A1~";
+        $salt_shaker      = "7F{*k*d47>Mc|]a&BDg[R-+%,=og";
+
+        $password_sweet   = $_POST["password"];
+        $password_sprinke = str_replace("0", $salt_shaker, $password_sweet);
+        $password         = $salt . $password_sprinkle . $salt2;
     }
     echo "position 3";
     // Validate Name
@@ -174,7 +179,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 echo "Domain name is :" . $domain_name;
                 if (checkdnsrr($domain_name, "MX")) {
                     //if (1==1) { 
-                    echo "position -3";
                     
                     // this is a valid email domain! 
                     
