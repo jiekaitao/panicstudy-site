@@ -348,7 +348,7 @@ footer a {
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='postion: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your account</span>
-			<input type="email" placeholder="Email" name="email"/>
+			<input type="text" id="password" placeholder="Email/Username/ID" name="username"/>
 			<input type="password" id="password" placeholder="Password" name="password" />
             <button id="toggleBtn" class="glyphicon glyphicon-eye-open toggler-ico" type="button">&nbsp;</button>
 			<a href="#">Forgot your password?</a>

@@ -56,7 +56,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     // Validate credentials
     if(empty($username_err) && empty($password_err)){
         // Prepare a select statement
-        $sql = "SELECT id, username, password, name, created_at, status, email FROM users WHERE username = ? OR email = ? OR id = ?";
+        $sql = "SELECT id, username, password, name, created_at, status, email, domain FROM users WHERE username = ? OR email = ? OR id = ?";
         
         if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
@@ -76,11 +76,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 // Check if username exists, if yes then verify password
                 if(mysqli_stmt_num_rows($stmt) == 1){                    
                     // Bind result variables
-                    mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $firstname, $lastname, $created_at, $status, $email, $domain);
+                    mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email, $domain);
                     if(mysqli_stmt_fetch($stmt)){
                         if(password_verify($password, $hashed_password)){
-                            // Password is correct, so start a new session
-                            session_start();
                             
                             // Store data in session variables
                             $_SESSION["loggedin"] = true;
@@ -94,9 +92,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             $_SESSION['password'] = $password;
                             $_SESSION['domain'] = $domain;
                             // Redirect user to home
-                            header("location: index.php");
+                            header("location: https://panicstudy.com/portal.php");
                         } else{
                             // Display an error message if password is not valid
+                            echo "Password invalid";
                             $password_err = "Sorry! The password you entered was not valid.";
                         }
                     }
@@ -115,6 +114,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     
     // Close connection
     mysqli_close($link);
+} else {
+    header("Location: https://panicstudy.com");
 }
 ?>
  
