@@ -277,7 +277,7 @@
 <!-- Toast Bars -->
 
 
-<?php if($_SESSION['toast_sign_up']==true) { $_SESSION['toast_sign_up']=null ?>
+<?php if($_SESSION['toast_sign_up']==true) { $_SESSION['toast_sign_up']="null" ?>
 <script>
 $.toast({
     text: "Thanks for registering!", // Text that is to be shown in the toast

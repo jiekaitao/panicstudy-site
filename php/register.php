@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (isset($_SESSION['username']) && !empty($_SESSION['username'])) {
-    header("Location: https://panicstudy.com");
+    header("Location: https://panicstudy.com/login");
     exit();
 }
 
@@ -221,12 +221,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     }
 
                     $_SESSION["toast_sign_up"] = true;
-                    header("location: https://panicstudy.com");
+                    header("Location: https://panicstudy.com");
                 }
                 
             }
         }
-        echo "Success Code 2";
         // Close statement
         mysqli_stmt_close($stmt);
         
