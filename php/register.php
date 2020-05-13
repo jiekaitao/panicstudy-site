@@ -19,7 +19,7 @@ $email_err = $password_err = $name_err = "";
 $name     = $_POST['name'];
 $email    = $_POST['email'];
 $password = $_POST['password'];
-echo "position 6";
+
 // Processing form data when form is submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
