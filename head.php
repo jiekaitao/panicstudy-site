@@ -1,14 +1,14 @@
 
   <head>
   <?php 
-  //session_start(); 
+  session_start(); 
 
   if($_SESSION['webpass']!="bG7XcgD6PmQzS{'8<[6'm@6%T]xD") {
     header("Location: locked.php");
     
 }
   ?>
-  <title>Panic Study &mdash; <?php $_SESSION["page"] ?></title>
+  <title>Panic Study &mdash; <?php htmlspecialchars($_SESSION["page"]); ?></title>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -359,10 +359,10 @@
 
             <?php if($_SESSION['loggedin']==true) { ?>
               <a href="portal.php" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
-              <a href="login.php" class="btn btn-primary border-width-2 d-none d-lg-inline-block" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span><?php htmlspecialchars($_SESSION['username']); ?></a>
+              <a href="./d/account.php" class="btn btn-primary border-width-2 d-none d-lg-inline-block" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline">abcF</span><?php htmlspecialchars($_SESSION['username']); ?>abcF</a>
             <?php } else { ?>
               <a href="portal.php" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
-              <a href="login.php" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
+              <a href="./d/settings.php" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
             <?php } ?>
             </div>
             <a href="#" class="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"><span class="icon-menu h3 m-0 p-0 mt-2"></span></a>
