@@ -40,10 +40,10 @@ $.toast({
     textAlign: 'left',  // Text alignment i.e. left, right or center
     loader: true,  // Whether to show loader or not. True by default
 });
-</script>
+</script-->
 <title>Panic Study &mdash; Login/Signup</title>
 <link rel="stylesheet" href="css/jquery.toast.css">
-<script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script-->
+<script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 
 <!-- favicons -->
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
