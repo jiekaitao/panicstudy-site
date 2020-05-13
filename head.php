@@ -359,7 +359,7 @@
 
             <?php if($_SESSION['loggedin']==true) { ?>
               <a href="portal.php" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
-              <a href="login.php" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
+              <a href="login.php" class="btn btn-primary border-width-2 d-none d-lg-inline-block" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span><?php htmlspecialchars($_SESSION['username']); ?></a>
             <?php } else { ?>
               <a href="portal.php" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
               <a href="login.php" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
