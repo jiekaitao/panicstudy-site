@@ -15,40 +15,6 @@ include('head.php');
 
 
 
-<div class="FABMenu">
-  <input type="checkbox" checked/>
-  <div class="hamburger">
-    <div class="dots">
-      <span class="first"></span>
-      <span class="second"></span>
-      <span class="third"></span>
-    </div>
-  </div>
-  <div class="action_items_bar">
-    <div class="action_items">
-      <span class="first_item">
-        <i class="material-icons">
-        favorite
-        </i>
-      </span>
-      <span class="second_item">
-        <i class="material-icons">
-        chat
-        </i>
-      </span>
-      <span class="third_item">
-        <i class="material-icons">
-        get_app
-        </i>
-      </span>
-      <span class="fourth_item">
-        <i class="material-icons">
-        share
-        </i>
-      </span>
-    </div>
-  </div>
-</div>
     <!-- HOME -->
 
 
@@ -246,7 +212,9 @@ window.onload = function() {
       </div>
     </section-->
 
-    
+    <button onclick="snackbar()">Show Snackbar</button>
+    <div id="snackbar">testing testing 123</div>
+
 
     <section class="site-section">
       <div class="container">
@@ -535,5 +503,4 @@ window.onload = function() {
         </div>
       </div>
     </section>
-    
 <?php include('footer.php'); ?>

@@ -81,6 +81,8 @@
   }
 }
   ?>
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery.toast.js"></script>
   <title>Panic Study &mdash; <?php echo htmlspecialchars($_SESSION["page"]); ?></title>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
     <meta charset="utf-8">
@@ -159,6 +161,7 @@
     <link rel="stylesheet" href="fonts/icomoon/style.css">
     <link rel="stylesheet" href="fonts/line-icons/style.css">
     <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/jquery.toast.css">
     <link rel="stylesheet" href="css/animate.min.css">
 
     <!-- Navbar jQuery Workaround -->
@@ -209,158 +212,58 @@
       /* Support for IE. */
       font-feature-settings: 'liga';
     }
-    .FABMenu
-    {
-      position:absolute;
-      top:0;
-      left:0;
-      bottom:0;
-      right:0;
-      margin:auto;
-      width:600px;
-      height:200px;
-    }
-    .FABMenu input
-    {
-      position:absolute;
-      top: 0%;
-      left:50%;
-      width:80px;
-      height:80px;
-      z-index:20;
-      border-radius: 80px;
-      opacity:0;
-      cursor:pointer;
-    }
-    .hamburger
-    {
-      position:absolute;
-      top:0%;
-      left:50%;
-      width: 80px;
-      height:80px;
-      background-color: #E84F3E;
-      border-radius:100%;
-      box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.15);
-      z-index:10;
-      cursor:pointer;
-    }
-    .dots span
-    {
-      position: absolute;
-      top: 45%;
-      width:8px;
-      height:8px;
-      border-radius:8px;
-      background:#fff;
-      z-index:20;
-        transition: all .3s ease-in-out;
-    }
+    #snackbar {
+    visibility: hidden;
+    min-width: 250px;
+    margin-left: -125px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 2px;
+    padding: 16px;
+    position: fixed;
+    z-index: 5;
+    left: 50%;
+    bottom: 30px;
+    font-size: 17px;
+    border-radius: 15px;
+    opacity: 0.85;
+  }
 
-    .first
-    {
-      margin-left:1em;
-    }
-    .second
-    {
-      
-      margin-left:2.3em;
-    }
-    .third
-    {
-      margin-left:3.6em;
-    }
-    .FABMenu input:checked ~ .hamburger .dots .first
-    {
-    top:20px;
-      height:60px;
-      transform-origin:top;
-      transform:rotate(-45deg);
-      transition: all .3s ease-in-out;
-      
-    }
-    .FABMenu input:checked ~ .hamburger .dots .third
-    {
-    top:20px;
-      height:60px;
-      transform-origin:top;
-      transform:rotate(45deg);
-      transition: all .3s ease-in-out;
-    }
-    .action_items_bar
-    {
-      position:absolute;
-      top:4.5%;
-      left:25%;
-      width:380px;
-      height:60px;
-      background-color: #E84F3E;
-      border-radius:60px;
-      box-shadow: 0px 5px 20px #F19181;
-      z-index:5;
-      
-      animation-name: expand-the-bar;
-      animation-duration: 2s;
-      animation-timing-function: ease-in-out; 
-      transform:scaleX(0);
-      transition: all .3s ease-in-out;
-    }
-    .FABMenu input:checked ~ .action_items_bar
-    {
-      transform:scaleX(1);
-    }
-    .action_items span
-    {
-      position: absolute;
-      top: 25%;
-      width:20px;
-      padding-left:35px;
-      opacity:0;
-      transition: all .2s ease-in-out;
-      cursor:pointer; 
-    }
-    .first_item
-    {
-      left:0%;
-    }
-    .second_item
-    {
-      left:15%;
-    }
-    .third_item
-    {
-      left:55%;
-    }
-    .fourth_item
-    {
-      left:70%;
-    }
-    .FABMenu input:checked ~ .action_items_bar .action_items .first_item
-    {
-        opacity:1;
-      transition-delay:.45s;
-    }
-    .FABMenu input:checked ~ .action_items_bar .action_items .second_item
-    {
-        opacity:1;
-      transition-delay:.40s;
+  #snackbar.show {
+    visibility: visible;
+    -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+  }
 
-    }
-    .FABMenu input:checked ~ .action_items_bar .action_items .third_item
-    {
-        opacity:1;
-      transition-delay:.40s;
-    }
-    .FABMenu input:checked ~ .action_items_bar .action_items .fourth_item
-    {
-        opacity:1;
-      transition-delay:.45s;
-    }
+  @-webkit-keyframes fadein {
+    from {bottom: 0; opacity: 0;} 
+    to {bottom: 30px; opacity: 1;}
+  }
 
+  @keyframes fadein {
+    from {bottom: 0; opacity: 0;}
+    to {bottom: 30px; opacity: 1;}
+  }
+
+  @-webkit-keyframes fadeout {
+    from {bottom: 30px; opacity: 1;} 
+    to {bottom: 0; opacity: 0;}
+  }
+
+  @keyframes fadeout {
+    from {bottom: 30px; opacity: 1;}
+    to {bottom: 0; opacity: 0;}
+  }
     </style>
     
     <!-- MAIN CSS -->
-    <link rel="stylesheet" href="css/style.css">    
+  <link rel="stylesheet" href="css/style.css">    
+
+
+
+  <!-- SNACK BARS -->
+
   </head>
   <body id="top">
 
@@ -371,9 +274,39 @@
     </div>
   </div>
     
+<!-- Toast Bars -->
+
+
+<?php if($_SESSION['toast_sign_up']==true) { $_SESSION['toast_sign_up']=null ?>
+<script>
+$.toast({
+    text: "Thanks for registering!", // Text that is to be shown in the toast
+    heading: 'Success', // Optional heading to be shown on the toast
+    icon: 'success', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+
+$.toast({
+    heading: 'Information',
+    text: 'Please click the link sent to your email, <?php echo htmlspecialchars($_SESSION['email']) ?>, to verify your account.',
+    icon: 'info',
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+})
+</script>
+<?php } ?>
 
 <div class="site-wrap">
-
     <div class="site-mobile-menu site-navbar-target">
       <div class="site-mobile-menu-header">
         <div class="site-mobile-menu-close mt-3">

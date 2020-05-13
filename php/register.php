@@ -219,9 +219,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     catch (Exception $e) {
                         echo 'Caught exception: ', $e->getMessage(), "\n";
                     }
-                    echo "Success Code 4";
-                    header("location: https://panicstudy.com/d/landing/welcome.php?signup=successful");
-                    echo "Success Code 3";
+
+                    $_SESSION["toast_sign_up"] = true;
+                    header("location: https://panicstudy.com");
                 }
                 
             }

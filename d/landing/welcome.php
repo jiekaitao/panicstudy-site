@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en">
 
-<?php if($_GET['signup']=="successful") { 
+<?php 
+header("Location: https://panicstudy.com");
+if($_GET['signup']=="successful") { 
     // Initialize the session
 session_start();
  

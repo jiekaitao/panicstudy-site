@@ -46,6 +46,15 @@
     </div>
   </div>
 
+  <script>
+  function snackbar() {
+  var bar = document.getElementById("snackbar");
+  bar.className = "show";
+  setTimeout(function(){ bar.className = bar.className.replace("show", ""); }, 3000);
+}
+</script>
+
+
   <div class="row text-center">
     <div class="col-12">
       <p style="visibility: hidden;" class="copyright"><small>
@@ -61,6 +70,7 @@
 
 <!-- SCRIPTS -->
 <script src="js/jquery.min.js"></script>
+<script src="js/jquery.toast.js"></script>
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/isotope.pkgd.min.js"></script>
 <script src="js/stickyfill.min.js"></script>
