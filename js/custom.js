@@ -162,7 +162,7 @@ jQuery(function($) {
       e.preventDefault();
 
       var hash = this.hash;
-	 window.location = e;
+	 //window.location = e;
 
 
       $('html, body').animate({
