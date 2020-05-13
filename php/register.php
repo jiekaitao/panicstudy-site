@@ -100,6 +100,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     //salt1: *]9y^MDk.6:ic.*dcN;Fx=fcTN{%DH9_)=-;1@Jack
     //salt2: =]P+m%6CR7~p(;NfjGD5M,tJ5B[<#69LMA-O1A1~
+    //salt3(shaker): 7F{*k*d47>Mc|]a&BDg[R-+%,=og
     // Validate password
     if (empty(trim($_POST["password"]))) {
         $password_err = "Please enter a password.";
