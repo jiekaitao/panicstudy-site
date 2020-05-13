@@ -58,7 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Close statement
         mysqli_stmt_close($stmt);
     }
-}
+
     //get domain
     $getdomain = $_POST['email'];
     $domain    = explode('@', $getdomain)[1];
