@@ -12,17 +12,6 @@ if(isset($_POST['submit']))
 <!DOCTYPE html>
 <html>
 <head>
-<div style='position: relative; margin-bottom: 300px; opacity: 0.2; margin-bottom: 80px;'>
-<!--div style='opacity: 0.2; margin-bottom: 80px; margin-left: 20px; left: 0; bottom: 0; position: absolute;'-->
-        <!-- SSL DATA -->
-		<script type="text/javascript"> //<![CDATA[
-  var tlJsHost = ((window.location.protocol == "https:") ? "https://secure.trust-provider.com/" : "http://www.trustlogo.com/");
-  document.write(unescape("%3Cscript src='" + tlJsHost + "trustlogo/javascript/trustlogo.js' type='text/javascript'%3E%3C/script%3E"));
-//]]></script>
-<script language="JavaScript" type="text/javascript">
-  TrustLogo("https://www.positivessl.com/images/seals/positivessl_trust_seal_lg_222x54.png", "POSDV", "none");
-</script>
-</div>
 	  
 <script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 
@@ -465,5 +454,16 @@ function onSignIn(googleUser) {
 }
 
 </script>
+<div style='position: relative; margin-top: -138px; opacity: 0.2; margin-bottom: 80px;'>
+<!--div style='opacity: 0.2; margin-bottom: 80px; margin-left: 20px; left: 0; bottom: 0; position: absolute;'-->
+        <!-- SSL DATA -->
+		<script type="text/javascript"> //<![CDATA[
+  var tlJsHost = ((window.location.protocol == "https:") ? "https://secure.trust-provider.com/" : "http://www.trustlogo.com/");
+  document.write(unescape("%3Cscript src='" + tlJsHost + "trustlogo/javascript/trustlogo.js' type='text/javascript'%3E%3C/script%3E"));
+//]]></script>
+<script language="JavaScript" type="text/javascript">
+  TrustLogo("https://www.positivessl.com/images/seals/positivessl_trust_seal_lg_222x54.png", "POSDV", "none");
+</script>
+</div>
 </footer>
 </html>
