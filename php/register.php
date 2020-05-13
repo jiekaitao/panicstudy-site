@@ -170,7 +170,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         echo 'Caught exception: ', $e->getMessage(), "\n";
                     }
                     echo "Success Code 4";
-                    header("location: https://bell.ninja/d/landing/welcome.php?signup=successful");
+                    header("location: https://panicstudy/d/landing/welcome.php?signup=successful");
                     echo "Success Code 3";
                 }
                 
