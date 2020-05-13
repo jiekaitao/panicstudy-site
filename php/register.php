@@ -10,9 +10,7 @@ require './vendor/autoload.php';
 
 use EmailChecker\EmailChecker;
 
-
-// Include config file
-require_once "config.php";
+global $link;
 
 // Define variables and initialize with empty values
 $email     = $password = $name = "";
@@ -24,16 +22,20 @@ $password = $_POST['password'];
 echo "position 6";
 // Processing form data when form is submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    defUsername();
-    function defUsername() {
+
+        // Include config file
+        require_once "config.php";
+
+        $name     = $_POST['name'];
+        $email    = $_POST['email'];
+        $password = $_POST['password'];
         // Get Username
         $mailid = $email;
         $random_id = rand(1231, 9999);
         $username_naked = strstr($mailid, '@', true);
         $username = $username_naked."#".$random_id; 
-
         // Prepare a select statement to check if their is (SOMEHOW) someone with the same username.
-        $sql = "SELECT username FROM users WHERE username = ?";
+        $sql = "SELECT name FROM users WHERE username = ?";
         if ($stmt = mysqli_prepare($link, $sql)) {
             // Bind variables to the prepared statement as parameters
             mysqli_stmt_bind_param($stmt, "s", $param_username);
@@ -47,9 +49,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 mysqli_stmt_store_result($stmt);
                 
                 if (mysqli_stmt_num_rows($stmt) == 1) {
-                    defUsername();
+
                 } else {
-                    
+                    // Get Username
+                    $mailid = $email;
+                    $random_id = rand(1231, 9999);
+                    $username_naked = strstr($mailid, '@', true);
+                    $username = $username_naked."#".$random_id; 
                 }
             } else {
                 echo "Oops! Something went wrong. Please try again later.";
@@ -57,7 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
         // Close statement
         mysqli_stmt_close($stmt);
-    }
+    
 
     //get domain
     $getdomain = $_POST['email'];
@@ -77,7 +83,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($stmt = mysqli_prepare($link, $sql)) {
             // Bind variables to the prepared statement as parameters
             mysqli_stmt_bind_param($stmt, "s", $param_email);
-            echo "position 4";
+
             // Set parameters
             $param_email = $_POST["email"];
             
@@ -107,13 +113,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } elseif (strlen(trim($_POST["password"])) < 6) {
         $password_err = "Password must have at least 6 characters.";
     } else {
-        $salt             = "*]9y^MDk.6:ic.*dcN;Fx=fcTN{%DH9_)=-;1@Jack";
-        $salt2            = "=]P+m%6CR7~p(;NfjGD5M,tJ5B[<#69LMA-O1A1~";
-        $salt_shaker      = "7F{*k*d47>Mc|]a&BDg[R-+%,=og";
+        $salt              = "*]9y^MDk.6:ic.*dcN;Fx=fcTN{%DH9_)=-;1@Jack";
+        $salt2             = "=]P+m%6CR7~p(;NfjGD5M,tJ5B[<#69LMA-O1A1~";
+        $salt_shaker       = "7F{*k*d47>Mc|]a&BDg[R-+%,=og";
 
-        $password_sweet   = $_POST["password"];
-        $password_sprinke = str_replace("0", $salt_shaker, $password_sweet);
-        $password         = $salt . $password_sprinkle . $salt2;
+        $password_sweet    = $_POST["password"];
+        $password_sprinkle = str_replace("0", $salt_shaker, $password_sweet);
+        $password          = $salt . $password_sprinkle . $salt2;
     }
     echo "position 3";
     // Validate Name
