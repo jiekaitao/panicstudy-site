@@ -8,9 +8,42 @@ if($_SESSION['loggedin']==true) {
 
 <!DOCTYPE html>
 <html>
+
+
 <head>
-	  
-<script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!--script src="js/jquery.min.js"></script>
+<script src="js/jquery.toast.js"></script>
+<link rel="stylesheet" href="css/jquery.toast.css">
+
+<script>
+$.toast({
+    text: "Thanks for registering!", // Text that is to be shown in the toast
+    heading: 'Success', // Optional heading to be shown on the toast
+    icon: 'success', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+
+$.toast({
+    heading: 'Information',
+    text: 'Please click the link sent to your email, <?php //echo htmlspecialchars($_SESSION['email']) ?>, to verify your account.',
+    icon: 'info',
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+});
+</script>
+<title>Panic Study &mdash; Login/Signup</title>
+<link rel="stylesheet" href="css/jquery.toast.css">
+<script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script-->
 
 <!-- favicons -->
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
@@ -313,6 +346,10 @@ footer a {
   top: 5px;
 }
 </style>
+
+
+
+
 <script src="https://use.fontawesome.com/2f7f00bcf5.js"></script>
 </head>
 <body>
@@ -326,7 +363,7 @@ footer a {
 			<div class="social-container">
 				<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
 				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
-				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='postion: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
+				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your email for registration</span>
 			<input type="text" placeholder="Name" name="name" />
@@ -342,7 +379,7 @@ footer a {
 			<div class="social-container">
 			<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
 				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
-				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='postion: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
+				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your account</span>
 			<input type="text" id="password" placeholder="Email/Username/ID" name="username"/>
@@ -399,6 +436,7 @@ signInButton.addEventListener('click', () => {
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js" integrity="sha384-6khuMg9gaYr5AxOqhkVIODVIvm9ynTT5J4V1cfthmT+emCG6yVmEZsRHdxlotUnm" crossorigin="anonymous"></script>
 <!-- SCRIPTS -->
 <script src="js/jquery.min.js"></script>
+<script src="js/jquery.toast.js"></script>
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/isotope.pkgd.min.js"></script>
 <script src="js/stickyfill.min.js"></script>

@@ -1,5 +1,6 @@
 <html>
     <!DOCTYPE html>
+    <head>
     <?php
     session_start();
     if($_SESSION['redirected']!='yes') {
@@ -9,6 +10,47 @@
       $_SESSION['redirected'] = 'null';
     }
     ?>
+
+
+
+<!-- Toast Bars -->
+
+
+<?php if($_SESSION['toast_sign_up']==true) { 
+$_SESSION['toast_sign_up']=False;
+?>
+<script>
+$.toast({
+    text: "Thanks for registering!", // Text that is to be shown in the toast
+    heading: 'Success', // Optional heading to be shown on the toast
+    icon: 'success', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+
+$.toast({
+    heading: 'Information',
+    text: 'Please click the link sent to your email, <?php echo htmlspecialchars($_SESSION['email']) ?>, to verify your account.',
+    icon: 'info',
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+})
+</script>
+<?php } ?>
+
+
+
+
+
     <title>Panic Study - Sign Up</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -322,6 +364,7 @@ a:hover { color:red; background:yellow; }
   content: "✖";
 }
       </style>
+      </head>
 <div class="site-logo col-6"><h1 style='text-align: center; position: relative; margin-top: 100px; margin-bottom: -100px;'><a href="/index.php"><img src='./images/logo-white.png' style='height: 2em;'></img></a></span></h1></div>
 <div class="container">
     <div class="navigation">
