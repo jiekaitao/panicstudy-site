@@ -43,8 +43,8 @@ $.toast({
     loader: true,  // Whether to show loader or not. True by default
 });
 </script>
-
 <header>
+</header>
 <title>Panic Study &mdash; Login/Signup</title>
 <link rel="stylesheet" href="css/jquery.toast.css">
 <script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
