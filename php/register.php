@@ -181,15 +181,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $param_created_at    = $timestamp;
             $param_passresethash = $passresethash;
             
-            
-            echo "position special";
+
             // Attempt to execute the prepared statement
             if (mysqli_stmt_execute($stmt)) {
                 $_SESSION["username"] = $username;
                 $_SESSION["email"]    = $email;
                 $_SESSION["name"]     = $name;
                 $_SESSION["verhash"]  = $verhash;
-                echo "position -21231";
+
                 
 
                 $domain_name = substr(strrchr($email, "@"), 1);
