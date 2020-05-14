@@ -80,7 +80,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     // Validate email
     if (empty(trim($_POST["email"]))) {
-        $_SESSION['email_err'] = "taken";
+        $_SESSION['email_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
     } else {
