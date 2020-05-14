@@ -42,6 +42,7 @@ $.toast({
     loader: true,  // Whether to show loader or not. True by default
     loaderBg: '#9ec600',  // Background color of the toast loader
 });
+console.log("Error Message Displayed");
 </script>
 <?php } ?>     
 
@@ -84,6 +85,7 @@ $.toast({
     loader: true,  // Whether to show loader or not. True by default
     loaderBg: '#9ec600',  // Background color of the toast loader
 });
+console.log("Error Message Displayed");
 </script>
  
 
