@@ -66,7 +66,7 @@ $.toast({
 </script>
 <?php } ?>    
 
-<?php //if($_SESSION['reg_err']=="php error") { $_SESSION['reg_err']='null'; ?>
+
 <script>
 $.toast({
     text: "Sorry! Something went wrong. Please try again or contact me support@panicstudy.com", // Text that is to be shown in the toast
@@ -85,7 +85,7 @@ $.toast({
     loaderBg: '#9ec600',  // Background color of the toast loader
 });
 </script>
-<?php //} ?>   
+ 
 
 <?php if($_SESSION['reg_err']=="php error") { $_SESSION['reg_err']='null'; ?>
 <script>
@@ -212,7 +212,9 @@ $.toast({
 });
 </script>
 <?php } ?> 
-</script>
+
+
+
 <header>
 </header>
 <title>Panic Study &mdash; Login/Signup</title>
