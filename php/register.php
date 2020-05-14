@@ -93,12 +93,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 mysqli_stmt_store_result($stmt);
                 
                 if (mysqli_stmt_num_rows($stmt) == 1) {
-                    $email_err = "Sorry! This email is already taken. Please sign in.";
+                    $_SESSION['email_err'] = "Sorry! This email is already taken. Please sign in.";
+                    header("Location: https://panicstudy.com/login");
                 } else {
-                    echo "Success Code 1";
+
                 }
             } else {
-                echo "Oops! Something went wrong. Please try again later.";
+                $_SESSION['reg_err'] = "Sorry! Something went wrong. Please try again or contact me support@panicstudy.com";
+                header("Location: https://panicstudy.com/login");
             }
         }
         // Close statement
