@@ -58,7 +58,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $username = $username_naked."#".$random_id; 
                 }
             } else {
-                echo "Oops! Something went wrong. Please try again later.";
+                $_SESSION['reg_err'] = "php error";
+                header("Location: https://panicstudy.com/login");
             }
         }
         // Close statement
@@ -72,11 +73,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $checker = new EmailChecker();
     $checker->isValid($_POST['email']);
     if ($checker == false) {
-        $email_err = "Sorry! We don't accept this email domain.";
+        $_SESSION['email_err'] = "temp mail";
+        header("Location: https://panicstudy.com/login");
     }
     // Validate email
     if (empty(trim($_POST["email"]))) {
-        $email_err = "Please enter your email address.";
+        $_SESSION['email_err'] = "taken";
+        header("Location: https://panicstudy.com/login");
     } else {
         // Prepare a select statement
         $sql = "SELECT id FROM users WHERE email = ?";
@@ -93,13 +96,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 mysqli_stmt_store_result($stmt);
                 
                 if (mysqli_stmt_num_rows($stmt) == 1) {
-                    $_SESSION['email_err'] = "Sorry! This email is already taken. Please sign in.";
+                    $_SESSION['email_err'] = "taken";
                     header("Location: https://panicstudy.com/login");
                 } else {
 
                 }
             } else {
-                $_SESSION['reg_err'] = "Sorry! Something went wrong. Please try again or contact me support@panicstudy.com";
+                $_SESSION['reg_err'] = "php error";
                 header("Location: https://panicstudy.com/login");
             }
         }
@@ -108,9 +111,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     // Validate password
     if (empty(trim($_POST["password"]))) {
-        $password_err = "Please enter a password.";
+        $_SESSION['psswd_err'] = "missing";
+        header("Location: https://panicstudy.com/login");
     } elseif (strlen(trim($_POST["password"])) < 6) {
-        $password_err = "Password must have at least 6 characters.";
+        $_SESSION['psswd_err'] = "min6";
+        header("Location: https://panicstudy.com/login");
     } else {
         $salt              = "*]9y^MDk.6:ic.*dcN;Fx=fcTN{%DH9_)=-;1@Jack";
         $salt2             = "=]P+m%6CR7~p(;NfjGD5M,tJ5B[<#69LMA-O1A1~";
@@ -136,12 +141,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     echo "position 3";
     // Validate Name
     if (empty(trim($_POST["name"]))) {
-        $name_err = "Please enter your first and last name";
+        $_SESSION['name_err'] = "missing";
+        header("Location: https://panicstudy.com/login");
     } else {
         $name = trim($_POST["name"]);
     }
     
-    echo "position 2";
+  
     
     //break
     $verhash       = md5(rand(0, 99192));
@@ -149,14 +155,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $timee         = new Datetime("now");
     $timestamp     = $timee->format('U');
     // Check input errors before inserting in database
-    echo "position 1";
     if (empty($name_err) && empty($password_err) && empty($email_err)) {
-        echo "position -1";
+
         // Prepare an insert statement
         // $sql = "INSERT INTO users (username, password, email, firstname, lastname, gradyear) VALUES (?, ?, ?, ?, ?, ?)";
         $sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
-        echo "position special2";
+
 
         $stmt = mysqli_prepare($link, $sql);
 
@@ -167,7 +172,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
         if ($stmt == true) {
-            echo "position special2@#$!";
             //if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
             // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
