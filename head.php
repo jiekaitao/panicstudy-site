@@ -4,6 +4,14 @@
   session_start(); 
 
 
+  if($_SESSION['redirected']!='yes') {
+  $_SESSION['redirected'] = 'yes';
+  header("Location: https://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"], true, 301);
+  } else {
+    $_SESSION['redirected'] = 'null';
+  }
+
+
   if($_SESSION['webpass']!="bG7XcgD6PmQzS{'8<[6'm@6%T]xD") {
     header("Location: locked.php");
   
@@ -108,15 +116,6 @@
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="manifest" href="images/site.webmanifest">
-    <?php
-
-    if($_SESSION['redirected']!='yes') {
-    $_SESSION['redirected'] = 'yes';
-    header("Location: https://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"], true, 301);
-    } else {
-      $_SESSION['redirected'] = 'null';
-    }
-    ?>
 
     <!-- Redirect if mobile -->
 
