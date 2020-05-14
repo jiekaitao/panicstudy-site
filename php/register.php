@@ -60,6 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             } else {
                 $_SESSION['reg_err'] = "php error";
                 header("Location: https://panicstudy.com/login");
+                exit();
             }
         }
         // Close statement
@@ -75,11 +76,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($checker == false) {
         $_SESSION['email_err'] = "temp mail";
         header("Location: https://panicstudy.com/login");
+        exit();
     }
     // Validate email
     if (empty(trim($_POST["email"]))) {
         $_SESSION['email_err'] = "taken";
         header("Location: https://panicstudy.com/login");
+        exit();
     } else {
         // Prepare a select statement
         $sql = "SELECT id FROM users WHERE email = ?";
@@ -98,12 +101,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 if (mysqli_stmt_num_rows($stmt) == 1) {
                     $_SESSION['email_err'] = "taken";
                     header("Location: https://panicstudy.com/login");
+                    exit();
                 } else {
 
                 }
             } else {
                 $_SESSION['reg_err'] = "php error";
                 header("Location: https://panicstudy.com/login");
+                exit();
             }
         }
         // Close statement
@@ -113,9 +118,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (empty(trim($_POST["password"]))) {
         $_SESSION['psswd_err'] = "missing";
         header("Location: https://panicstudy.com/login");
+        exit();
     } elseif (strlen(trim($_POST["password"])) < 6) {
         $_SESSION['psswd_err'] = "min6";
         header("Location: https://panicstudy.com/login");
+        exit();
     } else {
         $salt              = "*]9y^MDk.6:ic.*dcN;Fx=fcTN{%DH9_)=-;1@Jack";
         $salt2             = "=]P+m%6CR7~p(;NfjGD5M,tJ5B[<#69LMA-O1A1~";
@@ -143,6 +150,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (empty(trim($_POST["name"]))) {
         $_SESSION['name_err'] = "missing";
         header("Location: https://panicstudy.com/login");
+        exit();
     } else {
         $name = trim($_POST["name"]);
     }
@@ -200,8 +208,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $domain_name = substr(strrchr($email, "@"), 1);
                 echo "Domain name is :" . $domain_name;
                 if (checkdnsrr($domain_name, "MX")) {
-                    //if (1==1) { 
-                    
                     // this is a valid email domain! 
                     
                     
@@ -227,6 +233,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     $_SESSION["toast_sign_up"] = true;
                     header("Location: https://panicstudy.com");
+                    exit();
+                } else {
+                    $_SESSION['email_err'] = "temp mail";
+                    header("Location: https://panicstudy.com/login");
+                    exit();
                 }
                 
             }
