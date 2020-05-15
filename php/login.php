@@ -115,7 +115,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     // Close connection
     mysqli_close($link);
 } else {
-    header("Location: https://panicstudy.com");
+    header("Location: https://panicstudy.com/login");
 }
 ?>
  

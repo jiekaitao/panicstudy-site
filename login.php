@@ -246,6 +246,8 @@ $.toast({
 });
 console.log("Error Message Displayed");
 </script>
+
+
 <header>
 </header>
 <title>Panic Study &mdash; Login/Signup</title>
