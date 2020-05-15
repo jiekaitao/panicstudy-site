@@ -37,6 +37,21 @@ include('head.php');
             overflow-x: hidden; 
             overflow:hidden;
         } 
+        #page-container {
+        position: relative;
+        min-height: 100vh;
+        }
+
+        #content-wrap {
+        padding-bottom: 2.5rem;    /* Footer height */
+        }
+
+        #footer {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 2.5rem;            /* Footer height */
+        }
     </style> 
 </head> 
   
@@ -51,6 +66,7 @@ include('head.php');
   </iframe> 
   
 </body> 
+<footer id="footer">
 <?php include('footer.php'); ?>
 </html> 
 
