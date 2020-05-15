@@ -55,7 +55,8 @@ include('head.php');
     </style> 
 </head> 
   
-
+<div id="page-container">
+   <div id="content-wrap">
     <iframe src="selector.html"
             frameborder="0" 
             marginheight="0" 
@@ -66,7 +67,9 @@ include('head.php');
   </iframe> 
   
 </body> 
+</div>
 <footer id="footer">
+</div>
 <?php include('footer.php'); ?>
 </html> 
 
