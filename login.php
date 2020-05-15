@@ -418,7 +418,7 @@ function getQueryVariable(variable)
 
 if (modal=="register") {
 
-	container.classList.remove("right-panel-active");
+	container.classList.add("right-panel-active");
 
 }
 
