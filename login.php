@@ -11,7 +11,7 @@ if($_SESSION['loggedin']==true) {
 
 <!DOCTYPE html>
 <html>
-
+<body onload="getQueryVariable(modal)">
 
 <head>
 <meta charset="utf-8">
@@ -598,6 +598,24 @@ footer a {
 </footer>
 </body>
 <script>
+
+function getQueryVariable(variable)
+{
+       var query = window.location.search.substring(1);
+       var vars = query.split("&");
+       for (var i=0;i<vars.length;i++) {
+               var pair = vars[i].split("=");
+               if(pair[0] == variable){modal="register";return pair[1];}
+       }
+       return(false);
+}
+
+if (modal=="register") {
+
+	container.classList.remove("right-panel-active");
+
+}
+
 const signUpButton = document.getElementById('signUp');
 const signInButton = document.getElementById('signIn');
 const container = document.getElementById('container');
@@ -667,7 +685,11 @@ function onSignIn(googleUser) {
   TrustLogo("https://www.positivessl.com/images/seals/positivessl_trust_seal_lg_222x54.png", "POSDV", "none");
 </script>
 </div>
+
+
+
 <script>
+// It works down here
 $.toast({
     text: "Sorry! Something went wrong. Please try again or contact me support@panicstudy.com", // Text that is to be shown in the toast
     heading: 'Note', // Optional heading to be shown on the toast
@@ -686,5 +708,9 @@ $.toast({
 });
 console.log("Error Message Displayed");
 </script>
+
+
+
+
 </footer>
 </html>
