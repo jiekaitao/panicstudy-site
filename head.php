@@ -297,7 +297,7 @@ $.toast({
     heading: 'Information',
     text: 'Please click the link sent to your email, <?php echo htmlspecialchars($_SESSION['email']) ?>, to verify your account.',
     icon: 'info',
-    showHideTransition: 'slide', // fade, slide or plain
+    showHideTransition: 'fade', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
     hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
     textAlign: 'left',  // Text alignment i.e. left, right or center
