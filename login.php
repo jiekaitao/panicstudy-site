@@ -14,6 +14,17 @@ if($_SESSION['loggedin']==true) {
 
 
 <head>
+<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="shortcut icon" href="ftco-32x32.png">
+    <meta name="title" content="Panic Study - Login/Signup ">
+    <meta name="description" content="Sometimes studying last minute is mandatory. Efficient studying is available here when you need it!">
+    <meta name="keywords" content="Study, sparknotes, gradesaver, scene, scene one, scene two, homework help, homework, online study">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="language" content="English">
+    <meta name="author" content="CMD Book">
+    <meta name="memes" content="yeet">
 <script src="js/jquery.min.js"></script>
 <script src="js/jquery.toast.js"></script>
 <link rel="stylesheet" href="css/jquery.toast.css">
@@ -210,6 +221,26 @@ $.toast({
 </script>
 <?php } ?> 
 
+
+<script>
+$.toast({
+    text: "Sorry! Something went wrong. Please try again or contact me support@panicstudy.com", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+console.log("Error Message Displayed");
+</script>
 
 
 <header>
