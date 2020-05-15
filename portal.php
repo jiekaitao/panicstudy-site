@@ -42,10 +42,6 @@ include('head.php');
         min-height: 100vh;
         }
 
-        #content-wrap {
-        padding-bottom: 2.5rem;    /* Footer height */
-        }
-
         #footer {
         position: absolute;
         bottom: 0;
@@ -65,9 +61,8 @@ include('head.php');
             height="100%" 
             scrolling="no"> 
   </iframe> 
-  
-</body> 
 </div>
+</body> 
 <footer id="footer">
 </div>
 <?php include('footer.php'); ?>
