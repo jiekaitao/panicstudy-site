@@ -28,6 +28,50 @@ if($_SESSION['loggedin']==true) {
 <link rel="stylesheet" href="css/jquery.toast.css">
 
 
+<script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+<!-- favicons -->
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+<link rel="manifest" href="images/site.webmanifest">
+
+<!-- Redirect if mobile -->
+
+
+
+<script type="text/javascript" src="js/redirection-mobile.js"></script><script type="text/javascript">// <![CDATA[
+SA.redirection_mobile ({
+mobile_url : "panicstudy.com/mobile",
+});
+
+</script>
+
+<script type="text/javascript">
+if ((navigator.userAgent.match(/iPhone/i)) || (navigator.userAgent.match(/iPod/i))) {
+document.location("mobile.php");
+}
+
+if (screen.width <= 699) {
+document.location = "mobile.php";
+}
+</script>
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-165859904-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-165859904-1');
+</script>
+
+
+
+<meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
 
 <header>
 </header>
