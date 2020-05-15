@@ -22,14 +22,18 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
  
     // Check if username is empty
     if(empty(trim($_POST["username"]))){
-        $username_err = "Please enter username.";
+        $_SESSION['username_err'] = "missing";
+        header("Location: https://panicstudy.com/login");
+        exit();
     } else{
         $username = trim($_POST["username"]);
     }
     
     // Check if password is empty
     if(empty(trim($_POST["password"]))){
-        $password_err = "Please enter your password.";
+        $_SESSION['psswd_err'] = "missing";
+        header("Location: https://panicstudy.com/login");
+        exit();
     } else{
             $salt              = "*]9y^MDk.6:ic.*dcN;Fx=fcTN{%DH9_)=-;1@Jack";
             $salt2             = "=]P+m%6CR7~p(;NfjGD5M,tJ5B[<#69LMA-O1A1~";
@@ -96,16 +100,21 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             header("location: https://panicstudy.com/portal.php");
                         } else{
                             // Display an error message if password is not valid
-                            echo "Password invalid";
-                            $password_err = "Sorry! The password you entered was not valid.";
+                            $_SESSION['psswd_err'] = "incorrect";
+                            header("Location: https://panicstudy.com/login");
+                            exit();
                         }
                     }
                 } else{
                     // Display an error message if username doesn't exist
-                    $username_err = "Sorry! No account found with that username.";
+                    $_SESSION['username_err'] = "no result";
+                    header("Location: https://panicstudy.com/login");
+                    exit();
                 }
             } else{
-                echo "Oops! Something went wrong. Please try again later.";
+                $_SESSION['reg_err'] = "php error";
+                header("Location: https://panicstudy.com/login");
+                exit();
             }
         }
         
