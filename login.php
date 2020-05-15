@@ -31,200 +31,6 @@ if($_SESSION['loggedin']==true) {
 
 
 
-
-<?php if($_SESSION['email_err']=="taken") { $_SESSION['email_err']='null'; ?>
-<script>
-$.toast({
-    text: "Sorry! This email is already taken. Please sign in.", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-console.log("Error Message Displayed");
-</script>
-<?php } ?>     
-
-<?php if($_SESSION['email_err']=="missing") { $_SESSION['email_err']='null'; ?>
-<script>
-$.toast({
-    text: "Please enter an email.", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?>    
-
- 
-
-<?php if($_SESSION['reg_err']=="php error") { $_SESSION['reg_err']='null'; ?>
-<script>
-$.toast({
-    text: "Sorry! Something went wrong. Please try again or contact me support@panicstudy.com", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?>   
-
-<?php if($_SESSION['psswd_err']=="min6") { $_SESSION['psswd_err']='null'; ?>
-<script>
-$.toast({
-    text: "Please use a password with a minimum of 6 characters.", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?>   
-
-<?php if($_SESSION['psswd_err']=="missing") { $_SESSION['reg_err']='null'; ?>
-<script>
-$.toast({
-    text: "Please input a password.", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?>   
-
-<?php if($_SESSION['email_err']=="temp mail") { $_SESSION['reg_err']='null'; ?>
-<script>
-$.toast({
-    text: "Sorry! We don't accept this email address.", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?> 
-
-<?php if($_SESSION['email_err']=="missing") { $_SESSION['reg_err']='null'; ?>
-<script>
-$.toast({
-    text: "Please input an email address.", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?> 
-
-<?php if($_SESSION['name_err']=="missing") { $_SESSION['reg_err']='null'; ?>
-<script>
-$.toast({
-    text: "Please input your first and last name.", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?> 
-
-
-<script>
-$.toast({
-    text: "Sorry! Something went wrong. Please try again or contact me support@panicstudy.com", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-console.log("Error Message Displayed");
-</script>
-
-
 <header>
 </header>
 <title>Panic Study &mdash; Login/Signup</title>
@@ -688,10 +494,10 @@ function onSignIn(googleUser) {
 
 
 
+<?php if($_SESSION['email_err']=="taken") { $_SESSION['email_err']='null'; ?>
 <script>
-// It works down here
 $.toast({
-    text: "Sorry! Something went wrong. Please try again or contact me support@panicstudy.com", // Text that is to be shown in the toast
+    text: "Sorry! This email is already taken. Please sign in.", // Text that is to be shown in the toast
     heading: 'Note', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
@@ -708,6 +514,156 @@ $.toast({
 });
 console.log("Error Message Displayed");
 </script>
+<?php } ?>     
+
+<?php if($_SESSION['email_err']=="missing") { $_SESSION['email_err']='null'; ?>
+<script>
+$.toast({
+    text: "Please enter an email.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>    
+
+ 
+
+<?php if($_SESSION['reg_err']=="php error") { $_SESSION['reg_err']='null'; ?>
+<script>
+$.toast({
+    text: "Sorry! Something went wrong. Please try again or contact me support@panicstudy.com", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>   
+
+<?php if($_SESSION['psswd_err']=="min6") { $_SESSION['psswd_err']='null'; ?>
+<script>
+$.toast({
+    text: "Please use a password with a minimum of 6 characters.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>   
+
+<?php if($_SESSION['psswd_err']=="missing") { $_SESSION['reg_err']='null'; ?>
+<script>
+$.toast({
+    text: "Please input a password.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>   
+
+<?php if($_SESSION['email_err']=="temp mail") { $_SESSION['reg_err']='null'; ?>
+<script>
+$.toast({
+    text: "Sorry! We don't accept this email address.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?> 
+
+<?php if($_SESSION['email_err']=="missing") { $_SESSION['reg_err']='null'; ?>
+<script>
+$.toast({
+    text: "Please input an email address.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?> 
+
+<?php if($_SESSION['name_err']=="missing") { $_SESSION['reg_err']='null'; ?>
+<script>
+$.toast({
+    text: "Please input your first and last name.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?> 
 
 
 
