@@ -63,7 +63,7 @@ include('head.php');
             marginwidth="0" 
             width="100%" 
             height="100%" 
-            scrolling="auto"> 
+            scrolling="no"> 
   </iframe> 
   
 </body> 
