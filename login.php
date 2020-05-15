@@ -11,8 +11,6 @@ if($_SESSION['loggedin']==true) {
 
 <!DOCTYPE html>
 <html>
-<body onload="getQueryVariable(modal)">
-
 <head>
 <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -404,24 +402,6 @@ footer a {
 </footer>
 </body>
 <script>
-
-function getQueryVariable(variable)
-{
-       var query = window.location.search.substring(1);
-       var vars = query.split("&");
-       for (var i=0;i<vars.length;i++) {
-               var pair = vars[i].split("=");
-               if(pair[0] == variable){modal="register";return pair[1];}
-       }
-       return(false);
-}
-
-if (modal=="register") {
-
-	container.classList.add("right-panel-active");
-
-}
-
 const signUpButton = document.getElementById('signUp');
 const signInButton = document.getElementById('signIn');
 const container = document.getElementById('container');
