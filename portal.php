@@ -62,7 +62,6 @@ include('head.php');
   </iframe> 
 </div>
 </body> 
-<footer id="footer">
 </div>
 <?php include('footer.php'); ?>
 </html> 

@@ -53,9 +53,9 @@
   setTimeout(function(){ bar.className = bar.className.replace("show", ""); }, 3000);
 }
 </script>
+</div>
 </footer>
 
-</div>
 
 <!-- SCRIPTS -->
 <script src="js/jquery.min.js"></script>
