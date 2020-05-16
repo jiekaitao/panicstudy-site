@@ -4,7 +4,7 @@
   <span class="icon-keyboard_arrow_up"></span>
 </a>
 
-<div class="container">
+<div class="container" style='height: 50%;'>
   <div class="row mb-5">
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Search Trending</h3>
