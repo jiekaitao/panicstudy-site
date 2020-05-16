@@ -1,4 +1,4 @@
-<footer class="site-footer">
+<footer class="site-footer" id="footer">121
 
 <a href="#top" class="smoothscroll scroll-top">
   <span class="icon-keyboard_arrow_up"></span>

@@ -50,7 +50,6 @@ include('head.php');
         }
     </style> 
 </head> 
-  
 <div id="page-container">
    <div id="content-wrap">
     <iframe src="selector.html"

@@ -145,7 +145,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $password_fourone  = str_replace("1", $salt_for_1, $password_fourever);
         $password          = $salt . $password_fourone . $salt2 . $end_with_more;
     }
-    echo "position 3";
+
     // Validate Name
     if (empty(trim($_POST["name"]))) {
         $_SESSION['name_err'] = "missing";
