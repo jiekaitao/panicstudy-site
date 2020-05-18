@@ -276,7 +276,7 @@ mysqli_close($link);
   min-width: 160px;
   box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
   z-index: 1;
-  length: 80%;
+  max-width: 80%;
 }
 
 .dropdown-content a {
@@ -284,7 +284,7 @@ mysqli_close($link);
   padding: 12px 16px;
   text-decoration: none;
   display: block;
-  length: 80%;
+  max-width: 80%;
 }
 
 .dropdown-content a:hover {background-color: #f1f1f1;}
