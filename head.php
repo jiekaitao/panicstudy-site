@@ -409,7 +409,7 @@ $.toast({
             <div class="ml-auto">
 
             <?php if($_SESSION['loggedin']==true) { ?>
-            <div style='position: relative; margin-right: 20px;'>
+            <div style='position: relative; margin-right: 5px;'>
               <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
             </div>
             <div class="dropdown" style="float:right;">    
