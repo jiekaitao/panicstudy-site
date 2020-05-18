@@ -114,6 +114,8 @@ mysqli_close($link);
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="manifest" href="images/site.webmanifest">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
 
     <!-- Redirect if mobile -->
 
@@ -416,6 +418,7 @@ $.toast({
               <a href="#">Link 1</a>
               <a href="#">Link 2</a>
               <a href="#">Link 3</a>
+              <a><i class="fa fa-sign-out" style="font-size:48px;color:red"></i></a>
             </div>  
           </div>
               <?php } else { ?>

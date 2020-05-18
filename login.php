@@ -20,7 +20,7 @@ if($_SESSION['redirected']!='yes') {
 <html>
 <head>
 <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="ftco-32x32.png">
     <meta name="title" content="Panic Study - Login/Signup ">
     <meta name="description" content="Sometimes studying last minute is mandatory. Efficient studying is available here when you need it!">
