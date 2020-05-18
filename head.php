@@ -394,7 +394,7 @@ $.toast({
               <li><a href="blog.php">Blog</a></li>
               <li><a href="contact.php">Contact</a></li>
               <?php if($_SESSION['loggedin']==true) { ?>
-                <div style='position: relative; right: 20px;'>
+              <div style='position: relative; right: 20px;'>
                 <li class="d-lg-none"><a href="post-job"><span class="mr-2">+</span> Visit Portal</a></li>
               </div>
               <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
@@ -409,7 +409,9 @@ $.toast({
             <div class="ml-auto">
 
             <?php if($_SESSION['loggedin']==true) { ?>
+              <div style='position: relative; right: 20px;'>
             <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
+            </div>
             <div class="dropdown" style="float:right;">    
             <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
             <div class="dropdown-content">
