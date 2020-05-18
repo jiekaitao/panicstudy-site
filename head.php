@@ -409,9 +409,8 @@ $.toast({
             <div class="ml-auto">
 
             <?php if($_SESSION['loggedin']==true) { ?>
-            <div style='position: relative; margin-right: 150px; margin-top: 20px;'>
               <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
-            </div>
+              <a href="portal" style='visibility: hidden;'>. .</a>
             <div class="dropdown" style="float:right;">    
             <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
             <div class="dropdown-content">
