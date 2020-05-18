@@ -255,6 +255,7 @@ mysqli_close($link);
   }
 
   .dropbtn {
+  background-color: #4CAF50;
   color: white;
   padding: 16px;
   font-size: 16px;
@@ -271,6 +272,7 @@ mysqli_close($link);
   display: none;
   position: absolute;
   right: 0;
+  background-color: #f9f9f9;
   min-width: 160px;
   box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
   z-index: 1;
@@ -285,6 +287,7 @@ mysqli_close($link);
 
 .dropdown-content a:hover {background-color: #f1f1f1;}
 .dropdown:hover .dropdown-content {display: block;}
+.dropdown:hover .dropbtn {background-color: #3e8e41;}
     </style>
     
     <!-- MAIN CSS -->
