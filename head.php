@@ -412,7 +412,7 @@ $.toast({
             <div class="dropdown" style="float:right;">    
             <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
             <div class="dropdown-content">
-              <a href="#" style="visibility: hidden;">Link 1</a>
+              <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
               <a href="#">Link 1</a>
               <a href="#">Link 2</a>
               <a href="#">Link 3</a>
