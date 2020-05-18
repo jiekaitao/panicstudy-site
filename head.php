@@ -394,7 +394,9 @@ $.toast({
               <li><a href="blog.php">Blog</a></li>
               <li><a href="contact.php">Contact</a></li>
               <?php if($_SESSION['loggedin']==true) { ?>
-                <li class="d-lg-none" style='position: relative; right: 20px;'><a href="post-job"><span class="mr-2">+</span> Visit Portal</a></li>
+                <div style='position: relative; right: 20px;'>
+                <li class="d-lg-none"><a href="post-job"><span class="mr-2">+</span> Visit Portal</a></li>
+              </div>
               <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
               <?php } else { ?>
               <li class="d-lg-none"><a href="post-job.php"><span class="mr-2">+</span> Visit Portal</a></li>
