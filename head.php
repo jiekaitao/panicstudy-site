@@ -418,7 +418,7 @@ $.toast({
               <a href="#">Link 1</a>
               <a href="#">Link 2</a>
               <a href="#">Link 3</a>
-              <a><i class="fa fa-sign-out" style="font-size:48px;color:red"></i></a>
+              <a href="./php/logout">Sign out <i class="fa fa-sign-out" style="font-size:48px;color:red; max-height: 0.4em;"></i></a>
             </div>  
           </div>
               <?php } else { ?>
