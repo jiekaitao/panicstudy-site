@@ -52,8 +52,8 @@ Questions? Contact the server owner at this email address: jack@panicstudy.com
 Enter webmaster password:
 <br>
 <form method="post" action="<?php echo $_SERVER['PHP_SELF']; ?>">
-   <input type="username" name="username"><br>
-   <input type="password" name="key"><br>
+   <input type="username" name="username" placeholder="Username"><br>
+   <input type="password" name="key" placeholder="Password"><br>
    <input type="submit" name="submit" value="submit"><br>
 </form>
 <br>
