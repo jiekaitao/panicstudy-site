@@ -1,7 +1,7 @@
 <?php 
 session_start();
 
-if($_SESSION['webpass']=="Jack05092005") {
+if($_SESSION['webpass']=="password_lmao") {
     header("Location: index.php");
     
     
@@ -9,7 +9,7 @@ if($_SESSION['webpass']=="Jack05092005") {
 
 if(isset($_POST['submit'])) 
 { 
-    if($_POST['username']!='admin') {
+    if($_POST['username']!='dev') {
         exit();
         die("You are not authorized");
     }
