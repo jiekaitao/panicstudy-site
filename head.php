@@ -13,7 +13,7 @@
   }
 
 
-  if($_SESSION['webpass']!="bG7XcgD6PmQzS{'8<[6'm@6%T]xD") {
+  if($_SESSION['webpass']!="Jack05092005") {
     header("Location: locked.php");
   }
 
