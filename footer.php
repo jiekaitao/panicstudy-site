@@ -1,3 +1,4 @@
+<div id="snackbar">testing testing 123</div>
 <footer class="site-footer">
 <?php // if($_SESSION['toast_login']==true) { 
 //$_SESSION['toast_login']=False;
@@ -81,11 +82,9 @@
 $_SESSION['toast_login']=False;
 ?>
   <script>
-  function snackbar() {
   var bar = document.getElementById("snackbar");
   bar.className = "show";
   setTimeout(function(){ bar.className = bar.className.replace("show", ""); }, 3000);
-}
 </script>
 <?php } ?>
 </footer>

@@ -212,8 +212,7 @@ window.onload = function() {
       </div>
     </section-->
 
-    <button onclick="snackbar()">Show Snackbar</button>
-    <div id="snackbar">testing testing 123</div>
+
 
 
     <section class="site-section">
