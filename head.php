@@ -14,7 +14,7 @@
 
 
   if($_SESSION['webpass']!="bG7XcgD6PmQzS{'8<[6'm@6%T]xD") {
-    //header("Location: locked.php");
+    header("Location: locked.php");
   }
 
   if($_SESSION['loggedin']==true) {
