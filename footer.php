@@ -1,10 +1,10 @@
 <div id="snackbar">testing testing 123</div>
 <footer class="site-footer">
-<?php // if($_SESSION['toast_login']==true) { 
-//$_SESSION['toast_login']=False;
+<?php if($_SESSION['toast_login']==true) { 
+$_SESSION['toast_login']=False;
 ?>
 <script>
-/*$.toast({
+$.toast({
     text: "Login successful. Welcome Back!", // Text that is to be shown in the toast
     heading: 'Success', // Optional heading to be shown on the toast
     icon: 'success', // Type of toast icon
@@ -16,7 +16,7 @@
     textAlign: 'left',  // Text alignment i.e. left, right or center
     loader: true,  // Whether to show loader or not. True by default
     loaderBg: '#9ec600',  // Background color of the toast loader
-});*/
+});
   <?php if ($_SESSION['status']=="unverified") { ?>
     $.toast({
         heading: 'Information',
@@ -30,7 +30,7 @@
     })
   <?php } ?>
 </script>
-<?php // } ?>
+<?php } ?>
 <a href="#top" class="smoothscroll scroll-top">
   <span class="icon-keyboard_arrow_up"></span>
 </a>
@@ -77,16 +77,11 @@
     </div>
   </div>
 
-
-<?php if($_SESSION['toast_login']==true) { 
-$_SESSION['toast_login']=False;
-?>
   <script>
   var bar = document.getElementById("snackbar");
   bar.className = "show";
   setTimeout(function(){ bar.className = bar.className.replace("show", ""); }, 3000);
 </script>
-<?php } ?>
 </footer>
 
 </div>
