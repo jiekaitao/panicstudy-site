@@ -14,7 +14,7 @@ if(isset($_POST['submit']))
         die("You are not authorized");
     }
     $password = $_POST['key'];
-    $_SESSION['webpass']=$password;
+    $_SESSION['webpass']= getenv('DEV_PASS');
     header("Location: index.php");
 }
 ?>
