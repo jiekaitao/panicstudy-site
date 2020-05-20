@@ -13,7 +13,7 @@
   }
 
 
-  if($_SESSION['webpass']!="Jack05092005") {
+  if($_SESSION['webpass']!=getenv('DEV_PASS')) {
     header("Location: locked.php");
   }
 

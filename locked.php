@@ -1,7 +1,7 @@
 <?php 
 session_start();
 
-if($_SESSION['webpass']=="password_lmao") {
+if($_SESSION['webpass']==getenv('DEV_PASS')) {
     header("Location: index.php");
     
     
@@ -14,7 +14,7 @@ if(isset($_POST['submit']))
         die("You are not authorized");
     }
     $password = $_POST['key'];
-    $_SESSION['webpass']= getenv('DEV_PASS');
+    $_SESSION['webpass']=$password;
     header("Location: index.php");
 }
 ?>
