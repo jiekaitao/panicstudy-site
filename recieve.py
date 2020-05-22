@@ -1,6 +1,5 @@
 import mysql.connector
 
-
 class ImportedVars:
     def __init__(self, arg):
         print(arg)
