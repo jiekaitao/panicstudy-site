@@ -98,7 +98,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             $_SESSION['domain'] = $domain;
                             // Redirect user to home
                             $_SESSION['toast_login'] = true;
-                            header("location: https://panicstudy.com/portal.php");
+                            header("location: https://panicstudy.com");
                         } else{
                             // Display an error message if password is not valid
                             $_SESSION['psswd_err'] = "incorrect";
