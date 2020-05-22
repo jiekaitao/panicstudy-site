@@ -18,7 +18,7 @@ $.toast({
 });
   <?php if ($_SESSION['status']=="unverified") { ?>
     $.toast({
-        heading: 'Information',
+        heading: 'Reminder',
         text: 'Please click the link sent to your email, <?php echo htmlspecialchars($_SESSION['email']) ?>, to verify your account.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
