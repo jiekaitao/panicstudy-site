@@ -1,1 +1,1 @@
-print("yo, this is a sentence, dog")
+print(f"yo, this is a sentence, dog. Heres ther variables: {arg1}, {arg2}")
