@@ -11,6 +11,7 @@
 
 
     $python_return = shell_exec("recieve.py {$DB_SERVER} {$DB_USERNAME} {$DB_PASSWORD} {$DB_NAME} {$arg1} {$arg2}");
+    echo $python_return;
     var_dump($python_return);
     echo $python_return;
 ?>
