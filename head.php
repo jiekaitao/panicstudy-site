@@ -481,7 +481,7 @@ $.toast({
               <a href="#">Link 1</a>
               <a href="#">Link 2</a>
               <a href="#">Link 3</a>
-              <a href="#"><center><button type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; width: 0.5em;">Log Out</button></center></a>
+              <a href="#"><center><button type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 15px;">Log Out</button></center></a>
             </div>  
           </div>
               <?php } else { ?>
