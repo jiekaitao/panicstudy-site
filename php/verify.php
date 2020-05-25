@@ -59,8 +59,8 @@ if (isset($_GET['verhash'])) {
                         
                         $stmt = mysqli_prepare($link, $sql);
                         // Bind variables to the prepared statement as parameters
-                        mysqli_stmt_bind_param($stmt, "s", $param_hash);
-                        
+                        mysqli_stmt_bind_param($stmt, "s", $param_verhash);
+
                         // Attempt to execute the prepared statement
                         mysqli_stmt_execute($stmt);
 
