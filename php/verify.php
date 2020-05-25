@@ -12,9 +12,6 @@ exit();
     
 if (isset($_GET['verhash'])) {
 
-
-
-
     require_once "config.php";
     
     // Define variables and initialize with empty values
@@ -69,11 +66,11 @@ if (isset($_GET['verhash'])) {
 
                         $_SESSION['verified'] = "justdid";
                         header("Location: https://panicstudy.com");
-                        
+                        exit();
                     } else {
                         $_SESSION['verified'] = "alreadydid";
                         header("Location: https://panicstudy.com");
-
+                        exit();
                     }
                 
                 }
@@ -81,7 +78,7 @@ if (isset($_GET['verhash'])) {
 
                 $_SESSION['ver_err'] = "invalid hash";
                 header("Location: https://panicstudy.com");
-                
+                exit();
             }
             echo $rank;
             echo $userid;
