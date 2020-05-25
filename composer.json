@@ -1,7 +1,5 @@
 {
     "require": {
-    },
-    "require-dev": {
         "sendgrid/sendgrid": "^7.5",
         "mattketmo/email-checker": "^1.5"
     }
