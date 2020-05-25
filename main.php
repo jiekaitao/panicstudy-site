@@ -212,7 +212,7 @@ window.onload = function() {
       </div>
     </section-->
 
-    <button onclick="snackbar()">Website announcement exampkle</button>
+    <button onclick="snackbar()">Show Snackbar</button>
     <div id="snackbar">testing testing 123</div>
 
 
