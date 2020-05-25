@@ -1,7 +1,15 @@
 <?php
 session_start();
 
+if($_SESSION['redirected']!='yes') {
+$_SESSION['redirected'] = 'yes';
+header("Location: https://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"], true, 301);
+exit();
+} else {
+    $_SESSION['redirected'] = 'null';
+}
 
+    
 if (isset($_GET['verhash'])) {
 
 
