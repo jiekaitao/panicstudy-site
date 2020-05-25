@@ -366,7 +366,7 @@ $.toast({
 <?php } ?>
 
 
-<?php if($_SESSION['verified']=="already") { 
+<?php if($_SESSION['verified']=="alreadydid") { 
 $_SESSION['verified']="null";
 ?>
 <script>
