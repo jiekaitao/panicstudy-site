@@ -271,7 +271,6 @@ mysqli_close($link);
 }
 
 .dropdown-content {
-  margin-top: 25px;
   display: none;
   position: absolute;
   right: 0;
