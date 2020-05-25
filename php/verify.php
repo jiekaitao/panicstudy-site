@@ -69,16 +69,16 @@ if (isset($_GET['verhash'])) {
                     }
                 
                 }
+            } else {
+
+                $_SESSION['ver_err'] = "invalid hash";
+                header("Location: https://panicstudy.com");
+                
             }
             echo $rank;
             echo $userid;
             // Close statement
             mysqli_stmt_close($stmt);
-            
-        } else {
-
-            $_SESSION['ver_err'] = "invalid hash";
-            header("Location: https://panicstudy.com");
             
         }
         // Close connection
