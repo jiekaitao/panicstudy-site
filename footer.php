@@ -1,0 +1,130 @@
+<footer class="site-footer">
+<?php if($_SESSION['toast_login']==true) { 
+$_SESSION['toast_login']=False;
+?>
+<script>
+$.toast({
+    text: "Login successful. Welcome Back!", // Text that is to be shown in the toast
+    heading: 'Success', // Optional heading to be shown on the toast
+    icon: 'success', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+  <?php if ($_SESSION['status']=="unverified") { ?>
+    $.toast({
+        heading: 'Reminder',
+        text: 'Please click the link sent to your email, <?php echo htmlspecialchars($_SESSION['email']) ?>, to verify your account.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+  <?php } ?>
+</script>
+<?php } ?>
+<a href="#top" class="smoothscroll scroll-top">
+  <span class="icon-keyboard_arrow_up"></span>
+</a>
+
+<div class="container" style='height: 30%;'>
+  <div class="row mb-5">
+    <div class="col-6 col-md-3 mb-4 mb-md-0">
+      <h3>Search Trending</h3>
+      <ul class="list-unstyled">
+        <li><a href="https://panicstudy.com">Main</a></li>
+        <li><a href="https://panicstudy.com/signup">Sign Up</a></li>
+        <li><a href="https://panicstudy.com/login">Login</a></li>
+        <li><a href="https://panicstudy.com/courses">Courses</a></li>
+        <li><a href="https://panicstudy.com/portal">Portal</a></li>
+        <li><a href="https://panicstudy.com/faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-3 mb-4 mb-md-0">
+      <h3>Company</h3>
+      <ul class="list-unstyled">
+        <li><a href="about.php">About Us</a></li>
+        <li><a href="#">Career</a></li>
+        <li><a href="https://cmdbook.com">CMD Book</a></li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-3 mb-4 mb-md-0">
+      <h3>Support</h3>
+      <ul class="list-unstyled">
+        <li><a href="./contact.php">Support</a></li>
+        <li><a href="./privacy.php">Privacy</a></li>
+        <li><a href="./terms.php">Terms of Service</a></li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-3 mb-4 mb-md-0">
+      <h3>Contact Us</h3>
+      <div class="footer-social">
+        <a href="#"><span class="icon-facebook"></span></a>
+        <a href="#"><span class="icon-twitter"></span></a>
+        <a href="#"><span class="icon-instagram"></span></a>
+        <a href="#"><span class="icon-linkedin"></span></a>
+
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+  function snackbar() {
+  var bar = document.getElementById("snackbar");
+  bar.className = "show";
+  setTimeout(function(){ bar.className = bar.className.replace("show", ""); }, 3000);
+}
+</script>
+</footer>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery.toast.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/isotope.pkgd.min.js"></script>
+<script src="js/stickyfill.min.js"></script>
+<script src="js/jquery.fancybox.min.js"></script>
+<script src="js/jquery.easing.1.3.js"></script>
+
+<script src="js/jquery.waypoints.min.js"></script>
+<script src="js/jquery.animateNumber.min.js"></script>
+<script src="js/owl.carousel.min.js"></script>
+
+<script src="js/bootstrap-select.min.js"></script>
+
+<script src="js/custom.js"></script>
+
+<script src="https://apis.google.com/js/platform.js" async defer></script>
+
+
+<script>
+
+  function signOut() {
+    var auth2 = gapi.auth2.getAuthInstance();
+    auth2.signOut().then(function () {
+      console.log('User signed out.');
+    });
+  }
+
+function onSignIn(googleUser) {
+  var profile = googleUser.getBasicProfile();
+  console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
+  console.log('Name: ' + profile.getName());
+  console.log('Image URL: ' + profile.getImageUrl());
+  console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,522 @@
+
+  <head>
+  <?php 
+  session_start(); 
+
+
+  if($_SESSION['redirected']!='yes') {
+  $_SESSION['redirected'] = 'yes';
+  header("Location: https://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"], true, 301);
+  exit();
+  } else {
+    $_SESSION['redirected'] = 'null';
+  }
+
+
+  if($_SESSION['webpass']!=getenv('DEV_PASS')) {
+    header("Location: locked.php");
+  }
+
+  if($_SESSION['loggedin']==true) {
+    include_once("config.php");
+      $salt              = getenv('SALT');
+      $salt2             = getenv('SALT1');
+      $salt_for_0        = getenv('SALT2');
+      $salt_for_2        = getenv('SALT3');
+      $salt_for_s        = getenv('SALT4');
+      $salt_for_a        = getenv('SALT5');
+      $salt_for_r        = getenv('SALT6');
+      $salt_for_4        = getenv('SALT7');
+      $salt_for_1        = getenv('SALT8');
+      $end_with_more     = getenv('SALT9');
+
+      $password_sweet    = $_SESSION["password"];
+      $password_sprinkle = str_replace("0", $salt_for_0, $password_sweet);
+      $password_season   = str_replace("2", $salt_for_2, $password_sprinkle);
+      $password_sandwich = str_replace("s", $salt_for_s, $password_season);
+      $password_anunfort = str_replace("a", $salt_for_a, $password_sandwich);
+      $password_riviera  = str_replace("r", $salt_for_r, $password_anunfort);
+      $password_fourever = str_replace("4", $salt_for_4, $password_riviera);
+      $password_fourone  = str_replace("1", $salt_for_1, $password_fourever);
+      $password          = $salt . $password_fourone . $salt2 . $end_with_more;
+  // Prepare a select statement
+  $sql = "SELECT id, username, password, name, created_at, status, email, domain FROM users WHERE username = ? OR email = ? OR id = ?";
+  
+  if($stmt = mysqli_prepare($link, $sql)){
+      // Bind variables to the prepared statement as parameters
+      mysqli_stmt_bind_param($stmt, "sss", $param_username, $param_email, $param_id);
+      
+      // Set parameters
+      $param_username = $_SESSION['username'];
+      $param_email = $_SESSION['email'];
+      $param_id = $_SESSION['id'];
+
+
+      // Attempt to execute the prepared statement
+      if(mysqli_stmt_execute($stmt)){
+          // Store result
+          mysqli_stmt_store_result($stmt);
+          
+          // Check if username exists, if yes then verify password
+          if(mysqli_stmt_num_rows($stmt) == 1){                    
+              // Bind result variables
+              mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email, $domain);
+              if(mysqli_stmt_fetch($stmt)){
+                  if(password_verify($password, $hashed_password)){
+                      
+                      // Store data in updated session variables
+                      $_SESSION["loggedin"] = true;
+                      $_SESSION["id"] = $id;
+                      $_SESSION["email"] = $email;
+                      $_SESSION["username"] = $username;   
+                      $_SESSION["name"] = $name;   
+                      $_SESSION["lastname"] = $lastname;   
+                      $_SESSION["created_at"] = $created_at;  
+                      $_SESSION["status"] = $status;   
+                      $_SESSION['password'] = $password;
+                      $_SESSION['domain'] = $domain;
+                  }
+              }
+          }
+      }
+  }
+  
+  // Close statement
+  mysqli_stmt_close($stmt);
+
+// Close connection
+mysqli_close($link);
+
+
+}
+
+  ?>
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery.toast.js"></script>
+  <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
+  <script src="https://apis.google.com/js/platform.js" async defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="shortcut icon" href="ftco-32x32.png">
+    <meta name="title" content="Panic Study - Your online portal for efficient studying! ">
+    <meta name="description" content="Sometimes studying last minute is mandatory. Efficient studying is available here when you need it!">
+    <meta name="keywords" content="Study, sparknotes, gradesaver, scene, scene one, scene two, homework help, homework, online study">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="language" content="English">
+    <meta name="author" content="CMD Book">
+    <meta name="memes" content="yeet">
+
+    <script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+    <!-- favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="images/site.webmanifest">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+    <!-- Redirect if mobile -->
+
+
+
+    <script type="text/javascript" src="js/redirection-mobile.js"></script><script type="text/javascript">// <![CDATA[
+    SA.redirection_mobile ({
+    mobile_url : "panicstudy.com/mobile",
+    });
+    
+    </script>
+
+    <script type="text/javascript">
+    if ((navigator.userAgent.match(/iPhone/i)) || (navigator.userAgent.match(/iPod/i))) {
+    document.location("mobile.php");
+    }
+
+    if (screen.width <= 699) {
+    document.location = "mobile.php";
+    }
+    </script>
+
+
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-165859904-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-165859904-1');
+    </script>
+
+
+    
+    <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
+
+    
+    <link rel="stylesheet" href="css/custom-bs.css">
+    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="fonts/icomoon/style.css">
+    <link rel="stylesheet" href="fonts/line-icons/style.css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/jquery.toast.css">
+    <link rel="stylesheet" href="css/animate.min.css">
+
+    <!-- Navbar jQuery Workaround -->
+    <style>
+    button.linkcss { background:none;border:none; }
+
+    hr.style18 { 
+    height: 30px; 
+    border-style: solid; 
+    border-color: #b3b3b3; 
+    border-width: 1px 0 0 0; 
+    border-radius: 20px; 
+    } 
+    hr.style18:before { 
+      display: block; 
+      content: ""; 
+      height: 30px; 
+      margin-top: -31px; 
+      border-style: solid; 
+      border-color: #b3b3b3; 
+      border-width: 0 0 1px 0; 
+      border-radius: 20px; 
+    }
+    @import url('https://fonts.googleapis.com/css?family=Pacifico|Roboto:300');
+
+    .material-icons {
+      font-family: 'Material Icons';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 32px;  /* Preferred icon size */
+      display: inline-block;
+      color:#fff;
+      line-height: 1;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+
+      /* Support for all WebKit browsers. */
+      -webkit-font-smoothing: antialiased;
+      /* Support for Safari and Chrome. */
+      text-rendering: optimizeLegibility;
+
+      /* Support for Firefox. */
+      -moz-osx-font-smoothing: grayscale;
+
+      /* Support for IE. */
+      font-feature-settings: 'liga';
+    }
+    #snackbar {
+    visibility: hidden;
+    min-width: 250px;
+    margin-left: -125px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 2px;
+    padding: 16px;
+    position: fixed;
+    z-index: 5;
+    left: 50%;
+    bottom: 30px;
+    font-size: 17px;
+    border-radius: 15px;
+    opacity: 0.85;
+  }
+
+  #snackbar.show {
+    visibility: visible;
+    -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+  }
+
+  @-webkit-keyframes fadein {
+    from {bottom: 0; opacity: 0;} 
+    to {bottom: 30px; opacity: 1;}
+  }
+
+  @keyframes fadein {
+    from {bottom: 0; opacity: 0;}
+    to {bottom: 30px; opacity: 1;}
+  }
+
+  @-webkit-keyframes fadeout {
+    from {bottom: 30px; opacity: 1;} 
+    to {bottom: 0; opacity: 0;}
+  }
+
+  @keyframes fadeout {
+    from {bottom: 30px; opacity: 1;}
+    to {bottom: 0; opacity: 0;}
+  }
+
+  .dropbtn {
+  background-color: #4CAF50;
+  color: white;
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: #f9f9f9;
+  min-width: 130px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {background-color: #f1f1f1;}
+.dropdown:hover .dropdown-content {display: block;}
+.dropdown:hover .dropbtn {background-color: #3e8e41;}
+    </style>
+    
+    <!-- MAIN CSS -->
+  <link rel="stylesheet" href="css/style.css">    
+
+
+
+  <!-- SNACK BARS -->
+
+  </head>
+  <body id="top">
+
+  <div id="overlayer"></div>
+  <div class="loader">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+    
+<!-- Toast Bars -->
+
+
+<?php if($_SESSION['toast_sign_up']==true) { 
+$_SESSION['toast_sign_up']=False;
+?>
+<script>
+$.toast({
+    text: "Thanks for registering!", // Text that is to be shown in the toast
+    heading: 'Success', // Optional heading to be shown on the toast
+    icon: 'success', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+
+$.toast({
+    heading: 'Information',
+    text: 'Please click the link sent to your email, <?php echo htmlspecialchars($_SESSION['email']) ?>, to verify your account.',
+    icon: 'info',
+    showHideTransition: 'fade', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+})
+</script>
+<?php } ?>
+
+
+<?php if($_SESSION['verified']=="justdid") { 
+$_SESSION['verified']="null";
+?>
+<script>
+$.toast({
+    text: "Thanks for verifying.", // Text that is to be shown in the toast
+    heading: 'Success', // Optional heading to be shown on the toast
+    icon: 'success', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+
+<?php if($_SESSION['verified']=="alreadydid") { 
+$_SESSION['verified']="null";
+?>
+<script>
+$.toast({
+    text: "Sorry! It seems as though you have already verified your e-mail address.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+
+<?php if($_SESSION['ver_err']=="invalid hash") { 
+$_SESSION['verified']="null";
+?>
+<script>
+$.toast({
+    text: "Sorry! The verification link did not work.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<div class="site-wrap">
+    <div class="site-mobile-menu site-navbar-target">
+      <div class="site-mobile-menu-header">
+        <div class="site-mobile-menu-close mt-3">
+          <span class="icon-close2 js-menu-toggle"></span>
+        </div>
+      </div>
+      <div class="site-mobile-menu-body"></div>
+    </div> <!-- .site-mobile-menu -->
+
+
+
+
+    
+
+    <!-- Header -->
+    <header class="site-navbar mt-3">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+        <div class="site-logo col-6"><a href="/index.php">Panic Study <span style='color: orange;'> !</a></span></div>
+          <nav class="mx-auto site-navigation">
+            <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
+            <?php if($_SESSION['page']=='main') { ?><li><a href="index"  class='nav-link active'> <!--button class="linkcss link1">Home</button-->Home</a></li><?php } else { ?><li><a href="index" class="nav-link"> Home</a> <?php } ?>
+            <?php if($_SESSION['page']=='about') { ?><li><a href="about" class="active">About</a></li><?php } else { ?><li><a href="about"> About</a> <?php } ?>
+              <li class="has-children">
+                <?php if($_SESSION['page']=='schedule') { ?><a href="job-listings" class='active'>Subjects</a><?php } else { ?><a href="job-listings">Subjects</a> <?php } ?>
+                <ul class="dropdown">
+                  <li><a href="job-single">English</a></li>
+                  <li><a href="post-job">Math</a></li>
+                  <li><a href="job-single">Memes</a></li>
+                  <li><a href="post-job">Physuics</a></li>
+                  <li><a href="job-single">History</a></li>
+                  <li><a href="post-job">Programming</a></li>
+                </ul>
+              </li>
+              <li class="has-children">
+              <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
+              <ul class="dropdown">
+                  <li><a href="login">Login/Signup</a></li>
+                  <li><a href="portal">Portal</a></li>
+                </ul>
+              </li>
+              <li><a href="blog.php">Blog</a></li>
+              <li><a href="contact.php">Contact</a></li>
+              <?php if($_SESSION['loggedin']==true) { ?>
+              <div style='position: relative; right: 20px;'>
+                <li class="d-lg-none"><a href="post-job"><span class="mr-2">+</span> Visit Portal</a></li>
+              </div>
+              <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
+              <?php } else { ?>
+              <li class="d-lg-none"><a href="post-job.php"><span class="mr-2">+</span> Visit Portal</a></li>
+              <li class="d-lg-none"><a href="login">Log In</a></li>
+              <?php } ?>
+            </ul>
+          </nav>
+
+          <div class="right-cta-menu text-right d-flex aligin-items-center col-6">
+            <div class="ml-auto">
+
+            <?php if($_SESSION['loggedin']==true) { ?>
+              <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
+              <a href="portal" style='visibility: hidden;'> .</a>
+            <div class="dropdown" style="float:right;">    
+            <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
+            <div class="dropdown-content">
+              <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
+              <a href="#">Link 1</a>
+              <a href="#">Link 2</a>
+              <a href="#">Link 3</a>
+              <a href="#"><center><button type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; width: 0.5em;">Log Out</button></center></a>
+            </div>  
+          </div>
+              <?php } else { ?>
+              <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
+              <a href="login" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
+            <?php } ?>
+            </div>
+            <a href="#" class="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"><span class="icon-menu h3 m-0 p-0 mt-2"></span></a>
+          </div>
+
+        </div>
+      </div>
+
+
+
+
+      <!--div class="dropdown" style="float:right;">
+  <button class="dropbtn">Right</button>
+  <div class="dropdown-content">
+    <a href="#">Link 1</a>
+    <a href="#">Link 2</a>
+    <a href="#">Link 3</a>
+  </div>
+</div-->
+
+
+
+
+
+      <script>
+      $(".link1").click(function(){
+
+      window.location.href = "http://panicstudy.com/index";
+
+      });
+      </script>
+
+    </header>
