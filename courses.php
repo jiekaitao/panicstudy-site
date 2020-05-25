@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="css/owl.carousel.min.css">
     <link rel="stylesheet" href="css/animate.min.css">
     <link rel="stylesheet" href="css/quill.snow.css">
-    // bruh
+    
 
     <!-- MAIN CSS -->
     <link rel="stylesheet" href="css/style.css">    
