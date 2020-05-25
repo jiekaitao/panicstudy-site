@@ -122,16 +122,16 @@
         },
         {
             "name": "sendgrid/sendgrid",
-            "version": "7.5.0",
+            "version": "7.5.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sendgrid/sendgrid-php.git",
-                "reference": "efdd358557f7b51c339dbca049e46e8855cdb9ca"
+                "reference": "b53f8a0caf89d95051c692d161c2c9c952bf328f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sendgrid/sendgrid-php/zipball/efdd358557f7b51c339dbca049e46e8855cdb9ca",
-                "reference": "efdd358557f7b51c339dbca049e46e8855cdb9ca",
+                "url": "https://api.github.com/repos/sendgrid/sendgrid-php/zipball/b53f8a0caf89d95051c692d161c2c9c952bf328f",
+                "reference": "b53f8a0caf89d95051c692d161c2c9c952bf328f",
                 "shasum": ""
             },
             "require": {
@@ -176,7 +176,7 @@
                 "sendgrid",
                 "twilio sendgrid"
             ],
-            "time": "2020-04-29T20:22:56+00:00"
+            "time": "2020-05-13T20:22:54+00:00"
         }
     ],
     "packages-dev": [],
