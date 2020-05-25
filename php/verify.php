@@ -18,9 +18,6 @@ if (isset($_GET['verhash'])) {
     $hash       = str_replace(' ', '', $hashspaced);
     
     echo $hash;
-    echo '\n';
-    echo 'Sorry! Invalid hash. Please contact us at support@panicstudy.com';
-    
     
     // Prepare a select statement
     $sql = "SELECT status, id FROM users WHERE verhash = ?";
@@ -77,6 +74,11 @@ if (isset($_GET['verhash'])) {
             echo $userid;
             // Close statement
             mysqli_stmt_close($stmt);
+            
+        } else {
+
+            $_SESSION['ver_err'] = "invalid hash";
+            header("Location: https://panicstudy.com");
             
         }
         // Close connection
