@@ -16,7 +16,7 @@ if(isset($_POST['submit']))
     $password = $_POST['key'];
     $_SESSION['webpass']=$password;
     header("Location: index.php");
-}
+}#bruh
 ?>
 <html>
 <script src="js/jquery.min.js"></script>
