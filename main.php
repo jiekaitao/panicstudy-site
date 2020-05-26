@@ -267,8 +267,8 @@ window.onload = function() {
             <a href="job-single.html"></a>
             <div class="job-listing-logo">
 
-                <?php
-                include_once("config.php");
+            <?php
+              require_once "config.php";
 
                 $query = "SELECT club_id, club_name, associations, club_school FROM clubs WHERE club_id = ?"; 
                 $stmt = mysqli_prepare($link, $sql);
