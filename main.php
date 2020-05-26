@@ -222,7 +222,7 @@ window.onload = function() {
         <div class="row mb-5 justify-content-center">
           <div class="col-md-7 text-center">
             <?php
-
+            include_once("config.php");
 
             $query = "SELECT club_id, club_name, associations FROM clubs"; 
               
@@ -268,7 +268,6 @@ window.onload = function() {
             <div class="job-listing-logo">
 
             <?php
-            include_once("config.php");
 
                 $sql = "SELECT club_id, club_name, associations, club_school FROM clubs WHERE club_id = ?"; 
                 $stmt = mysqli_prepare($link, $sql);
