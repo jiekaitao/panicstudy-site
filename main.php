@@ -270,7 +270,7 @@ window.onload = function() {
             <?php
               require_once "config.php";
 
-                $query = "SELECT club_id, club_name, associations, club_school FROM clubs WHERE club_id = ?"; 
+                $sql = "SELECT club_id, club_name, associations, club_school FROM clubs WHERE club_id = ?"; 
                 $stmt = mysqli_prepare($link, $sql);
                 mysqli_stmt_bind_param($stmt, "i", $param_id);
                 $param_id = $club_ascending_id;
@@ -287,7 +287,7 @@ window.onload = function() {
 
                 // Close connection
                 mysqli_close($link);
-                ?>
+            ?>
                 
               <img src="images/job_logo_1.jpg" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid">
             </div>
