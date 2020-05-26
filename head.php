@@ -14,7 +14,7 @@
 
 
   if($_SESSION['webpass']!=getenv('DEV_PASS')) {
-    header("Location: locked.php");
+    //header("Location: locked.php");
   }
 
   if($_SESSION['loggedin']==true) {
