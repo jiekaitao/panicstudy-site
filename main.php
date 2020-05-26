@@ -275,6 +275,12 @@ window.onload = function() {
                 mysqli_stmt_bind_param($stmt, "i", $param_id);
                 $param_id = $club_ascending_id;
 
+                
+                if($stmt == false) {
+                  die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
+              }
+
+              
                 mysqli_stmt_execute($stmt);
                 mysqli_stmt_store_result($stmt);
                 mysqli_stmt_bind_result($stmt, $club_id_temp, $club_name_temp, $associations_temp, $club_school_temp);
