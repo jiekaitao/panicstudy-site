@@ -245,7 +245,7 @@ window.onload = function() {
             // Close connection
             mysqli_close($link);
             ?>
-            <h2 class="section-title mb-2"><?php echo htmlspecialchars($row_cnt) ?> Study Clubs!</h2>
+            <h2 class="section-title mb-2">There are currently <?php echo htmlspecialchars($row_cnt) ?> connected study clubs</h2>
           </div>
         </div>
         
@@ -272,15 +272,14 @@ window.onload = function() {
 
                 $sql = "SELECT club_id, club_name, associations, club_school FROM clubs WHERE club_id = ?"; 
                 $stmt = mysqli_prepare($link, $sql);
+
+                  if($stmt == false) {
+                    die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
+                  }
                 mysqli_stmt_bind_param($stmt, "i", $param_id);
                 $param_id = $club_ascending_id;
 
-                
-                if($stmt == false) {
-                  die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
-              }
 
-              
                 mysqli_stmt_execute($stmt);
                 mysqli_stmt_store_result($stmt);
                 mysqli_stmt_bind_result($stmt, $club_id_temp, $club_name_temp, $associations_temp, $club_school_temp);
