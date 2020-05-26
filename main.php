@@ -270,7 +270,7 @@ window.onload = function() {
             <?php
               require_once "config.php";
 
-                $sql = "SELECT club_id, club_name, associations, club_school FROM clubs WHERE club_id = ?"; 
+                $sql = "SELECT club_id, club_name, associations, club_school FROM clubs WHERE club_id = 1"; 
                 $stmt = mysqli_prepare($link, $sql);
 
                   if($stmt == false) {
