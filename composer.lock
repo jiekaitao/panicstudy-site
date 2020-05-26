@@ -4,70 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "97b4800760831bd3e851017f373b55e3",
+    "content-hash": "a86bdcde4b55f26d1413bab852568f29",
     "packages": [
-        {
-            "name": "mattketmo/email-checker",
-            "version": "v1.5.5",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/MattKetmo/EmailChecker.git",
-                "reference": "3b1afb8a1d439eefed687fecf3340967cdb7c106"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/MattKetmo/EmailChecker/zipball/3b1afb8a1d439eefed687fecf3340967cdb7c106",
-                "reference": "3b1afb8a1d439eefed687fecf3340967cdb7c106",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^5.4 || ^7.0"
-            },
-            "require-dev": {
-                "fabpot/php-cs-fixer": "^1.9",
-                "knplabs/gaufrette": "^0.1",
-                "phpunit/phpunit": "^4.8",
-                "symfony/validator": "^2.1"
-            },
-            "suggest": {
-                "knplabs/gaufrette": "Use filesystem abstraction layer to read data",
-                "symfony/validator": "Add validation constraints"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "EmailChecker\\Laravel\\EmailCheckerServiceProvider"
-                    ],
-                    "aliases": {
-                        "EmailChecker": "EmailChecker\\Laravel\\EmailCheckerFacade"
-                    }
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "EmailChecker\\": "src/EmailChecker"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Matthieu Moquet",
-                    "email": "matthieu@moquet.net"
-                }
-            ],
-            "description": "Throwaway email detection library",
-            "keywords": [
-                "check",
-                "disposable",
-                "email",
-                "throwaway"
-            ],
-            "time": "2018-08-29T06:39:00+00:00"
-        },
         {
             "name": "sendgrid/php-http-client",
             "version": "3.10.6",
@@ -122,16 +60,16 @@
         },
         {
             "name": "sendgrid/sendgrid",
-            "version": "7.5.0",
+            "version": "7.5.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sendgrid/sendgrid-php.git",
-                "reference": "efdd358557f7b51c339dbca049e46e8855cdb9ca"
+                "reference": "b53f8a0caf89d95051c692d161c2c9c952bf328f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sendgrid/sendgrid-php/zipball/efdd358557f7b51c339dbca049e46e8855cdb9ca",
-                "reference": "efdd358557f7b51c339dbca049e46e8855cdb9ca",
+                "url": "https://api.github.com/repos/sendgrid/sendgrid-php/zipball/b53f8a0caf89d95051c692d161c2c9c952bf328f",
+                "reference": "b53f8a0caf89d95051c692d161c2c9c952bf328f",
                 "shasum": ""
             },
             "require": {
@@ -176,7 +114,7 @@
                 "sendgrid",
                 "twilio sendgrid"
             ],
-            "time": "2020-04-29T20:22:56+00:00"
+            "time": "2020-05-13T20:22:54+00:00"
         }
     ],
     "packages-dev": [],
