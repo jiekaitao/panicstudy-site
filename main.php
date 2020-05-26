@@ -242,8 +242,7 @@ window.onload = function() {
                 mysqli_free_result($result); 
             } 
 
-            // Close connection
-            mysqli_close($link);
+
             ?>
             <h2 class="section-title mb-2">There are currently <?php echo htmlspecialchars($row_cnt) ?> connected study clubs</h2>
           </div>
