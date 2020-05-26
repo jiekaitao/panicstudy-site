@@ -302,7 +302,7 @@ window.onload = function() {
                 <span class="icon-room"></span> <?php echo htmlspecialchars($club_school); ?>
               </div>
               <div class="job-listing-meta">
-                <span class="badge badge-success">VERIFIED ✓ <span style='font-size: 3px;'>( ID: <?php echo htmlspecialchars($club_id) ?> )</span></span>
+                <span class="badge badge-success">VERIFIED ✓ <span style='font-size: 3px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span>
               </div>
             </div>
             
@@ -315,7 +315,7 @@ window.onload = function() {
 
 
 
-          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
+          <!--li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.html"></a>
             <div class="job-listing-logo">
               <img src="images/job_logo_1.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
@@ -452,7 +452,7 @@ window.onload = function() {
                 <span class="badge badge-success">Full Time</span>
               </div>
             </div>
-          </li>
+          </li-->
 
           
 
