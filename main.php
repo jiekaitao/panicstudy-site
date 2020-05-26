@@ -284,7 +284,6 @@ window.onload = function() {
                         $club_name = $club_name_temp;
                         $associations = $associations_temp;
                         $club_school = $club_school_temp;
-                }
 
                 // Close connection
                 mysqli_close($link);
@@ -310,6 +309,7 @@ window.onload = function() {
 
           
           <?php 
+            }
           }
           ?>  
 
