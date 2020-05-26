@@ -1,2 +1,1 @@
-web: python test.py
-web: python recieve.py
+"web: python test.py" 

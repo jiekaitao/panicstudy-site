@@ -344,73 +344,10 @@ $.toast({
 <?php } ?>
 
 
-<?php if($_SESSION['verified']=="justdid") { 
-$_SESSION['verified']="null";
-?>
-<script>
-$.toast({
-    text: "Thanks for verifying.", // Text that is to be shown in the toast
-    heading: 'Success', // Optional heading to be shown on the toast
-    icon: 'success', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?>
 
 
-<?php if($_SESSION['verified']=="alreadydid") { 
-$_SESSION['verified']="null";
-?>
-<script>
-$.toast({
-    text: "Sorry! It seems as though you have already verified your e-mail address.", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?>
 
 
-<?php if($_SESSION['ver_err']=="invalid hash") { 
-$_SESSION['verified']="null";
-?>
-<script>
-$.toast({
-    text: "Sorry! The verification link did not work.", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?>
 
 <div class="site-wrap">
     <div class="site-mobile-menu site-navbar-target">
@@ -481,7 +418,7 @@ $.toast({
               <a href="#">Link 1</a>
               <a href="#">Link 2</a>
               <a href="#">Link 3</a>
-              <a href="#"><center><button type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 15px;">Log Out</button></center></a>
+              <a href="./php/logout">Sign out <i class="fa fa-sign-out" style="font-size:48px;color:red; max-width: 0.4em;"></i></a>
             </div>  
           </div>
               <?php } else { ?>

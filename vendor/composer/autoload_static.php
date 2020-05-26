@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit3b95646655b56f4e3507b7ba4817884d
+class ComposerStaticInite47d8da9c22c8a0bca71eb3335ac0328
 {
     public static $files = array (
         'fe81f4db7ca976f7e113f097866cf957' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/BaseInterface.php',
@@ -19,6 +19,10 @@ class ComposerStaticInit3b95646655b56f4e3507b7ba4817884d
             'SendGrid\\Mail\\' => 14,
             'SendGrid\\Contacts\\' => 18,
             'SendGrid\\' => 9,
+        ),
+        'E' => 
+        array (
+            'EmailChecker\\' => 13,
         ),
     );
 
@@ -39,13 +43,17 @@ class ComposerStaticInit3b95646655b56f4e3507b7ba4817884d
         array (
             0 => __DIR__ . '/..' . '/sendgrid/php-http-client/lib',
         ),
+        'EmailChecker\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/mattketmo/email-checker/src/EmailChecker',
+        ),
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit3b95646655b56f4e3507b7ba4817884d::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit3b95646655b56f4e3507b7ba4817884d::$prefixDirsPsr4;
+            $loader->prefixLengthsPsr4 = ComposerStaticInite47d8da9c22c8a0bca71eb3335ac0328::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInite47d8da9c22c8a0bca71eb3335ac0328::$prefixDirsPsr4;
 
         }, null, ClassLoader::class);
     }
