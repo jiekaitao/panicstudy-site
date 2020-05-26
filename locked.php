@@ -21,7 +21,7 @@ if(isset($_POST['submit']))
 <html>
 <script src="js/jquery.min.js"></script>
 <script src="js/jquery.toast.js"></script>
-  <title>Panic Study &mdash; Restricted Access</title>
+  <title>Panic Study &mdash; Online Study Clubs & Community Powered Tutors</title>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
