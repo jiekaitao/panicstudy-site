@@ -290,7 +290,7 @@ window.onload = function() {
                 mysqli_close($link);
             ?>
                 
-              <img src="images/job_logo_1.jpg" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid">
+              <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid">
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
@@ -460,7 +460,7 @@ window.onload = function() {
           
         </ul>
 
-        <div class="row pagination-wrap">
+        <!--div class="row pagination-wrap">
           <div class="col-md-6 text-center text-md-left mb-4 mb-md-0">
             <span>Showing 1-7 Of 43,167 Jobs</span>
           </div>
@@ -478,7 +478,7 @@ window.onload = function() {
           </div>
         </div>
 
-      </div>
+      </div-->
     </section>
 
     <section class="py-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
