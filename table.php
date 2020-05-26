@@ -10,6 +10,9 @@
                 $sql = "SELECT club_id, club_name, associations, club_school FROM clubs WHERE club_id = ?"; 
                 $stmt = mysqli_prepare($link, $sql);
 
+                  if($stmt == false) {
+                    die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
+                  }
                 mysqli_stmt_bind_param($stmt, "i", $param_id);
                 $param_id = $club_ascending_id;
 
