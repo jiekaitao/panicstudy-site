@@ -221,7 +221,31 @@ window.onload = function() {
 
         <div class="row mb-5 justify-content-center">
           <div class="col-md-7 text-center">
-            <h2 class="section-title mb-2">43,167 Job Listed</h2>
+            <?php
+            include_once("config.php");
+
+            $query = "SELECT club_id, club_name, associations FROM clubs"; 
+              
+            // Execute the query and store the result set 
+            $result = mysqli_query($link, $query); 
+              
+            if ($result) 
+            { 
+                // it return number of rows in the table. 
+                $row_cnt = mysqli_num_rows($result); 
+                
+                  if ($row_cnt) 
+                      { 
+                        //printf("Number of rows in the table : " . $row_cnt); 
+                      } 
+                // close the result. 
+                mysqli_free_result($result); 
+            } 
+
+            // Close connection
+            mysqli_close($link);
+            ?>
+            <h2 class="section-title mb-2"><?php echo htmlspecialchars($row_cnt) ?></h2>
           </div>
         </div>
         
