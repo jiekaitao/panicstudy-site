@@ -290,7 +290,7 @@ window.onload = function() {
                 mysqli_close($link);
             ?>
                 
-              <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid" style='width: 0.69em'>
+              <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid">
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
