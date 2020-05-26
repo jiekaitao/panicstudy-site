@@ -302,7 +302,7 @@ window.onload = function() {
                 <span class="icon-room"></span> <?php echo htmlspecialchars($club_school); ?>
               </div>
               <div class="job-listing-meta">
-                <span class="badge badge-success">VERIFIED ✓ <span style='font-size: 3px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span>
+                <span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span>
               </div>
             </div>
             
