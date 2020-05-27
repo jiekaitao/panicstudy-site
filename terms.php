@@ -28,7 +28,7 @@ include('head.php');
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0">
             <a data-fancybox data-ratio="2" href="#" class="block__96788">
-              <span class="play-icon"><span class="icon-play"></span></span>
+              <!--span class="play-icon"><span class="icon-play"></span></span-->
               <img src="images/Normal.png" alt="Image" class="img-fluid img-shadow">
             </a>
           </div>
