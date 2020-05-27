@@ -52,6 +52,7 @@ $.toast({
       <ul class="list-unstyled">
         <li><a href="about">About Us</a></li>
         <li><a href="team">Team</a></li>
+        <li><a href="terms">Terms</a></li>
         <li><a href="https://cmdbook.com">CMD Book</a></li>
       </ul>
     </div>
