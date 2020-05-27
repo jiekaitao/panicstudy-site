@@ -74,15 +74,13 @@ include('head.php');
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
-            <a data-fancybox data-ratio="2" href="https://vimeo.com/317571768" class="block__96788">
-              <span class="play-icon"><span class="icon-play"></span></span>
-              <img src="images/sq_img_8.jpg" alt="Image" class="img-fluid img-shadow">
+              <img src="images/shutterstock_688093252.png" alt="Image" class="img-fluid img-shadow">
             </a>
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Our Goal</h2>
             <p class="lead">Founded during the peak of the Coronavirus (COVID-19) pandemic, our intentions are to create a community-supported platform to connect and empower students who have fallen behind achedemically due to the impacts created by the Coronavirus.</p>
-            <p>To be fair, there is not much you need to know about us. We are a small group of fortunate highschool students in the Miami area that coalesced under this concept. </p>
+            <p>To be fair, there is not much you need to know about us. We are a small group of highschool students in the Miami area that coalesced under this concept. </p>
           </div>
         </div>
       </div>
