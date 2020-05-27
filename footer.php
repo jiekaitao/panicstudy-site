@@ -50,7 +50,7 @@ $.toast({
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Company</h3>
       <ul class="list-unstyled">
-        <li><a href="about.php">About Us</a></li>
+        <li><a href="about">About Us</a></li>
         <li><a href="#">Career</a></li>
         <li><a href="https://cmdbook.com">CMD Book</a></li>
       </ul>
@@ -58,13 +58,17 @@ $.toast({
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Support</h3>
       <ul class="list-unstyled">
-        <li><a href="./contact.php">Support</a></li>
-        <li><a href="./privacy.php">Privacy</a></li>
-        <li><a href="./terms.php">Terms of Service</a></li>
+        <li><a href="./contact">Support</a></li>
+        <li><a href="./privacy">Privacy</a></li>
+        <li><a href="./terms">Terms of Service</a></li>
       </ul>
     </div>
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Contact Us</h3>
+      <br>
+      <a href="about">Team</a><br><br>
+      <p>support@panicstudy.com</p><br>
+      <br>
       <div class="footer-social">
         <a href="#"><span class="icon-facebook"></span></a>
         <a href="#"><span class="icon-twitter"></span></a>
