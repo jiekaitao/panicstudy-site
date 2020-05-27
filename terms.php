@@ -40,7 +40,7 @@ include('head.php');
         </div>
       </div>
     </section>
-
+<hr>
     <section class="site-section pt-0">
       <div class="container" style='position: relative; margin-left: 9px;'>
         <br>
