@@ -61,12 +61,7 @@ include('head.php');
 <p>By signing up and using any chat or forums services on Panic Study, you assume full responsibility</p>
 <p>and full liability in the event that a misdemeanor is taken in offense by your school’s administrators.</p>
 <br>
-<h1>Treasury Purchases</h1>
 <h2>Assuming Responsibilities</h2>
-<p>Purchases from the treasury using the only form of 'currency' are to be delivered through mail. CMD Book</p>
-<p>and its respective candidates are not responsible for any of the damages caused by these third-party<br>
-vendors. Upon purchase, please allow up to two days business days for your purchase to go through.<br>
-If anything goes wrong please contact me at support@bell.ninja or through the <a href='https://bell.ninja/contact'>contact form.</a></p>
 <br>
 <h1>Advertising</h1>
 <h2>CMD Book's Endeavors</h2>
