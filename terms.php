@@ -61,8 +61,6 @@ include('head.php');
 <p>By signing up and using any chat or forums services on Panic Study, you assume full responsibility</p>
 <p>and full liability in the event that a misdemeanor is taken in offense by your school’s administrators.</p>
 <br>
-<h2>Assuming Responsibilities</h2>
-<br>
 <h1>Advertising</h1>
 <h2>CMD Book's Endeavors</h2>
 <p>As of 5/27/2020, this website costs $7 a month to run. In order to alleviate the costs of running this web app,
