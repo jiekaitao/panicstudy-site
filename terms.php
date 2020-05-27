@@ -63,8 +63,8 @@ include('head.php');
 <br>
 <h1>Advertising</h1>
 <h2>CMD Book's Endeavors</h2>
-<p>As of 5/27/2020, this website costs $7 a month to run. In order to alleviate the costs of running this web app,
-CMD Book installed ads. If we supersede this goal of $7, any remaining funds go to a targeted charitable organization.  As of 5/26/2020 the targeted fundraiser is the CDC<br>
+<p>As of 5/27/2020, this website costs $15 a month to run. In order to alleviate the costs of running this web app,
+CMD Book installed ads. If we supersede this goal of $15, any remaining funds go to a targeted charitable organization.  As of 5/26/2020 the targeted fundraiser is the CDC<br>
   foundation. More information can be found <a href="https://panicstudy.com/fundraiser">here.</a><br><br>
 <h2>Ranks</h2>
 <p>For the purposes of these Terms and Conditions:</p>
