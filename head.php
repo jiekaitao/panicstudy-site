@@ -90,7 +90,7 @@ mysqli_close($link);
 
 }
 
-  ?>
+?>
 <script src="js/jquery.min.js"></script>
 <script src="js/jquery.toast.js"></script>
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
