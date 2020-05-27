@@ -452,6 +452,7 @@ $.toast({
               <ul class="dropdown">
                   <li><a href="login">Login/Signup</a></li>
                   <li><a href="portal">Portal</a></li>
+                  <li><a href="terms">Terms</a></li>
                 </ul>
               </li>
               <li><a href="blog.php">Blog</a></li>
