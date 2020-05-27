@@ -55,7 +55,7 @@ if(1==1) {
 <hr class="style18">
 <?php } ?>
 <br>
-<p style='position: relative; margin-top: -25px;'>It's time for <a href='about.php'><u>online study clubs.</u></q></a></p>
+<p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></q></a></p>
 
 <script>
 
@@ -581,7 +581,7 @@ window.onload = function() {
         <div class="row">
           <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
             <h2 class="text-white">Form Your Study Club</h2>
-            <p class="mb-5 lead text-white">Gather your schoolmates to form an online study club together.</p>
+            <p class="mb-5 lead text-white">Automatically gather your schoolmates to form an online study club together.</p>
             <p class="mb-0">
               <a href="#" class="btn btn-dark btn-md px-4 border-width-2"><span class="icon-apple mr-3"></span>App Store</a>
               <a href="#" class="btn btn-dark btn-md px-4 border-width-2"><span class="icon-android mr-3"></span>Play Store</a>
