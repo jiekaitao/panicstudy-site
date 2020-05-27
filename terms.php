@@ -33,9 +33,9 @@ include('head.php');
             </a>
           </div>
           <div class="col-lg-5 ml-auto">
-            <h2 class="section-title mb-3">JobBoard For Freelancers, Web Developers</h2>
-            <p class="lead">Eveniet voluptatibus voluptates suscipit minima, cum voluptatum ut dolor, sed facere corporis qui, ea quisquam quis odit minus nulla vitae. Sit, voluptatem.</p>
-            <p>Ipsum harum assumenda in eum vel eveniet numquam, cumque vero vitae enim cupiditate deserunt eligendi officia modi consectetur. Expedita tempora quos nobis earum hic ex asperiores quisquam optio nostrum sit!</p>
+            <h2 class="section-title mb-3">Panic Study Respects You and Your Privacy.</h2>
+            <p class="lead">We take extensive measures to protect your data and information. We promise to never sell any of your data and we acknowledge that your business is our privilege, not our right.</p>
+            <p>All sensitive data is hashed using random character-infused salt (0d5) before being hashed through PBKDF2 with 100k iterations.</p>
           </div>
         </div>
       </div>
