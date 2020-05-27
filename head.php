@@ -478,10 +478,16 @@ $.toast({
             <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
             <div class="dropdown-content">
               <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
-              <a href="#">Link 1</a>
-              <a href="#">Link 2</a>
-              <a href="#">Link 3</a>
-              <a href="#"><center><button type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 15px;">Log Out</button></center></a>
+              <a href="https://panicstudy.com/d/account"><span><b>Manage Account</b></span></a>
+              <a href="https://panicstudy.com/d/clubs">Study Club</a>
+              <a href="#"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 25px;">Log Out</button></center></a>
+
+                <script type="text/javascript">
+                    document.getElementById("aightimaheadout").onclick = function () {
+                        location.href = "https://panicstudy.com/php/logout";
+                    };
+                </script>
+
             </div>  
           </div>
               <?php } else { ?>

@@ -55,7 +55,7 @@ if(1==1) {
 <hr class="style18">
 <?php } ?>
 <br>
-<p style='position: relative; margin-top: -25px;'>It's time for <a href='about.php'><u>online study club.</u></q></a></p>
+<p style='position: relative; margin-top: -25px;'>It's time for <a href='about.php'><u>online study clubs.</u></q></a></p>
 
 <script>
 
