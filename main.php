@@ -588,7 +588,7 @@ window.onload = function() {
             </p>
           </div>
           <div class="col-md-6 ml-auto align-self-end">
-            <img src="images/online-study.png" alt="online-study.png" class="img-fluid">
+            <img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -25px;">
           </div>
         </div>
       </div>
