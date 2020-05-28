@@ -82,7 +82,7 @@ include('head.php');
               </div>
               <div class="form-group">
                 <label for="message"></label>
-                <input type="text" class="form-control" id="message" placeholder="I like your website but the programmers need to make better placeholders" required maxlength ="500">
+                <input type="text" class="form-control" id="message" placeholder="Cool site but the programmers need to make better placeholders" required maxlength ="500">
               </div>
                 </label>
               </div>
