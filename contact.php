@@ -84,10 +84,6 @@ include('head.php');
                 <label for="message"></label>
                 <input type="text" class="form-control" id="message" placeholder="I like your website but the programmer but the programmers need to make better placeholders" required maxlength ="500">
               </div>
-              <div class="form-group">
-                <label for="company-website-tw d-block">Upload Logo</label> <br>
-                <label class="btn btn-primary btn-md btn-file">
-                  Browse File<input type="file" hidden>
                 </label>
               </div>
             </form>
