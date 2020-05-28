@@ -112,7 +112,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             // Set parameters
                             $param_logged = $timestamp;
                             $param_id = $_SESSION["id"];
-
+                            mysqli_stmt_execute($stmt);
 
                             // Redirect user to home
                             $_SESSION['toast_login'] = true;
