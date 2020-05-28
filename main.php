@@ -222,7 +222,6 @@ window.onload = function() {
         <div class="row mb-5 justify-content-center">
           <div class="col-md-7 text-center">
             <?php
-            include_once("config.php");
 
             $query = "SELECT club_id, club_name, associations FROM clubs"; 
               
@@ -285,7 +284,9 @@ window.onload = function() {
                         $club_name = $club_name_temp;
                         $associations = $associations_temp;
                         $club_school = $club_school_temp;
-
+                        
+                // close the result. 
+                mysqli_free_result($result); 
                 // Close connection
                 mysqli_close($link);
             ?>
