@@ -29,6 +29,66 @@ require_once "refreshdata.php";
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css?h=b9803a1048f9c013df68af855ba2b8b8">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.0/css/all.css">
+
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="shortcut icon" href="ftco-32x32.png">
+    <meta name="title" content="Panic Study - Manage Account">
+    <meta name="description" content="Sometimes studying last minute is mandatory. Efficient studying is available here when you need it!">
+    <meta name="keywords" content="Study, sparknotes, gradesaver, scene, scene one, scene two, homework help, homework, online study">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="language" content="English">
+    <meta name="author" content="CMD Book">
+    <meta name="memes" content="yeet">
+
+    <script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+    <!-- favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="images/site.webmanifest">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+    <!-- Redirect if mobile -->
+
+
+
+    <script type="text/javascript" src="js/redirection-mobile.js"></script><script type="text/javascript">// <![CDATA[
+    SA.redirection_mobile ({
+    mobile_url : "panicstudy.com/mobile",
+    });
+    
+    </script>
+
+    <script type="text/javascript">
+    if ((navigator.userAgent.match(/iPhone/i)) || (navigator.userAgent.match(/iPod/i))) {
+    document.location("mobile.php");
+    }
+
+    if (screen.width <= 699) {
+    document.location = "https://panicstudy.com/mobile.php";
+    }
+    </script>
+
+
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-165859904-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-165859904-1');
+    </script>
+
+
+    
+    <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
 </head>
 
 <body id="page-top">
@@ -36,7 +96,7 @@ require_once "refreshdata.php";
         <nav class="navbar navbar-dark align-items-start sidebar sidebar-dark accordion bg-gradient-primary p-0">
             <div class="container-fluid d-flex flex-column p-0" style='position: relative; top: -110px;'>
                 <a class="navbar-brand d-flex justify-content-center align-items-center sidebar-brand m-0" href="#">
-                    <div class="sidebar-brand-icon"><a src="https://cmdbook.com"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: 10px; align: center;'></img></a></div>
+                    <div class="sidebar-brand-icon"><a src="https://cmdbook.com"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: 10px; max-width:20%; height: auto;'></img></a></div>
                     <div class="sidebar-brand-text mx-3"><span></span></div>
                 </a>
                 <hr class="sidebar-divider my-0">
