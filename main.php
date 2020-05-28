@@ -586,7 +586,7 @@ window.onload = function() {
             <p class="mb-5 lead text-white">Automatically gather your schoolmates to form an online study club together.</p>
             <p class="mb-0">
   <?php
-
+  if ($_SESSION['loggedin']==true) {
   $sql = "SELECT id FROM users WHERE domain = ?"; 
   $stmt = mysqli_prepare($link, $sql);
 
@@ -603,21 +603,19 @@ window.onload = function() {
         if ($row_cnt >= 3) 
             {
             if ($_SESSION['loggedin']==true) 
-              { ?><a href="#" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt)); ?>/3 Let's Go! &#8594;</a> 
+            { ?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt)); ?>/3 Let's Go! &#8594;</a> <?php } ?>
             <?php } else { 
             if ($_SESSION['loggedin']==true) { ?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars(strval($row_cnt)); ?></html>/3 Learn More &#8594;</a> <?php } else { ?>
-            <?php } 
-      // close the result. 
-      mysqli_free_result($result); 
-  } 
-}
+            <?php }} 
+
+
 
   // close the result. 
   mysqli_free_result($result); 
-  // Close connection
-  mysqli_close($link);
+  }
+}
   ?>
-        <a href="#" class="btn btn-dark btn-md px-4 border-width-2"><a href="#" class="btn btn-dark btn-md px-4 border-width-2">Register ➡️</a><?php } ?>
+       <?php if ($_SESSION['loggedin']!=true) { ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2"><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a><?php } ?>
             </p>
           </div>
           <div class="col-md-6 ml-auto align-self-end">
@@ -626,4 +624,8 @@ window.onload = function() {
         </div>
       </div>
     </section>
+<?php 
+// Close connection
+mysqli_close($link);
+?>
 <?php include('footer.php'); ?>
