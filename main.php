@@ -615,7 +615,7 @@ window.onload = function() {
   }
 }
   ?>
-       <?php if ($_SESSION['loggedin']!=true) { ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2"><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a><?php } ?>
+       <?php if ($_SESSION['loggedin']!=true) { ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a><?php } ?>
             </p>
           </div>
           <div class="col-md-6 ml-auto align-self-end">
