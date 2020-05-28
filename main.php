@@ -587,7 +587,7 @@ window.onload = function() {
             <p class="mb-0">
   <?php
   if ($_SESSION['loggedin']==true) {
-  $sql = "SELECT COUNT(*) FROM users WHERE domain = ?"; 
+  $sql = "SELECT COUNT(id) FROM users WHERE domain = ?"; 
   $stmt = mysqli_prepare($link, $sql);
 
   mysqli_stmt_bind_param($stmt, "s", $param_domain);
