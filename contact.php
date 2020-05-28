@@ -86,7 +86,7 @@ include('head.php');
               </div>
               <br>
              <div class="col-20 col-sm-10 col-md-10 col-lg-8 mb-8 mb-lg-0">
-                  <button type="submit" class="btn btn-primary btn-lg btn-block text-white btn-search">Submit</button>
+                  <button type="submit" class="btn btn-primary btn-lg btn-block text-white btn-search">Send your message</button>
                 </div>
                 </label>
               </div>
