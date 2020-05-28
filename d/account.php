@@ -204,7 +204,6 @@ require_once "refreshdata.php";
                             </div>
                         </div>
                     </div>
-                    </div>
                     <div class="col-md-6 col-xl-3 mb-4">
                         <div class="card shadow border-left-warning py-2">
                             <div class="card-body">
