@@ -199,7 +199,7 @@ require_once "refreshdata.php";
                                         <div class="text-uppercase text-info font-weight-bold text-xs mb-1"><span>Total Hours</span></div>
                                             <div class="text-dark font-weight-bold h5 mb-0 mr-3"><span><?php echo htmlspecialchars($_SESSION["total_hours"]); ?></span></div>
                                     </div>
-                                    <div class="col-auto"><i class="fas fa-project-diagram fa-2x text-gray-300"></i></div>
+                                    <div class="col-auto"><i class="fas fa-business-time fa-2x text-gray-300"></i></div>
                                 </div>
                             </div>
                         </div>
@@ -213,7 +213,7 @@ require_once "refreshdata.php";
                                         <div class="text-uppercase text-warning font-weight-bold text-xs mb-1"><span>Unredeemed Hours</span></div>
                                         <div class="text-dark font-weight-bold h5 mb-0"><span><?php echo htmlspecialchars($_SESSION["unredeemed_hours"]); ?></span></div>
                                     </div>
-                                    <div class="col-auto"><i class="fas fa-record-vinyl fa-2x text-gray-300"></i></div>
+                                    <div class="col-auto"><i class="fas fa-clock fa-2x text-gray-300"></i></div>
                                 </div>
                             </div>
                         </div>
