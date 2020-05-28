@@ -1,97 +1,76 @@
 <?php
-// Initialize the session
-session_start();
 
-// Check if the user is logged in, if not then redirect to index
-if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-    header("location: login.php");
-    exit();
-  }
+session_start(); 
 
- 
-// Include config file
-require_once "config.php";
- 
-// Define variables and initialize with empty values
-$username = $password = "";
-$username_err = $password_err = "";
- 
- 
+if($_SESSION['loggedin']==true) {
+  include_once("config.php");
+    $salt              = getenv('SALT');
+    $salt2             = getenv('SALT1');
+    $salt_for_0        = getenv('SALT2');
+    $salt_for_2        = getenv('SALT3');
+    $salt_for_s        = getenv('SALT4');
+    $salt_for_a        = getenv('SALT5');
+    $salt_for_r        = getenv('SALT6');
+    $salt_for_4        = getenv('SALT7');
+    $salt_for_1        = getenv('SALT8');
+    $end_with_more     = getenv('SALT9');
 
-        $username = $_SESSION["username"];
+    $password_sweet    = $_SESSION["password"];
+    $password_sprinkle = str_replace("0", $salt_for_0, $password_sweet);
+    $password_season   = str_replace("2", $salt_for_2, $password_sprinkle);
+    $password_sandwich = str_replace("s", $salt_for_s, $password_season);
+    $password_anunfort = str_replace("a", $salt_for_a, $password_sandwich);
+    $password_riviera  = str_replace("r", $salt_for_r, $password_anunfort);
+    $password_fourever = str_replace("4", $salt_for_4, $password_riviera);
+    $password_fourone  = str_replace("1", $salt_for_1, $password_fourever);
+    $password          = $salt . $password_fourone . $salt2 . $end_with_more;
+// Prepare a select statement
+$sql = "SELECT id, username, password, name, created_at, status, email, domain FROM users WHERE username = ? OR email = ? OR id = ?";
 
+if($stmt = mysqli_prepare($link, $sql)){
+    // Bind variables to the prepared statement as parameters
+    mysqli_stmt_bind_param($stmt, "sss", $param_username, $param_email, $param_id);
     
+    // Set parameters
+    $param_username = $_SESSION['username'];
+    $param_email = $_SESSION['email'];
+    $param_id = $_SESSION['id'];
 
-        $password = $_SESSION["password"];
 
-    
-    // Validate credentials
-    if(empty($username_err) && empty($password_err)){
-        // Prepare a select statement
-        $sql = "SELECT id, username, password, firstname, lastname, created_at, status, email, donator, reason, resetcount, acceptterms, contributions, coins, period8number, period8classteacher, afterschool, bio, usedcode, senttoreferral, defcode, referrals, referwho, addisabled FROM users WHERE username = ? OR email = ?";
+    // Attempt to execute the prepared statement
+    if(mysqli_stmt_execute($stmt)){
+        // Store result
+        mysqli_stmt_store_result($stmt);
         
-        if($stmt = mysqli_prepare($link, $sql)){
-            // Bind variables to the prepared statement as parameters
-            mysqli_stmt_bind_param($stmt, "ss", $param_username, $param_email);
-            
-            // Set parameters
-            $param_username = $username;
-            $param_email = $username;
-
-            // Attempt to execute the prepared statement
-            if(mysqli_stmt_execute($stmt)){
-                // Store result
-                mysqli_stmt_store_result($stmt);
-                
-                // Check if username exists, if yes then verify password
-                if(mysqli_stmt_num_rows($stmt) == 1){                    
-                    // Bind result variables
-                    mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $firstname, $lastname, $created_at, $status, $email, $donator, $reason, $resetcount, $acceptterms, $contributions, $coins, $period8number, $period8classteacher, $afterschool, $bio, $usedcode, $senttoreferral, $defcode, $referrals, $referwho, $addisabled);
-                    if(mysqli_stmt_fetch($stmt)){
-                        if(password_verify($password, $hashed_password)){
-                            // Password is correct, so start a new session
-                            session_start();
-                            
-                            // Store data in session variables
-                            $_SESSION["loggedin"] = true;
-                            $_SESSION["id"] = $id;
-                            $_SESSION["email"] = $email;
-                            $_SESSION["username"] = $username;   
-                            $_SESSION["firstname"] = $firstname;   
-                            $_SESSION["lastname"] = $lastname;   
-                            $_SESSION["created_at"] = $created_at;  
-                            $_SESSION["status"] = $status;   
-                            $_SESSION["donator"] = $donator;   
-                            $_SESSION["reason"] = $reason;   
-                            $_SESSION["resetcount"] = $resetcount;   
-                            $_SESSION["acceptterms"] = $acceptterms;  
-                            $_SESSION["coins"] = $coins;  
-                            $_SESSION["contributions"] = $contributions; 
-                            $_SESSION['password'] = $password;
-                            $_SESSION['period8number'] = $period8number;
-                            $_SESSION['period8classteacher'] = $period8classteacher;
-                            $_SESSION['afterschool'] = $afterschool;
-                            $_SESSION['bio'] = $bio;
-                            $_SESSION['usedcode'] = $usedcode;
-                            $_SESSION['senttoreferral'] = $senttoreferral;
-                            $_SESSION['defcode'] = $defcode;
-                            $_SESSION['referrals'] = $referrals;
-                            $_SESSION['referwho'] = $referwho;
-                            $_SESSION['addisabled'] = $addisabled;
-                                                   
-                            
-
-                        }
-                    }
+        // Check if username exists, if yes then verify password
+        if(mysqli_stmt_num_rows($stmt) == 1){                    
+            // Bind result variables
+            mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email, $domain);
+            if(mysqli_stmt_fetch($stmt)){
+                if(password_verify($password, $hashed_password)){
+                    
+                    // Store data in updated session variables
+                    $_SESSION["loggedin"] = true;
+                    $_SESSION["id"] = $id;
+                    $_SESSION["email"] = $email;
+                    $_SESSION["username"] = $username;   
+                    $_SESSION["name"] = $name;   
+                    $_SESSION["lastname"] = $lastname;   
+                    $_SESSION["created_at"] = $created_at;  
+                    $_SESSION["status"] = $status;   
+                    $_SESSION['password'] = $password;
+                    $_SESSION['domain'] = $domain;
                 }
             }
         }
-        
-        // Close statement
-        mysqli_stmt_close($stmt);
     }
-    
-    // Close connection
-    mysqli_close($link);
+}
 
+// Close statement
+mysqli_stmt_close($stmt);
 
+// Close connection
+mysqli_close($link);
+
+}
+?>

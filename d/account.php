@@ -17,7 +17,7 @@ require_once "refreshdata.php";
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>CMD Book Account Dashboard - <?php echo htmlspecialchars($_SESSION["username"]); ?></title>
+    <title>Panic Study Account Dashboard - <?php echo htmlspecialchars($_SESSION["username"]); ?></title>
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css?h=b9803a1048f9c013df68af855ba2b8b8">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.0/css/all.css">
@@ -175,7 +175,7 @@ require_once "refreshdata.php";
                             <div class="card-body">
                                 <div class="row align-items-center no-gutters">
                                     <div class="col mr-2">
-                                        <div class="text-uppercase text-success font-weight-bold text-xs mb-1"><span>Rank</span></div>
+                                        <div class="text-uppercase text-success font-weight-bold text-xs mb-1"><span>Status</span></div>
                                         <div class="text-dark font-weight-bold h5 mb-0"><span><?php echo ucfirst(htmlspecialchars($_SESSION["status"])); ?></span></div>
                                     </div>
                                     <div class="col-auto"><i class="fas fa-angle-double-up fa-2x text-gray-300"></i></div>
@@ -183,7 +183,7 @@ require_once "refreshdata.php";
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6 col-xl-3 mb-4">
+                    <!--div class="col-md-6 col-xl-3 mb-4">
                         <div class="card shadow border-left-info py-2">
                             <div class="card-body">
                                 <div class="row align-items-center no-gutters">
@@ -204,13 +204,13 @@ require_once "refreshdata.php";
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-6 col-xl-3 mb-4">
+                    </div-->
+                    <!--div class="col-md-6 col-xl-3 mb-4">
                         <div class="card shadow border-left-warning py-2">
                             <div class="card-body">
                                 <div class="row align-items-center no-gutters">
                                     <div class="col mr-2">
-                                        <div class="text-uppercase text-warning font-weight-bold text-xs mb-1"><span>Coins</span></div>
+                                        <div class="text-uppercase text-warning font-weight-bold text-xs mb-1"><span>Hours</span></div>
                                         <div class="text-dark font-weight-bold h5 mb-0"><span><?php echo htmlspecialchars($_SESSION["coins"]); ?></span></div>
                                     </div>
                                     <div class="col-auto"><i class="fas fa-record-vinyl fa-2x text-gray-300"></i></div>
@@ -218,7 +218,7 @@ require_once "refreshdata.php";
                             </div>
                         </div>
                     </div>
-                </div>
+                </div-->
                 <!-- Start: Chart -->
                 <div class="row">
                     <div class="col-lg-5 col-xl-4">
