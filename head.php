@@ -444,7 +444,7 @@ $.toast({
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <?php if($_SESSION['page']=='main') { ?><li><a href="index"  class='nav-link active'> <!--button class="linkcss link1">Home</button-->Home</a></li><?php } else { ?><li><a href="index" class="nav-link"> Home</a> <?php } ?>
-            <?php if($_SESSION['page']=='about') { ?><li><a href="about" class="active">About</a></li><?php } else { ?><li><a href="about"> About</a> <?php } ?>
+<?php if($_SESSION['page']=='clubs') { ?><li><a href="clubs.php" class='nav-link active'>Clubs</a></li><?php } else { ?><li><a href="clubs.php">Clubs</a></li><?php } ?>
               <li class="has-children">
                 <?php if($_SESSION['page']=='schedule') { ?><a href="job-listings" class='active'>Subjects</a><?php } else { ?><a href="job-listings">Subjects</a> <?php } ?>
                 <ul class="dropdown">
@@ -467,8 +467,8 @@ $.toast({
                   
                 </ul>
               </li>
-              <!--li><a href="blog.php">Blog</a></li-->
-              <li><a href="contact.php">Contact</a></li>
+              <?php if($_SESSION['page']=='about') { ?><li><a href="about" class="active">About</a></li><?php } else { ?><li><a href="about"> About</a> <?php } ?>
+              <?php if($_SESSION['page']=='contact') { ?><li><a href="contact" class="active">Contact</a></li><?php } else { ?><li><a href="about" class="active"> Contact</a> <?php } ?>
               <?php if($_SESSION['loggedin']==true) { ?>
               <div style='position: relative; right: 20px;'>
                 <li class="d-lg-none"><a href="post-job"><span class="mr-2">+</span> Visit Portal</a></li>
