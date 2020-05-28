@@ -455,7 +455,7 @@ $.toast({
                   <li><a href="terms">Terms</a></li>
                 </ul>
               </li>
-              <li><a href="blog.php">Blog</a></li>
+              <!--li><a href="blog.php">Blog</a></li-->
               <li><a href="contact.php">Contact</a></li>
               <?php if($_SESSION['loggedin']==true) { ?>
               <div style='position: relative; right: 20px;'>
