@@ -605,7 +605,7 @@ window.onload = function() {
             if ($_SESSION['loggedin']==true) 
             { ?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt)); ?>/3 Let's Go! &#8594;</a> <?php } ?>
             <?php } else { 
-            if ($_SESSION['loggedin']==true) { ?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars(strval($row_cnt)); ?></html>/3 Learn More &#8594;</a> <?php } else { ?>
+            if ($_SESSION['loggedin']==true) { ?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars($row_cnt); ?></html>/3 Learn More &#8594;</a> <?php } else { ?>
             <?php }} 
 
 
