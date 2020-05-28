@@ -16,7 +16,7 @@ include('head.php');
             <h1 class="text-white font-weight-bold">Contact Us!</h1>
             <div class="custom-breadcrumbs">
               <a href="#">Home</a> <span class="mx-2 slash">/</span>
-              <span class="text-white"><strong>About Us</strong></span>
+              <span class="text-white"><strong>Contact Us</strong></span>
             </div>
           </div>
         </div>
