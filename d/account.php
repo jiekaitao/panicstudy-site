@@ -260,8 +260,8 @@ require_once "refreshdata.php";
 <div class="col-lg-6 mb-4">
                     <div class="card shadow mb-4">
                         <div class="card-body">
-                            <h4 class="small font-weight-bold">Account setup<span class="float-right">Complete!</span></h4><div class="progress mb-4">
-    <div class="progress-bar bg-success" aria-valuenow="" aria-valuemin="0" aria-valuemax="100" style="width: 100%;"><span class="sr-only">100%</span></div>
+                            <h4 class="small font-weight-bold">Account setup<span class="float-right">Incomplete (Pending e-mail verification)</span></h4><div class="progress mb-4">
+    <div class="progress-bar bg-success" aria-valuenow="" aria-valuemin="0" aria-valuemax="100" style="width: 50%;"><span class="sr-only">50%</span></div>
 </div></div>
 <?php } ?>
 
