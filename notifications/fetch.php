@@ -1,5 +1,5 @@
 <?php
-include('connect.php');
+include('config.php');
 
 
 if(isset($_POST['view'])){
@@ -8,10 +8,20 @@ if(isset($_POST['view'])){
 
 if($_POST["view"] != '')
 {
-    $update_query = "UPDATE comments SET comment_status = 1 WHERE comment_status=0";
-    mysqli_query($con, $update_query);
+    $sql = "UPDATE comments SET comment_status = 1 WHERE comment_status=0 AND user_id=?";
+    
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $_SESSION['id'];
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
 }
-$query = "SELECT * FROM comments ORDER BY comment_id DESC LIMIT 5";
+$sql = "SELECT * FROM comments ORDER BY comment_id DESC LIMIT 5 WHERE user_id=?";
+$stmt = mysqli_prepare($link, $sql);
+mysqli_stmt_bind_param($stmt, "i", $param_id);
+$param_id = $_SESSION['id'];
+mysqli_stmt_execute($stmt);
+
 $result = mysqli_query($con, $query);
 $output = '';
 if(mysqli_num_rows($result) > 0)
@@ -31,7 +41,7 @@ if(mysqli_num_rows($result) > 0)
 }
 else{
      $output .= '
-     <li><a href="#" class="text-bold text-italic">No Noti Found</a></li>';
+     <li><a href="#" class="text-bold text-italic">No Notifications Here</a></li>';
 }
 
 
