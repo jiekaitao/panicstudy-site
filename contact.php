@@ -16,7 +16,7 @@ include('head.php');
             <h1 class="text-white font-weight-bold">Contact Us</h1>
             <div class="custom-breadcrumbs">
               <a href="#">Home</a> <span class="mx-2 slash">/</span>
-              <span class="text-white"><strong>About Us</strong></span>
+              <span class="text-white"><strong>Contact Us</strong></span>
             </div>
           </div>
         </div>
@@ -82,12 +82,8 @@ include('head.php');
               </div>
               <div class="form-group">
                 <label for="message"></label>
-                <input type="text" class="form-control" id="message" placeholder="I like your website but the programmer but the programmers need to make better placeholders" required maxlength ="500">
+                <input type="text" class="form-control" id="message" placeholder="I like your website but the programmers need to make better placeholders" required maxlength ="500">
               </div>
-              <div class="form-group">
-                <label for="company-website-tw d-block">Upload Logo</label> <br>
-                <label class="btn btn-primary btn-md btn-file">
-                  Browse File<input type="file" hidden>
                 </label>
               </div>
             </form>
