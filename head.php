@@ -442,7 +442,7 @@ $.toast({
                   <li><a href="job-single">English</a></li>
                   <li><a href="post-job">Math</a></li>
                   <li><a href="job-single">Memes</a></li>
-                  <li><a href="post-job">Physuics</a></li>
+                  <li><a href="post-job">Physics</a></li>
                   <li><a href="job-single">History</a></li>
                   <li><a href="post-job">Programming</a></li>
                 </ul>
