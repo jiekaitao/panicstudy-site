@@ -81,7 +81,7 @@ include('head.php');
                 <input type="text" class="form-control" id="Email" placeholder="JoSmith@hotmail.com" required>
               </div>
               <div class="form-group">
-                <label for="message"></label>
+                <label for="message">Type Message Beow</label>
                 <input type="text" class="form-control" id="message" placeholder="Cool site but the programmers need to make better placeholders" required maxlength ="500">
               </div>
               <br>
