@@ -61,7 +61,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     // Validate credentials
     if(empty($username_err) && empty($password_err)){
         // Prepare a select statement
-        $sql = "SELECT id, username, password, name, created_at, status, email, domain FROM users WHERE username = ? OR email = ? OR id = ?";
+        $sql = "SELECT id, username, password, name, created_at, status, email, domain, created_at, verhash, passresethash, unredeemed_hours, total_hours FROM users WHERE username = ? OR email = ? OR id = ?";
         
         if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
@@ -81,7 +81,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 // Check if username exists, if yes then verify password
                 if(mysqli_stmt_num_rows($stmt) == 1){                    
                     // Bind result variables
-                    mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email, $domain);
+                    mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email, $domain, $created_at, $verhash, $passresethash, $unredeemed_hours, $total_hours);
                     if(mysqli_stmt_fetch($stmt)){
                         if(password_verify($password, $hashed_password)){
                             
@@ -96,6 +96,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             $_SESSION["status"] = $status;   
                             $_SESSION['password'] = $password;
                             $_SESSION['domain'] = $domain;
+                            $_SESSION['unredeemed_hours'] = $unredeemed_hours;
+                            $_SESSION['total_hours'] = $total_hours;
+
+
                             // Redirect user to home
                             $_SESSION['toast_login'] = true;
                             header("location: https://panicstudy.com");
