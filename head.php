@@ -481,7 +481,7 @@ $.toast({
               <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
               <a href="https://panicstudy.com/d/account"><span><b>Manage Account</b></span></a>
               <a href="https://panicstudy.com/d/clubs"><span><b>Manage Clubs</b></a>
-              <a href="#"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 25px;">Log Out</button></center></a>
+              <a href="#"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 35px;">Log Out</button></center></a>
 
                 <script type="text/javascript">
                     document.getElementById("aightimaheadout").onclick = function () {
