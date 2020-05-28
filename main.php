@@ -582,7 +582,7 @@ window.onload = function() {
       <div class="container">
         <div class="row">
           <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
-            <h2 class="text-white">Form Your Study Club</h2>
+            <h2 class="text-white">Form Your Online Study Club</h2>
             <p class="mb-5 lead text-white">Automatically gather your schoolmates to form an online study club together.</p>
             <p class="mb-0">
   <?php
