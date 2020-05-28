@@ -100,6 +100,20 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             $_SESSION['total_hours'] = $total_hours;
 
 
+                            // Close statement
+                            mysqli_stmt_close($stmt);
+
+                            // Add timestamp for last logged in
+                            $timee         = new Datetime("now");
+                            $timestamp     = $timee->format('U');
+                            $sql = "UPDATE users SET last_logged=? WHERE id = ?";
+                            $stmt = mysqli_prepare($link, $sql);
+                            mysqli_stmt_bind_param($stmt, "ii", $param_logged,$param_id);
+                            // Set parameters
+                            $param_logged = $timestamp;
+                            $param_id = $_SESSION["id"];
+
+
                             // Redirect user to home
                             $_SESSION['toast_login'] = true;
                             header("location: https://panicstudy.com");
