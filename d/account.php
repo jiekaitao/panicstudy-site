@@ -8,7 +8,7 @@ if($_SESSION['redirected']!='yes') {
       $_SESSION['redirected'] = 'null';
     }
 
-    
+
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header("location: https://bell.ninja/");
@@ -191,19 +191,19 @@ require_once "refreshdata.php";
                             </div>
                         </div>
                     </div>
-                    <!--div class="col-md-6 col-xl-3 mb-4">
+                    <div class="col-md-6 col-xl-3 mb-4">
                         <div class="card shadow border-left-info py-2">
                             <div class="card-body">
                                 <div class="row align-items-center no-gutters">
                                     <div class="col mr-2">
-                                        <div class="text-uppercase text-info font-weight-bold text-xs mb-1"><span>Contributions</span></div>
+                                        <div class="text-uppercase text-info font-weight-bold text-xs mb-1"><span>Total Hours</span></div>
                                         <div class="row no-gutters align-items-center">
                                             <div class="col-auto">
-                                                <div class="text-dark font-weight-bold h5 mb-0 mr-3"><span><?php echo htmlspecialchars($_SESSION["contributions"]); ?>%</span></div>
+                                                <div class="text-dark font-weight-bold h5 mb-0 mr-3"><span><?php echo htmlspecialchars($_SESSION["total_hours"]); ?>%</span></div>
                                             </div>
                                             <div class="col">
                                                 <div class="progress progress-sm">
-                                                    <div class="progress-bar bg-info" aria-valuenow="<?php echo htmlspecialchars($_SESSION["contributions"]); ?>" aria-valuemin="0" aria-valuemax="100" style="width: <?php echo htmlspecialchars($_SESSION["contributions"]); ?>%;"><span class="sr-only"><?php echo htmlspecialchars($_SESSION["contributions"]); ?>%</span></div>
+                                                    <div class="progress-bar bg-info" aria-valuenow="<?php echo htmlspecialchars($_SESSION["total_hours"]); ?>" aria-valuemin="0" aria-valuemax="100" style="width: <?php echo htmlspecialchars($_SESSION["total_hours"]); ?>%;"><span class="sr-only"><?php echo htmlspecialchars($_SESSION["total_hours"]); ?>%</span></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -212,21 +212,21 @@ require_once "refreshdata.php";
                                 </div>
                             </div>
                         </div>
-                    </div-->
-                    <!--div class="col-md-6 col-xl-3 mb-4">
+                    </div>
+                    <div class="col-md-6 col-xl-3 mb-4">
                         <div class="card shadow border-left-warning py-2">
                             <div class="card-body">
                                 <div class="row align-items-center no-gutters">
                                     <div class="col mr-2">
-                                        <div class="text-uppercase text-warning font-weight-bold text-xs mb-1"><span>Hours</span></div>
-                                        <div class="text-dark font-weight-bold h5 mb-0"><span><?php echo htmlspecialchars($_SESSION["coins"]); ?></span></div>
+                                        <div class="text-uppercase text-warning font-weight-bold text-xs mb-1"><span>Unredeemed Hours</span></div>
+                                        <div class="text-dark font-weight-bold h5 mb-0"><span><?php echo htmlspecialchars($_SESSION["unredeemed_hours"]); ?></span></div>
                                     </div>
                                     <div class="col-auto"><i class="fas fa-record-vinyl fa-2x text-gray-300"></i></div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div-->
+                </div>
                 <!-- Start: Chart -->
                 <div class="row">
                     <div class="col-lg-5 col-xl-4">
