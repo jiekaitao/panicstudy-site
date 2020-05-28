@@ -606,9 +606,8 @@ window.onload = function() {
             <?php } 
 
 
-
-  // close the result. 
-  mysqli_free_result($result);
+        // Close statement
+        mysqli_stmt_close($stmt);
 }
   ?>
        <?php if ($_SESSION['loggedin']!=true) { ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a><?php } ?>
