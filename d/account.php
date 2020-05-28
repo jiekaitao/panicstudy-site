@@ -197,16 +197,7 @@ require_once "refreshdata.php";
                                 <div class="row align-items-center no-gutters">
                                     <div class="col mr-2">
                                         <div class="text-uppercase text-info font-weight-bold text-xs mb-1"><span>Total Hours</span></div>
-                                        <div class="row no-gutters align-items-center">
-                                            <div class="col-auto">
-                                                <div class="text-dark font-weight-bold h5 mb-0 mr-3"><span><?php echo htmlspecialchars($_SESSION["total_hours"]); ?>%</span></div>
-                                            </div>
-                                            <div class="col">
-                                                <div class="progress progress-sm">
-                                                    <div class="progress-bar bg-info" aria-valuenow="<?php echo htmlspecialchars($_SESSION["total_hours"]); ?>" aria-valuemin="0" aria-valuemax="100" style="width: <?php echo htmlspecialchars($_SESSION["total_hours"]); ?>%;"><span class="sr-only"><?php echo htmlspecialchars($_SESSION["total_hours"]); ?>%</span></div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                            <div class="text-dark font-weight-bold h5 mb-0 mr-3"><span><?php echo htmlspecialchars($_SESSION["total_hours"]); ?></span></div>
                                     </div>
                                     <div class="col-auto"><i class="fas fa-project-diagram fa-2x text-gray-300"></i></div>
                                 </div>
