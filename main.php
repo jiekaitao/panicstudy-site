@@ -584,8 +584,8 @@ window.onload = function() {
             <h2 class="text-white">Form Your Study Club</h2>
             <p class="mb-5 lead text-white">Automatically gather your schoolmates to form an online study club together.</p>
             <p class="mb-0">
-              <a href="#" class="btn btn-dark btn-md px-4 border-width-2"><span class="icon-apple mr-3"></span>App Store</a>
-              <a href="#" class="btn btn-dark btn-md px-4 border-width-2"><span class="icon-android mr-3"></span>Play Store</a>
+        <?php if ($_SESSION['loggedin']==true) { ?><a href="#" class="btn btn-dark btn-md px-4 border-width-2"><i class="fas fa-sign-in-alt"></i>Register</a> <?php } else { ?>
+        <a href="#" class="btn btn-dark btn-md px-4 border-width-2"><span class="icon-android mr-3"></span>Play Store</a><?php } ?>
             </p>
           </div>
           <div class="col-md-6 ml-auto align-self-end">
