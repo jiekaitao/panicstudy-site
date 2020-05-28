@@ -587,18 +587,15 @@ window.onload = function() {
             <p class="mb-0">
   <?php
   if ($_SESSION['loggedin']==true) {
-  $sql = "SELECT COUNT(id) FROM users WHERE domain = ?"; 
+  $sql = "SELECT COUNT(id) AS CuNT FROM users WHERE domain = ?"; 
   $stmt = mysqli_prepare($link, $sql);
 
   mysqli_stmt_bind_param($stmt, "s", $param_domain);
   $param_domain = $_SESSION['domain'];
   
-  $result = mysqli_stmt_execute($stmt);
-
-  if ($result) 
-  {
-      // it return number of rows in the table. 
-      $row_cnt = $result;
+  mysqli_stmt_execute($stmt);
+  mysqli_stmt_store_result($stmt);
+  mysqli_stmt_bind_result($stmt, $row_cnt);
       
         if ($row_cnt >= 3) 
             {
@@ -611,8 +608,7 @@ window.onload = function() {
 
 
   // close the result. 
-  mysqli_free_result($result); 
-  }
+  mysqli_free_result($result);
 }
   ?>
        <?php if ($_SESSION['loggedin']!=true) { ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a><?php } ?>
