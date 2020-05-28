@@ -34,7 +34,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
         <nav class="navbar navbar-dark align-items-start sidebar sidebar-dark accordion bg-gradient-primary p-0">
             <div class="container-fluid d-flex flex-column p-0" style='position: relative; top: -110px;'>
                 <a class="navbar-brand d-flex justify-content-center align-items-center sidebar-brand m-0" href="#">
-                    <div class="sidebar-brand-icon"><a src="https://cmdbook.com"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: 10px; align: center;'></img></a></div>
+                    <div class="sidebar-brand-icon"><a src="https://cmdbook.com"><img src='./images/logo_OAuth.png' style='position: absolute; margin-top: 16px; margin-right: 10px;'></img></a></div>
                     <div class="sidebar-brand-text mx-3"><span></span></div>
                 </a>
                 <hr class="sidebar-divider my-0">
