@@ -40,18 +40,18 @@
       $password_fourone  = str_replace("1", $salt_for_1, $password_fourever);
       $password          = $salt . $password_fourone . $salt2 . $end_with_more;
   // Prepare a select statement
-  $sql = "SELECT id, username, password, name, created_at, status, email, domain FROM users WHERE username = ? OR email = ? OR id = ?";
-  
+  $sql = "SELECT id, username, password, name, created_at, status, email, domain, created_at, verhash, passresethash, unredeemed_hours, total_hours FROM users WHERE username = ? OR email = ? OR id = ?";
+        
   if($stmt = mysqli_prepare($link, $sql)){
       // Bind variables to the prepared statement as parameters
       mysqli_stmt_bind_param($stmt, "sss", $param_username, $param_email, $param_id);
       
       // Set parameters
-      $param_username = $_SESSION['username'];
-      $param_email = $_SESSION['email'];
-      $param_id = $_SESSION['id'];
-
-
+      $param_username = $username;
+      $param_email = $username;
+      $param_id = $username;
+  
+  
       // Attempt to execute the prepared statement
       if(mysqli_stmt_execute($stmt)){
           // Store result
@@ -60,11 +60,11 @@
           // Check if username exists, if yes then verify password
           if(mysqli_stmt_num_rows($stmt) == 1){                    
               // Bind result variables
-              mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email, $domain);
+              mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email, $domain, $created_at, $verhash, $passresethash, $unredeemed_hours, $total_hours);
               if(mysqli_stmt_fetch($stmt)){
                   if(password_verify($password, $hashed_password)){
                       
-                      // Store data in updated session variables
+                      // Store data in session variables
                       $_SESSION["loggedin"] = true;
                       $_SESSION["id"] = $id;
                       $_SESSION["email"] = $email;
@@ -75,11 +75,14 @@
                       $_SESSION["status"] = $status;   
                       $_SESSION['password'] = $password;
                       $_SESSION['domain'] = $domain;
+                      $_SESSION['unredeemed_hours'] = $unredeemed_hours;
+                      $_SESSION['total_hours'] = $total_hours;
                   }
               }
           }
       }
   }
+  
   
   // Close statement
   mysqli_stmt_close($stmt);
