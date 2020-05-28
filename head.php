@@ -479,8 +479,8 @@ $.toast({
             <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
             <div class="dropdown-content">
               <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
-              <a href="https://panicstudy.com/d/account"><span><b>Manage Account</b></span></a>
-              <a href="https://panicstudy.com/d/clubs"><span><b>Manage Clubs</b></a>
+              <a href="https://panicstudy.com/d/account"><span><b>Manage Account</b></span></a><hr>
+              <a href="https://panicstudy.com/d/clubs"><span><b>Manage Clubs</b></a><hr>
               <a href="#"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 35px;">Log Out</button></center></a>
 
                 <script type="text/javascript">
