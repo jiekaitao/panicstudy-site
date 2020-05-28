@@ -265,7 +265,7 @@ require_once "refreshdata.php";
                             <li class="list-group-item">
                                 <div class="row align-items-center no-gutters">
                                     <div class="col mr-2">
-                                        <h6 class="mb-0"><strong>All Services</strong></h6><span class="text-xs">Can you access all CMD Book services?</span></div>
+                                        <h6 class="mb-0"><strong>Portal Access</strong></h6><span class="text-xs">Can you access the portal subjects?</span></div>
                                     <div class="col-auto">
                                         <div class="custom-control custom-checkbox"><input class="custom-control-input" type="checkbox" id="formCheck-1" checked disabled><label class="custom-control-label" for="formCheck-1"></label checked disabled></div>
                                     </div>
@@ -274,7 +274,7 @@ require_once "refreshdata.php";
                             <li class="list-group-item">
                                 <div class="row align-items-center no-gutters">
                                     <div class="col mr-2">
-                                        <h6 class="mb-0"><strong>Accounts Administrator</strong></h6><span class="text-xs">Can you manage CMD Book accounts?</span></div>
+                                        <h6 class="mb-0"><strong>Accounts Administrator</strong></h6><span class="text-xs">Can you manage your study club's accounts?</span></div>
                                     <div class="col-auto">
 <?php if($_SESSION['status'] == 'admin') {?> 
 
@@ -292,7 +292,7 @@ require_once "refreshdata.php";
                             <li class="list-group-item">
                                 <div class="row align-items-center no-gutters">
                                     <div class="col mr-2">
-                                        <h6 class="mb-0"><strong>Early Access</strong></h6><span class="text-xs">Can you visit unfinished projects?</span></div>
+                                        <h6 class="mb-0"><strong>Student Educator Program</strong></h6><span class="text-xs">Are you enrolled in the student educator program?</span></div>
                                     <div class="col-auto">
                                         <div class="custom-control custom-checkbox"><input class="custom-control-input" type="checkbox" id="formCheck-3" checked disabled><label class="custom-control-label" for="formCheck-3" checked disabled></label></div>
                                     </div>
