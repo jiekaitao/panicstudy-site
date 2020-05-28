@@ -587,7 +587,7 @@ window.onload = function() {
             <p class="mb-0">
   <?php
   if ($_SESSION['loggedin']==true) {
-  $sql = "SELECT id FROM users WHERE domain = ?"; 
+  $sql = "SELECT COUNT(*) FROM users WHERE domain = ?"; 
   $stmt = mysqli_prepare($link, $sql);
 
   mysqli_stmt_bind_param($stmt, "s", $param_domain);
@@ -598,7 +598,7 @@ window.onload = function() {
   if ($result) 
   {
       // it return number of rows in the table. 
-      $row_cnt = mysqli_num_rows($result); 
+      $row_cnt = $result;
       
         if ($row_cnt >= 3) 
             {
