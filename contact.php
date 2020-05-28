@@ -85,7 +85,7 @@ include('head.php');
                 <input type="text" class="form-control" id="message" placeholder="Cool site but the programmers need to make better placeholders" required maxlength ="500">
               </div>
               <br>
-             <div class="col-20 col-sm-10 col-md-10 col-lg-8 mb-8 mb-lg-0">
+             <div class="col-30 col-sm-15 col-md-14 col-lg-10 mb-12 mb-lg-0">
                   <button type="submit" class="btn btn-primary btn-lg btn-block text-white btn-search">Send your message</button>
                 </div>
                 </label>
