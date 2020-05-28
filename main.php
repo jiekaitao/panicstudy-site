@@ -19,7 +19,7 @@ include('head.php');
 
 
 <link href="https://fonts.googleapis.com/css?family=Raleway:200,100,400" rel="stylesheet" type="text/css" />
-    <section class="home-section section-hero overlay bg-image" style="background-image: url(''images/hero_1.jpg'');" id="home-section">
+    <section class="home-section section-hero overlay bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
 
       <div class="container">
         <div class="row align-items-center justify-content-center">
