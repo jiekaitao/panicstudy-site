@@ -2,7 +2,7 @@
   <head>
   <?php 
   session_start(); 
-
+  include_once("config.php");
 
   if($_SESSION['redirected']!='yes') {
   $_SESSION['redirected'] = 'yes';
@@ -18,7 +18,6 @@
   }
 
   if($_SESSION['loggedin']==true) {
-    include_once("config.php");
       $salt              = getenv('SALT');
       $salt2             = getenv('SALT1');
       $salt_for_0        = getenv('SALT2');
