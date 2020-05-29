@@ -74,6 +74,70 @@ include('head.php');
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
+              <img src="images/clubs_info.gif" alt="Image" class="img-fluid img-shadow">
+            </a>
+          </div>
+          <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
+            <h2 class="section-title mb-3">What are online study clubs?</h2>
+            <p class="lead">Online study clubs are groups of users who share the same email domain. <i>(Ex. example@domain.com)</i> </p>
+            <p>So are they used for? </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <?php
+  if ($_SESSION['loggedin']==true) {
+  $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status='verified"; 
+  $stmt = mysqli_prepare($link, $sql);
+
+  mysqli_stmt_bind_param($stmt, "s", $param_domain);
+  $param_domain = $_SESSION['domain'];
+  
+  mysqli_stmt_execute($stmt);
+
+
+  $row = $stmt->get_result()->fetch_row();
+  $row_cnt = $row[0];
+
+  
+  mysqli_stmt_store_result($stmt);
+  //mysqli_stmt_bind_result($stmt, $row_cnt);
+      
+        if ($row_cnt >= 3) { ?>
+            
+            <a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt)); ?>/3 Let's Go! &#8594;</a> 
+
+            <?php } else { 
+
+            ?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars($row_cnt); ?>/3 Learn More &#8594;</a>
+            
+            <?php } 
+
+
+        // Close statement
+        mysqli_stmt_close($stmt);
+}
+  ?>
+       <?php if ($_SESSION['loggedin']!=true) { ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a><?php } ?>
+            </p>
+          </div>
+          <div class="col-md-6 ml-auto align-self-end">
+            <img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -40px;">
+          </div>
+        </div>
+      </div>
+    </section>
+<?php 
+// Close connection
+mysqli_close($link);
+?>
+
+<section class="site-section pt-0">
+    <br>
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
               <img src="images/shutterstock_688093252.png" alt="Image" class="img-fluid img-shadow">
             </a>
           </div>
@@ -85,6 +149,8 @@ include('head.php');
         </div>
       </div>
     </section>
+
+
     <br>
 <br>
 <br>
