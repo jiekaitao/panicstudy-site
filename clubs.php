@@ -107,8 +107,41 @@ include('head.php');
 
 
 
-    <?php
+<?php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   if ($_SESSION['loggedin']==true) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
   $stmt = mysqli_prepare($link, $sql);
 
@@ -131,7 +164,15 @@ include('head.php');
               <div class="container groove" style='margin-top: 15px;'>
                 <div class="row" style='margin-top: 45px;'>
                   <div class="col-lg-6 mb-5 mb-lg-0">
-                    
+                  <br>
+                  <h3>Progress</h3>
+                  <br>
+                  <br>
+            <a href="https://panicstudy.com/invite" class="btn btn-dark btn-md px-4 border-width-2">Please invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain " @<?php echo htmlspecialchars($_SESSION['domain']); ?> "</a>
+              <br>
+              <br>
+              <div class="progress-bar green">
+              <span style="width: 50%"></span>
                   </div>
                   <div class="col-lg-5 ml-auto">
                     <div class="p-4 mb-3 bg-white">
@@ -143,7 +184,8 @@ include('head.php');
                       <div style='opacity: 0.5;'>
                       <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
                       <p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation)</b></i> </p>
-
+                      </div>
+                      <div style='opacity: 0.3;'>
                       <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
                       <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <b><i>(Level 2 Validation)</b></i></p>
                       <br>
@@ -162,12 +204,15 @@ include('head.php');
             <div class="container groove" style='margin-top: 15px;'>
               <div class="row" style='margin-top: 45px;'>
                 <div class="col-lg-6 mb-5 mb-lg-0">
-                  <h1>Progress</h1>
-            <a href="https://panicstudy.com/invite" class="btn btn-dark btn-md px-4 border-width-2">Invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain " @<?php echo htmlspecialchars($_SESSION['domain']); ?> "</a>
+                  <br>
+                  <h3>Progress</h3>
+                  <br>
+                  <br>
+            <a href="https://panicstudy.com/invite" class="btn btn-dark btn-md px-4 border-width-2">Please invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain " @<?php echo htmlspecialchars($_SESSION['domain']); ?> "</a>
               <br>
               <br>
-              <div class="progress-bar blue">
-              <span style="width: 40%"></span>
+              <div class="progress-bar green">
+              <span style="width: 0%"></span>
               </div>
                 </div>
                 <div class="col-lg-5 ml-auto">
@@ -177,12 +222,15 @@ include('head.php');
                     <div style='opacity: 0.5;'>
                     <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
                     <p class="mb-4">Have at least three of your schoolmates register with their school provided email.</p>
-
+                    </div>
+                    <div style='opacity: 0.3;'>
                     <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
                     <p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation)</b></i> </p>
-
+                    </div>
+                    <div style='opacity: 0.2;'>
                     <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
                     <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <b><i>(Level 2 Validation)</b></i></p>
+                    </div>
                     <br>
                     <br>
                     </div>
@@ -203,7 +251,12 @@ include('head.php');
             <div class="container groove" style='margin-top: 15px;'>
               <div class="row" style='margin-top: 45px;'>
                 <div class="col-lg-6 mb-5 mb-lg-0">
+                  <div style=
+                                '  display: flex;
+                                flex-wrap: wrap;
+                                align-content: center;'
                 <a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Please <b>login</b>.</a>
+                </div>
                 </div>
                 <div class="col-lg-5 ml-auto">
                   <div class="p-4 mb-3 bg-white">
