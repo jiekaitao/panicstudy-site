@@ -480,7 +480,7 @@ window.onload = function() {
 
       </div>
     </section>
-
+    <body id="next">
     <section class="py-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
         <div class="row align-items-center">
