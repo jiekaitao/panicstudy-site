@@ -10,9 +10,6 @@ include('head.php');
 ?>
     
 
-    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
-
-    
     <!-- HOME -->
     <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
       <div class="container">
@@ -134,7 +131,7 @@ include('head.php');
               <div class="container groove" style='margin-top: 15px;'>
                 <div class="row" style='margin-top: 45px;'>
                   <div class="col-lg-6 mb-5 mb-lg-0">
-                    ff
+                    
                   </div>
                   <div class="col-lg-5 ml-auto">
                     <div class="p-4 mb-3 bg-white">
