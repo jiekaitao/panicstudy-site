@@ -1,3 +1,13 @@
+<?php
+// Check if the user is logged in, if not then redirect to login page.
+if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
+    header("location: https://panicstudy.com/login");
+    exit;
+  }
+require_once "refreshdata.php";
+?>
+
+
 <html>
     <!DOCTYPE html>
     <head>
@@ -16,6 +26,10 @@
     <meta name="language" content="English">
     <meta name="author" content="CMD Book">
     <meta name="memes" content="yeet">
+
+    <script src="https://kit.fontawesome.com/a80489d7eb.js" crossorigin="anonymous"></script>
+
+
     <style>
     * {
         margin: 0;
@@ -321,7 +335,7 @@ a:hover { color:red; background:yellow; }
         <ol>
             <li><a href="#"  data-ref="name">Name</a></li>
             <li><a href="#"  data-ref="uname">School Name</a></li>
-            <li><a href="#"  data-ref="email">School Address</a></li>
+            <li><a href="#"  data-ref="email">School State</a></li>
         </ol>
     </div>
     <form id="sign-form" class="sign-form">
@@ -335,27 +349,25 @@ a:hover { color:red; background:yellow; }
                 <input id="school_name" name="club_name" type="text" placeholder="Ex. Massachusetts Institute of Technology" autofocus/>
             </li>
             <li>
-                <span><label for="school_address">Type in your <i>school's</i> street <b>address</b>.</label></span>
-                <input id="school_address" class="controls" name="school_address" type="text" placeholder="Start typing here"  autofocus/>
+                <span><label for="school_state">Type in your school's <b>state/province</b>.</label></span>
+                <input id="school_state" class="controls" name="school_state" type="text" placeholder="Ex. Florida"  autofocus/>
             </li>
             </li>
             <li><p style="margin-top: 45px;font-size: 32pt;float:right">
-                <a href="#" style="color:white;text-decoration:none" id="signup">Let's do this! </a></p></li>
-        
-            
+                <a href="#" style="color:white;text-decoration:none" id="signup">Let's do this! <i class="fas fa-rocket"></i></a></p></li>
         </ol>
         <div id="next-page" alt="Kiwi standing on oval"></div>
         <div class="error-message"></div>
         
     </form>
-    <p style='font-size: 0.78em; opacity: 0.8;'><span style='opacity: 0.5;'>Already have an account?</span> <a href='login.php' class='login' style='position: relative; margin-right: 425px; opacity: 0.5; color: slateblue;'>Log In</a></p>
+    <p style='font-size: 0.78em; opacity: 0.8;'><span style='opacity: 0.5;'>Need assistance?</span> <a href='contact' class='login' style='position: relative; margin-right: 425px; opacity: 0.5; color: slateblue;'>Contact</a></p>
     <br>
-    <p style='font-size: 0.78em; opacity: 0.8;'><span style='opacity: 0.5;'>By signing up, you are agreeing to the</span> <a href='terms.php' class='login' style='position: relative; margin-right: 330px; opacity: 0.5; color: slateblue;' target='_blank'>terms</a></p>
+    <p style='font-size: 0.78em; opacity: 0.8;'><span style='opacity: 0.5;'>Questions?</span> <a href='faq' class='login' style='position: relative; margin-right: 330px; opacity: 0.5; color: slateblue;' target='_blank'>FAQ</a></p>
     <br>
     <br>
     <br>
 
-    <div class="frame" style='opacity: 0.6; position: relative; margin-right: 550px;'>
+    <div class="frame" style='opacity: 0.6; position: relative; margin-right: 550px; z-index: 5;'>
         <div class="button">
             <span><a href='clubs'>Cancel</a></span>
             <svg>

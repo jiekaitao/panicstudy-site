@@ -174,7 +174,6 @@ include('head.php');
                      the "initiate" button found below. </p>
 
                   <br>
-                  <br>
                   <a href="https://panicstudy.com/initiate-club" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Initiate Study Club &#8594;</a> 
                   <br>
                   <div class="progress-bar green stripes">
