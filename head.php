@@ -299,6 +299,38 @@ mysqli_stmt_execute($stmt);
 .dropdownf-content a:hover {background-color: #f1f1f1;}
 .dropdownf:hover .dropdownf-content {display: block;}
 .dropdownf:hover .dropbtn {background-color: #3e8e41;}
+
+
+
+
+
+
+
+
+
+
+
+@media screen{
+strong{font-weight:inherit;}
+strong{font-weight:bolder;}
+::-webkit-input-placeholder{color:inherit;opacity:0.54;}
+*{box-sizing:border-box;}
+strong{font-weight:600;}
+:-ms-input-placeholder{color:#6a737d;}
+::-ms-input-placeholder{color:#6a737d;}
+::placeholder{color:#6a737d;}
+.v-align-middle{vertical-align:middle!important;}
+.f6{font-size:12px!important;}
+.State{display:inline-block;padding:4px 8px;font-weight:600;line-height:20px;color:#fff;text-align:center;white-space:nowrap;background-color:#6a737d;border-radius:3px;}
+.State--green{background-color:#2cbe4e;}
+.State--small{padding:0.125em 4px;font-size:12px;}
+.text-capitalize{text-transform:capitalize!important;}
+}
+
+@media print{
+strong{margin:0;padding:0;border:0;}
+strong{font-weight:bold;}
+}
     </style>
     
     <!-- MAIN CSS -->
