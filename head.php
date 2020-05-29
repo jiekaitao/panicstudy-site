@@ -366,7 +366,11 @@ strong{font-weight:bold;}
 
 
 
-
+.centerit {
+  display: flex; 
+  flex-wrap: wrap; 
+  align-content: center;
+}
 
 
 .progress-bar {

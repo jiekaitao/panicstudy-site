@@ -165,6 +165,8 @@ include('head.php');
                 <div class="row" style='margin-top: 45px;'>
                   <div class="col-lg-6 mb-5 mb-lg-0">
                   <br>
+                  <center>
+                  <div class="centerit">
                   <h3>Progress</h3>
                   <br>
                   <br>
@@ -173,6 +175,8 @@ include('head.php');
               <br>
               <div class="progress-bar green">
               <span style="width: 50%"></span>
+        </div>
+        </center>
                   </div>
                   <div class="col-lg-5 ml-auto">
                     <div class="p-4 mb-3 bg-white">
@@ -205,6 +209,8 @@ include('head.php');
               <div class="row" style='margin-top: 45px;'>
                 <div class="col-lg-6 mb-5 mb-lg-0">
                   <br>
+                  <center>
+                  <div class="centerit">
                   <h3>Progress</h3>
                   <br>
                   <br>
@@ -213,6 +219,8 @@ include('head.php');
               <br>
               <div class="progress-bar green">
               <span style="width: 0%"></span>
+            </div>
+            <center>
               </div>
                 </div>
                 <div class="col-lg-5 ml-auto">
@@ -251,11 +259,10 @@ include('head.php');
             <div class="container groove" style='margin-top: 15px;'>
               <div class="row" style='margin-top: 45px;'>
                 <div class="col-lg-6 mb-5 mb-lg-0">
-                  <div style=
-                                'display: flex;
-                                flex-wrap: wrap;
-                                align-content: center;'>
+                  <center>
+                  <div class="centerit">
                 <a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Please <b>login</b>.</a>
+</center>
                 </div>
                 </div>
                 <div class="col-lg-5 ml-auto">
