@@ -587,7 +587,7 @@ window.onload = function() {
             <p class="mb-0">
   <?php
   if ($_SESSION['loggedin']==true) {
-  $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status='verified"; 
+  $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status='verified'"; 
   $stmt = mysqli_prepare($link, $sql);
 
   mysqli_stmt_bind_param($stmt, "s", $param_domain);
