@@ -101,6 +101,13 @@ include('head.php');
       </div>
     </section>
 
+
+
+
+    box-shadow: 5px 5px 20px;
+
+
+    
     <?php
   if ($_SESSION['loggedin']==true) {
   $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
