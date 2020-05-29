@@ -419,14 +419,6 @@ strong{font-weight:bold;}
     }
   }
 
-
-  div.absolute {
-  position: absolute;
-  width: 50%;
-  bottom: 10px;
-  border: 3px solid #8AC007;
-} 
-
     </style>
     
     <!-- MAIN CSS -->

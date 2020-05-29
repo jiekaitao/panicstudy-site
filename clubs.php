@@ -174,7 +174,7 @@ include('head.php');
 
                   <br>
                   <br>
-                  <div class="progress-bar green stripes absolute">
+                  <div class="progress-bar green stripes">
                   <span style="width: 50%"></span>
                   </center>
                   </div>
