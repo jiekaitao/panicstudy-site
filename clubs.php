@@ -111,7 +111,19 @@ include('head.php');
     <hr/>
     <p style='position: relative; margin-left: 10px;'>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
     </p>
-    <button style='position: relative; margin-left: 10px;'>Next</button>
+    <button style='position: relative; margin-left: 10px;'>  
+          <div class="container69">
+          <div class="center69">
+            <button class="btn69">
+              <svg width="180px" height="60px" viewBox="0 0 180 60" class="border">
+                <polyline points="179,1 179,59 1,59 1,1 179,1" class="bg-line" />
+                <polyline points="179,1 179,59 1,59 1,1 179,1" class="hl-line" />
+              </svg>
+              <span>HOVER ME</span>
+            </button>
+          </div>
+        </div>
+</button>
   </div>
 </div>
 
