@@ -594,8 +594,14 @@ window.onload = function() {
   $param_domain = $_SESSION['domain'];
   
   mysqli_stmt_execute($stmt);
+
+
+  $row = $stmt->get_result()->fetch_row();
+  $row_cnt = $row[0];
+
+  
   mysqli_stmt_store_result($stmt);
-  mysqli_stmt_bind_result($stmt, $row_cnt);
+  //mysqli_stmt_bind_result($stmt, $row_cnt);
       
         if ($row_cnt >= 3) { ?>
             
