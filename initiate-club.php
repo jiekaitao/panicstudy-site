@@ -320,10 +320,8 @@ a:hover { color:red; background:yellow; }
     <div class="navigation">
         <ol>
             <li><a href="#"  data-ref="name">Name</a></li>
-            <li><a href="#"  data-ref="uname">Username</a></li>
-            <li><a href="#"  data-ref="email">Email</a></li>
-            <li><a href="#"  data-ref="viewpswd">Password</a></li>
-            <li><a href="#"  data-ref="phone">Phone</a></li>
+            <li><a href="#"  data-ref="uname">School Name</a></li>
+            <li><a href="#"  data-ref="email">School Address</a></li>
         </ol>
     </div>
     <form id="sign-form" class="sign-form">
@@ -337,37 +335,9 @@ a:hover { color:red; background:yellow; }
                 <input id="school_name" name="club_name" type="text" placeholder="Ex. Massachusetts Institute of Technology" autofocus/>
             </li>
             <li>
-                <span><label for="school_address">Type in your school's street <b>address</b>.</label></span>
+                <span><label for="school_address">Type in your <i>school's</i> street <b>address</b>.</label></span>
                 <input id="school_address" class="controls" name="school_address" type="text" placeholder="Start typing here"  autofocus/>
             </li>
-            <li>
-                <span><label for="password">Choose a password</label></span>
-                <input id="viewpswd" name="password" type="text" placeholder="Please choose a cool password."/>
-                <input id="password" name="password" type="password" placeholder="Please choose a cool password." autofocus/>
-                <span id="show-pwd" class="view"></span>
-            </li>
-            <li>
-                <span><label for="phone">Enter your phone number</label></span>
-                    <select name="countryCode" class="country"  >
-                        <option data-countryCode="US" value="1">(+1) USA </option>
-                        <optgroup label="Other countries">
-                           <option data-countryCode="GB" value="91">(+91) INDIA </option>
-                           <option data-countryCode="GB" value="44">(+44) UK </option>
-                           <option data-countryCode="DZ" value="213"> (+213)Algeria</option>
-                           <option data-countryCode="AD" value="376"> (+376) Andorra</option>
-                           <option data-countryCode="AO" value="244">(+244) Angola </option>
-                           <option data-countryCode="AI" value="1264"> (+1264) Anguilla</option>
-                           <option data-countryCode="AG" value="1268">(+1268) Antigua &amp; Barbuda </option>
-                           <option data-countryCode="AR" value="54">(+54) Argentina </option>
-                           <option data-countryCode="AM" value="374"> (+374) Armenia</option>
-                           <option data-countryCode="AW" value="297">(+297) Aruba </option>
-                           <option data-countryCode="AU" value="61"> (+61) Australia</option>
-                           <option data-countryCode="AT" value="43">(+43) Austria </option>
-                           <option data-countryCode="AZ" value="994"> (+994) Azerbaijan</option>
-                           <option data-countryCode="BS" value="1242">(+1242)Bahamas </option>
-                        </optgroup>
-                    </select>
-                    <input id="phone" name="phone" type="text" autofocus/>
             </li>
             <li><p style="margin-top: 45px;font-size: 32pt;float:right">
                 <a href="#" style="color:white;text-decoration:none" id="signup">Let's do this! </a></p></li>
@@ -378,76 +348,6 @@ a:hover { color:red; background:yellow; }
         <div class="error-message"></div>
         
     </form>
-
-<div id="message">
-  <p style='font-size: 0.8em; opacity: 0.8; color: white'>👮‍♂️ Oh no! Its the password police!</i>
-  <!--p id="letter" class="invalid">A <b>lowercase</b> letter</p-->
-  <p id="capital" class="invalid">A <b>capital (uppercase)</b> letter</p>
-  <!--p id="number" class="invalid">A <b>number</b></p-->
-  <p id="length" class="invalid">Minimum of <b>6 characters</b></p>
-</div>
-<br>
-  <br>
-  <br>
-<script>
-var myInput = document.getElementById("password");
-var letter = document.getElementById("letter");
-var capital = document.getElementById("capital");
-var number = document.getElementById("number");
-var length = document.getElementById("length");
-
-// When the user clicks on the password field, show the message box
-myInput.onfocus = function() {
-  document.getElementById("message").style.display = "block";
-}
-
-// When the user clicks outside of the password field, hide the message box
-myInput.onblur = function() {
-  document.getElementById("message").style.display = "none";
-}
-
-// When the user starts to type something inside the password field
-myInput.onkeyup = function() {
-  // Validate lowercase letters
-  var lowerCaseLetters = /[a-z]/g;
-  if(myInput.value.match(lowerCaseLetters)) {  
-    letter.classList.remove("invalid");
-    letter.classList.add("valid");
-  } else {
-    letter.classList.remove("valid");
-    letter.classList.add("invalid");
-  }
-  
-  // Validate capital letters
-  var upperCaseLetters = /[A-Z]/g;
-  if(myInput.value.match(upperCaseLetters)) {  
-    capital.classList.remove("invalid");
-    capital.classList.add("valid");
-  } else {
-    capital.classList.remove("valid");
-    capital.classList.add("invalid");
-  }
-
-  // Validate numbers
-  var numbers = /[0-9]/g;
-  if(myInput.value.match(numbers)) {  
-    number.classList.remove("invalid");
-    number.classList.add("valid");
-  } else {
-    number.classList.remove("valid");
-    number.classList.add("invalid");
-  }
-  
-  // Validate length
-  if(myInput.value.length >= 6) {
-    length.classList.remove("invalid");
-    length.classList.add("valid");
-  } else {
-    length.classList.remove("valid");
-    length.classList.add("invalid");
-  }
-}
-</script>
     <p style='font-size: 0.78em; opacity: 0.8;'><span style='opacity: 0.5;'>Already have an account?</span> <a href='login.php' class='login' style='position: relative; margin-right: 425px; opacity: 0.5; color: slateblue;'>Log In</a></p>
     <br>
     <p style='font-size: 0.78em; opacity: 0.8;'><span style='opacity: 0.5;'>By signing up, you are agreeing to the</span> <a href='terms.php' class='login' style='position: relative; margin-right: 330px; opacity: 0.5; color: slateblue;' target='_blank'>terms</a></p>
@@ -457,7 +357,7 @@ myInput.onkeyup = function() {
 
     <div class="frame" style='opacity: 0.6; position: relative; margin-right: 550px;'>
         <div class="button">
-            <span><a href='index.php'>Cancel</a></span>
+            <span><a href='clubs'>Cancel</a></span>
             <svg>
             <polyline class="o1" points="0 0, 150 0, 150 55, 0 55, 0 0"></polyline>
             <polyline class="o2" points="0 0, 150 0, 150 55, 0 55, 0 0"></polyline>
