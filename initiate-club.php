@@ -338,7 +338,7 @@ a:hover { color:red; background:yellow; }
             <li><a href="#"  data-ref="email">School State</a></li>
         </ol>
     </div>
-    <form id="sign-form" class="sign-form">
+    <form id="sign-form" class="sign-form" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
         <ol class="questions">
             <li>
                 <span><label for="club_name">Please give your study club a <b>name.</b></label></span>
@@ -354,7 +354,7 @@ a:hover { color:red; background:yellow; }
             </li>
             </li>
             <li><p style="margin-top: 45px;font-size: 32pt;float:right">
-                <a href="#" style="color:white;text-decoration:none" id="signup">Let's do this! <i class="fas fa-rocket"></i></a></p></li>
+                <a href="#" onclick="document.getElementById('sign-form').submit()" style="color:white;text-decoration:none" id="signup">Let's do this! <i class="fas fa-rocket"></i></a></p></li>
         </ol>
         <div id="next-page" alt="Kiwi standing on oval"></div>
         <div class="error-message"></div>
