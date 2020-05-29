@@ -191,8 +191,36 @@ include('head.php');
 
         // Close statement
         mysqli_stmt_close($stmt);
-}
+} else {
   ?>
+              <section class="site-section" id="next-section">
+            <div class="container groove" style='margin-top: 15px;'>
+              <div class="row" style='margin-top: 45px;'>
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                <a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Please <b>login</b>.</a>
+                </div>
+                <div class="col-lg-5 ml-auto">
+                  <div class="p-4 mb-3 bg-white">
+                    <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Steps to Approval</h3>
+                    <br>
+                    <div style='opacity: 0.5;'>
+                    <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
+                    <p class="mb-4">Have at least three of your schoolmates register with their school provided email.</p>
+
+                    <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
+                    <p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation)</b></i> </p>
+
+                    <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
+                    <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <b><i>(Level 2 Validation)</b></i></p>
+                    <br>
+                    <br>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+<?php } ?>
        <?php if ($_SESSION['loggedin']!=true) { ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a><?php } ?>
             </p>
           </div>
