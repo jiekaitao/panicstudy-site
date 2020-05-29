@@ -331,6 +331,24 @@ strong{font-weight:600;}
 strong{margin:0;padding:0;border:0;}
 strong{font-weight:bold;}
 }
+
+
+
+
+@media all{
+::-webkit-input-placeholder{color:inherit;opacity:.54;}
+*{box-sizing:border-box;}
+:-ms-input-placeholder{color:#6a737d;}
+::-ms-input-placeholder{color:#6a737d;}
+::placeholder{color:#6a737d;}
+.bg-purple{background-color:#f05e23!important;}
+.text-uppercase{text-transform:uppercase!important;}
+}
+
+@media all{
+.label{display:inline-block;padding:3px 4px;font-size:12px;font-weight:600;line-height:1;color:#fff;border-radius:2px;box-shadow:inset 0 -1px 0 rgba(27,31,35,.12);}
+.label:hover{text-decoration:none;}
+}
     </style>
     
     <!-- MAIN CSS -->
