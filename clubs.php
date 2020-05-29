@@ -105,9 +105,8 @@ include('head.php');
 <hr>
 
 <section class="site-section" id="next-section">
-  <div class="groove">
-      <div class="container">
-        <div class="row">
+      <div class="container groove" style='margin-top: 15px;'>
+        <div class="row" style='margin-top: 15px;'>
           <div class="col-lg-6 mb-5 mb-lg-0">
             <form action="#" class="">
 
@@ -169,7 +168,6 @@ include('head.php');
           </div>
         </div>
       </div>
-</div>
     </section>
 
 
