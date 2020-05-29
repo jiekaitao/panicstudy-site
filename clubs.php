@@ -106,7 +106,7 @@ include('head.php');
 
 <section class="site-section" id="next-section">
       <div class="container groove" style='margin-top: 15px;'>
-        <div class="row" style='margin-top: 15px;'>
+        <div class="row" style='margin-top: 45px;'>
           <div class="col-lg-6 mb-5 mb-lg-0">
             <form action="#" class="">
 
