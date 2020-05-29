@@ -366,13 +366,6 @@ strong{font-weight:bold;}
 
 
 
-body {
-	padding-top: 50px;
-	padding-bottom: 20px;
-	font-family: 'Ubuntu', sans-serif;
-	background: #353535;
-	color: #FFF;
-}
 .jumbotron h1 {
 	color: #353535;
 }
