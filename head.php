@@ -390,11 +390,15 @@ strong{font-weight:bold;}
     box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset;
     transition: width .4s ease-in-out;
   }
+  
 
 .blue span {
     background-color: #34c2e3;
   }
 
+  .green span {
+    background-color: #89ba16;
+  }
 
 
     </style>
