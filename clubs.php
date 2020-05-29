@@ -169,7 +169,9 @@ include('head.php');
                   <h3>Progress</h3>
                   <br>
                   <br>
-           
+                  <p>Great Job! You and your study club completed Step 1. <br><br>
+                     Have yourself, or any one of your club members to push<br>
+                     the "initiate" button found below. </p>
 
 
                   <br>
