@@ -597,12 +597,14 @@ window.onload = function() {
   mysqli_stmt_store_result($stmt);
   mysqli_stmt_bind_result($stmt, $row_cnt);
       
-        if ($row_cnt >= 3) 
-            {
-            if ($_SESSION['loggedin']==true) 
-            { ?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt)); ?>/3 Let's Go! &#8594;</a> <?php } ?>
+        if ($row_cnt >= 3) { ?>
+            
+            <a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt)); ?>/3 Let's Go! &#8594;</a> 
+
             <?php } else { 
-            if ($_SESSION['loggedin']==true) { ?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars($row_cnt); ?>/3 Learn More &#8594;</a> <?php } ?>
+
+            ?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars($row_cnt); ?>/3 Learn More &#8594;</a>
+            
             <?php } 
 
 
