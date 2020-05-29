@@ -341,7 +341,8 @@ strong{font-weight:bold;}
 :-ms-input-placeholder{color:#6a737d;}
 ::-ms-input-placeholder{color:#6a737d;}
 ::placeholder{color:#6a737d;}
-.bg-purple{background-color:#f05e23!important;}
+.bg-purple{background-color:#6f42c1!important;}
+.bg-orange{background-color:#f05e23!important;}
 .text-uppercase{text-transform:uppercase!important;}
 }
 
