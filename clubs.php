@@ -181,6 +181,7 @@ include('head.php');
         </center>
                   </div>
                   <div class="col-lg-5 ml-auto">
+                  <hr width="1" size="500">
                     <div class="p-4 mb-3 bg-white">
                       <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Steps to Approval</h3>
                       <br>
@@ -226,6 +227,7 @@ include('head.php');
               </div>
                 </div>
                 <div class="col-lg-5 ml-auto">
+                <hr width="1" size="500">
                   <div class="p-4 mb-3 bg-white">
                     <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Steps to Approval</h3>
                     <br>
@@ -268,6 +270,7 @@ include('head.php');
                 </div>
                 </div>
                 <div class="col-lg-5 ml-auto">
+                <hr width="1" size="500">
                   <div class="p-4 mb-3 bg-white">
                     <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Steps to Approval</h3>
                     <br>
