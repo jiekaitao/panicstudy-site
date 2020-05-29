@@ -166,7 +166,7 @@ include('head.php');
             <a href="https://panicstudy.com/invite" class="btn btn-dark btn-md px-4 border-width-2">Invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates with the email domain " @<?php echo htmlspecialchars($_SESSION['domain']); ?> "</a>
               <br>
               <br>
-              <div class="progress-bar blue stripes">
+              <div class="progress-bar blue">
               <span style="width: 40%"></span>
               </div>
                 </div>
