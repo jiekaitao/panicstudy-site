@@ -79,7 +79,7 @@ include('head.php');
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">What are online study clubs?</h2>
-            <p class="lead">Online study clubs are groups of users who share the same email domain. <i>(Ex. example@domain.com)</i> </p>
+            <p class="lead">Online study clubs are groups of users who share the same email domain. <br><i>(Ex. example@<b>domain.com</b>)</i> </p>
             <p>So are they used for? </p>
           </div>
         </div>
