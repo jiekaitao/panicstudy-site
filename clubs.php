@@ -104,9 +104,6 @@ include('head.php');
 
 <hr>
 
-<div class="row">
-    <div class="col-md-3 col-sm-3 col-xs-6"> <a href="#" class="btn btn-sm animated-button victoria-one">Sign up</a> </div>
-
 
     <?php
   if ($_SESSION['loggedin']==true) {
