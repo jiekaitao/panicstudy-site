@@ -103,11 +103,15 @@ include('head.php');
 
 
 
+    <li>
+<a href="#LINK 3">
+<h2>Note  #3</h2><hr />
+<p>Note Content #3</p>
+</a>
+</li>
 
-    box-shadow: 5px 5px 20px;
 
 
-    
     <?php
   if ($_SESSION['loggedin']==true) {
   $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
