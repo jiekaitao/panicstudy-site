@@ -264,6 +264,7 @@ include('head.php');
               <div class="row" style='margin-top: 45px;'>
                 <div class="col-lg-6 mb-5 mb-lg-0">
                   <center>
+                  <i class="fas fa-user-lock fa-3x"></i>
                 <a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>login</b>.</a>
                 </center>
                 </div>
