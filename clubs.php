@@ -134,6 +134,7 @@ include('head.php');
                   </div>
                   <div class="col-lg-5 ml-auto">
                     <div class="p-4 mb-3 bg-white">
+                      <h3 class="mb-0 font-weight-bold">Steps to Approval</h3>
                       <p class="mb-0 font-weight-bold">Address</p>
                       <p class="mb-4">203 Fake St. Mountain View, San Francisco, California, USA</p>
 
