@@ -155,14 +155,14 @@ include('head.php');
               </div>
             </section>
 
-            <?php } else { 
+            <?php } else { $amt_missing = 3 - $row_cnt;
 
             ?>
             <section class="site-section" id="next-section">
             <div class="container groove" style='margin-top: 15px;'>
               <div class="row" style='margin-top: 45px;'>
                 <div class="col-lg-6 mb-5 mb-lg-0">
-                  
+                <a href="https://panicstudy.com/invite" class="btn btn-dark btn-md px-4 border-width-2">Invite at least <?php echo htmlspecialchars($amt_missing); ?> more classmates with the email "@<?php echo htmlspecialchars($_SESSION['email']); ?>"</a>
                 </div>
                 <div class="col-lg-5 ml-auto">
                   <div class="p-4 mb-3 bg-white">
