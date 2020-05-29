@@ -173,8 +173,9 @@ include('head.php');
                      Have yourself, or any one of your club members to push<br>
                      the "initiate" button found below. </p>
 
-
                   <br>
+                  <br>
+                  <a href="https://panicstudy.com/initiate-club" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Initiate Study Club &#8594;</a> 
                   <br>
                   <div class="progress-bar green stripes">
                   <span style="width: 50%"></span>
@@ -184,6 +185,7 @@ include('head.php');
                   <hr width="1" size="500">
                     <div class="p-4 mb-3 bg-white">
                       <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Steps to Approval</h3>
+                      <hr>
                       <br>
                       <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
                       <p class="mb-4">Have at least three of your schoolmates register with their school provided email.</p>

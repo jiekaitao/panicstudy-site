@@ -1,57 +1,7 @@
 <html>
     <!DOCTYPE html>
     <head>
-    <?php
-    session_start();
-    if($_SESSION['redirected']!='yes') {
-    $_SESSION['redirected'] = 'yes';
-    header("Location: https://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"], true, 301);
-    } else {
-      $_SESSION['redirected'] = 'null';
-    }
-    ?>
-
-
-
-<!-- Toast Bars -->
-
-
-<?php if($_SESSION['toast_sign_up']==true) { 
-$_SESSION['toast_sign_up']=False;
-?>
-<script>
-$.toast({
-    text: "Thanks for registering!", // Text that is to be shown in the toast
-    heading: 'Success', // Optional heading to be shown on the toast
-    icon: 'success', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-
-$.toast({
-    heading: 'Information',
-    text: 'Please click the link sent to your email, <?php echo htmlspecialchars($_SESSION['email']) ?>, to verify your account.',
-    icon: 'info',
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-})
-</script>
-<?php } ?>
-
-
-
-
-
-    <title>Panic Study - Sign Up</title>
+    <title>Panic Study &mdash; Initiate Your Online Study Club</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="" />
@@ -379,16 +329,16 @@ a:hover { color:red; background:yellow; }
     <form id="sign-form" class="sign-form">
         <ol class="questions">
             <li>
-                <span><label for="name">What is your <b>first and last name?</b></label></span>
-                <input class="active" id="name" name="name" type="text" placeholder="Enter your full name" autofocus/>
+                <span><label for="club_name">Please give your study club a <b>name.</b></label></span>
+                <input class="active" id="club_name" name="club_name" type="text" placeholder="Ex. Riviera Bulldogs" autofocus/>
             </li>
             <li>
-                <span><label for="uname">Please pick a <b>username</b>.</label></span>
-                <input id="uname" name="username" type="text" placeholder="Enter a username" autofocus/>
+                <span><label for="club_name">Please type your study club's official <b>school name</b>.</label></span>
+                <input id="school_name" name="club_name" type="text" placeholder="Ex. Massachusetts Institute of Technology" autofocus/>
             </li>
             <li>
-                <span><label for="email">Enter your <b>email</b></label></span>
-                <input id="email" name="email" type="text" placeholder="Email"  autofocus/>
+                <span><label for="school_address">Type in your school's street <b>address</b>.</label></span>
+                <input id="school_address" class="controls" name="school_address" type="text" placeholder="Start typing here"  autofocus/>
             </li>
             <li>
                 <span><label for="password">Choose a password</label></span>
@@ -706,4 +656,11 @@ myInput.onkeyup = function() {
       </script>
       </style>
       </div>
+
+
+
+      <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1yEtxqlhKbDmYHOhlWvou-fi1DBnMy4w&libraries=places"></script>
+
+
+
 </html>
