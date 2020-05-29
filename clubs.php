@@ -166,19 +166,17 @@ include('head.php');
                   <div class="col-lg-6 mb-5 mb-lg-0">
                   <br>
                   <center>
-                  <div class="centerit">
                   <h3>Progress</h3>
                   <br>
                   <br>
            
 
 
-              <br>
-              <br>
-              <div class="progress-bar green">
-              <span style="width: 50%"></span>
-        </div>
-        </center>
+                  <br>
+                  <br>
+                  <div class="progress-bar green stripes absolute">
+                  <span style="width: 50%"></span>
+                  </center>
                   </div>
                   <div class="col-lg-5 ml-auto">
                   <hr width="1" size="500">
@@ -214,16 +212,16 @@ include('head.php');
                 <div class="col-lg-6 mb-5 mb-lg-0">
                   <br>
                   <center>
-                  <div class="centerit">
+
                   <h3>Progress</h3>
                   <br>
                   <br>
             <a href="https://panicstudy.com/invite" class="btn btn-dark btn-md px-4 border-width-2">Please invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain @<?php echo htmlspecialchars($_SESSION['domain']); ?></a>
               <br>
               <br>
-              <div class="progress-bar green">
-              <span style="width: 0%"></span>
-            </div>
+              <div class="progress-bar green stripes">
+              <span style="width: 15%"></span>
+
             <center>
               </div>
                 </div>
@@ -266,9 +264,8 @@ include('head.php');
               <div class="row" style='margin-top: 45px;'>
                 <div class="col-lg-6 mb-5 mb-lg-0">
                   <center>
-
                 <a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Please <b>login</b>.</a>
-</center>
+                </center>
                 </div>
                 </div>
                 <div class="col-lg-5 ml-auto">
