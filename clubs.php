@@ -188,6 +188,7 @@ include('head.php');
                       <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
                       <p class="mb-4">Have at least three of your schoolmates register with their school provided email.</p>
 
+                      <hr>
                       <div style='opacity: 0.5;'>
                       <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
                       <p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation)</b></i> </p>
@@ -229,7 +230,8 @@ include('head.php');
                 <div class="col-lg-5 ml-auto">
                 <hr width="1" size="500">
                   <div class="p-4 mb-3 bg-white">
-                    <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Steps to Approval</h3>
+                    <h3 class="mb-0 font-weight-bold" style='font-size: 0.9em;'>Steps to Approval</h3>
+                    <hr>
                     <br>
                     <div style='opacity: 0.5;'>
                     <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
@@ -272,7 +274,7 @@ include('head.php');
                 <div class="col-lg-5 ml-auto">
                 <hr width="1" size="500">
                   <div class="p-4 mb-3 bg-white">
-                    <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Steps to Approval</h3>
+                    <h3 class="mb-0 font-weight-bold" style='font-size: 0.9em;'>Steps to Approval</h3>
                     <br>
                     <div style='opacity: 0.5;'>
                     <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
