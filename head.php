@@ -351,6 +351,10 @@ strong{font-weight:bold;}
 .label{display:inline-block;padding:3px 4px;font-size:12px;font-weight:600;line-height:1;color:#fff;border-radius:2px;box-shadow:inset 0 -1px 0 rgba(27,31,35,.12);}
 .label:hover{text-decoration:none;}
 }
+
+
+
+.groove {border-style: groove;}
     </style>
     
     <!-- MAIN CSS -->
