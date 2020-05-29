@@ -243,7 +243,7 @@ window.onload = function() {
 
 
             ?>
-            <h2 class="section-title mb-2">There are currently <?php echo htmlspecialchars($row_cnt) ?> connected study clubs</h2>
+            <h2 class="section-title mb-2">There are currently <?php echo htmlspecialchars($row_cnt); ?> connected study clubs</h2>
           </div>
         </div>
         
@@ -460,25 +460,25 @@ window.onload = function() {
           
         </ul>
 
-        <!--div class="row pagination-wrap">
+        <div class="row pagination-wrap">
           <div class="col-md-6 text-center text-md-left mb-4 mb-md-0">
-            <span>Showing 1-7 Of 43,167 Jobs</span>
+            <span>Showing 1-7 Of <?php echo htmlspecialchars($row_cnt); ?> Online Study Clubs</span>
           </div>
           <div class="col-md-6 text-center text-md-right">
             <div class="custom-pagination ml-auto">
-              <a href="#" class="prev">Prev</a>
+              <!--a href="#" class="prev">Prev</a>
               <div class="d-inline-block">
               <a href="#" class="active">1</a>
               <a href="#">2</a>
               <a href="#">3</a>
               <a href="#">4</a>
               </div>
-              <a href="#" class="next">Next</a>
+              <a href="#" class="next">Next</a-->
             </div>
           </div>
         </div>
 
-      </div-->
+      </div>
     </section>
 
     <section class="py-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
