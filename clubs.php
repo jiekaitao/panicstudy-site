@@ -139,12 +139,13 @@ include('head.php');
                       <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"></i></p>
                       <p class="mb-4">Have at least three of your schoolmates register with their school provided email.</p>
 
+                      <div style='opacity: 0.5;'>
                       <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"></i></p>
-                      <p class="mb-4">Head to this page and initiate your club. (Level 1 Validation) </p>
+                      <p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation)</b></i> </p>
 
                       <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"></i></p>
-                      <p class="mb-0">Request official school validation to enroll in the Student-Educator program. (Level 2 Validation)</p>
-
+                      <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <b><i>(Level 2 Validation)</b></i></p>
+                      </div>
                     </div>
                   </div>
                 </div>
