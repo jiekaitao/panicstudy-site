@@ -86,7 +86,7 @@ include('head.php');
                 <li>Get your study club <b>connected</b> though this troubling time.</li>
                 <li>Engage your club in <b>a fun and competitive ranking system</b> by contributing to the online forums. </li> <!-- Organize and grow your club's online presence by getting rewarded for supporting the community forums -->
                 <li>Get access to the <a href="https://panicstudy.com/student-educator-program" style='text-decoration: none;'><b>Student Educator Program</b></a> and earn community service hours online!</li>
-                <li></li>
+                <li><strong class="State State--green State--small f6 text-capitalize v-align-middle" title="State of approved">approved</strong></li>
           </ul>
           </div>
         </div>
