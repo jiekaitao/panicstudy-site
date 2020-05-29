@@ -71,7 +71,7 @@ include('head.php');
 <br>
     <section class="site-section pt-0" class='groove'>
     <br>
-      <div class="container">
+      <div class="container groove">
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
               <img src="images/clubs_info.gif" alt="Image" class="img-fluid img-shadow" alt="animated" />
