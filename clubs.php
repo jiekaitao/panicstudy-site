@@ -102,14 +102,7 @@ include('head.php');
     </section>
 
 
-<div class="snote">
-<li>
-<a href="#LINK 3">
-<h2>Note  #3</h2><hr />
-<p>Note Content #3</p>
-</a>
-</li>
-</div>
+<hr>
 
 
     <?php
