@@ -80,7 +80,14 @@ include('head.php');
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">What are online study clubs?</h2>
             <p class="lead">Online study clubs are groups of users who share the same email domain. <br><i>(Ex. example@<b>domain.com</b>)</i> </p>
-            <p>So are they used for? </p>
+            <p>So what exactly are they used for? </p>
+            <br>
+            <ul>
+                <li>Get your study club <b>connected</b> though this troubling time.</li>
+                <li>Engage your club in <b>a fun and competitive ranking system</b> by contributing to the online forums. </li> <!-- Organize and grow your club's online presence by getting rewarded for supporting the community forums -->
+                <li>Get access to the <a href="https://panicstudy.com/student-educator-program" style='text-decoration: none;'><b>Student Educator Program</b></a> and earn community service hours online!</li>
+                <li></li>
+          </ul>
           </div>
         </div>
       </div>
