@@ -254,7 +254,7 @@ mysqli_stmt_close($stmt);
               $param_created_by = $_SESSION['id'];
               
               if($stmt == false) {
-                die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
+                $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
             }
 
               // Attempt to execute the prepared statement
