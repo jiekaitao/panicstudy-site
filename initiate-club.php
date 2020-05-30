@@ -265,7 +265,6 @@ mysqli_free_result($result);
 
               // Attempt to execute the prepared statement
               if(mysqli_stmt_execute($stmt)){
-                $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
                   // Send success email
     
     
@@ -296,7 +295,7 @@ mysqli_free_result($result);
                   $email->addContent(
                       "text/html", "
 
-
+                     This is a test email, someone created club.
 
 
 
