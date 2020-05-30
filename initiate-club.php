@@ -259,7 +259,7 @@ mysqli_stmt_close($stmt);
             }
 
               // Attempt to execute the prepared statement
-              if(mysqli_stmt_execute($stmt)){
+              //if(mysqli_stmt_execute($stmt)){
                 $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
                   // Send success email
     
@@ -297,12 +297,12 @@ mysqli_stmt_close($stmt);
                   exit();
     
     
-              } else {
+              /*} else {
                 $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
                 $_SESSION['php_err'] = "general(1)";
                 header("Location: https://panicstudy.com/");
                 exit();
-              }
+              }*/
           //}
 
 
