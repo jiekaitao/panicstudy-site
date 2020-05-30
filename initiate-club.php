@@ -567,9 +567,9 @@ a:hover { color:red; background:yellow; }
         }
 </script>
 
-<div style='position: relative; margin-top: -138px; opacity: 0.2; margin-bottom: 80px;'>
+<!--div style='position: relative; margin-top: -138px; opacity: 0.2; margin-bottom: 80px;'-->
         <!-- SSL DATA -->
-        <script type="text/javascript"> //<![CDATA[
+        <!--script type="text/javascript"> //<![CDATA[
         var tlJsHost = ((window.location.protocol == "https:") ? "https://secure.trust-provider.com/" : "http://www.trustlogo.com/");
         document.write(unescape("%3Cscript src='" + tlJsHost + "trustlogo/javascript/trustlogo.js' type='text/javascript'%3E%3C/script%3E"));
       //]]></script>
@@ -577,7 +577,7 @@ a:hover { color:red; background:yellow; }
         TrustLogo("https://www.positivessl.com/images/seals/positivessl_trust_seal_lg_222x54.png", "POSDV", "none");
       </script>
       </style>
-      </div>
+      </div-->
 
 
 
