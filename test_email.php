@@ -10,6 +10,13 @@ mysqli_fetch_all($result, MYSQLI_ASSOC);
 foreach ($result as $key => $value) {
     echo "Key: $key; Value: $value\n";
 }
+
+/* fetch associative array */
+while ($row = mysqli_fetch_assoc($result)) {
+    printf ("%s (%s)\n", $row["email"]);
+}
+
+    
 echo "f";
 // Free result set
 mysqli_free_result($result);
