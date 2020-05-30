@@ -1,21 +1,14 @@
-<?php 
+<?php
 include_once("config.php");
 
+$sql = "SELECT email FROM users ORDER BY id WHERE domain = 'panicstudy.com'";
+$result = mysqli_query($link, $sql);
 
-$sql = "SELECT email FROM users WHERE domain = ?"; 
-$stmt = mysqli_prepare($link, $sql);
+// Fetch all
+mysqli_fetch_all($result, MYSQLI_ASSOC);
 
-mysqli_stmt_bind_param($stmt, "s", $param_domain);
-$param_domain = "panicstudy.com";
-
-$result = mysqli_stmt_execute($stmt);
-
-// Associative array
-//$row = mysqli_fetch_assoc($result);
-//printf ("%s (%s)\n", $row["email"]);
-
-while ($row = mysqli_fetch_assoc($result)) {
-    echo $row["email"];
+foreach ($result as $key => $value) {
+    echo "Key: $key; Value: $value\n";
 }
 
 // Free result set

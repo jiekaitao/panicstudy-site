@@ -15,7 +15,7 @@ if($_SESSION['redirected']!='yes') {
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="" />
     <meta name="keywords" content="" />
-    <meta name="author" content="CMD Book" />
+    <meta name="author" content="Jack Tao" />
     <link rel="shortcut icon" href="ftco-32x32.png">
     <meta name="title" content="Panic Study - Your online portal for efficient studying! ">
     <meta name="description" content="Sometimes studying last minute is mandatory. Efficient studying is available here when you need it!">
