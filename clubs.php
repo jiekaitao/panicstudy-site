@@ -105,8 +105,9 @@ include('head.php');
 
 <hr>
 
-
-<img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; align-content: center; width: 50%">
+<center>
+<img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; align-content: center; max-width: 50%">
+</center>
 <?php
 
 
