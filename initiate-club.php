@@ -43,7 +43,7 @@ $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<
       if(mysqli_num_rows($result) > 0)
       {
         $_SESSION['club_err'] = "club exists";
-        header("Location: https://panicstudy.com/club");
+        header("Location: https://panicstudy.com");
         exit();
       }
     } else {
