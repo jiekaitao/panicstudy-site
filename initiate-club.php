@@ -274,10 +274,25 @@ mysqli_free_result($result);
 
 
                   //Send email to all users with the respective club
+
+
+
+                  $sql = "SELECT email FROM users WHERE domain = ?";
+                  $stmt = mysqli_prepare($link, $sql);
+                  mysqli_stmt_bind_param($stmt, "s", $param_domain);
+                  $result = mysqli_stmt_execute($stmt);
+
+                  while($row=mysqli_fetch_assoc($result)){
+                  $emailv = $row['email'];
+
+
+
+
+
                   $email = new \SendGrid\Mail\Mail();
-                  $email->setFrom("no-reply@panicstudy.com", "Panic Study");
-                  $email->setSubject("Bell Ninja Account Verification for ".$_SESSION['username']."");
-                  $email->addTo($_SESSION['email'], $_SESSION['firstname']);
+                  $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
+                  $email->setSubject("".$_SESSION['username']." Initiated the study club '".$club_name."'!");
+                  $email->addTo($emailv, "Club Members");
                   $email->addContent(
                       "text/html", "
 
@@ -296,6 +311,25 @@ mysqli_free_result($result);
                   } catch (Exception $e) {
                       echo 'Caught exception: ',  $e->getMessage(), "\n";
                   }
+
+
+
+
+
+
+
+
+
+
+
+                  }
+
+
+
+
+
+
+
                   
                   $_SESSION['clubs'] = "created";
                   header("Location: https://panicstudy.com/");
