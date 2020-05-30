@@ -377,8 +377,8 @@ a:hover { color:red; background:yellow; }
     <br>
     
     <div class="button">
-    <div class="frame" style='opacity: 0.6; position: relative; margin-right: 550px;'>
-            <span><a href='clubs'>Cancel</a></span>
+    <div class="frame" style='opacity: 0.6; position: relative; margin-right: 550px; z-index: 5;'>
+            <span><a href='clubs' style='display: table-cell; vertical-align: middle;'>Cancel</a></span>
             <svg>
             <polyline class="o1" points="0 0, 150 0, 150 55, 0 55, 0 0"></polyline>
             <polyline class="o2" points="0 0, 150 0, 150 55, 0 55, 0 0"></polyline>
