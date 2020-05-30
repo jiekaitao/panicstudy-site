@@ -187,14 +187,14 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     
     
               } else {
-                $_SESSION['php_err'] = "general";
+                $_SESSION['php_err'] = "general(1)";
                 header("Location: https://panicstudy.com/");
                 exit();
               }
           }
 
 
-          $_SESSION['php_err'] = "general";
+          $_SESSION['php_err'] = "general(2)";
           header("Location: https://panicstudy.com/");
           exit();
 
