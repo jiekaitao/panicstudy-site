@@ -4,13 +4,13 @@ include_once("config.php");
 $sql = "SELECT email FROM users ORDER BY id WHERE domain = 'panicstudy.com'";
 $result = mysqli_query($link, $sql);
 
-/* fetch associative array */
-while ($row = mysqli_fetch_assoc($result)) {
-    echo htmlspecialchars("%s (%s)\n", $row["email"]);
+$result=mysqli_query($link,$sql);
+while($row=mysqli_fetch_assoc($result)){
+$var= $row['email'];
+echo $var;
 }
 
-    
-echo "f";
+echo "fteteef";
 // Free result set
 mysqli_free_result($result);
 
