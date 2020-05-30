@@ -304,7 +304,7 @@ window.onload = function() {
               </div>
               <div class="job-listing-meta">
                 <?php if($club_status!="unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span> <?php } else { ?>
-                <span class="badge badge-danger">VERIFIED ❌ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span><?php } ?>
+                <span class="badge badge-danger">VERIFIED ✖ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span><?php } ?>
               </div>
             </div>
             
