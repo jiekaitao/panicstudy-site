@@ -2,7 +2,7 @@
 include_once("config.php");
 
 
-$sql = "SELECT email FROM clubs WHERE domain = ?"; 
+$sql = "SELECT email FROM users WHERE domain = ?"; 
 $stmt = mysqli_prepare($link, $sql);
 
 mysqli_stmt_bind_param($stmt, "s", $param_domain);
