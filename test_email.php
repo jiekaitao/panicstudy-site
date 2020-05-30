@@ -13,7 +13,7 @@ foreach ($result as $key => $value) {
 
 /* fetch associative array */
 while ($row = mysqli_fetch_assoc($result)) {
-    printf ("%s (%s)\n", $row["email"]);
+    echo htmlspecialchars("%s (%s)\n", $row["email"]);
 }
 
     
