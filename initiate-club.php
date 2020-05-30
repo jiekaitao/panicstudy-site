@@ -72,7 +72,8 @@ mysqli_stmt_close($stmt);
   mysqli_stmt_store_result($stmt);
   // Close statement
   mysqli_stmt_close($stmt);
-
+  // close the result. 
+  mysqli_free_result($result); 
   
   if ($row_cnt >= 3) {
 
@@ -93,6 +94,8 @@ mysqli_stmt_close($stmt);
     mysqli_stmt_store_result($stmt);
     // Close statement
     mysqli_stmt_close($stmt);
+    // close the result. 
+    mysqli_free_result($result); 
 
         
       if ($row_cntf != 0) 
@@ -101,17 +104,12 @@ mysqli_stmt_close($stmt);
             header("Location: https://panicstudy.com");
             exit();
           } 
-        // close the result. 
-        mysqli_free_result($result); 
 
     } else {
       $_SESSION['club_err'] = "need 3";
       header("Location: https://panicstudy.com");
       exit();
     }
-// Close statement
-mysqli_stmt_close($stmt);
-
 
 
 
@@ -135,16 +133,16 @@ $row_cntf = $row[0];
 mysqli_stmt_store_result($stmt);
 // Close statement
 mysqli_stmt_close($stmt);
-
+// close the result. 
+mysqli_free_result($result); 
     
-  if ($row_cntf != 0) 
-      { 
-        $_SESSION['club_err'] = "club exists";
-        header("Location: https://panicstudy.com");
-        exit();
-      } 
-    // close the result. 
-    mysqli_free_result($result); 
+if ($row_cntf != 0) 
+    { 
+      $_SESSION['club_err'] = "club exists";
+      header("Location: https://panicstudy.com");
+      exit();
+    } 
+
 
 
 //Triple check if there are more than 3 users
@@ -164,7 +162,8 @@ $row_cnt = $row[0];
 mysqli_stmt_store_result($stmt);
 // Close statement
 mysqli_stmt_close($stmt);
-
+// close the result. 
+mysqli_free_result($result); 
 
   if ($row_cnt >= 3) {
       // Close statement
@@ -188,7 +187,8 @@ mysqli_stmt_close($stmt);
       mysqli_stmt_store_result($stmt);
       // Close statement
       mysqli_stmt_close($stmt);
-      
+      // close the result. 
+      mysqli_free_result($result); 
           
         if ($row_cntf != 0) 
         { 
@@ -233,7 +233,10 @@ mysqli_stmt_close($stmt);
         //everything checks out
         // Close statement
         mysqli_stmt_close($stmt);
+        // close the result. 
+        mysqli_free_result($result); 
 
+        
         $timee = new Datetime("now");
         $timestamp = $timee->format('U');
             
