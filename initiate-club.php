@@ -46,6 +46,10 @@ $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<
         header("Location: https://panicstudy.com/club");
         exit();
       }
+    } else {
+      $_SESSION['club_err'] = "need 3";
+      header("Location: https://panicstudy.com");
+      exit();
     }
 // Close statement
 mysqli_stmt_close($stmt);
