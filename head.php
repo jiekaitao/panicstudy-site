@@ -577,7 +577,7 @@ $.toast({
                 </ul>
               </li>
               <li class="has-children">
-              <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login' || $_SESSION['page']=='terms') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
+              <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login' || $_SESSION['page']=='terms' || $_SESSION['page']=='manage-clubs') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
               <ul class="dropdown">
                   <li><a href="login">Login/Signup</a></li>
                   <li><a href="portal">Portal</a></li>
@@ -612,7 +612,7 @@ $.toast({
             <div class="dropdownf-content">
               <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
               <a href="https://panicstudy.com/d/account"><span><b>Manage Account</b></span></a><hr>
-              <a href="https://panicstudy.com/d/clubs"><span><b>Manage Clubs</b></a><hr>
+              <a href="https://panicstudy.com/manage-clubs"><span><b>Manage Clubs</b></a><hr>
               <a href="https://panicstudy.com/php/logout"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 35px;">Log Out</button></center></a>
 
                 <script type="text/javascript">
