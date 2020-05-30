@@ -282,34 +282,34 @@ mysqli_free_result($result);
                   $result = mysqli_stmt_execute($stmt);
 
                   while($row=mysqli_fetch_assoc($result)){
-                  $emailv = $row['email'];
+                    $emailv = $row['email'];
 
 
 
 
 
-                  $email = new \SendGrid\Mail\Mail();
-                  $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
-                  $email->setSubject("".$_SESSION['username']." Initiated the study club '".$club_name."'!");
-                  $email->addTo($emailv, "Club Members");
-                  $email->addContent(
-                      "text/html", "
+                    $email = new \SendGrid\Mail\Mail();
+                    $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
+                    $email->setSubject("".$_SESSION['username']." Initiated the study club '".$club_name."'!");
+                    $email->addTo($emailv, "Club Members");
+                    $email->addContent(
+                        "text/html", "
 
-                     This is a test email, someone created club.
+                      This is a test email, someone created club.
 
 
 
-                      "
-                    );
-                  $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
-                  try {
-                      $response = $sendgrid->send($email);
-                      print $response->statusCode() . "\n";
-                      print_r($response->headers());
-                      print $response->body() . "\n";
-                  } catch (Exception $e) {
-                      echo 'Caught exception: ',  $e->getMessage(), "\n";
-                  }
+                        "
+                      );
+                    $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+                    try {
+                        $response = $sendgrid->send($email);
+                        print $response->statusCode() . "\n";
+                        print_r($response->headers());
+                        print $response->body() . "\n";
+                    } catch (Exception $e) {
+                        echo 'Caught exception: ',  $e->getMessage(), "\n";
+                    }
 
 
 
