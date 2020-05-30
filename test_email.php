@@ -12,10 +12,10 @@ $result = mysqli_stmt_execute($stmt);
 
 // Associative array
 //$row = mysqli_fetch_assoc($result);
-printf ("%s (%s)\n", $row["email"]);
+//printf ("%s (%s)\n", $row["email"]);
 
 while ($row = mysqli_fetch_assoc($result)) {
-    echo $row;
+    echo $row["email"];
 }
 
 // Free result set
