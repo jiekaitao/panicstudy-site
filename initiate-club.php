@@ -259,6 +259,7 @@ mysqli_stmt_close($stmt);
 
               // Attempt to execute the prepared statement
               if(mysqli_stmt_execute($stmt)){
+                $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
                   // Send success email
     
     
