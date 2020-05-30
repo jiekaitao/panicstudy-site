@@ -148,6 +148,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
               $param_created_at = $timestamp;
               $param_created_by = $_SESSION['id'];
               
+              if($stmt == false) {
+                die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
+            }
+            
               // Attempt to execute the prepared statement
               if(mysqli_stmt_execute($stmt)){
                   // Send success email
