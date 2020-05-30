@@ -38,7 +38,7 @@ $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<
       mysqli_stmt_bind_param($stmt, "s", $param_domain);
       $param_domain = $_SESSION['domain'];
       
-      mysqli_stmt_execute($stmt);
+      $result = mysqli_stmt_execute($stmt);
     
       if(mysqli_num_rows($result) > 0)
       {
@@ -62,7 +62,7 @@ $stmt = mysqli_prepare($link, $sql);
 mysqli_stmt_bind_param($stmt, "s", $param_domain);
 $param_domain = $_SESSION['domain'];
 
-mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_execute($stmt);
 
 if(mysqli_num_rows($result) > 0)
 {
