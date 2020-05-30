@@ -240,7 +240,8 @@ mysqli_stmt_close($stmt);
           // Prepare an insert statement
           $sql = "INSERT INTO clubs (club_name, club_school, logo, domain, created_at, created_by) VALUES (?, ?, ?, ?, ?, ?)";
     
-          if($stmt = mysqli_prepare($link, $sql)){
+          //if($stmt = mysqli_prepare($link, $sql)){
+            $stmt = mysqli_prepare($link, $sql);
               // Bind variables to the prepared statement as parameters
               // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
               mysqli_stmt_bind_param($stmt, "ssssii", $param_club_name, $param_club_school, $param_logo, $param_domain, $param_created_at, $param_created_by);
@@ -269,7 +270,7 @@ mysqli_stmt_close($stmt);
 
 
                   $email = new \SendGrid\Mail\Mail();
-                  $email->setFrom("no-reply@cmdbook.com", "CMD Book");
+                  $email->setFrom("no-reply@panicstudy.com", "Panic Study");
                   $email->setSubject("Bell Ninja Account Verification for ".$_SESSION['username']."");
                   $email->addTo($_SESSION['email'], $_SESSION['firstname']);
                   $email->addContent(
@@ -302,7 +303,7 @@ mysqli_stmt_close($stmt);
                 header("Location: https://panicstudy.com/");
                 exit();
               }
-          }
+          //}
 
 
           $_SESSION['php_err'] = "general(2)";
