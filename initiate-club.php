@@ -6,6 +6,262 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     exit();
   }
 //require_once "refreshdata.php";
+
+
+
+require_once("config.php");
+
+
+$sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
+  $stmt = mysqli_prepare($link, $sql);
+
+  mysqli_stmt_bind_param($stmt, "s", $param_domain);
+  $param_domain = $_SESSION['domain'];
+  
+  mysqli_stmt_execute($stmt);
+
+
+  $row = $stmt->get_result()->fetch_row();
+  $row_cnt = $row[0];
+
+  
+  mysqli_stmt_store_result($stmt);
+      
+  if ($row_cnt >= 3) {
+      // Close statement
+      mysqli_stmt_close($stmt);
+
+
+      $sql = "SELECT id FROM clubs WHERE domain = ?"; 
+      $stmt = mysqli_prepare($link, $sql);
+    
+      mysqli_stmt_bind_param($stmt, "s", $param_domain);
+      $param_domain = $_SESSION['domain'];
+      
+      mysqli_stmt_execute($stmt);
+    
+      if(mysqli_num_rows($result) > 0)
+      {
+        $_SESSION['club_err'] = "club exists";
+        header("Location: https://panicstudy.com/club");
+        exit();
+      }
+    }
+// Close statement
+mysqli_stmt_close($stmt);
+
+
+
+
+
+
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+//Check if club exists (again)
+  $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
+  $stmt = mysqli_prepare($link, $sql);
+
+  mysqli_stmt_bind_param($stmt, "s", $param_domain);
+  $param_domain = $_SESSION['domain'];
+  
+  mysqli_stmt_execute($stmt);
+
+
+  $row = $stmt->get_result()->fetch_row();
+  $row_cnt = $row[0];
+
+  
+  mysqli_stmt_store_result($stmt);
+      
+  if ($row_cnt >= 3) {
+      // Close statement
+      mysqli_stmt_close($stmt);
+
+
+      $sql = "SELECT id FROM clubs WHERE domain = ?"; 
+      $stmt = mysqli_prepare($link, $sql);
+    
+      mysqli_stmt_bind_param($stmt, "s", $param_domain);
+      $param_domain = $_SESSION['domain'];
+      
+      mysqli_stmt_execute($stmt);
+    
+      if(mysqli_num_rows($result) > 0)
+      {
+        $_SESSION['club_err'] = "club exists";
+        header("Location: https://panicstudy.com/club");
+        exit();
+      } else {
+        //There is no club, create the club
+
+        // Define variables and initialize with empty values
+        $club_name = $school_name = $school_state = "";
+        $club_name_err = $club_name_err = $school_state_err = "";
+
+
+        //Check if missing variables
+        if(empty(trim($_POST["club_name"]))){
+          $_SESSION['club_err'] = "missing club_name";
+          header("Location: https://panicstudy.com/initiate-club");
+          exit();
+        } else {
+          $club_name = trim($_POST["club_name"]);
+        }
+
+        //Check if missing variables
+        if(empty(trim($_POST["school_name"]))){
+          $_SESSION['club_err'] = "missing school_name";
+          header("Location: https://panicstudy.com/initiate-club");
+          exit();
+        } else {
+          $school_name = trim($_POST["school_name"]);
+        }
+
+        //Check if missing variables
+        if(empty(trim($_POST["school_state"]))){
+          $_SESSION['club_err'] = "missing school_state";
+          header("Location: https://panicstudy.com/initiate-club");
+          exit();
+        } else {
+          $school_state = trim($_POST["school_state"]);
+        }
+
+        //everything checks out
+        // Close statement
+        mysqli_stmt_close($stmt);
+
+        $timee = new Datetime("now");
+        $timestamp = $timee->format('U');
+            
+          // Prepare an insert statement
+          $sql = "INSERT INTO clubs (club_name, club_school, logo, domain, created_at, created_by) VALUES (?, ?, ?, ?, ?, ?)";
+    
+          if($stmt = mysqli_prepare($link, $sql)){
+              // Bind variables to the prepared statement as parameters
+              // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
+              mysqli_stmt_bind_param($stmt, "ssssii", $param_club_name, $param_club_school, $param_logo, $param_domain, $param_created_at, $param_created_by);
+              
+              // Set parameters
+              $param_club_name = $club_name;
+              $param_club_school = $club_school;
+              $param_logo = "f";
+              $param_domain = $_SESSION['domain']; 
+              $param_created_at = $timestamp;
+              $param_created_by = $_SESSION['id'];
+              
+              // Attempt to execute the prepared statement
+              if(mysqli_stmt_execute($stmt)){
+                  // Send success email
+    
+    
+
+                  require './sendgrid/vendor/autoload.php'; 
+
+
+
+                  $email = new \SendGrid\Mail\Mail();
+                  $email->setFrom("no-reply@cmdbook.com", "CMD Book");
+                  $email->setSubject("Bell Ninja Account Verification for ".$_SESSION['username']."");
+                  $email->addTo($_SESSION['email'], $_SESSION['firstname']);
+                  $email->addContent(
+                      "text/html", "
+
+
+
+
+
+                      "
+                    );
+                  $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+                  try {
+                      $response = $sendgrid->send($email);
+                      print $response->statusCode() . "\n";
+                      print_r($response->headers());
+                      print $response->body() . "\n";
+                  } catch (Exception $e) {
+                      echo 'Caught exception: ',  $e->getMessage(), "\n";
+                  }
+                  
+                  $_SESSION['clubs'] = "created";
+                  header("Location: https://panicstudy.com/");
+                  exit();
+    
+    
+              } else {
+                $_SESSION['php_err'] = "general";
+                header("Location: https://panicstudy.com/");
+                exit();
+              }
+          }
+
+
+          $_SESSION['php_err'] = "general";
+          header("Location: https://panicstudy.com/");
+          exit();
+
+        
+
+
+      }
+
+
+
+
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Close statement
+mysqli_stmt_close($stmt);
+// Close connection
+mysqli_close($link);
 ?>
 
 
@@ -354,8 +610,8 @@ a:hover { color:red; background:yellow; }
                 <input class="active" id="club_name" name="club_name" type="text" placeholder="Ex. Riviera Bulldogs" autofocus/>
             </li>
             <li>
-                <span><label for="club_name">Please type your study club's official <b>school name</b>.</label></span>
-                <input id="school_name" name="club_name" type="text" placeholder="Ex. Massachusetts Institute of Technology" autofocus/>
+                <span><label for="school_name">Please type your official <b>school name</b>.</label></span>
+                <input id="school_name" name="school_name" type="text" placeholder="Ex. Massachusetts Institute of Technology" autofocus/>
             </li>
             <li>
                 <span><label for="school_state">Type in your school's <b>state/province</b>.</label></span>
@@ -580,9 +836,83 @@ a:hover { color:red; background:yellow; }
       </div-->
 
 
-
+      <footer>
       <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1yEtxqlhKbDmYHOhlWvou-fi1DBnMy4w&libraries=places"></script>
 
 
 
+
+
+<?php if($_SESSION['club_err']=="missing club_name") { 
+$_SESSION['club_err']=False;
+?>
+<script>
+    $.toast({
+    text: "Sorry! It seems like you were missing your club name. Please try again.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 8000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+
+<?php if($_SESSION['club_err']=="missing school_name") { 
+$_SESSION['club_err']=False;
+?>
+<script>
+    $.toast({
+    text: "Sorry! It seems like you were missing your school name. Please try again.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 8000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if($_SESSION['club_err']=="missing school_state") { 
+$_SESSION['club_err']=False;
+?>
+<script>
+    $.toast({
+    text: "Sorry! It seems like you were missing your school state. Please try again.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 8000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+
+        </footer>
 </html>
