@@ -267,7 +267,7 @@ window.onload = function() {
 
             <?php
 
-                $sql = "SELECT club_id, club_name, associations, club_school FROM clubs WHERE club_id = ?"; 
+                $sql = "SELECT club_id, club_name, associations, club_school, status FROM clubs WHERE club_id = ?"; 
                 $stmt = mysqli_prepare($link, $sql);
 
                 mysqli_stmt_bind_param($stmt, "i", $param_id);
@@ -276,7 +276,7 @@ window.onload = function() {
 
                 mysqli_stmt_execute($stmt);
                 mysqli_stmt_store_result($stmt);
-                mysqli_stmt_bind_result($stmt, $club_id_temp, $club_name_temp, $associations_temp, $club_school_temp);
+                mysqli_stmt_bind_result($stmt, $club_id_temp, $club_name_temp, $associations_temp, $club_school_temp, $status_temp);
                 if(mysqli_stmt_fetch($stmt)){
   
                         // Store data in session variables
@@ -284,6 +284,7 @@ window.onload = function() {
                         $club_name = $club_name_temp;
                         $associations = $associations_temp;
                         $club_school = $club_school_temp;
+                        $club_status = $status_temp;
                         
                 // close the result. 
                 mysqli_free_result($result); 
@@ -302,7 +303,8 @@ window.onload = function() {
                 <span class="icon-room"></span> <?php echo htmlspecialchars($club_school); ?>
               </div>
               <div class="job-listing-meta">
-                <span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span>
+                <?php if($club_status!="unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span> <?php } else { ?>
+                <span class="badge badge-danger">VERIFIED ❌ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span><?php } ?>
               </div>
             </div>
             
