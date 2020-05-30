@@ -239,7 +239,13 @@ mysqli_free_result($result);
 
         */
 
+        //erth
 
+        if($_SERVER["REQUEST_METHOD"] == "POST"){
+
+        //erth
+
+        
         $timee = new Datetime("now");
         $timestamp = $timee->format('U');
             
@@ -330,8 +336,9 @@ mysqli_free_result($result);
 }
 */
 
-
-
+//erth
+        }
+//erth
 
 
 
