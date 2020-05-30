@@ -603,7 +603,7 @@ a:hover { color:red; background:yellow; }
             <li><a href="#"  data-ref="email">School State</a></li>
         </ol>
     </div>
-    <form id="sign-form" class="sign-form" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+    <form id="sign-form" class="sign-form" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
         <ol class="questions">
             <li>
                 <span><label for="club_name">Please give your study club a <b>name.</b></label></span>
