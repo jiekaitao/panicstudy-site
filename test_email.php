@@ -10,7 +10,7 @@ mysqli_fetch_all($result, MYSQLI_ASSOC);
 foreach ($result as $key => $value) {
     echo "Key: $key; Value: $value\n";
 }
-
+echo "f";
 // Free result set
 mysqli_free_result($result);
 
