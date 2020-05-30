@@ -566,7 +566,7 @@ $.toast({
             <?php if($_SESSION['page']=='main') { ?><li><a href="index"  class='nav-link active'> <!--button class="linkcss link1">Home</button-->Home</a></li><?php } else { ?><li><a href="index" class="nav-link"> Home</a> <?php } ?>
 <?php if($_SESSION['page']=='clubs') { ?><li><a href="clubs.php" class='nav-link active'>Clubs</a></li><?php } else { ?><li><a href="clubs.php">Clubs</a></li><?php } ?>
               <li class="has-children">
-                <?php if($_SESSION['page']=='schedule') { ?><a href="job-listings" class='active'>Subjects</a><?php } else { ?><a href="job-listings">Subjects</a> <?php } ?>
+                <?php if($_SESSION['page']=='schedule') { ?><a href="#" class='active'>Subjects</a><?php } else { ?><a href="#">Subjects</a> <?php } ?>
                 <ul class="dropdown">
                   <li><a href="job-single">English</a></li>
                   <li><a href="post-job">Math</a></li>
@@ -582,9 +582,7 @@ $.toast({
                   <li><a href="login">Login/Signup</a></li>
                   <li><a href="portal">Portal</a></li>
                   <li><a href="terms">Terms</a></li>
-                  <li><a href="donate">Donate</a></li>
-                  <li><a href="submitresources">Submit a Resource</a></li>
-                  
+                  <li><a href="manage-clubs">Manage Clubs</a></li>                  
                 </ul>
               </li>
               <?php if($_SESSION['page']=='about') { ?><li><a href="about" class="active">About</a></li><?php } else { ?><li><a href="about"> About</a> <?php } ?>
