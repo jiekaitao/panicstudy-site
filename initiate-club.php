@@ -369,15 +369,15 @@ a:hover { color:red; background:yellow; }
         <div class="error-message"></div>
         
     </form>
-    <p style='font-size: 0.78em; opacity: 0.8;'><span style='opacity: 0.5;'>Need assistance?</span> <a href='contact' class='login' style='position: relative; margin-right: 425px; opacity: 0.5; color: slateblue;'>Contact</a></p>
+    <p style='font-size: 0.78em; opacity: 0.8;'><span style='opacity: 0.5;'>Need assistance? Please don't refrain from </span> <a href='contact' class='login' style='position: relative; margin-right: 425px; opacity: 0.5; color: slateblue;'>Contacting</a></p>
     <br>
-    <p style='font-size: 0.78em; opacity: 0.8;'><span style='opacity: 0.5;'>Questions?</span> <a href='faq' class='login' style='position: relative; margin-right: 330px; opacity: 0.5; color: slateblue;' target='_blank'>FAQ</a></p>
+    <p style='font-size: 0.78em; opacity: 0.8;'><span style='opacity: 0.5;'>Have any questions? Check out the </span> <a href='faq' class='login' style='position: relative; margin-right: 330px; opacity: 0.5; color: slateblue;' target='_blank'>FAQ</a></p>
     <br>
     <br>
     <br>
     
     <div class="button">
-    <div class="frame" style='opacity: 0.6; position: relative; margin-right: 550px; z-index: 5;'>
+    <div class="frame" style='opacity: 0.6; position: relative; margin-right: 550px;'>
             <span><a href='clubs'>Cancel</a></span>
             <svg>
             <polyline class="o1" points="0 0, 150 0, 150 55, 0 55, 0 0"></polyline>
