@@ -11,7 +11,7 @@ $param_domain = "panicstudy.com";
 mysqli_stmt_execute($stmt);
 
 while ($row = mysqli_fetch_assoc($stmt)) {
-    print_r($row);
+    echo $row;
 }
 
 ?>
