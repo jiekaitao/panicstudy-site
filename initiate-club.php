@@ -63,7 +63,7 @@ mysqli_stmt_execute($stmt);
 if(mysqli_num_rows($result) > 0)
 {
   $_SESSION['club_err'] = "club exists";
-  header("Location: https://panicstudy.com/club");
+  header("Location: https://panicstudy.com");
   exit();
 }
 
@@ -103,7 +103,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
       if(mysqli_num_rows($result) > 0)
       {
         $_SESSION['club_err'] = "club exists";
-        header("Location: https://panicstudy.com/club");
+        header("Location: https://panicstudy.com");
         exit();
       } else {
         //There is no club, create the club
