@@ -297,6 +297,7 @@ mysqli_stmt_close($stmt);
     
     
               } else {
+                $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
                 $_SESSION['php_err'] = "general(1)";
                 header("Location: https://panicstudy.com/");
                 exit();
@@ -305,6 +306,7 @@ mysqli_stmt_close($stmt);
 
 
           $_SESSION['php_err'] = "general(2)";
+          $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
           header("Location: https://panicstudy.com/");
           exit();
 
