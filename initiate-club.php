@@ -12,7 +12,6 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 
 require_once("config.php");
 
-/*
 
 
 
@@ -237,15 +236,9 @@ mysqli_free_result($result);
         // close the result. 
         mysqli_free_result($result); 
 
-        */
 
-        //erth
 
-        if($_SERVER["REQUEST_METHOD"] == "POST"){
 
-        //erth
-
-        
         $timee = new Datetime("now");
         $timestamp = $timee->format('U');
             
@@ -260,7 +253,7 @@ mysqli_free_result($result);
               
               // Set parameters
               $param_club_name = $club_name;
-              $param_club_school = $club_school;
+              $param_club_school = $school_state;
               $param_logo = "f";
               $param_domain = $_SESSION['domain']; 
               $param_created_at = $timestamp;
@@ -325,7 +318,7 @@ mysqli_free_result($result);
 
         
 
-/*
+
       }
 
 
@@ -334,11 +327,9 @@ mysqli_free_result($result);
   }
 
 }
-*/
 
-//erth
-        }
-//erth
+
+
 
 
 
