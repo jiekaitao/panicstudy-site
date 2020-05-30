@@ -52,6 +52,21 @@ mysqli_stmt_close($stmt);
 
 
 
+$sql = "SELECT id FROM clubs WHERE domain = ?"; 
+$stmt = mysqli_prepare($link, $sql);
+
+mysqli_stmt_bind_param($stmt, "s", $param_domain);
+$param_domain = $_SESSION['domain'];
+
+mysqli_stmt_execute($stmt);
+
+if(mysqli_num_rows($result) > 0)
+{
+  $_SESSION['club_err'] = "club exists";
+  header("Location: https://panicstudy.com/club");
+  exit();
+}
+
 
 
 
@@ -151,7 +166,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
               if($stmt == false) {
                 die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
             }
-            
+
               // Attempt to execute the prepared statement
               if(mysqli_stmt_execute($stmt)){
                   // Send success email
