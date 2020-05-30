@@ -376,7 +376,7 @@ a:hover { color:red; background:yellow; }
     <br>
     <br>
     
-    <div class="button">
+    <div class="button" style='position: relative; margin-left: 80px;'>
     <div class="frame" style='opacity: 0.6; position: relative; margin-right: 550px; z-index: 5;'>
             <span><a href='clubs' style='display: table-cell; vertical-align: middle;'><br>
             Cancel</a></span>
