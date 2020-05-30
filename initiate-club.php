@@ -12,6 +12,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 
 require_once("config.php");
 
+/*
 
 
 
@@ -236,7 +237,9 @@ mysqli_free_result($result);
         // close the result. 
         mysqli_free_result($result); 
 
-        
+        */
+
+
         $timee = new Datetime("now");
         $timestamp = $timee->format('U');
             
@@ -316,7 +319,7 @@ mysqli_free_result($result);
 
         
 
-
+/*
       }
 
 
@@ -325,6 +328,7 @@ mysqli_free_result($result);
   }
 
 }
+*/
 
 
 
