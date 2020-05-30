@@ -9,73 +9,53 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 
 
 
+
 require_once("config.php");
 
 
-$sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
-  $stmt = mysqli_prepare($link, $sql);
-
-  mysqli_stmt_bind_param($stmt, "s", $param_domain);
-  $param_domain = $_SESSION['domain'];
-  
-  mysqli_stmt_execute($stmt);
-
-
-  $row = $stmt->get_result()->fetch_row();
-  $row_cnt = $row[0];
-
-  
-  mysqli_stmt_store_result($stmt);
-      
-  if ($row_cnt >= 3) {
-      // Close statement
-      mysqli_stmt_close($stmt);
-
-
-      $sql = "SELECT id FROM clubs WHERE domain = ?"; 
-      $stmt = mysqli_prepare($link, $sql);
-    
-      mysqli_stmt_bind_param($stmt, "s", $param_domain);
-      $param_domain = $_SESSION['domain'];
-      
-      $result = mysqli_stmt_execute($stmt);
-    
-      if(mysqli_num_rows($result) > 0)
-      {
-        $_SESSION['club_err'] = "club exists";
-        header("Location: https://panicstudy.com");
-        exit();
-      }
-    } else {
-      $_SESSION['club_err'] = "need 3";
-      header("Location: https://panicstudy.com");
-      exit();
-    }
-// Close statement
-mysqli_stmt_close($stmt);
 
 
 
-$sql = "SELECT id FROM clubs WHERE domain = ?"; 
+//Check once
+$sql = "SELECT COUNT(club_id) AS yo_wazzup_xD FROM clubs WHERE domain = ?"; 
 $stmt = mysqli_prepare($link, $sql);
 
 mysqli_stmt_bind_param($stmt, "s", $param_domain);
 $param_domain = $_SESSION['domain'];
 
-$result = mysqli_stmt_execute($stmt);
-
-if(mysqli_num_rows($result) > 0)
-{
-  $_SESSION['club_err'] = "club exists";
-  header("Location: https://panicstudy.com");
-  exit();
-}
+mysqli_stmt_execute($stmt);
 
 
+$row = $stmt->get_result()->fetch_row();
+$row_cntf = $row[0];
 
 
-if($_SERVER["REQUEST_METHOD"] == "POST"){
-//Check if club exists (again)
+mysqli_stmt_store_result($stmt);
+// Close statement
+mysqli_stmt_close($stmt);
+
+    
+  if ($row_cntf != 0) 
+      { 
+        $_SESSION['club_err'] = "club exists";
+        header("Location: https://panicstudy.com");
+        exit();
+      } 
+    // close the result. 
+    mysqli_free_result($result); 
+
+
+
+
+
+
+
+
+
+
+
+
+
   $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
   $stmt = mysqli_prepare($link, $sql);
 
@@ -90,26 +70,132 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
   
   mysqli_stmt_store_result($stmt);
-      
+  // Close statement
+  mysqli_stmt_close($stmt);
+
+  
+  if ($row_cnt >= 3) {
+
+    //double check for time gates
+    $sql = "SELECT COUNT(club_id) AS yo_wazzup_xD FROM clubs WHERE domain = ?"; 
+    $stmt = mysqli_prepare($link, $sql);
+
+    mysqli_stmt_bind_param($stmt, "s", $param_domain);
+    $param_domain = $_SESSION['domain'];
+    
+    mysqli_stmt_execute($stmt);
+
+
+    $row = $stmt->get_result()->fetch_row();
+    $row_cntf = $row[0];
+
+    
+    mysqli_stmt_store_result($stmt);
+    // Close statement
+    mysqli_stmt_close($stmt);
+
+        
+      if ($row_cntf != 0) 
+          { 
+            $_SESSION['club_err'] = "club exists";
+            header("Location: https://panicstudy.com");
+            exit();
+          } 
+        // close the result. 
+        mysqli_free_result($result); 
+
+    } else {
+      $_SESSION['club_err'] = "need 3";
+      header("Location: https://panicstudy.com");
+      exit();
+    }
+// Close statement
+mysqli_stmt_close($stmt);
+
+
+
+
+
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+//Check if club exists (again)
+
+$sql = "SELECT COUNT(club_id) AS yo_wazzup_xD FROM clubs WHERE domain = ?"; 
+$stmt = mysqli_prepare($link, $sql);
+
+mysqli_stmt_bind_param($stmt, "s", $param_domain);
+$param_domain = $_SESSION['domain'];
+
+mysqli_stmt_execute($stmt);
+
+
+$row = $stmt->get_result()->fetch_row();
+$row_cntf = $row[0];
+
+
+mysqli_stmt_store_result($stmt);
+// Close statement
+mysqli_stmt_close($stmt);
+
+    
+  if ($row_cntf != 0) 
+      { 
+        $_SESSION['club_err'] = "club exists";
+        header("Location: https://panicstudy.com");
+        exit();
+      } 
+    // close the result. 
+    mysqli_free_result($result); 
+
+
+//Triple check if there are more than 3 users
+$sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
+$stmt = mysqli_prepare($link, $sql);
+
+mysqli_stmt_bind_param($stmt, "s", $param_domain);
+$param_domain = $_SESSION['domain'];
+
+mysqli_stmt_execute($stmt);
+
+
+$row = $stmt->get_result()->fetch_row();
+$row_cnt = $row[0];
+
+
+mysqli_stmt_store_result($stmt);
+// Close statement
+mysqli_stmt_close($stmt);
+
+
   if ($row_cnt >= 3) {
       // Close statement
       mysqli_stmt_close($stmt);
 
 
-      $sql = "SELECT id FROM clubs WHERE domain = ?"; 
+
+      $sql = "SELECT COUNT(club_id) AS yo_wazzup_xD FROM clubs WHERE domain = ?"; 
       $stmt = mysqli_prepare($link, $sql);
-    
+      
       mysqli_stmt_bind_param($stmt, "s", $param_domain);
       $param_domain = $_SESSION['domain'];
       
       mysqli_stmt_execute($stmt);
-    
-      if(mysqli_num_rows($result) > 0)
-      {
-        $_SESSION['club_err'] = "club exists";
-        header("Location: https://panicstudy.com");
-        exit();
-      } else {
+      
+      
+      $row = $stmt->get_result()->fetch_row();
+      $row_cntf = $row[0];
+      
+      
+      mysqli_stmt_store_result($stmt);
+      // Close statement
+      mysqli_stmt_close($stmt);
+      
+          
+        if ($row_cntf != 0) 
+        { 
+          $_SESSION['club_err'] = "club exists";
+          header("Location: https://panicstudy.com");
+          exit();
+        } else {
         //There is no club, create the club
 
         // Define variables and initialize with empty values
