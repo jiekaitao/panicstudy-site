@@ -273,7 +273,7 @@ mysqli_free_result($result);
                   require './sendgrid/vendor/autoload.php'; 
 
 
-
+                  //Send email to all users with the respective club
                   $email = new \SendGrid\Mail\Mail();
                   $email->setFrom("no-reply@panicstudy.com", "Panic Study");
                   $email->setSubject("Bell Ninja Account Verification for ".$_SESSION['username']."");
