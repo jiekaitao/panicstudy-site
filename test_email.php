@@ -23,7 +23,8 @@ $emailv = $row['email'];
 echo $emailv;
 }
 */
-$sql = "SELECT email FROM users WHERE domain = 'gmail.com'";
+
+$sql = "SELECT email FROM users WHERE domain = ".$_SESSION['domain']."";
 
 $result=mysqli_query($link,$sql);
 while($row=mysqli_fetch_assoc($result)){
