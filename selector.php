@@ -1,3 +1,14 @@
+<html>
+<!DOCTYPE html>
+
+
+<?php 
+session_start();
+$_SESSION["page"] = "portal";
+include('head.php'); 
+?>
+ 
+
 <style> 
     ::-webkit-scrollbar {
     display: none;
@@ -163,3 +174,5 @@
   </div>
 </div>
 </div>
+<?php include('footer.php'); ?>
+</html> 
