@@ -220,7 +220,7 @@ include("head.php");
 
 
 
-          <a class="cardf" href="#" style='opacity: 0.5; height: 50%;'>
+          <a class="cardf" href="#" style='opacity: 0.5;'>
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
