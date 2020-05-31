@@ -172,7 +172,7 @@ include("head.php");
           </div>
         </a>
         <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1556680262-9990363a3e6d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1559721849-947ab8ad1ced?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
             <h3 class="cardf__heading">Panic<span style='opacity: 0'>f</span>Courses</h3>
