@@ -1,15 +1,17 @@
 <?php
 include_once("config.php");
 
-$sql = "SELECT email FROM users WHERE domain = 'panicstudy.com'";
 
-$result=mysqli_query($link,$sql);
+$sql = "SELECT email FROM users WHERE domain = ?";
+$stmt = mysqli_prepare($link, $sql);
+mysqli_stmt_bind_param($stmt, "s", $param_domain);
+$result = mysqli_stmt_execute($stmt);
+
 while($row=mysqli_fetch_assoc($result)){
-$var= $row['email'];
-echo $var;
-}
+  $emailv = $row['email'];
 
-echo "fteteef";
+  print $emailv;
+}
 // Free result set
 mysqli_free_result($result);
 
