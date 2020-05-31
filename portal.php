@@ -133,6 +133,13 @@ include("head.php");
       line-height: 1.4 !important;
       word-spacing: 100vw !important;
     }
+
+    div#stripes {
+    height: 200px;
+    width: 200px;
+    background-image: linear-gradient(45deg, #000 25%, transparent 25%, transparent 50%, #000 50%, #000 75%, transparent 75%, #fff);
+    background-size: 50px 50px;
+    }
     </style>
     
     
@@ -205,7 +212,7 @@ include("head.php");
         <?php } 
         } else {?>
           <a class="cardf" href="#" style='opacity: 0.5;'>
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
             <h3 class="cardf__heading">English Composition</h3>
