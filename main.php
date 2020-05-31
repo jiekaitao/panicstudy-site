@@ -593,70 +593,70 @@ window.onload = function() {
 
 
 
-<?php
-    if ($_SESSION['loggedin']==true) {
-            $query = 'SELECT * FROM clubs WHERE domain = "'.$_SESSION['domain'].'"'; 
-              
-            // Execute the query and store the result set 
-            $result = mysqli_query($link, $query); 
-              
-            if ($result) 
-            { 
-                // it return number of rows in the table. 
-                $row_cnt = mysqli_num_rows($result); 
-                
-                  if ($row_cnt >= 1) 
-                      { ?>
-                       <a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a> 
-               <?php  } 
-                               // close the result. 
-                mysqli_free_result($result); 
-            // Close statement
-            mysqli_stmt_close($stmt);
-            } else {
-                              // close the result. 
-                mysqli_free_result($result); 
-            // Close statement
-            mysqli_stmt_close($stmt);
-
-      $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
-      $stmt = mysqli_prepare($link, $sql);
-
-      mysqli_stmt_bind_param($stmt, "s", $param_domain);
-      $param_domain = $_SESSION['domain'];
-      
-      mysqli_stmt_execute($stmt);
-
-
-      $row = $stmt->get_result()->fetch_row();
-      $row_cnt = $row[0];
-
-      
-      mysqli_stmt_store_result($stmt);
-      //mysqli_stmt_bind_result($stmt, $row_cnt);
-          
-            if ($row_cnt >= 3) { ?>
-                
-                <a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt)); ?>/3 Let's Go! &#8594;</a> 
-
-                <?php } else { 
-
-                ?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars($row_cnt); ?>/3 Learn More &#8594;</a>
-                
-                <?php } 
-
-
-            // Close statement
-            mysqli_stmt_close($stmt);
+            <?php
+if ($_SESSION['loggedin'] == true) {
+    $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
+    
+    // Execute the query and store the result set 
+    $result = mysqli_query($link, $query);
+    
+    
+    // it return number of rows in the table. 
+    $row_cnt = mysqli_num_rows($result);
+    
+    if ($row_cnt >= 1) {
+?>
+                      <a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a> 
+               <?php
     }
-  } else {
-      ?>
-          <?php if ($_SESSION['loggedin']!=true) { ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a><?php } ?>
+    // close the result. 
+    mysqli_free_result($result);
+    // Close statement
+    mysqli_stmt_close($stmt);
+  
+    
+    $sql  = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'";
+    $stmt = mysqli_prepare($link, $sql);
+    
+    mysqli_stmt_bind_param($stmt, "s", $param_domain);
+    $param_domain = $_SESSION['domain'];
+    
+    mysqli_stmt_execute($stmt);
+    
+    
+    $row     = $stmt->get_result()->fetch_row();
+    $row_cnt = $row[0];
+    
+    
+    // close the result. 
+    mysqli_free_result($result);
+    // Close statement
+    mysqli_stmt_close($stmt);
+    
+    if ($row_cnt >= 3) {
+?>
+               
+<a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt));?>/3 Let's Go! &#8594;</a> 
 
-<?php 
+<?php
+} else {
+        
+?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars($row_cnt);?>/3 Learn More &#8594;</a>
+                
+                <?php
+    }
+    
+    
+    // Close statement
+    mysqli_stmt_close($stmt);
+} else {
 
+?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
+
+<?php
+    
 }
-       
+
 ?>
 </p>
 </div>
@@ -667,6 +667,8 @@ window.onload = function() {
 </div>
 </section>
 <?php 
+// Close statement
+mysqli_stmt_close($stmt);
 // Close connection
 mysqli_close($link);
 ?>
