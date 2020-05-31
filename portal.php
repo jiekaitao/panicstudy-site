@@ -232,7 +232,7 @@ include("head.php");
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">English Composition <i class="fas fa-user-lock">Login</i> Login</h3>
+            <h3 class="cardf__heading">English Composition <i class="fas fa-user-lock"> Login</i></h3>
           </div>
         </a>
 
@@ -241,7 +241,7 @@ include("head.php");
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">English Composition <i class="fas fa-user-lock"></i> Login</h3>
+            <h3 class="cardf__heading">English Composition <i class="fas fa-user-lock"> Login</i></h3>
           </div>
         </a>
 
@@ -250,7 +250,7 @@ include("head.php");
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">English Composition <i class="fas fa-user-lock"></i> Login</h3>
+            <h3 class="cardf__heading">English Composition <i class="fas fa-user-lock"> Login</i></h3>
           </div>
         </a>
 
@@ -259,7 +259,7 @@ include("head.php");
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">English Composition <i class="fas fa-user-lock"></i> Login</h3>
+            <h3 class="cardf__heading">English Composition <i class="fas fa-user-lock"> Login</i></h3>
           </div>
         </a>
 
