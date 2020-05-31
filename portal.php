@@ -184,6 +184,14 @@ include("head.php");
           </div>
         </a>
 
+        <br>
+        <br>
+        <br>
+
+
+
+
+
         <?php 
       if ($_SESSION['loggedin']==true) {
         //check if a club exists
