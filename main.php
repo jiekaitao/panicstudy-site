@@ -649,21 +649,20 @@ window.onload = function() {
   } else {
       ?>
           <?php if ($_SESSION['loggedin']!=true) { ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a><?php } ?>
-                </p>
-              </div>
-              <div class="col-md-6 ml-auto align-self-end">
-                <img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -40px;">
-              </div>
-            </div>
-          </div>
-        </section>
 
 <?php 
 
 }
        
 ?>
-
+</p>
+</div>
+<div class="col-md-6 ml-auto align-self-end">
+<img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -40px;">
+</div>
+</div>
+</div>
+</section>
 <?php 
 // Close connection
 mysqli_close($link);
