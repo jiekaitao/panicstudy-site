@@ -587,50 +587,83 @@ window.onload = function() {
             <h2 class="text-white">Form Your Online Study Club</h2>
             <p class="mb-5 lead text-white">Automatically gather your schoolmates to form an online study club together.</p>
             <p class="mb-0">
-  <?php
-  if ($_SESSION['loggedin']==true) {
-  $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
-  $stmt = mysqli_prepare($link, $sql);
-
-  mysqli_stmt_bind_param($stmt, "s", $param_domain);
-  $param_domain = $_SESSION['domain'];
-  
-  mysqli_stmt_execute($stmt);
 
 
-  $row = $stmt->get_result()->fetch_row();
-  $row_cnt = $row[0];
 
-  
-  mysqli_stmt_store_result($stmt);
-  //mysqli_stmt_bind_result($stmt, $row_cnt);
+
+<?php
+            $query = 'SELECT * FROM clubs WHERE domain = "'.$_SESSION['domain'].'"'; 
+              
+            // Execute the query and store the result set 
+            $result = mysqli_query($link, $query); 
+              
+            if ($result) 
+            { 
+                // it return number of rows in the table. 
+                $row_cnt = mysqli_num_rows($result); 
+                
+                  if ($row_cnt >= 1) 
+                      { ?>
+                       <a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a> 
+               <?php  } 
+                // close the result. 
+                mysqli_free_result($result); 
+            } else {
+
+
+?>
+
+
+      <?php
+      if ($_SESSION['loggedin']==true) {
+      $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
+      $stmt = mysqli_prepare($link, $sql);
+
+      mysqli_stmt_bind_param($stmt, "s", $param_domain);
+      $param_domain = $_SESSION['domain'];
       
-        if ($row_cnt >= 3) { ?>
-            
-            <a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt)); ?>/3 Let's Go! &#8594;</a> 
-
-            <?php } else { 
-
-            ?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars($row_cnt); ?>/3 Learn More &#8594;</a>
-            
-            <?php } 
+      mysqli_stmt_execute($stmt);
 
 
-        // Close statement
-        mysqli_stmt_close($stmt);
-}
-  ?>
-       <?php if ($_SESSION['loggedin']!=true) { ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a><?php } ?>
-            </p>
+      $row = $stmt->get_result()->fetch_row();
+      $row_cnt = $row[0];
+
+      
+      mysqli_stmt_store_result($stmt);
+      //mysqli_stmt_bind_result($stmt, $row_cnt);
+          
+            if ($row_cnt >= 3) { ?>
+                
+                <a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt)); ?>/3 Let's Go! &#8594;</a> 
+
+                <?php } else { 
+
+                ?><a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars($row_cnt); ?>/3 Learn More &#8594;</a>
+                
+                <?php } 
+
+
+            // Close statement
+            mysqli_stmt_close($stmt);
+    }
+      ?>
+          <?php if ($_SESSION['loggedin']!=true) { ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a><?php } ?>
+                </p>
+              </div>
+              <div class="col-md-6 ml-auto align-self-end">
+                <img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -40px;">
+              </div>
+            </div>
           </div>
-          <div class="col-md-6 ml-auto align-self-end">
-            <img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -40px;">
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
+    <?php 
+    // Close connection
+    mysqli_close($link);
+    ?>
+
 <?php 
-// Close connection
-mysqli_close($link);
+
+}
+       
 ?>
 <?php include('footer.php'); ?>
