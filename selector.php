@@ -526,11 +526,12 @@ $.toast({
     
     html{
       height: 100% !important;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Montserrat', sans-serif !important;
       font-size: 14px;
     }
     
     body{
+      font-family: 'Montserrat', sans-serif !important;
       height: 100%;
     }
     
