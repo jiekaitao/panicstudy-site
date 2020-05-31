@@ -164,13 +164,59 @@ include("head.php");
           </div>
         </a>
         </li>
-        <a class="cardf" href="#">
+
+        <?php 
+      if ($_SESSION['loggedin']==true) {
+        //check if a club exists
+        $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
+        
+        // Execute the query and store the result set 
+        $result = mysqli_query($link, $query);
+        
+        
+        // it return number of rows in the table. 
+        $row_cnt = mysqli_num_rows($result);
+        
+        if ($row_cnt >= 1) { $dont_count = true; ?>
+
+          <a class="cardf" href="#">
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
           <div class="cardf__content">
-            <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">English Literature</h3>
+            <p class="cardf__category">Study Club</p>
+            <h3 class="cardf__heading">Student Educator Program</h3>
+            <p style='color: #d1001c; font-size: 0.9em'>Your club is awaiting Level 2 verification. <a href='https://panicstudy.com/student-educator-program' style='text-decoration: none;'>Learn more</a></p>
           </div>
         </a>
+          
+  <?php } else {
+        ?>
+
+        <div style='opacity: 0.5;'>
+        <a class="cardf" href="#" disabled>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">Study Club</p>
+            <h3 class="cardf__heading">Student Educator Program</h3> <br><br>
+            <p style='color: #d1001c; font-size: 0.9em'>You must be in a study club specific to your school. <a href='https://panicstudy.com/clubs' style='text-decoration: none;'>Learn more</a></p>
+
+          </div>
+        </a>
+    </div>
+
+        <?php } 
+        } else {?>
+        <div style='opacity: 0.5;'>
+        <a class="cardf" href="#" disabled>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">Study Club</p>
+            <h3 class="cardf__heading">Student Educator Program</h3> <br><br>
+            <p style='color: #d1001c; font-size: 0.9em'>You need to be logged in to access the Student Educator Program.</p>
+
+          </div>
+        </a>
+    </div>
+<?php } ?>
     </div>
     </section>
   </div>
