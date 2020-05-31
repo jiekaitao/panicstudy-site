@@ -161,21 +161,21 @@ include("head.php");
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.9;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">English Composition</h3>
+            <h3 class="cardf__heading">Forums</h3>
           </div>
         </a>
         <a class="cardf" href="#">
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">History</h3>
+            <h3 class="cardf__heading">Study<span style='opacity: 0'>f</span>Guides</h3>
           </div>
         </a>
         <a class="cardf" href="#">
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1556680262-9990363a3e6d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">Algebra<span style='opacity: 0'>f</span>I</h3>
+            <h3 class="cardf__heading">Panic<span style='opacity: 0'>f</span>Courses</h3>
           </div>
         </a>
 
