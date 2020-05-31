@@ -5,66 +5,176 @@
 <?php 
 session_start();
 $_SESSION["page"] = "portal";
-include('head.php'); 
+include("header.php");
+
 ?>
  
-  
-<head> 
-    <title>Panic Study: Full screen iframe</title> 
-    <style type="text/css"> 
-    ::-webkit-scrollbar {
-    display: none;
-}
-        html { 
-            overflow: auto; 
-        } 
-          
-        html, 
-        body, 
-        div, 
-        iframe { 
-            margin: 0px; 
-            padding: 0px; 
-            height: 100%; 
-            border: none; 
-        } 
-          
-        iframe { 
-            display: block; 
-            width: 100%; 
-            border: none; 
-            overflow-y: auto; 
-            overflow-x: hidden; 
-            overflow:hidden;
-        } 
-        #page-container {
-        position: relative;
-        min-height: 100vh;
-        }
 
-        #footer {
-        position: absolute;
-        bottom: 0;
-        width: 100%;
-        height: 2.5rem;            /* Footer height */
-        }
-    </style> 
-</head> 
-<div id="page-container">
-   <div id="content-wrap">
-    <iframe src="selector.html"
-            frameborder="0" 
-            marginheight="0" 
-            marginwidth="0" 
-            width="100%" 
-            height="100%" 
-            scrolling="no"> 
-  </iframe> 
+<style> 
+    ::-webkit-scrollbar {
+    display: none !important;
+}
+
+    :root{
+      --background-dark: #2d3548 !important;
+      --text-light: rgba(255,255,255,0.6) !important;
+      --text-lighter: rgba(255,255,255,0.9) !important;
+      --spacing-s: 8px !important;
+      --spacing-m: 16px !important;
+      --spacing-l: 24px !important;
+      --spacing-xl: 32px !important;
+      --spacing-xxl: 64px !important;
+      --width-container: 1200px !important;
+    }
+    
+    .boxxes{
+      border: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+    }
+    
+    html{
+      height: 100% !important;
+      font-family: 'Montserrat', sans-serif !important;
+      font-size: 14px;
+    }
+    
+    body{
+      font-family: 'Montserrat', sans-serif !important;
+      height: 100%;
+    }
+    
+    .hero-section{
+      align-items: flex-start !important;
+      background-image: linear-gradient(15deg, #0f4667 0%, #2a6973 150%) !important;
+      display: flex !important;
+      min-height: 100% !important;
+      justify-content: center !important;
+      padding: var(--spacing-xxl) var(--spacing-l) !important;
+    }
+    
+    .cardf-grid{
+      display: grid !important;
+      grid-template-columns: repeat(1, 1fr);
+      grid-column-gap: var(--spacing-l) !important;
+      grid-row-gap: var(--spacing-l) !important;
+      max-width: var(--width-container) !important;
+      width: 100% !important;
+    }
+    
+    @media(min-width: 540px){
+      .cardf-grid{
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+    
+    @media(min-width: 960px){
+      .cardf-grid{
+        grid-template-columns: repeat(4, 1fr) !important;
+      }
+    }
+    
+    .cardf{
+      list-style: none !important;
+      position: relative !important;
+    }
+    
+    .cardf:before{
+      content: '' !important;
+      display: block !important;
+      padding-bottom: 150% !important;
+      width: 100% !important;
+    }
+    
+    .cardf__background{
+      background-size: cover !important;
+      background-position: center !important;
+      border-radius: var(--spacing-l) !important;
+      bottom: 0 !important;
+      filter: brightness(0.75) saturate(1.2) contrast(0.85) !important;
+      left: 0 !important;
+      position: absolute !important;
+      right: 0 !important;
+      top: 0 !important;
+      transform-origin: center !important;
+      transform: scale(1) translateZ(0) !important;
+      transition: 
+        filter 200ms linear,
+        transform 200ms linear !important;
+    }
+    
+    .cardf:hover .cardf__background{
+      transform: scale(1.05) translateZ(0) !important;
+    }
+    
+    .cardf-grid:hover > .cardf:not(:hover) .cardf__background{
+      filter: brightness(0.5) saturate(0) contrast(1.2) blur(20px) !important;
+    }
+    
+    .cardf__content{
+      left: 0 !important;
+      padding: var(--spacing-l) !important;
+      position: absolute !important;
+      top: 0 !important;
+    }
+    
+    .cardf__category{
+      color: var(--text-light) !important;
+      font-size: 0.9rem !important;
+      margin-bottom: var(--spacing-s) !important;
+      text-transform: uppercase !important;
+    }
+    
+    .cardf__heading{
+      color: var(--text-lighter) !important;
+      font-size: 1.9rem !important;
+      text-shadow: 2px 2px 20px rgba(0,0,0,0.2) !important;
+      line-height: 1.4 !important;
+      word-spacing: 100vw !important;
+    }
+    </style>
+    
+    
+    
+    
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+    <div class='boxxes'>
+    <section class="hero-section">
+      <div class="cardf-grid" style='margin-top: 200px;'>
+        <a class="cardf" href="#">
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.75;"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">General Academics</p>
+            <h3 class="cardf__heading">English Composition</h3>
+          </div>
+        </a>
+        <a class="cardf" href="#" disabled>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">General Academics</p>
+            <h3 class="cardf__heading">History</h3>
+          </div>
+        </a>
+        <a class="cardf" href="#">
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1556680262-9990363a3e6d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">General Academics</p>
+            <h3 class="cardf__heading">Algebra<span style='opacity: 0'>f</span>I</h3>
+          </div>
+        </a>
+        </li>
+        <a class="cardf" href="#">
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">General Academics</p>
+            <h3 class="cardf__heading">English Literature</h3>
+          </div>
+        </a>
+    </div>
+    </section>
+  </div>
 </div>
-</body> 
 </div>
 <?php include('footer.php'); ?>
 </html> 
-
-
-
