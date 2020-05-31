@@ -140,6 +140,8 @@ include("head.php");
     }
 
     .grid-containerf {
+      position: relative;
+      margin-top: 35px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
@@ -225,8 +227,7 @@ include("head.php");
           </div>
         </a>
         <!-- Clubs -->
-        <br>
-        <hr>
+
         <a class="cardf grid-container" href="#" style='opacity: 0.5; height: 50%;'>
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
@@ -235,8 +236,7 @@ include("head.php");
           </div>
         </a>
 
-        <br>
-        <hr>
+
         <a class="cardf grid-container" href="#" style='opacity: 0.5; height: 50%;'>
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
@@ -245,8 +245,7 @@ include("head.php");
           </div>
         </a>
 
-        <br>
-        <hr>
+
         <a class="cardf grid-container" href="#" style='opacity: 0.5; height: 50%;'>
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
@@ -255,8 +254,7 @@ include("head.php");
           </div>
         </a>
 
-        <br>
-        <hr>
+
         <a class="cardf grid-container" href="#" style='opacity: 0.5; height: 50%;'>
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
