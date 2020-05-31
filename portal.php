@@ -184,7 +184,7 @@ include("head.php");
           <div class="cardf__content">
             <p class="cardf__category">Study Club</p>
             <h3 class="cardf__heading">Student Educator Program</h3>
-            <p style='color: #d1001c; font-size: 0.9em'>Your club is awaiting Level 2 verification. <a href='https://panicstudy.com/student-educator-program' style='text-decoration: none;'>Learn more</a></p>
+            <p class="cardf__heading" style='color: #d1001c; font-size: 0.9em'>Your club is awaiting Level 2 verification. <a href='https://panicstudy.com/student-educator-program' style='text-decoration: none;'>Learn more</a></p>
           </div>
         </a>
           
@@ -197,7 +197,7 @@ include("head.php");
           <div class="cardf__content">
             <p class="cardf__category">Study Club</p>
             <h3 class="cardf__heading">Student Educator Program</h3> <br><br>
-            <p style='color: #d1001c; font-size: 0.9em'>You must be in a study club specific to your school. <a href='https://panicstudy.com/clubs' style='text-decoration: none;'>Learn more</a></p>
+            <p class="cardf__heading" style='color: #d1001c; font-size: 0.9em'>You must be in a study club specific to your school. <a href='https://panicstudy.com/clubs' style='text-decoration: none;'>Learn more</a></p>
 
           </div>
         </a>
@@ -211,7 +211,7 @@ include("head.php");
           <div class="cardf__content">
             <p class="cardf__category">Study Club</p>
             <h3 class="cardf__heading">Student Educator Program</h3> <br><br>
-            <p style='color: #d1001c; font-size: 0.9em'>You need to be logged in to access the Student Educator Program.</p>
+            <p class="cardf__heading" style='color: #d1001c; font-size: 0.9em'>You need to be logged in to access the Student Educator Program.</p>
 
           </div>
         </a>
