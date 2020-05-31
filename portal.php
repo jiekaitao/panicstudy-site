@@ -141,7 +141,7 @@ include("head.php");
 
     .grid-containerf {
       position: relative;
-      margin-top: 35px;
+      margin-top: 120px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
