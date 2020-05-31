@@ -332,9 +332,11 @@ include('head.php');
 
         // Close statement
         mysqli_stmt_close($stmt);
-} else {
+}
   ?>
-              <section class="site-section" id="next-section">
+<?php } else { ?>
+
+  <section class="site-section" id="next-section">
             <div class="container groove" style='margin-top: 15px;'>
               <div class="row" style='margin-top: 45px;'>
                 <div class="col-lg-6 mb-5 mb-lg-0">
@@ -366,14 +368,12 @@ include('head.php');
               </div>
             </div>
           </section>
-<?php } ?>
             </p>
           </div>
         </div>
       </div>
     </section>
-<?php } ?>
-<?php 
+<?php } 
 // Close connection
 mysqli_close($link);
 ?>
