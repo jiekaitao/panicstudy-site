@@ -204,16 +204,13 @@ include("head.php");
 
         <?php } 
         } else {?>
-
-        <a class="cardf" href="#">
+          <a class="cardf" href="#">
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
           <div class="cardf__content">
-            <p class="cardf__category">Study Club</p>
-            <h3 class="cardf__heading">Student Educator Program</h3> <br><br>
-            <p class="cardf__heading" style='color: #d1001c !important; font-size: 40% !important;'>You need to be logged in to access the Student Educator Program.</p>
-
+            <p class="cardf__category">General Academics</p>
+            <h3 class="cardf__heading">English Composition</h3>
+          </div>
         </a>
-    </div>
 
 <?php } ?>
     </div>
