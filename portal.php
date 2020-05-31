@@ -205,7 +205,7 @@ include("head.php");
 
         <?php } 
         } else {?>
-        <div style='opacity: 0.5;'>
+
         <a class="cardf" href="#">
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
           <div class="cardf__content">
@@ -213,7 +213,6 @@ include("head.php");
             <h3 class="cardf__heading">Student Educator Program</h3> <br><br>
             <p class="cardf__heading" style='color: #d1001c !important; font-size: 40% !important;'>You need to be logged in to access the Student Educator Program.</p>
 
-          </div>
         </a>
     </div>
 <?php } ?>
