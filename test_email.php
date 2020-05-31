@@ -1,7 +1,7 @@
 <?php
 include_once("config.php");
 
-$sql = "SELECT email FROM users ORDER BY id WHERE domain = 'panicstudy.com'";
+$sql = "SELECT email FROM users WHERE domain = 'panicstudy.com'";
 
 $result=mysqli_query($link,$sql);
 while($row=mysqli_fetch_assoc($result)){
