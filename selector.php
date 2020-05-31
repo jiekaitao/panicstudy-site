@@ -84,7 +84,7 @@ mysqli_stmt_execute($stmt);
   <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
 
   <!-- This messes things up -->
-  <!--link rel="stylesheet" href="css/custom-bs.css"-->
+  <link rel="stylesheet" href="css/custom-bs.css">
   <!-- This messes things up -->
 
 
@@ -502,30 +502,30 @@ $.toast({
 
 <style> 
     ::-webkit-scrollbar {
-    display: none;
+    display: none !important;
 }
 
     :root{
-      --background-dark: #2d3548;
-      --text-light: rgba(255,255,255,0.6);
-      --text-lighter: rgba(255,255,255,0.9);
-      --spacing-s: 8px;
-      --spacing-m: 16px;
-      --spacing-l: 24px;
-      --spacing-xl: 32px;
-      --spacing-xxl: 64px;
-      --width-container: 1200px;
+      --background-dark: #2d3548 !important;
+      --text-light: rgba(255,255,255,0.6) !important;
+      --text-lighter: rgba(255,255,255,0.9) !important;
+      --spacing-s: 8px !important;
+      --spacing-m: 16px !important;
+      --spacing-l: 24px !important;
+      --spacing-xl: 32px !important;
+      --spacing-xxl: 64px !important;
+      --width-container: 1200px !important;
     }
     
     .boxxes{
-      border: 0;
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+      border: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
     }
     
     html{
-      height: 100%;
+      height: 100% !important;
       font-family: 'Montserrat', sans-serif;
       font-size: 14px;
     }
@@ -535,92 +535,92 @@ $.toast({
     }
     
     .hero-section{
-      align-items: flex-start;
-      background-image: linear-gradient(15deg, #0f4667 0%, #2a6973 150%);
-      display: flex;
-      min-height: 100%;
-      justify-content: center;
-      padding: var(--spacing-xxl) var(--spacing-l);
+      align-items: flex-start !important;
+      background-image: linear-gradient(15deg, #0f4667 0%, #2a6973 150%) !important;
+      display: flex !important;
+      min-height: 100% !important;
+      justify-content: center !important;
+      padding: var(--spacing-xxl) var(--spacing-l) !important;
     }
     
-    .card-grid{
-      display: grid;
+    .cardf-grid{
+      display: grid !important;
       grid-template-columns: repeat(1, 1fr);
-      grid-column-gap: var(--spacing-l);
-      grid-row-gap: var(--spacing-l);
-      max-width: var(--width-container);
-      width: 100%;
+      grid-column-gap: var(--spacing-l) !important;
+      grid-row-gap: var(--spacing-l) !important;
+      max-width: var(--width-container) !important;
+      width: 100% !important;
     }
     
     @media(min-width: 540px){
-      .card-grid{
-        grid-template-columns: repeat(2, 1fr); 
+      .cardf-grid{
+        grid-template-columns: repeat(2, 1fr) !important;
       }
     }
     
     @media(min-width: 960px){
-      .card-grid{
-        grid-template-columns: repeat(4, 1fr); 
+      .cardf-grid{
+        grid-template-columns: repeat(4, 1fr) !important;
       }
     }
     
-    .card{
-      list-style: none;
-      position: relative;
+    .cardf{
+      list-style: none !important;
+      position: relative !important;
     }
     
-    .card:before{
-      content: '';
-      display: block;
-      padding-bottom: 150%;
-      width: 100%;
+    .cardf:before{
+      content: '' !important;
+      display: block !important;
+      padding-bottom: 150% !important;
+      width: 100% !important;
     }
     
-    .card__background{
-      background-size: cover;
-      background-position: center;
-      border-radius: var(--spacing-l);
-      bottom: 0;
-      filter: brightness(0.75) saturate(1.2) contrast(0.85);
-      left: 0;
-      position: absolute;
-      right: 0;
-      top: 0;
-      transform-origin: center;
-      transform: scale(1) translateZ(0);
+    .cardf__background{
+      background-size: cover !important;
+      background-position: center !important;
+      border-radius: var(--spacing-l) !important;
+      bottom: 0 !important;
+      filter: brightness(0.75) saturate(1.2) contrast(0.85) !important;
+      left: 0 !important;
+      position: absolute !important;
+      right: 0 !important;
+      top: 0 !important;
+      transform-origin: center !important;
+      transform: scale(1) translateZ(0) !important;
       transition: 
         filter 200ms linear,
-        transform 200ms linear;
+        transform 200ms linear !important;
     }
     
-    .card:hover .card__background{
-      transform: scale(1.05) translateZ(0);
+    .cardf:hover .cardf__background{
+      transform: scale(1.05) translateZ(0) !important;
     }
     
-    .card-grid:hover > .card:not(:hover) .card__background{
-      filter: brightness(0.5) saturate(0) contrast(1.2) blur(20px);
+    .cardf-grid:hover > .cardf:not(:hover) .cardf__background{
+      filter: brightness(0.5) saturate(0) contrast(1.2) blur(20px) !important;
     }
     
-    .card__content{
-      left: 0;
-      padding: var(--spacing-l);
-      position: absolute;
-      top: 0;
+    .cardf__content{
+      left: 0 !important;
+      padding: var(--spacing-l) !important;
+      position: absolute !important;
+      top: 0 !important;
     }
     
-    .card__category{
-      color: var(--text-light);
-      font-size: 0.9rem;
-      margin-bottom: var(--spacing-s);
-      text-transform: uppercase;
+    .cardf__category{
+      color: var(--text-light) !important;
+      font-size: 0.9rem !important;
+      margin-bottom: var(--spacing-s) !important;
+      text-transform: uppercase !important;
     }
     
-    .card__heading{
-      color: var(--text-lighter);
-      font-size: 1.9rem;
-      text-shadow: 2px 2px 20px rgba(0,0,0,0.2);
-      line-height: 1.4;
-      word-spacing: 100vw;
+    .cardf__heading{
+      color: var(--text-lighter) !important;
+      font-size: 1.9rem !important;
+      text-shadow: 2px 2px 20px rgba(0,0,0,0.2) !important;
+      line-height: 1.4 !important;
+      word-spacing: 100vw !important;
     }
     </style>
     
@@ -630,34 +630,34 @@ $.toast({
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
     <div class='boxxes'>
     <section class="hero-section">
-      <div class="card-grid" style='margin-top: 200px;'>
-        <a class="card" href="#">
-          <div class="card__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.75;"></div>
-          <div class="card__content">
-            <p class="card__category">General Academics</p>
-            <h3 class="card__heading">English Composition</h3>
+      <div class="cardf-grid" style='margin-top: 200px;'>
+        <a class="cardf" href="#">
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.75;"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">General Academics</p>
+            <h3 class="cardf__heading">English Composition</h3>
           </div>
         </a>
-        <a class="card" href="#" disabled>
-          <div class="card__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
-          <div class="card__content">
-            <p class="card__category">General Academics</p>
-            <h3 class="card__heading">History</h3>
+        <a class="cardf" href="#" disabled>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">General Academics</p>
+            <h3 class="cardf__heading">History</h3>
           </div>
         </a>
-        <a class="card" href="#">
-          <div class="card__background" style="background-image: url(https://images.unsplash.com/photo-1556680262-9990363a3e6d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
-          <div class="card__content">
-            <p class="card__category">General Academics</p>
-            <h3 class="card__heading">Algebra<span style='opacity: 0'>f</span>I</h3>
+        <a class="cardf" href="#">
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1556680262-9990363a3e6d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">General Academics</p>
+            <h3 class="cardf__heading">Algebra<span style='opacity: 0'>f</span>I</h3>
           </div>
         </a>
         </li>
-        <a class="card" href="#">
-          <div class="card__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
-          <div class="card__content">
-            <p class="card__category">General Academics</p>
-            <h3 class="card__heading">English Literature</h3>
+        <a class="cardf" href="#">
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">General Academics</p>
+            <h3 class="cardf__heading">English Literature</h3>
           </div>
         </a>
     </div>
