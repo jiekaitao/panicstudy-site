@@ -149,7 +149,7 @@ include("head.php");
             <h3 class="cardf__heading">English Composition</h3>
           </div>
         </a>
-        <a class="cardf" href="#" disabled>
+        <a class="cardf" href="#">
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
@@ -192,7 +192,7 @@ include("head.php");
         ?>
 
         <div style='opacity: 0.5;'>
-        <a class="cardf" href="#" disabled>
+        <a class="cardf" href="#">
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
           <div class="cardf__content">
             <p class="cardf__category">Study Club</p>
@@ -206,7 +206,7 @@ include("head.php");
         <?php } 
         } else {?>
         <div style='opacity: 0.5;'>
-        <a class="cardf" href="#" disabled>
+        <a class="cardf" href="#">
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
           <div class="cardf__content">
             <p class="cardf__category">Study Club</p>
