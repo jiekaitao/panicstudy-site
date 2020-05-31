@@ -240,7 +240,8 @@ window.onload = function() {
                 // close the result. 
                 mysqli_free_result($result); 
             } 
-
+            // Close statement
+            mysqli_stmt_close($stmt);
 
             ?>
             <h2 class="section-title mb-2">There are currently <?php echo htmlspecialchars($row_cnt); ?> connected study clubs</h2>
@@ -608,11 +609,15 @@ window.onload = function() {
                       { ?>
                        <a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a> 
                <?php  } 
-                // close the result. 
+                               // close the result. 
                 mysqli_free_result($result); 
             // Close statement
             mysqli_stmt_close($stmt);
             } else {
+                              // close the result. 
+                mysqli_free_result($result); 
+            // Close statement
+            mysqli_stmt_close($stmt);
 
       $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
       $stmt = mysqli_prepare($link, $sql);
