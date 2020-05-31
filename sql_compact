@@ -1,0 +1,14 @@
+$sql = "SELECT * FROM in_clubs WHERE user_id = ?";
+$stmt = mysqli_prepare($link, $sql);
+mysqli_stmt_bind_param($stmt, "i", $param_id);
+$param_id = $_SESSION['id'];
+mysqli_stmt_execute($stmt);
+mysqli_stmt_store_result($stmt);
+if(mysqli_stmt_num_rows($stmt) == 1){
+    mysqli_stmt_bind_result($stmt, $user_id_temp, $club_id_temp, $assoc_time_temp);
+    if(mysqli_stmt_fetch($stmt)){
+    $user_id = $user_id_temp;
+    $clib_id = $club_id_temp;
+    $assoc_time = $assoc_time_temp;
+    }
+}
