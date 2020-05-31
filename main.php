@@ -604,7 +604,7 @@ if ($_SESSION['loggedin'] == true) {
     // it return number of rows in the table. 
     $row_cnt = mysqli_num_rows($result);
     
-    if ($row_cnt >= 1) {
+    if ($row_cnt >= 1) { $dont_count = true;
 ?>
                       <a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a> 
                <?php
@@ -632,7 +632,7 @@ if ($_SESSION['loggedin'] == true) {
     mysqli_free_result($result);
     // Close statement
     mysqli_stmt_close($stmt);
-    
+    if ($dont_count != true) {
     if ($row_cnt >= 3) {
 ?>
                
@@ -645,7 +645,7 @@ if ($_SESSION['loggedin'] == true) {
                 
                 <?php
     }
-    
+  }
     
     // Close statement
     mysqli_stmt_close($stmt);
