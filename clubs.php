@@ -210,7 +210,7 @@ include('head.php');
 
 
 
-  if ($dont_count == true) {
+  if ($dont_count != true) {
 
 
 
