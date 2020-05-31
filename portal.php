@@ -215,6 +215,7 @@ include("head.php");
 
         </a>
     </div>
+    </div>
 <?php } ?>
     </div>
     </section>
