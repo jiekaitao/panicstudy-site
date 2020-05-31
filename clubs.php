@@ -126,12 +126,6 @@ include('head.php');
 
   if ($_SESSION['loggedin']==true) {
 
-
-
-
-
-
-
 //check if a club exists
   $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
   
@@ -143,8 +137,11 @@ include('head.php');
   $row_cnt = mysqli_num_rows($result);
   
   if ($row_cnt >= 1) { $dont_count = true;
+    //club with respective domain exists
+
   // Close statement
   mysqli_stmt_close($stmt);
+
     //Check if club association exists ( if user is enrolled )
     $sql = "SELECT * FROM in_clubs WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -152,8 +149,8 @@ include('head.php');
     $param_id = $_SESSION['id'];
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){ 
-    //user is enrolled
+    if(mysqli_stmt_num_rows($stmt) != 1){
+    //user is not enrolled
     ?>
   
 <section class="site-section" id="next-section">
@@ -182,7 +179,7 @@ include('head.php');
               if(mysqli_stmt_fetch($stmt)){
               $club_status = $user_id_temp;
               }
-            } 
+            }
             if ($club_status == "verified") { ?>
           Your club has also been verified! <br>
            </p>
@@ -222,7 +219,7 @@ include('head.php');
   </div>
 </section>
 
-    <?php } 
+    <?php } else {
       //user is enrolled
         mysqli_stmt_bind_result($stmt, $user_id_temp, $club_id_temp, $assoc_time_temp);
         if(mysqli_stmt_fetch($stmt)){
@@ -230,67 +227,81 @@ include('head.php');
         $clib_id = $club_id_temp;
         $assoc_time = $assoc_time_temp;
         }
+
+        ?>
+        <section class="site-section" id="next-section">
+          <div class="container groove" style='margin-top: 15px;'>
+            <div class="row" style='margin-top: 45px;'>
+              <div class="col-lg-6 mb-5 mb-lg-0">
+              <br>
+              <center>
+              <h3>Progress</h3>
+              <br>
+              <br>
+              <p>Awesome! You and your study club completed Step 2. <br>
+              You have been successfully enrolled in your school's club.<br><br>
+              <?php
+          // Close statement
+          mysqli_stmt_close($stmt);
+          //Check if club is verified by panicstudy
+            $sql = "SELECT status FROM clubs WHERE domain = ?";
+            $stmt = mysqli_prepare($link, $sql);
+            mysqli_stmt_bind_param($stmt, "i", $param_domain);
+            $param_domain = $_SESSION['domain'];
+            mysqli_stmt_execute($stmt);
+            mysqli_stmt_store_result($stmt);
+            if(mysqli_stmt_num_rows($stmt) == 1){
+              mysqli_stmt_bind_result($stmt, $status_temp);
+              if(mysqli_stmt_fetch($stmt)){
+              $club_status = $user_id_temp;
+              }
+            }
+            if ($club_status == "verified") { ?>
+          Your club has also been verified! <br>
+           </p>
+            <?php } else { ?>
+              Your club is still being examined<br>
+              for any improper descriptions. <br>
+           </p>
+            <?php } ?> </p>
+
+              <br>
+              <a href="https://panicstudy.com/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Visit Club Space &#8594;</a> 
+              <br>
+              <div class="progress-bar green stripes">
+              <span style="width: 95%"></span>
+              </center>
+              </div>
+              <div class="col-lg-5 ml-auto">
+              <hr width="1" size="500">
+                <div class="p-4 mb-3 bg-white">
+                  <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Steps to Approval</h3>
+                  <hr>
+                  <br>
+                  <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
+                  <p class="mb-4">Have at least three of your schoolmates register with their school provided email.</p>
+                  <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
+                  <p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation) &#10004;</b></i> </p>
+                  <hr>
+                  <div style='opacity: 0.5;'>
+                  <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
+                  <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <b><i>(Level 2 Validation) &#10008;</b></i></p>
+                  </div>
+                  <br>
+                  <br>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <?php
     }
+  }
   ?>
 
-
-
-
-<section class="site-section" id="next-section">
-  <div class="container groove" style='margin-top: 15px;'>
-    <div class="row" style='margin-top: 45px;'>
-      <div class="col-lg-6 mb-5 mb-lg-0">
-      <br>
-      <center>
-      <h3>Progress</h3>
-      <br>
-      <br>
-      <p>Awesome! You and your study club completed Step 2. <br><br>
-          At the moment, your club is being examined <br>
-          for any improper descriptions. In the meantime, <br>
-          you can check out your new club space! </p>
-
-      <br>
-      <a href="https://panicstudy.com/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Visit Club Space &#8594;</a> 
-      <br>
-      <div class="progress-bar green stripes">
-      <span style="width: 90%"></span>
-      </center>
-      </div>
-      <div class="col-lg-5 ml-auto">
-      <hr width="1" size="500">
-        <div class="p-4 mb-3 bg-white">
-          <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Steps to Approval</h3>
-          <hr>
-          <br>
-          <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
-          <p class="mb-4">Have at least three of your schoolmates register with their school provided email.</p>
-          <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
-          <p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation) ✔</b></i> </p>
-          <hr>
-          <div style='opacity: 0.5;'>
-          <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
-          <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <b><i>(Level 2 Validation) ✘</b></i></p>
-          </div>
-          <br>
-          <br>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
   <?php
-  }
+  
 
   // Close statement
   mysqli_stmt_close($stmt);
