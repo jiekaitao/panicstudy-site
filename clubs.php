@@ -121,7 +121,8 @@ include('head.php');
 
 
 
-
+  // Close statement
+  mysqli_stmt_close($stmt);
 
   if ($_SESSION['loggedin']==true) {
 
