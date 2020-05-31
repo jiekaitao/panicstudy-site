@@ -163,7 +163,7 @@ include("head.php");
             <h3 class="cardf__heading">Algebra<span style='opacity: 0'>f</span>I</h3>
           </div>
         </a>
-        </li>
+
 
         <?php 
       if ($_SESSION['loggedin']==true) {
@@ -201,7 +201,6 @@ include("head.php");
 
           </div>
         </a>
-    </div>
 
         <?php } 
         } else {?>
@@ -215,7 +214,7 @@ include("head.php");
 
         </a>
     </div>
-    </div>
+
 <?php } ?>
     </div>
     </section>
