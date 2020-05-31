@@ -208,11 +208,9 @@ include("head.php");
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">English Composition
-            <div style='color: #d1001c; font-size: 0.9em'>You must be in a study club specific to your school. <a href='https://panicstudy.com/clubs' style='text-decoration: none;'>Learn more</a></div></h3>
+            <h3 class="cardf__heading">English Composition</h3>
           </div>
         </a>
-
 <?php } ?>
     </div>
     </section>
