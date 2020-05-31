@@ -158,21 +158,21 @@ include("head.php");
     <section class="hero-section">
       <div class="cardf-grid" style='margin-top: 200px;'>
         <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.9;"></div>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.95;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
             <h3 class="cardf__heading">Forums</h3>
           </div>
         </a>
         <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
             <h3 class="cardf__heading">Study<span style='opacity: 0'>f</span>Guides</h3>
           </div>
         </a>
         <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1559721849-947ab8ad1ced?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1559721849-947ab8ad1ced?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
             <h3 class="cardf__heading">Panic<span style='opacity: 0'>f</span>Courses</h3>
@@ -190,37 +190,17 @@ include("head.php");
         
         // it return number of rows in the table. 
         $row_cnt = mysqli_num_rows($result);
-        
-        if ($row_cnt >= 1) { $dont_count = true; ?>
 
-          <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
-          <div class="cardf__content">
-            <p class="cardf__category">Study Club</p>
-            <h3 class="cardf__heading">Student Educator Program</h3>
-            <p class="cardf__heading" style='color: #d1001c; font-size: 0.9em'>Your club is awaiting Level 2 verification. <a href='https://panicstudy.com/student-educator-program' style='text-decoration: none;'>Learn more</a></p>
-          </div>
-        </a>
-          
-  <?php } else {
+        // Close statement
+        mysqli_stmt_close($stmt);
+        
+        if ($row_cnt >= 1) { 
+        $sql = "SELECT  FROM users WHERE username = ? OR email = ? OR id = ?";
         ?>
 
-        <div style='opacity: 0.5;'>
-        <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
-          <div class="cardf__content">
-            <p class="cardf__category">Study Club</p>
-            <h3 class="cardf__heading">Student Educator Program</h3> <br><br>
-            <p class="cardf__heading" style='color: #d1001c; font-size: 0.9em'>You must be in a study club specific to your school. <a href='https://panicstudy.com/clubs' style='text-decoration: none;'>Learn more</a></p>
-
-          </div>
-        </a>
-
-        <?php } 
-        } else {?>
 
         <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
             <h3 class="cardf__heading">Student<span style='opacity: 0'>f</span>Educator Program</h3>
@@ -262,6 +242,18 @@ include("head.php");
             <h3 class="cardf__heading">Contribute<span style='opacity: 0'>f</span>To My<span style='opacity: 0'>f</span>Club <i class="fas fa-user-lock" style='opacity: 0.85;'> Login<span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></i></h3>
           </div>
         </a>
+          
+  <?php }
+        } else { ?>
+
+        <a class="cardf" href="#">
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">General Academics</p>
+            <h3 class="cardf__heading">Student<span style='opacity: 0'>f</span>Educator Program</h3>
+          </div>
+        </a>
+        <!-- Clubs (Not logged in) -->
 
 <?php } ?>
     </div>
