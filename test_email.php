@@ -1,4 +1,5 @@
 <?php
+session_start();
 include_once("config.php");
 /*
 $sql = "SELECT email FROM users WHERE domain = 'panicstudy.com'";
@@ -24,8 +25,8 @@ echo $emailv;
 }
 */
 
-//$sql = 'SELECT email FROM users WHERE domain = "'.$_SESSION['domain'].'"';
-$sql = 'SELECT email FROM users WHERE domain = "gmail.com"';
+$sql = 'SELECT email FROM users WHERE domain = "'.$_SESSION['domain'].'"';
+//$sql = 'SELECT email FROM users WHERE domain = "gmail.com"';
 $result=mysqli_query($link,$sql);
 while($row=mysqli_fetch_assoc($result)){
 $emailv = $row['email'];
