@@ -5,7 +5,7 @@
 <?php 
 session_start();
 $_SESSION["page"] = "portal";
-include("header.php");
+include("head.php");
 
 ?>
  
