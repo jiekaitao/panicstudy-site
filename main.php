@@ -592,6 +592,7 @@ window.onload = function() {
 
 
 <?php
+      if ($_SESSION['loggedin']==true) {
             $query = 'SELECT * FROM clubs WHERE domain = "'.$_SESSION['domain'].'"'; 
               
             // Execute the query and store the result set 
@@ -615,7 +616,6 @@ window.onload = function() {
 
 
       <?php
-      if ($_SESSION['loggedin']==true) {
       $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
       $stmt = mysqli_prepare($link, $sql);
 
@@ -646,6 +646,7 @@ window.onload = function() {
             // Close statement
             mysqli_stmt_close($stmt);
     }
+  } else {
       ?>
           <?php if ($_SESSION['loggedin']!=true) { ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a><?php } ?>
                 </p>
@@ -656,14 +657,15 @@ window.onload = function() {
             </div>
           </div>
         </section>
-    <?php 
-    // Close connection
-    mysqli_close($link);
-    ?>
 
 <?php 
 
 }
        
+?>
+
+<?php 
+// Close connection
+mysqli_close($link);
 ?>
 <?php include('footer.php'); ?>
