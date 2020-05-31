@@ -209,6 +209,7 @@ include("head.php");
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
             <h3 class="cardf__heading">English Composition</h3>
+            <p class="cardf__heading" style='color: #d1001c; font-size: 0.9em'>You must be in a study club specific to your school. <a href='https://panicstudy.com/clubs' style='text-decoration: none;'>Learn more</a></p>
           </div>
         </a>
 
