@@ -176,7 +176,13 @@ include("head.php");
             <h3 class="cardf__heading">Algebra<span style='opacity: 0'>f</span>I</h3>
           </div>
         </a>
-
+        <a class="cardf" href="#">
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">General Academics</p>
+            <h3 class="cardf__heading">English Composition</h3>
+          </div>
+        </a>
 
         <?php 
       if ($_SESSION['loggedin']==true) {
@@ -218,13 +224,12 @@ include("head.php");
         <?php } 
         } else {?>
 
-
-
-          <a class="cardf" href="#" style='opacity: 0.5;'>
+          <!-- Clubs -->
+        <a class="cardf grid-container" href="#" style='opacity: 0.5; height: 50%;'>
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">English Composition</h3>
+            <h3 class="cardf__heading">English Composition<br> <i class="fas fa-user-lock"></i> Login</h3>
           </div>
         </a>
 
@@ -232,7 +237,7 @@ include("head.php");
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">English Composition</h3>
+            <h3 class="cardf__heading">English Composition<br> <i class="fas fa-user-lock"></i> Login</h3>
           </div>
         </a>
 
@@ -240,7 +245,7 @@ include("head.php");
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">English Composition</h3>
+            <h3 class="cardf__heading">English Composition<br> <i class="fas fa-user-lock"></i> Login</h3>
           </div>
         </a>
 
@@ -248,15 +253,7 @@ include("head.php");
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">English Composition</h3>
-          </div>
-        </a>
-
-        <a class="cardf grid-container" href="#" style='opacity: 0.5; height: 50%;'>
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
-          <div class="cardf__content">
-            <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">English Composition</h3>
+            <h3 class="cardf__heading">English Composition<br> <i class="fas fa-user-lock"></i> Login</h3>
           </div>
         </a>
 
