@@ -276,15 +276,13 @@ mysqli_free_result($result);
 
 
 
-                  $sql = "SELECT email FROM users WHERE domain = ?";
-                  $stmt = mysqli_prepare($link, $sql);
-                  mysqli_stmt_bind_param($stmt, "s", $param_domain);
-                  $param_domain = $_SESSION['domain'];
+                  $sql = "SELECT email FROM users WHERE domain = ".$_SESSION['domain']."";
 
-                  $result = mysqli_stmt_execute($stmt);
-
+                  $result=mysqli_query($link,$sql);
                   while($row=mysqli_fetch_assoc($result)){
-                    $emailv = $row['email'];
+                  $emailv = $row['email'];
+
+                  
 
 
 

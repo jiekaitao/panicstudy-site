@@ -1,6 +1,7 @@
 <?php
 include_once("config.php");
 
+header("Location: index.php");
 /*
 $sql = "SELECT email FROM users WHERE domain = 'panicstudy.com'";
 
@@ -9,7 +10,7 @@ while($row=mysqli_fetch_assoc($result)){
 $var= $row['email'];
 echo $var;
 }
-*/
+
 
 $sql = "SELECT email FROM users WHERE domain = ?";
 $stmt = mysqli_prepare($link, $sql);
@@ -23,6 +24,7 @@ $emailv = $row['email'];
 
 echo $emailv;
 }
+*/
 
 // Free result set
 mysqli_free_result($result);
