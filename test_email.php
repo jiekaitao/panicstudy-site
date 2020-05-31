@@ -1,4 +1,5 @@
 <?php
+header("Location: index.php");
 session_start();
 include_once("config.php");
 /*
@@ -23,7 +24,7 @@ $emailv = $row['email'];
 
 echo $emailv;
 }
-*/
+
 
 $sql = 'SELECT email FROM users WHERE domain = "'.$_SESSION['domain'].'"';
 //$sql = 'SELECT email FROM users WHERE domain = "gmail.com"';
@@ -33,7 +34,7 @@ $emailv = $row['email'];
 
 echo $emailv;
 }
-
+*/
 // Free result set
 mysqli_free_result($result);
 
