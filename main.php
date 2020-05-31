@@ -288,7 +288,8 @@ window.onload = function() {
                         
                 // close the result. 
                 mysqli_free_result($result); 
-
+            // Close statement
+            mysqli_stmt_close($stmt);
             ?>
                 
               <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid">
@@ -592,7 +593,7 @@ window.onload = function() {
 
 
 <?php
-      if ($_SESSION['loggedin']==true) {
+    if ($_SESSION['loggedin']==true) {
             $query = 'SELECT * FROM clubs WHERE domain = "'.$_SESSION['domain'].'"'; 
               
             // Execute the query and store the result set 
@@ -613,11 +614,6 @@ window.onload = function() {
             mysqli_stmt_close($stmt);
             } else {
 
-
-?>
-
-
-      <?php
       $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
       $stmt = mysqli_prepare($link, $sql);
 
