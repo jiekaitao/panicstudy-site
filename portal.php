@@ -143,21 +143,21 @@ include("head.php");
     <section class="hero-section">
       <div class="cardf-grid" style='margin-top: 200px;'>
         <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.75;"></div>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.9;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
             <h3 class="cardf__heading">English Composition</h3>
           </div>
         </a>
         <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
             <h3 class="cardf__heading">History</h3>
           </div>
         </a>
         <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1556680262-9990363a3e6d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1556680262-9990363a3e6d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
             <h3 class="cardf__heading">Algebra<span style='opacity: 0'>f</span>I</h3>
@@ -180,7 +180,7 @@ include("head.php");
         if ($row_cnt >= 1) { $dont_count = true; ?>
 
           <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
           <div class="cardf__content">
             <p class="cardf__category">Study Club</p>
             <h3 class="cardf__heading">Student Educator Program</h3>
@@ -193,7 +193,7 @@ include("head.php");
 
         <div style='opacity: 0.5;'>
         <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
           <div class="cardf__content">
             <p class="cardf__category">Study Club</p>
             <h3 class="cardf__heading">Student Educator Program</h3> <br><br>
@@ -205,7 +205,7 @@ include("head.php");
         <?php } 
         } else {?>
           <a class="cardf" href="#" style='opacity: 0.5;'>
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.75;"></div>
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557004396-66e4174d7bf6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;"></div>
           <div class="cardf__content">
             <p class="cardf__category">General Academics</p>
             <h3 class="cardf__heading">English Composition</h3>
