@@ -609,6 +609,8 @@ window.onload = function() {
                <?php  } 
                 // close the result. 
                 mysqli_free_result($result); 
+            // Close statement
+            mysqli_stmt_close($stmt);
             } else {
 
 
