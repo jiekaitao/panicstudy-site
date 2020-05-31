@@ -211,7 +211,7 @@ include("head.php");
           <div class="cardf__content">
             <p class="cardf__category">Study Club</p>
             <h3 class="cardf__heading">Student Educator Program</h3> <br><br>
-            <p class="cardf__heading" style='color: #d1001c; font-size: 0.9em'>You need to be logged in to access the Student Educator Program.</p>
+            <p class="cardf__heading" style='color: #d1001c !important; font-size: 40% !important;'>You need to be logged in to access the Student Educator Program.</p>
 
           </div>
         </a>
