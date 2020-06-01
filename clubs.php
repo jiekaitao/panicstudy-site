@@ -446,7 +446,7 @@ include('head.php');
                 <div class="col-lg-6 mb-5 mb-lg-0">
                   <center>
                   <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 280px;'></i>
-                <a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>login</b>.</a>
+                  <a href="https://panicstudy.com/verification" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>verify your account</b>.</a>
                 </center>
                 </div>
                 </div>
@@ -488,7 +488,7 @@ include('head.php');
                 <div class="col-lg-6 mb-5 mb-lg-0">
                   <center>
                   <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 280px;'></i>
-                <a href="https://panicstudy.com/verification" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>verify your account</b>.</a>
+                <a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>login</b>.</a>
                 </center>
                 </div>
                 </div>
