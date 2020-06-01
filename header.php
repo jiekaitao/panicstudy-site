@@ -19,7 +19,7 @@
                 </ul>
               </li>
               <li class="has-children">
-              <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login' || $_SESSION['page']=='terms' || $_SESSION['page']=='manage-clubs' || $_SESSION['page']=='verification') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
+              <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login' || $_SESSION['page']=='terms' || $_SESSION['page']=='manage-clubs' || $_SESSION['page']=='verification' || $_SESSION['page']=='inviting') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
               <ul class="dropdown">
                   <li><a href="login">Login/Signup</a></li>
                   <li><a href="portal">Portal</a></li>
@@ -30,6 +30,7 @@
                   <li><a href="verification">Email Verification</a></li>
                   <li><a href="student-benefits">Student Benefits</a></li>
                   <li><a href="student-educator-program">Student Educator Program</a></li>
+                  <li><a href="inite">Inviting Schoolmates</a></li>
                 </ul>
               </li>
               <?php if($_SESSION['page']=='about') { ?><li><a href="about" class="active">About</a></li><?php } else { ?><li><a href="about"> About</a> <?php } ?>

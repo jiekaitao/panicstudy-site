@@ -127,6 +127,7 @@ include('head.php');
   mysqli_stmt_close($stmt);
 
   if ($_SESSION['loggedin']==true) {
+    if($_SESSION['status']!="unverified") {
 
 //check if a club exists
   $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
@@ -446,6 +447,48 @@ include('head.php');
                   <center>
                   <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 280px;'></i>
                 <a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>login</b>.</a>
+                </center>
+                </div>
+                </div>
+                <div class="col-lg-5 ml-auto">
+                <hr width="1" size="500">
+                  <div class="p-4 mb-3 bg-white">
+                    <h3 class="mb-0 font-weight-bold" style='font-size: 0.9em;'>Steps to Approval</h3>
+                    <br>
+                    <div style='opacity: 0.5;'>
+                    <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
+                    <p class="mb-4">Have at least three of your schoolmates register with their school provided email.</p>
+                    </div>
+                    <div style='opacity: 0.3;'>
+                    <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
+                    <p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation) ✘</b></i> </p>
+                    </div>
+                    <div style='opacity: 0.18;'>
+                    <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
+                    <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <b><i>(Level 2 Validation) ✘</b></i></p>
+                    </div>
+                    <br>
+                    <br>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+<?php } 
+  } else { ?>
+  <section class="site-section" id="next-section">
+            <div class="container groove" style='margin-top: 15px;'>
+              <div class="row" style='margin-top: 45px;'>
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                  <center>
+                  <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 280px;'></i>
+                <a href="https://panicstudy.com/verification" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>verify your account</b>.</a>
                 </center>
                 </div>
                 </div>
