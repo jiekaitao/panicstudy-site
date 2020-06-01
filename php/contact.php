@@ -5,7 +5,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header("location: https://panicstudy.com/login");
     exit();
   }
-  
+
 require './vendor/autoload.php';
 
 use EmailChecker\EmailChecker;
@@ -16,6 +16,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $name     = $_SESSION['name'];
     $email    = $_SESSION['email'];
+
+    $subject = "User did not provide subject";
     $subject = $_POST['subject'];
 
     $message = "User did not provide input";
@@ -27,7 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $timestamp = $timee->format('U');
     
     $human_time = date("m/d/Y H:i:s", substr($timestamp, 0, 10));
-
+    echo "1-";
       // Prepare an insert statement
       $sql = "INSERT INTO supports (user_id, timestamp, subject, message, hash) VALUES (?, ?, ?, ?, ?)";
 
@@ -73,7 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
         }
     }
-
+    echo "1-";
     $email = new \SendGrid\Mail\Mail();
     $email->setFrom("support@panicstudy.com", "Panic Study Support");
     $email->setSubject("New Support Ticket: '".$ticket_id."'!");
@@ -104,7 +106,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } catch (Exception $e) {
         echo 'Caught exception: ',  $e->getMessage(), "\n";
     }
-
+    echo "1-";
     // 
     $email = new \SendGrid\Mail\Mail();
     $email->setFrom("support@panicstudy.com", "Panic Study Support");
