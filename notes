@@ -3,5 +3,6 @@
 3. After verification, send email to user if there is already a school-specific study club.
 
 - Verify.php
+- Users.php (dynamic)
 - Student-educator-program.php
 - About clubs

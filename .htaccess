@@ -17,3 +17,10 @@ DirectoryIndex main.php
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^([^\.]+)$ $1.php [NC,L]
 ErrorDocument 404 /404.php
+
+Options +FollowSymLinks
+ 
+RewriteCond %{SCRIPT_FILENAME} !-d
+RewriteCond %{SCRIPT_FILENAME} !-f
+ 
+RewriteRule ^users/(\d+)*$ ./profile.php?id=$1
