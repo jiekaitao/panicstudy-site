@@ -82,7 +82,7 @@ include('head.php');
             <h2 class="section-title mb-3">Inviting Your Fellow Schoolmates to Panic Study</h2>
             <p class="lead">Panic Study has study clubs that <b>require three or more </b> <i>verified members<i> that are registered with the same <a href='about-domains'>email domain.</a></p>
             <br>
-            <p>To increase the amount of users with your domain, be sure that their email has the same domain as you, (Ex. @gmail.com). </p>
+            <p>To increase the amount of users with your domain, be sure that their email has the same domain as you,             <p>To increase the amount of users with your domain, be sure that their email has the same domain as you, <?php if ($_SESSION['loggedin']!=true) {?><i>(Ex. example@<b>domain.com</b>)</i><?php } else { ?><i>(Ex. example@<b><?php echo htmlspecialchars($_SESSION['domain']); ?></b>)</i> <?php } ?>. </p>
             <br>
             <p>Thanks again for using Panic Study!
             <br>
