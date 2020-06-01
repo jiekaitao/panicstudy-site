@@ -602,9 +602,9 @@ if ($_SESSION['loggedin'] == true) {
     
     
     // it return number of rows in the table. 
-    $row_cnt = mysqli_num_rows($result);
+    $club_instances = mysqli_num_rows($result);
     
-    if ($row_cnt >= 1) {
+    if ($club_instances >= 1) {
     //club exists with respective domaain
 
     $dont_count = true;
@@ -654,8 +654,25 @@ if ($_SESSION['loggedin'] == true) {
 
 
 
+
+  if ($dont_count != true) {
+
+    $sql  = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'";
+    $stmt = mysqli_prepare($link, $sql);
     
-    if ($dont_count != true) {
+    mysqli_stmt_bind_param($stmt, "s", $param_domain);
+    $param_domain = $_SESSION['domain'];
+    
+    mysqli_stmt_execute($stmt);
+    
+    
+    $row     = $stmt->get_result()->fetch_row();
+    $row_cnt = $row[0];
+    
+  
+    // Close statement
+    mysqli_stmt_close($stmt);
+
     if ($row_cnt >= 3) {
 ?>
                
