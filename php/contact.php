@@ -33,7 +33,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       // Prepare an insert statement
       $sql = "INSERT INTO supports (user_id, timestamp, subject, message, hash) VALUES (?, ?, ?, ?, ?)";
 
-      if($stmt = mysqli_prepare($link, $sql)){
         $stmt = mysqli_prepare($link, $sql);
           // Bind variables to the prepared statement as parameters
           // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
@@ -49,6 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
           if($stmt == false) {
             $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
+            die(mysqli_error($link).PHP_EOL.$sql);
         }
 
     // Attempt to execute the prepared statement
@@ -157,7 +157,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Location: https://panicstudy.com/");
         exit();
     }
-    }
+    
 }
 // Close statement
 mysqli_stmt_close($stmt);
