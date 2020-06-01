@@ -33,18 +33,13 @@ include('head.php');
       <div class="container">
         <div class="row">
           <div class="col-lg-6 mb-5 mb-lg-0">
-            <form action="https://send.pageclip.co/EgKFYkVSyp5fP90DLtGX0Q2BhZj7bdMU/contact_form" class="pageclip-form form-contact contact_form" method="post" id="contactForm">
+            <form action="./php/contact" method="post" id="contactForm">
 
               <div class="row form-group">
                 <div class="col-md-6 mb-3 mb-md-0">
                   <label class="text-black" for="fname">First Name</label>
                   <input type="text" id="fname" class="form-control">
                 </div>
-                <div class="col-md-6">
-                  <label class="text-black" for="lname">Last Name</label>
-                  <input type="text" id="lname" class="form-control">
-                </div>
-              </div>
 
               <div class="row form-group">
                 
