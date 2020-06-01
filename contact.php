@@ -33,7 +33,7 @@ include('head.php');
       <div class="container">
         <div class="row">
           <div class="col-lg-6 mb-5 mb-lg-0">
-            <form action="./php/contact" class="">
+            <form method="post" action="./php/contact">
 
               <div class="row form-group">
                 <div class="col-md-6 mb-3 mb-md-0">
