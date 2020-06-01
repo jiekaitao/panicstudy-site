@@ -18,12 +18,4 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^([^\.]+)$ $1.php [NC,L]
 ErrorDocument 404 /404.php
 
-Options +FollowSymLinks
- 
-RewriteCond %{SCRIPT_FILENAME} !-d
-RewriteCond %{SCRIPT_FILENAME} !-f
- 
-RewriteRule ^users/(\d+)*$ ./profile.php?id=$1
-RewriteRule ^threads/(\d+)*$ ./thread.php?id=$1
- 
-RewriteRule ^search/(.*)$ ./search.php?query=$1
+RewriteRule ^users/([0-9]+)$ /users/profile.php?id=$1 [L]
