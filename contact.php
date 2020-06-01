@@ -81,7 +81,9 @@ include('head.php');
               <div class="row" style='margin-top: 45px;'>
                 <div class="col-lg-6 mb-5 mb-lg-0">
                   <center>
+                    <center>
                     <h2>Please login to use the contact form, or send us an email at support@panicstudy.com</h2>
+                    </center>
                     <br>
                     <br>
                   <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 280px;'></i>
