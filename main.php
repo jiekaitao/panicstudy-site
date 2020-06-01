@@ -595,6 +595,9 @@ window.onload = function() {
 
 <?php
 if ($_SESSION['loggedin'] == true) {
+  if($_SESSION['status'] == "member") {
+
+
     $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
     
     // Execute the query and store the result set 
@@ -689,6 +692,10 @@ if ($_SESSION['loggedin'] == true) {
     
     // Close statement
     mysqli_stmt_close($stmt);
+  } else { ?>
+<a href="verify" class="btn btn-dark btn-md px-4 border-width-2">Verify Your Account &#8594;</a>
+
+  <?php }
 } else {
 
 ?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
