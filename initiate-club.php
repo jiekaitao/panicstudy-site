@@ -243,13 +243,13 @@ mysqli_free_result($result);
         $timestamp = $timee->format('U');
             
           // Prepare an insert statement
-          $sql = "INSERT INTO clubs (club_name, club_school, logo, domain, created_at, created_by) VALUES (?, ?, ?, ?, ?, ?)";
+          $sql = "INSERT INTO clubs (club_name, club_school, logo, domain, created_at, created_by, school_state) VALUES (?, ?, ?, ?, ?, ?, ?)";
     
           if($stmt = mysqli_prepare($link, $sql)){
             $stmt = mysqli_prepare($link, $sql);
               // Bind variables to the prepared statement as parameters
               // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
-              mysqli_stmt_bind_param($stmt, "ssssii", $param_club_name, $param_club_school, $param_logo, $param_domain, $param_created_at, $param_created_by);
+              mysqli_stmt_bind_param($stmt, "ssssiis", $param_club_name, $param_club_school, $param_logo, $param_domain, $param_created_at, $param_created_by, $param_school_state);
               
               // Set parameters
               $param_club_name = $club_name;
@@ -258,6 +258,7 @@ mysqli_free_result($result);
               $param_domain = $_SESSION['domain']; 
               $param_created_at = $timestamp;
               $param_created_by = $_SESSION['id'];
+              $param_school_state = $school_state;
               
               if($stmt == false) {
                 $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
