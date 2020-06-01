@@ -13,6 +13,10 @@ use EmailChecker\EmailChecker;
 global $link;
 require_once("config.php");
 
+// Close statement
+mysqli_stmt_close($stmt);
+
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $name     = $_SESSION['name'];
@@ -32,12 +36,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $human_time = date("m/d/Y H:i:s", substr($timestamp, 0, 10));
 
       // Prepare an insert statement
-      $sql = "INSERT INTO supports (user_id, timestamp, subject, message, hash) VALUES (?, ?, ?, ?, ?)";
+      $sql = "INSERT INTO supports (user_id, timestamp, subject, message, hash, email) VALUES (?, ?, ?, ?, ?, ?)";
 
         $stmt = mysqli_prepare($link, $sql);
           // Bind variables to the prepared statement as parameters
-          // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
-          mysqli_stmt_bind_param($stmt, "iisss", $param_user_id, $param_timestamp, $param_subject, $param_message, $param_hash);
+          mysqli_stmt_bind_param($stmt, "iissss", $param_user_id, $param_timestamp, $param_subject, $param_message, $param_hash, $param_email);
           
           // Set parameters
           $param_user_id = $_SESSION['id'];
@@ -45,6 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           $param_subject = $subject;
           $param_message = $message; 
           $param_hash = $hash;
+          $param_email = $_SESSION['email'];
 
 
           if($stmt == false) {
