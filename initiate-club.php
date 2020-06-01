@@ -253,7 +253,7 @@ mysqli_free_result($result);
               
               // Set parameters
               $param_club_name = $club_name;
-              $param_club_school = $school_state;
+              $param_club_school = $school_name;
               $param_logo = "f";
               $param_domain = $_SESSION['domain']; 
               $param_created_at = $timestamp;
