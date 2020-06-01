@@ -314,8 +314,15 @@ mysqli_free_result($result);
                   $email = new \SendGrid\Mail\Mail();
                   $email->setFrom("jietao@rivieraschools.com", "Panic Study Clubs");
                   $email->setSubject("New study club needs validation: '".$club_name."'!");
-                  $email->addTo($emailv, "Club Members");
-                  $email->addContent("text/text", "Hey Jack, you have no friends. Also: New club requesting validation: ".$club_name.". School is ".$school_state.". Created by ".$_SESSION['id'].". State is ".$school_state.""
+                  $email->addTo("jietao@rivieraschools.com", "Club Members");
+                  $email->addContent("text/html", "<html>Hey Jack, you have no friends. Also: New club requesting validation: ".$club_name.". School is ".$school_state.". Created by ".$_SESSION['id'].". State is ".$school_state." <br>
+                  <br>
+                  <b>
+                  Suggested SQL query: <br>
+                  UPDATE clubs SET status = 'verified' WHERE domain = '".$_SESSION['domain']."';
+                  <br>
+                  </b>
+                  </html>"
 
                     );
                   $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));

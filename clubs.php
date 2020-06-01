@@ -389,7 +389,7 @@ include('head.php');
                   <br>
                   <center>
 
-                  <h3>Progress (</h3>
+                  <h3>Progress</h3>
                   <br>
                   <br>
             <a href="https://panicstudy.com/invite" class="btn btn-dark btn-md px-4 border-width-2">Please invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain @<?php echo htmlspecialchars($_SESSION['domain']); ?></a>

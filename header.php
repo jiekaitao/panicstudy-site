@@ -24,7 +24,7 @@
                   <li><a href="login">Login/Signup</a></li>
                   <li><a href="portal">Portal</a></li>
                   <li><a href="terms">Terms</a></li>
-                  <li><a href="c/manage">Manage Clubs</a></li>                  
+                  <li><a href="c/manage">Manage Clubs</a></li>
                 </ul>
               </li>
               <?php if($_SESSION['page']=='about') { ?><li><a href="about" class="active">About</a></li><?php } else { ?><li><a href="about"> About</a> <?php } ?>
