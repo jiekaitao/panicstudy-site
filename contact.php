@@ -27,7 +27,11 @@ include('head.php');
     </section>
 <br>
 <br>
+<input style="display: none;" name="content_email" type="email">
+<input style="display: none;" name="content" type="text">
+<input style="display: none;" name="bots" type="text">
 <br>
+<?php if($_SESSION['loggedin']==true) { ?>
     <section class="site-section" id="next-section">
     <br>
       <div class="container">
@@ -37,15 +41,15 @@ include('head.php');
 
               <div class="row form-group">
                 <div class="col-md-6 mb-3 mb-md-0">
-                  <label class="text-black" for="fname">First Name</label>
-                  <input type="text" id="fname" class="form-control">
+                  <label class="text-black" for="fname">Name</label>
+                  <input type="text" id="fname" class="form-control" value="<?php echo htmlspecialchars($_SESSION['email']); ?>" disabled>
                 </div>
 
               <div class="row form-group">
                 
                 <div class="col-md-12">
                   <label class="text-black" for="email">Email</label> 
-                  <input type="email" id="email" class="form-control">
+                  <input type="email" id="email" class="form-control" value="<?php echo htmlspecialchars($_SESSION['email']); ?>" disabled>
                 </div>
               </div>
 
@@ -53,14 +57,14 @@ include('head.php');
                 
                 <div class="col-md-12">
                   <label class="text-black" for="subject">Subject</label> 
-                  <input type="subject" id="subject" class="form-control">
+                  <input type="subject" id="subject" class="form-control" required>
                 </div>
               </div>
 
               <div class="row form-group">
                 <div class="col-md-12">
                   <label class="text-black" for="message">Message</label> 
-                  <textarea name="message" id="message" cols="30" rows="7" class="form-control" placeholder="Please write your comments or questions here..."></textarea>
+                  <textarea name="message" id="message" cols="30" rows="7" class="form-control" placeholder="Please write your comments or questions here..." required></textarea>
                 </div>
               </div>
 
@@ -73,6 +77,27 @@ include('head.php');
   
             </form>
           </div>
+<?php } else { ?>
+  <section class="site-section" id="next-section">
+            <div class="container groove" style='margin-top: 15px;'>
+              <div class="row" style='margin-top: 45px;'>
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                  <center>
+                    <h2>Please login to use the contact form, or send us an email at support@panicstudy.com</h2>
+                    <br>
+                    <br>
+                  <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 280px;'></i>
+                <a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Login >></b></a>
+                </center>
+                </div>
+                </div>
+          </section>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+<?php } ?>
           <div class="col-lg-5 ml-auto">
             <div class="p-4 mb-3 bg-white">
               <p class="mb-0 font-weight-bold">Address</p>
