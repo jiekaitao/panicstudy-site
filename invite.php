@@ -79,20 +79,13 @@ include('head.php');
             </a>
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">How to Verify Your Account</h2>
-            <p class="lead">We feel that the features on Panic Study can truly benefit all account holders; however, in order to maintain the security and intrinsic values of our socially-connected features, we are going to have to ask users to verify their accounts.</p>
+            <h2 class="section-title mb-3">Inviting Your Fellow Schoolmates to Panic Study</h2>
+            <p class="lead">Panic Study has study clubs that <b>require three or more </b> <i>verified members<i> that are registered with the same <a href='about-domains'>email domain.</a></p>
             <br>
-            <p>If you are having trouble verifying your account, please do not hesitate to <a href="contact" style='text-decoration: none;'>contact us</a> for account assistance. </p>
+            <p>To increase the amount of users with your domain, be sure that their email has the same domain as you, (Ex. @gmail.com). </p>
             <br>
-            <p>Upon verification, you will be able to participate in the plethora of features derived from online study clubs, which includes but are not limited to: The Student Educator Program, School Competitions, and Online Connectivity reserved for improving education.
+            <p>Thanks again for using Panic Study!
             <br>
-            <?php if ($_SESSION['loggedin']==true) { 
-              if ($_SESSION['status']!="unverified") { ?>
-              <b>Your account is verified! Thank you. ✓</b>
-              <?php } else { ?>
-              <b> Sorry, it does not seem like you are verified.
-              <?php } ?>
-            <?php } ?>
           </div>
         </div>
       </div>
