@@ -116,7 +116,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
                             // Redirect user to home
                             $_SESSION['toast_login'] = true;
-                            header("location: https://panicstudy.com");
+                            //header("location: https://panicstudy.com");
+
+                            $url=$_SERVER['HTTP_REFERER'];
+                            header("Location: $url");
                         } else{
                             // Display an error message if password is not valid
                             $_SESSION['psswd_err'] = "incorrect";
