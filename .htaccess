@@ -23,4 +23,4 @@ Options +FollowSymLinks
 RewriteCond %{SCRIPT_FILENAME} !-d
 RewriteCond %{SCRIPT_FILENAME} !-f
  
-RewriteRule ^users/(\d+)*$ ./users.php?id=$1
+RewriteRule ^users/(\d+)*$ ./profile.php?id=$1
