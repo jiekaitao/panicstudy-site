@@ -18,6 +18,7 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^([^\.]+)$ $1.php [NC,L]
 ErrorDocument 404 /404.php
 
-RewriteRule ^users/(\d+)/?$ /users/profile.php?id=$1 [L]
-RewriteCond %{QUERY_STRING} ^id=(\d+)$
-RewriteRule ^users/profile\.php$ /users/%1 [R=301,L]
+RewriteCond %{QUERY_STRING} ^id=([0-9]+)$
+RewriteRule ^/users/profile\.php$ /user/%1 [R=307,L]
+
+RewriteRule ^user/([0-9]+)$ /users/profile.php?id=$1 [L]
