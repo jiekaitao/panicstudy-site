@@ -604,11 +604,28 @@ if ($_SESSION['loggedin'] == true) {
     // it return number of rows in the table. 
     $row_cnt = mysqli_num_rows($result);
     
-    if ($row_cnt >= 1) { $dont_count = true;
+    if ($row_cnt >= 1) { 
+
+    $dont_count = true;
+
+    // Close statement
+    mysqli_stmt_close($stmt);
+
+    //Check if club association exists ( if user is enrolled )
+    $sql = "SELECT * FROM in_clubs WHERE user_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $_SESSION['id'];
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) != 1){
+    //user is not enrolled
 ?>
-                      <a href="https://panicstudy.com/clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a> 
-               <?php
-    }
+<a href="https://panicstudy.com/clubs/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a> 
+<?php
+    } else { ?>
+    <a href="https://panicstudy.com/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a> 
+    <?php } 
     // close the result. 
     mysqli_free_result($result);
     // Close statement
