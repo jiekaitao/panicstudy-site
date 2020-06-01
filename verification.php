@@ -79,9 +79,20 @@ include('head.php');
             </a>
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Our Goal</h2>
-            <p class="lead">Founded during the peak of the Coronavirus (COVID-19) pandemic, our intentions are to create a community-supported platform to connect and empower students who have fallen behind achedemically due to the impacts created by the Coronavirus.</p>
-            <p>To be fair, there is not much you need to know about us. We are a small group of highschool students in the Miami area that coalesced under this concept. </p>
+            <h2 class="section-title mb-3">How to Verify Your Account</h2>
+            <p class="lead">We feel that the features on Panic Study can truly benefit all account holders; however, in order to maintain the security and intrinsic values of our socially-connected features, we are going to have to ask users to verify their accounts.</p>
+            <br>
+            <p>If you are having trouble verifying your account, please do not hesitate to <a href="contact" style='text-decoration: none;'>contact us</a> for account assistance. </p>
+            <br>
+            <p>Upon verification, you will be able to participate in the plethora of features derived from online study clubs, which includes but are not limited to: The Student Educator Program, School Competitions, and Online Connectivity reserved for improving education.
+            <br>
+            <?php if ($_SESSION['loggedin']==true) { 
+              if ($_SESSION['status']!="unverified") { ?>
+              <b>Your account is verified! Thank you. ✓</b>
+              <?php } else { ?>
+              <b> Sorry, it does not seem like you are verified.
+              <?php } ?>
+            <?php } ?>
           </div>
         </div>
       </div>
