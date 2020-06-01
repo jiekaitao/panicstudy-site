@@ -7,9 +7,6 @@ session_start();
 $_SESSION['page'] = "contact";
 include('head.php'); 
 ?>
-<head>
-  <link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen">
-</head>
 <body>
     <!-- HOME -->
     <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
@@ -42,7 +39,7 @@ include('head.php');
               <div class="row form-group">
                 <div class="col-md-6 mb-3 mb-md-0">
                   <label class="text-black" for="fname">Name</label>
-                  <input type="text" id="fname" class="form-control" value="<?php echo htmlspecialchars($_SESSION['email']); ?>" disabled>
+                  <input type="text" id="fname" class="form-control" value="<?php echo htmlspecialchars($_SESSION['name']); ?>" disabled>
                 </div>
 
               <div class="row form-group">
@@ -54,20 +51,23 @@ include('head.php');
               </div>
 
               <div class="row form-group">
-                
+                <br>
+                <br>
                 <div class="col-md-12">
                   <label class="text-black" for="subject">Subject</label> 
                   <input type="subject" id="subject" class="form-control" required>
                 </div>
               </div>
-
+              <br>
+              <br>
               <div class="row form-group">
                 <div class="col-md-12">
                   <label class="text-black" for="message">Message</label> 
                   <textarea name="message" id="message" cols="30" rows="7" class="form-control" placeholder="Please write your comments or questions here..." required></textarea>
                 </div>
               </div>
-
+              <br>
+              <br>
               <div class="row form-group">
                 <div class="col-md-12">
                   <input type="submit" value="Send Message" class="btn btn-primary btn-md text-white">
@@ -110,7 +110,6 @@ include('head.php');
               <p class="mb-0"><a href="#">support@panicstudy.com</a></p>
               <br>
               <br>
-              <img src="images/shutterstock_701467699.jpg" alt="Image" class="img-fluid img-shadow">
             </div>
           </div>
         </div>
@@ -123,5 +122,4 @@ include('head.php');
 <br>
 <br>
 </body>
-<script src="https://s.pageclip.co/v1/pageclip.js" charset="utf-8"></script>
 <?php include('footer.php'); ?>
