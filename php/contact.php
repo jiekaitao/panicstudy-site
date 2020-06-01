@@ -30,7 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $timestamp = $timee->format('U');
     
     $human_time = date("m/d/Y H:i:s", substr($timestamp, 0, 10));
-    echo "1-";
+
       // Prepare an insert statement
       $sql = "INSERT INTO supports (user_id, timestamp, subject, message, hash) VALUES (?, ?, ?, ?, ?)";
 
@@ -50,7 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           if($stmt == false) {
             $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
             die(mysqli_error($link).PHP_EOL.$sql);
-        }
+            }
 
     // Attempt to execute the prepared statement
     if(mysqli_stmt_execute($stmt)){

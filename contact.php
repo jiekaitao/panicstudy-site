@@ -78,19 +78,6 @@ include('head.php');
   
             </form>
           </div>
-          <div class="col-lg-5 ml-auto">
-            <div class="p-4 mb-3 bg-white">
-            <p class="mb-0 font-weight-bold">Address</p>
-              <p class="mb-4">South Miami, Florida</p>
-
-              <p class="mb-0 font-weight-bold">Phone</p>
-              <p class="mb-4"><a href="#">(Unavailable)</a></p>
-
-              <p class="mb-0 font-weight-bold">Email Address</p>
-              <p class="mb-0"><a href="#">support@panicstudy.com</a></p>
-
-            </div>
-          </div>
         </div>
       </div>
     </section>
