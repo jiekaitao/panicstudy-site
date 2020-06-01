@@ -622,7 +622,7 @@ if ($_SESSION['loggedin'] == true) {
     if(mysqli_stmt_num_rows($stmt) != 1){
     //user is not enrolled
 ?>
-<a href="https://panicstudy.com/clubs/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a> 
+<a href="https://panicstudy.com/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a> 
 <?php
     } else { ?>
     <a href="https://panicstudy.com/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a> 

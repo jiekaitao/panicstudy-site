@@ -189,7 +189,7 @@ include('head.php');
            </p>
             <?php } ?>
       <br>
-      <a href="https://panicstudy.com/clubs/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Enroll &#8594;</a> 
+      <a href="https://panicstudy.com/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Enroll &#8594;</a> 
       <br>
       <div class="progress-bar green stripes">
       <span style="width: 90%"></span>
