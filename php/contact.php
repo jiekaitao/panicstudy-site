@@ -11,6 +11,7 @@ require './vendor/autoload.php';
 use EmailChecker\EmailChecker;
 
 global $link;
+require_once("config.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
