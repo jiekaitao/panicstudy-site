@@ -593,7 +593,7 @@ window.onload = function() {
 
 
 
-            <?php
+<?php
 if ($_SESSION['loggedin'] == true) {
     $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
     
@@ -604,7 +604,8 @@ if ($_SESSION['loggedin'] == true) {
     // it return number of rows in the table. 
     $row_cnt = mysqli_num_rows($result);
     
-    if ($row_cnt >= 1) { 
+    if ($row_cnt >= 1) {
+    //club exists with respective domaain
 
     $dont_count = true;
 
@@ -625,7 +626,7 @@ if ($_SESSION['loggedin'] == true) {
 <?php
     } else { ?>
     <a href="https://panicstudy.com/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a> 
-    <?php } 
+    <?php }
     // close the result. 
     mysqli_free_result($result);
     // Close statement
@@ -649,6 +650,11 @@ if ($_SESSION['loggedin'] == true) {
     mysqli_free_result($result);
     // Close statement
     mysqli_stmt_close($stmt);
+    }
+
+
+
+    
     if ($dont_count != true) {
     if ($row_cnt >= 3) {
 ?>
