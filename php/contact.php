@@ -24,6 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $subject = "User did not provide subject";
     $subject = $_POST['subject'];
+    die($subject);
 
     $message = "User did not provide input";
     $message = $_POST['message'];
