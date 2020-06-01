@@ -112,7 +112,7 @@
                                           <td width='560' valign='top' align='center' style='padding:0;Margin:0;'> 
                                            <table style='mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;background-position:left top;' width='100%' cellspacing='0' cellpadding='0' role='presentation'> 
                                              <tr style='border-collapse:collapse;'> 
-                                              <td align='center' style='padding:0;Margin:0;padding-top:5px;padding-bottom:5px;font-size:0;'><img src='https://cmdbook.com/assets/ps-img/online-study.png' width='250'></td> 
+                                              <td align='center' style='padding:0;Margin:0;padding-top:5px;padding-bottom:5px;font-size:0;'><img src='https://cmdbook.com/assets/ps-img/support_icon.png' width='250'></td> 
                                              </tr> 
                                              <tr style='border-collapse:collapse;'> 
                                               <td align='center' style='padding:0;Margin:0;padding-top:15px;padding-bottom:15px;'><h1 style='Margin:0;line-height:24px;mso-line-height-rule:exactly;font-family:arial, "."helvetica neue".", helvetica, sans-serif;font-size:20px;font-style:normal;font-weight:normal;color:#333333;'><strong>You've initiated a support ticket. ID: ".$ticket_id."</strong></h1></td> 

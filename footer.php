@@ -31,6 +31,20 @@ $.toast({
 </script>
 <?php } ?>
 
+<?php if ($_SESSION['contact'] == "success") { $_SESSION['contact'] = null; ?>
+<script>
+    $.toast({
+        heading: 'Reminder',
+        text: 'Request Submitted. More information regarding your support request can be found in your email, <?php echo htmlspecialchars($_SESSION['email']); ?>',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+  <?php } ?>
 
 
 
@@ -46,7 +60,7 @@ $_SESSION['club_err']=False;
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
-    hideAfter: 8000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
     stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
     position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
     
@@ -69,7 +83,7 @@ $_SESSION['club_err']=False;
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
-    hideAfter: 8000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
     stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
     position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
     
@@ -92,7 +106,7 @@ $_SESSION['php_err']=False;
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
-    hideAfter: 8000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
     stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
     position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
     
@@ -115,7 +129,7 @@ $_SESSION['php_err']=False;
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
-    hideAfter: 8000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
     stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
     position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
     
@@ -138,7 +152,7 @@ $_SESSION['php_err']=False;
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
-    hideAfter: 8000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
     stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
     position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
     
