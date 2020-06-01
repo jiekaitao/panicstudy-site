@@ -308,24 +308,27 @@ mysqli_free_result($result);
                     }
 
 
+                  }
 
+                  //send myself an email
+                  $email = new \SendGrid\Mail\Mail();
+                  $email->setFrom("jietao@rivieraschools.com", "Panic Study Clubs");
+                  $email->setSubject("New study club needs validation: '".$club_name."'!");
+                  $email->addTo($emailv, "Club Members");
+                  $email->addContent("text/text", "Hey Jack, you have no friends. Also: New club requesting validation: ".$club_name.". School is ".$school_state.". Created by ".$_SESSION['id'].". State is ".$school_state.""
 
-
-
-
-
-
-
-
+                    );
+                  $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+                  try {
+                      $response = $sendgrid->send($email);
+                      print $response->statusCode() . "\n";
+                      print_r($response->headers());
+                      print $response->body() . "\n";
+                  } catch (Exception $e) {
+                      echo 'Caught exception: ',  $e->getMessage(), "\n";
                   }
 
 
-
-
-
-
-
-                  
                   $_SESSION['clubs'] = "created";
                   header("Location: https://panicstudy.com/");
                   exit();
