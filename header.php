@@ -2,11 +2,11 @@
     <header class="site-navbar mt-3">
       <div class="container-fluid">
         <div class="row align-items-center">
-        <div class="site-logo col-6"><a href="/index.php">Panic Study <span style='color: orange;'> !</a></span></div>
+        <div class="site-logo col-6"><a href="index">Panic Study <span style='color: orange;'> !</a></span></div>
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <?php if($_SESSION['page']=='main') { ?><li><a href="index"  class='nav-link active'> <!--button class="linkcss link1">Home</button-->Home</a></li><?php } else { ?><li><a href="index" class="nav-link"> Home</a> <?php } ?>
-<?php if($_SESSION['page']=='clubs') { ?><li><a href="clubs.php" class='nav-link active'>Clubs</a></li><?php } else { ?><li><a href="clubs.php">Clubs</a></li><?php } ?>
+<?php if($_SESSION['page']=='clubs') { ?><li><a href="clubs" class='nav-link active'>Clubs</a></li><?php } else { ?><li><a href="clubs">Clubs</a></li><?php } ?>
               <li class="has-children">
                 <?php if($_SESSION['page']=='schedule') { ?><a href="#" class='active'>Subjects</a><?php } else { ?><a href="#">Subjects</a> <?php } ?>
                 <ul class="dropdown">
@@ -24,18 +24,18 @@
                   <li><a href="login">Login/Signup</a></li>
                   <li><a href="portal">Portal</a></li>
                   <li><a href="terms">Terms</a></li>
-                  <li><a href="manage-clubs">Manage Clubs</a></li>                  
+                  <li><a href="c/manage">Manage Clubs</a></li>                  
                 </ul>
               </li>
               <?php if($_SESSION['page']=='about') { ?><li><a href="about" class="active">About</a></li><?php } else { ?><li><a href="about"> About</a> <?php } ?>
               <?php if($_SESSION['page']=='contact') { ?><li><a href="contact" class="active">Contact</a></li><?php } else { ?><li><a href="contact"> Contact</a> <?php } ?>
               <?php if($_SESSION['loggedin']==true) { ?>
               <div style='position: relative; right: 20px;'>
-                <li class="d-lg-none"><a href="post-job"><span class="mr-2">+</span> Visit Portal</a></li>
+                <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li>
               </div>
               <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
               <?php } else { ?>
-              <li class="d-lg-none"><a href="post-job.php"><span class="mr-2">+</span> Visit Portal</a></li>
+              <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li>
               <li class="d-lg-none"><a href="login">Log In</a></li>
               <?php } ?>
             </ul>
@@ -52,7 +52,7 @@
             <div class="dropdownf-content">
               <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
               <a href="https://panicstudy.com/d/account"><span><b>Manage Account</b></span></a><hr>
-              <a href="https://panicstudy.com/manage-clubs"><span><b>Manage Clubs</b></a><hr>
+              <a href="https://panicstudy.com/c/manage"><span><b>Manage Clubs</b></a><hr>
               <a href="https://panicstudy.com/php/logout"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 35px;">Log Out</button></center></a>
 
                 <script type="text/javascript">
