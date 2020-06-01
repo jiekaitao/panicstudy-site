@@ -13,10 +13,13 @@ global $link;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $name     = $_POST['fname'];
-    $email    = $_POST['email'];
+    $name     = $_SESSION['name'];
+    $email    = $_SESSION['email'];
     $subject = $_POST['subject'];
+
+    $message = "User did not provide input";
     $message = $_POST['message'];
+
     $hash = md5(rand(0, 99192));
 
     $timee = new Datetime("now");
