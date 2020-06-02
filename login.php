@@ -384,6 +384,7 @@ footer a {
   top: 5px;
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 html, body {
   width: 100vw;
@@ -411,6 +412,8 @@ body {
 
 =======
 >>>>>>> parent of 30245b1... Update login.php
+=======
+>>>>>>> parent of 30245b1... Update login.php
 </style>
 
 
@@ -420,8 +423,11 @@ body {
 </head>
 <body>
 <<<<<<< HEAD
+<<<<<<< HEAD
 <img src="./images/shutterstock_1056166487.jpg" class='bg-img'>
 <div class="WebContainer">
+=======
+>>>>>>> parent of 30245b1... Update login.php
 =======
 >>>>>>> parent of 30245b1... Update login.php
 <div style='position: relative; margin-top: -160px;'>
