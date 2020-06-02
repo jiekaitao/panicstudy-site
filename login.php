@@ -100,6 +100,10 @@ document.location = "mobile.php";
 	box-sizing: border-box;
 }
 
+html {
+  transform: scale(0.8);
+}
+
 body {
     background-image: url('./images/shutterstock_1056166487.jpg');
       /* Full height */
@@ -384,6 +388,7 @@ footer a {
   right: 5px;
   top: 5px;
 }
+
 </style>
 
 
