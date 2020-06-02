@@ -386,9 +386,9 @@ footer a {
   top: 5px;
 }
 
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 1070px) {
     html {
-    width: 100%;
+    width: 80%;
     height: auto;
   }
 }
