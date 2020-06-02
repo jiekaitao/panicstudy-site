@@ -424,7 +424,7 @@ footer a {
 			<input type="password" id="password" placeholder="Password" name="password" />
       <a href="#">Forgot your password?</a>
       <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php echo htmlspecialchars($final_url); ?>" />
-      <button>Sign In</button>
+      <button style='position: relative; margin-top: -35px;'>Sign In</button>
       
 		</form>
 	</div>
