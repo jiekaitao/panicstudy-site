@@ -409,7 +409,6 @@ footer a {
 			<input type="email" placeholder="Email" name="email" />
 			<input type="password" id="password" placeholder="Password" name="password" />
       <button>Sign Up</button>
-      <input style='visibility: hidden;' type="text" placeholder="final_url" name="final_url" value="<?php echo htmlspecialchars($final_url); ?>" />
 		</form>
 	</div>
 	<div class="form-container sign-in-container">
@@ -423,8 +422,10 @@ footer a {
 			<span>or use your account</span>
 			<input type="text" id="password" placeholder="Email/Username/ID" name="username"/>
 			<input type="password" id="password" placeholder="Password" name="password" />
-			<a href="#">Forgot your password?</a>
-			<button>Sign In</button>
+      <a href="#">Forgot your password?</a>
+      <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php echo htmlspecialchars($final_url); ?>" />
+      <button>Sign In</button>
+      
 		</form>
 	</div>
 	<div class="overlay-container">
