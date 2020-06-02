@@ -119,7 +119,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             //header("location: https://panicstudy.com");
 
                             $url=$_GET['location'];
-                            header("Location: $url");
+                            header("Location: https://panicstudy.com$url");
                         } else{
                             // Display an error message if password is not valid
                             $_SESSION['psswd_err'] = "incorrect";
