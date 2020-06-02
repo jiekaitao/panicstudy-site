@@ -208,6 +208,7 @@ input {
     margin: auto;
   }
 
+  /*
   .container {
     position: relative;
     margin-top: 75px;
@@ -216,7 +217,7 @@ input {
   .move-logo {
     position: relative;
     margin-top: 75px;
-  }
+  }*/
 
 }
 
@@ -228,7 +229,7 @@ html {
   margin: auto;
 }
 
-.container {
+/*.container {
   position: relative;
   margin-top: 150px;
 }
@@ -236,7 +237,7 @@ html {
 .move-logo {
   position: relative;
   margin-top: 150px;
-}
+}*/
 
 }
 
