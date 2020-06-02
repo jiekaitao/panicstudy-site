@@ -386,14 +386,10 @@ footer a {
   top: 5px;
 }
 
-@media only screen and (max-width: 600px) {
-    html {
-    width: 100%;
-    height: auto;
-  }
+.WebContainer{
+  width: 100%;
+  height: auto;
 }
-
-
 </style>
 
 
