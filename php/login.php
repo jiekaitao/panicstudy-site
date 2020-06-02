@@ -121,7 +121,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
 
                             $url = $_GET['location'];
-                            $str2 = substr($str, 3); // "quick brown fox jumps over the lazy dog."
+                            $str2 = substr($url, 3); // "quick brown fox jumps over the lazy dog."
 
                             header("Location: https://panicstudy.com/$str2");
                         } else{
