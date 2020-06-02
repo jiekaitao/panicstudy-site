@@ -194,11 +194,11 @@ input {
 
 .move-logo {
   position: relative;
-  margin-top: -100px;
+  margin-top: -80px;
 }
 
 html {
-  zoom: 105%;
+  zoom: 99%;
   max-width: auto;
   margin: auto;
 }
