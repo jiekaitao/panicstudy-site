@@ -102,6 +102,8 @@ document.location = "mobile.php";
 
 html {
   zoom: 80%;
+  max-width: 960px;
+  margin: auto;
 }
 
 body {
