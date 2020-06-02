@@ -198,7 +198,7 @@ input {
 }
 
 html {
-  zoom: 99%;
+  zoom: 103%;
   max-width: auto;
   margin: auto;
 }
