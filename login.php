@@ -102,7 +102,6 @@ document.location = "mobile.php";
 }
 
 body {
-    background-image: url('./images/shutterstock_1056166487.jpg');
       /* Full height */
     height: 100%;
 
@@ -386,6 +385,23 @@ footer a {
   top: 5px;
 }
 
+html, body {
+  width: 100vw;
+  height: 100vh;
+}
+body {
+  position: relative;
+  overflow: hidden;
+}
+.bg-img {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  right: 0;
+  bottom: -100%;
+  margin: auto 0 auto auto;
+}
+
 @media only screen and (max-width: 1920px) {
     html {
     /*height: 80%;
@@ -403,6 +419,7 @@ footer a {
 <script src="https://use.fontawesome.com/2f7f00bcf5.js"></script>
 </head>
 <body>
+<img src="./images/shutterstock_1056166487.jpg" class='bg-img'>
 <div class="WebContainer">
 <div style='position: relative; margin-top: -160px;'>
 <h2><a href='https://panicstudy.com'><img src='./images/logo-black.png'></img></h2></a>
