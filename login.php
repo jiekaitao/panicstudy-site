@@ -213,16 +213,10 @@ html {
     margin: auto;
   }
 
-  /*
-  .container {
-    position: relative;
-    margin-top: 75px;
-  }
-
   .move-logo {
     position: relative;
-    margin-top: 75px;
-  }*/
+    margin-top: -50px;
+  }
 
 }
 
@@ -234,15 +228,10 @@ html {
   margin: auto;
 }
 
-/*.container {
-  position: relative;
-  margin-top: 150px;
-}
-
 .move-logo {
-  position: relative;
-  margin-top: 150px;
-}*/
+    position: relative;
+    margin-top: -40px;
+  }
 
 }
 
