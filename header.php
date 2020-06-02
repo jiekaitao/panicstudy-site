@@ -28,6 +28,8 @@
                   <li><span style='opacity: 0'>f</span></li>
                   <li><hr></li>
                   <li><span style='opacity: 0'>f</span><b> Support Articles</b></li>
+                  <li><span style='opacity: 0'>f</span></li>
+                  <li><hr></li>
                   <li><a href="verification">Email Verification</a></li>
                   <li><a href="student-benefits">Student Benefits</a></li>
                   <li><a href="student-educator-program">Student Educator Program</a></li>
