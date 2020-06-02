@@ -21,7 +21,7 @@
               <li class="has-children">
               <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login' || $_SESSION['page']=='terms' || $_SESSION['page']=='manage-clubs' || $_SESSION['page']=='verification' || $_SESSION['page']=='inviting' || $_SESSION['page']=='about Domains') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
               <ul class="dropdown">
-                  <li><a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li>
+                  <li><a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars($_SERVER['REQUEST_URI']);?>">Login/Signup</a></li>
                   <li><a href="portal">Portal</a></li>
                   <li><a href="terms">Terms</a></li>
                   <li><a href="c/manage">Manage Clubs</a></li>
@@ -45,7 +45,7 @@
               <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
               <?php } else { ?>
               <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li>
-              <li class="d-lg-none"><a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Log In</a></li>
+              <li class="d-lg-none"><a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars($_SERVER['REQUEST_URI']);?>">Log In</a></li>
               <?php } ?>
             </ul>
           </nav>
@@ -74,7 +74,7 @@
           </div>
               <?php } else { ?>
               <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
-              <a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
+              <a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars($_SERVER['REQUEST_URI']);?>" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
             <?php } ?>
             </div>
             <a href="#" class="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"><span class="icon-menu h3 m-0 p-0 mt-2"></span></a>
