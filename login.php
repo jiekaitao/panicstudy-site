@@ -198,7 +198,6 @@ input {
 }
 
 html {
-  zoom: 103%;
   max-width: auto;
   margin: auto;
 }
