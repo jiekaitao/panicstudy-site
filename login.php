@@ -436,8 +436,8 @@ footer a {
 				<button class="ghost" id="signIn">Sign In</button>
 			</div>
 			<div class="overlay-panel overlay-right">
-				<h1>Hello, Friend!</h1>
-				<p>Enter your personal details and start journey with us</p>
+				<h1>Hello, There!</h1>
+				<p>If you need to a new account, click here to register.</p>
 				<button class="ghost" id="signUp">Sign Up</button>
 			</div>
 		</div>
