@@ -193,7 +193,10 @@ input {
 	width: 100%;
 }
 
-
+.move-logo {
+  position: relative;
+  margin-top: -160px;
+}
 
 /* ffffffffffffffffffff */
 
@@ -440,7 +443,7 @@ footer a {
 <script src="https://use.fontawesome.com/2f7f00bcf5.js"></script>
 </head>
 <body>
-<div style='position: relative; margin-top: -160px;'>
+<div class="move-logo">
 <h2><a href='https://panicstudy.com'><img src='./images/logo-black.png'></img></h2></a>
 </div>
 
