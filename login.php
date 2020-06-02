@@ -107,6 +107,11 @@ html {
 }
 
 body {
+  position: relative;
+  margin-top: 150px;
+}
+
+body {
     background-image: url('./images/shutterstock_1056166487.jpg');
       /* Full height */
     height: 100%;
