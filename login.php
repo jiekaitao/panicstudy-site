@@ -388,8 +388,9 @@ footer a {
 
 @media only screen and (max-width: 1920px) {
     html {
-    width: 80%;
-    height: auto;
+    /*height: 80%;
+    width: auto;*/
+    transform: scale(0.8);
   }
 }
 
