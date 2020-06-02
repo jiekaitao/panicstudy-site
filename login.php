@@ -195,7 +195,7 @@ input {
 
 .move-logo {
   position: relative;
-  margin-top: -140px;
+  margin-top: -100px;
 }
 
 /* ffffffffffffffffffff */
