@@ -118,8 +118,12 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             $_SESSION['toast_login'] = true;
                             //header("location: https://panicstudy.com");
 
-                            $url=$_GET['location'];
-                            header("Location: https://panicstudy.com$url");
+
+
+                            $url = $_GET['location'];
+                            $str2 = substr($str, 3); // "quick brown fox jumps over the lazy dog."
+
+                            header("Location: https://panicstudy.com/$str2");
                         } else{
                             // Display an error message if password is not valid
                             $_SESSION['psswd_err'] = "incorrect";
