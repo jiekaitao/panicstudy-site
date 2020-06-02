@@ -399,7 +399,6 @@ body {
   left: 0;
   right: 0;
   bottom: -100%;
-  margin: auto 0 auto auto;
 }
 
 @media only screen and (max-width: 1920px) {
