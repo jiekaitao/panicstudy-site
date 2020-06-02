@@ -118,7 +118,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             $_SESSION['toast_login'] = true;
                             //header("location: https://panicstudy.com");
 
-                            $url=$_SERVER['HTTP_REFERER'];
+                            $url=$_GET['location'];
                             header("Location: $url");
                         } else{
                             // Display an error message if password is not valid
