@@ -198,6 +198,13 @@ input {
   margin-top: -100px;
 }
 
+html {
+  zoom: 110%;
+  max-width: auto;
+  margin: auto;
+}
+
+
 /* ffffffffffffffffffff */
 
 @media only screen and (max-width: 1921px) {
