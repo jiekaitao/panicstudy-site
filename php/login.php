@@ -116,14 +116,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
                             // Redirect user to home
                             $_SESSION['toast_login'] = true;
-                            //header("location: https://panicstudy.com");
-
-
 
                             $url = $_GET['location'];
                             $url2 = substr($url, 3); // "quick brown fox jumps over the lazy dog."
 
-                            $final_url = "https://panicstudy.com/" . $str2;
+                            $final_url = "https://panicstudy.com/" . $url2;
 
                             header("Location: $final_url");
                         } else{
