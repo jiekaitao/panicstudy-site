@@ -196,6 +196,8 @@ input {
 
 
 
+
+
 html {
   zoom: 80%;
   max-width: auto;
@@ -211,6 +213,8 @@ html {
   position: relative;
   margin-top: 150px;
 }
+
+
 
 
 
@@ -414,13 +418,12 @@ footer a {
 <script src="https://use.fontawesome.com/2f7f00bcf5.js"></script>
 </head>
 <body>
-
-<div style='position: relative; margin-top: -160px;' class="move-logo">
+<div class="container" id="container">
+<div style='position: relative; margin-top: -160px;'>
 <h2><a href='https://panicstudy.com'><img src='./images/logo-black.png'></img></h2></a>
 </div>
 
 <br>
-<div class="container" id="container">
 	<div class="form-container sign-up-container">
 		<form method="post" action="./php/register.php">
 			<h1>Create Account</h1>
