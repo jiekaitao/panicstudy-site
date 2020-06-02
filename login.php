@@ -401,14 +401,15 @@ body {
   bottom: -100%;
 }
 
+/*
 @media only screen and (max-width: 1920px) {
     html {
     /*height: 80%;
-    width: auto;*/
+    width: auto;
     transform: scale(0.8);
   }
 }
-
+*/
 
 </style>
 
