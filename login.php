@@ -395,8 +395,10 @@ body {
 }
 .bg-img {
   position: absolute;
+  top: -100%;
   left: 0;
   right: 0;
+  bottom: -100%;
 }
 
 /*
