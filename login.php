@@ -100,17 +100,6 @@ document.location = "mobile.php";
 	box-sizing: border-box;
 }
 
-html {
-  zoom: 80%;
-  max-width: auto;
-  margin: auto;
-}
-
-body {
-  position: relative;
-  margin-top: 150px;
-}
-
 body {
     background-image: url('./images/shutterstock_1056166487.jpg');
       /* Full height */
@@ -203,6 +192,19 @@ input {
 	margin: 8px 0;
 	width: 100%;
 }
+
+
+html {
+  zoom: 80%;
+  max-width: auto;
+  margin: auto;
+}
+
+.container {
+  position: relative;
+  margin-top: 150px;
+}
+
 
 .container {
 	background-color: #fff;
