@@ -33,6 +33,7 @@ $final_url = "https://panicstudy.com/" . $url2;
 <link rel="stylesheet" href="css/jquery.toast.css">
 
 
+
 <script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 
 <!-- favicons -->
@@ -383,7 +384,6 @@ footer a {
   right: 5px;
   top: 5px;
 }
-<<<<<<< HEAD
 
 html, body {
   width: 100vw;
@@ -409,8 +409,6 @@ body {
 }
 */
 
-=======
->>>>>>> parent of 30245b1... Update login.php
 </style>
 
 
@@ -419,11 +417,8 @@ body {
 <script src="https://use.fontawesome.com/2f7f00bcf5.js"></script>
 </head>
 <body>
-<<<<<<< HEAD
 <img src="./images/shutterstock_1056166487.jpg" class='bg-img'>
 <div class="WebContainer">
-=======
->>>>>>> parent of 30245b1... Update login.php
 <div style='position: relative; margin-top: -160px;'>
 <h2><a href='https://panicstudy.com'><img src='./images/logo-black.png'></img></h2></a>
 <br>
@@ -554,7 +549,7 @@ function onSignIn(googleUser) {
   TrustLogo("https://www.positivessl.com/images/seals/positivessl_trust_seal_lg_222x54.png", "POSDV", "none");
 </script>
 </div>
-
+</div>
 
 
 <?php if($_SESSION['email_err']=="taken") { $_SESSION['email_err']='null'; ?>
