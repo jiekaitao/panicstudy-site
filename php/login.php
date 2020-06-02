@@ -117,13 +117,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             // Redirect user to home
                             $_SESSION['toast_login'] = true;
 
-                            $url = $_GET['location'];
-                            die($url);
-                            $url2 = substr($url, 3); // "quick brown fox jumps over the lazy dog."
-
-                            $final_url = "https://panicstudy.com/" . $url2;
-                            die($final_url);
-
                             header("Location: $final_url");
                         } else{
                             // Display an error message if password is not valid

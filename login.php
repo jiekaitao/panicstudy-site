@@ -5,6 +5,11 @@ if($_SESSION["loggedin"] == true){
   header("location: https://panicstudy.com");
   exit;
 }
+
+$url = $_GET['location'];
+$url2 = substr($url, 3); // "quick brown fox jumps over the lazy dog."
+
+$final_url = "https://panicstudy.com/" . $url2;
 ?>
 
 
@@ -400,7 +405,8 @@ footer a {
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your email for registration</span>
-			<input type="text" placeholder="Name" name="name" />
+      <input type="text" placeholder="Name" name="name" />
+      <input style='visibility: hidden;' type="text" placeholder="final_url" name="final_url" value="<?php echo htmlspecialchars($final_url); ?>" />
 			<input type="email" placeholder="Email" name="email" />
 			<input type="password" id="password" placeholder="Password" name="password" />
 			<button>Sign Up</button>
