@@ -7,9 +7,8 @@ if($_SESSION["loggedin"] == true){
 }
 
 $url = $_GET['location'];
-$url2 = substr($url, 3); // "quick brown fox jumps over the lazy dog."
 
-$final_url = "https://panicstudy.com/" . $url2;
+$final_url = "https://panicstudy.com/" . $url;
 ?>
 
 
