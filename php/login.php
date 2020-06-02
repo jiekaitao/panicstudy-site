@@ -121,9 +121,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
 
                             $url = $_GET['location'];
-                            $str2 = substr($url, 3); // "quick brown fox jumps over the lazy dog."
+                            $url2 = substr($url, 3); // "quick brown fox jumps over the lazy dog."
 
-                            header("Location: https://panicstudy.com/$str2");
+                            $final_url = "https://panicstudy.com/" . $str2;
+
+                            header("Location: $url2");
                         } else{
                             // Display an error message if password is not valid
                             $_SESSION['psswd_err'] = "incorrect";
