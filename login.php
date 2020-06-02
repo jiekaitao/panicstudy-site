@@ -195,8 +195,29 @@ input {
 
 
 
+/* ffffffffffffffffffff */
 
+@media only screen and (max-width: 1921px) {
 
+  html {
+    zoom: 90%;
+    max-width: auto;
+    margin: auto;
+  }
+
+  .container {
+    position: relative;
+    margin-top: 75px;
+  }
+
+  .move-logo {
+    position: relative;
+    margin-top: 75px;
+  }
+
+}
+
+@media only screen and (max-width: 1280px) {
 
 html {
   zoom: 80%;
@@ -214,8 +235,9 @@ html {
   margin-top: 150px;
 }
 
+}
 
-
+/* ffffffffffffffffffff */
 
 
 .container {
@@ -418,11 +440,11 @@ footer a {
 <script src="https://use.fontawesome.com/2f7f00bcf5.js"></script>
 </head>
 <body>
-<div class="container" id="container">
 <div style='position: relative; margin-top: -160px;'>
 <h2><a href='https://panicstudy.com'><img src='./images/logo-black.png'></img></h2></a>
 </div>
 
+<div class="container" id="container">
 <br>
 	<div class="form-container sign-up-container">
 		<form method="post" action="./php/register.php">
