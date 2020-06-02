@@ -101,7 +101,7 @@ document.location = "mobile.php";
 }
 
 html {
-  transform: scale(0.8);
+  zoom: 80%;
 }
 
 body {
