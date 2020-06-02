@@ -406,10 +406,10 @@ footer a {
 			</div>
 			<span>or use your email for registration</span>
       <input type="text" placeholder="Name" name="name" />
-      <input style='visibility: hidden;' type="text" placeholder="final_url" name="final_url" value="<?php echo htmlspecialchars($final_url); ?>" />
 			<input type="email" placeholder="Email" name="email" />
 			<input type="password" id="password" placeholder="Password" name="password" />
-			<button>Sign Up</button>
+      <button>Sign Up</button>
+      <input style='visibility: hidden;' type="text" placeholder="final_url" name="final_url" value="<?php echo htmlspecialchars($final_url); ?>" />
 		</form>
 	</div>
 	<div class="form-container sign-in-container">

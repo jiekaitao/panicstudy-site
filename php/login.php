@@ -20,6 +20,8 @@ $username_err = $password_err = "";
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST"){
  
+    $return_url = trim($_POST["final_url"]);
+
     // Check if username is empty
     if(empty(trim($_POST["username"]))){
         $_SESSION['username_err'] = "missing";
@@ -116,8 +118,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
                             // Redirect user to home
                             $_SESSION['toast_login'] = true;
-
-                            header("Location: $final_url");
+                            header("Location: $return_url");
                         } else{
                             // Display an error message if password is not valid
                             $_SESSION['psswd_err'] = "incorrect";
