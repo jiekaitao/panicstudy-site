@@ -81,6 +81,23 @@ include('head.php');
         </div>
       </div>
     </section>
+    <div class="col-lg-5 ml-auto" style='position: relative; margin-top: -350px;'>
+            <div class="p-4 mb-3 bg-white">
+              <p class="mb-0 font-weight-bold">Address</p>
+              <p class="mb-4">South Miami, Florida</p>
+
+              <p class="mb-0 font-weight-bold">Phone</p>
+              <p class="mb-4"><a href="#">(Unavailable)</a></p>
+
+              <p class="mb-0 font-weight-bold">Email Address</p>
+              <p class="mb-0"><a href="#">support@panicstudy.com</a></p>
+              <br>
+              <br>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 <?php } else { ?>
   <section class="site-section" id="next-section">
             <div class="container groove" style='margin-top: 15px;'>
@@ -103,8 +120,7 @@ include('head.php');
         </div>
       </div>
     </section>
-<?php } ?>
-          <div class="col-lg-5 ml-auto">
+    <div class="col-lg-5 ml-auto">
             <div class="p-4 mb-3 bg-white">
               <p class="mb-0 font-weight-bold">Address</p>
               <p class="mb-4">South Miami, Florida</p>
@@ -121,6 +137,7 @@ include('head.php');
         </div>
       </div>
     </section>
+<?php } ?>
     <br>
 <br>
 <br>
