@@ -8,17 +8,6 @@
             <?php if($_SESSION['page']=='main') { ?><li><a href="index"  class='nav-link active'> <!--button class="linkcss link1">Home</button-->Home</a></li><?php } else { ?><li><a href="index" class="nav-link"> Home</a> <?php } ?>
 <?php if($_SESSION['page']=='clubs') { ?><li><a href="clubs" class='nav-link active'>Clubs</a></li><?php } else { ?><li><a href="clubs">Clubs</a></li><?php } ?>
               <li class="has-children">
-                <?php if($_SESSION['page']=='schedule') { ?><a href="#" class='active'>Subjects</a><?php } else { ?><a href="#">Subjects</a> <?php } ?>
-                <ul class="dropdown">
-                  <li><a href="job-single">English</a></li>
-                  <li><a href="post-job">Math</a></li>
-                  <li><a href="job-single">Memes</a></li>
-                  <li><a href="post-job">Physics</a></li>
-                  <li><a href="job-single">History</a></li>
-                  <li><a href="post-job">Programming</a></li>
-                </ul>
-              </li>
-              <li class="has-children">
               <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login' || $_SESSION['page']=='terms' || $_SESSION['page']=='manage-clubs' || $_SESSION['page']=='verification' || $_SESSION['page']=='inviting' || $_SESSION['page']=='about Domains') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
               <ul class="dropdown">
                   <li><a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li>
