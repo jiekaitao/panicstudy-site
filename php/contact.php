@@ -66,9 +66,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $sql = "SELECT MAX('ticket_id') AS last_ticket_id FROM supports";
     $result = mysqli_query($link, $sql);
-    $row = mysqli_fetch_object($result) ;
-    $pre_add = $row->last_ticket_id;
-    $ticket_id = ($pre_add + 10);
+    $row = mysqli_fetch_object($result);
+    $ticket_id = ($row + 10);
 
     $email = new \SendGrid\Mail\Mail();
     $email->setFrom("support@panicstudy.com", "Panic Study Support");

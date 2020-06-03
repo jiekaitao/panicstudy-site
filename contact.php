@@ -81,7 +81,7 @@ include('head.php');
         </div>
       </div>
     </section>
-    <div class="col-lg-5 ml-auto" style='position: relative; margin-top: -350px;'>
+    <div class="col-lg-5 ml-auto" style='position: relative; margin-top: -480px;'>
             <div class="p-4 mb-3 bg-white">
               <p class="mb-0 font-weight-bold">Address</p>
               <p class="mb-4">South Miami, Florida</p>
