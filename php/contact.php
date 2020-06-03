@@ -73,7 +73,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $email = new \SendGrid\Mail\Mail();
     $email->setFrom("support@panicstudy.com", "Panic Study Support");
-    $email->setSubject("New Support Ticket: '".$ticket_id."'!");
+    $email->setSubject("New Support Ticket: Ticket ID ".$ticket_id."");
     $email->addTo("jietao@rivieraschools.com", "Support Auror");
     $email->addContent("text/html", "<html>Hey Jack, you have no friends. Also: New support ticket from contact form: <br>
     Ticket ID: ".$ticket_id."<br>
