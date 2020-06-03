@@ -23,6 +23,7 @@
                   <li><a href="student-educator-program">Student Educator Program</a></li>
                   <li><a href="invite">Inviting Schoolmates</a></li>
                   <li><a href="about-domains">About Email Domains</a></li>
+                  <li><a href="faq">Frequently Asked Questions (FAQ)</a></li>
                 </ul>
               </li>
               <?php if($_SESSION['page']=='about') { ?><li><a href="about" class="active">About</a></li><?php } else { ?><li><a href="about"> About</a> <?php } ?>
