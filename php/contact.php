@@ -64,26 +64,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     mysqli_stmt_close($stmt);
     // Prepare an insert statement
 
-    $mysqli = new mysqli(getenv('DB_HOST'), getenv('DB_USER'), getenv('DB_PASSWORD'), getenv('DB_NAME'));
-
-    if ($result = $mysqli->prepare("SELECT MAX('ticket_id') AS 'last_tck_ID' FROM 'supports'"))
-    {
-   
-       $result->execute();
-       $obj = $result->get_result()->fetch_object();
-       $max = $obj->last_tck_ID;
-       $result->close();
-   
-       var_dump($max);
-   
-    }
-   
-    $mysqli->close();
-
-    //$sql = "SELECT MAX('ticket_id') AS last_ticket_id FROM supports";
-    //$result = mysqli_query($link, $sql);
-    //$row = mysqli_fetch_object($result);
-    $ticket_id = ($max + 10);
+    $sql = "SELECT MAX(`ticket_id`) AS last_ticket FROM `supports`";
+    $result = mysqli_query($link, $sql);
+    $row = mysqli_fetch_object($result);
+    echo "Last ticket id: " . $row->last_ticket;
+    $maxf2 = $row->last_ticket;
+    $ticket_id = ($maxf2 + 10);
 
     $email = new \SendGrid\Mail\Mail();
     $email->setFrom("support@panicstudy.com", "Panic Study Support");
