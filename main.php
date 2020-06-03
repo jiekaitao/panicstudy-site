@@ -698,7 +698,8 @@ if ($_SESSION['loggedin'] == true) {
   <?php }
 } else {
 
-?><a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
+?>
+<a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>"" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
 
 <?php
     
