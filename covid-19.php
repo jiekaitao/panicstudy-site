@@ -84,7 +84,7 @@ include('head.php');
                That's almost 300 million of us who are no longer in our usual studying environments or no longer in a studying environment. A significant portion of the current generation of students are being faced with a major slowdown in their education paths.
                Many would agree that this current generation of students will be the most affected as a result of the pandemic. <br></p>
                <hr><br></p>
-               <h3>Support for Students<h3><p>
+               <h3>Support for Students</h3><p>
                Panic Study was initiated in an attempt to tie as many students together to enrich each other with specific help resources or virtual tutoring sessions, all supported by the website and community service hours.
                Whether students are registered or not, all of our educational resources are publicly available, with financial support from advertisements. (Surplus ad revanue is donated) Students part of the <a href='student-educator-program' style='text-decoration: none;'>Student Educator Program</a> will
                have the option to be exempt from all ads on Panic Study.
