@@ -27,7 +27,7 @@
               </li>
               <?php if($_SESSION['page']=='about') { ?><li><a href="about" class="active">About</a></li><?php } else { ?><li><a href="about"> About</a> <?php } ?>
               <?php if($_SESSION['page']=='contact') { ?><li><a href="contact" class="active">Contact</a></li><?php } else { ?><li><a href="contact"> Contact</a> <?php } ?>
-              <?php if($_SESSION['page']=='covid-19') { ?><li><a href="./covid-19" class="active" style='color: #CC8400;'>Covid-19</a></li><?php } else { ?><li><a href="./covid-19" style='color: #CC8400;'> Covid-19</a> <?php } ?>
+              <?php if($_SESSION['page']=='covid-19') { ?><li><b><a href="./covid-19" class="active" style='color: #CC8400;'>Covid-19</a></li></b><?php } else { ?><li><a href="./covid-19" style='color: #CC8400;'> Covid-19</a> <?php } ?>
               <?php if($_SESSION['loggedin']==true) { ?>
               <div style='position: relative; right: 20px;'>
                 <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li>
