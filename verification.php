@@ -88,9 +88,11 @@ include('head.php');
             <br>
             <?php if ($_SESSION['loggedin']==true) { 
               if ($_SESSION['status']!="unverified") { ?>
+              <br>
               <b>Your account is verified! Thank you. ✓</b>
               <?php } else { ?>
-              <b> Sorry, it does not seem like you are verified.
+              <br>
+              <b> Sorry, it does not seem like you are verified yet.
               <?php } ?>
             <?php } ?>
           </div>
