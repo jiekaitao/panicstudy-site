@@ -6,6 +6,8 @@
 session_start();
 $_SESSION['page'] = "contact";
 include('head.php'); 
+
+include_once("config.php");
 ?>
 <body>
     <!-- HOME -->
@@ -29,6 +31,67 @@ include('head.php');
 <input style="display: none;" name="bots" type="text">
 <br>
 <?php if($_SESSION['loggedin']==true) { ?>
+
+  <?php 
+    $sql = "SELECT MAX(`time_stamp`) AS last_ticket FROM `supports` WHERE email = ".$_SESSION['email']."";
+    $result = mysqli_query($link, $sql);
+    $row = mysqli_fetch_object($result);
+    echo "Last ticket timestamp: " . $row->last_ticket;
+    $maxf2 = $row->last_ticket;
+
+    $timee = new Datetime("now");
+    $current_timestamp = $timee->format('U');
+
+    $differance = $maxf2 + 86400;
+    if ($differance >= $current_timestamp) { ?>
+
+
+  <section class="site-section" id="next-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="col-md-6">
+                  <h3>Support is on the way.</h3><hr>
+                  <br>
+                  <p>In order to prevent congestion from malicious, users can only send one support ticket per 24 hours.<br>
+                    If you have just sent a support ticket, more information and a web link to the status page can be found in your email address. (Please remember
+                    to check spam, it might be there.) If you did not recieve an email, we probably have an invalid email on record.
+                    To change it, please visit your account settings. 
+                    <br>
+                    <br>
+                    Thank you for your patience.</p>
+                </div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="col-lg-5 ml-auto" style='position: relative; margin-top: -520px;'>
+            <div class="p-4 mb-3 bg-white">
+              <p class="mb-0 font-weight-bold">Address</p>
+              <p class="mb-4">South Miami, Florida</p>
+
+              <p class="mb-0 font-weight-bold">Phone</p>
+              <p class="mb-4"><a href="#">(Unavailable)</a></p>
+
+              <p class="mb-0 font-weight-bold">Email Address</p>
+              <p class="mb-0"><a href="#">support@panicstudy.com</a></p>
+              <br>
+              <br>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <?php } else { ?>
+
+
+
+
+
   <section class="site-section" id="next-section">
       <div class="container">
         <div class="row">
@@ -98,6 +161,7 @@ include('head.php');
         </div>
       </div>
     </section>
+    <?php } ?>
 <?php } else { ?>
   <section class="site-section" id="next-section">
             <div class="container groove" style='margin-top: 15px;'>
