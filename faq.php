@@ -3,7 +3,7 @@
 
 <?php 
 session_start();
-$_SESSION['page'] = "about";
+$_SESSION['page'] = "faq";
 include('head.php'); 
 ?>
 
