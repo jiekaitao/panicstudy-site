@@ -90,6 +90,7 @@ include('head.php');
                Whether students are registered or not, all of our educational resources are publicly available, with financial support from advertisements. (Surplus ad revanue is donated) Students part of the <a href='student-educator-program' style='text-decoration: none;'>Student Educator Program</a> will
                have the option to be exempt from all ads on Panic Study.
                <br>
+               <br>
                Thank you for taking the time to read this. And stay strong 💪
 </p>
           </div>
