@@ -46,6 +46,9 @@ include_once("config.php");
       }
   }
   echo "Last ticket timestamp: " . $last_ticket;
+
+  // Close statement
+mysqli_stmt_close($stmt);
   /*
 
     $sql = "SELECT MAX(`time_stamp`) AS last_ticket FROM `supports` WHERE email = ".$_SESSION['email']."";
