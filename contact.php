@@ -45,8 +45,9 @@ include_once("config.php");
       $last_ticket = $last_ticket_temp;
       }
   }
+  echo "Last ticket timestamp: " . $last_ticket;
   /*
-  
+
     $sql = "SELECT MAX(`time_stamp`) AS last_ticket FROM `supports` WHERE email = ".$_SESSION['email']."";
     $result = mysqli_query($link, $sql);
     $row = mysqli_fetch_object($result);
@@ -69,10 +70,10 @@ include_once("config.php");
                 <div class="col-md-6">
                   <h3>Support is on the way.</h3><hr>
                   <br>
-                  <p>In order to prevent congestion from malicious, users can only send one support ticket per 24 hours.<br>
+                  <p>In order to prevent congestion from malicious spam, users are limited to one support ticket per 24 hours.<br>
                     If you have just sent a support ticket, more information and a web link to the status page can be found in your email address. (Please remember
                     to check spam, it might be there.) If you did not recieve an email, we probably have an invalid email on record.
-                    To change it, please visit your account settings. 
+                    To change it, please visit your account settings. Also, the email (support@panicstudy.com) is always available.
                     <br>
                     <br>
                     Thank you for your patience.</p>
