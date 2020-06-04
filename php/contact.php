@@ -16,14 +16,29 @@ require_once("config.php");
 // Close statement
 mysqli_stmt_close($stmt);
 
+$sql = 'SELECT MAX(`timestamp`) AS last_ticket FROM `supports` WHERE email = ?';
+$stmt = mysqli_prepare($link, $sql);
+mysqli_stmt_bind_param($stmt, "s", $param_email);
+$param_email = $_SESSION['email'];
+mysqli_stmt_execute($stmt);
+mysqli_stmt_store_result($stmt);
+if(mysqli_stmt_num_rows($stmt) == 1){
+    mysqli_stmt_bind_result($stmt, $last_ticket_temp);
+    if(mysqli_stmt_fetch($stmt)){
+    $last_ticket = $last_ticket_temp;
+    }
+}
+
 //$sql = 'SELECT MAX(`timestamp`) AS last_ticket FROM `supports` WHERE email = "'.$_SESSION['email'].'"';
 
+/*
 $sql = 'SELECT MAX(`timestamp`) AS last_ticket FROM `supports` WHERE email = "jacktao7788@gmail.com"';
 
 $result = mysqli_query($link, $sql);
 $row = mysqli_fetch_object($result);
 echo "Last ticket timestamp: " . $row->last_ticket;
 $maxf2 = $row->last_ticket;
+*/
 
 $timee = new Datetime("now");
 $current_timestamp = $timee->format('U');
