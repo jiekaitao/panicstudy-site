@@ -16,7 +16,10 @@ require_once("config.php");
 // Close statement
 mysqli_stmt_close($stmt);
 
-$sql = 'SELECT MAX(`timestamp`) AS last_ticket FROM `supports` WHERE email = "'.$_SESSION['email'].'"';
+//$sql = 'SELECT MAX(`timestamp`) AS last_ticket FROM `supports` WHERE email = "'.$_SESSION['email'].'"';
+
+$sql = 'SELECT MAX(`timestamp`) AS last_ticket FROM `supports` WHERE email = "jacktao7788@gmail.com"';
+
 $result = mysqli_query($link, $sql);
 $row = mysqli_fetch_object($result);
 echo "Last ticket timestamp: " . $row->last_ticket;
