@@ -15,3 +15,4 @@ boto3/
 .idea/misc.xml
 .idea/jsLinters/jshint.xml
 .idea/inspectionProfiles/Project_Default.xml
+.idea/workspace.xml
