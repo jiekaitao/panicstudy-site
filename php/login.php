@@ -146,6 +146,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             // Set parameters
                             $param_logged = $timestamp;
                             $param_ip = $user_ip;
+                            die($param_ip);
                             $param_id = $_SESSION["id"];
                             mysqli_stmt_execute($stmt);
 
