@@ -27,7 +27,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         $_SESSION['username_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
-    } else{
+    } else {
         $username = trim($_POST["username"]);
     }
     
@@ -137,7 +137,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                                 $user_ip = getUserIP();
 
                                 echo $user_ip; // Output IP address [Ex: 177.87.193.134]
-                                die($user_ip);
 
                             $timee         = new Datetime("now");
                             $timestamp     = $timee->format('U');
