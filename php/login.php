@@ -63,7 +63,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     // Validate credentials
     if(empty($username_err) && empty($password_err)){
         // Prepare a select statement
-        $sql = "SELECT id, username, password, name, created_at, status, email, domain, created_at, verhash, passresethash, unredeemed_hours, total_hours FROM users WHERE username = ? OR email = ? OR id = ?";
+        $sql = "SELECT id, username, password, name, created_at, status, email, domain, created_at, verhash, passresethash, unredeemed_hours, total_hours, failed_logins, last_ip FROM users WHERE username = ? OR email = ? OR id = ?";
         
         if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
@@ -83,10 +83,15 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 // Check if username exists, if yes then verify password
                 if(mysqli_stmt_num_rows($stmt) == 1){                    
                     // Bind result variables
-                    mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email, $domain, $created_at, $verhash, $passresethash, $unredeemed_hours, $total_hours);
+                    mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email, $domain, $created_at, $verhash, $passresethash, $unredeemed_hours, $total_hours, $failed_logins, $last_ip);
                     if(mysqli_stmt_fetch($stmt)){
                         if(password_verify($password, $hashed_password)){
                             
+                            if($failed_logins >= 5) {
+                                $_SESSION['psswd_err'] = "account locked";
+                                header("Location: https://panicstudy.com/login");
+                                exit();
+                            }
                             // Store data in session variables
                             $_SESSION["loggedin"] = true;
                             $_SESSION["id"] = $id;
@@ -100,7 +105,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             $_SESSION['domain'] = $domain;
                             $_SESSION['unredeemed_hours'] = $unredeemed_hours;
                             $_SESSION['total_hours'] = $total_hours;
-
 
                             // Close statement
                             mysqli_stmt_close($stmt);
