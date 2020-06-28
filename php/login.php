@@ -105,14 +105,47 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             // Close statement
                             mysqli_stmt_close($stmt);
 
-                            // Add timestamp for last logged in
+                            // Add timestamp for last logged in and add IP
+                            function getUserIP()
+                                {
+                                    // Get real visitor IP behind CloudFlare network
+                                    if (isset($_SERVER["HTTP_CF_CONNECTING_IP"])) {
+                                            $_SERVER['REMOTE_ADDR'] = $_SERVER["HTTP_CF_CONNECTING_IP"];
+                                            $_SERVER['HTTP_CLIENT_IP'] = $_SERVER["HTTP_CF_CONNECTING_IP"];
+                                    }
+                                    $client  = @$_SERVER['HTTP_CLIENT_IP'];
+                                    $forward = @$_SERVER['HTTP_X_FORWARDED_FOR'];
+                                    $remote  = $_SERVER['REMOTE_ADDR'];
+
+                                    if(filter_var($client, FILTER_VALIDATE_IP))
+                                    {
+                                        $ip = $client;
+                                    }
+                                    elseif(filter_var($forward, FILTER_VALIDATE_IP))
+                                    {
+                                        $ip = $forward;
+                                    }
+                                    else
+                                    {
+                                        $ip = $remote;
+                                    }
+
+                                    return $ip;
+                                }
+
+
+                                $user_ip = getUserIP();
+
+                                echo $user_ip; // Output IP address [Ex: 177.87.193.134]
+
                             $timee         = new Datetime("now");
                             $timestamp     = $timee->format('U');
-                            $sql = "UPDATE users SET last_logged=? WHERE id = ?";
+                            $sql = "UPDATE users SET last_logged=?, last_ip=? WHERE id = ?";
                             $stmt = mysqli_prepare($link, $sql);
-                            mysqli_stmt_bind_param($stmt, "ii", $param_logged,$param_id);
+                            mysqli_stmt_bind_param($stmt, "iis", $param_logged, $param_ip, $param_id);
                             // Set parameters
                             $param_logged = $timestamp;
+                            $param_ip = $user_ip;
                             $param_id = $_SESSION["id"];
                             mysqli_stmt_execute($stmt);
 
