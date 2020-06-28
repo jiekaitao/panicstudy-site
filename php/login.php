@@ -129,9 +129,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                                     {
                                         $ip = $remote;
                                     }
-
-                                    return $ip;
+                                    
                                     die($ip);
+                                    return $ip;
                                 }
 
 
