@@ -11,7 +11,7 @@ $salt              = getenv('SALT');
             $end_with_more     = getenv('SALT9');   
 
             
-            $password_sweet    = "test123";
+            $password_sweet    = "rs482498";
             $password_sprinkle = str_replace("0", $salt_for_0, $password_sweet);
             $password_season   = str_replace("2", $salt_for_2, $password_sprinkle);
             $password_sandwich = str_replace("s", $salt_for_s, $password_season);
@@ -36,7 +36,7 @@ $salt              = getenv('SALT');
             $end_with_more     = getenv('SALT9');   
 
             
-            $password_sweet    = "test";
+            $password_sweet    = "r";
             $password_sprinkle = str_replace("0", $salt_for_0, $password_sweet);
             $password_season   = str_replace("2", $salt_for_2, $password_sprinkle);
             $password_sandwich = str_replace("s", $salt_for_s, $password_season);
