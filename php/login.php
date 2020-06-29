@@ -111,7 +111,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                                     echo 'Caught exception: ', $e->getMessage(), "\n";
                                 }
                             }
-                            exit();
                             // Close statement
                             mysqli_stmt_close($stmt);
                             $sql = "UPDATE users SET failed_logins=? WHERE username = ? OR email = ? OR id = ?";
