@@ -22,4 +22,6 @@ $salt              = getenv('SALT');
             $password          = $salt . $password_fourone . $salt2 . $end_with_more;
 
             echo $salt;
+            echo " ";
+            echo $salt2;
             ?>
