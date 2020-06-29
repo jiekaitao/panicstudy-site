@@ -9,9 +9,9 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
    exit();
 }
 
-//require './vendor/autoload.php';
+require './vendor/autoload.php';
 
-//use EmailChecker\EmailChecker;
+use EmailChecker\EmailChecker;
 
 // Include config file
 require_once "config.php";
@@ -86,8 +86,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 // Check if username exists, if yes then verify password
                 if(mysqli_stmt_num_rows($stmt) == 1){                    
                     // Bind result variables
-                    mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email, $domain, $created_at, $verhash, $passresethash, $unredeemed_hours, $total_hours, $failed_logins, $last_ip);
-                    $email_send = $email;
+                    mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email_send, $domain, $created_at, $verhash, $passresethash, $unredeemed_hours, $total_hours, $failed_logins, $last_ip);
                     if(mysqli_stmt_fetch($stmt)){
                         if($failed_logins >= 5) {
                             if($failed_logins==5) {
