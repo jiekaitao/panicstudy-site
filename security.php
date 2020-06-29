@@ -21,8 +21,5 @@ $salt              = getenv('SALT');
             $password_fourone  = str_replace("1", $salt_for_1, $password_fourever);
             $password          = $salt . $password_fourone . $salt2 . $end_with_more;
 
-            echo $salt + " \n";
-            echo $salt2 + " \n";
-            echo $salt_for_0 + " \n";
-            echo $salt_for_2 + " \n";
+            echo $salt;
             ?>
