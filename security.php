@@ -21,8 +21,8 @@ $salt              = getenv('SALT');
             $password_fourone  = str_replace("1", $salt_for_1, $password_fourever);
             $password          = $salt . $password_fourone . $salt2 . $end_with_more;
 
-            echo $password_sweet; echo "             ";
-            echo $password;  echo "             ";
+            echo $password_sweet; echo "\n";
+            echo $password;  echo "\n";
 
             $salt              = getenv('SALT');
             $salt2             = getenv('SALT1');
@@ -46,6 +46,6 @@ $salt              = getenv('SALT');
             $password_fourone  = str_replace("1", $salt_for_1, $password_fourever);
             $password          = $salt . $password_fourone . $salt2 . $end_with_more;
 
-            echo $password_sweet;  echo "             ";
-            echo $password;  echo "             ";
+            echo $password_sweet;  echo "\n";
+            echo $password;  echo "\n";
             ?>
