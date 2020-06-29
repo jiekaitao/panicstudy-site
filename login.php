@@ -707,7 +707,7 @@ $.toast({
 <?php if($_SESSION['psswd_err']=="account locked") { $_SESSION['psswd_err']='null'; ?>
 <script>
 $.toast({
-    text: "Sorry! Invalid user ID or password.", // Text that is to be shown in the toast
+    text: "Whoops! Your activity looks a little suspicious. For your security, the system has locked your account. Please secure your password by clicking the email link sent to your email. Sorry and thank you for your understanding.", // Text that is to be shown in the toast
     heading: 'Note', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain

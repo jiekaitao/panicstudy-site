@@ -88,6 +88,21 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                         if(password_verify($password, $hashed_password)){
                             
                             if($failed_logins >= 5) {
+                                // Close statement
+                                mysqli_stmt_close($stmt);
+                                $sql = "UPDATE users SET failed_logins=? WHERE username = ? OR email = ? OR id = ?";
+                                $stmt = mysqli_prepare($link, $sql);
+                                mysqli_stmt_bind_param($stmt, "isss", $param_failed_logins, $param_id);
+                                // Set parameters
+                                $param_failed_logins = $failed_logins + 1;
+                                $param_username = $username;
+                                $param_email = $username;
+                                $param_id = $username;
+                                mysqli_stmt_execute($stmt);
+    
+                                // Close statement
+                                mysqli_stmt_close($stmt);
+
                                 $_SESSION['psswd_err'] = "account locked";
                                 header("Location: https://panicstudy.com/login");
                                 exit();
@@ -153,11 +168,29 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             $param_id = $_SESSION["id"];
                             mysqli_stmt_execute($stmt);
 
+                            // Close statement
+                            mysqli_stmt_close($stmt);
+
                             // Redirect user to home
                             $_SESSION['toast_login'] = true;
                             header("Location: $return_url");
-                        } else{
-                            // Display an error message if password is not valid
+                        } else {
+                            // Display an error message if password is not valid // Add failed login +1 to database.
+
+                            $sql = "UPDATE users SET failed_logins=? WHERE username = ? OR email = ? OR id = ?";
+                            $stmt = mysqli_prepare($link, $sql);
+                            mysqli_stmt_bind_param($stmt, "isss", $param_failed_logins, $param_id);
+                            // Set parameters
+                            $param_failed_logins = $failed_logins + 1;
+                            // Set parameters
+                            $param_username = $username;
+                            $param_email = $username;
+                            $param_id = $username;
+                            mysqli_stmt_execute($stmt);
+
+                            // Close statement
+                            mysqli_stmt_close($stmt);
+
                             $_SESSION['psswd_err'] = "incorrect";
                             header("Location: https://panicstudy.com/login");
                             exit();
