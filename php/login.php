@@ -251,6 +251,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         
         // Close statement
         mysqli_stmt_close($stmt);
+    } else {
+    // destroy the session
+    session_destroy();
     }
     
     // Close connection
