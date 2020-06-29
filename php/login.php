@@ -92,7 +92,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                                 mysqli_stmt_close($stmt);
                                 $sql = "UPDATE users SET failed_logins=? WHERE username = ? OR email = ? OR id = ?";
                                 $stmt = mysqli_prepare($link, $sql);
-                                mysqli_stmt_bind_param($stmt, "isss", $param_failed_logins, $param_id);
+                                mysqli_stmt_bind_param($stmt, "isss", $param_failed_logins, $param_username, $param_email, $param_id);
                                 // Set parameters
                                 $param_failed_logins = $failed_logins + 1;
                                 $param_username = $username;
@@ -179,7 +179,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
                             $sql = "UPDATE users SET failed_logins=? WHERE username = ? OR email = ? OR id = ?";
                             $stmt = mysqli_prepare($link, $sql);
-                            mysqli_stmt_bind_param($stmt, "isss", $param_failed_logins, $param_id);
+                            mysqli_stmt_bind_param($stmt, "isss", $param_failed_logins, $param_username, $param_email, $param_id);
                             // Set parameters
                             $param_failed_logins = $failed_logins + 1;
                             // Set parameters
