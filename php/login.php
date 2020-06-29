@@ -87,7 +87,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                     if(mysqli_stmt_fetch($stmt)){
                         if($failed_logins >= 5) {
                             if($failed_logins==5) {
-                                if (checkdnsrr($domain_name, "MX")) {
                                 //send email cautioning that their account was locked
 
                                 require './vendor/autoload.php';
@@ -111,7 +110,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                                     echo 'Caught exception: ', $e->getMessage(), "\n";
                                 }
                             }
-                        }
+                            exit();
                             // Close statement
                             mysqli_stmt_close($stmt);
                             $sql = "UPDATE users SET failed_logins=? WHERE username = ? OR email = ? OR id = ?";
