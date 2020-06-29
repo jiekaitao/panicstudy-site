@@ -9,9 +9,9 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
    exit();
 }
 
-require './vendor/autoload.php';
+//require './vendor/autoload.php';
 
-use EmailChecker\EmailChecker;
+//use EmailChecker\EmailChecker;
 
 // Include config file
 require_once "config.php";
