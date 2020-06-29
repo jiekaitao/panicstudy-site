@@ -197,6 +197,21 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             // Close statement
                             mysqli_stmt_close($stmt);
 
+                            //reset password failures to 0
+                            $sql = "UPDATE users SET failed_logins=? WHERE username = ? OR email = ? OR id = ?";
+                            $stmt = mysqli_prepare($link, $sql);
+                            mysqli_stmt_bind_param($stmt, "isss", $param_failed_logins, $param_username, $param_email, $param_id);
+                            // Set parameters
+                            $param_failed_logins = 0;
+                            // Set parameters
+                            $param_username = $username;
+                            $param_email = $username;
+                            $param_id = $username;
+                            mysqli_stmt_execute($stmt);
+
+                            // Close statement
+                            mysqli_stmt_close($stmt);
+
                             // Redirect user to home
                             $_SESSION['toast_login'] = true;
                             header("Location: $return_url");
