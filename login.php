@@ -432,32 +432,6 @@ footer a {
   top: 5px;
 }
 
-/* Tooltip container */
-.tooltip {
-  position: relative;
-  display: inline-block;
-  border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
-}
-
-/* Tooltip text */
-.tooltip .tooltiptext {
-  visibility: hidden;
-  width: 120px;
-  background-color: black;
-  color: #fff;
-  text-align: center;
-  padding: 5px 0;
-  border-radius: 6px;
- 
-  /* Position the tooltip text - see examples below! */
-  position: absolute;
-  z-index: 1;
-}
-
-/* Show the tooltip text when you mouse over the tooltip container */
-.tooltip:hover .tooltiptext {
-  visibility: visible;
-}
 </style>
 
 
@@ -475,13 +449,10 @@ footer a {
 	<div class="form-container sign-up-container">
 		<form method="post" action="./php/register.php">
 			<h1>Create Account</h1>
-			<div class="social-container" style='opacity: 0.2;'>
-        <div class="tooltip"><a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
-          <span class="tooltiptext">Sorry! This is not ready yet.</span></div>
-        <div class="tooltip"><a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
-          <span class="tooltiptext">Sorry! This is not ready yet.</span></div>
-        <div class="tooltip"><a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
-          <span class="tooltiptext">Sorry! This is not ready yet.</span></div>
+			<div class="social-container">
+				<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
+				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
+				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your email for registration</span>
       <input type="text" placeholder="Name" name="name" />
@@ -493,13 +464,10 @@ footer a {
 	<div class="form-container sign-in-container">
 	<form method="post" action="./php/login.php">
 			<h1>Sign in</h1>
-			<div class="social-container" style='opacity: 0.2;'>
-        <div class="tooltip"><a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
-          <span class="tooltiptext">Sorry! This is not ready yet.</span></div>
-        <div class="tooltip"><a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
-          <span class="tooltiptext">Sorry! This is not ready yet.</span></div>
-        <div class="tooltip"><a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
-          <span class="tooltiptext">Sorry! This is not ready yet.</span></div>
+			<div class="social-container">
+			  <a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
+				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
+				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your account</span>
 			<input type="text" id="password" placeholder="Email/Username/ID" name="username"/>
