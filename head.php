@@ -490,7 +490,7 @@ strong{font-weight:bold;}
 	 bottom: 0;
 	 padding: 0.75rem 0;
 	 margin: 0 0 0 1.85rem;
-	 color: #282936;
+	 color: #3e3f53 ;
 	 font-weight: 700;
 	 line-height: 1.6;
 	 text-align: center;

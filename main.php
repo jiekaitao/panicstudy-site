@@ -179,6 +179,7 @@ window.onload = function() {
 
     </section>
     
+    <p id="next"></p>
     <!--section class="py-5 bg-image overlay-primary fixed overlay" id="next" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
         <div class="row mb-5 justify-content-center">
