@@ -159,7 +159,7 @@ window.onload = function() {
                   </ul>
                 </div>
               </div>
-            </form>
+            </form-->
           </div>
         </div>
       </div>
@@ -167,7 +167,7 @@ window.onload = function() {
         <span class=" icon-keyboard_arrow_down"></span>
       </a>
 
-    </section-->
+    </section>
     
     <!--section class="py-5 bg-image overlay-primary fixed overlay" id="next" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
