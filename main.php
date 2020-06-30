@@ -126,13 +126,13 @@ window.onload = function() {
             <br>
             <br>
             <br>
-            <div class="bodyj">
+            <div class="bodyj slide-in-elliptic-top-fwd">
 <div id="containerj">
   <button class="learn-morej buttonj">
     <span class="circlej" aria-hidden="true">
       <span class="iconj arrowj"></span>
     </span>
-    <span class="button-textj .slide-in-elliptic-top-fwd">Learn More</span>
+    <span class="button-textj">Learn More</span>
   </button>
 </div>
   </div>
