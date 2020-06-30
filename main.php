@@ -507,8 +507,8 @@ window.onload = function() {
           <div class="col-12 text-center mt-4 mb-5">
             <div class="row justify-content-center">
               <div class="col-md-7">
-                <h2 class="section-title mb-2">Company We've Helped</h2>
-                <p class="lead">Porro error reiciendis commodi beatae omnis similique voluptate rerum ipsam fugit mollitia ipsum facilis expedita tempora suscipit iste</p>
+                <h2 class="section-title mb-2">What is <i>Panic Study</i>?</h2>
+                <p class="lead">Panic Study is a assist hub for students. Run by students. Fueled by competition and charity. </p>
               </div>
             </div>
             
@@ -543,7 +543,7 @@ window.onload = function() {
     </section>
 
 
-    <section class="bg-light pt-5 testimony-full">
+    <!--section class="bg-light pt-5 testimony-full">
         
         <div class="owl-carousel single-carousel">
 
@@ -578,7 +578,7 @@ window.onload = function() {
 
       </div>
 
-    </section>
+    </section-->
 
 
 
