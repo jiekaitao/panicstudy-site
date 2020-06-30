@@ -431,7 +431,6 @@ footer a {
   right: 5px;
   top: 5px;
 }
-
 </style>
 
 
@@ -449,7 +448,7 @@ footer a {
 	<div class="form-container sign-up-container">
 		<form method="post" action="./php/register.php">
 			<h1>Create Account</h1>
-			<div class="social-container">
+			<div class="social-container" style='opacity: 0.5;'>
 				<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
 				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
@@ -464,8 +463,8 @@ footer a {
 	<div class="form-container sign-in-container">
 	<form method="post" action="./php/login.php">
 			<h1>Sign in</h1>
-			<div class="social-container">
-			<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
+			<div class="social-container" style='opacity: 0.5;'>
+			  <a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
 				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
