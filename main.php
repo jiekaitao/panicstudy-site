@@ -501,7 +501,7 @@ window.onload = function() {
         <div class="row align-items-center">
           <div class="col-md-8">
             <h2 class="text-white">Introducing the Student Educator Program</h2>
-            <p class="mb-0 text-white lead">Community-service-powered student tutors set to empower students in need.</p>
+            <p class="mb-0 text-white lead">Community-powered student tutors set to empower students in need.</p>
           </div>
           <div class="col-md-3 ml-auto">
             <a href="#" class="btn btn-warning btn-block btn-lg">Learn More</a>
