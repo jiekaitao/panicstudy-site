@@ -350,7 +350,7 @@ include('head.php');
                      the "initiate" button found below. </p>
 
                   <br>
-                  <a href="https://panicstudy.com/initiate-club" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Initiate Study Club &#8594;</a> 
+                  <!--a href="https://panicstudy.com/initiate-club" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Initiate Study Club &#8594;</a--> 
 
 <button class="continue-application">
     <div>
