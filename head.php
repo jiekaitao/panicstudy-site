@@ -151,13 +151,16 @@ mysqli_stmt_execute($stmt);
 
 
         <!-- Notify Unsupported Mobile Device -->
+<script language="Javascript">
+  window.onload=function(){
+    var mobile = (/iphone|ipad|ipod|android|blackberry|mini|windows\sce|palm/i.test(navigator.userAgent.toLowerCase()));
+    if (mobile) {
+        alert("Note! Mobile devices are not fully supported yet. We appreciate your visit and we're sorry for any website issues you have.");              
+    } else {
 
-
-
-    <script type="text/javascript" src="js/redirection-mobile.js"></script><script type="text/javascript">// <![CDATA[
-    alert("Note! Mobile devices are not fully supported yet. We appreciate your visit and we're sorry for any issues you have.");
-    </script>
-
+    }
+  }
+  </script>
 
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
