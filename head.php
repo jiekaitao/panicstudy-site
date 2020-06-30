@@ -756,23 +756,11 @@ strong{font-weight:bold;}
 	 --pbd: 0.15s;
 	 --pex: -24px;
 }
- html {
-	 box-sizing: border-box;
-	 -webkit-font-smoothing: antialiased;
-}
  * {
 	 box-sizing: inherit;
 }
  *:before, *:after {
 	 box-sizing: inherit;
-}
- body {
-	 min-height: 100vh;
-	 display: flex;
-	 justify-content: center;
-	 align-items: center;
-	 font-family: 'Inter', 'Inter UI', Arial;
-	 background: #f6f8ff;
 }
  body .dribbble {
 	 position: fixed;
@@ -783,17 +771,6 @@ strong{font-weight:bold;}
  body .dribbble img {
 	 display: block;
 	 height: 28px;
-}
- body .twitter {
-	 position: fixed;
-	 display: block;
-	 right: 64px;
-	 bottom: 14px;
-}
- body .twitter svg {
-	 width: 32px;
-	 height: 32px;
-	 fill: #1da1f2;
 }
  
     </style>
