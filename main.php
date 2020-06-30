@@ -126,7 +126,7 @@ window.onload = function() {
             <br>
             <br>
             <br>
-            <form method="post" class="search-jobs-form">
+            <!--form method="post" class="search-jobs-form">
               <div class="row mb-5">
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
                   <input type="text" class="form-control form-control-lg" placeholder="Study Club ID">
@@ -167,7 +167,7 @@ window.onload = function() {
         <span class=" icon-keyboard_arrow_down"></span>
       </a>
 
-    </section>
+    </section-->
     
     <!--section class="py-5 bg-image overlay-primary fixed overlay" id="next" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
