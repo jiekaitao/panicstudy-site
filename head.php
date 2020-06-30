@@ -158,16 +158,6 @@ mysqli_stmt_execute($stmt);
     alert("Note! Mobile devices are not fully supported yet. We appreciate your visit and we're sorry for any issues you have.");
     </script>
 
-    <script type="text/javascript">
-    if ((navigator.userAgent.match(/iPhone/i)) || (navigator.userAgent.match(/iPod/i))) {
-    document.location("mobile.php");
-    }
-
-    if (screen.width <= 699) {
-    document.location = "mobile.php";
-    }
-  </script>
-
 
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
