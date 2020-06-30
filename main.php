@@ -132,7 +132,7 @@ window.onload = function() {
     <span class="circlej" aria-hidden="true">
       <span class="iconj arrowj"></span>
     </span>
-    <span class="button-textj">Learn More</span>
+    <span class="button-textj .slide-in-elliptic-top-fwd">Learn More</span>
   </button>
 </div>
   </div>
