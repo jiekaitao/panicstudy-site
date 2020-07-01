@@ -126,7 +126,7 @@ window.onload = function() {
             <br>
             <br>
             <br>
-            <div class="bodyj slide-in-elliptic-top-fwd" style='animation-delay: 3s;'>
+            <div class="bodyj slide-in-elliptic-top-fwd" style='animation-delay: 1.5s;'>
 <div id="containerj">
   <button class="learn-morej buttonj">
     <span class="circlej" aria-hidden="true">
