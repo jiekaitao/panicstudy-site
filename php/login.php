@@ -135,7 +135,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             // Store data in session variables
                             $_SESSION["loggedin"] = true;
                             $_SESSION["id"] = $id;
-                            $_SESSION["email"] = $email;
+                            $_SESSION["email"] = $email_send;
                             $_SESSION["username"] = $username;   
                             $_SESSION["name"] = $name;   
                             $_SESSION["lastname"] = $lastname;   
