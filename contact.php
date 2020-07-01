@@ -76,7 +76,7 @@ mysqli_stmt_close($stmt);
                   <p>In order to prevent congestion from malicious spam, users are limited to one support ticket per 24 hours.<br>
                     If you have just sent a support ticket, more information and a web link to the status page can be found in your email address. (Please remember
                     to check spam, it might be there.) If you did not recieve an email, we probably have an invalid email on record.
-                    To change it, please visit your account settings. Also, the email (support@panicstudy.com) is always available.
+                    To change it, please visit your account settings. Also, you can always contact us via email (support@panicstudy.com).
                     <br>
                     <br>
                     Thank you for your patience.</p>

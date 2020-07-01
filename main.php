@@ -720,7 +720,7 @@ if ($_SESSION['loggedin'] == true) {
 </p>
 </div>
 <div class="col-md-6 ml-auto align-self-end">
-<img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -40px;">
+<img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -300px;">
 </div>
 </div>
 </div>
