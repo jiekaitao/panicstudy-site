@@ -178,7 +178,13 @@ include("head.php");
             <h3 class="cardf__heading">Panic<span style='opacity: 0'>f</span>Courses</h3>
           </div>
         </a>
-
+        <a class="cardf" href="#">
+          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
+          <div class="cardf__content">
+            <p class="cardf__category">General Academics</p>
+            <h3 class="cardf__heading">Student<span style='opacity: 0'>f</span>Educator Program</h3>
+          </div>
+        </a>
         <?php 
       if ($_SESSION['loggedin']==true) {
           //check if a club exists
@@ -212,14 +218,6 @@ include("head.php");
             //User is enrolled with school club
             ?>
 
-
-          <a class="cardf" href="#">
-            <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
-            <div class="cardf__content">
-              <p class="cardf__category">General Academics</p>
-              <h3 class="cardf__heading">Student<span style='opacity: 0'>f</span>Educator Program</h3>
-            </div>
-          </a>
           <!-- Clubs -->
 
           <a class="cardf grid-container" href="login" style='opacity: 0.95; height: 50%;'>
