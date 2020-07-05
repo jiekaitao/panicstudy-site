@@ -17,7 +17,7 @@ include('head.php');
 
     <!-- HOME -->
 
-
+<div style='margin-top: -169px;'>
 <link href="https://fonts.googleapis.com/css?family=Raleway:200,100,400" rel="stylesheet" type="text/css" />
     <section class="home-section section-hero overlay bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
 
@@ -132,6 +132,7 @@ window.onload = function() {
   </button>
 </div>
   </div>
+</div>
             <!--form method="post" class="search-jobs-form">
               <div class="row mb-5">
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
