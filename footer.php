@@ -306,6 +306,22 @@ function onSignIn(googleUser) {
   console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
 }
 
+
+if( typeof console === 'object' ) {
+    console.log(
+        '\n' +
+        'Hi there! Thanks for visiting Panic Study!\n' +
+        'I am looking for Riviera Students willing to help take \n' +
+        'this website further. If you are interested, please     ("`-’-/").___..--’’"`-._\n' +
+        'contact me with the email below. Thanks for your        `6_ 6  )   `-.  (     ).`-.__.‘)\n' +
+        'time!                                                    (_Y_.)’  ._   )  `._ `. ``-..-’\n' +
+        '                                                        _..`--’_..-_/  /--’_.’ ,’\n' +
+        '                                                      (il),-’‘  (li),’  ((!.-‘\n' +
+        'Email: jack@panicstudy.com \n' +
+        '\n' +
+        'Have a great rest of your day!\n'
+    );
+}
 </script>
 
 </body>
