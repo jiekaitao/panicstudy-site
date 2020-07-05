@@ -17,7 +17,6 @@ include('head.php');
 
     <!-- HOME -->
 
-<div style='margin-top: -169px;'>
 <link href="https://fonts.googleapis.com/css?family=Raleway:200,100,400" rel="stylesheet" type="text/css" />
     <section class="home-section section-hero overlay bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
 
@@ -25,6 +24,7 @@ include('head.php');
         <div class="row align-items-center justify-content-center">
           <div class="col-md-12">
             <div class="mb-5 text-center">
+            <div style='margin-top: -169px;'>
 <div class='slide-in-blurred-top' style='animation-delay: 1.9s;'>
 <img src='https://cmdbook.com/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
 </div>
