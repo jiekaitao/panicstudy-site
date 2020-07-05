@@ -33,7 +33,7 @@ include('head.php');
 //if(rand(1,2)==1) {
 if(1==1) { 
 ?>
-<div class="bodyj slide-in-elliptic-top-fwd" style='animation-delay: 1.5s;'>
+<div class="slide-in-elliptic-top-fwd" style='animation-delay: 1.5s;'>
 <h1>Make studying 
   <span
      class="txt-rotate"
@@ -57,7 +57,7 @@ if(1==1) {
 <?php } ?>
 <br>
 
-<div class="bodyj slide-in-elliptic-top-fwd" style='animation-delay: 1.9s;'>
+<div class="slide-in-elliptic-top-fwd" style='animation-delay: 1.9s;'>
 <p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></q></a></p>
 </div>
 
