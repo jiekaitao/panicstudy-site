@@ -26,7 +26,7 @@ include('head.php');
           <div class="col-md-12">
             <div class="mb-5 text-center">
 
-
+<img src='https://cmdbook.com/assets/ps-img/front-page-logo.png'></img>
 
 <?php 
 //if(rand(1,2)==1) {
