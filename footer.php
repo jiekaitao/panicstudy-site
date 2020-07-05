@@ -223,7 +223,7 @@ $.toast({
         <li><a href="https://panicstudy.com/faq">FAQ</a></li>
       </ul>
     </div>
-    <div class="col-6 col-md-3 mb-4 mb-md-0">
+    <!--div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Company</h3>
       <ul class="list-unstyled">
         <li><a href="about">About Us</a></li>
@@ -231,7 +231,7 @@ $.toast({
         <li><a href="terms">Terms</a></li>
         <li><a href="https://cmdbook.com">CMD Book</a></li>
       </ul>
-    </div>
+    </div-->
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Support</h3>
       <ul class="list-unstyled">
@@ -253,7 +253,6 @@ $.toast({
         <a href="#"><span class="icon-instagram"></span></a>
         <a href="#"><span class="icon-linkedin"></span></a>
 
-        </div>
       </div>
     </div>
   </div>
