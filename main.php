@@ -33,6 +33,7 @@ include('head.php');
 //if(rand(1,2)==1) {
 if(1==1) { 
 ?>
+<div class="bodyj slide-in-elliptic-top-fwd" style='animation-delay: 1.5s;'>
 <h1>Make studying 
   <span
      class="txt-rotate"
@@ -40,7 +41,7 @@ if(1==1) {
      data-rotate='[ "competitive.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours." ]'>
   </span>
 </h1>
-
+</div>
 
 <?php } else { ?>
 
@@ -55,7 +56,10 @@ if(1==1) {
 <hr class="style18">
 <?php } ?>
 <br>
+
+<div class="bodyj slide-in-elliptic-top-fwd" style='animation-delay: 1.9s;'>
 <p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></q></a></p>
+</div>
 
 <script>
 
@@ -126,7 +130,7 @@ window.onload = function() {
             <br>
             <br>
             <br>
-            <div class="bodyj slide-in-elliptic-top-fwd" style='animation-delay: 1.5s;'>
+<div class="bodyj slide-in-elliptic-top-fwd" style='animation-delay: 2.4s;'>
 <div id="containerj">
   <button class="learn-morej buttonj">
     <span class="circlej" aria-hidden="true">
