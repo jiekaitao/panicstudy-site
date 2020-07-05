@@ -25,7 +25,7 @@ include('head.php');
         <div class="row align-items-center justify-content-center">
           <div class="col-md-12">
             <div class="mb-5 text-center">
-<div class='slide-in-blurred-top'>
+<div class='slide-in-blurred-top' style='animation-delay: 1.9s;'>
 <img src='https://cmdbook.com/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
 </div>
 <?php 
@@ -56,7 +56,7 @@ if(1==1) {
 <?php } ?>
 <br>
 
-<div class="fade-in" style='animation-delay: 1.9s;'>
+<div class="fade-in" style='animation-delay: 2.4s;'>
 <p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></q></a></p>
 </div>
 
@@ -122,7 +122,7 @@ window.onload = function() {
             </script>
             <br>
             <br>
-<div class="bodyj fade-in" style='animation-delay: 2.4s;'>
+<div class="bodyj fade-in" style='animation-delay: 2.88s;'>
 <div id="containerj">
   <button class="learn-morej buttonj">
     <span class="circlej" aria-hidden="true">
