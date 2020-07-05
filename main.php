@@ -24,7 +24,7 @@ include('head.php');
         <div class="row align-items-center justify-content-center">
           <div class="col-md-12">
             <div class="mb-5 text-center">
-            <div style='margin-top: -169px;'>
+            <div style='margin-top: -139px;'>
 <div class='slide-in-blurred-top' style='animation-delay: 1.2s;'>
 <img src='https://cmdbook.com/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
 </div>
