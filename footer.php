@@ -253,7 +253,7 @@ $.toast({
         <a href="#"><span class="icon-instagram"></span></a>
         <a href="#"><span class="icon-linkedin"></span></a>
 
-
+</div>
       </div>
     </div>
   </div>
