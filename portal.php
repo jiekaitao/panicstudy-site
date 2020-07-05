@@ -259,14 +259,6 @@ include("head.php");
           <?php } else {
           //User has club, but is not enrolled
           ?>
-
-        <a class="cardf" href="#">
-            <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
-            <div class="cardf__content">
-              <p class="cardf__category">General Academics</p>
-              <h3 class="cardf__heading">Student<span style='opacity: 0'>f</span>Educator Program</h3>
-            </div>
-          </a>
           <!-- Clubs (Has but not enrolled) -->
 
           <a class="cardf grid-container" href="login" style='opacity: 0.50; height: 50%;'>
@@ -310,13 +302,6 @@ include("head.php");
         }
         } else { ?>
 
-        <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
-          <div class="cardf__content">
-            <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">Student<span style='opacity: 0'>f</span>Educator Program</h3>
-          </div>
-        </a>
         <!-- Clubs (Not logged in) -->
 
 <?php } ?>
