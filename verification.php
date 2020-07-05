@@ -84,7 +84,7 @@ include('head.php');
             <br>
             <p>If you are having trouble verifying your account, please do not hesitate to <a href="contact" style='text-decoration: none;'>contact us</a> for account assistance. </p>
             <br>
-            <p>Upon verification, you will be able to participate in the plethora of features derived from online study clubs, which includes but are not limited to: The Student Educator Program, School Competitions, and Online Connectivity reserved for improving education.
+            <p>Upon verification of a school email, you will be able to participate in the plethora of features derived from online study clubs, which includes but are not limited to: The Student Educator Program, School Competitions, and Online Connectivity reserved for improving education.
             <br>
             <?php if ($_SESSION['loggedin']==true) { 
               if ($_SESSION['status']!="unverified") { ?>

@@ -80,7 +80,8 @@ include('head.php');
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Inviting Your Fellow Schoolmates to Panic Study</h2>
-            <p class="lead">Panic Study has online "study clubs" that <b>are formed with three or more </b> <i>verified members<i> that are registered with the same <a href='about-domains'>email domain.</a></p>
+            <p class="lead">Panic Study has online "study clubs" that <b>are formed with three or more </b> <a href='https://www.panicstudy.com/verification' target='_blank'><i>verified members<i></a> that are registered with the same <a href='about-domains'>email domain.</a>
+            We do this because a good amount of schools assign students email accounts that has the school's respective website in it.</p>
             <br>
             <p><p>To increase the amount of users with your domain, be sure that their email has the same domain as you, <?php if ($_SESSION['loggedin']!=true) {?><i>(Ex. example@<b>domain.com</b>)</i><?php } else { ?><i>(Ex. example@<b><?php echo htmlspecialchars($_SESSION['domain']); ?></b>)</i> <?php } ?>. </p>
             <br>

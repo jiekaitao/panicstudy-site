@@ -108,7 +108,7 @@ include('head.php');
 <hr>
 
 <center>
-<img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; align-content: center; width: 455px; height: auto; margin-top: 50px;">
+<img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; align-content: center; width: 300px; height: auto; margin-top: 30px;">
 </center>
 <?php
 
@@ -379,7 +379,7 @@ include('head.php');
                       <hr>
                       <br>
                       <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
-                      <p class="mb-4">Have at least three of your schoolmates register with their school provided email.</p>
+                      <p class="mb-4">Have at least three of your schoolmates register with their school provided email. <a href='https://www.panicstudy.com/invite' target="_blank">&#10068;</a></p>
 
                       <hr>
                       <div style='opacity: 0.5;'>
