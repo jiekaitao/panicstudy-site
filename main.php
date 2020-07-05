@@ -25,9 +25,6 @@ include('head.php');
         <div class="row align-items-center justify-content-center">
           <div class="col-md-12">
             <div class="mb-5 text-center">
-              <!--h1 class="text-white font-weight-bold">The Easiest Way To Make Study Time Count</h1>
-              <p>It's time for <u>online study club.</u></p>
-            </div-->
 
 <?php 
 //if(rand(1,2)==1) {
@@ -121,13 +118,6 @@ window.onload = function() {
 };
 
             </script>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
             <br>
             <br>
 <div class="bodyj slide-in-elliptic-top-fwd" style='animation-delay: 2.4s;'>
