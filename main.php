@@ -25,9 +25,9 @@ include('head.php');
         <div class="row align-items-center justify-content-center">
           <div class="col-md-12">
             <div class="mb-5 text-center">
-
-<img src='https://cmdbook.com/assets/ps-img/front-page-logo.png'></img>
-
+<div class='slide-in-blurred-top'>
+<img src='https://cmdbook.com/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
+</div>
 <?php 
 //if(rand(1,2)==1) {
 if(1==1) { 
@@ -122,7 +122,7 @@ window.onload = function() {
             </script>
             <br>
             <br>
-<div class="bodyj slide-in-blurred-top" style='animation-delay: 2.4s;'>
+<div class="bodyj fade-in" style='animation-delay: 2.4s;'>
 <div id="containerj">
   <button class="learn-morej buttonj">
     <span class="circlej" aria-hidden="true">
