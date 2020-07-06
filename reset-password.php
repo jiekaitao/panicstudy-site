@@ -119,11 +119,6 @@ include('head.php');
 
 <hr>
 
-<?php } 
-// Close connection
-mysqli_close($link);
-?>
-
 
 <br>
 <br>
