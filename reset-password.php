@@ -15,10 +15,10 @@ include('head.php');
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">Study Clubs</h1>
+            <h1 class="text-white font-weight-bold">Password Reset</h1>
             <div class="custom-breadcrumbs">
-              <a href="#">Home</a> <span class="mx-2 slash">/</span>
-              <span class="text-white"><strong>Clubs</strong></span>
+              <a href="#">Accounts</a> <span class="mx-2 slash">/</span>
+              <span class="text-white"><strong>Reset Password</strong></span>
             </div>
           </div>
         </div>
