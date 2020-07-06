@@ -1,4 +1,7 @@
 <?php include("head.php") ?>
+<br>
+<br>
+<br>
 <hr>
 <div class="container">
     <div class="row">
