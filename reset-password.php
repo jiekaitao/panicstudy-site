@@ -76,7 +76,7 @@ include('head.php');
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
           <hr>
-                <h3><i class="fa fa-lock fa-4x"></i></h3>
+                <center><h3><i class="fa fa-lock fa-4x"></i></h3></center>
                 <br>
                 <br>
                 <h2 class="text-center">Forgot Password?</h2>
