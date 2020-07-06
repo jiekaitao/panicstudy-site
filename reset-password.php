@@ -74,8 +74,11 @@ include('head.php');
     <br>
       <div class="container">
         <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
           <hr>
                 <h3><i class="fa fa-lock fa-4x"></i></h3>
+                <br>
+                <br>
                 <h2 class="text-center">Forgot Password?</h2>
                 <p>You can reset your password here.</p>
 
@@ -94,6 +97,7 @@ include('head.php');
                         </div>
                     </fieldset>
                     </form>
+          </div>
         </div>
       </div>
     </section>
