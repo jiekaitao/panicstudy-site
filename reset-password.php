@@ -70,7 +70,7 @@ include('head.php');
 <br>
 <br>
 <br>
-    <section class="site-section pt-0">
+
     <br>
       <div class="container">
         <div class="row align-items-center">
@@ -100,7 +100,7 @@ include('head.php');
           </div>
         </div>
       </div>
-    </section>
+
 
 
 <hr>
