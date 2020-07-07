@@ -80,7 +80,7 @@ include('head.php');
                 <br>
                 <br>
                 <h2 class="text-center">Forgot Password?</h2>
-                <p>You can reset your password here.</p>
+                <center><p>Please tell us the email that you used to register your account. We will send a email with a link to reset your password. </p></center>
 
                     
                     <form class="form">
