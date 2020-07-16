@@ -80,20 +80,20 @@ include('head.php');
                 <br>
                 <br>
                 <h2 class="text-center">Forgot Password?</h2>
-                <center><p>Please tell us the email that you used to register your account. We will send a email with a link to reset your password. </p></center>
+                <center><p>Please tell us the email that you used to register your account. We will send a email with a link to reset your password, which will secure and reset your account. </p></center>
 
                     
-                    <form class="form">
+                    <form class="form" method="post" action="./php/send-pass-reset.php">
                     <fieldset>
                         <div class="form-group">
                         <div class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-envelope color-blue"></i></span>
                             
-                            <input id="emailInput" placeholder="email address" class="form-control" type="email" oninvalid="setCustomValidity('Please enter a valid email address!')" onchange="try{setCustomValidity('')}catch(e){}" required="">
+                            <input id="emailInput" placeholder="email address" class="form-control" type="email" oninvalid="setCustomValidity('Please double check your email.')" onchange="try{setCustomValidity('')}catch(e){}" required="">
                         </div>
                         </div>
                         <div class="form-group">
-                        <input class="btn btn-lg btn-primary btn-block" value="Send My Password" type="submit">
+                        <input class="btn btn-lg btn-primary btn-block" value="Send Password Reset" type="submit">
                         </div>
                     </fieldset>
                     </form>
