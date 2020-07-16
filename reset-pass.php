@@ -21,17 +21,7 @@ session_start();
 
         $form = True;
                             
-                            
-                            
-                            
-                            
-
-            
-            
-            
-            
-            
-            
+                        
 
 
 
@@ -87,8 +77,8 @@ session_start();
                   
                                 require './sendgrid/vendor/autoload.php'; 
                                 $email = new \SendGrid\Mail\Mail();
-                                $email->setFrom("reset@cmdbook.com", "CMD Book");
-                                $email->setSubject("CMD Book Account Reset");
+                                $email->setFrom("accounts@panicstudy.com", "Panic Study");
+                                $email->setSubject("Panic Study Password Reset");
                                 $email->addTo($sendemail, "");
                                 $email->addContent(
                                     "text/html", "
