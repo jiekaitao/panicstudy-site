@@ -446,6 +446,13 @@ footer a {
 
 <div class="container" id="container">
 <br>
+
+
+<input style="display: none;" name="content_email" type="email">
+<input style="display: none;" name="content" type="text">
+<input style="display: none;" name="bots" type="text">
+
+
 	<div class="form-container sign-up-container">
 		<form method="post" action="./php/register.php">
 			<h1>Create Account</h1>
