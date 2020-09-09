@@ -38,7 +38,7 @@ if ($response->success==true && $response->score <= 0.5) {
 <form id="form_id" method="post" action="your_action.php">
     <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response">
     <input type="hidden" name="action" value="validate_captcha">
-    .... your fields
+    <button>Test</button>
 </form>
 
 
