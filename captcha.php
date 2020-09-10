@@ -303,18 +303,6 @@ if($_SESSION['captcha_req']==true) {
 
 
 <footer> 
-<form method="post" action="./php/captcha.php">
-
-<?php if(!empty($statusMsg)){ ?>
-	<p class="status-msg <?php echo $status; ?>"><?php echo $statusMsg; ?></p>
-<?php } ?>
-
-<!-- Google reCAPTCHA box -->
-<div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca" required></div>
-<br>
-<input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
-
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
 
 
