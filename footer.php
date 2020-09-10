@@ -78,7 +78,7 @@ $_SESSION['captcha_err']=false;
 ?>
 <script>
     $.toast({
-    text: "A technical error occured: Robot validation system has failed. Please contact us if this keeps happening. Sorry for the inconvenience. ", // Text that is to be shown in the toast
+    text: "A technical error occured: Robot validation system has failed. Please contact us if this keeps happening. Sorry for the inconvenience.", // Text that is to be shown in the toast
     heading: 'Note', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain

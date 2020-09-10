@@ -22,7 +22,8 @@ if (!$captcha) {
   header("https://panicstudy.com");
 
 } else {
-  $secret   = getenv('captcha_key');
+  //$secret   = getenv('captcha_key');
+  $secret = "6Lc6NMoZAAAAAA4btvDUPo0o3D6QRFp-x_ax_FGr";
   $response = file_get_contents(
       "https://www.google.com/recaptcha/api/siteverify?secret=" . $secret . "&response=" . $captcha . "&remoteip=" . $_SERVER['REMOTE_ADDR']
   );
@@ -33,7 +34,7 @@ if (!$captcha) {
       //Do something with error
       $_SESSION['captcha_err']=true;
       header("https://panicstudy.com");
-      
+
   }
 }
 
