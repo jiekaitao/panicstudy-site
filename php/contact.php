@@ -6,6 +6,30 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     exit();
   }
 
+
+
+
+        // Validate reCAPTCHA box 
+        if(isset($_POST['g-recaptcha-response']) && !empty($_POST['g-recaptcha-response'])){ 
+            // Google reCAPTCHA API secret key 
+            $secretKey = 'Your_reCAPTCHA_Secret_Key'; 
+             
+            // Verify the reCAPTCHA response 
+            $verifyResponse = file_get_contents('https://www.google.com/recaptcha/api/siteverify?secret='.$secretKey.'&response='.$_POST['g-recaptcha-response']); 
+             
+            // Decode json data 
+            $responseData = json_decode($verifyResponse); 
+             
+            // If reCAPTCHA response is valid 
+            if($responseData->success){ 
+
+            } else {
+                exit("Bot verification failed, please try again. (Error 1)");
+            }
+        } else {
+            exit("Bot verification failed, please try again. (Error 2)");
+        }
+
 require './vendor/autoload.php';
 
 use EmailChecker\EmailChecker;
