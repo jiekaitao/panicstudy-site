@@ -229,8 +229,8 @@
 <main>
   <div>
     <div>
-      <span>404&nbsp;error</span>
-      <span>page&nbsp;not&nbsp;found</span>
+      <span>beep&nbsp;boop&nbsp;bop!</span>
+      <span>are&nbsp;you&nbsp;robot?</span>
     </div>
     <svg viewBox="0 0 200 600">
       <polygon points="118.302698 8 59.5369448 66.7657528 186.487016 193.715824 14 366.202839 153.491505 505.694344 68.1413353 591.044514 200 591.044514 200 8"></polygon>
@@ -244,9 +244,9 @@
       <polygon points="118.302698 8 59.5369448 66.7657528 186.487016 193.715824 14 366.202839 153.491505 505.694344 68.1413353 591.044514 0 591.044514 0 8"></polygon>
     </svg>
     <div>
-      <span>sorry&nbsp;about&nbsp;that!</span>
+      <span>please&nbsp;solve&nbsp;the&nbsp;robot&nbsp;challenge</span>
       <span>
-        <a>
+        <a href='https://panicstudy.com'>
           <b>return&nbsp;home?</b>
         </a>
       </span>

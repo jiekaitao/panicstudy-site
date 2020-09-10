@@ -9,6 +9,42 @@ if($_SESSION["loggedin"] == true){
 $url = $_GET['location'];
 
 $final_url = "https://panicstudy.com/" . $url;
+
+if (isset($_POST['g-recaptcha-response'])) {
+  $captcha = $_POST['g-recaptcha-response'];
+} else {
+  $captcha = false;
+}
+
+if (!$captcha) {
+  //Do something with error
+  $_SESSION['captcha_err']=true;
+  header("https://panicstudy.com");
+
+} else {
+  $secret   = getenv('captcha_key');
+  $response = file_get_contents(
+      "https://www.google.com/recaptcha/api/siteverify?secret=" . $secret . "&response=" . $captcha . "&remoteip=" . $_SERVER['REMOTE_ADDR']
+  );
+  // use json_decode to extract json response
+  $response = json_decode($response);
+
+  if ($response->success === false) {
+      //Do something with error
+      $_SESSION['captcha_err']=true;
+      header("https://panicstudy.com");
+      
+  }
+}
+
+//... The Captcha is valid you can continue with the rest of your code
+//... Add code to filter access using $response . score
+if ($response->success==true && $response->score <= 0.5) {
+  //Do something to denied access
+  $_SESSION['captcha_req'] = true;
+  header("https://panicstudy.com/captcha");
+}
+
 ?>
 
 
@@ -454,7 +490,7 @@ footer a {
 
 
 	<div class="form-container sign-up-container">
-		<form method="post" action="./php/register.php">
+		<form id="form_id" method="post" action="./php/register.php">
 			<h1>Create Account</h1>
 			<div class="social-container">
 				<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
@@ -462,6 +498,14 @@ footer a {
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your email for registration</span>
+
+
+
+      <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response">
+      <input type="hidden" name="action" value="validate_captcha">
+
+
+      
       <input type="text" placeholder="Name" name="name" />
 			<input type="email" placeholder="Email" name="email" />
 			<input type="password" id="password" placeholder="Password" name="password" />
@@ -469,7 +513,7 @@ footer a {
 		</form>
 	</div>
 	<div class="form-container sign-in-container">
-	<form method="post" action="./php/login.php">
+	<form id="form_id" method="post" action="./php/login.php">
 			<h1>Sign in</h1>
 			<div class="social-container">
 			  <a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
@@ -477,6 +521,14 @@ footer a {
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your account</span>
+
+
+
+      <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response">
+      <input type="hidden" name="action" value="validate_captcha">
+
+
+
 			<input type="text" id="password" placeholder="Email/Username/ID" name="username"/>
 			<input type="password" id="password" placeholder="Password" name="password" />
       <a href="https://panicstudy.com/reset-password">Forgot your password?</a>
@@ -528,6 +580,20 @@ signInButton.addEventListener('click', () => {
 
 
 <footer>
+
+<script src="https://www.google.com/recaptcha/api.js?render=6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd"></script>
+<script>
+    grecaptcha.ready(function() {
+    // do request for recaptcha token
+    // response is promise with passed token
+        grecaptcha.execute('6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd', {action:'validate_captcha'})
+                  .then(function(token) {
+            // add token value to form
+            document.getElementById('g-recaptcha-response').value = token;
+        });
+    });
+</script>
+
 <script src="https://code.jquery.com/jquery-3.5.1.js" integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc=" crossorigin="anonymous"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js" integrity="sha384-6khuMg9gaYr5AxOqhkVIODVIvm9ynTT5J4V1cfthmT+emCG6yVmEZsRHdxlotUnm" crossorigin="anonymous"></script>
 <!-- SCRIPTS -->
