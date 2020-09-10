@@ -486,7 +486,7 @@ footer a {
 			<input type="password" id="password" placeholder="Password" name="password" />
       <button>Sign Up</button>
 
-      <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
+      <input type="hidden" name="recaptcha_response" id="recaptchaResponse" />
 
 		</form>
 	</div>
@@ -505,7 +505,7 @@ footer a {
       <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php echo htmlspecialchars($final_url); ?>" />
       <button style='position: relative; margin-top: -38.5px;'>Sign In</button>
       
-      <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
+      <!--input type="hidden" name="recaptcha_response" id="recaptchaResponse" /-->
 
 		</form>
 	</div>
