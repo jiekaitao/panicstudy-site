@@ -14,59 +14,7 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
 
 
 
-if(isset($_POST['recaptcha_response'])) {
 
-
-    echo "error 2";
-
-
-} else {
-    echo "success verification no bot";
-
-    header("https://panicstudy.com");
-    exit();
-}
-
-
-/*
-
-
-
-if(isset($_POST['recaptcha_response'])) {
-
-    // Build POST request:
-    $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
-    $recaptcha_secret = getenv('captcha_key');
-    $recaptcha_response = $_POST['recaptcha_response'];
-
-    // Make and decode POST request:
-    $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
-    $recaptcha = json_decode($recaptcha);
-
-    echo "error 2";
-
-    // Take action based on the score returned:
-    if ($recaptcha->score >= 0.5) {
-        // Verified 
-        //continue
-        //pass
-        echo "Error 3";
-    } else {
-        // Not verified - show form error
-        $_SESSION['captcha_req'] = true;
-        echo "success verification no bot";
-        header("https://panicstudy.com/captcha");
-        exit();
-    }
-    echo "Error 4";
-} else {
-    echo "success verification no bot";
-    $_SESSION['captcha_err']=true;
-    header("https://panicstudy.com");
-    exit();
-}
-
-*/
   
 
 require './vendor/autoload.php';
@@ -82,6 +30,47 @@ $username_err = $password_err = "";
  
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST"){
+
+
+
+
+
+    if(isset($_POST['recaptcha_response'])) {
+
+        // Build POST request:
+        $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
+        $recaptcha_secret = getenv('captcha_key');
+        $recaptcha_response = $_POST['recaptcha_response'];
+    
+        // Make and decode POST request:
+        $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
+        $recaptcha = json_decode($recaptcha);
+        echo $recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response;
+        echo "error 2";
+    
+        // Take action based on the score returned:
+        if ($recaptcha->score >= 0.5) {
+            // Verified 
+            //continue
+            //pass
+            echo "Error 3";
+        } else {
+            // Not verified - show form error
+            $_SESSION['captcha_req'] = true;
+            echo "success verification no bot";
+            header("https://panicstudy.com/captcha");
+            exit();
+        }
+        echo "Error 4";
+    } else {
+        echo "success verification no bot";
+        $_SESSION['captcha_err']=true;
+        header("https://panicstudy.com");
+        exit();
+    }
+
+    
+
  
     $return_url = trim($_POST["final_url"]);
 
