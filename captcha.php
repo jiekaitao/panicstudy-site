@@ -284,23 +284,6 @@ if($_SESSION['captcha_req']==true) {
           <b sytle='color: white;'>cancel&nbsp;login?</b>
         </a>
       </span>
-	  <svg class="crack" viewBox="0 0 200 600">
-    <polyline points="118.302698 8 59.5369448 66.7657528 186.487016 193.715824 14 366.202839 153.491505 505.694344 68.1413353 591.044514"></polyline>
-  </svg>
-
-
-<form method="post" action="./php/captcha.php">
-
-<?php if(!empty($statusMsg)){ ?>
-	<p class="status-msg <?php echo $status; ?>"><?php echo $statusMsg; ?></p>
-<?php } ?>
-
-<!-- Google reCAPTCHA box -->
-<div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca" required></div>
-<br>
-<input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
-
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </form>
     </div>
 </div>
@@ -320,6 +303,26 @@ if($_SESSION['captcha_req']==true) {
 
 
 <footer>
+
+
+ 
+  <svg class="crack" viewBox="0 0 200 600">
+    <polyline points="118.302698 8 59.5369448 66.7657528 186.487016 193.715824 14 366.202839 153.491505 505.694344 68.1413353 591.044514"></polyline>
+  </svg>
+
+
+<form method="post" action="./php/captcha.php">
+
+<?php if(!empty($statusMsg)){ ?>
+	<p class="status-msg <?php echo $status; ?>"><?php echo $statusMsg; ?></p>
+<?php } ?>
+
+<!-- Google reCAPTCHA box -->
+<div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca" required></div>
+<br>
+<input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
 
 
