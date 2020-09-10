@@ -9,6 +9,54 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
    exit();
 }
 
+
+
+
+
+
+if (isset($_POST['g-recaptcha-response'])) {
+    $captcha = $_POST['g-recaptcha-response'];
+  } else {
+    $captcha = false;
+  }
+  
+  if (!$captcha) {
+    //Do something with error
+    $_SESSION['captcha_err']=true;
+    header("https://panicstudy.com");
+  
+  } else {
+    $secret   = getenv('captcha_key');
+    $response = file_get_contents(
+        "https://www.google.com/recaptcha/api/siteverify?secret=" . $secret . "&response=" . $captcha . "&remoteip=" . $_SERVER['REMOTE_ADDR']
+    );
+    // use json_decode to extract json response
+    $response = json_decode($response);
+  
+    if ($response->success === false) {
+        //Do something with error
+        $_SESSION['captcha_err']=true;
+        header("https://panicstudy.com");
+  
+    }
+  }
+  
+  //... The Captcha is valid you can continue with the rest of your code
+  //... Add code to filter access using $response . score
+  if ($response->success==true && $response->score <= 0.5) {
+    //Do something to denied access
+    $_SESSION['captcha_req'] = true;
+    header("https://panicstudy.com/captcha");
+  }
+
+
+
+
+
+
+
+  
+
 require './vendor/autoload.php';
 
 use EmailChecker\EmailChecker;
