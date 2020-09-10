@@ -247,11 +247,38 @@
       <span>please&nbsp;solve&nbsp;the&nbsp;robot&nbsp;challenge</span>
       <span>
         <a href='https://panicstudy.com'>
-          <b>return&nbsp;home?</b>
+          <b sytle='color: white;'>cancel&nbsp;login?</b>
         </a>
       </span>
     </div>
-  </div>
+</div>
+  <br>
+  <br>
+  <br>
+
+<form method="post" action="./php/captcha.php">
+
+<?php if(!empty($statusMsg)){ ?>
+	<p class="status-msg <?php echo $status; ?>"><?php echo $statusMsg; ?></p>
+<?php } ?>
+
+<!-- Google reCAPTCHA box -->
+<div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca" required></div>
+<br>
+<br>
+<br>
+<input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
+
+</form>
+
+
+
 </main>
+
+
+
+<footer>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</footer>
 
 </html>
