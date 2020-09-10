@@ -18,6 +18,19 @@ $final_url = "https://panicstudy.com/" . $url;
 <!DOCTYPE html>
 <html>
 <head>
+
+    <script src="https://www.google.com/recaptcha/api.js?render=6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd"></script>
+    <script>
+        grecaptcha.ready(function () {
+            grecaptcha.execute('6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd', { action: 'contact' }).then(function (token) {
+                var recaptchaResponse = document.getElementById('recaptchaResponse');
+                recaptchaResponse.value = token;
+            });
+        });
+    </script>
+</head>
+
+
 <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="ftco-32x32.png">
@@ -468,18 +481,13 @@ footer a {
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your email for registration</span>
-
-
-
-      <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response">
-      <input type="hidden" name="action" value="validate_captcha">
-
-
-      
       <input type="text" placeholder="Name" name="name" />
 			<input type="email" placeholder="Email" name="email" />
 			<input type="password" id="password" placeholder="Password" name="password" />
       <button>Sign Up</button>
+
+      <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
+
 		</form>
 	</div>
 	<div class="form-container sign-in-container">
@@ -491,20 +499,14 @@ footer a {
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your account</span>
-
-
-
-      <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response">
-      <input type="hidden" name="action" value="validate_captcha">
-
-
-
 			<input type="text" id="password" placeholder="Email/Username/ID" name="username"/>
 			<input type="password" id="password" placeholder="Password" name="password" />
       <a href="https://panicstudy.com/reset-password">Forgot your password?</a>
       <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php echo htmlspecialchars($final_url); ?>" />
       <button style='position: relative; margin-top: -38.5px;'>Sign In</button>
       
+      <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
+
 		</form>
 	</div>
 	<div class="overlay-container">
