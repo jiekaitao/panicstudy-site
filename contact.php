@@ -161,11 +161,12 @@ mysqli_stmt_close($stmt);
 
               <div class="row form-group">
                 <div class="col-md-12">
-
+<br>
+<br>
                       <!-- Google reCAPTCHA box -->
                       <div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca"></div>
-
-
+<br>
+<br>
                   <input type="submit" name="submit" value="Send Message" class="btn btn-primary btn-md text-white">
                 </div>
               </div>
@@ -241,4 +242,14 @@ mysqli_stmt_close($stmt);
 <br>
 <br>
 </body>
+<footer>
+<script>
+$("form").submit(function(event) {
+var recaptcha = $("#g-recaptcha-response").val();
+if (recaptcha === "") {
+   event.preventDefault();
+   alert("Please check the recaptcha box.");
+}
+});
+</script>
 <?php include('footer.php'); ?>
