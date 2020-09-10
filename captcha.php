@@ -1,3 +1,24 @@
+<?php
+
+
+if($_SESSION['captcha_req']==true) {
+//pass
+} else {
+
+	header('Location: https://panincstudy.com');
+	exit();
+
+}
+
+
+
+
+
+
+?>
+
+
+
 <!DOCTYPE html>
 <html>
 
