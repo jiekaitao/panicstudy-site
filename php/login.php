@@ -63,13 +63,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         }
         echo "Error 4";
     } else {
-        echo "success verification no bot";
+        echo "verficiation failed, is a bot";
         $_SESSION['captcha_err']=true;
         header("https://panicstudy.com");
         exit();
     }
 
-    
+
 
  
     $return_url = trim($_POST["final_url"]);
