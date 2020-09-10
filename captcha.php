@@ -282,7 +282,14 @@ if($_SESSION['captcha_req']==true) {
   <br>
   <br>
 
-<div style='position: relative; margin-top: 150px; margin-right: -500px;'>
+</main>
+
+
+
+<footer>
+
+
+
 <form method="post" action="./php/captcha.php">
 
 <?php if(!empty($statusMsg)){ ?>
@@ -293,13 +300,7 @@ if($_SESSION['captcha_req']==true) {
 <div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca" required></div>
 <br>
 <input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
-</div>
 
-</main>
-
-
-
-<footer>
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </footer>
 
