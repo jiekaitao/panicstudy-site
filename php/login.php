@@ -26,6 +26,7 @@ if(isset($_POST['recaptcha_response'])) {
         // Verified 
         //continue
         //pass
+        echo "success verification no bot";
     } else {
         // Not verified - show form error
         $_SESSION['captcha_req'] = true;
