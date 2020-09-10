@@ -268,13 +268,19 @@ if($_SESSION['captcha_req']==true) {
           <b sytle='color: white;'>cancel&nbsp;login?</b>
         </a>
       </span>
-
-
+</form>
+    </div>
+</div>
 
 <br>
   <br>
   <br>
-
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
 
 <form method="post" action="./php/captcha.php">
 
@@ -288,15 +294,6 @@ if($_SESSION['captcha_req']==true) {
 <br>
 <br>
 <input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
-
-</form>
-
-
-
-
-    </div>
-</div>
-
 
 
 </main>
