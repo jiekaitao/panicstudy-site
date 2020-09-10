@@ -2,18 +2,13 @@
 
 
 if($_SESSION['captcha_req']==true) {
-//pass
+
 } else {
 
-	header('Location: https://panincstudy.com');
+	header('Location: https://panicstudy.com');
 	exit();
 
 }
-
-
-
-
-
 
 ?>
 
@@ -271,12 +266,14 @@ if($_SESSION['captcha_req']==true) {
           <b sytle='color: white;'>cancel&nbsp;login?</b>
         </a>
       </span>
-    </div>
-</div>
-  <br>
+
+
+
+<br>
   <br>
   <br>
 
+  
 <form method="post" action="./php/captcha.php">
 
 <?php if(!empty($statusMsg)){ ?>
@@ -291,6 +288,12 @@ if($_SESSION['captcha_req']==true) {
 <input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
 
 </form>
+
+
+
+
+    </div>
+</div>
 
 
 
