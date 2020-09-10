@@ -241,6 +241,22 @@ if($_SESSION['captcha_req']==true) {
 		 opacity: 1;
 	}
 }
+
+
+
+
+
+#page-container {
+  position: relative;
+  min-height: 100vh;
+}
+
+#footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 2.5rem;            /* Footer height */
+}
  
  </style>
 
@@ -302,6 +318,10 @@ if($_SESSION['captcha_req']==true) {
 <input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
 
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+
+
+
 </footer>
 
 </html>
