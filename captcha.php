@@ -263,8 +263,8 @@ if($_SESSION['captcha_req']==true) {
 <main>
   <div>
     <div>
-      <span>beep&nbsp;boop&nbsp;bop!</span>
-      <span>are&nbsp;you&nbsp;robot?</span>
+      <span>404&nbsp;error</span>
+      <span>page&nbsp;not&nbsp;found</span>
     </div>
     <svg viewBox="0 0 200 600">
       <polygon points="118.302698 8 59.5369448 66.7657528 186.487016 193.715824 14 366.202839 153.491505 505.694344 68.1413353 591.044514 200 591.044514 200 8"></polygon>
@@ -278,31 +278,32 @@ if($_SESSION['captcha_req']==true) {
       <polygon points="118.302698 8 59.5369448 66.7657528 186.487016 193.715824 14 366.202839 153.491505 505.694344 68.1413353 591.044514 0 591.044514 0 8"></polygon>
     </svg>
     <div>
-      <span>please&nbsp;solve&nbsp;the&nbsp;robot&nbsp;challenge</span>
+      <span>sorry&nbsp;about&nbsp;that!</span>
       <span>
-        <a href='https://panicstudy.com'>
-          <b sytle='color: white;'>cancel&nbsp;login?</b>
+        <a>
+          <b>return&nbsp;home?</b>
         </a>
       </span>
-</form>
     </div>
-</div>
-
-<br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-
+  </div>
 </main>
 
 
 
+
 <footer> 
+<form method="post" action="./php/captcha.php">
+
+<?php if(!empty($statusMsg)){ ?>
+	<p class="status-msg <?php echo $status; ?>"><?php echo $statusMsg; ?></p>
+<?php } ?>
+
+<!-- Google reCAPTCHA box -->
+<div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca" required></div>
+<br>
+<input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
 
 
