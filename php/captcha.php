@@ -7,7 +7,7 @@ if (isset($_POST['g-recaptcha-response'])) {
 }
 
 if (!$captcha) {
-    //Do something with error
+    die("error! please contact support if this keeps happening.");
 } else {
     $secret   = getenv('captcha_key');
     $response = file_get_contents(
@@ -18,13 +18,20 @@ if (!$captcha) {
 
     if ($response->success === false) {
         //Do something with error
+        die("error! please contact support if this keeps happening.");
     }
 }
 
 //... The Captcha is valid you can continue with the rest of your code
 //... Add code to filter access using $response . score
+die("successful validation");
+
+
+
+
 if ($response->success==true && $response->score <= 0.5) {
     //Do something to denied access
+    die("access denied (did you solve the robot challenge?");
 }
 
 ?>
