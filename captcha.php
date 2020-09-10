@@ -278,10 +278,10 @@ if($_SESSION['captcha_req']==true) {
       <polygon points="118.302698 8 59.5369448 66.7657528 186.487016 193.715824 14 366.202839 153.491505 505.694344 68.1413353 591.044514 0 591.044514 0 8"></polygon>
     </svg>
     <div>
-      <span>please&nbsp;solve&nbsp;the&nbsp;robot&nbsp;challenge</span>
+      <span>solve&nbsp;the&nbsp;robot&nbsp;challenge&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
       <span>
         <a>
-          <b>cancel&nbsp;login?</b>
+          <b>cancel&nbsp;action?</b>
         </a>
       </span>
     </div>
