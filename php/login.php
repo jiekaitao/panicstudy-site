@@ -21,20 +21,24 @@ if(isset($_POST['recaptcha_response'])) {
     $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
     $recaptcha = json_decode($recaptcha);
 
+    echo "error 2";
+
     // Take action based on the score returned:
     if ($recaptcha->score >= 0.5) {
         // Verified 
         //continue
         //pass
-        echo "success verification no bot";
+        echo "Error 3";
     } else {
         // Not verified - show form error
         $_SESSION['captcha_req'] = true;
+        echo "success verification no bot";
         header("https://panicstudy.com/captcha");
         exit();
     }
-
+    echo "Error 4";
 } else {
+    echo "success verification no bot";
     $_SESSION['captcha_err']=true;
     header("https://panicstudy.com");
     exit();
