@@ -164,12 +164,9 @@ mysqli_stmt_close($stmt);
 
                       <!-- Google reCAPTCHA box -->
                       <div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca"></div>
-                      
-                      <!-- Submit button -->
-                      <input type="submit" name="submit" value="SUBMIT">
 
 
-                  <input type="submit" value="Send Message" class="btn btn-primary btn-md text-white">
+                  <input type="submit" name="submit" value="Send Message" class="btn btn-primary btn-md text-white">
                 </div>
               </div>
 
