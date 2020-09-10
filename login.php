@@ -10,6 +10,10 @@ $url = $_GET['location'];
 
 $final_url = "https://panicstudy.com/" . $url;
 
+
+
+
+
 if (isset($_POST['g-recaptcha-response'])) {
   $captcha = $_POST['g-recaptcha-response'];
 } else {
@@ -22,8 +26,7 @@ if (!$captcha) {
   header("https://panicstudy.com");
 
 } else {
-  //$secret   = getenv('captcha_key');
-  $secret = "6Lc6NMoZAAAAAA4btvDUPo0o3D6QRFp-x_ax_FGr";
+  $secret   = getenv('captcha_key');
   $response = file_get_contents(
       "https://www.google.com/recaptcha/api/siteverify?secret=" . $secret . "&response=" . $captcha . "&remoteip=" . $_SERVER['REMOTE_ADDR']
   );

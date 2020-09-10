@@ -118,6 +118,13 @@ mysqli_stmt_close($stmt);
           <div class="col-lg-6 mb-5 mb-lg-0">
             <form method="post" action="./php/contact.php">
 
+
+            <?php if(!empty($statusMsg)){ ?>
+              <p class="status-msg <?php echo $status; ?>"><?php echo $statusMsg; ?></p>
+            <?php } ?>
+
+
+
               <div class="row form-group">
                 <div class="col-md-6 mb-3 mb-md-0">
                   <label class="text-black" for="null">Type</label>
@@ -154,6 +161,14 @@ mysqli_stmt_close($stmt);
 
               <div class="row form-group">
                 <div class="col-md-12">
+
+                      <!-- Google reCAPTCHA box -->
+                      <div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca"></div>
+                      
+                      <!-- Submit button -->
+                      <input type="submit" name="submit" value="SUBMIT">
+
+
                   <input type="submit" value="Send Message" class="btn btn-primary btn-md text-white">
                 </div>
               </div>
