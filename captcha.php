@@ -1,6 +1,7 @@
 <?php
 
 
+/*
 if($_SESSION['captcha_req']==true) {
 
 } else {
@@ -9,6 +10,7 @@ if($_SESSION['captcha_req']==true) {
 	exit();
 
 }
+*/
 
 ?>
 
@@ -273,7 +275,7 @@ if($_SESSION['captcha_req']==true) {
   <br>
   <br>
 
-  
+
 <form method="post" action="./php/captcha.php">
 
 <?php if(!empty($statusMsg)){ ?>
