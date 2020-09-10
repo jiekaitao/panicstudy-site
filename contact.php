@@ -45,7 +45,10 @@ include_once("config.php");
       $last_ticket = $last_ticket_temp;
       }
   }
-  echo "Last ticket timestamp: " . $last_ticket;
+
+  //Ticket timestamp works
+
+  //echo "Last ticket timestamp: " . $last_ticket;
 
   // Close statement
 mysqli_stmt_close($stmt);
@@ -155,7 +158,7 @@ mysqli_stmt_close($stmt);
               <div class="row form-group">
                 <div class="col-md-12">
                   <label class="text-black" for="message">Message</label> 
-                  <textarea name="message" id="message" cols="30" rows="7" class="form-control" placeholder="Write your notes or questions here..."></textarea>
+                  <textarea name="message" id="message" cols="30" rows="7" class="form-control" placeholder="Write your notes or questions here..." required></textarea>
                 </div>
               </div>
 
@@ -164,10 +167,10 @@ mysqli_stmt_close($stmt);
 <br>
 <br>
                       <!-- Google reCAPTCHA box -->
-                      <div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca"></div>
+                      <div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca" required></div>
 <br>
 <br>
-                  <input type="submit" name="submit" value="Send Message" class="btn btn-primary btn-md text-white" disabled>
+                  <input type="submit" name="submit" value="Send Message" class="btn btn-primary btn-md text-white">
                 </div>
               </div>
 
@@ -243,15 +246,4 @@ mysqli_stmt_close($stmt);
 <br>
 </body>
 <footer>
-<script>
-$("form").submit(function(event) {
-var recaptcha = $("#g-recaptcha-response").val();
-if (recaptcha === "") {
-   event.preventDefault();
-   alert("Please check the recaptcha box.");
-} else {
-  $(':input[type="submit"]').prop('disabled', false);
-}
-});
-</script>
 <?php include('footer.php'); ?>
