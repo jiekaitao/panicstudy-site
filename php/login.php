@@ -10,6 +10,28 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
 }
 
 
+
+
+
+
+if(isset($_POST['recaptcha_response'])) {
+
+
+    echo "error 2";
+
+
+} else {
+    echo "success verification no bot";
+
+    header("https://panicstudy.com");
+    exit();
+}
+
+
+/*
+
+
+
 if(isset($_POST['recaptcha_response'])) {
 
     // Build POST request:
@@ -44,6 +66,7 @@ if(isset($_POST['recaptcha_response'])) {
     exit();
 }
 
+*/
   
 
 require './vendor/autoload.php';
