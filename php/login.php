@@ -11,12 +11,6 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
 
 
 
-
-
-
-
-  
-
 require './vendor/autoload.php';
 
 use EmailChecker\EmailChecker;
