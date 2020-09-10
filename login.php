@@ -546,7 +546,7 @@ signInButton.addEventListener('click', () => {
 
 
 <footer>
-
+<div style='position: relative; margin-bottom: 75px;'>
 <script src="https://www.google.com/recaptcha/api.js?render=6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd"></script>
 <script>
     grecaptcha.ready(function() {
@@ -559,6 +559,7 @@ signInButton.addEventListener('click', () => {
         });
     });
 </script>
+</div>
 
 <script src="https://code.jquery.com/jquery-3.5.1.js" integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc=" crossorigin="anonymous"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js" integrity="sha384-6khuMg9gaYr5AxOqhkVIODVIvm9ynTT5J4V1cfthmT+emCG6yVmEZsRHdxlotUnm" crossorigin="anonymous"></script>
