@@ -167,7 +167,7 @@ mysqli_stmt_close($stmt);
                       <div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca"></div>
 <br>
 <br>
-                  <input type="submit" name="submit" value="Send Message" class="btn btn-primary btn-md text-white">
+                  <input type="submit" name="submit" value="Send Message" class="btn btn-primary btn-md text-white" disabled>
                 </div>
               </div>
 
@@ -249,6 +249,8 @@ var recaptcha = $("#g-recaptcha-response").val();
 if (recaptcha === "") {
    event.preventDefault();
    alert("Please check the recaptcha box.");
+} else {
+  $(':input[type="submit"]').prop('disabled', false);
 }
 });
 </script>
