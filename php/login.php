@@ -47,7 +47,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             // Verified 
             //continue
             //pass
-            echo "Error 3";
+            die("Success, not a bot");
         } else {
             // Not verified - show form error
             $_SESSION['captcha_req'] = true;
