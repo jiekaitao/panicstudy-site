@@ -24,10 +24,10 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
             if($responseData->success){ 
 
             } else {
-                exit("Bot verification failed, please try again. (Error 1)");
+                die("Bot verification failed, please try again. (Error 1)");
             }
         } else {
-            exit("Bot verification failed, please try again. (Error 2)");
+            die("Bot verification failed, please try again. (Error 2)");
         }
 
 require './vendor/autoload.php';
