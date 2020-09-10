@@ -58,14 +58,14 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             // Not verified - show form error
             $_SESSION['captcha_req'] = true;
             echo "success verification no bot";
-            header("https://panicstudy.com/captcha");
+            header("Location: https://panicstudy.com/captcha");
             exit();
         }
         echo "Error 4";
     } else {
         echo "verficiation failed, is a bot";
         $_SESSION['captcha_err']=true;
-        header("https://panicstudy.com");
+        header("Location: https://panicstudy.com");
         exit();
     }
 
