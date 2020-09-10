@@ -301,6 +301,7 @@ if($_SESSION['captcha_req']==true) {
 <br>
 <input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
 </form>
+<br>
 <button onclick="window.location.href='https://panicstudy.com/captcha-help'" class="learn-more">Learn More</button>
 
 <footer> 
