@@ -13,6 +13,8 @@ $_SESSION['password'] = $_POST["password"];
 $_SESSION['username'] = $_POST['username'];
 $_SESSION['return-url'] = $_POST['return-url'];
 
+die($_SESSION['username']);
+
 require './vendor/autoload.php';
 
 use EmailChecker\EmailChecker;
