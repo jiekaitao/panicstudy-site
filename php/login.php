@@ -56,7 +56,7 @@ if($_SESSION['captcha-verified']!=true) {
         header("Location: https://panicstudy.com/login");
         exit();
     }
-}
+
 
     if(isset($_POST['recaptcha_response'])) {
 
@@ -92,7 +92,7 @@ if($_SESSION['captcha-verified']!=true) {
         header("Location: https://panicstudy.com");
         exit();
     }
- 
+}
     $return_url = trim($_SESSION['return-url']);
 
     // Check if username is empty
