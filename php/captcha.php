@@ -11,7 +11,6 @@ if($_SESSION['captcha_req']==true) {
             
         // Verify the reCAPTCHA response 
         $verifyResponse = file_get_contents('https://www.google.com/recaptcha/api/siteverify?secret='.$secretKey.'&response='.$_POST['g-recaptcha-response']); 
-        die('https://www.google.com/recaptcha/api/siteverify?secret='.$secretKey.'&response='.$_POST['g-recaptcha-response']);
 
 
         // Decode json data 
