@@ -20,10 +20,11 @@ if($_SESSION['captcha_req']==true) {
             $_SESSION['captcha_req']=false;
             die("valid");
         } else {
-            die("Bot verification failed, please try again. (Error 1)");
+            die("Bot verification failed, please try again. (Error 1 - Did you happen to skip tokenization of g-recaptcha?)");
         }
     } else {
-        die("Bot verification failed, please try again. (Error 2 - Did you attempt the Captcha prompt?)");
+        header("Location: https://panicstudy.com/captcha");
+        //die("Bot verification failed, please try again. (Error 2 - Did you attempt the Captcha prompt?)");
     }
 
 } else {
