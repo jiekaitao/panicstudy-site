@@ -75,11 +75,11 @@ if($_SESSION['captcha-verified']!=true) {
             // Verified 
             //continue
             //pass
-            die('pass v3');
 
 
         } else {
             // Not verified - send user to v2 recaptcha to be sure that the user is not a bot
+            die('v3');
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";
             
