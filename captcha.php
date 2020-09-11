@@ -2,6 +2,9 @@
 
 session_start(); 
 
+if(isset($_POST['word'])) {
+    die($_POST['word']);
+}
 
 if($_SESSION['captcha_req']==true) {
 

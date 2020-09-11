@@ -81,6 +81,15 @@ if($_SESSION['captcha-verified']!=true) {
             // Not verified - send user to v2 recaptcha to be sure that the user is not a bot
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";
+            ?>
+
+
+            <form method="POST">
+                <input type="text" />
+                <input type="hidden" name="word" value="<?php echo 'gwergwer'; ?>" />
+            </form>
+
+<?php
             
             header("Location: https://panicstudy.com/captcha");
             exit();
