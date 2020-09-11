@@ -23,7 +23,7 @@ if($_SESSION['captcha_req']==true) {
             die("Bot verification failed, please try again. (Error 1)");
         }
     } else {
-        die("Bot verification failed, please try again. (Error 2)");
+        die("Bot verification failed, please try again. (Error 2 - Did you attempt the Captcha prompt?)");
     }
 
 } else {
