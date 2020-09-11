@@ -30,7 +30,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
     // Check if username is empty
     if(empty(trim($_SESSION['username']))){
+
+
+        echo "test";
         die(trim($_SESSION['username']));
+
+
+
         $_SESSION['username_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
