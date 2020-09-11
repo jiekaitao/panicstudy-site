@@ -5,7 +5,7 @@ session_start();
 // Check if the user is already logged in, if yes then redirect him to welcome page
 
 if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
-   header("Location: https://panicstudy.com/index.php");
+   header("Location: https://panicstudy.com/");
    exit();
 }
 
@@ -24,44 +24,6 @@ require_once "config.php";
 // Define variables and initialize with empty values
 $username = $password = "";
 $username_err = $password_err = "";
-
-
-
-if($_SESSION['captcha-verified']!=true) {
-    if(isset($_POST['recaptcha_response'])) {
-
-        // Build POST request:
-        $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
-        $recaptcha_secret = getenv('captcha_key');
-        $recaptcha_response = $_POST['recaptcha_response'];
-    
-        // Make and decode POST request:
-        $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
-        $recaptcha = json_decode($recaptcha);
-
-
-        // Take action based on the score returned:
-        if ($recaptcha->score >= getenv('captcha-filter-strength')) {
-            // Verified 
-            //continue
-            //pass
-
-
-        } else {
-            // Not verified - send user to v2 recaptcha to be sure that the user is not a bot
-            $_SESSION['captcha_req'] = true;
-            $_SESSION['captcha-req-type'] = "login";
-            
-            header("Location: https://panicstudy.com/captcha");
-            exit();
-        }
-
-    } else {
-        echo "verficiation failed, not the user's fault";
-        $_SESSION['captcha_err']=true;
-        header("Location: https://panicstudy.com");
-        exit();
-    }
 
 
 
@@ -95,7 +57,41 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     }
 }
 
+if($_SESSION['captcha-verified']!=true) {
+    if(isset($_POST['recaptcha_response'])) {
 
+        // Build POST request:
+        $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
+        $recaptcha_secret = getenv('captcha_key');
+        $recaptcha_response = $_POST['recaptcha_response'];
+    
+        // Make and decode POST request:
+        $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
+        $recaptcha = json_decode($recaptcha);
+
+
+        // Take action based on the score returned:
+        if ($recaptcha->score >= getenv('captcha-filter-strength')) {
+            // Verified 
+            //continue
+            //pass
+
+
+        } else {
+            // Not verified - send user to v2 recaptcha to be sure that the user is not a bot
+            $_SESSION['captcha_req'] = true;
+            $_SESSION['captcha-req-type'] = "login";
+            
+            header("Location: https://panicstudy.com/captcha");
+            exit();
+        }
+
+    } else {
+        echo "verficiation failed, not the user's fault; the actual verification service failed.";
+        $_SESSION['captcha_err']=true;
+        header("Location: https://panicstudy.com");
+        exit();
+    }
  
     $return_url = trim($_SESSION['return-url']);
 
