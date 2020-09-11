@@ -39,8 +39,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     //variables pass through here
 
     // Check if username is empty
-    //if(empty(trim($_SESSION['username-stored']))){
-    if(true) {
+    if(empty($_SESSION['username-stored'])){
+    //if(true) {
 
         //username does not exist
         //bug: username and password  return url is getting replaced by null somewhere
