@@ -40,14 +40,14 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         $recaptcha = json_decode($recaptcha);
         echo $recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response;
-        echo "error 2";
-    
+
+
         // Take action based on the score returned:
-        if ($recaptcha->score >= 0.5) {
+        if ($recaptcha->score >= 1.0) {
             // Verified 
             //continue
             //pass
-            die("passed score 0.5 or greater");
+            //die("passed score 1 or greater");
 
         } else {
             // Not verified - send user to v2 recaptcha
@@ -55,7 +55,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             header("Location: https://panicstudy.com/captcha");
             exit();
         }
-        echo "Error 4";
+
     } else {
         echo "verficiation failed, not the user's fault";
         $_SESSION['captcha_err']=true;
