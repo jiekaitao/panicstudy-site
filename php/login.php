@@ -43,6 +43,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         echo "";
         echo $_SESSION['test-variable'];
         echo "";
+        echo $_SESSION['username'];
+        echo "";
         die(trim($_SESSION['password']));
 
 
