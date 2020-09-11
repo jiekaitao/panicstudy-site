@@ -37,7 +37,7 @@ $username_err = $password_err = "";
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 if($_SESSION['captcha-verified']!=true) {
-    
+
     //variables pass through here
 
     // Check if username is empty
@@ -55,6 +55,7 @@ if($_SESSION['captcha-verified']!=true) {
         header("Location: https://panicstudy.com/login");
         exit();
     } else {
+        die($_SESSION['username-stored']);
         $username = trim($_SESSION['username-stored']);
     }
     
