@@ -47,6 +47,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             // Verified 
             //continue
             //pass
+            die("passed score 0.5 or greater");
 
         } else {
             // Not verified - send user to v2 recaptcha
