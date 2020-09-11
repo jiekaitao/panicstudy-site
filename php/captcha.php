@@ -1,8 +1,9 @@
 <?php
 session_start();
 
-if($_SESSION['captcha_req']==true) {
-    
+//if($_SESSION['captcha_req']==true) {
+if(1==1){
+
     // Validate reCAPTCHA box 
     if(isset($_POST['g-recaptcha-response']) && !empty($_POST['g-recaptcha-response'])){ 
         // Google reCAPTCHA API secret key 
