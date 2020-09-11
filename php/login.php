@@ -11,12 +11,8 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
 
 
 $_SESSION['password-stored'] = $_POST["password"];
-$passwordstored2 = $_SESSION['password-stored'];
-
 $_SESSION['username-stored'] = $_POST["username"];
 
-global $usernamestored2;
-$usernamestored2 = $_SESSION['username-stored'];
 
 $_SESSION['return-url'] = $_POST['return-url'];
 $_SESSION['test-variable'] = "testing testing 123";
@@ -43,11 +39,14 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     //variables pass through here
 
     // Check if username is empty
-    if(empty(trim($_SESSION['username-stored']))){
+    //if(empty(trim($_SESSION['username-stored']))){
+    if(true) {
+
         //username does not exist
         //bug: username and password  return url is getting replaced by null somewhere
         echo "test";
-        die($usernamestored2);
+        
+        die($_SESSION['username-stored']);
 
 
         $_SESSION['username_err'] = "missing";
