@@ -280,7 +280,7 @@ if($_SESSION['captcha_req']==true) {
     <div>
       <span>solve&nbsp;the&nbsp;robot&nbsp;challenge&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
       <span>
-        <a>
+        <a href='https://panicstudy.com'>
           <b>cancel&nbsp;action?</b>
         </a>
       </span>
