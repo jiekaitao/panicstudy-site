@@ -42,7 +42,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
 
         // Take action based on the score returned:
-        if ($recaptcha->score >= 1.0) {
+        if ($recaptcha->score >= getenv('captcha-filter-strength')) {
             // Verified 
             //continue
             //pass
