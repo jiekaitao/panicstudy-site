@@ -3,7 +3,7 @@
 session_start(); 
 
 
-if($_SESSION['captcha_req']==true) {
+/*if($_SESSION['captcha_req']==true) {
 
 } else {
 
@@ -11,7 +11,7 @@ if($_SESSION['captcha_req']==true) {
 	exit();
 
 }
-
+*/
 
 ?>
 
