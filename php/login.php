@@ -25,7 +25,7 @@ $username = $password = "";
 $username_err = $password_err = "";
  
 // Processing form data when form is submitted
-if($_SERVER["REQUEST_METHOD"] == "POST"){
+if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 
     // Check if username is empty
@@ -45,7 +45,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     }
 
 
-
+if($_SESSION['captcha-verified']!=true) {
     if(isset($_POST['recaptcha_response'])) {
 
         // Build POST request:
@@ -66,12 +66,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
 
         } else {
-            // Not verified - send user to v2 recaptcha
+            // Not verified - send user to v2 recaptcha to be sure that the user is not a bot
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";
-            $_SESSION['captcha-username'] = $_SESSION['username'];
-            $_SESSION['captcha-password'] = $_SESSION['password'];
-            $_SESSION['captcha-return-url'] = trim($_SESSION['return-url']);
             
             header("Location: https://panicstudy.com/captcha");
             exit();
@@ -83,7 +80,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         header("Location: https://panicstudy.com");
         exit();
     }
-
+}
 
 
  
@@ -131,8 +128,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
     // Validate credentials
     if(empty($username_err) && empty($password_err)){
-
-
+    //credentials made it through; re-establish need for captcha next login
+        $_SESSION['captcha-verified']=false;
 
         //Get data vars
                 // Prepare a select statement
