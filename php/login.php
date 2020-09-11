@@ -42,20 +42,11 @@ if($_SESSION['captcha-verified']!=true) {
 
     // Check if username is empty
     if(empty(trim($_POST['username']))){
-    //if(true) {
-
-        //username does not exist
-        //bug: username and password  return url is getting replaced by null somewhere
-        echo "test";
-        
-        die($_SESSION['username-stored']);
-
-
         $_SESSION['username_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
     } else {
-        die($_SESSION['username-stored']);
+
         $username = trim($_SESSION['username-stored']);
     }
     
@@ -84,6 +75,7 @@ if($_SESSION['captcha-verified']!=true) {
             // Verified 
             //continue
             //pass
+            die('pass v3');
 
 
         } else {
