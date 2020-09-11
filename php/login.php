@@ -34,11 +34,18 @@ $username_err = $password_err = "";
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
-
+    echo "test";
+    echo "";
+    echo $_SESSION['test-variable'];
+    echo "";
+    echo $_SESSION['username'];
+    echo "";
+    die(trim($_SESSION['password']));
+    
     // Check if username is empty
     if(empty(trim($_SESSION['username']))){
 
-
+        //bug: username and password is getting replaced by null somewhere
         echo "test";
         echo "";
         echo $_SESSION['test-variable'];
