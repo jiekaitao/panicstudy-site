@@ -44,16 +44,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         //username does not exist
         //bug: username and password  return url is getting replaced by null somewhere
         echo "test";
-        echo "";
-        echo $_SESSION['test-variable'];
-        echo "";
-        echo $_SESSION['username-stored'];
-        echo "";
-        echo $usernamestored2;
-        echo "";
-        echo $_SESSION['return-url'];
-        echo "";
-        die(trim($_SESSION['password-stored']));
+        die($usernamestored2);
 
 
         $_SESSION['username_err'] = "missing";
