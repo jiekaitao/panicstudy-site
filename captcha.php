@@ -1,10 +1,9 @@
 <?php
 
 session_start(); 
-die($_SESSION['username-stored']);
 
 if($_SESSION['captcha_req']==true) {
-
+	die($_SESSION['username-stored']);
 } else {
 
 	header('Location: https://panicstudy.com');
