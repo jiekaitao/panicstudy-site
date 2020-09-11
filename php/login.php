@@ -14,6 +14,8 @@ $_SESSION['username'] = $_POST["username"];
 $_SESSION['return-url'] = $_POST['return-url'];
 $_SESSION['test-variable'] = "testing testing 123";
 
+die(trim($_SESSION['password']));
+
 require './vendor/autoload.php';
 
 use EmailChecker\EmailChecker;
