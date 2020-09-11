@@ -1,10 +1,7 @@
 <?php
 
 session_start(); 
-
-if(isset($_POST['word'])) {
-    die($_POST['word']);
-}
+die($_SESSION['username-stored']);
 
 if($_SESSION['captcha_req']==true) {
 
