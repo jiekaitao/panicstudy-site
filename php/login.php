@@ -24,7 +24,7 @@ use EmailChecker\EmailChecker;
 require_once "config.php";
 
 // Define variables and initialize with empty values
-$username = $password = "fff";
+$username = $password = "";
 $username_err = $password_err = "";
 
 
