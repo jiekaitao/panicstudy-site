@@ -1,8 +1,8 @@
 <?php
 session_start();
 
-//if($_SESSION['captcha_req']==true) {
-if(1==1){
+if($_SESSION['captcha_req']==true) {
+
 
     // Validate reCAPTCHA box 
     if(isset($_POST['g-recaptcha-response']) && !empty($_POST['g-recaptcha-response'])){ 
@@ -17,6 +17,7 @@ if(1==1){
             
         // If reCAPTCHA response is valid 
         if($responseData->success){ 
+            $_SESSION['captcha_req']=false;
             die("valid");
         } else {
             die("Bot verification failed, please try again. (Error 1)");

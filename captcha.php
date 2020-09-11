@@ -2,7 +2,7 @@
 
 session_start(); 
 
-/*
+
 if($_SESSION['captcha_req']==true) {
 
 } else {
@@ -11,7 +11,7 @@ if($_SESSION['captcha_req']==true) {
 	exit();
 
 }
-*/
+
 
 ?>
 
@@ -286,7 +286,7 @@ if($_SESSION['captcha_req']==true) {
       <span>solve&nbsp;the&nbsp;robot&nbsp;challenge&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
       <span>
         <a href='https://panicstudy.com'>
-          <b>cancel&nbsp;action?</b>
+          <b>go&nbsp;back?&nbsp;&#8592;</b>
         </a>
       </span>
     </div>
