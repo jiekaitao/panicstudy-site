@@ -36,10 +36,12 @@ $username_err = $password_err = "";
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
+if($_SESSION['captcha-verified']!=true) {
+    
     //variables pass through here
 
     // Check if username is empty
-    if(trim($_SESSION['username-stored'])){
+    if(empty(trim($_POST['username']))){
     //if(true) {
 
         //username does not exist
@@ -57,14 +59,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     }
     
     // Check if password is empty
-    if(empty(trim($_SESSION['password-stored']))){
+    if(empty(trim($_POST['password']))){
         $_SESSION['psswd_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
     }
 }
 
-if($_SESSION['captcha-verified']!=true) {
     if(isset($_POST['recaptcha_response'])) {
 
         // Build POST request:
