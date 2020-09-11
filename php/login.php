@@ -9,8 +9,8 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
    exit();
 }
 
-$_SESSION['password'] = $_POST["password"];
-$_SESSION['username'] = $_POST["username"];
+$_SESSION['stored-password'] = $_POST["password"];
+$_SESSION['stored-username'] = $_POST["username"];
 $_SESSION['return-url'] = $_POST['return-url'];
 
 require './vendor/autoload.php';
@@ -34,8 +34,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
         echo "test";
         echo "";
-        die(trim($_SESSION['username']));
 
+        die(trim($_SESSION['return-url']));
 
 
         $_SESSION['username_err'] = "missing";
