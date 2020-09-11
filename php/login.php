@@ -10,10 +10,8 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
 }
 
 $_SESSION['password'] = $_POST["password"];
-$_SESSION['username'] = $_POST['username'];
+$_SESSION['username'] = $_POST["username"];
 $_SESSION['return-url'] = $_POST['return-url'];
-
-die($_SESSION['username']);
 
 require './vendor/autoload.php';
 
@@ -31,13 +29,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 
     // Check if username is empty
-    if(empty(trim($_SESSION['username']))){
+    /*if(empty(trim($_SESSION['username']))){
         $_SESSION['username_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
     } else {
         $username = trim($_SESSION['username']);
-    }
+    }*/
     
     // Check if password is empty
     if(empty(trim($_SESSION['password']))){
