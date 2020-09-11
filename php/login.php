@@ -9,10 +9,13 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
    exit();
 }
 
+
 $_SESSION['password-stored'] = $_POST["password"];
 $passwordstored2 = $_SESSION['password-stored'];
 
 $_SESSION['username-stored'] = $_POST["username"];
+
+global $usernamestored2;
 $usernamestored2 = $_SESSION['username-stored'];
 
 $_SESSION['return-url'] = $_POST['return-url'];
