@@ -9,8 +9,8 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
    exit();
 }
 
-$_SESSION['stored-password'] = $_POST["password"];
-$_SESSION['stored-username'] = $_POST["username"];
+$_SESSION['password'] = $_POST["password"];
+$_SESSION['username'] = $_POST["username"];
 $_SESSION['return-url'] = $_POST['return-url'];
 $_SESSION['test-variable'] = "testing testing 123";
 
@@ -72,12 +72,12 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 
     // Check if username is empty
-    if(empty(trim($_SESSION['stored-username']))){
+    if(empty(trim($_SESSION['username']))){
 
 
         echo "test";
         echo "";
-        die(trim($_SESSION['stored-password']));
+        die(trim($_SESSION['password']));
 
 
         $_SESSION['username_err'] = "missing";
