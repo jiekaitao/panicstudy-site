@@ -4,13 +4,13 @@ session_start();
  
 // Check if the user is already logged in, if yes then redirect him to welcome page
 
-if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
+if(isset($_SESSION['username-stored'])&&$_SESSION['loggedin']==true){
    header("Location: https://panicstudy.com/");
    exit();
 }
 
-$_SESSION['password'] = $_POST["password"];
-$_SESSION['username'] = $_POST["username"];
+$_SESSION['password-stored'] = $_POST["password"];
+$_SESSION['username-stored'] = $_POST["username"];
 $_SESSION['return-url'] = $_POST['return-url'];
 $_SESSION['test-variable'] = "testing testing 123";
 
@@ -37,29 +37,29 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     //variables pass through here
 
     // Check if username is empty
-    if(empty(trim($_SESSION['username']))){
+    if(empty(trim($_SESSION['username-stored']))){
 
-        //bug: username and password is getting replaced by null somewhere
+        //bug: username and password  return url is getting replaced by null somewhere
         echo "test";
         echo "";
         echo $_SESSION['test-variable'];
         echo "";
-        echo $_SESSION['username'];
+        echo $_SESSION['username-stored'];
         echo "";
         echo $_SESSION['return-url'];
         echo "";
-        die(trim($_SESSION['password']));
+        die(trim($_SESSION['password-stored']));
 
 
         $_SESSION['username_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
     } else {
-        $username = trim($_SESSION['username']);
+        $username = trim($_SESSION['username-stored']);
     }
     
     // Check if password is empty
-    if(empty(trim($_SESSION['password']))){
+    if(empty(trim($_SESSION['password-stored']))){
         $_SESSION['psswd_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
@@ -105,16 +105,16 @@ if($_SESSION['captcha-verified']!=true) {
     $return_url = trim($_SESSION['return-url']);
 
     // Check if username is empty
-    if(empty(trim($_SESSION['username']))){
+    if(empty(trim($_SESSION['username-stored']))){
         $_SESSION['username_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
     } else {
-        $username = trim($_SESSION['username']);
+        $username = trim($_SESSION['username-stored']);
     }
     
     // Check if password is empty
-    if(empty(trim($_SESSION['password']))){
+    if(empty(trim($_SESSION['password-stored']))){
         $_SESSION['psswd_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
@@ -131,7 +131,7 @@ if($_SESSION['captcha-verified']!=true) {
             $end_with_more     = getenv('SALT9');   
 
             
-            $password_sweet    = $_SESSION['password'];
+            $password_sweet    = $_SESSION['password-stored'];
             $password_sprinkle = str_replace("0", $salt_for_0, $password_sweet);
             $password_season   = str_replace("2", $salt_for_2, $password_sprinkle);
             $password_sandwich = str_replace("s", $salt_for_s, $password_season);
@@ -221,12 +221,12 @@ if($_SESSION['captcha-verified']!=true) {
                                     $_SESSION["loggedin"] = true;
                                     $_SESSION["id"] = $id;
                                     $_SESSION["email"] = $email_send;
-                                    //$_SESSION["username"] = $username;   
+                                    $_SESSION['username'] = $username;   
                                     $_SESSION["name"] = $name;   
                                     $_SESSION["lastname"] = $lastname;   
                                     $_SESSION["created_at"] = $created_at;  
                                     $_SESSION["status"] = $status;   
-                                    //$_SESSION['password'] = $password;
+                                    $_SESSION['password'] = $password;
                                     $_SESSION['domain'] = $domain;
                                     $_SESSION['unredeemed_hours'] = $unredeemed_hours;
                                     $_SESSION['total_hours'] = $total_hours;
