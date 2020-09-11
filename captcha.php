@@ -302,7 +302,7 @@ if($_SESSION['captcha_req']==true) {
 <?php } ?>
 
 <!-- Google reCAPTCHA box -->
-<div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca" required></div>
+<div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca"></div>
 <br>
 <input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
 <i style='font-size: 0.6em;' onclick="window.location.href='https://panicstudy.com/captcha-help'" class="learn-more">Learn More</i>

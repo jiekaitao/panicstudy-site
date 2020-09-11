@@ -38,6 +38,7 @@ if($_SESSION['captcha_req']==true) {
         }
     } else {
         header("Location: https://panicstudy.com/captcha");
+        exit();
         //die("Bot verification failed, please try again. (Error 2 - Did you attempt the Captcha prompt?)");
     }
 
