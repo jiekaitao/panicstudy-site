@@ -19,6 +19,10 @@ if($_SESSION['captcha_req']==true) {
 <!DOCTYPE html>
 <html>
 
+<head>
+<title>Panic Study - Captcha</title>
+<script src="https://apis.google.com/js/platform.js" async defer></script>
+
 <style>
 *, *:before, *:after {
 	 box-sizing: border-box;
@@ -259,7 +263,7 @@ if($_SESSION['captcha_req']==true) {
 }
  
  </style>
-
+</head>
 <main>
   <div>
     <div>
