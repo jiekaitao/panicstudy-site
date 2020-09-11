@@ -509,7 +509,7 @@ footer a {
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your account</span>
-			<input type="text" id="password" placeholder="Email/Username/ID" name="username"/>
+			<input type="text" id="username" placeholder="Email/Username/ID" name="username"/>
 			<input type="password" id="password" placeholder="Password" name="password" />
       <a href="https://panicstudy.com/reset-password">Forgot your password?</a>
       <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php echo htmlspecialchars($final_url); ?>" />
