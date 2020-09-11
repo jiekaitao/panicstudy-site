@@ -72,7 +72,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 
     // Check if username is empty
-    if(empty(trim($_SESSION['username']))){
+    if(empty(trim($_SESSION['stored-username']))){
 
 
         echo "test";
