@@ -18,7 +18,17 @@ $_SESSION['username-stored-2'] = $_SESSION['username-stored'];
 $_SESSION['return-url'] = $_POST['return-url'];
 $_SESSION['test-variable'] = "testing testing 123";
 
-
+echo "test";
+echo "";
+echo $_SESSION['test-variable'];
+echo "";
+echo $_SESSION['username-stored'];
+echo "";
+echo $_SESSION['username-stored-2'];
+echo "";
+echo $_SESSION['return-url'];
+echo "";
+die(trim($_SESSION['password-stored']));
 
 require './vendor/autoload.php';
 
@@ -47,6 +57,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         echo "test";
         echo "";
         echo $_SESSION['test-variable'];
+        echo "";
+        echo $_SESSION['username-stored'];
         echo "";
         echo $_SESSION['username-stored-2'];
         echo "";
