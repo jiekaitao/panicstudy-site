@@ -24,34 +24,7 @@ require_once "config.php";
 // Define variables and initialize with empty values
 $username = $password = "";
 $username_err = $password_err = "";
- 
-// Processing form data when form is submitted
-if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
-
-    // Check if username is empty
-    if(empty(trim($_SESSION['username']))){
-
-
-        echo "test";
-        echo "";
-
-        die(trim($_SESSION['test-variable']));
-
-
-        $_SESSION['username_err'] = "missing";
-        header("Location: https://panicstudy.com/login");
-        exit();
-    } else {
-        $username = trim($_SESSION['username']);
-    }
-    
-    // Check if password is empty
-    if(empty(trim($_SESSION['password']))){
-        $_SESSION['psswd_err'] = "missing";
-        header("Location: https://panicstudy.com/login");
-        exit();
-    }
 
 
 if($_SESSION['captcha-verified']!=true) {
@@ -87,6 +60,37 @@ if($_SESSION['captcha-verified']!=true) {
         echo "verficiation failed, not the user's fault";
         $_SESSION['captcha_err']=true;
         header("Location: https://panicstudy.com");
+        exit();
+    }
+
+
+
+
+
+// Processing form data when form is submitted
+if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
+
+
+    // Check if username is empty
+    if(empty(trim($_SESSION['username']))){
+
+
+        echo "test";
+        echo "";
+        die(trim($_SESSION['stored-password']));
+
+
+        $_SESSION['username_err'] = "missing";
+        header("Location: https://panicstudy.com/login");
+        exit();
+    } else {
+        $username = trim($_SESSION['username']);
+    }
+    
+    // Check if password is empty
+    if(empty(trim($_SESSION['password']))){
+        $_SESSION['psswd_err'] = "missing";
+        header("Location: https://panicstudy.com/login");
         exit();
     }
 }
