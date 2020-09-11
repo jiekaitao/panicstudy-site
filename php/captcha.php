@@ -1,37 +1,36 @@
 <?php
 
-if (isset($_POST['g-recaptcha-response'])) {
-    $captcha = $_POST['g-recaptcha-response'];
-} else {
-    $captcha = false;
-}
 
-if (!$captcha) {
-    die("error! please contact support if this keeps happening.");
-} else {
-    $secret   = getenv('captcha_key');
-    $response = file_get_contents(
-        "https://www.google.com/recaptcha/api/siteverify?secret=" . $secret . "&response=" . $captcha . "&remoteip=" . $_SERVER['REMOTE_ADDR']
-    );
-    // use json_decode to extract json response
-    $response = json_decode($response);
-
-    if ($response->success === false) {
-        //Do something with error
-        die("error! please contact support if this keeps happening.");
+if($_SESSION['captcha_req']==true) {
+    
+    // Validate reCAPTCHA box 
+    if(isset($_POST['g-recaptcha-response']) && !empty($_POST['g-recaptcha-response'])){ 
+        // Google reCAPTCHA API secret key 
+        $secretKey = getenv('captcha_key_challenge'); 
+            
+        // Verify the reCAPTCHA response 
+        $verifyResponse = file_get_contents('https://www.google.com/recaptcha/api/siteverify?secret='.$secretKey.'&response='.$_POST['g-recaptcha-response']); 
+            
+        // Decode json data 
+        $responseData = json_decode($verifyResponse); 
+            
+        // If reCAPTCHA response is valid 
+        if($responseData->success){ 
+            die("valid");
+        } else {
+            die("Bot verification failed, please try again. (Error 1)");
+        }
+    } else {
+        die("Bot verification failed, please try again. (Error 2)");
     }
+
+} else {
+
+	header('Location: https://panicstudy.com');
+	exit();
+
 }
 
-//... The Captcha is valid you can continue with the rest of your code
-//... Add code to filter access using $response . score
-die("successful validation");
 
-
-
-
-if ($response->success==true && $response->score <= 0.5) {
-    //Do something to denied access
-    die("access denied (did you solve the robot challenge?");
-}
 
 ?>
