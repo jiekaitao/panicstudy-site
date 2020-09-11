@@ -303,7 +303,6 @@ if($_SESSION['captcha_req']==true) {
 <br>
 <input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
 <i style='font-size: 0.6em;' onclick="window.location.href='https://panicstudy.com/captcha-help'" class="learn-more">Learn More</i>
-<?php die($_SESSION['username-stored']); ?>
 </form>
 
 
@@ -318,3 +317,6 @@ if($_SESSION['captcha_req']==true) {
 </footer>
 
 </html>
+<?php 
+exit();
+?>
