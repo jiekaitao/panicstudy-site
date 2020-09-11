@@ -332,7 +332,7 @@ if($_SESSION['captcha-verified']!=true) {
 
         } else {
         // destroy the session
-        session_destroy();
+        //session_destroy();
         }
 
 
