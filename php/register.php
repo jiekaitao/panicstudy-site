@@ -1,11 +1,22 @@
 <?php
 session_start();
+
 if (isset($_SESSION['username']) && !empty($_SESSION['username'])) {
     header("Location: https://panicstudy.com");
     exit();
 }
 
+if($_SESSION['captcha-verified']!=true) {
+    $_SESSION['name-stored'] = $_POST["name"];
+    $_SESSION['email-stored'] = $_POST["email"];
+    $_SESSION['password-stored'] = $_POST['password'];
+} else {
+    $name = $_SESSION['name-stored'];
+    $email = $_SESSION['email-stored'];
+    $password = $_SESSION['password-stored'];
+}
 
+    
 require './vendor/autoload.php';
 
 use EmailChecker\EmailChecker;
@@ -16,12 +27,8 @@ global $link;
 $email     = $password = $name = "";
 $email_err = $password_err = $name_err = "";
 
-$name     = $_POST['name'];
-$email    = $_POST['email'];
-$password = $_POST['password'];
-
 // Processing form data when form is submitted
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 
 
@@ -47,6 +54,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         } else {
             // Not verified - send user to v2 recaptcha
             $_SESSION['captcha_req'] = true;
+            $_SESSION['captcha-req-type'] = "register";
             header("Location: https://panicstudy.com/captcha");
             exit();
         }
@@ -292,6 +300,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     // Close connection
     mysqli_close($link);
+} else {
+    header("Location: https://panicstudy.com");
+    exit();
 }
 
 ?>

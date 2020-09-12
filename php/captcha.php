@@ -25,15 +25,20 @@ if($_SESSION['captcha_req']==true) {
             $_SESSION['captcha-verified']=true;
 
             if($_SESSION['captcha-req-type'] == "login") {
-
                 //die("captcha success going back to login");
                 header("Location: https://panicstudy.com/php/login.php");
                 exit();
 
+            }
 
-
+            if($_SESSION['captcha-req-type'] == "register") {
+                //die("captcha success going back to register");
+                header("Location: https://panicstudy.com/php/register.php");
+                exit();
 
             }
+
+
         } else {
             die("Bot verification failed, please try again. (Error 1 - Did you happen to skip tokenization of g-recaptcha?)");
         }
