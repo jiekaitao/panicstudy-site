@@ -286,8 +286,11 @@ if($_SESSION['captcha-verified']!=true) {
         
                                     // Redirect user to home
                                     $_SESSION['toast_login'] = true;
-                                    header("Location: $return_url");
-                                    //header("LocationL https://panicstudy.com");
+                                    if(isset($return_url)){
+                                        header("Location: $return_url");
+                                    } else {
+                                        header("Location: https://panicstudy.com");
+                                    }
                                     exit();
                                 } else {
                                     // Display an error message if password is not valid // Add failed login +1 to database.
