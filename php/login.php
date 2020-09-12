@@ -286,6 +286,7 @@ if($_SESSION['captcha-verified']!=true) {
         
                                     // Redirect user to home
                                     $_SESSION['toast_login'] = true;
+                                    die($return_url);
                                     if(isset($return_url)){
                                         header("Location: $return_url");
                                     } else {
