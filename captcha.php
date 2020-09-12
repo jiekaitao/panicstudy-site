@@ -294,8 +294,6 @@ if($_SESSION['captcha_req']==true) {
 
 <form method="post" action="./php/captcha.php">
 
-<?php die($_SESSION['username-stored']); ?>
-
 <?php if(!empty($statusMsg)){ ?>
 	<p class="status-msg <?php echo $status; ?>"><?php echo $statusMsg; ?></p>
 <?php } ?>
