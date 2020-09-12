@@ -284,6 +284,7 @@ if($_SESSION['captcha_req']==true) {
       <span>
         <a href='https://panicstudy.com'>
           <b>go&nbsp;back?&nbsp;&#8592;</b>
+		  <?php die($_SESSION['username-stored']); ?>
         </a>
       </span>
     </div>
