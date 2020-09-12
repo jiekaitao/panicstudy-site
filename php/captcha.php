@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-die($_SESSION['username-stored']);
 
 if($_SESSION['captcha_req']==true) {
 
@@ -27,6 +26,7 @@ if($_SESSION['captcha_req']==true) {
 
             if($_SESSION['captcha-req-type'] == "login") {
 
+                die($_SESSION['username-stored']);
                 //die("captcha success going back to login");
                 header("Location: https://panicstudy.com/php/login.php");
                 exit();
