@@ -9,10 +9,10 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
    exit();
 }
 
-
+if($_SESSION['captcha-verified']!=true) {
 $_SESSION['password-stored'] = $_POST["password"];
 $_SESSION['username-stored'] = $_POST["username"];
-
+}
 
 $_SESSION['return-url'] = $_POST['return-url'];
 $_SESSION['test-variable'] = "testing testing 123";
@@ -35,6 +35,7 @@ $username_err = $password_err = "";
 
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
+    
 
 if($_SESSION['captcha-verified']!=true) {
 
