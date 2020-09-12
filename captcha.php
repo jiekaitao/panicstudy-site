@@ -284,7 +284,6 @@ if($_SESSION['captcha_req']==true) {
       <span>
         <a href='https://panicstudy.com'>
           <b>go&nbsp;back?&nbsp;&#8592;</b>
-		  <?php die($_SESSION['username-stored']); ?>
         </a>
       </span>
     </div>
@@ -294,6 +293,8 @@ if($_SESSION['captcha_req']==true) {
 
 
 <form method="post" action="./php/captcha.php">
+
+<?php die($_SESSION['username-stored']); ?>
 
 <?php if(!empty($statusMsg)){ ?>
 	<p class="status-msg <?php echo $status; ?>"><?php echo $statusMsg; ?></p>
