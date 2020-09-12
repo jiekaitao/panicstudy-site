@@ -265,7 +265,7 @@ if($_SESSION['captcha-verified']!=true) {
                                     $param_ip = $user_ip;
                                     $param_id = $_SESSION["id"];
                                     mysqli_stmt_execute($stmt);
-        
+                                    die($return_url);
                                     // Close statement
                                     mysqli_stmt_close($stmt);
         
@@ -286,7 +286,7 @@ if($_SESSION['captcha-verified']!=true) {
         
                                     // Redirect user to home
                                     $_SESSION['toast_login'] = true;
-                                    die($return_url);
+
                                     if(isset($return_url)){
                                         header("Location: $return_url");
                                     } else {
