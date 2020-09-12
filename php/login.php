@@ -346,5 +346,7 @@ if($_SESSION['captcha-verified']!=true) {
 } else {
     header("Location: https://panicstudy.com/login");
 }
+header("Location: https://panicstudy.com");
+exit();
 ?>
  
