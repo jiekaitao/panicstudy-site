@@ -519,7 +519,7 @@ footer a {
 
 
       
-      <!--input type="hidden" name="recaptcha_response" id="recaptchaResponse" /-->
+      <input type="hidden" name="recaptcha_response" id="recaptchaResponse" />
 
 
 

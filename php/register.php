@@ -60,9 +60,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         }
 
     } else {
+        die('no captcha resposne');
         echo "verficiation failed, not the user's fault";
         $_SESSION['captcha_err']=true;
-        header("Location: https://panicstudy.com");
+        header("Location: https://panicstudy.com/login");
         exit();
     }
 
