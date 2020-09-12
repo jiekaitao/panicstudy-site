@@ -254,6 +254,7 @@ if($_SESSION['captcha-verified']!=true) {
                                         $user_ip = getUserIP();
         
                                         echo $user_ip; // Output IP address [Ex: 177.87.193.134]
+
         
                                     $timee         = new Datetime("now");
                                     $timestamp     = $timee->format('U');
@@ -265,7 +266,7 @@ if($_SESSION['captcha-verified']!=true) {
                                     $param_ip = $user_ip;
                                     $param_id = $_SESSION["id"];
                                     mysqli_stmt_execute($stmt);
-                                    die($return_url);
+
                                     // Close statement
                                     mysqli_stmt_close($stmt);
         
@@ -286,9 +287,11 @@ if($_SESSION['captcha-verified']!=true) {
         
                                     // Redirect user to home
                                     $_SESSION['toast_login'] = true;
+                                    
+                                    $returnURL = $_SESSION['return-url'];
 
-                                    if(isset($return_url)){
-                                        header("Location: $return_url");
+                                    if(isset($_SESSION['return-url'])){
+                                        header("Location: $returnURL");
                                     } else {
                                         header("Location: https://panicstudy.com");
                                     }
