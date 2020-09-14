@@ -10,10 +10,10 @@ if($_SESSION['captcha-verified']!=true) {
     $_SESSION['name-stored'] = $_POST["name"];
     $_SESSION['email-stored'] = $_POST["email"];
     $_SESSION['password-stored'] = $_POST['password'];
-
-    $name = $_SESSION['name-stored'];
-    $email = $_SESSION['email-stored'];
-    $password = $_SESSION['password-stored'];
+} else {
+    $name     = $_SESSION["name-stored"];
+    $email    = $_SESSION["email-stored"];
+    $password = $_SESSION["password-stored"];
 }
 
     
@@ -76,9 +76,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         // Include config file
         require_once "config.php";
 
-        $name     = $_POST['name'];
-        $email    = $_POST['email'];
-        $password = $_POST['password'];
+        $name     = $_SESSION["name-stored"];
+        $email    = $_SESSION["email-stored"];
+        $password = $_SESSION["password-stored"];
         // Get Username
         $mailid = $email;
         $random_id = rand(1231, 9999);
@@ -121,18 +121,18 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     
 
     //get domain
-    $getdomain = $_POST['email'];
+    $getdomain = $_SESSION["email-stored"];
     $domain    = explode('@', $getdomain)[1];
     
     $checker = new EmailChecker();
-    $checker->isValid($_POST['email']);
+    $checker->isValid($_SESSION["email-stored"]);
     if ($checker == false) {
         $_SESSION['email_err'] = "temp mail";
         header("Location: https://panicstudy.com/login");
         exit();
     }
     // Validate email
-    if (empty(trim($_POST["email"]))) {
+    if (empty(trim($_SESSION["email-stored"]))) {
         $_SESSION['email_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
@@ -144,7 +144,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
             mysqli_stmt_bind_param($stmt, "s", $param_email);
 
             // Set parameters
-            $param_email = $_POST["email"];
+            $param_email = $_SESSION["email-stored"];
             
             // Attempt to execute the prepared statement
             if (mysqli_stmt_execute($stmt)) {
@@ -168,11 +168,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         mysqli_stmt_close($stmt);
     }
     // Validate password
-    if (empty(trim($_POST["password"]))) {
+    if (empty(trim($_SESSION["password-stored"]))) {
         $_SESSION['psswd_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
-    } elseif (strlen(trim($_POST["password"])) < 6) {
+    } elseif (strlen(trim($_SESSION["password-stored"])) < 6) {
         $_SESSION['psswd_err'] = "min6";
         header("Location: https://panicstudy.com/login");
         exit();
@@ -188,7 +188,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         $salt_for_1        = getenv('SALT8');
         $end_with_more     = getenv('SALT9');   
 
-        $password_sweet    = $_POST["password"];
+        $password_sweet    = $_SESSION["password-stored"];
         $password_sprinkle = str_replace("0", $salt_for_0, $password_sweet);
         $password_season   = str_replace("2", $salt_for_2, $password_sprinkle);
         $password_sandwich = str_replace("s", $salt_for_s, $password_season);
@@ -200,12 +200,12 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     }
 
     // Validate Name
-    if (empty(trim($_POST["name"]))) {
+    if (empty(trim($_SESSION["name-stored"]))) {
         $_SESSION['name_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
     } else {
-        $name = trim($_POST["name"]);
+        $name = trim($_SESSION["name-stored"]);
     }
     
   
