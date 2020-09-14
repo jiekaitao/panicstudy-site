@@ -32,7 +32,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 
 
-    if(isset($_POST['recaptcha_response'])) {
+    if($_SESSION['captcha-verified']!=true) {
+        if(isset($_POST['recaptcha_response'])) {
 
         // Build POST request:
         $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
@@ -58,6 +59,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
             header("Location: https://panicstudy.com/captcha");
             exit();
         }
+        
 
     } else {
         die('no captcha resposne');
@@ -66,7 +68,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         header("Location: https://panicstudy.com/login");
         exit();
     }
-
+}
 
 
 
