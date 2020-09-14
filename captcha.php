@@ -140,6 +140,56 @@ if($_SESSION['captcha_req']==true) {
 	 transform: translateX(-100%);
 	 animation: translateRight 1000ms linear 1850ms forwards;
 }
+
+
+.slide-in-elliptic-top-fwd {
+	-webkit-animation: slide-in-elliptic-top-fwd 0.7s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+	        animation: slide-in-elliptic-top-fwd 0.7s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+
+/**
+ * ----------------------------------------
+ * animation slide-in-elliptic-top-fwd
+ * ----------------------------------------
+ */
+@-webkit-keyframes slide-in-elliptic-top-fwd {
+  0% {
+    -webkit-transform: translateY(-600px) rotateX(-30deg) scale(0);
+            transform: translateY(-600px) rotateX(-30deg) scale(0);
+    -webkit-transform-origin: 50% 100%;
+            transform-origin: 50% 100%;
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: translateY(0) rotateX(0) scale(1);
+            transform: translateY(0) rotateX(0) scale(1);
+    -webkit-transform-origin: 50% 1400px;
+            transform-origin: 50% 1400px;
+    opacity: 1;
+  }
+}
+@keyframes slide-in-elliptic-top-fwd {
+  0% {
+    -webkit-transform: translateY(-600px) rotateX(-30deg) scale(0);
+            transform: translateY(-600px) rotateX(-30deg) scale(0);
+    -webkit-transform-origin: 50% 100%;
+            transform-origin: 50% 100%;
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: translateY(0) rotateX(0) scale(1);
+            transform: translateY(0) rotateX(0) scale(1);
+    -webkit-transform-origin: 50% 1400px;
+            transform-origin: 50% 1400px;
+    opacity: 1;
+  }
+}
+
+
+
+
+
+
  @keyframes drawStroke {
 	 0% {
 		 stroke-dashoffset: 1649.099;
@@ -299,10 +349,12 @@ if($_SESSION['captcha_req']==true) {
 <?php } ?>
 
 <!-- Google reCAPTCHA box -->
-<div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca"></div>
-<br>
-<input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
-<i style='font-size: 0.6em;' onclick="window.location.href='https://panicstudy.com/captcha-help'" class="learn-more">Learn More</i>
+<div class='slide-in-elliptic-top-fwd'>
+	<div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca"></div>
+	<br>
+	<input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
+	<i style='font-size: 0.6em;' onclick="window.location.href='https://panicstudy.com/captcha-help'" class="learn-more">Learn More</i>
+</div>
 </form>
 
 
