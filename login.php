@@ -547,8 +547,8 @@ footer a {
 <footer style='opacity: 0.9;'>
 	<p>
     CMD Book | &copy;<script type="text/javascript">document.write(new Date().getFullYear());</script> All rights reserved 
-		- By signing up you are agreeing to the <a target="_blank" href="https://www.florin-pop.com/blog/2019/03/double-slider-sign-in-up-form/">privacy</a> 
-        and <a target="_blank" href="https://www.florin-pop.com/blog/2019/03/double-slider-sign-in-up-form/">legal</a> terms.
+		- By signing up you are agreeing to the <a target="_blank" href="https://panicstudy.com/privacy">privacy</a> 
+        and <a target="_blank" href="https://panicstudy.com/terms">legal</a> terms.
 	</p>
 </footer>
 </body>
