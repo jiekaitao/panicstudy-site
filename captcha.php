@@ -18,6 +18,10 @@ if($_SESSION['captcha_req']==true) {
 <html>
 
 <head>
+
+<meta name="referrer" content="no-referrer" />
+
+
 <title>Panic Study - Captcha</title>
 <script src="https://apis.google.com/js/platform.js" async defer></script>
 
@@ -368,8 +372,7 @@ if($_SESSION['captcha_req']==true) {
 <script>
 	setTimeout(function(){
 		alert("Error: Verification session expired (60s). Please retry action.");
-		$.get("php/logout.php");
-		return false;
+		window.location.replace("https://panicstudy.com/logout");
 		 }, 60000);
 </script>
 
