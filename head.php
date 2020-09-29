@@ -942,7 +942,7 @@ $.toast({
 
 
 <?php if($_SESSION['ver_err']=="invalid hash") { 
-$_SESSION['verified']="null";
+$_SESSION['ver_err']="null";
 ?>
 <script>
 $.toast({
