@@ -363,7 +363,9 @@ if($_SESSION['captcha_req']==true) {
 
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
-
+<script>
+	setTimeout(function(){ alert("Hello"); }, 3000);
+</script>
 
 
 </footer>
