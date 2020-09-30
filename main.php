@@ -546,6 +546,7 @@ window.onload = function() {
           <div class="col-6 col-lg-3 col-md-6 text-center">
             <img src="images/logo_airbnb.svg" alt="Image" class="img-fluid logo-8">
           </div-->
+          {placeholder; insert participating schools here?}
         </div>
       </div>
     </section>
