@@ -371,9 +371,9 @@ if($_SESSION['captcha_req']==true) {
 
 <script>
 	setTimeout(function(){
-		alert("Error: Verification session expired (60s). Please retry action.");
+		alert("Error: Verification session expired (120s). Please retry action.");
 		window.location.replace("https://panicstudy.com/php/logout");
-		 }, 60000);
+		 }, 120000);
 </script>
 
 
