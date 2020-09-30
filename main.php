@@ -521,7 +521,7 @@ window.onload = function() {
             </div>
             
           </div>
-          <div class="col-6 col-lg-3 col-md-6 text-center">
+          <!--div class="col-6 col-lg-3 col-md-6 text-center">
             <img src="images/logo_mailchimp.svg" alt="Image" class="img-fluid logo-1">
           </div>
           <div class="col-6 col-lg-3 col-md-6 text-center">
@@ -545,7 +545,7 @@ window.onload = function() {
           </div>
           <div class="col-6 col-lg-3 col-md-6 text-center">
             <img src="images/logo_airbnb.svg" alt="Image" class="img-fluid logo-8">
-          </div>
+          </div-->
         </div>
       </div>
     </section>
