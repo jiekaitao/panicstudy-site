@@ -30,8 +30,6 @@ $email_err = $password_err = $name_err = "";
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
-
-
     if($_SESSION['captcha-verified']!=true) {
         if(isset($_POST['recaptcha_response'])) {
 
@@ -50,7 +48,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
             // Verified 
             //continue
             //pass
-            //die("passed score 1 or greater");
+            die("passed score 1 or greater");
 
         } else {
             // Not verified - send user to v2 recaptcha
