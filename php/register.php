@@ -82,7 +82,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         $mailid = $email;
         $random_id = rand(1231, 9999);
         $username_naked = strstr($mailid, '@', true);
-        $username = $username_naked."#".$random_id;
+        $username = $username_naked."#".$random_id; 
         // Prepare a select statement to check if their is (SOMEHOW) someone with the same username.
         $sql = "SELECT name FROM users WHERE username = ?";
         if ($stmt = mysqli_prepare($link, $sql)) {
