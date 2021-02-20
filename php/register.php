@@ -107,7 +107,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
                     //Remove numbers from username
                     $username_naked = preg_replace('/[0-9]+/', '', $username_naked);
                     $username_naked = preg_replace("/[^A-Za-z0-9]/", '', $username_naked);
-                    $username = $strtolower($username_naked)."#".$random_id; 
+                    $username = strtolower($username_naked)."#".$random_id; 
                 }
             } else {
                 $_SESSION['reg_err'] = "php error";
