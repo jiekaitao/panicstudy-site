@@ -50,8 +50,7 @@ $.toast({
   <?php } ?>
 
 
-<?php if($_SESSION['foundemail'] == false) { 
-$_SESSION['foundemail']=null;
+<?php if($_SESSION['foundemail'] == "false") { $_SESSION['foundemail'] = "null";
 ?>
 <script>
     $.toast({
@@ -73,8 +72,7 @@ $_SESSION['foundemail']=null;
 </script>
 <?php } ?>
 
-<?php if($_SESSION['foundemail'] == true) { 
-$_SESSION['foundemail']=null;
+<?php if($_SESSION['foundemail'] == "true") { $_SESSION['foundemail'] = "null";
 ?>
 <script>
 $.toast({

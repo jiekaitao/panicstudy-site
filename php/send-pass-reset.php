@@ -99,12 +99,12 @@ $username_err = $password_err = "";
                             
 
                 
-                            $_SESSION['foundemail'] = true;
+                            $_SESSION['foundemail'] = "true";
                             header('Location: https://panicstudy.com/index.php');
                             exit();
 
                         } else{
-                            $_SESSION['foundemail'] = false;
+                            $_SESSION['foundemail'] = "false";
                             header('Location: https://panicstudy.com/reset-password.php');
                             exit();
                         }
