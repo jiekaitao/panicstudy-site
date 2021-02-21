@@ -481,7 +481,7 @@ footer a {
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your email for registration</span>
-      <input type="text" placeholder="Name" name="name" />
+      <input type="text" placeholder="First & Last Name" name="name" />
 			<input type="email" placeholder="Email" name="email" />
 			<input type="password" id="password" placeholder="Password (min 6 chars)" name="password" />
       <button>Sign Up</button>
