@@ -2,6 +2,8 @@
 // Initialize the session
 session_start();
 
+if ($_SESSION['verified_hashtime']!=true) {
+
 // Include config file
 require_once "config.php";
 
@@ -54,14 +56,22 @@ mysqli_stmt_bind_param($stmt, "s", $param_hash);
 
 if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
 
+  $_SESSION['verified_hashtime']=true;
+
   // Include config file
   require_once "config.php";
   $form = 'True';
+}
+
+//Break off, already created form
 
 
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST"){
 
+  // Include config file
+  require_once "config.php";
+  $form = 'True';
   
  
 // Define variables and initialize with empty values
