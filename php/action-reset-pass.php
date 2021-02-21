@@ -102,7 +102,7 @@ $new_password_err = $confirm_password_err = "";
     if(empty($new_password_err) && empty($confirm_password_err)){
         // Prepare an update statement
         $passresethashnew = md5(rand(0,99192));
-        $sql = "UPDATE users SET password = ?, passresethash = ?, failed_logins = 0, WHERE passresethash = ?";
+        $sql = "UPDATE users SET password = ?, passresethash = ?, failed_logins = '0', WHERE passresethash = ?";
         
         if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
