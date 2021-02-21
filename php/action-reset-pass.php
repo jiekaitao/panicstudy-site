@@ -33,6 +33,9 @@ mysqli_stmt_bind_param($stmt, "s", $param_hash);
       
       if(mysqli_stmt_num_rows($stmt) == 1){
           mysqli_stmt_bind_result($stmt, $hashtime);
+
+          $_SESSION['hashtime'] = $hashtime;
+          $_SESSION['timestamp'] = $timestamp;
           
       // Close statement
       mysqli_stmt_close($stmt);
@@ -47,7 +50,7 @@ mysqli_stmt_bind_param($stmt, "s", $param_hash);
 }
 
 
-if ($timestamp - $hashtime <= 900) {
+if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
 
   // Include config file
   require_once "config.php";
