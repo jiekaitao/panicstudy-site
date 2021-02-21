@@ -45,13 +45,14 @@ mysqli_stmt_bind_param($stmt, "s", $param_hash);
     mysqli_close($link);
 
     } else {
+      die($_SESSION['passresethash_declared']);
       die("Sorry! The password reset link you requested has either expired or been eliminated from the universe.");
     }
   }
 }
 
 
-if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 90000) {
+if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
 
   // Include config file
   require_once "config.php";
