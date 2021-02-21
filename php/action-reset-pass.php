@@ -63,9 +63,6 @@ if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
   $form = 'True';
 
 
-
-
-
 //Break off, already created form
 
 
@@ -121,11 +118,11 @@ $new_password_err = $confirm_password_err = "";
                 // Password updated successfully. Destroy the session, and redirect to index
 
                 $_SESSION['passresetstatus'] = 'true';
-                header("location: index.php");
+                header("location: https://panicstudy.com/index.php");
                 exit();
             } else {
               $_SESSION['php_error'] = 'general';
-              header("location: index.php");
+              header("location: https://panicstudy.com/index.php");
               exit();
             }
         }
