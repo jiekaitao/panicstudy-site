@@ -141,12 +141,12 @@ $new_password_err = $confirm_password_err = "";
 
                 $_SESSION['passresetstatus'] = 'true';
                 mysqli_stmt_close($stmt);
-                $sql = "UPDATE users SET failed_logins=? WHERE passresethash = ?";
+                $sql = "UPDATE users SET failed_logins=? WHERE password = ?";
                 $stmt = mysqli_prepare($link, $sql);
-                mysqli_stmt_bind_param($stmt, "is", $param_failed_logins, $param_resethash);
+                mysqli_stmt_bind_param($stmt, "is", $param_failed_logins, $param_password);
                 // Set parameters
                 $param_failed_logins = 0;
-                $param_resethash = $_SESSION['passresethash_declared'];;
+                $param_password = $password;
                 mysqli_stmt_execute($stmt);
 
                 // Close statement
