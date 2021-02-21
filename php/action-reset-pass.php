@@ -50,7 +50,7 @@ mysqli_stmt_bind_param($stmt, "s", $param_hash);
 }
 
 
-if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
+if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 90000) {
 
   // Include config file
   require_once "config.php";
