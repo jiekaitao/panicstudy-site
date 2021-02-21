@@ -466,7 +466,7 @@ footer a {
 <div class="container" id="container">
 <br>
 
-
+<!-- This is here as an attempt to throw off scraper bots. Please don't remove.-->
 <input style="display: none;" name="content_email" type="email">
 <input style="display: none;" name="content" type="text">
 <input style="display: none;" name="bots" type="text">
@@ -476,9 +476,9 @@ footer a {
 		<form id="form_id" method="post" action="./php/register.php">
 			<h1>Create Account</h1>
 			<div class="social-container">
-				<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
-				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
-				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
+				<a href="#" class="social" disabled><img src='./images/facebook.png' style='width: 16px'></img></a>
+				<a href="#" class="social" disabled><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
+				<a href="#" class="social" disabled><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your email for registration</span>
       <input type="text" placeholder="Name" name="name" />
