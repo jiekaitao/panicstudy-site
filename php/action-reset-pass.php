@@ -9,20 +9,66 @@ require_once "config.php";
 $new_password = $confirm_password = "";
 $new_password_err = $confirm_password_err = "";
 
-$passresethash = $_GET['h'];
+$passresethash_declared = $_GET['h'];
+$timee         = new Datetime("now");
+$timestamp     = $timee->format('U');
+
+// Prepare a select statement
+$sql = "SELECT hashtime FROM users WHERE passresethash = ?";
+
+if($stmt = mysqli_prepare($link, $sql)){
+
+// Bind variables to the prepared statement as parameters
+mysqli_stmt_bind_param($stmt, "s", $param_hash);
+
+
+
+  // Set parameters
+  $param_hash = $passresethash_declared;
+
+  // Attempt to execute the prepared statement
+  if(mysqli_stmt_execute($stmt)){
+      /* store result */
+      mysqli_stmt_store_result($stmt);
+      
+      if(mysqli_stmt_num_rows($stmt) == 1){
+          mysqli_stmt_bind_result($stmt, $hashtime);
+          
+      // Close statement
+      mysqli_stmt_close($stmt);
+
+    // Close connection
+    mysqli_close($link);
+
+    } else {
+      die("Sorry! The password reset link you requested has either expired or been eliminated from the universe.");
+    }
+  }
+}
+
+
+if ($timestamp - $hashtime <= 900) {
+
+  // Include config file
+  require_once "config.php";
+  $form = 'True';
+
+
+// Processing form data when form is submitted
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+
+  
  
 // Define variables and initialize with empty values
 $new_password = $confirm_password = "";
 $new_password_err = $confirm_password_err = "";
- 
-// Processing form data when form is submitted
-if($_SERVER["REQUEST_METHOD"] == "POST"){
- 
+
+
     // Validate new password
     if(empty(trim($_POST["new_password"]))){
         $new_password_err = "Please enter the new password.";     
     } elseif(strlen(trim($_POST["new_password"])) < 6){
-        $new_password_err = "Password must have atleast 6 characters.";
+        $new_password_err = "Password must have at least 6 characters.";
     } else{
         $new_password = trim($_POST["new_password"]);
     }
@@ -50,17 +96,19 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             // Set parameters
             $param_password = password_hash($new_password, PASSWORD_DEFAULT);
             $param_hash = $passresethashnew;
-            $param_hashloc = $passresethash;
+            $param_hashloc = $passresethash_declared;
             
             // Attempt to execute the prepared statement
             if(mysqli_stmt_execute($stmt)){
                 // Password updated successfully. Destroy the session, and redirect to index
 
-                $_SESSION['passresetstatus'] = 'True';
+                $_SESSION['passresetstatus'] = 'true';
                 header("location: index.php");
                 exit();
-            } else{
-                header('Location: 404.html');
+            } else {
+              $_SESSION['php_error'] = 'general';
+              header("location: index.php");
+              exit();
             }
         }
         
@@ -72,6 +120,15 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     mysqli_close($link);
 }
             
+
+
+} else {
+  // Display an error message if the seession of 15 minutres is expiritesdf 
+  $_SESSION['pwdhash-expired'] = "true";
+  header("Location: https://panicstudy.com");
+  exit();
+}
+
 
             
             
