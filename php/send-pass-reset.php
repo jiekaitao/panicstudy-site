@@ -24,6 +24,8 @@ $username_err = $password_err = "";
                         
         if($_SERVER["REQUEST_METHOD"] == "POST"){
 
+            die("posted");
+
             $verhash       = md5(rand(0, 99192));
             $passresethash = md5(rand(0, 99192));
             $timee         = new Datetime("now");
