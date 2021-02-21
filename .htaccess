@@ -18,8 +18,8 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^([^\.]+)$ $1.php [NC,L]
 ErrorDocument 404 /404.php
 
-php_flag display_startup_errors on
+#php_flag display_startup_errors on
 php_flag display_errors on
-php_flag html_errors on
-php_flag  log_errors on
+#php_flag html_errors on
+#php_flag  log_errors on
 #php_value error_log  /home/path/public_html/domain/PHP_errors.log

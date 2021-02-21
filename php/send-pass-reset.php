@@ -39,6 +39,8 @@ $username_err = $password_err = "";
                     // Bind variables to the prepared statement as parameters
                     mysqli_stmt_bind_param($stmt, "s", $param_email);
                     
+
+                    
                     // Set parameters
                     $param_email = trim($_POST["email"]);
                     $sendemail = $param_email;
