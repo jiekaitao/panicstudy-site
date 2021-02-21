@@ -476,14 +476,14 @@ footer a {
 		<form id="form_id" method="post" action="./php/register.php">
 			<h1>Create Account</h1>
 			<div class="social-container">
-				<a href="#" class="social" disabled><img src='./images/facebook.png' style='width: 16px'></img></a>
-				<a href="#" class="social" disabled><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
-				<a href="#" class="social" disabled><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
+				<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
+				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
+				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your email for registration</span>
       <input type="text" placeholder="Name" name="name" />
 			<input type="email" placeholder="Email" name="email" />
-			<input type="password" id="password" placeholder="Password" name="password" />
+			<input type="password" id="password" placeholder="Password (min 6 chars)" name="password" />
       <button>Sign Up</button>
 
 
