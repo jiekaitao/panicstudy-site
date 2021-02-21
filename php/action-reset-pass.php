@@ -99,7 +99,7 @@ $new_password_err = $confirm_password_err = "";
             // Set parameters
             $param_password = password_hash($new_password, PASSWORD_DEFAULT);
             $param_hash = $passresethashnew;
-            $param_hashloc = $passresethash_declared;
+            $param_hashloc = $_SESSION['passresethash_declared'];
             
             // Attempt to execute the prepared statement
             if(mysqli_stmt_execute($stmt)){
