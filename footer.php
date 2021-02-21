@@ -54,7 +54,7 @@ $.toast({
 <script>
     $.toast({
         heading: 'Reminder',
-        text: 'Request Submitted. More information regarding your support request can be found in your email, <?php echo htmlspecialchars($_SESSION['email']); ?>',
+        text: 'Your password was successfully reset. You may now sign in.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
