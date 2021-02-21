@@ -4,12 +4,13 @@ session_start();
 
 // Include config file
 require_once "config.php";
+
+$_SESSION['passresethash_declared'] = $_GET['h'];
  
 // Define variables and initialize with empty values
 $new_password = $confirm_password = "";
 $new_password_err = $confirm_password_err = "";
 
-$_SESSION['passresethash_declared'] = $_GET['h'];
 $timee         = new Datetime("now");
 $timestamp     = $timee->format('U');
 
