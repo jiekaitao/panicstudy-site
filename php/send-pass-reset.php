@@ -24,9 +24,6 @@ $username_err = $password_err = "";
                         
         if($_SERVER["REQUEST_METHOD"] == "POST"){
 
-            die("posted");
-
-            $verhash       = md5(rand(0, 99192));
             $passresethash = md5(rand(0, 99192));
             $timee         = new Datetime("now");
             $timestamp     = $timee->format('U');
@@ -39,6 +36,11 @@ $username_err = $password_err = "";
                 $sql = "SELECT id, username FROM users WHERE email = ?";
                 
                 if($stmt = mysqli_prepare($link, $sql)){
+
+
+            die("posted");
+
+
                     // Bind variables to the prepared statement as parameters
                     mysqli_stmt_bind_param($stmt, "s", $param_email);
                     
