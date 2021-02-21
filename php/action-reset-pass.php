@@ -4,55 +4,55 @@ session_start();
 
 if ($_SESSION['verified_hashtime']!=true) {
 
-// Include config file
-require_once "config.php";
+  // Include config file
+  require_once "config.php";
 
-$_SESSION['passresethash_declared'] = $_GET['h'];
- 
-// Define variables and initialize with empty values
-$new_password = $confirm_password = "";
-$new_password_err = $confirm_password_err = "";
+  $_SESSION['passresethash_declared'] = $_GET['h'];
+  
+  // Define variables and initialize with empty values
+  $new_password = $confirm_password = "";
+  $new_password_err = $confirm_password_err = "";
 
-$timee         = new Datetime("now");
-$timestamp     = $timee->format('U');
+  $timee         = new Datetime("now");
+  $timestamp     = $timee->format('U');
 
-// Prepare a select statement
-$sql = "SELECT hashtime FROM users WHERE passresethash = ?";
+  // Prepare a select statement
+  $sql = "SELECT hashtime FROM users WHERE passresethash = ?";
 
-if($stmt = mysqli_prepare($link, $sql)){
+  if($stmt = mysqli_prepare($link, $sql)){
 
-// Bind variables to the prepared statement as parameters
-mysqli_stmt_bind_param($stmt, "s", $param_hash);
+  // Bind variables to the prepared statement as parameters
+  mysqli_stmt_bind_param($stmt, "s", $param_hash);
 
 
 
-  // Set parameters
-  $param_hash = $_SESSION['passresethash_declared'];
+    // Set parameters
+    $param_hash = $_SESSION['passresethash_declared'];
 
-  // Attempt to execute the prepared statement
-  if(mysqli_stmt_execute($stmt)){
-      /* store result */
-      mysqli_stmt_store_result($stmt);
-      
-      if(mysqli_stmt_num_rows($stmt) == 1){
-          mysqli_stmt_bind_result($stmt, $hashtime);
+    // Attempt to execute the prepared statement
+    if(mysqli_stmt_execute($stmt)){
+        /* store result */
+        mysqli_stmt_store_result($stmt);
+        
+        if(mysqli_stmt_num_rows($stmt) == 1){
+            mysqli_stmt_bind_result($stmt, $hashtime);
 
-          $_SESSION['hashtime'] = $hashtime;
-          $_SESSION['timestamp'] = $timestamp;
-          
-      // Close statement
-      mysqli_stmt_close($stmt);
+            $_SESSION['hashtime'] = $hashtime;
+            $_SESSION['timestamp'] = $timestamp;
+            
+        // Close statement
+        mysqli_stmt_close($stmt);
 
-    // Close connection
-    mysqli_close($link);
+      // Close connection
+      mysqli_close($link);
 
-    } else {
-      die($_SESSION['passresethash_declared']);
-      die("Sorry! The password reset link you requested has either expired or been eliminated from the universe.");
+      } else {
+        die($_SESSION['passresethash_declared']);
+        die("Sorry! The password reset link you requested has either expired or been eliminated from the universe.");
+      }
     }
   }
 }
-
 
 if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
 
@@ -61,7 +61,10 @@ if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
   // Include config file
   require_once "config.php";
   $form = 'True';
-}
+
+
+
+
 
 //Break off, already created form
 
