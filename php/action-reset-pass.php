@@ -9,7 +9,7 @@ require_once "config.php";
 $new_password = $confirm_password = "";
 $new_password_err = $confirm_password_err = "";
 
-$passresethash_declared = $_GET['h'];
+$_SESSION['passresethash_declared'] = $_GET['h'];
 $timee         = new Datetime("now");
 $timestamp     = $timee->format('U');
 
@@ -24,7 +24,7 @@ mysqli_stmt_bind_param($stmt, "s", $param_hash);
 
 
   // Set parameters
-  $param_hash = $passresethash_declared;
+  $param_hash = $_SESSION['passresethash_declared'];
 
   // Attempt to execute the prepared statement
   if(mysqli_stmt_execute($stmt)){
