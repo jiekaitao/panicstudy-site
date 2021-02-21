@@ -28,7 +28,6 @@ $username_err = $password_err = "";
             $timee         = new Datetime("now");
             $timestamp     = $timee->format('U');
 
-            die("posted");
 
             // Validate email
             if(empty(trim($_POST["email"]))){
