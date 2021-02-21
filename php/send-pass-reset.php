@@ -40,7 +40,7 @@ $username_err = $password_err = "";
                     mysqli_stmt_bind_param($stmt, "s", $param_email);
                     
 
-                    
+
                     // Set parameters
                     $param_email = trim($_POST["email"]);
                     $sendemail = $param_email;
@@ -74,7 +74,7 @@ $username_err = $password_err = "";
                         mysqli_stmt_execute($stmt);
 
 
-                            require './sendgrid/vendor/autoload.php'; 
+                            require './vendor/autoload.php'; 
                             $email = new \SendGrid\Mail\Mail();
                             $email->setFrom("support@panicstudy.com", "Panic Study!");
                             $email->setSubject("Panic Study Password Reset for ".$username."");
