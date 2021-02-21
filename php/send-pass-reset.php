@@ -32,8 +32,8 @@ $username_err = $password_err = "";
 
             // Validate email
             if(empty(trim($_POST["email"]))){
-                $email_err = "Please enter an email.";
-            } else{
+                die('Please enter an email address. (Did $_POST fail?)');
+            } else {
                 // Prepare a select statement
                 $sql = "SELECT id, username FROM users WHERE email = ?";
                 
