@@ -140,12 +140,52 @@ $new_password_err = $confirm_password_err = "";
                 // Password updated successfully. Destroy the session, and redirect to index
 
                 $_SESSION['passresetstatus'] = 'true';
+                // Close statement
+                mysqli_stmt_close($stmt);
+                // Close connection
+                mysqli_close($link);
+
+                // Include config file
+                require_once "config.php";
+
+                  // Prepare a select statement
+                  $sql = "UPDATE users SET failed_logins = ? WHERE passresethash = ?";
+
+                  if($stmt = mysqli_prepare($link, $sql)){
+
+                  // Bind variables to the prepared statement as parameters
+                  mysqli_stmt_bind_param($stmt, "is", $param_int, $param_hash);
+
+
+
+                    // Set parameters
+                    $param_int = 0;
+                    $param_hash = $_SESSION['passresethash_declared'];
+
+                    // Attempt to execute the prepared statement
+                    mysqli_stmt_execute($stmt);
+                  } else {
+                    $_SESSION['php_error'] = 'general';
+                    header("location: https://panicstudy.com/index.php");
+                    exit();      
+                  }
+                  
+                // Close statement
+                mysqli_stmt_close($stmt);
+                // Close connection
+                mysqli_close($link);
                 header("location: https://panicstudy.com/index.php");
                 exit();
+
+
             } else {
+
+
               $_SESSION['php_error'] = 'general';
               header("location: https://panicstudy.com/index.php");
               exit();
+
+
             }
         }
         
