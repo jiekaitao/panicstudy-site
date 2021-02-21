@@ -46,7 +46,7 @@ include('head.php');
                         <div class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-envelope color-blue"></i></span>
                             
-                            <input id="emailInput" placeholder="email address" class="form-control" type="email" oninvalid="setCustomValidity('Please double check your email.')" onchange="try{setCustomValidity('')}catch(e){}" required="">
+                            <input id="email" name="email" placeholder="email address" class="form-control" type="email" oninvalid="setCustomValidity('Please double check your email.')" onchange="try{setCustomValidity('')}catch(e){}" required="">
                         </div>
                         </div>
                         <div class="form-group">
