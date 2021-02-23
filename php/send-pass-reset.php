@@ -52,6 +52,7 @@ $username_err = $password_err = "";
                         if(mysqli_stmt_num_rows($stmt) == 1){
                             mysqli_stmt_bind_result($stmt, $id, $username);
                             
+                            $_SESSION['untemp12'] = $username;
                             //email found send hash
                         $passresethash = md5(rand(0,99192));
 
@@ -77,7 +78,7 @@ $username_err = $password_err = "";
                             require './vendor/autoload.php'; 
                             $email = new \SendGrid\Mail\Mail();
                             $email->setFrom("support@panicstudy.com", "Panic Study!");
-                            $email->setSubject("Panic Study Password Reset for ".$username."");
+                            $email->setSubject("Panic Study Password Reset for ".$_SESSION['untemp12']."");
                             $email->addTo($sendemail, "");
                             $email->addContent(
                                 "text/html", "
