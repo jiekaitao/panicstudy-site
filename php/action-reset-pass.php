@@ -53,6 +53,7 @@ if ($_SESSION['verified_hashtime']!=true) {
   }
 }
 
+//900 seconds or 15 minutes
 if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
 
   $_SESSION['verified_hashtime']=true;
