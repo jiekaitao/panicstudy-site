@@ -377,7 +377,7 @@ $new_password_err = $confirm_password_err = "";
       /* Set a style for all buttons */
       button {
         background-color: #4CAF50;
-        color: white;
+        color: green;
         padding: 14px 20px;
         margin: 8px 0;
         border: none;
@@ -385,7 +385,8 @@ $new_password_err = $confirm_password_err = "";
         width: 100%;
       }
       button:hover {
-        opacity: 0.8;
+        opacity: 1;
+        color: lightgreen;
       }
       /* Extra styles for the cancel button */
       .cancelbtn {
