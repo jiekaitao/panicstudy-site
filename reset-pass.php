@@ -13,13 +13,7 @@ session_start();
             $username     = $password = "";
             $username_err = $password_err = "";
             
-            
-
-
-
-            
-
-        $form = True;
+            $form = True;
                             
                         
 
