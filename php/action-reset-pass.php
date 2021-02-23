@@ -8,7 +8,7 @@ if ($_SESSION['verified_hashtime']!=true) {
   require_once "config.php";
 
   $_SESSION['passresethash_declared'] = $_GET['h'];
-  
+
   // Define variables and initialize with empty values
   $new_password = $confirm_password = "";
   $new_password_err = $confirm_password_err = "";
@@ -33,13 +33,13 @@ if ($_SESSION['verified_hashtime']!=true) {
     if(mysqli_stmt_execute($stmt)){
         /* store result */
         mysqli_stmt_store_result($stmt);
-        
+
         if(mysqli_stmt_num_rows($stmt) == 1){
             mysqli_stmt_bind_result($stmt, $hashtime);
 
             $_SESSION['hashtime'] = $hashtime;
             $_SESSION['timestamp'] = $timestamp;
-            
+
         // Close statement
         mysqli_stmt_close($stmt);
 
@@ -47,7 +47,7 @@ if ($_SESSION['verified_hashtime']!=true) {
       mysqli_close($link);
 
       } else {
-        die("Sorry! The password reset link you requested has either expired or been eliminated from the universe.");
+        die("YOU DON'T EXIST!!!, You have been removed from the universe");
       }
     }
   }
@@ -71,8 +71,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
   // Include config file
   require_once "config.php";
   $form = 'True';
-  
- 
+
+
 // Define variables and initialize with empty values
 $new_password = $confirm_password = "";
 $new_password_err = $confirm_password_err = "";
@@ -80,13 +80,13 @@ $new_password_err = $confirm_password_err = "";
 
     // Validate new password
     if(empty(trim($_POST["new_password"]))){
-        $new_password_err = "Please enter the new password.";     
+        $new_password_err = "Please enter the new password.";
     } elseif(strlen(trim($_POST["new_password"])) < 6){
         $new_password_err = "Password must have at least 6 characters.";
     } else{
         $new_password = trim($_POST["new_password"]);
     }
-    
+
     // Validate confirm password
     if(empty(trim($_POST["confirm_password"]))){
         $confirm_password_err = "Please confirm the password.";
@@ -96,17 +96,17 @@ $new_password_err = $confirm_password_err = "";
             $confirm_password_err = "Password did not match.";
         }
     }
-        
+
     // Check input errors before updating the database
     if(empty($new_password_err) && empty($confirm_password_err)){
         // Prepare an update statement
         $passresethashnew = md5(rand(0,99192));
         $sql = "UPDATE users SET password = ?, passresethash = ? WHERE passresethash = ?";
-        
+
         if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
             mysqli_stmt_bind_param($stmt, "sss", $param_password, $param_hash, $param_hashloc);
-            
+
             $salt              = getenv('SALT');
             $salt2             = getenv('SALT1');
             $salt_for_0        = getenv('SALT2');
@@ -116,9 +116,9 @@ $new_password_err = $confirm_password_err = "";
             $salt_for_r        = getenv('SALT6');
             $salt_for_4        = getenv('SALT7');
             $salt_for_1        = getenv('SALT8');
-            $end_with_more     = getenv('SALT9');   
+            $end_with_more     = getenv('SALT9');
 
-            
+
             $password_sweet    = $new_password;
             $password_sprinkle = str_replace("0", $salt_for_0, $password_sweet);
             $password_season   = str_replace("2", $salt_for_2, $password_sprinkle);
@@ -133,7 +133,7 @@ $new_password_err = $confirm_password_err = "";
             $param_password = password_hash($password, PASSWORD_DEFAULT);
             $param_hash = $passresethashnew;
             $param_hashloc = $_SESSION['passresethash_declared'];
-            
+
             // Attempt to execute the prepared statement
             if(mysqli_stmt_execute($stmt)){
                 // Password updated successfully. Destroy the session, and redirect to index
@@ -166,31 +166,31 @@ $new_password_err = $confirm_password_err = "";
 
             }
         }
-        
+
         // Close statement
         mysqli_stmt_close($stmt);
     }
-    
+
     // Close connection
     mysqli_close($link);
 }
-            
+
 
 
 } else {
-  // Display an error message if the seession of 15 minutres is expiritesdf 
+  // Display an error message if the seession of 15 minutres is expiritesdf
   $_SESSION['pwdhash-expired'] = "true";
   header("Location: https://panicstudy.com");
   exit();
 }
 
 
-            
-            
-            
-            
-            
-            
+
+
+
+
+
+
 
 
 
@@ -198,7 +198,7 @@ $new_password_err = $confirm_password_err = "";
 
 
 ?>
- 
+
  <!DOCTYPE html>
 <html>
   <?php //$_SESSION["specusername"] = $_SESSION["username"];?>
@@ -740,7 +740,7 @@ $new_password_err = $confirm_password_err = "";
 <br>
         <h2>Reset Password</h2>
         <p>Please fill out this form to reset your password.</p>
-        <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post"> 
+        <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
                 <label>New Password</label>
                 <input type="password" name="new_password" class="form-control" value="<?php echo $new_password; ?>">
@@ -756,7 +756,7 @@ $new_password_err = $confirm_password_err = "";
                 <a class="btn btn-link" href="settings.php">Cancel</a>
             </div>
         </form>
-    </div>    
+    </div>
 </body>
 <?php } else { header("Location: passresetsend.php"); } ?>
 </center>
