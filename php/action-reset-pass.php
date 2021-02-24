@@ -615,6 +615,7 @@ $new_password_err = $confirm_password_err = "";
         background-color: transparent;
         width: 800px;
         height: 150px;
+        border: groove;
         perspective: 1000px;
         /* Remove this if you don't want the 3D effect */
       }
@@ -745,13 +746,17 @@ $new_password_err = $confirm_password_err = "";
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
                 <label>Enter Your New Password</label>
-                <input type="password" name="new_password" class="form-control" value="<?php echo $new_password; ?>">
+              <div>
+                <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 12px; padding: 30px;" value="<?php echo $new_password; ?>">
                 <span class="help-block"><?php echo $new_password_err; ?></span>
+              </div>
             </div>
             <div class="form-group <?php echo (!empty($confirm_password_err)) ? 'has-error' : ''; ?>">
                 <label>Please Confirm Your New Password</label>
-                <input type="password" name="confirm_password" class="form-control">
+              <div>
+                <input type="password" name="confirm_password" class="form-control" style="border: groove; border-radius: 12px; padding: 30px;">
                 <span class="help-block"><?php echo $confirm_password_err; ?></span>
+              </div>
             </div>
             <div class="form-group">
                 <input type="submit" class="btn btn-primary" value="Submit">
