@@ -735,31 +735,32 @@ $new_password_err = $confirm_password_err = "";
 <body>
     <div class="wrapper">
     <br>
+<br>
+<br>
+<br>
+<br>
+<br>
 <img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/front-page-logo.png?raw=true' style="width: 30%; height: auto;"></img>
-<br>
-<br>
-<br>
-<br>
-<br>
         <h2>Reset Password</h2>
         <p>Please fill out this form to reset your password and return to the universe</p>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
                 <label>Enter Your New Password</label>
               <div>
-                <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 8px; padding: 10px; background-color: #00FFFF" value="<?php echo $new_password; ?>">
+                <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" value="<?php echo $new_password; ?>">
                 <span class="help-block"><?php echo $new_password_err; ?></span>
               </div>
-            </div>
+            </div>x`
             <div class="form-group <?php echo (!empty($confirm_password_err)) ? 'has-error' : ''; ?>">
                 <label>Please Confirm Your New Password</label>
               <div>
-                <input type="password" name="confirm_password" class="form-control" style="border: groove; border-radius: 8px; padding: 10px;">
+                <input type="password" name="confirm_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;">
                 <span class="help-block"><?php echo $confirm_password_err; ?></span>
               </div>
             </div>
             <div class="form-group">
-                <input type="submit" class="btn btn-primary" value="Submit">
+                <!--<input type="submit" class="btn btn-primary" style="border: groove; border-radius: 8px; padding: 2px; background-color: #00FFFF" value="Submit">-->
+                <input class="btn btn-lg btn-primary btn-block" value="Submit" type="submit" style="padding: 2px">
                 <a class="btn btn-link" href="settings.php">Cancel</a>
             </div>
         </form>
