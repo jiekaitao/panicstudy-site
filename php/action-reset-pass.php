@@ -734,7 +734,7 @@ $new_password_err = $confirm_password_err = "";
 <body>
     <div class="wrapper">
     <br>
-<img src='https://rps-wrpc.github.io/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
+<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/front-page-logo.png?raw=true' style="width: 30%; height: auto;"></img>
 <br>
 <br>
 <br>
