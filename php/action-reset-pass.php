@@ -747,14 +747,14 @@ $new_password_err = $confirm_password_err = "";
             <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
                 <label>Enter Your New Password</label>
               <div>
-                <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 12px; padding: 30px;" value="<?php echo $new_password; ?>">
+                <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 8px; padding: 10px; background-color: #00FFFF" value="<?php echo $new_password; ?>">
                 <span class="help-block"><?php echo $new_password_err; ?></span>
               </div>
             </div>
             <div class="form-group <?php echo (!empty($confirm_password_err)) ? 'has-error' : ''; ?>">
                 <label>Please Confirm Your New Password</label>
               <div>
-                <input type="password" name="confirm_password" class="form-control" style="border: groove; border-radius: 12px; padding: 30px;">
+                <input type="password" name="confirm_password" class="form-control" style="border: groove; border-radius: 8px; padding: 10px;">
                 <span class="help-block"><?php echo $confirm_password_err; ?></span>
               </div>
             </div>
