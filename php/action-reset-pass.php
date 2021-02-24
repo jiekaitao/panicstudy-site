@@ -741,7 +741,7 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
         <h2>Reset Password</h2>
-        <p>Please fill out this form to reset your password.</p>
+        <p>Please fill out this form to reset your password and return to the universe</p>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
                 <label>Enter Your New Password</label>
