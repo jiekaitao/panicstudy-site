@@ -759,8 +759,7 @@ $new_password_err = $confirm_password_err = "";
               </div>
             </div>
             <div class="form-group">
-                <!--<input type="submit" class="btn btn-primary" style="border: groove; border-radius: 8px; padding: 2px; background-color: #00FFFF" value="Submit">-->
-                <input class="btn btn-lg btn-primary btn-block" value="Submit" type="submit">
+                <input type="submit" class="btn btn-primary" style="border: groove; border-radius: 8px; padding: 2px; background-color: #00FFFF" value="Submit">
                 <a class="btn btn-link" href="settings.php">Cancel</a>
             </div>
         </form>
