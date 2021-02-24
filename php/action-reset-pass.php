@@ -380,7 +380,7 @@ $new_password_err = $confirm_password_err = "";
         color: green;
         padding: 14px 20px;
         margin: 8px 0;
-        border: none;
+        border: inset;
         cursor: pointer;
         width: 100%;
       }
@@ -607,7 +607,7 @@ $new_password_err = $confirm_password_err = "";
           opacity:1;
         }
       }
-      /* The flip box container - set the width and height to whatever you want. We have added the border property to demonstrate that the flip itself goes out of the box on hover (remove perspective if you don't want the 3D effect */
+      /* The flip box container - set the width and height to whatever you want. We have added the border property to demonstrate that the flip itself goes out of the box on hover (remove perspective if you don't want the 3D effect) */
       .flip-box {
         margin: auto;
         width: 50%;
@@ -734,6 +734,7 @@ $new_password_err = $confirm_password_err = "";
 <body>
     <div class="wrapper">
     <br>
+<img src='https://rps-wrpc.github.io/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
 <br>
 <br>
 <br>

@@ -15,11 +15,11 @@ $username_err = $password_err = "";
 
 
 
-        
+
 
     $form = True;
-                        
-                        
+
+
         if($_SERVER["REQUEST_METHOD"] == "POST"){
 
             $passresethash = md5(rand(0, 99192));
@@ -33,12 +33,12 @@ $username_err = $password_err = "";
             } else {
                 // Prepare a select statement
                 $sql = "SELECT id, username FROM users WHERE email = ?";
-                
+
                 if($stmt = mysqli_prepare($link, $sql)){
 
                     // Bind variables to the prepared statement as parameters
                     mysqli_stmt_bind_param($stmt, "s", $param_email);
-                    
+
 
 
                     // Set parameters
@@ -48,10 +48,10 @@ $username_err = $password_err = "";
                     if(mysqli_stmt_execute($stmt)){
                         /* store result */
                         mysqli_stmt_store_result($stmt);
-                        
+
                         if(mysqli_stmt_num_rows($stmt) == 1){
                             mysqli_stmt_bind_result($stmt, $id, $username);
-                            
+
                             $_SESSION['untemp12'] = $username;
                             //email found send hash
                         $passresethash = md5(rand(0,99192));
@@ -59,23 +59,23 @@ $username_err = $password_err = "";
                         // Close statement
                         mysqli_stmt_close($stmt);
                         require_once "config.php";
-                        
+
                         $sql = "UPDATE users SET passresethash = ?, hashtime = ? WHERE email = ?";
-                        
+
                         $stmt = mysqli_prepare($link, $sql);
                         // Bind variables to the prepared statement as parameters
                         mysqli_stmt_bind_param($stmt, "sis", $param_hash, $param_hashtime, $param_email);
-                        
+
                         // Set parameters
                         $param_hash = $passresethash;
                         $param_hashtime = $timestamp;
                         $param_email = $sendemail;
-                        
+
                         // Attempt to execute the prepared statement
                         mysqli_stmt_execute($stmt);
 
 
-                            require './vendor/autoload.php'; 
+                            require './vendor/autoload.php';
                             $email = new \SendGrid\Mail\Mail();
                             $email->setFrom("support@panicstudy.com", "Panic Study!");
                             $email->setSubject("Panic Study Password Reset for ".$_SESSION['untemp12']."");
@@ -87,7 +87,7 @@ $username_err = $password_err = "";
 
                                 "
                                 );
-                                
+
                             $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
                             try {
                                 $response = $sendgrid->send($email);
@@ -97,9 +97,9 @@ $username_err = $password_err = "";
                             } catch (Exception $e) {
                                 echo 'Caught exception: ',  $e->getMessage(), "\n";
                             }
-                            
 
-                
+
+
                             $_SESSION['foundemail'] = "true";
                             header('Location: https://panicstudy.com/index.php');
                             exit();
@@ -110,17 +110,17 @@ $username_err = $password_err = "";
                             exit();
                         }
                     } else{
-                        echo "Oops! Something went wrong. Please try again later.";
+                        echo "Oops, you have been erased from the universe! Please try again later!";
                         exit();
                     }
                 }
-                    
+
                 // Close statement
                 mysqli_stmt_close($stmt);
             }
 // Close connection
 mysqli_close($link);
 }
-        
+
 
 ?>

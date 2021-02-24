@@ -3,12 +3,12 @@
 <html lang="en">
 
 
-<?php 
+<?php
 session_start();
 $_SESSION['page'] = "reset Password";
-include('head.php'); 
+include('head.php');
 ?>
-    
+
 
     <!-- HOME -->
     <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
@@ -36,16 +36,16 @@ include('head.php');
                 <center><h3><i class="fa fa-lock fa-4x"></i></h3></center>
                 <br>
                 <br>
-                <h2 class="text-center">Forgot Password?</h2>
+                <h2 class="text-center">Forgot Password?/Erased from the universe</h2>
                 <center><p>Please tell us the email that you used to register your account. We will send a email with a link to reset your password, which will secure and reset your account. </p></center>
 
-                    
+
                     <form class="form" method="post" action="./php/send-pass-reset.php">
                     <fieldset>
                         <div class="form-group">
                         <div class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-envelope color-blue"></i></span>
-                            
+
                             <input id="email" name="email" placeholder="email address" class="form-control" type="email" oninvalid="setCustomValidity('Please double check your email.')" onchange="try{setCustomValidity('')}catch(e){}" required="">
                         </div>
                         </div>
