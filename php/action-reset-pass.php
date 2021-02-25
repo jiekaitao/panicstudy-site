@@ -93,7 +93,7 @@ $new_password_err = $confirm_password_err = "";
     } else{
         $confirm_password = trim($_POST["confirm_password"]);
         if(empty($new_password_err) && ($new_password != $confirm_password)){
-            $confirm_password_err = "Password did not match.";
+            $confirm_password_err = "Password did not match. Erasing from universe";
         }
     }
 
