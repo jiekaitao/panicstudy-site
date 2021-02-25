@@ -766,7 +766,7 @@ $new_password_err = $confirm_password_err = "";
                 <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" value="<?php echo $new_password; ?>">
                 <span class="help-block"><?php echo $new_password_err; ?></span>
               </div>
-            </div>x`
+            </div>
             <div class="form-group <?php echo (!empty($confirm_password_err)) ? 'has-error' : ''; ?>">
                 <label>Please Confirm Your New Password</label>
               <div>
