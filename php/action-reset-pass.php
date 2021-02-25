@@ -673,7 +673,7 @@ $new_password_err = $confirm_password_err = "";
   z-index:-1;
 }
 
- .return_main:hover {
+  .return_main:hover {
    transform: scale(1.2);
    cursor: pointer;
 
@@ -769,7 +769,7 @@ $new_password_err = $confirm_password_err = "";
             </div>
             <div class="form-group">
                 <input type="submit" class="btn btn-primary" style="border: groove; border-radius: 8px; padding: 2px; background-color: #00FFFF" value="Submit">
-                <a class="btn btn-link" href="main.php">Cancel</a>
+                <a class="btn btn-link" href="settings.php">Cancel</a>
             </div>
         </form>
     </div>
