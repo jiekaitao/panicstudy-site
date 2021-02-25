@@ -673,6 +673,12 @@ $new_password_err = $confirm_password_err = "";
   z-index:-1;
 }
 
+ .return_main:hover {
+   transform: scale(1.2);
+   cursor: pointer;
+
+ }
+
 .alertf {
   border-radius: 15px;
   margin-left: 1380px;
@@ -741,7 +747,7 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
 
-<button href="main.php">
+<button href="main.php" class="return_main">
 <img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="width: 30%; height: auto;"></img>
 </button>
         <h2>Reset Password</h2>
