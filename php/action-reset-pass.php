@@ -647,7 +647,7 @@ $new_password_err = $confirm_password_err = "";
       }
       /* Style the back side */
       .flip-box-back {
-        background-color: #00BF96;
+        background-color: #ffffff;
         transform: rotateY(180deg);
       }
       .dropdownx {
@@ -740,7 +740,7 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
 <br>
-<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/front-page-logo.png?raw=true' style="width: 30%; height: auto;"></img>
+<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="width: 30%; height: auto;"></img>
         <h2>Reset Password</h2>
         <p>Please fill out this form to reset your password and return to the universe</p>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
