@@ -740,7 +740,10 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
 <br>
+
+<button href="main.php">
 <img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="width: 30%; height: auto;"></img>
+</button>
         <h2>Reset Password</h2>
         <p>Please fill out this form to reset your password and return to the universe</p>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
@@ -760,7 +763,7 @@ $new_password_err = $confirm_password_err = "";
             </div>
             <div class="form-group">
                 <input type="submit" class="btn btn-primary" style="border: groove; border-radius: 8px; padding: 2px; background-color: #00FFFF" value="Submit">
-                <a class="btn btn-link" href="settings.php">Cancel</a>
+                <a class="btn btn-link" href="main.php">Cancel</a>
             </div>
         </form>
     </div>
