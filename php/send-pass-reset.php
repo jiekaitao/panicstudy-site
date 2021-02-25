@@ -56,7 +56,7 @@ $username_err = $password_err = "";
                             //email found send hash
                         $passresethash = md5(rand(0,99192));
 
-                        // Close statement
+                        // Close statement.
                         mysqli_stmt_close($stmt);
                         require_once "config.php";
                         

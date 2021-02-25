@@ -14,7 +14,7 @@ if($_SESSION['redirected']!='yes') {
     @import url("https://fonts.googleapis.com/css?family=Bevan");
  * {
 	 padding: 0;
-	 margin: 0;
+	 margin: 0; 
 	 box-sizing: border-box;
 }
  body {
