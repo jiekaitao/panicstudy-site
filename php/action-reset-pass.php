@@ -203,6 +203,11 @@ $new_password_err = $confirm_password_err = "";
 <html>
   <?php //$_SESSION["specusername"] = $_SESSION["username"];?>
   <head>
+    <script>
+    function return_to_main(){
+      window.location.href = "main.php";
+    }
+    </script>
     <meta charset="utf-8">
     <meta name="propeller" content="0e936dc8a1f7f38682a37085c1dd8dcc">
     <script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js">
@@ -676,7 +681,6 @@ $new_password_err = $confirm_password_err = "";
   .return_main:hover {
    transform: scale(1.2);
    cursor: pointer;
-
  }
 
 .alertf {
@@ -747,7 +751,7 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
 
-<button href="main.php" class="return_main">
+<button href="main.php" class="return_main" id="return_main_but" onclick="return_to_main()">
 <img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="width: 30%; height: auto;"></img>
 </button>
         <h2>Reset Password</h2>
