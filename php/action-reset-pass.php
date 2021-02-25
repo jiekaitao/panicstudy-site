@@ -47,7 +47,7 @@ if ($_SESSION['verified_hashtime']!=true) {
       mysqli_close($link);
 
       } else {
-        die("YOU DON'T EXIST!!!, You have been removed from the universe");
+        die("Sorry your user doesn't exist");
       }
     }
   }
@@ -93,7 +93,7 @@ $new_password_err = $confirm_password_err = "";
     } else{
         $confirm_password = trim($_POST["confirm_password"]);
         if(empty($new_password_err) && ($new_password != $confirm_password)){
-            $confirm_password_err = "Password did not match. Erasing from universe";
+            $confirm_password_err = "Password did not match.";
         }
     }
 
@@ -758,7 +758,7 @@ $new_password_err = $confirm_password_err = "";
 <img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="width: 30%; height: auto;"></img>
 </button>
         <h2>Reset Password</h2>
-        <p>Please fill out this form to reset your password and return to the universe</p>
+        <p>Please fill out this form to reset your password</p>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
                 <label>Enter Your New Password</label>
