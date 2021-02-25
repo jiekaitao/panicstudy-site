@@ -2,15 +2,15 @@
 <!DOCTYPE html>
 
 
-<?php 
+<?php
 session_start();
 $_SESSION["page"] = "portal";
 include("head.php");
 
 ?>
- 
 
-<style> 
+
+<style>
     ::-webkit-scrollbar {
     display: none !important;
 }
@@ -26,25 +26,25 @@ include("head.php");
       --spacing-xxl: 64px !important;
       --width-container: 1200px !important;
     }
-    
+
     .boxxes{
       border: 0 !important;
       margin: 0 !important;
       padding: 0 !important;
       box-sizing: border-box !important;
     }
-    
+
     html{
       height: 100% !important;
       font-family: 'Montserrat', sans-serif !important;
       font-size: 14px;
     }
-    
+
     body{
       font-family: 'Montserrat', sans-serif !important;
       height: 100%;
     }
-    
+
     .hero-section{
       align-items: flex-start !important;
       background-image: linear-gradient(15deg, #0f4667 0%, #2a6973 150%) !important;
@@ -53,7 +53,7 @@ include("head.php");
       justify-content: center !important;
       padding: var(--spacing-xxl) var(--spacing-l) !important;
     }
-    
+
     .cardf-grid{
       display: grid !important;
       grid-template-columns: repeat(1, 1fr);
@@ -62,31 +62,31 @@ include("head.php");
       max-width: var(--width-container) !important;
       width: 100% !important;
     }
-    
+
     @media(min-width: 540px){
       .cardf-grid{
         grid-template-columns: repeat(2, 1fr) !important;
       }
     }
-    
+
     @media(min-width: 960px){
       .cardf-grid{
         grid-template-columns: repeat(4, 1fr) !important;
       }
     }
-    
+
     .cardf{
       list-style: none !important;
       position: relative !important;
     }
-    
+
     .cardf:before{
       content: '' !important;
       display: block !important;
       padding-bottom: 150% !important;
       width: 100% !important;
     }
-    
+
     .cardf__background{
       background-size: cover !important;
       background-position: center !important;
@@ -99,33 +99,33 @@ include("head.php");
       top: 0 !important;
       transform-origin: center !important;
       transform: scale(1) translateZ(0) !important;
-      transition: 
+      transition:
         filter 200ms linear,
         transform 200ms linear !important;
     }
-    
+
     .cardf:hover .cardf__background{
       transform: scale(1.05) translateZ(0) !important;
     }
-    
+
     .cardf-grid:hover > .cardf:not(:hover) .cardf__background{
       filter: brightness(0.5) saturate(0) contrast(1.2) blur(20px) !important;
     }
-    
+
     .cardf__content{
       left: 0 !important;
       padding: var(--spacing-l) !important;
       position: absolute !important;
       top: 0 !important;
     }
-    
+
     .cardf__category{
       color: var(--text-light) !important;
       font-size: 0.9rem !important;
       margin-bottom: var(--spacing-s) !important;
       text-transform: uppercase !important;
     }
-    
+
     .cardf__heading{
       color: var(--text-lighter) !important;
       font-size: 1.9rem !important;
@@ -149,10 +149,10 @@ include("head.php");
       grid-template-areas: ". ." ". .";
     }
     </style>
-    
-    
-    
-    
+
+
+
+
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
     <div class='boxxes'>
     <section class="hero-section">
@@ -185,21 +185,21 @@ include("head.php");
             <h3 class="cardf__heading">Student<span style='opacity: 0'>f</span>Educator Program</h3>
           </div>
         </a>
-        <?php 
+        <?php
       if ($_SESSION['loggedin']==true) {
           //check if a club exists
           $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
-          
-          // Execute the query and store the result set 
+
+          // Execute the query and store the result set
           $result = mysqli_query($link, $query);
-          
-          
-          // it return number of rows in the table. 
+
+
+          // it return number of rows in the table.
           $row_cnt = mysqli_num_rows($result);
 
           // Close statement
           mysqli_stmt_close($stmt);
-          
+
           if ($row_cnt >= 1) {
 
           $sql = "SELECT * FROM in_clubs WHERE user_id = ?";
@@ -255,7 +255,7 @@ include("head.php");
             </div>
           </a>
 
-          
+
           <?php } else {
           //User has club, but is not enrolled
           ?>
@@ -306,9 +306,9 @@ include("head.php");
 
 <?php } ?>
     </div>
-    </section>
+  </section>
   </div>
 </div>
 </div>
 <?php include('footer.php'); ?>
-</html> 
+</html>

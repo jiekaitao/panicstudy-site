@@ -8,7 +8,7 @@ if ($_SESSION['verified_hashtime']!=true) {
   require_once "config.php";
 
   $_SESSION['passresethash_declared'] = $_GET['h'];
-  
+
   // Define variables and initialize with empty values
   $new_password = $confirm_password = "";
   $new_password_err = $confirm_password_err = "";
@@ -33,13 +33,13 @@ if ($_SESSION['verified_hashtime']!=true) {
     if(mysqli_stmt_execute($stmt)){
         /* store result */
         mysqli_stmt_store_result($stmt);
-        
+
         if(mysqli_stmt_num_rows($stmt) == 1){
             mysqli_stmt_bind_result($stmt, $hashtime);
 
             $_SESSION['hashtime'] = $hashtime;
             $_SESSION['timestamp'] = $timestamp;
-            
+
         // Close statement
         mysqli_stmt_close($stmt);
 
@@ -47,7 +47,7 @@ if ($_SESSION['verified_hashtime']!=true) {
       mysqli_close($link);
 
       } else {
-        die("Sorry! The password reset link you requested has either expired or been eliminated from the universe.");
+        die("Sorry your user doesn't exist");
       }
     }
   }
@@ -72,8 +72,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
   // Include config file
   require_once "config.php";
   $form = 'True';
-  
- 
+
+
 // Define variables and initialize with empty values
 $new_password = $confirm_password = "";
 $new_password_err = $confirm_password_err = "";
@@ -81,13 +81,13 @@ $new_password_err = $confirm_password_err = "";
 
     // Validate new password
     if(empty(trim($_POST["new_password"]))){
-        $new_password_err = "Please enter the new password.";     
+        $new_password_err = "Please enter the new password.";
     } elseif(strlen(trim($_POST["new_password"])) < 6){
         $new_password_err = "Password must have at least 6 characters.";
     } else{
         $new_password = trim($_POST["new_password"]);
     }
-    
+
     // Validate confirm password
     if(empty(trim($_POST["confirm_password"]))){
         $confirm_password_err = "Please confirm the password.";
@@ -97,17 +97,17 @@ $new_password_err = $confirm_password_err = "";
             $confirm_password_err = "Password did not match.";
         }
     }
-        
+
     // Check input errors before updating the database
     if(empty($new_password_err) && empty($confirm_password_err)){
         // Prepare an update statement
         $passresethashnew = md5(rand(0,99192));
         $sql = "UPDATE users SET password = ?, passresethash = ? WHERE passresethash = ?";
-        
+
         if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
             mysqli_stmt_bind_param($stmt, "sss", $param_password, $param_hash, $param_hashloc);
-            
+
             $salt              = getenv('SALT');
             $salt2             = getenv('SALT1');
             $salt_for_0        = getenv('SALT2');
@@ -117,9 +117,9 @@ $new_password_err = $confirm_password_err = "";
             $salt_for_r        = getenv('SALT6');
             $salt_for_4        = getenv('SALT7');
             $salt_for_1        = getenv('SALT8');
-            $end_with_more     = getenv('SALT9');   
+            $end_with_more     = getenv('SALT9');
 
-            
+
             $password_sweet    = $new_password;
             $password_sprinkle = str_replace("0", $salt_for_0, $password_sweet);
             $password_season   = str_replace("2", $salt_for_2, $password_sprinkle);
@@ -134,7 +134,7 @@ $new_password_err = $confirm_password_err = "";
             $param_password = password_hash($password, PASSWORD_DEFAULT);
             $param_hash = $passresethashnew;
             $param_hashloc = $_SESSION['passresethash_declared'];
-            
+
             // Attempt to execute the prepared statement
             if(mysqli_stmt_execute($stmt)){
                 // Password updated successfully. Destroy the session, and redirect to index
@@ -167,31 +167,31 @@ $new_password_err = $confirm_password_err = "";
 
             }
         }
-        
+
         // Close statement
         mysqli_stmt_close($stmt);
     }
-    
+
     // Close connection
     mysqli_close($link);
 }
-            
+
 
 
 } else {
-  // Display an error message if the seession of 15 minutres is expiritesdf 
+  // Display an error message if the seession of 15 minutres is expiritesdf
   $_SESSION['pwdhash-expired'] = "true";
   header("Location: https://panicstudy.com");
   exit();
 }
 
 
-            
-            
-            
-            
-            
-            
+
+
+
+
+
+
 
 
 
@@ -199,7 +199,7 @@ $new_password_err = $confirm_password_err = "";
 
 
 ?>
- 
+
  <!DOCTYPE html>
 <html>
   <?php //$_SESSION["specusername"] = $_SESSION["username"];?>
@@ -378,15 +378,16 @@ $new_password_err = $confirm_password_err = "";
       /* Set a style for all buttons */
       button {
         background-color: #4CAF50;
-        color: white;
+        color: green;
         padding: 14px 20px;
         margin: 8px 0;
-        border: none;
+        border: inset;
         cursor: pointer;
         width: 100%;
       }
       button:hover {
-        opacity: 0.8;
+        opacity: 1;
+        color: lightgreen;
       }
       /* Extra styles for the cancel button */
       .cancelbtn {
@@ -607,7 +608,7 @@ $new_password_err = $confirm_password_err = "";
           opacity:1;
         }
       }
-      /* The flip box container - set the width and height to whatever you want. We have added the border property to demonstrate that the flip itself goes out of the box on hover (remove perspective if you don't want the 3D effect */
+      /* The flip box container - set the width and height to whatever you want. We have added the border property to demonstrate that the flip itself goes out of the box on hover (remove perspective if you don't want the 3D effect) */
       .flip-box {
         margin: auto;
         width: 50%;
@@ -615,6 +616,7 @@ $new_password_err = $confirm_password_err = "";
         background-color: transparent;
         width: 800px;
         height: 150px;
+        border: groove;
         perspective: 1000px;
         /* Remove this if you don't want the 3D effect */
       }
@@ -646,7 +648,7 @@ $new_password_err = $confirm_password_err = "";
       }
       /* Style the back side */
       .flip-box-back {
-        background-color: #00BF96;
+        background-color: #ffffff;
         transform: rotateY(180deg);
       }
       .dropdownx {
@@ -671,6 +673,11 @@ $new_password_err = $confirm_password_err = "";
   align-items: flex-start;
   z-index:-1;
 }
+
+  .return_main:hover {
+   transform: scale(1.2);
+   cursor: pointer;
+ }
 
 .alertf {
   border-radius: 15px;
@@ -710,6 +717,14 @@ $new_password_err = $confirm_password_err = "";
   color: black;
 }
     </style>
+
+    <script>
+    //send them back to the home page when they click on the icon
+    function return_to_main(){
+      window.location.href = "main.php";
+    }
+    </script>
+
   </head>
 
   <?php include('header.php'); ?>
@@ -739,25 +754,33 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
 <br>
+
+<button href="main.php" class="return_main" ID="return_main_but" onclick="return_to_main()">
+<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="width: 30%; height: auto;"></img>
+</button>
         <h2>Reset Password</h2>
-        <p>Please fill out this form to reset your password.</p>
-        <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post"> 
+        <p>Please fill out this form to reset your password</p>
+        <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
-                <label>New Password</label>
-                <input type="password" name="new_password" class="form-control" value="<?php echo $new_password; ?>">
+                <label>Enter Your New Password</label>
+              <div>
+                <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" value="<?php echo $new_password; ?>">
                 <span class="help-block"><?php echo $new_password_err; ?></span>
-            </div>
+              </div>
+            </div>x`
             <div class="form-group <?php echo (!empty($confirm_password_err)) ? 'has-error' : ''; ?>">
-                <label>Confirm Password</label>
-                <input type="password" name="confirm_password" class="form-control">
+                <label>Please Confirm Your New Password</label>
+              <div>
+                <input type="password" name="confirm_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;">
                 <span class="help-block"><?php echo $confirm_password_err; ?></span>
+              </div>
             </div>
             <div class="form-group">
-                <input type="submit" class="btn btn-primary" value="Submit">
+                <input type="submit" class="btn btn-primary" style="border: groove; border-radius: 8px; padding: 2px; background-color: #00FFFF" value="Submit">
                 <a class="btn btn-link" href="settings.php">Cancel</a>
             </div>
         </form>
-    </div>    
+    </div>
 </body>
 <?php } else { header("Location: passresetsend.php"); } ?>
 </center>
