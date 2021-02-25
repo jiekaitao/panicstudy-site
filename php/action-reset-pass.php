@@ -720,7 +720,7 @@ $new_password_err = $confirm_password_err = "";
     <script>
     //send them back to the home page when they click on the icon
     function return_to_main(){
-      window.location.href = "main.php";
+      window.location.href = "https://panicstudy.com/";
     }
     </script>
 
