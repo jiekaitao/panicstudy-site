@@ -783,7 +783,7 @@ $new_password_err = $confirm_password_err = "";
 <br>
 
 <button class="return_main" ID="return_main_but" onclick="return_to_main()">
-<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true'></img>
+<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="transform: scale(2.0)"></img>
 </button>
         <h2>Reset Password</h2>
         <p>Please fill out this form to reset your password</p>
@@ -804,7 +804,7 @@ $new_password_err = $confirm_password_err = "";
             </div>
             <div class="form-group">
                 <input type="submit" class="submit_button" style="border: groove; border-radius: 8px; padding: 5px; background-color: #009900;" value="Submit">
-                <a class="btn btn-link" href="settings.php">Cancel</a>
+                <!--<a class="btn btn-link" href="settings.php">Cancel</a>-->
             </div>
         </form>
     </div>
