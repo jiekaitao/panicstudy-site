@@ -36,7 +36,7 @@ include('head.php');
                 <center><h3><i class="fa fa-lock fa-4x"></i></h3></center>
                 <br>
                 <br>
-                <h2 class="text-center">Forgot Password?/Erased from the universe</h2>
+                <h2 class="text-center">Forgot Password?</h2>
                 <center><p>Please tell us the email that you used to register your account. We will send a email with a link to reset your password, which will secure and reset your account. </p></center>
 
 
