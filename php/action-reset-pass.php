@@ -743,7 +743,8 @@ $new_password_err = $confirm_password_err = "";
     function return_to_main(){
       window.location.href = "https://panicstudy.com/";
     }
-    function return_login(){
+    //send them back to the login page when they click on the X
+    function return_to_login(){
       window.location.href = "https://panicstudy.com/login.php"
     }
     </script>
