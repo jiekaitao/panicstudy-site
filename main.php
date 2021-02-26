@@ -30,7 +30,7 @@ include('head.php');
 </div>
 <?php
 //if(rand(1,2)==1) {
-if(1==1) {
+if(rand(1, 2)==1) {
 ?>
 <div class="fade-in" style='animation-delay: 1.5s;'>
 <h1>Make studying
@@ -48,8 +48,8 @@ if(1==1) {
   <h1 style='font-size: 2.4rem'>
   <span
      class="txt-rotate"
-     data-period="10000000"
-     data-rotate='[ "Online community service opportunities for student educators. 🤯" ]'>
+     data-period="5000"
+     data-rotate='[ "Online community service opportunities for student educators. 🤯", "Get community service hours online, WOW" ]'>
   </span>
 </h1>
 <hr class="style18">
