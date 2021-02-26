@@ -720,12 +720,31 @@ $new_password_err = $confirm_password_err = "";
 .closebtnf:hover {
   color: black;
 }
+  .top_right_hand_corner{
+    padding-right: 350px;
+    padding-top: 30px;
+  }
+  .top_left_hand_corner{
+    padding-left: 350px;
+    padding-top: 30px;
+  }
+
+  .return_login:hover{
+    transform: scale(1.2);
+    cursor: pointer;
+  }
+
+
+
     </style>
 
     <script>
     //send them back to the home page when they click on the icon
     function return_to_main(){
       window.location.href = "https://panicstudy.com/";
+    }
+    function return_login(){
+      window.location.href = "https://panicstudy.com/login.php"
     }
     </script>
 
@@ -751,15 +770,18 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <?php if ($form == 'True') {?>
 <body>
-    <div class="wrapper">
+    <div class="wrapper"
     <br>
 <br>
+    <button class="return_login" ID="close_main_but" onclick="return_to_login()">
+      <img src='https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png' class='top_left_hand_corner'></img>
+    </button>
 <br>
 <br>
 <br>
 <br>
 
-<button href="main.php" class="return_main" ID="return_main_but" onclick="return_to_main()">
+<button class="return_main" ID="return_main_but" onclick="return_to_main()">
 <img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true'></img>
 </button>
         <h2>Reset Password</h2>
@@ -782,7 +804,6 @@ $new_password_err = $confirm_password_err = "";
             <div class="form-group">
                 <input type="submit" class="submit_button" style="border: groove; border-radius: 8px; padding: 5px; background-color: #009900;" value="Submit">
                 <a class="btn btn-link" href="settings.php">Cancel</a>
-                <!-- X image link https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png-->
             </div>
         </form>
     </div>
