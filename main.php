@@ -37,7 +37,7 @@ if(rand(1, 2)==1) {
   <span
      class="txt-rotate"
      data-period="2000"
-     data-rotate='[ "competitive.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours.", "fun", "not boring" ]'>
+     data-rotate='[ "competitive.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours.", "fun.", "not boring." ]'>
   </span>
 </h1>
 </div>
