@@ -782,6 +782,7 @@ $new_password_err = $confirm_password_err = "";
             <div class="form-group">
                 <input type="submit" class="submit_button" style="border: groove; border-radius: 8px; padding: 5px; background-color: #009900;" value="Submit">
                 <a class="btn btn-link" href="settings.php">Cancel</a>
+                <!-- X image link https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png-->
             </div>
         </form>
     </div>
