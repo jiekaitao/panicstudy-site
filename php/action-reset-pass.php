@@ -745,7 +745,7 @@ $new_password_err = $confirm_password_err = "";
     }
     //send them back to the login page when they click on the X
     function return_to_login(){
-      window.location.href = "https://panicstudy.com/login.php"
+      window.location.href = "https://panicstudy.com/login.php";
     }
     </script>
 
