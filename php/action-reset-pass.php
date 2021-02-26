@@ -485,7 +485,7 @@ $new_password_err = $confirm_password_err = "";
       }
       body {
         text-align: center;
-        background: #00ECB9;
+        background: #ffffff;
         font-family: sans-serif;
         font-weight: 100;
       }
@@ -712,6 +712,11 @@ $new_password_err = $confirm_password_err = "";
   transition: 0.3s;
 }
 
+ .submit_button:hover{
+   transform: scale(1.2);
+   cursor: pointer;
+  }
+
 .closebtnf:hover {
   color: black;
 }
@@ -775,7 +780,7 @@ $new_password_err = $confirm_password_err = "";
               </div>
             </div>
             <div class="form-group">
-                <input type="submit" class="btn btn-primary" style="border: groove; border-radius: 8px; padding: 2px; background-color: #00FFFF; cursor: pointer" value="Submit">
+                <input type="submit" class="submit_button" style="border: groove; border-radius: 8px; padding: 5px; background-color: #009900;" value="Submit">
                 <a class="btn btn-link" href="settings.php">Cancel</a>
             </div>
         </form>
