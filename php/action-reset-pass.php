@@ -729,6 +729,16 @@ $new_password_err = $confirm_password_err = "";
     padding-top: 30px;
   }
 
+  .help_gear{
+    padding-left: 350px;
+    padding-top: 30px;
+  }
+
+  .help_gear:hover{
+    transform: scale(1.1);
+    transform: rotateZ(180deg)
+  }
+
   .return_login:hover{
     transform: scale(1.2);
     cursor: pointer;
@@ -775,7 +785,10 @@ $new_password_err = $confirm_password_err = "";
     <br>
 <br>
     <button class="return_login" ID="close_main_but" onclick="return_to_login()">
-      <img src='https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png' class='top_left_hand_corner'></img>
+      <!--<img src='https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png' class='top_left_hand_corner'></img>-->
+    </button>
+    <button>
+      <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear'></img>
     </button>
 <br>
 <br>
@@ -786,7 +799,7 @@ $new_password_err = $confirm_password_err = "";
 <img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="transform: scale(2.0)"></img>
 </button>
         <h2>Reset Password</h2>
-        <p>Please fill out this form to reset your password</p>
+        <a>Please fill out this form to reset your password</p>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
                 <label>Enter Your New Password</label>
@@ -803,8 +816,8 @@ $new_password_err = $confirm_password_err = "";
               </div>
             </div>
             <div class="form-group">
-                <input type="submit" class="submit_button" style="border: groove; border-radius: 8px; padding: 5px; background-color: #009900;" value="Submit">
-                <!--<a class="btn btn-link" href="settings.php">Cancel</a>-->
+              <input type="submit" class="submit_button" style="border: groove; border-radius: 8px; padding: 5px; background-color: #009900;" value="Submit">
+              <a class="btn btn-link" href="settings.php">Cancel</a>
             </div>
         </form>
     </div>
