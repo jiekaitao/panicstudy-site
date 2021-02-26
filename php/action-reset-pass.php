@@ -763,6 +763,10 @@ $new_password_err = $confirm_password_err = "";
         this.transform.rotateZ(1);
       }
     }
+    function send_to_help(){
+      //this is a temporary link until we create a help page
+      window.location.href = "https://panicstudy.com/"
+    }
     </script>
 
   </head>
@@ -794,15 +798,15 @@ $new_password_err = $confirm_password_err = "";
       <!--<img src='https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png' class='top_left_hand_corner'></img>-->
     </button>
     <button>
-      <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear'></img>
-    </button>
+      <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear' onclick="send_to_help()"></img>
+    </button>      
 <br>
 <br>
 <br>
 <br>
 
 <button class="return_main" ID="return_main_but" onclick="return_to_main()">
-<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="transform: scale(2.0)"></img>
+<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="transform: scale(1.2)"></img>
 </button>
         <h2>Reset Password</h2>
         <a>Please fill out this form to reset your password</p>
