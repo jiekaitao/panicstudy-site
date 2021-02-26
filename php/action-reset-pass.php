@@ -757,6 +757,12 @@ $new_password_err = $confirm_password_err = "";
     function return_to_login(){
       window.location.href = "https://panicstudy.com/login.php";
     }
+    function rotate_icon(var deg){
+      var i;
+      for(i = 0; i < deg; i++){
+        this.transform.rotateZ(1);
+      }
+    }
     </script>
 
   </head>
