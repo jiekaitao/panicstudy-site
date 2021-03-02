@@ -30,7 +30,7 @@ include('head.php');
 </div>
 <?php
 //if(rand(1,2)==1) {
-if(rand(1=1) {
+if($_SESSION["page"] == "main") {
 ?>
 <div class="fade-in" style='animation-delay: 1.5s;'>
 <h1>Make studying
