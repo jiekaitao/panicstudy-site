@@ -486,7 +486,7 @@ $new_password_err = $confirm_password_err = "";
       }
       body {
         text-align: center;
-        background: #00ECB9;
+        background: #ffffff;
         font-family: sans-serif;
         font-weight: 100;
       }
@@ -713,15 +713,60 @@ $new_password_err = $confirm_password_err = "";
   transition: 0.3s;
 }
 
+ .submit_button:hover{
+   transform: scale(1.2);
+   cursor: pointer;
+  }
+
 .closebtnf:hover {
   color: black;
 }
+  .top_right_hand_corner{
+    padding-right: 350px;
+    padding-top: 30px;
+  }
+  .top_left_hand_corner{
+    padding-left: 350px;
+    padding-top: 30px;
+  }
+
+  .help_gear{
+    padding-left: 350px;
+    padding-top: 30px;
+  }
+
+  .help_gear:hover{
+    transform: scale(1.1);
+    transform: rotateZ(180deg)
+  }
+
+  .return_login:hover{
+    transform: scale(1.2);
+    cursor: pointer;
+  }
+
+
+
     </style>
 
     <script>
     //send them back to the home page when they click on the icon
     function return_to_main(){
-      window.location.href = "main.php";
+      window.location.href = "https://panicstudy.com/";
+    }
+    //send them back to the login page when they click on the X
+    function return_to_login(){
+      window.location.href = "https://panicstudy.com/login.php";
+    }
+    function rotate_icon(var deg){
+      var i;
+      for(i = 0; i < deg; i++){
+        this.transform.rotateZ(1);
+      }
+    }
+    function send_to_help(){
+      //this is a temporary link until we create a help page
+      window.location.href = "https://panicstudy.com/"
     }
     </script>
 
@@ -747,19 +792,25 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <?php if ($form == 'True') {?>
 <body>
-    <div class="wrapper">
+    <div class="wrapper"
     <br>
 <br>
+    <button class="return_login" ID="close_main_but" onclick="return_to_login()">
+      <!--<img src='https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png' class='top_left_hand_corner'></img>-->
+    </button>
+    <button>
+      <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear' onclick="send_to_help()"></img>
+    </button>      
 <br>
 <br>
 <br>
 <br>
 
-<button href="main.php" class="return_main" ID="return_main_but" onclick="return_to_main()">
-<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="width: 30%; height: auto;"></img>
+<button class="return_main" ID="return_main_but" onclick="return_to_main()">
+<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="transform: scale(1.2)"></img>
 </button>
         <h2>Reset Password</h2>
-        <p>Please fill out this form to reset your password</p>
+        <a>Please fill out this form to reset your password</p>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
                 <label>Enter Your New Password</label>
@@ -767,7 +818,7 @@ $new_password_err = $confirm_password_err = "";
                 <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" value="<?php echo $new_password; ?>">
                 <span class="help-block"><?php echo $new_password_err; ?></span>
               </div>
-            </div>x`
+            </div>
             <div class="form-group <?php echo (!empty($confirm_password_err)) ? 'has-error' : ''; ?>">
                 <label>Please Confirm Your New Password</label>
               <div>
@@ -776,8 +827,8 @@ $new_password_err = $confirm_password_err = "";
               </div>
             </div>
             <div class="form-group">
-                <input type="submit" class="btn btn-primary" style="border: groove; border-radius: 8px; padding: 2px; background-color: #00FFFF" value="Submit">
-                <a class="btn btn-link" href="settings.php">Cancel</a>
+              <input type="submit" class="submit_button" style="border: groove; border-radius: 8px; padding: 5px; background-color: #009900;" value="Submit">
+              <a class="btn btn-link" href="settings.php">Cancel</a>
             </div>
         </form>
     </div>
