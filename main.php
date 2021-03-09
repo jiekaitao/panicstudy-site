@@ -4,10 +4,10 @@
 <html lang="en">
 
 
-<?php 
+<?php
 session_start();
 $_SESSION["page"] = "main";
-include('head.php'); 
+include('head.php');
 ?>
 
 
@@ -26,18 +26,18 @@ include('head.php');
             <div class="mb-5 text-center">
             <div style='margin-top: -139px;'>
 <div class='slide-in-blurred-top' style='animation-delay: 1.2s;'>
-<img src='https://cmdbook.com/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
+<img src='https://rps-wrpc.github.io/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
 </div>
-<?php 
+<?php
 //if(rand(1,2)==1) {
-if(1==1) { 
+if($_SESSION["page"] == "main") {
 ?>
 <div class="fade-in" style='animation-delay: 1.5s;'>
-<h1>Make studying 
+<h1>Make studying
   <span
      class="txt-rotate"
      data-period="2000"
-     data-rotate='[ "competitive.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours." ]'>
+     data-rotate='[ "competitive.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours.", "fun.", "not boring." ]'>
   </span>
 </h1>
 </div>
@@ -48,8 +48,8 @@ if(1==1) {
   <h1 style='font-size: 2.4rem'>
   <span
      class="txt-rotate"
-     data-period="10000000"
-     data-rotate='[ "Online community service opportunities for student educators. 🤯" ]'>
+     data-period="5000"
+     data-rotate='[ "Online community service opportunities for student educators. 🤯", "Get community service hours online, WOW" ]'>
   </span>
 </h1>
 <hr class="style18">
@@ -175,7 +175,7 @@ window.onload = function() {
       </a>
 
     </section>
-    
+
     <p id="next"></p>
     <!--section class="py-5 bg-image overlay-primary fixed overlay" id="next" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
@@ -215,7 +215,7 @@ window.onload = function() {
             <span class="caption">Companies</span>
           </div>
 
-            
+
         </div>
       </div>
     </section-->
@@ -231,23 +231,23 @@ window.onload = function() {
           <div class="col-md-7 text-center">
             <?php
 
-            $query = "SELECT club_id, club_name, associations FROM clubs"; 
-              
-            // Execute the query and store the result set 
-            $result = mysqli_query($link, $query); 
-              
-            if ($result) 
-            { 
-                // it return number of rows in the table. 
-                $row_cnt = mysqli_num_rows($result); 
-                
-                  if ($row_cnt) 
-                      { 
-                        //printf("Number of rows in the table : " . $row_cnt); 
-                      } 
-                // close the result. 
-                mysqli_free_result($result); 
-            } 
+            $query = "SELECT club_id, club_name, associations FROM clubs";
+
+            // Execute the query and store the result set
+            $result = mysqli_query($link, $query);
+
+            if ($result)
+            {
+                // it return number of rows in the table.
+                $row_cnt = mysqli_num_rows($result);
+
+                  if ($row_cnt)
+                      {
+                        //printf("Number of rows in the table : " . $row_cnt);
+                      }
+                // close the result.
+                mysqli_free_result($result);
+            }
             // Close statement
             mysqli_stmt_close($stmt);
 
@@ -255,7 +255,7 @@ window.onload = function() {
             <h2 class="section-title mb-2">There are currently <?php echo htmlspecialchars($row_cnt); ?> study clubs</h2>
           </div>
         </div>
-        
+
         <ul class="job-listings mb-5">
 
 
@@ -268,7 +268,7 @@ window.onload = function() {
 
 
 
-          <?php  
+          <?php
           for ($club_ascending_id = 1; $club_ascending_id <= 7; $club_ascending_id++) { ?>
             <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.html"></a>
@@ -276,7 +276,7 @@ window.onload = function() {
 
             <?php
 
-                $sql = "SELECT club_id, club_name, associations, club_school, status FROM clubs WHERE club_id = ?"; 
+                $sql = "SELECT club_id, club_name, associations, club_school, status FROM clubs WHERE club_id = ?";
                 $stmt = mysqli_prepare($link, $sql);
 
                 mysqli_stmt_bind_param($stmt, "i", $param_id);
@@ -287,20 +287,20 @@ window.onload = function() {
                 mysqli_stmt_store_result($stmt);
                 mysqli_stmt_bind_result($stmt, $club_id_temp, $club_name_temp, $associations_temp, $club_school_temp, $status_temp);
                 if(mysqli_stmt_fetch($stmt)){
-  
+
                         // Store data in session variables
                         $club_id = $club_id_temp;
                         $club_name = $club_name_temp;
                         $associations = $associations_temp;
                         $club_school = $club_school_temp;
                         $club_status = $status_temp;
-                        
-                // close the result. 
-                mysqli_free_result($result); 
+
+                // close the result.
+                mysqli_free_result($result);
             // Close statement
             mysqli_stmt_close($stmt);
             ?>
-                
+
               <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid">
             </div>
 
@@ -317,14 +317,14 @@ window.onload = function() {
                 <span class="badge badge-danger">VERIFIED ✖ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span><?php } ?>
               </div>
             </div>
-            
+
           </li>
 
-          
-          <?php 
+
+          <?php
             }
           }
-          ?>  
+          ?>
 
 
 
@@ -346,7 +346,7 @@ window.onload = function() {
                 <span class="badge badge-danger">Part Time</span>
               </div>
             </div>
-            
+
           </li>
           <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.html"></a>
@@ -360,7 +360,7 @@ window.onload = function() {
                 <strong>Sprint</strong>
               </div>
               <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> Overland Park, Kansas 
+                <span class="icon-room"></span> Overland Park, Kansas
               </div>
               <div class="job-listing-meta">
                 <span class="badge badge-success">Full Time</span>
@@ -380,7 +380,7 @@ window.onload = function() {
                 <strong>Amazon</strong>
               </div>
               <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> Overland Park, Kansas 
+                <span class="icon-room"></span> Overland Park, Kansas
               </div>
               <div class="job-listing-meta">
                 <span class="badge badge-success">Full Time</span>
@@ -400,7 +400,7 @@ window.onload = function() {
                 <strong>Microsoft</strong>
               </div>
               <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> Anywhere 
+                <span class="icon-room"></span> Anywhere
               </div>
               <div class="job-listing-meta">
                 <span class="badge badge-success">Full Time</span>
@@ -420,7 +420,7 @@ window.onload = function() {
                 <strong>Puma</strong>
               </div>
               <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> San Mateo, CA 
+                <span class="icon-room"></span> San Mateo, CA
               </div>
               <div class="job-listing-meta">
                 <span class="badge badge-success">Full Time</span>
@@ -445,7 +445,7 @@ window.onload = function() {
                 <span class="badge badge-danger">Part Time</span>
               </div>
             </div>
-            
+
           </li>
           <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.html"></a>
@@ -459,7 +459,7 @@ window.onload = function() {
                 <strong>Sprint</strong>
               </div>
               <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> Overland Park, Kansas 
+                <span class="icon-room"></span> Overland Park, Kansas
               </div>
               <div class="job-listing-meta">
                 <span class="badge badge-success">Full Time</span>
@@ -467,9 +467,9 @@ window.onload = function() {
             </div>
           </li-->
 
-          
 
-          
+
+
         </ul>
 
         <div class="row pagination-wrap">
@@ -507,10 +507,10 @@ window.onload = function() {
       </div>
     </section>
 
-    
+
     <section class="site-section py-4">
       <div class="container">
-  
+
         <div class="row align-items-center">
           <div class="col-12 text-center mt-4 mb-5">
             <div class="row justify-content-center">
@@ -519,7 +519,7 @@ window.onload = function() {
                 <p class="lead">Panic Study is a assist hub for students. Run by students. Fueled by competition and charity. </p>
               </div>
             </div>
-            
+
           </div>
           <!--div class="col-6 col-lg-3 col-md-6 text-center">
             <img src="images/logo_mailchimp.svg" alt="Image" class="img-fluid logo-1">
@@ -553,10 +553,10 @@ window.onload = function() {
 
 
     <!--section class="bg-light pt-5 testimony-full">
-        
+
         <div class="owl-carousel single-carousel">
 
-        
+
           <div class="container">
             <div class="row">
               <div class="col-lg-6 align-self-center text-center text-lg-left">
@@ -608,14 +608,14 @@ if ($_SESSION['loggedin'] == true) {
 
 
     $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
-    
-    // Execute the query and store the result set 
+
+    // Execute the query and store the result set
     $result = mysqli_query($link, $query);
-    
-    
-    // it return number of rows in the table. 
+
+
+    // it return number of rows in the table.
     $club_instances = mysqli_num_rows($result);
-    
+
     if ($club_instances >= 1) {
     //club exists with respective domaain
 
@@ -634,31 +634,31 @@ if ($_SESSION['loggedin'] == true) {
     if(mysqli_stmt_num_rows($stmt) != 1){
     //user is not enrolled
 ?>
-<a href="https://panicstudy.com/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a> 
+<a href="https://panicstudy.com/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a>
 <?php
     } else { ?>
-    <a href="https://panicstudy.com/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a> 
+    <a href="https://panicstudy.com/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a>
     <?php }
-    // close the result. 
+    // close the result.
     mysqli_free_result($result);
     // Close statement
     mysqli_stmt_close($stmt);
-  
-    
+
+
     $sql  = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'";
     $stmt = mysqli_prepare($link, $sql);
-    
+
     mysqli_stmt_bind_param($stmt, "s", $param_domain);
     $param_domain = $_SESSION['domain'];
-    
+
     mysqli_stmt_execute($stmt);
-    
-    
+
+
     $row     = $stmt->get_result()->fetch_row();
     $row_cnt = $row[0];
-    
-    
-    // close the result. 
+
+
+    // close the result.
     mysqli_free_result($result);
     // Close statement
     mysqli_stmt_close($stmt);
@@ -671,34 +671,34 @@ if ($_SESSION['loggedin'] == true) {
 
     $sql  = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'";
     $stmt = mysqli_prepare($link, $sql);
-    
+
     mysqli_stmt_bind_param($stmt, "s", $param_domain);
     $param_domain = $_SESSION['domain'];
-    
+
     mysqli_stmt_execute($stmt);
-    
-    
+
+
     $row     = $stmt->get_result()->fetch_row();
     $row_cnt = $row[0];
-    
-  
+
+
     // Close statement
     mysqli_stmt_close($stmt);
 
     if ($row_cnt >= 3) {
 ?>
-               
-<a href="clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt));?>/3 Let's Go! &#8594;</a> 
+
+<a href="clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt));?>/3 Let's Go! &#8594;</a>
 
 <?php
 } else {
-        
+
 ?><a href="clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars($row_cnt);?>/3 Learn More &#8594;</a>
-                
+
                 <?php
     }
   }
-    
+
     // Close statement
     mysqli_stmt_close($stmt);
   } else { ?>
@@ -711,7 +711,7 @@ if ($_SESSION['loggedin'] == true) {
 <a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>"" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
 
 <?php
-    
+
 }
 
 ?>
@@ -723,7 +723,7 @@ if ($_SESSION['loggedin'] == true) {
 </div>
 </div>
 </section>
-<?php 
+<?php
 // Close statement
 mysqli_stmt_close($stmt);
 // Close connection

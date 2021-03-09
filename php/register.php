@@ -82,7 +82,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         $mailid = $email;
         $random_id = rand(1231, 9999);
         $username_naked = strstr($mailid, '@', true);
-        $username = $username_naked."#".$random_id;
+        $username = $username_naked."#".$random_id; 
         // Prepare a select statement to check if their is (SOMEHOW) someone with the same username.
         $sql = "SELECT name FROM users WHERE username = ?";
         if ($stmt = mysqli_prepare($link, $sql)) {
@@ -107,7 +107,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
                     //Remove numbers from username
                     $username_naked = preg_replace('/[0-9]+/', '', $username_naked);
                     $username_naked = preg_replace("/[^A-Za-z0-9]/", '', $username_naked);
-                    $username = $username_naked."#".$random_id; 
+                    $username = strtolower($username_naked)."#".$random_id; 
                 }
             } else {
                 $_SESSION['reg_err'] = "php error";
@@ -262,7 +262,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
                 if (checkdnsrr($domain_name, "MX")) {
                     $_SESSION['captcha-verified']=false;
                     // this is a valid email domain! 
-                    
                     
                     require './vendor/autoload.php';
                     $email = new \SendGrid\Mail\Mail();

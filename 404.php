@@ -14,7 +14,7 @@ if($_SESSION['redirected']!='yes') {
     @import url("https://fonts.googleapis.com/css?family=Bevan");
  * {
 	 padding: 0;
-	 margin: 0;
+	 margin: 0; 
 	 box-sizing: border-box;
 }
  body {
@@ -71,7 +71,7 @@ if($_SESSION['redirected']!='yes') {
 		 font-size: 14vw;
 	}
 }
- 
+
 </style>
 
 
@@ -94,6 +94,7 @@ if($_SESSION['redirected']!='yes') {
     function type(n, t) {
     var str = document.getElementsByTagName("code")[n].innerHTML.toString();
     var i = 0;
+
     document.getElementsByTagName("code")[n].innerHTML = "";
 
     setTimeout(function() {
