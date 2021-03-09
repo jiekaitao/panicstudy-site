@@ -77,6 +77,7 @@ jQuery(function(e) {
             }()
         }).resize()
     }();
+    /*
     !function() {
         e(".site-menu-toggle");
         e("body").on("click", ".main-menu li a[href^='#'], .smoothscroll[href^='#'], .site-mobile-menu .site-nav-wrap li a", function(o) {
@@ -89,6 +90,7 @@ jQuery(function(e) {
             })
         })
     }();
+    */
     e(".section-counter").length > 0 && e(".section-counter").waypoint(function(o) {
         if ("down" === o && !e(this.element).hasClass("ftco-animated")) {
             var t = e.animateNumber.numberStepFactories.separator(",");
