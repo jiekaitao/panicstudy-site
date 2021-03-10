@@ -736,7 +736,7 @@ $new_password_err = $confirm_password_err = "";
 
   .help_gear:hover{
     transform: scale(1.1);
-    transform: rotateZ(180deg)
+    rotate_icon(180);
   }
 
   .return_login:hover{
@@ -799,7 +799,7 @@ $new_password_err = $confirm_password_err = "";
     </button>
     <button>
       <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear' onclick="send_to_help()"></img>
-    </button>      
+    </button>
 <br>
 <br>
 <br>
