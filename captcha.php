@@ -3,6 +3,7 @@
 session_start(); 
 
 $_SESSION['return-url'] = $_POST['final-url'];
+die($_SESSION['return-url']);
 
 if($_SESSION['captcha_req']==true) {
 } else {

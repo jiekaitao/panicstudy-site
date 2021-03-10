@@ -13,7 +13,6 @@ if($_SESSION['captcha-verified']!=true) {
 $_SESSION['password-stored'] = $_POST["password"];
 $_SESSION['username-stored'] = $_POST["username"];
 }
-die($_SESSION['return-url']);
 
 
 require_once './vendor/autoload.php';
