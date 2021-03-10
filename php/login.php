@@ -13,7 +13,7 @@ if($_SESSION['captcha-verified']!=true) {
 $_SESSION['password-stored'] = $_POST["password"];
 $_SESSION['username-stored'] = $_POST["username"];
 }
-
+die($_SESSION['return-url']);
 
 
 require_once './vendor/autoload.php';
@@ -295,6 +295,7 @@ if($_SESSION['captcha-verified']!=true) {
                                         header("Location: https://panicstudy.com");
                                     }
                                     exit();
+
                                 } else {
                                     // Display an error message if password is not valid // Add failed login +1 to database.
         
