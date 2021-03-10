@@ -291,6 +291,7 @@ if($_SESSION['captcha-verified']!=true) {
                                     $returnURL = $_SESSION['return-url'];
 
                                     if(isset($_SESSION['return-url'])){
+                                        die($returnURL);
                                         header("Location: $returnURL");
                                     } else {
                                         header("Location: https://panicstudy.com");
