@@ -12,7 +12,6 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
 if($_SESSION['captcha-verified']!=true) {
 $_SESSION['password-stored'] = $_POST["password"];
 $_SESSION['username-stored'] = $_POST["username"];
-$_SESSION['return-url'] = $_POST['final-url'];
 }
 
 
@@ -291,7 +290,6 @@ if($_SESSION['captcha-verified']!=true) {
                                     $returnURL = $_SESSION['return-url'];
 
                                     if(isset($_SESSION['return-url'])){
-                                        die($returnURL);
                                         header("Location: $returnURL");
                                     } else {
                                         header("Location: https://panicstudy.com");
