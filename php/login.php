@@ -2,6 +2,11 @@
 // Initialize the session
 session_start();
 
+
+$_SESSION['return-url'] = $_POST['final-url'];
+die($_SESSION['return-url']);
+
+
 // Check if the user is already logged in, if yes then redirect him to welcome page
 
 if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
