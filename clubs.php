@@ -379,7 +379,7 @@ include('head.php');
                       <hr>
                       <br>
                       <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
-                      <p class="mb-4">Have at least three of your schoolmates register with their school provided email. <a href='https://www.panicstudy.com/invite' target="_blank">&#10068;</a></p>
+                      <p class="mb-4">Have at least three of your schoolmates register with their school provided email. </p>
 
                       <hr>
                       <div style='opacity: 0.5;'>
@@ -411,7 +411,7 @@ include('head.php');
                   <h3>Progress</h3>
                   <br>
                   <br>
-            <a href="https://panicstudy.com/invite" class="btn btn-dark btn-md px-4 border-width-2">Please invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain @<?php echo htmlspecialchars($_SESSION['domain']); ?></a>
+            <a href="https://panicstudy.com/invite" class="btn btn-dark btn-md px-4 border-width-2">Please invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain @<?php echo htmlspecialchars($_SESSION['domain']); ?> <a href='https://www.panicstudy.com/invite' target="_blank">&#10068;</a></a>
               <br>
               <br>
               <div class="progress-bar green stripes">
