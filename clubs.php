@@ -473,7 +473,7 @@ include('head.php');
                     <br>
                     <div style='opacity: 0.5;'>
                     <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
-                    <p class="mb-4">Have at least three of your schoolmates register with their school provided email. ✘</p>
+                    <p class="mb-4">Have at least three of your schoolmates register with their school provided email.</p>
                     </div>
                     <div style='opacity: 0.3;'>
                     <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
