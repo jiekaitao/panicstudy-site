@@ -411,7 +411,7 @@ include('head.php');
                   <h3>Progress</h3>
                   <br>
                   <br>
-            <a href="https://panicstudy.com/invite" class="btn btn-dark btn-md px-4 border-width-2">Please invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain @<?php echo htmlspecialchars($_SESSION['domain']); ?> <a href='https://www.panicstudy.com/invite' target="_blank">&#10068;</a></a>
+            <a href="https://panicstudy.com/invite" class="btn btn-dark btn-md px-4 border-width-2">Please invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain @<?php echo htmlspecialchars($_SESSION['domain']); ?> </a>
               <br>
               <br>
               <div class="progress-bar green stripes">
