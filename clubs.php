@@ -352,7 +352,7 @@ include('head.php');
                   <br>
                   <!--a href="https://panicstudy.com/initiate-club" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Initiate Study Club &#8594;</a--> 
 
-<button class="continue-application" onclick="window.location.href='https://panicstudy.com/php/initiate-club';">
+<button class="continue-application" onclick="window.location.href='https://panicstudy.com/initiate-club';">
     <div>
         <div class="pencil"></div>
         <div class="folder">
