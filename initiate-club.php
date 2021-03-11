@@ -298,6 +298,13 @@ mysqli_free_result($result);
                         "
                       );
                     $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+
+                    $response = $sendgrid->send($email);
+                    print $response->statusCode() . "\n";
+                    print_r($response->headers());
+                    print $response->body() . "\n";
+
+                    /*
                     try {
                         $response = $sendgrid->send($email);
                         print $response->statusCode() . "\n";
@@ -306,7 +313,7 @@ mysqli_free_result($result);
                     } catch (Exception $e) {
                         echo 'Caught exception: ',  $e->getMessage(), "\n";
                     }
-
+                    */
 
                   }
 
