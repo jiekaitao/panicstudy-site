@@ -60,10 +60,17 @@ if($_SESSION['captcha-verified']!=true) {
         $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
         $recaptcha_secret = getenv('captcha_key');
         $recaptcha_response = $_POST['recaptcha_response'];
-    
+        
+        echo $recaptcha_response;
+
+
         // Make and decode POST request:
         $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         $recaptcha = json_decode($recaptcha);
+
+        echo $recaptcha;
+
+        die();
 
 
         // Take action based on the score returned:
@@ -75,7 +82,6 @@ if($_SESSION['captcha-verified']!=true) {
 
 
         } else {
-            die($recaptcha->score);
 
             // Not verified - send user to v2 recaptcha to be sure that the user is not a bot
             $_SESSION['captcha_req'] = true;
