@@ -67,7 +67,7 @@ if($_SESSION['captcha-verified']!=true) {
         $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         $recaptcha = json_decode($recaptcha);
 
-
+        echo "Error:";
         die($recaptcha_response + "" + $recaptcha);
 
 
