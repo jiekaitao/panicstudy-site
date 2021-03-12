@@ -6,7 +6,6 @@ if($_SESSION['captcha_req']==true) {
 } else {
 	header('Location: https://panicstudy.com');
 	exit();
-
 }
 
 

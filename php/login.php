@@ -2,6 +2,7 @@
 // Initialize the session
 session_start();
 
+
 // Check if the user is already logged in, if yes then redirect him to welcome page
 
 if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
@@ -12,9 +13,7 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
 if($_SESSION['captcha-verified']!=true) {
 $_SESSION['password-stored'] = $_POST["password"];
 $_SESSION['username-stored'] = $_POST["username"];
-$_SESSION['return-url'] = $_POST['return-url'];
 }
-
 
 
 require_once './vendor/autoload.php';
@@ -61,20 +60,30 @@ if($_SESSION['captcha-verified']!=true) {
         $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
         $recaptcha_secret = getenv('captcha_key');
         $recaptcha_response = $_POST['recaptcha_response'];
-    
+        
+
+
         // Make and decode POST request:
         $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         $recaptcha = json_decode($recaptcha);
 
+        /* No recaptcha response or recaptcha but post vlaue is set 
+        echo "Error:";
+        die($recaptcha_response + "" + $recaptcha);
+        */
+
+        die($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
 
         // Take action based on the score returned:
         if ($recaptcha->score >= getenv('captcha-filter-strength')) {
             // Verified 
             //continue
-            //pass
+            $_SESSION['captcha_req'] = false;
+            $_SESSION['captcha-req-type'] = "login";
 
 
         } else {
+
             // Not verified - send user to v2 recaptcha to be sure that the user is not a bot
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";
@@ -296,6 +305,7 @@ if($_SESSION['captcha-verified']!=true) {
                                         header("Location: https://panicstudy.com");
                                     }
                                     exit();
+
                                 } else {
                                     // Display an error message if password is not valid // Add failed login +1 to database.
         
