@@ -72,7 +72,8 @@ if($_SESSION['captcha-verified']!=true) {
         die($recaptcha_response + "" + $recaptcha);
         */
 
-        die($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
+        //The onnly thing missing is recaptcha_response
+        //die($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
 
         // Take action based on the score returned:
         if ($recaptcha->score >= getenv('captcha-filter-strength')) {
