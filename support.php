@@ -5,7 +5,7 @@
 
 <?php 
 session_start();
-$_SESSION['page'] = "about";
+$_SESSION['page'] = "support";
 include('head.php'); 
 ?>
 
