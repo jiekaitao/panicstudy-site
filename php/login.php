@@ -70,10 +70,13 @@ if($_SESSION['captcha-verified']!=true) {
         if ($recaptcha->score >= getenv('captcha-filter-strength')) {
             // Verified 
             //continue
-            //pass
+            $_SESSION['captcha_req'] = false;
+            $_SESSION['captcha-req-type'] = "login";
 
 
         } else {
+            die($recaptcha->score);
+
             // Not verified - send user to v2 recaptcha to be sure that the user is not a bot
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";
