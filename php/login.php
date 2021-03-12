@@ -67,9 +67,12 @@ if($_SESSION['captcha-verified']!=true) {
         $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         $recaptcha = json_decode($recaptcha);
 
+        /* No recaptcha response or recaptcha but post vlaue is set 
         echo "Error:";
         die($recaptcha_response + "" + $recaptcha);
+        */
 
+        die($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
 
         // Take action based on the score returned:
         if ($recaptcha->score >= getenv('captcha-filter-strength')) {
