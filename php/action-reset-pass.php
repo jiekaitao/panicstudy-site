@@ -736,7 +736,7 @@ $new_password_err = $confirm_password_err = "";
 
   .help_gear:hover{
     transform: scale(1.1);
-    rotate_icon(180);
+    rotate_icon(180); 
   }
 
   .return_login:hover{
