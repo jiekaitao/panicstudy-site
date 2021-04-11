@@ -737,7 +737,7 @@ $new_password_err = $confirm_password_err = "";
 
   .help_gear:hover{
     transform: scale(1.1);
-    transform: rotateZ(180deg)
+    rotate_icon(180); 
   }
 
   .return_login:hover{
@@ -799,15 +799,15 @@ $new_password_err = $confirm_password_err = "";
       <!--<img src='https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png' class='top_left_hand_corner'></img>-->
     </button>
     <button>
-      <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear' onclick="send_to_help()"></img>
-    </button>      
+      <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear' onclick="send_to_help()" style="transform: scale(0.5)"></img>
+    </button>
 <br>
 <br>
 <br>
 <br>
 
 <button class="return_main" ID="return_main_but" onclick="return_to_main()">
-<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="transform: scale(1.2)"></img>
+<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="transform: scale(0.5)"></img>
 </button>
         <h2>Reset Password</h2>
         <a>Please fill out this form to reset your password</p>
