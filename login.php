@@ -484,7 +484,7 @@ footer a {
       <input type="text" placeholder="First & Last Name" name="name" />
 			<input type="email" placeholder="Email" name="email" />
 			<input type="password" id="password" placeholder="Password (min 6 chars)" name="password" />
-      <button>Sign Up</button>
+      <button onclick="grecaptcha.execute()">Sign Up</button>
 
 
 
@@ -514,7 +514,7 @@ footer a {
       <a href="https://panicstudy.com/reset-password">Forgot your password?</a>
       <?php $_SESSION['return-url'] = $final_url; ?>
       <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php // echo htmlspecialchars($final_url); ?>" />
-      <button style='position: relative; margin-top: -38.5px;'>Sign In</button>
+      <button style='position: relative; margin-top: -38.5px;' onclick="grecaptcha.execute()">Sign In</button>
       
 
 
