@@ -75,7 +75,10 @@ if($_SESSION['captcha-verified']!=true) {
         //The onnly thing missing is recaptcha_response
         //die($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
 
-        // Take action based on the score returned:
+        // Take action based on the score returned: (This is the background recaptcha)
+
+        die($recaptcha->score);
+
         if ($recaptcha->score >= getenv('captcha-filter-strength')) {
             // Verified 
             //continue
@@ -85,7 +88,7 @@ if($_SESSION['captcha-verified']!=true) {
 
         } else {
 
-            // Not verified - send user to v2 recaptcha to be sure that the user is not a bot
+            // Not verified - send user to v2 recaptcha (the one with the box) to be sure that the user is not a bot
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";
             
