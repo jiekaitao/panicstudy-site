@@ -76,7 +76,7 @@ if($_SESSION['captcha-verified']!=true) {
         //die($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
 
         // Take action based on the score returned: (This is the background recaptcha)
-
+        die(getenv('captcha-filter-strength'));
         die($recaptcha->score);
 
         if ($recaptcha->score >= getenv('captcha-filter-strength')) {
