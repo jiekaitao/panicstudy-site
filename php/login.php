@@ -77,7 +77,7 @@ if($_SESSION['captcha-verified']!=true) {
 
         // Take action based on the score returned: (This is the background recaptcha)
 
-        die(getenv('captcha-filter-strength') + $recaptcha->score);
+        die(getenv('captcha-filter-strength') + $recaptcha->score + $recaptcha->error-codes);
 
         if ($recaptcha->score >= getenv('captcha-filter-strength')) {
             // Verified 
