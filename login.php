@@ -484,6 +484,9 @@ footer a {
       <input type="text" placeholder="First & Last Name" name="name" />
 			<input type="email" placeholder="Email" name="email" />
 			<input type="password" id="password" placeholder="Password (min 6 chars)" name="password" />
+
+      <input type="hidden" name="recaptcha_response" id="recaptchaResponse" />
+
       <button onclick="grecaptcha.execute()">Sign Up</button>
 
 
@@ -514,13 +517,15 @@ footer a {
       <a href="https://panicstudy.com/reset-password">Forgot your password?</a>
       <?php $_SESSION['return-url'] = $final_url; ?>
       <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php // echo htmlspecialchars($final_url); ?>" />
+      
+      <input type="hidden" name="recaptcha_response" id="recaptchaResponse" />
+
       <button style='position: relative; margin-top: -38.5px;' onclick="grecaptcha.execute()">Sign In</button>
       
 
 
 
       
-      <input type="hidden" name="recaptcha_response" id="recaptchaResponse" />
 
 
 
@@ -539,6 +544,9 @@ footer a {
 			<div class="overlay-panel overlay-right">
 				<h1>Hello, There!</h1>
 				<p>If you need to a new account, click here to register.</p>
+
+        <input type="hidden" name="recaptcha_response" id="recaptchaResponse" />
+
 				<button class="ghost" id="signUp">Sign Up</button>
 			</div>
 		</div>
