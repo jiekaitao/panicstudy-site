@@ -60,14 +60,10 @@ if($_SESSION['captcha-verified']!=true) {
         $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
         $recaptcha_secret = getenv('captcha_key');
         $recaptcha_response = $_POST['recaptcha_response'];
-        
-
-
-        // Make and decode POST request:
-        die($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
-
         $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         $recaptcha = json_decode($recaptcha);
+
+        die(var_dump($recaptcha));
 
         /* No recaptcha response or recaptcha but post vlaue is set 
         echo "Error:";

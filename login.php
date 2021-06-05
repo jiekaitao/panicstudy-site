@@ -12,9 +12,6 @@ $final_url = "https://panicstudy.com/" . $url;
 
 define('SITE_KEY', '6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd');
 define('SECRET_KEY', '6Lc6NMoZAAAAAA4btvDUPo0o3D6QRFp-x_ax_FGr')
-
-
-
 ?>
 
 
