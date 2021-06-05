@@ -62,10 +62,12 @@ if($_SESSION['captcha-verified']!=true) {
         $recaptcha_response = $_POST['g-recaptcha-response'];
         $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         $recaptcha = json_decode($recaptcha);
-
+        
+        die($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         die(var_dump($recaptcha));
 
         // Take action based on the score returned: (This is the background recaptcha)
+        // So the score varies from 0.0 to 1.0 with 0.0 being most like a bot.
 
         if ($recaptcha->score >= getenv('captcha-filter-strength')) {
             // Verified 
@@ -85,10 +87,12 @@ if($_SESSION['captcha-verified']!=true) {
         }
 
     } else {
+
         echo "verficiation failed, not the user's fault; the actual verification service failed.";
         $_SESSION['captcha_err']=true;
         header("Location: https://panicstudy.com");
         exit();
+
     }
 }
     $return_url = trim($_SESSION['return-url']);
