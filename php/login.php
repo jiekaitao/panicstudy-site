@@ -65,11 +65,13 @@ if($_SESSION['captcha-verified']!=true) {
         $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         $recaptcha = json_decode($recaptcha);
         
-        die(var_dump($recaptcha));
+        //WOOOOOO IT WORKS
+        //die(var_dump($recaptcha));
 
         // Take action based on the score returned: (This is the background recaptcha)
         // So the score varies from 0.0 to 1.0 with 0.0 being most like a bot.
 
+        //Environment variable so that we can change it on the go without having to restart server
         if ($recaptcha->score >= getenv('captcha-filter-strength')) {
             // Verified 
             //continue
