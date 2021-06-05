@@ -59,19 +59,11 @@ if($_SESSION['captcha-verified']!=true) {
         // Build POST request:
         $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
         $recaptcha_secret = getenv('captcha_key');
-        $recaptcha_response = $_POST['recaptcha_response'];
+        $recaptcha_response = $_POST['g-recaptcha_response'];
         $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         $recaptcha = json_decode($recaptcha);
 
         die(var_dump($recaptcha));
-
-        /* No recaptcha response or recaptcha but post vlaue is set 
-        echo "Error:";
-        die($recaptcha_response + "" + $recaptcha);
-        */
-
-        //The onnly thing missing is recaptcha_response
-        //die($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
 
         // Take action based on the score returned: (This is the background recaptcha)
 
