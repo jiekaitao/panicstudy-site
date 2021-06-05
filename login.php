@@ -10,6 +10,10 @@ $url = $_GET['location'];
 
 $final_url = "https://panicstudy.com/" . $url;
 
+define('SITE_KEY', '6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd');
+define('SECRET_KEY', '6Lc6NMoZAAAAAA4btvDUPo0o3D6QRFp-x_ax_FGr')
+
+
 
 ?>
 
@@ -18,16 +22,8 @@ $final_url = "https://panicstudy.com/" . $url;
 <!DOCTYPE html>
 <html>
 <head>
+  <script src="https://www.google.com/recaptcha/api.js?render=<?php echo SITE_KEY; ?>"></script>
 
-    <script src="https://www.google.com/recaptcha/api.js?render=6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd"></script>
-    <script>
-        grecaptcha.ready(function () {
-            grecaptcha.execute('6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd', { action: 'contact' }).then(function (token) {
-                var recaptchaResponse = document.getElementById('recaptchaResponse');
-                recaptchaResponse.value = token;
-            });
-        });
-    </script>
 </head>
 
 
@@ -485,7 +481,7 @@ footer a {
 			<input type="email" placeholder="Email" name="email" />
 			<input type="password" id="password" placeholder="Password (min 6 chars)" name="password" />
 
-      <input type="hidden" name="recaptcha_response" id="recaptchaResponse" />
+      <input type="hidden" name="g-recaptcha_response" id="g-recaptcha_response" />
 
       <button onclick="grecaptcha.execute()">Sign Up</button>
 
@@ -518,7 +514,7 @@ footer a {
       <?php $_SESSION['return-url'] = $final_url; ?>
       <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php // echo htmlspecialchars($final_url); ?>" />
       
-      <input type="hidden" name="recaptcha_response" id="recaptchaResponse" />
+      <input type="hidden" name="g-recaptcha_response" id="g-recaptcha_response" />
 
       <button style='position: relative; margin-top: -38.5px;' onclick="grecaptcha.execute()">Sign In</button>
       
@@ -545,13 +541,33 @@ footer a {
 				<h1>Hello, There!</h1>
 				<p>If you need to a new account, click here to register.</p>
 
-        <input type="hidden" name="recaptcha_response" id="recaptchaResponse" />
+        <input type="hidden" name="g-recaptcha_response" id="g-recaptcha_response" />
 
 				<button class="ghost" id="signUp">Sign Up</button>
 			</div>
 		</div>
 	</div>
 </div>
+
+
+
+<script>
+    grecaptcha.ready(function() {
+    // do request for recaptcha token
+    // response is promise with passed token
+        grecaptcha.execute('<?php echo SITE_KEY; ?>', {action:'validate_captcha'})
+            .then(function(token) {
+            // add token value to form
+              console.log(token);
+            document.getElementById('g-recaptcha-response').value = token;
+        });
+    });
+</script>
+
+
+
+
+
 
 <footer style='opacity: 0.9;'>
 	<p>
@@ -560,7 +576,11 @@ footer a {
         and <a target="_blank" href="https://panicstudy.com/terms">legal</a> terms.
 	</p>
 </footer>
+
+
 </body>
+
+
 <script>
 const signUpButton = document.getElementById('signUp');
 const signInButton = document.getElementById('signIn');
@@ -580,18 +600,6 @@ signInButton.addEventListener('click', () => {
 
 
 <footer>
-<script src="https://www.google.com/recaptcha/api.js?render=6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd"></script>
-<script>
-    grecaptcha.ready(function() {
-    // do request for recaptcha token
-    // response is promise with passed token
-        grecaptcha.execute('6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd', {action:'validate_captcha'})
-                  .then(function(token) {
-            // add token value to form
-            document.getElementById('g-recaptcha-response').value = token;
-        });
-    });
-</script>
 
 
 <script src="https://code.jquery.com/jquery-3.5.1.js" integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc=" crossorigin="anonymous"></script>
