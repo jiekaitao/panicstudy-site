@@ -54,12 +54,12 @@ if($_SESSION['captcha-verified']!=true) {
     }
 
 
-    if(isset($_POST['g-recaptcha_response'])) {
+    if(isset($_POST['g-recaptcha-response'])) {
 
         // Build POST request:
         $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
         $recaptcha_secret = getenv('captcha_key');
-        $recaptcha_response = $_POST['g-recaptcha_response'];
+        $recaptcha_response = $_POST['g-recaptcha-response'];
         $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         $recaptcha = json_decode($recaptcha);
 
