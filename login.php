@@ -478,9 +478,7 @@ footer a {
 			<input type="email" placeholder="Email" name="email" />
 			<input type="password" id="password" placeholder="Password (min 6 chars)" name="password" />
 
-      <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response" />
-
-      <button onclick="grecaptcha.execute()">Sign Up</button>
+      <button>Sign Up</button>
 
 
 
@@ -511,7 +509,7 @@ footer a {
       <?php $_SESSION['return-url'] = $final_url; ?>
       <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php // echo htmlspecialchars($final_url); ?>" />
       
-      <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response" />
+      <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response-login" />
 
       <button style='position: relative; margin-top: -38.5px;' onclick="grecaptcha.execute()">Sign In</button>
       
@@ -538,9 +536,9 @@ footer a {
 				<h1>Hello, There!</h1>
 				<p>If you need to a new account, click here to register.</p>
 
-        <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response" />
+        <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response-signup" />
 
-				<button class="ghost" id="signUp">Sign Up</button>
+				<button class="ghost" id="signUp" onclick="grecaptcha.execute()">Sign Up</button>
 			</div>
 		</div>
 	</div>
@@ -556,7 +554,8 @@ footer a {
             .then(function(token) {
             // add token value to form
               console.log(token);
-            document.getElementById('g-recaptcha-response').value = token;
+            document.getElementById('g-recaptcha-response-login').value = token;
+            document.getElementById('g-recaptcha-response-signup').value = token;
         });
     });
 </script>
