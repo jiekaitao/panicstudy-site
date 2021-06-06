@@ -674,7 +674,7 @@ $new_password_err = $confirm_password_err = "";
 }
 
   .return_main:hover {
-   transform: scale(1.2);
+   transform: scale(0.5);
    cursor: pointer;
  }
 
@@ -730,17 +730,17 @@ $new_password_err = $confirm_password_err = "";
   }
 
   .help_gear{
-    padding-left: 350px;
-    padding-top: 30px;
+    padding-left: 1px;
+    padding-top: 1px;
   }
 
   .help_gear:hover{
-    transform: scale(1.1);
+    transform: scale(0.5);
     rotate_icon(180);
   }
 
   .return_login:hover{
-    transform: scale(1.2);
+    transform: scale(0.5);
     cursor: pointer;
   }
 
