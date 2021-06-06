@@ -736,7 +736,7 @@ $new_password_err = $confirm_password_err = "";
 
   .help_gear:hover{
     transform: scale(1.1);
-    rotate_icon(180); 
+    rotate_icon(180);
   }
 
   .return_login:hover{
@@ -806,7 +806,7 @@ $new_password_err = $confirm_password_err = "";
 <br>
 
 <button class="return_main" ID="return_main_but" onclick="return_to_main()">
-<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="transform: scale(0.5)"></img>
+<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="transform: scale(0.01)"></img>
 </button>
         <h2>Reset Password</h2>
         <a>Please fill out this form to reset your password</p>
