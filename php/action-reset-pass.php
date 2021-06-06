@@ -812,8 +812,8 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
 
-<button class="return_main" ID="return_main_but" onclick="return_to_main()">
-<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' onclick="return_to_main()"style="transform: scale(0.1)"></img>
+<button>
+<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' class="return_main" onclick="return_to_main()" style="transform: scale(0.1)"></img>
 </button>
         <h2>Reset Password</h2>
         <a>Please fill out this form to reset your password</p>
