@@ -730,6 +730,7 @@ $new_password_err = $confirm_password_err = "";
   }
 
   .help_gear{
+    background-color: #ffffff
     padding-left: 1px;
     padding-top: 1px;
   }
