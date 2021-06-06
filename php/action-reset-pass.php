@@ -798,7 +798,7 @@ $new_password_err = $confirm_password_err = "";
       <!--<img src='https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png' class='top_left_hand_corner'></img>-->
     </button>
     <button>
-      <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear' onclick="send_to_help()" style="transform: scale(0.5)"></img>
+        <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear' onclick="send_to_help()" style="transform: scale(0.5)"></img>
     </button>
 <br>
 <br>
