@@ -603,7 +603,7 @@ signInButton.addEventListener('click', () => {
 <!-- SCRIPTS -->
 <script src="js/jquery.min.js"></script>
 <script src="js/jquery.toast.js"></script>
-<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script> 
 <script src="js/isotope.pkgd.min.js"></script>
 <script src="js/stickyfill.min.js"></script>
 <script src="js/jquery.fancybox.min.js"></script>
