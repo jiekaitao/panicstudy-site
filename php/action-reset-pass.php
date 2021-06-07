@@ -674,11 +674,6 @@ $new_password_err = $confirm_password_err = "";
   z-index:-1;
 }
 
-  .return_main:hover {
-   transform: scale(1.2);
-   cursor: pointer;
- }
-
 .alertf {
   border-radius: 15px;
   margin-left: 1380px;
@@ -731,19 +726,31 @@ $new_password_err = $confirm_password_err = "";
   }
 
   .help_gear{
-    padding-left: 350px;
-    padding-top: 30px;
+    background-color: #ffffff
+    padding-left: 1px;
+    padding-top: 1px;
   }
 
   .help_gear:hover{
-    transform: scale(1.1);
+    transform: scale(0.5);
     rotate_icon(180);
   }
 
   .return_login:hover{
-    transform: scale(1.2);
+    transform: scale(0.5);
     cursor: pointer;
   }
+
+.return_main{
+  background-color: #ffffff
+  padding-left: 1px;
+  padding-top: 1px;
+}
+
+.return_main:hover {
+     transform: scale(0.5);
+     cursor: pointer;
+}
 
 
 
@@ -799,15 +806,15 @@ $new_password_err = $confirm_password_err = "";
       <!--<img src='https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png' class='top_left_hand_corner'></img>-->
     </button>
     <button>
-        <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear' onclick="send_to_help()" style="transform: scale(0.01)"></img>
+        <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear' onclick="send_to_help()" style="transform: scale(0.1)"></img>
     </button>
 <br>
 <br>
 <br>
 <br>
 
-<button class="return_main" ID="return_main_but" onclick="return_to_main()">
-<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' style="transform: scale(0.01)"></img>
+<button>
+<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' class="return_main" onclick="return_to_main()" style="transform: scale(0.1)"></img>
 </button>
         <h2>Reset Password</h2>
         <a>Please fill out this form to reset your password</p>
