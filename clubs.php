@@ -113,16 +113,6 @@ include('head.php');
 <?php
 
 
-
-
-
-
-
-
-
-
-
-
   // Close statement
   mysqli_stmt_close($stmt);
 
