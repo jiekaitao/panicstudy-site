@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="en">
 
+<!-- Wat are pool requests? -->
 
 <?php 
 session_start();
