@@ -115,6 +115,7 @@ mysqli_stmt_close($stmt);
 
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
+
 //Check if club exists (again)
 
 $sql = "SELECT COUNT(club_id) AS yo_wazzup_xD FROM clubs WHERE domain = ?"; 
@@ -143,7 +144,7 @@ if ($row_cntf != 0)
       exit();
     } 
 
-
+// End club exists check
 
 //Triple check if there are more than 3 users
 $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
@@ -279,10 +280,6 @@ mysqli_free_result($result);
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
 
-                  
-
-
-
 
                   require './vendor/autoload.php';
 
@@ -314,6 +311,13 @@ mysqli_free_result($result);
                         echo 'Caught exception: ',  $e->getMessage(), "\n";
                     }
                     */
+
+
+
+                    fffff
+
+
+
 
                   }
 
