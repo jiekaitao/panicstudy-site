@@ -424,7 +424,7 @@ if( typeof console === 'object' ) {
         'time!                                                    (_Y_.)’  ._   )  `._ `. ``-..-’\n' +
         '                                                        _..`--’_..-_/  /--’_.’ ,’\n' +
         '                                                      (il),-’‘  (li),’  ((!.-‘\n' +
-        'Email: jack@panicstudy.com \n' +
+        'Email: support@panicstudy.com \n' +
         '\n' +
         'Have a great rest of your day!\n'
     );
