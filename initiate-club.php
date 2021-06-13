@@ -462,6 +462,7 @@ mysqli_free_result($result);
     
     
               } else {
+                die("I died");
                 $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
                 $_SESSION['php_err'] = "general(1)";
                 header("Location: https://panicstudy.com/");
