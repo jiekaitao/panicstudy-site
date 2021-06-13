@@ -397,7 +397,7 @@ mysqli_free_result($result);
             $param_assoc_time = $timestamp;
             $param_club_id = $club_id;
 
-            die($param_userID + " " + $param_assoc_time + " " + $param_club_id);
+            die($param_userID + " I DIED " + $param_assoc_time + " " + $param_club_id);
             
 
             // Attempt to execute the prepared statement
