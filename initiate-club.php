@@ -396,11 +396,15 @@ mysqli_free_result($result);
             $param_userID = $user_id_temp;
             $param_assoc_time = $timestamp;
             $param_club_id = $club_id;
+
+            die($param_userID + " " + $param_assoc_time + " " + $param_club_id);
             
 
             // Attempt to execute the prepared statement
             if (!mysqli_stmt_execute($stmt)) {
+
               //THIS IS WHERE IT FAILED
+
               $_SESSION['php_err'] = "general(2)";
               $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
               header("Location: https://panicstudy.com/");
