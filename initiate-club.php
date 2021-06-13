@@ -400,7 +400,7 @@ mysqli_free_result($result);
 
             // Attempt to execute the prepared statement
             if (!mysqli_stmt_execute($stmt)) {
-              die("I died here.");
+              //THIS IS WHERE IT FAILED
               $_SESSION['php_err'] = "general(2)";
               $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
               header("Location: https://panicstudy.com/");
