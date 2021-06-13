@@ -277,6 +277,7 @@ mysqli_free_result($result);
                   $sql = 'SELECT email FROM users WHERE status<>"unverified" AND domain = "'.$_SESSION['domain'].'"';
 
                   $result=mysqli_query($link,$sql);
+                  
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
 
@@ -413,8 +414,6 @@ mysqli_free_result($result);
     // Close connection
     mysqli_close($link);
 
-  }
-  
 }
                   //send myself an email
                   $email = new \SendGrid\Mail\Mail();
