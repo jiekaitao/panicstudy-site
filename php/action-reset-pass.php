@@ -834,7 +834,7 @@ $new_password_err = $confirm_password_err = "";
               </div>
             </div>
             <div class="form-group">
-              <input type="submit" class="submit_button" style="border: groove; border-radius: 8px; padding: 5px; background-color: #009900;" value="Submit">
+              <input type="submit" class="submit_button" style="border: groove; border-radius: 8px; padding: 5px; background-color: ##fefdfc;" value="Submit">
               <a class="btn btn-link" href="settings.php">Cancel</a>
             </div>
         </form>
