@@ -400,6 +400,7 @@ mysqli_free_result($result);
 
             // Attempt to execute the prepared statement
             if (!mysqli_stmt_execute($stmt)) {
+              die("I died here.");
               $_SESSION['php_err'] = "general(2)";
               $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
               header("Location: https://panicstudy.com/");
@@ -470,7 +471,7 @@ mysqli_free_result($result);
               }
           }
 
-          die("I died");
+          //did not die here
           $_SESSION['php_err'] = "general(2)";
           $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
           header("Location: https://panicstudy.com/");
@@ -485,56 +486,6 @@ mysqli_free_result($result);
 
 
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // Close statement
 mysqli_stmt_close($stmt);
