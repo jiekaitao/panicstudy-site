@@ -343,34 +343,28 @@ mysqli_free_result($result);
 
 
 
-            #Statement 2 gets the club id
-            $sql = "SELECT club_id FROM clubs WHERE domain = ?";
-            $stmt = mysqli_prepare($link, $sql);
+        #Statement 2 gets the club id
+        $sql = "SELECT club_id FROM clubs WHERE domain = ?";
+        $stmt = mysqli_prepare($link, $sql);
 
-            mysqli_stmt_bind_param($stmt, "s", $param_domain);
-            $param_domain = $_SESSION['domain'];
+        mysqli_stmt_bind_param($stmt, "s", $param_domain);
+        $param_domain = $_SESSION['domain'];
 
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_store_result($stmt);
+        mysqli_stmt_bind_result($stmt, $club_id_temp);
+        if(mysqli_stmt_fetch($stmt)){
 
-            mysqli_stmt_execute($stmt);
-            mysqli_stmt_store_result($stmt);
-            mysqli_stmt_bind_result($stmt, $club_id_temp);
-            if(mysqli_stmt_fetch($stmt)){
+        // Store data in session variables
+        $club_id = $club_id_temp;
 
-                    // Store data in session variables
-                    $club_id = $club_id_temp;
-
-            // close the result.
-            mysqli_free_result($result);
+        // close the result.
+        mysqli_free_result($result);
         // Close statement
         mysqli_stmt_close($stmt);
 
-      }
-        
-
-
-
-
-
+        }
+          
 
 
         // Statement 3 will be the insertion
@@ -415,18 +409,13 @@ mysqli_free_result($result);
         }
         // Close statement
         mysqli_stmt_close($stmt);
-        
-    }
     
     // Close connection
     mysqli_close($link);
 
-
-
-
-
+  }
+  
 }
-
                   //send myself an email
                   $email = new \SendGrid\Mail\Mail();
                   $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
