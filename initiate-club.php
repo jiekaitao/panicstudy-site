@@ -273,8 +273,6 @@ mysqli_free_result($result);
                   
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
-                  /*
-
 
                   require './vendor/autoload.php';
 
@@ -297,8 +295,6 @@ mysqli_free_result($result);
                     print_r($response->headers());
                     print $response->body() . "\n";
 
-
-*/
                     $timee = new Datetime("now");
                     $timestamp = $timee->format('U');
 
