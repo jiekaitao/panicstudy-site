@@ -49,13 +49,6 @@ mysqli_stmt_close($stmt);
 
 
 
-
-
-
-
-
-
-
   $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
   $stmt = mysqli_prepare($link, $sql);
 
@@ -315,6 +308,8 @@ mysqli_free_result($result);
 
                     $timee = new Datetime("now");
                     $timestamp = $timee->format('U');
+
+                    die("Dide here ewgwergwergewrg");
 
 
 
