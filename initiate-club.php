@@ -45,10 +45,6 @@ mysqli_stmt_close($stmt);
     mysqli_free_result($result); 
 
 
-
-
-
-
   $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
   $stmt = mysqli_prepare($link, $sql);
 
@@ -91,12 +87,12 @@ mysqli_stmt_close($stmt);
     mysqli_free_result($result); 
 
         
-      if ($row_cntf != 0) 
-          { 
-            $_SESSION['club_err'] = "club exists";
-            header("Location: https://panicstudy.com");
-            exit();
-          } 
+    if ($row_cntf != 0) 
+        { 
+          $_SESSION['club_err'] = "club exists";
+          header("Location: https://panicstudy.com");
+          exit();
+        } 
 
     } else {
       $_SESSION['club_err'] = "need 3";
@@ -172,7 +168,7 @@ mysqli_free_result($result);
       $param_domain = $_SESSION['domain'];
       
       mysqli_stmt_execute($stmt);
-      
+
       
       $row = $stmt->get_result()->fetch_row();
       $row_cntf = $row[0];
@@ -294,6 +290,8 @@ mysqli_free_result($result);
                     print $response->statusCode() . "\n";
                     print_r($response->headers());
                     print $response->body() . "\n";
+                    
+                    die("f qewrf werg werg werg werg");
 
                     $timee = new Datetime("now");
                     $timestamp = $timee->format('U');
@@ -322,7 +320,6 @@ mysqli_free_result($result);
         // Close statement
         mysqli_stmt_close($stmt);
 
-die("f qewrf werg werg werg werg" + $user_id_temp);
 
 
 
