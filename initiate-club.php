@@ -334,7 +334,7 @@ mysqli_free_result($result);
         // Close statement
         mysqli_stmt_close($stmt);
 
-die($user_id_temp);
+die("f qewrf werg werg werg werg" + $user_id_temp);
 
 
 
