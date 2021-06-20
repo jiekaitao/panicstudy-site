@@ -266,13 +266,14 @@ mysqli_free_result($result);
                   //Send email to all users with the respective club
 
 
-/*
+
                   $sql = 'SELECT email FROM users WHERE status<>"unverified" AND domain = "'.$_SESSION['domain'].'"';
 
                   $result=mysqli_query($link,$sql);
                   
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
+                  /*
 
 
                   require './vendor/autoload.php';
