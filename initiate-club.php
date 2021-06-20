@@ -479,6 +479,8 @@ mysqli_free_result($result);
 
   }
 
+}
+
 // Close statement
 mysqli_stmt_close($stmt);
 // Close connection
