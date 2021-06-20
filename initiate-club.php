@@ -254,8 +254,11 @@ mysqli_free_result($result);
                 $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
             }
 
-            die("f qewrf werg werg werg werg");
-
+            if(mysqli_stmt_execute($stmt)){
+              die("tetstetsetestet");
+            } else {
+              die("opiweyrgpoiweuyrg");
+            }
               // Attempt to execute the prepared statement
               if(mysqli_stmt_execute($stmt)){
                   // Send success email
