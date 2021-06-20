@@ -254,6 +254,8 @@ mysqli_free_result($result);
                 $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
             }
 
+            die("f qewrf werg werg werg werg");
+
               // Attempt to execute the prepared statement
               if(mysqli_stmt_execute($stmt)){
                   // Send success email
@@ -290,13 +292,10 @@ mysqli_free_result($result);
                     print $response->statusCode() . "\n";
                     print_r($response->headers());
                     print $response->body() . "\n";
-                    
-                    die("f qewrf werg werg werg werg");
+
 
                     $timee = new Datetime("now");
                     $timestamp = $timee->format('U');
-
-
 
             #statement 1 gets the user_id
             $sql = "SELECT user_id FROM clubs WHERE email = ?";
