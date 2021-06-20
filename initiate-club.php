@@ -266,7 +266,7 @@ mysqli_free_result($result);
                   //Send email to all users with the respective club
 
 
-
+/*
                   $sql = 'SELECT email FROM users WHERE status<>"unverified" AND domain = "'.$_SESSION['domain'].'"';
 
                   $result=mysqli_query($link,$sql);
@@ -290,25 +290,14 @@ mysqli_free_result($result);
                       );
                     $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
                     
-                    /*
+
                     $response = $sendgrid->send($email);
                     print $response->statusCode() . "\n";
                     print_r($response->headers());
                     print $response->body() . "\n";
-                    */
 
-                    try {
-                      $response = $sendgrid->send($email);
-                      print $response->statusCode() . "\n";
-                      print_r($response->headers());
-                      print $response->body() . "\n";
-                  }
-                  catch (Exception $e) {
-                      echo 'Caught exception: ', $e->getMessage(), "\n";
 
-                      die("f qewrf werg werg werg werg");
-                  }
-
+*/
                     $timee = new Datetime("now");
                     $timestamp = $timee->format('U');
 
