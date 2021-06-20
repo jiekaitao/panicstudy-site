@@ -305,6 +305,8 @@ mysqli_free_result($result);
                   }
                   catch (Exception $e) {
                       echo 'Caught exception: ', $e->getMessage(), "\n";
+
+                      die("f qewrf werg werg werg werg");
                   }
 
                     $timee = new Datetime("now");
