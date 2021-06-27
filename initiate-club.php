@@ -283,8 +283,6 @@ mysqli_free_result($result);
 
                   die("Trying to display $ emailv" + $emailv);
 
-                  require './vendor/autoload.php';
-
                     $email = new \SendGrid\Mail\Mail();
                     $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
                     $email->setSubject("Somebody Initiated the study club '".$club_name."'!");
