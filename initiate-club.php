@@ -5,7 +5,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header("Location: https://panicstudy.com/login.php?location=" . urlencode($_SERVER['REQUEST_URI']));
     exit();
   }
-//require_once "refreshdata.php";
+require_once "refreshdata.php";
 
 
 
@@ -281,7 +281,7 @@ mysqli_free_result($result);
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
 
-                  die("Trying to display $ emailv" + $emailv);
+                  die("Trying to display $ emailv" + gettype($emailv));
 
                     $email = new \SendGrid\Mail\Mail();
                     $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
