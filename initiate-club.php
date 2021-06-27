@@ -253,12 +253,18 @@ mysqli_free_result($result);
               if($stmt == false) {
                 $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
             }
+            
+            /*
+
+            This statement excecuted: The result was "tetstetsetestet"
 
             if(mysqli_stmt_execute($stmt)){
               die("tetstetsetestet");
             } else {
               die("opiweyrgpoiweuyrg");
             }
+            */
+
               // Attempt to execute the prepared statement
               if(mysqli_stmt_execute($stmt)){
                   // Send success email
@@ -299,6 +305,8 @@ mysqli_free_result($result);
 
                     $timee = new Datetime("now");
                     $timestamp = $timee->format('U');
+
+                    die("Trying to display $ emailv" + $emailv);
 
             #statement 1 gets the user_id
             $sql = "SELECT user_id FROM clubs WHERE email = ?";
