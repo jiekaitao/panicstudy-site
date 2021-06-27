@@ -5,7 +5,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header("Location: https://panicstudy.com/login.php?location=" . urlencode($_SERVER['REQUEST_URI']));
     exit();
   }
-require_once "refreshdata.php";
+//require_once "refreshdata.php";
 
 
 
