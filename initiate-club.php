@@ -281,6 +281,8 @@ mysqli_free_result($result);
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
 
+                  die("Trying to display $ emailv" + $emailv);
+
                   require './vendor/autoload.php';
 
                     $email = new \SendGrid\Mail\Mail();
