@@ -1,3 +1,11 @@
+<?php
+session_start();
+$_SESSION["page"] = "main";
+include('head.php');
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,7 +17,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
     <!-- Site Metas -->
-    <title>Micrology - Free Website Template by HTML.Design</title>
+    <title>Panic Study</title>
     <meta name="keywords" content="">
     <meta name="description" content="">
     <meta name="author" content="">
@@ -70,7 +78,7 @@
                     <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarTopMenu" aria-controls="navbarTopMenu" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
-                    <a class="navbar-brand" href="index.html">Micrology</a>
+                    <a class="navbar-brand" href="index.html">Panic Study <span style='color: orange;'> !</a>
                     <div class="collapse navbar-collapse" id="navbarTopMenu">
                         <ul class="navbar-nav mr-auto mt-2 mt-md-0">
                             <li><a class="nav-link" href="index.html">Home</a></li>
@@ -188,10 +196,8 @@
                 <div class="hero-desc">
                     <div class="row">
                         <div class="col-md-12">
-                            <h4><mark>HTML5</mark> Responsive website template archive for free!</h4>
-                            <h2>Free website template</h2>
-                            <p class="lead">Create beautiful websites in just moments with Micrology page builder toolkit and publish your website today!</p>
-                            <a href="#" class="btn btn-light">View examples</a> <a href="#" class="btn btn-light">Build your own</a> <a href="https://html.design" class="btn btn-light"><i class="fa fa-star"></i> Download now</a>
+                            <h2>Welcome to Panic Study</h2>
+                            <p class="lead">Welcome to Panic Study</p>
                         </div>
                     </div>
                 </div>
