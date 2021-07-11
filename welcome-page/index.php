@@ -1,6 +1,6 @@
 <?php
 session_start();
-$_SESSION["page"] = "main";
+$_SESSION["page"] = "Welcome";
 include('head.php');
 ?>
 
