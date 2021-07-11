@@ -1,4 +1,4 @@
-<?php header( 'Location: https://panicstudy.com/main' ) ;  ?
+<?php header( 'Location: https://panicstudy.com/main' ) ;  
 
 
 
@@ -19,4 +19,4 @@
 
 
 
->
+?>
