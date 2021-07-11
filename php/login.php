@@ -114,7 +114,7 @@ if($_SESSION['captcha-verified']!=true) {
         $_SESSION['psswd_err'] = "missing";
         header("Location: https://panicstudy.com/login");
         exit();
-    } else{
+    } else {
             $salt              = getenv('SALT');
             $salt2             = getenv('SALT1');
             $salt_for_0        = getenv('SALT2');
