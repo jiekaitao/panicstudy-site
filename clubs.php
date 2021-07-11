@@ -6,7 +6,7 @@
 
 <?php 
 session_start();
-$_SESSION['page'] = "clubs";
+$_SESSION['page'] = "";
 include('head.php'); 
 ?>
     
@@ -16,10 +16,10 @@ include('head.php');
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">Study Clubs</h1>
+            <h1 class="text-white font-weight-bold">Study </h1>
             <div class="custom-breadcrumbs">
               <a href="#">Home</a> <span class="mx-2 slash">/</span>
-              <span class="text-white"><strong>Clubs</strong></span>
+              <span class="text-white"><strong></strong></span>
             </div>
           </div>
         </div>
@@ -76,12 +76,12 @@ include('head.php');
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
-              <img src="images/clubs_info.gif" alt="Image" class="img-fluid img-shadow" alt="animated" />
+              <img src="images/_info.gif" alt="Image" class="img-fluid img-shadow" alt="animated" />
             </a>
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">What are online study clubs?</h2>
-            <p class="lead">Online study clubs are groups of users who share the same email domain. <br>
+            <h2 class="section-title mb-3">What are online study ?</h2>
+            <p class="lead">Online study  are groups of users who share the same email domain. <br>
             
 <?php if ($_SESSION['loggedin']!=true) { ?>
 <i>(Ex. example@<b>domain.com</b>)</i><?php } else { ?>
@@ -121,7 +121,7 @@ include('head.php');
     if($_SESSION['status']!="unverified") {
 
 //check if a club exists
-  $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
+  $query = 'SELECT * FROM  WHERE domain = "' . $_SESSION['domain'] . '"';
   
   // Execute the query and store the result set 
   $result = mysqli_query($link, $query);
@@ -137,7 +137,7 @@ include('head.php');
   mysqli_stmt_close($stmt);
 
     //Check if club association exists ( if user is enrolled )
-    $sql = "SELECT * FROM in_clubs WHERE user_id = ?";
+    $sql = "SELECT * FROM in_ WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
     $param_id = $_SESSION['id'];
@@ -162,7 +162,7 @@ include('head.php');
           // Close statement
           mysqli_stmt_close($stmt);
           //Check if club is verified by panicstudy
-            $sql = "SELECT status FROM clubs WHERE domain = ?";
+            $sql = "SELECT status FROM  WHERE domain = ?";
             $stmt = mysqli_prepare($link, $sql);
             mysqli_stmt_bind_param($stmt, "i", $param_domain);
             $param_domain = $_SESSION['domain'];
@@ -239,7 +239,7 @@ include('head.php');
           // Close statement
           mysqli_stmt_close($stmt);
           //Check if club is verified by panicstudy
-            $sql = "SELECT status FROM clubs WHERE domain = ?";
+            $sql = "SELECT status FROM  WHERE domain = ?";
             $stmt = mysqli_prepare($link, $sql);
             mysqli_stmt_bind_param($stmt, "i", $param_domain);
             $param_domain = $_SESSION['domain'];
