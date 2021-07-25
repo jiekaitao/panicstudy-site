@@ -144,7 +144,7 @@ $param_domain = $_SESSION['domain'];
 
 mysqli_stmt_execute($stmt);
 
-
+-
 $row = $stmt->get_result()->fetch_row();
 $row_cnt = $row[0];
 
@@ -273,15 +273,13 @@ mysqli_free_result($result);
                   //Send email to all users with the respective club
 
 
-
-                  $sql = 'SELECT email FROM users WHERE status<>"member" AND domain = "'.$_SESSION['domain'].'"';
+                  //Remember that STATUS MUST EQUAL MEMBER OTHERWISE WILL REFERENCE NULL!!!
+                  $sql = 'SELECT email FROM users WHERE status<>"unverified" AND domain = "'.$_SESSION['domain'].'"';
 
                   $result=mysqli_query($link,$sql);
                   
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
-
-                  die("Trying to display $ emailv" + $emailv);
 
                     $email = new \SendGrid\Mail\Mail();
                     $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
@@ -310,9 +308,6 @@ mysqli_free_result($result);
 
 
 
-
-
-                    die("Trying to display $ emailv" + $emailv);
 
 
 /*
