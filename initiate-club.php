@@ -281,7 +281,7 @@ mysqli_free_result($result);
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
 
-                  die("Trying to display $ emailv" + gettype($emailv));
+                  die("Trying to display $ emailv" + $emailv);
 
                     $email = new \SendGrid\Mail\Mail();
                     $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
