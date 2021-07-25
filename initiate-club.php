@@ -306,8 +306,16 @@ mysqli_free_result($result);
                     $timee = new Datetime("now");
                     $timestamp = $timee->format('U');
 
+
+
+
+
+
+
                     die("Trying to display $ emailv" + $emailv);
 
+
+/*
             #statement 1 gets the user_id
             $sql = "SELECT user_id FROM clubs WHERE email = ?";
             $stmt = mysqli_prepare($link, $sql);
@@ -370,6 +378,16 @@ mysqli_free_result($result);
         }
 
 
+
+
+
+        */
+
+        //DEBUG LINE DELETE
+        header("Location: https://panicstudy.com/");
+        exit();
+
+
         if ($stmt == true) {
             //if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
@@ -381,7 +399,7 @@ mysqli_free_result($result);
             $param_assoc_time = $timestamp;
             $param_club_id = $club_id;
 
-            die($param_userID + " I DIED " + $param_assoc_time + " " + $param_club_id);
+            //die($param_userID + " I DIED " + $param_assoc_time + " " + $param_club_id);
             
 
             // Attempt to execute the prepared statement
