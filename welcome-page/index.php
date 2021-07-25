@@ -2,6 +2,11 @@
 session_start();
 $_SESSION["page"] = "Welcome";
 include('head.php');
+
+die($_SESSION["username"]);
+$_SESSION["email"];
+$_SESSION["name"];
+
 ?>
 
 
