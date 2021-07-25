@@ -37,7 +37,7 @@ if($_SESSION["page"] == "main") {
   <span
      class="txt-rotate"
      data-period="2000"
-     data-rotate='[ "competitive.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours.", "fun.", "totally tubular." ]'>
+     data-rotate='[ "competitive.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours.", "fun.", "not boring." ]'>
   </span>
 </h1>
 </div>
