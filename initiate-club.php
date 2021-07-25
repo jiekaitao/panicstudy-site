@@ -34,8 +34,6 @@ mysqli_stmt_store_result($stmt);
 // Close statement
 mysqli_stmt_close($stmt);
 
-// close the result. 
-mysqli_free_result($result); 
     
   if ($row_cntf != 0) 
       { 
@@ -43,7 +41,9 @@ mysqli_free_result($result);
         header("Location: https://panicstudy.com");
         exit();
       } 
-
+      
+// close the result. 
+mysqli_free_result($result); 
 
   $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
   $stmt = mysqli_prepare($link, $sql);
@@ -144,7 +144,7 @@ $param_domain = $_SESSION['domain'];
 
 mysqli_stmt_execute($stmt);
 
--
+
 $row = $stmt->get_result()->fetch_row();
 $row_cnt = $row[0];
 
