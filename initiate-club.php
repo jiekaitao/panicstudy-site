@@ -34,6 +34,8 @@ mysqli_stmt_store_result($stmt);
 // Close statement
 mysqli_stmt_close($stmt);
 
+// close the result. 
+mysqli_free_result($result); 
     
   if ($row_cntf != 0) 
       { 
@@ -41,8 +43,6 @@ mysqli_stmt_close($stmt);
         header("Location: https://panicstudy.com");
         exit();
       } 
-    // close the result. 
-    mysqli_free_result($result); 
 
 
   $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
@@ -274,14 +274,14 @@ mysqli_free_result($result);
 
 
 
-                  $sql = 'SELECT email FROM users WHERE status<>"unverified" AND domain = "'.$_SESSION['domain'].'"';
+                  $sql = 'SELECT email FROM users WHERE status<>"member" AND domain = "'.$_SESSION['domain'].'"';
 
                   $result=mysqli_query($link,$sql);
                   
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
 
-                  die("Trying to display $ emailv" + strval($emailv));
+                  die("Trying to display $ emailv" + $emailv);
 
                     $email = new \SendGrid\Mail\Mail();
                     $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
