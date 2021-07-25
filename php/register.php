@@ -285,12 +285,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
                     $_SESSION["toast_sign_up"] = true;
                     $_SESSION["successful_register"] = true;
-                    die("Success?");
                     header("Location: https://panicstudy.com/welcome-page/index");
                     exit();
                 } else {
                     $_SESSION['email_err'] = "temp mail";
-                    header("Location: https://panicstudy.com/login");
+                    header("Location: https://panicstudy.com/welcome-page/index");
                     exit();
                 }
                 

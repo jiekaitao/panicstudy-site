@@ -6,7 +6,7 @@
 
 <?php 
 session_start();
-$_SESSION['page'] = "";
+$_SESSION['page'] = "clubs";
 include('head.php'); 
 ?>
     
@@ -19,7 +19,7 @@ include('head.php');
             <h1 class="text-white font-weight-bold">Study </h1>
             <div class="custom-breadcrumbs">
               <a href="#">Home</a> <span class="mx-2 slash">/</span>
-              <span class="text-white"><strong></strong></span>
+              <span class="text-white"><strong>Clubs</strong></span>
             </div>
           </div>
         </div>
@@ -76,7 +76,7 @@ include('head.php');
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
-              <img src="images/_info.gif" alt="Image" class="img-fluid img-shadow" alt="animated" />
+              <img src="images/clubs_info.gif" alt="Image" class="img-fluid img-shadow" alt="animated" />
             </a>
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
