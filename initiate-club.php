@@ -273,14 +273,15 @@ mysqli_free_result($result);
                   //Send email to all users with the respective club
 
 
-
-                  $sql = 'SELECT email FROM users WHERE status<>"unverified" AND domain = "'.$_SESSION['domain'].'"';
+                  // Reminder that <> means NOT equal to
+                  $sql = 'SELECT email FROM users WHERE status<>"member" AND domain = "'.$_SESSION['domain'].'"';
 
                   $result=mysqli_query($link,$sql);
                   
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
 
+                  //If this crashes, it could be the result of having 
                   die("Trying to display $ emailv" + strval($emailv));
 
                     $email = new \SendGrid\Mail\Mail();
