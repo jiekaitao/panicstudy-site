@@ -282,7 +282,7 @@ mysqli_free_result($result);
                   $emailv = $row['email'];
 
                   //If this crashes, it could be the result of having null OR the emailv row element in the line above returned. 
-                  //die("Trying to display $ emailv" + strval($emailv));
+                  die("Trying to display $ emailv" + strval($emailv));
 
                     $email = new \SendGrid\Mail\Mail();
                     $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
@@ -309,7 +309,8 @@ mysqli_free_result($result);
 
 
 
-/*
+       // Where previous reversion comment started
+
             #statement 1 gets the user_id
             $sql = "SELECT user_id FROM clubs WHERE email = ?";
             $stmt = mysqli_prepare($link, $sql);
@@ -402,7 +403,7 @@ mysqli_free_result($result);
               exit();
             }
 
-                    */
+       // Where previous reversion comment ended
 
 
         }
@@ -482,7 +483,7 @@ exit();
 
 
 
-  }
+}
 
 
 
