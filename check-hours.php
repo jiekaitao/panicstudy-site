@@ -6,8 +6,8 @@ require_once "config.php";
 $sql = "SELECT total_hours FROM users WHERE username = ?";
 $stmt = mysqli_prepare($link, $sql);
 
-$param_username = $_GET['username'];
 mysqli_stmt_bind_param($stmt, "s", $param_username);
+$param_username = $_GET['username'];
 
 // Attempt to execute the prepared statement
 if (mysqli_stmt_execute($stmt)) {
@@ -20,8 +20,9 @@ if (mysqli_stmt_execute($stmt)) {
         if(mysqli_stmt_num_rows($stmt) == 1) {
 
             die("User " + $param_username + "has " + $hours + "hours! :)");
-
-    }
+        } else {
+            die(strval(mysqli_stmt_num_rows($stmt)))
+        }
 
 }
 die("This is a test");
