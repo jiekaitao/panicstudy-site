@@ -41,10 +41,12 @@ mysqli_stmt_close($stmt);
 <head>
 
 
-<form>
+<form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">
 
 <input type="text" name="name" value="<?php echo $username;?>">
-
+<br>
+<br>
+<input type="submit" name="submit" value="Submit"> 
 </form>
 
 
