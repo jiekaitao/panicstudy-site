@@ -484,7 +484,7 @@ exit();
 
   }
 
-}
+
 
 // Close statement
 mysqli_stmt_close($stmt);
