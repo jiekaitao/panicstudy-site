@@ -413,60 +413,61 @@ mysqli_free_result($result);
     // Close connection
     mysqli_close($link);
 
+  }
+
+//end if stmt was true (ran correctly)
 }
 
 
 
 
 
+      //send myself an email
+      $email = new \SendGrid\Mail\Mail();
+      $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
+      $email->setSubject("New study club needs validation: '".$club_name."'!");
+      $email->addTo("jietao@rivieraschools.com", "Club Members");
+      $email->addContent("text/html", "<html> New club requesting validation: ".$club_name.". School is ".$school_state.". Created by ".$_SESSION['id'].". State is ".$school_state." <br>
+      <br>
+      <b>
+      Suggested SQL query: <br>
+      UPDATE clubs SET status = 'verified' WHERE domain = '".$_SESSION['domain']."';
+      <br>
+      </b>
+      </html>"
 
+        );
+      $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
 
-        //send myself an email
-        $email = new \SendGrid\Mail\Mail();
-        $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
-        $email->setSubject("New study club needs validation: '".$club_name."'!");
-        $email->addTo("jietao@rivieraschools.com", "Club Members");
-        $email->addContent("text/html", "<html> New club requesting validation: ".$club_name.". School is ".$school_state.". Created by ".$_SESSION['id'].". State is ".$school_state." <br>
-        <br>
-        <b>
-        Suggested SQL query: <br>
-        UPDATE clubs SET status = 'verified' WHERE domain = '".$_SESSION['domain']."';
-        <br>
-        </b>
-        </html>"
+      /* Code copied from below, debugging not necessary */
+      $response = $sendgrid->send($email);
+      print $response->statusCode() . "\n";
+      print_r($response->headers());
+      print $response->body() . "\n";
 
-          );
-        $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+      /*
+      try {
+          $response = $sendgrid->send($email);
+          print $response->statusCode() . "\n";
+          print_r($response->headers());
+          print $response->body() . "\n";
+      } catch (Exception $e) {
+          echo 'Caught exception: ',  $e->getMessage(), "\n";
+      }
+      */
 
-        /* Code copied from below, debugging not necessary */
-        $response = $sendgrid->send($email);
-        print $response->statusCode() . "\n";
-        print_r($response->headers());
-        print $response->body() . "\n";
-
-        /*
-        try {
-            $response = $sendgrid->send($email);
-            print $response->statusCode() . "\n";
-            print_r($response->headers());
-            print $response->body() . "\n";
-        } catch (Exception $e) {
-            echo 'Caught exception: ',  $e->getMessage(), "\n";
-        }
-        */
-
-        $_SESSION['clubs'] = "created";
-        header("Location: https://panicstudy.com/");
-        exit();
-
-
-    } else {
-      //did not die here
-      $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
-      $_SESSION['php_err'] = "general(1)";
+      $_SESSION['clubs'] = "created";
       header("Location: https://panicstudy.com/");
       exit();
-    }
+
+
+  } else {
+    //did not die here
+    $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
+    $_SESSION['php_err'] = "general(1)";
+    header("Location: https://panicstudy.com/");
+    exit();
+  }
 }
 
 //did not die here
