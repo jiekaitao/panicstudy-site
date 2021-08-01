@@ -12,6 +12,7 @@ $stmt = mysqli_prepare($link, $sql);
 mysqli_stmt_bind_param($stmt, "s", $param_username);
 $param_username = $_POST['username'];
 
+die($_POST['username']);
 
 // Attempt to execute the prepared statement
 if (mysqli_stmt_execute($stmt)) {
