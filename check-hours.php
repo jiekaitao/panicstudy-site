@@ -3,7 +3,7 @@
 
 
 $_SESSION["page"] = "Hours";
-include('head.php');
+//include('head.php');
 
 
 session_start();
@@ -17,7 +17,10 @@ $stmt = mysqli_prepare($link, $sql);
 mysqli_stmt_bind_param($stmt, "s", $param_username);
 $param_username = $_POST['username'];
 
-die($_POST['username']);
+echo $_POST['username'];
+die("test" + $_POST['username']);
+exit();
+
 
 // Attempt to execute the prepared statement
 if (mysqli_stmt_execute($stmt)) {
@@ -51,11 +54,11 @@ mysqli_stmt_close($stmt);
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">FAQ</h1>
+            <h1 class="text-white font-weight-bold">Check Hours</h1>
             <div class="custom-breadcrumbs">
             <a href="https://panicstudy.com">Home</a> <span class="mx-2 slash">/</span>
               <span class="text-white"><a href="#">Misc.</a></span><span class="mx-2 slash">/</span>
-              <span class="text-white"><strong>FAQ</strong></span>
+              <span class="text-white"><strong>Check Hours</strong></span>
             </div>
           </div>
         </div>
@@ -65,7 +68,13 @@ mysqli_stmt_close($stmt);
 
 <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">
 
+<br>
+<br>
+<br>
+<br>
 <input type="text" name="name" value="<?php echo $username;?>">
+<br>
+<br>
 <br>
 <br>
 <input type="submit" name="submit" value="Submit"> 
@@ -76,6 +85,6 @@ mysqli_stmt_close($stmt);
 
 
 <?php
-require_once("footer.php");
+//require_once("footer.php");
 ?>
 </html>
