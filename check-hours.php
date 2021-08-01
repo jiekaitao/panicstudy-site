@@ -1,7 +1,12 @@
 <?php
-session_start();
 
-require_once "header.php";
+
+
+$_SESSION["page"] = "Hours";
+include('head.php');
+
+
+session_start();
 
 if($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -12,6 +17,7 @@ $stmt = mysqli_prepare($link, $sql);
 mysqli_stmt_bind_param($stmt, "s", $param_username);
 $param_username = $_POST['username'];
 
+die($_POST['username']);
 
 // Attempt to execute the prepared statement
 if (mysqli_stmt_execute($stmt)) {
@@ -38,7 +44,23 @@ mysqli_stmt_close($stmt);
 ?>
 
 <!DOCTYPE html>
-<head>
+
+
+    <!-- HOME -->
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7">
+            <h1 class="text-white font-weight-bold">FAQ</h1>
+            <div class="custom-breadcrumbs">
+            <a href="https://panicstudy.com">Home</a> <span class="mx-2 slash">/</span>
+              <span class="text-white"><a href="#">Misc.</a></span><span class="mx-2 slash">/</span>
+              <span class="text-white"><strong>FAQ</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
 
 <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">
@@ -51,7 +73,7 @@ mysqli_stmt_close($stmt);
 </form>
 
 
-</head>
+
 
 <?php
 require_once("footer.php");
