@@ -3,7 +3,9 @@ session_start();
 
 require_once "config.php";
 
-$sql = "SELECT total_hours FROM users WHERE username = jacktao#4539";
+die($_GET['username']);
+
+$sql = "SELECT total_hours FROM users WHERE username = ?";
 $stmt = mysqli_prepare($link, $sql);
 
 
