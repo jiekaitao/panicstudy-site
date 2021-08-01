@@ -273,16 +273,16 @@ mysqli_free_result($result);
                   //Send email to all users with the respective club
 
 
-                  // Reminder that <> means NOT equal to
-                  $sql = 'SELECT email FROM users WHERE status<>"member" AND domain = "'.$_SESSION['domain'].'"';
+                  // Should return intended list.
+                  $sql = 'SELECT email FROM users WHERE status<>"unverified" AND domain = "'.$_SESSION['domain'].'"';
 
                   $result=mysqli_query($link,$sql);
                   
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
 
-                  //If this crashes, it could be the result of having 
-                  die("Trying to display $ emailv" + strval($emailv));
+                  //If this crashes, it could be the result of having null OR the emailv row element in the line above returned. 
+                  //die("Trying to display $ emailv" + strval($emailv));
 
                     $email = new \SendGrid\Mail\Mail();
                     $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
@@ -307,13 +307,6 @@ mysqli_free_result($result);
                     $timee = new Datetime("now");
                     $timestamp = $timee->format('U');
 
-
-
-
-
-
-
-                    die("Trying to display $ emailv" + $emailv);
 
 
 /*
@@ -382,11 +375,7 @@ mysqli_free_result($result);
 
 
 
-        */
 
-        //DEBUG LINE DELETE
-        header("Location: https://panicstudy.com/");
-        exit();
 
 
         if ($stmt == true) {
@@ -406,13 +395,14 @@ mysqli_free_result($result);
             // Attempt to execute the prepared statement
             if (!mysqli_stmt_execute($stmt)) {
 
-              //THIS IS WHERE IT FAILED
 
               $_SESSION['php_err'] = "general(2)";
               $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
               header("Location: https://panicstudy.com/");
               exit();
             }
+
+                    */
 
 
         }
