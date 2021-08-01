@@ -18,14 +18,11 @@ if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_fetch($stmt);
 
         if(mysqli_stmt_num_rows($stmt) == 1) {
-
+            
             die("User " + $param_username + "has " + $hours + "hours! :)");
-        } else {
-            die(strval(mysqli_stmt_num_rows($stmt)))
-        }
+    }
 
 }
-die("This is a test");
 
 // Close statement
 mysqli_stmt_close($stmt);
