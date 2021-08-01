@@ -65,7 +65,13 @@ mysqli_stmt_close($stmt);
 
 <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">
 
+<br>
+<br>
+<br>
+<br>
 <input type="text" name="name" value="<?php echo $username;?>">
+<br>
+<br>
 <br>
 <br>
 <input type="submit" name="submit" value="Submit"> 
