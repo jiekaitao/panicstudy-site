@@ -18,7 +18,7 @@ mysqli_stmt_bind_param($stmt, "s", $param_username);
 $param_username = $_POST['username'];
 
 echo $_POST['username'];
-die($_POST['username']);
+die("test" + $_POST['username']);
 exit();
 
 
