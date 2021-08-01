@@ -77,6 +77,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
         $name     = $_SESSION["name-stored"];
         $email    = $_SESSION["email-stored"];
+
         $password = $_SESSION["password-stored"];
         // Get Username
         $mailid = $email;
