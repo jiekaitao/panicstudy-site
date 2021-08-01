@@ -280,7 +280,7 @@ mysqli_free_result($result);
                   
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
-
+                  print(strval($emailv))
                   //If this crashes, it could be the result of having null OR the emailv row element in the line above returned. 
                   die("Trying to display $ emailv" + strval($emailv));
 
