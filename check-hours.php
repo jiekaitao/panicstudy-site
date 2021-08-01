@@ -27,7 +27,7 @@ if (mysqli_stmt_execute($stmt)) {
     }
 
 }
-
+die('Not successful.');
 
 // Close statement
 mysqli_stmt_close($stmt);
@@ -47,6 +47,7 @@ mysqli_stmt_close($stmt);
 <br>
 <br>
 <input type="submit" name="submit" value="Submit"> 
+
 </form>
 
 
