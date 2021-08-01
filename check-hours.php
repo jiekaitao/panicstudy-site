@@ -1,16 +1,16 @@
 <?php
 session_start();
 
-require_once "config.php";
+require_once "header.php";
 
-die($_GET['username']);
+if($_SERVER["REQUEST_METHOD"] == "POST") {
 
 $sql = "SELECT total_hours FROM users WHERE username = ?";
 $stmt = mysqli_prepare($link, $sql);
 
 
 mysqli_stmt_bind_param($stmt, "s", $param_username);
-$param_username = $_GET['username'];
+$param_username = $_POST['username'];
 
 
 // Attempt to execute the prepared statement
@@ -28,10 +28,29 @@ if (mysqli_stmt_execute($stmt)) {
 
 }
 
-die("This is a test");
 
 // Close statement
 mysqli_stmt_close($stmt);
 
+}
+
 
 ?>
+
+<!DOCTYPE html>
+<head>
+
+
+<form>
+
+<input type="text" name="name" value="<?php echo $username;?>">
+
+</form>
+
+
+</head>
+
+<?php
+require_once("footer.php");
+?>
+</html>
