@@ -3,7 +3,7 @@ session_start();
 
 require_once "config.php";
 
-$sql = "SELECT hours FROM users WHERE username = ?";
+$sql = "SELECT total_hours FROM users WHERE username = ?";
 $stmt = mysqli_prepare($link, $sql);
 
 mysqli_stmt_bind_param($stmt, "s", $param_username);
