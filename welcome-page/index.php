@@ -1,847 +1,541 @@
+
+
+<!doctype html>
+<html lang="en">
+
+
 <?php
 session_start();
-$_SESSION["page"] = "Welcome";
+$_SESSION["page"] = "";
 include('head.php');
-
-$_SESSION["username"];
-$_SESSION["email"];
-$_SESSION["name"];
-
 ?>
 
 
 
-<!DOCTYPE html>
-<html lang="en">
 
-    <!-- Basic -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-    <!-- Mobile Metas -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-    <!-- Site Metas -->
-    <title>Panic Study</title>
-    <meta name="keywords" content="">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <!-- HOME -->
 
-    <!-- Site Icons -->
-    <link rel="shortcut icon" href="../images/favicon-32x32.png" type="image/png" />
-    <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
-        <!-- All core CSS -->
-    <link href="css/bootstrap.css" rel="stylesheet">
-    <link href="css/font-awesome.min.css" rel="stylesheet">
-    <link href="css/all.css" rel="stylesheet">
-    <link href="style.css" rel="stylesheet">
-    <link href="css/responsive.css" rel="stylesheet">
-    <link href="css/colors.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Raleway:200,100,400" rel="stylesheet" type="text/css" />
+    <section class="home-section section-hero overlay bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
 
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
+      <div class="container">
+        <div class="row align-items-center justify-content-center">
+          <div class="col-md-12">
+            <div class="mb-5 text-center">
+            <div style='margin-top: -139px;'>
+<div class='slide-in-blurred-top' style='animation-delay: 1.2s;'>
+<img src='https://rps-wrpc.github.io/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
+</div>
+<div class="fade-in" style='animation-delay: 1.5s;'>
+<h1>Make studying
+  <span
+     class="txt-rotate"
+     data-period="2000"
+     data-rotate='[ "competitive.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours.", "fun.", "not boring." ]'>
+  </span>
+</h1>
+</div>
+  <h1 style='font-size: 2.4rem'>
+  <span
+     class="txt-rotate"
+     data-period="5000"
+     data-rotate='[ "Online community service opportunities for student educators. 🤯", "Get community service hours online, WOW" ]'>
+  </span>
+</h1>
+<hr class="style18">
+<br>
 
-</head>
-<body>
+<div class="fade-in" style='animation-delay: 2.4s;'>
+<p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></q></a></p>
+</div>
 
-    <div id="wrapper">
-        <div class="sidewrapper sidenav">
-            <div class="text-right"><a href="#" id="nav-close"><i class="flaticon-multiply"></i></a></div>
-            <div class="widget">
-                <div class="widget-title-sidebar">
-                    <h3><span><i class="fa fa-instagram"></i> Follow Us</span></h3>
-                </div><!-- end widget-title -->
+<script>
 
-                <div class="instagram-widget text-center">
-                    <p>This is a custom widget area, you can add anything here. An example Instagram widget area.</p>
+var TxtRotate = function(el, toRotate, period) {
+  this.toRotate = toRotate;
+  this.el = el;
+  this.loopNum = 0;
+  this.period = parseInt(period, 10) || 2000;
+  this.txt = '';
+  this.tick();
+  this.isDeleting = false;
+};
 
-                    <div class="image-area clearfix">
-                        <a href="#"><img src="upload/insta_01.jpg" alt="" class="img-fluid"></a>
-                        <a href="#"><img src="upload/insta_02.jpg" alt="" class="img-fluid"></a>
-                        <a href="#"><img src="upload/insta_03.jpg" alt="" class="img-fluid"></a>
-                        <a href="#"><img src="upload/insta_04.jpg" alt="" class="img-fluid"></a>
-                        <a href="#"><img src="upload/insta_05.jpg" alt="" class="img-fluid"></a>
-                        <a href="#"><img src="upload/insta_06.jpg" alt="" class="img-fluid"></a>
-                        <a href="#"><img src="upload/insta_07.jpg" alt="" class="img-fluid"></a>
-                        <a href="#"><img src="upload/insta_08.jpg" alt="" class="img-fluid"></a>
-                        <a href="#"><img src="upload/insta_09.jpg" alt="" class="img-fluid"></a>
-                        <a href="#"><img src="upload/insta_10.jpg" alt="" class="img-fluid"></a>
-                    </div>
-                </div><!-- end instagram-widget -->
-            </div><!-- end widget -->
+TxtRotate.prototype.tick = function() {
+  var i = this.loopNum % this.toRotate.length;
+  var fullTxt = this.toRotate[i];
 
-            <div class="footer-copy text-center">
-                <p>Thanks for using <a href="http://html.design">HTML Design</a> website templates</p>
-            </div><!-- end copy -->
-        </div><!-- end sidewrapper -->
+  if (this.isDeleting) {
+    this.txt = fullTxt.substring(0, this.txt.length - 1);
+  } else {
+    this.txt = fullTxt.substring(0, this.txt.length + 1);
+  }
 
-        <header class="header transparent-header">
-            <div class="container">
-                <nav class="navbar navbar-toggleable-md navbar-inverse yamm" id="slide-nav">
-                    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarTopMenu" aria-controls="navbarTopMenu" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <a class="navbar-brand" href="index.html">Panic Study <span style='color: orange;'> !</a>
-                    <div class="collapse navbar-collapse" id="navbarTopMenu">
-                        <ul class="navbar-nav mr-auto mt-2 mt-md-0">
-                            <li><a class="nav-link" href="index.html">Home</a></li>
-                            <li><a class="nav-link" href="index.html">About us</a></li>
-                            <li class="nav-item dropdown has-submenu">
-                                <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Dropdown</a>
-                                <ul class="dropdown-menu" aria-labelledby="dropdown05">
-                                    <li><a class="dropdown-item" href="#">Sub Dropdown <span class="hidden-md-down hidden-sm-down hidden-xs-down"><i class="fa fa-angle-right"></i></span></a>
-                                        <ul class="dropdown-menu">
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                        </ul>
-                                    </li>
-                                    <li><a class="dropdown-item" href="#">Sub Dropdown <span class="hidden-md-down hidden-sm-down hidden-xs-down"><i class="fa fa-angle-right"></i></span></a>
-                                        <ul class="dropdown-menu">
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                        </ul>
-                                    </li>
-                                    <li><a class="dropdown-item" href="#">Dropdown Item</a></li>
-                                    <li><a class="dropdown-item" href="#">Dropdown Item</a></li>
-                                    <li><a class="dropdown-item" href="#">Dropdown Item</a></li>
-                                    <li><a class="dropdown-item" href="#">Dropdown Item</a></li>
-                                    <li><a class="dropdown-item" href="#">Dropdown Item</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown yamm-fw nav-item has-submenu">
-                                <a class="nav-link dropdown-toggle" href="#" id="dropdown61" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Mega Menu</a>
-                                <ul class="dropdown-menu" aria-labelledby="dropdown61">
-                                    <li>
-                                        <div class="row">
-                                            <div class="col-lg-3 col-md-6 col-sm-12 col-xs-12">
-                                                <div class="mega-menu-items">
-                                                    <h4>First column</h4>
-                                                    <ol>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                    </ol>
-                                                </div><!-- end mega-menu-items -->
-                                            </div>
-                                            <div class="col-lg-3 col-md-6 col-sm-12 col-xs-12">
-                                                <div class="mega-menu-items">
-                                                    <h4>Second Block</h4>
-                                                    <ol>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                    </ol>
-                                                </div><!-- end mega-menu-items -->
-                                            </div>
+  this.el.innerHTML = '<span class="wrap">'+this.txt+'</span>';
 
-                                            <div class="col-lg-6 hidden-md-down hidden-sm-down hidden-xs-down">
-                                                <div class="menu-image">
-                                                    <img src="upload/menu-banner_01.jpg" alt="" class="img-fluid">
-                                                    <div class="menu-details">
-                                                        <p class="bolder">Build Your Own</p>
-                                                        <p>The Micrology comes with mega menu section<br> and HTML blocks.</p>
-                                                        <a href="#" class="btn btn-orange btn-sm withradius secbtn">Did you like?</a>
-                                                    </div>
-                                                </div><!-- end menu-image -->
-                                            </div>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li><a class="nav-link" href="index.html">Contact</a></li>
-                        </ul>
-                        <div class="nav navbar-nav ml-auto hidden-md-down hidden-sm-down hidden-xs-down">
-                            <div class="head-social">
-                                <a href="#" title="Facebook"><i class="fa fa-facebook"></i></a>
-                                <a href="#" title="Twitter"><i class="fa fa-twitter"></i></a>
-                                <a href="#" title="Instagram"><i class="fa fa-instagram"></i></a>
-                            </div>
+  var that = this;
+  var delta = 100 - Math.random() * 30;
 
-                            <div class="menu-right">
-                                <a href="shop-cart.html" title="View Cart"><i class="fa fa-shopping-basket"></i></a>
-                                <a id="nav-expander" href="#" title="Open Right Menu"><i class="fa fa-bars"></i></a>
-                            </div><!-- end social -->
-                        </div>
-                    </div>
-                </nav>
-            </div><!--/.container inside nav-->
-        </header>
+  if (this.isDeleting) { delta /= 2; }
 
-        <section class="hero">
-            <div class="magnifier grd3"></div>
-            <div class="container">
-                <div class="hero-desc">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h2>Welcome to Panic Study</h2>
-                            <p class="lead">Welcome to Panic Study</p>
-                        </div>
-                    </div>
+  if (!this.isDeleting && this.txt === fullTxt) {
+    delta = this.period;
+    this.isDeleting = true;
+  } else if (this.isDeleting && this.txt === '') {
+    this.isDeleting = false;
+    this.loopNum++;
+    delta = 500;
+  }
+
+  setTimeout(function() {
+    that.tick();
+  }, delta);
+};
+
+window.onload = function() {
+  var elements = document.getElementsByClassName('txt-rotate');
+  for (var i=0; i<elements.length; i++) {
+    var toRotate = elements[i].getAttribute('data-rotate');
+    var period = elements[i].getAttribute('data-period');
+    if (toRotate) {
+      new TxtRotate(elements[i], JSON.parse(toRotate), period);
+    }
+  }
+  // INJECT CSS
+  var css = document.createElement("style");
+  css.type = "text/css";
+  css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
+  document.body.appendChild(css);
+};
+
+            </script>
+            <br>
+            <br>
+<div class="bodyj fade-in" style='animation-delay: 2.88s;'>
+<div id="containerj">
+  <button class="learn-morej buttonj">
+    <span class="circlej" aria-hidden="true">
+      <span class="iconj arrowj"></span>
+    </span>
+    <span class="button-textj">Learn More</span>
+  </button>
+</div>
+  </div>
+</div>
+            <!--form method="post" class="search-jobs-form">
+              <div class="row mb-5">
+                <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                  <input type="text" class="form-control form-control-lg" placeholder="Study Club ID">
                 </div>
+                <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                  <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select School" onchange="javascript:location.href = this.value;">
+                    <option value="#">Riviera Prepratory School</option>
+                    <option disabled></option>
+                    <option disabled>Don't see your school?</option>
+                    <option value="https://panicstudy.com/school-invite">Click here</option>
+                  </select>
+                </div>
+                <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                  <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select Job Type">
+                    <option>Part Time</option>
+                    <option>Full Time</option>
+                  </select>
+                </div>
+                <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                  <button type="submit" class="btn btn-primary btn-lg btn-block text-white btn-search"><span class="icon-search icon mr-2"></span>Search Clubs</button>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 popular-keywords">
+                  <h3>Trending Keywords:</h3>
+                  <ul class="keywords list-unstyled m-0 p-0">
+                    <li><a href="#" class="">UI Designer</a></li>
+                    <li><a href="#" class="">Python</a></li>
+                    <li><a href="#" class="">Developer</a></li>
+                  </ul>
+                </div>
+              </div>
+            </form-->
+          </div>
+        </div>
+      </div>
+      <a href="#next" class="scroll-button smoothscroll">
+        <span class=" icon-keyboard_arrow_down"></span>
+      </a>
+
+    </section>
+
+    <p id="next"></p>
+    <!--section class="py-5 bg-image overlay-primary fixed overlay" id="next" style="background-image: url('images/hero_1.jpg');">
+      <div class="container">
+        <div class="row mb-5 justify-content-center">
+          <div class="col-md-7 text-center">
+            <h2 class="section-title mb-2 text-white">Panic Study Cumulative Stats</h2>
+            <p class="lead text-white">Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita unde officiis recusandae sequi excepturi corrupti.</p>
+          </div>
+        </div>
+        <div class="row pb-0 block__19738 section-counter">
+
+          <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
+            <div class="d-flex align-items-center justify-content-center mb-2">
+              <strong class="number" data-number="1930">0</strong>
             </div>
-            <a href="#first-section" class="bottom-button"><i class="flaticon-mouse"></i></a>
+            <span class="caption">Candidates</span>
+          </div>
 
-            <div class="top-message alert grd5">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <p><strong>Micrology Template</strong> comes with custom homepage sections and content blocks. Build your own website today. <a class="aaclose" href="#" data-dismiss="alert" aria-label="close" title="close">×</a></p>
-                        </div><!-- end col -->
-                    </div><!-- end row -->
-                </div><!-- end container -->
-            </div><!-- end top-message -->
-        </section><!-- end section -->
+          <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
+            <div class="d-flex align-items-center justify-content-center mb-2">
+              <strong class="number" data-number="54">0</strong>
+            </div>
+            <span class="caption">Jobs Posted</span>
+          </div>
 
-        <section class="section">
-            <div class="container">
-                <div class="section-title cpurple text-left">
-                    <h4>Find inspiration for your project</h4>
-                    <h2>Everyday, our team of experts hand picks the best new web designs from all over the world.</h2>
-                </div><!-- end section-title -->
+          <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
+            <div class="d-flex align-items-center justify-content-center mb-2">
+              <strong class="number" data-number="120">0</strong>
+            </div>
+            <span class="caption">Jobs Filled</span>
+          </div>
 
-                <div class="row">
-                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
-                        <div class="media service-style-03">
-                            <i class="d-flex mr-4 flaticon-open-box"></i>
-                            <div class="media-body">
-                                <h5 class="mt-0">Files In Your Dropbox</h5>
-                                <p>Sed vulputate turpis neque, non ultricies mi aliquet nec. Nam sed augue quis urna rutrum sagittis non et urna. Suspendisse vel lorem nullam.</p>
-                            </div><!-- end media-body -->
-                        </div><!-- end media -->
-                    </div><!-- end col -->
+          <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
+            <div class="d-flex align-items-center justify-content-center mb-2">
+              <strong class="number" data-number="550">0</strong>
+            </div>
+            <span class="caption">Companies</span>
+          </div>
 
-                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
-                        <div class="media service-style-03 mobmartop30">
-                            <i class="d-flex mr-4 flaticon-mail-send"></i>
-                            <div class="media-body">
-                                <h5 class="mt-0">E-Mail Support System</h5>
-                                <p>Morbi consectetur tortor vel varius laoreet. Cras ante diam, vestibulum sit amet dignissim sit amet, pellentesque eget diam aenean suscipit.</p>
-                            </div><!-- end media-body -->
-                        </div><!-- end media -->
-                    </div><!-- end col -->
-                </div><!-- end row -->
 
-                <hr class="invis1">
+        </div>
+      </div>
+    </section-->
 
-                <div class="row">
-                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
-                        <div class="media service-style-03">
-                            <i class="d-flex mr-4 flaticon-check-list"></i>
-                            <div class="media-body">
-                                <h5 class="mt-0">XML Import / Export</h5>
-                                <p>Nunc at dignissim leo. Nullam vulputate ac nulla consectetur tincidunt. Phasellus auctor malesuada odio vel eleifend. Suspendisse cras amet.</p>
-                            </div><!-- end media-body -->
-                        </div><!-- end media -->
-                    </div><!-- end col -->
+    <!--button onclick="snackbar()">Server Announcement Example</button>
+    <div id="snackbar">testing testing 123</div-->
 
-                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
-                        <div class="media service-style-03 mobmartop30">
-                            <i class="d-flex mr-4 flaticon-qr-code"></i>
-                            <div class="media-body">
-                                <h5 class="mt-0">Mobile Optimized</h5>
-                                <p>Suspendisse ultricies tincidunt libero, ut ultricies orci ultricies nec. Cras laoreet interdum dapibus. Morbi aliquam finibus ipsum sit sed.</p>
-                            </div><!-- end media-body -->
-                        </div><!-- end media -->
-                    </div><!-- end col -->
-                </div><!-- end row -->
-            </div><!-- end container -->
-        </section><!-- end section -->
 
-        <section id="first-section" class="section lb">
-            <div class="container">
-                <div class="section-title text-center">
-                    <h4>About Us</h4>
-                    <h2>Perfect for Designers & Developers</h2>
-                </div><!-- end section-title -->
+    <section class="site-section">
+      <div class="container">
 
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="service-style-01">
-                            <img src="upload/service_01.jpg" alt="" class="img-fluid">
-                            <div class="service-desc-01">
-                                <h4><i class="flaticon-3d"></i> 3D Print & Scanning</h4>
-                                <p>Fusce vitae sapien est. Nam mollis porttitor molestie.</p>
-                                <a href="#" class="readmore">Learn more</a>
-                            </div>
-                        </div><!-- end service-style-01 -->
-                    </div><!-- end col -->
+        <div class="row mb-5 justify-content-center">
+          <div class="col-md-7 text-center">
+            <h2 class="section-title mb-2">There are currently <?php echo htmlspecialchars($row_cnt); ?> study clubs</h2>
+          </div>
+        </div>
 
-                    <div class="col-md-4 mobmar30">
-                        <div class="service-style-01">
-                            <img src="upload/service_02.jpg" alt="" class="img-fluid">
-                            <div class="service-desc-01">
-                                <h4><i class="flaticon-photography"></i> Photography & Video</h4>
-                                <p>Phasellus ultricies libero at purus fermentum pharetra. </p>
-                                <a href="#" class="readmore">Learn more</a>
-                            </div>
-                        </div><!-- end service-style-01 -->
-                    </div><!-- end col -->
+        <ul class="job-listings mb-5">
 
-                    <div class="col-md-4">
-                        <div class="service-style-01">
-                            <img src="upload/service_03.jpg" alt="" class="img-fluid">
-                            <div class="service-desc-01">
-                                <h4><i class="flaticon-support"></i> Support via Forum</h4>
-                                <p>Donec lacus libero, aliquet eget nunc volutpat facili. </p>
-                                <a href="#" class="readmore">Learn more</a>
-                            </div>
-                        </div><!-- end service-style-01 -->
-                    </div><!-- end col -->
-                </div><!-- end row -->
-            </div><!-- end container -->
-        </section><!-- end section -->
 
-        <section class="section">
-            <div class="container">
-                <div class="section-title text-center">
-                    <h4>Services</h4>
-                    <h2>Why You Should to Choose Us</h2>
-                </div><!-- end section-title -->
 
-                <div class="row align-items-center">
-                    <div class="col-md-4">
-                        <div class="service-box text-center">
-                            <img src="images/icons/icon_01.png" alt="" class="img-fluid">
-                            <h4>Web Design</h4>
-                            <p>If you are looking responsive retina website template this service suitable for you. We design beautiful items.</p>
 
-                            <ul>
-                                <li>Website Templates</li>
-                                <li>WordPress Themes</li>
-                                <li>Mobile Applications</li>
-                                <li>Front-End Development</li>
-                            </ul>
 
-                            <a href="#" class="btn btn-primary btn-sm withradius secbtn withicon">Read more <i class="fa fa-long-arrow-right"></i></a>
-                        </div><!-- end box -->
-                    </div><!-- end col -->
 
-                    <div class="col-md-4 mobmar30">
-                        <div class="service-box text-center">
-                            <img src="images/icons/icon_02.png" alt="" class="img-fluid">
-                            <h4>Graphic Design</h4>
-                            <p>We create amazing business card designs, banner amd corporate identity items for your next business projects.</p>
 
-                            <ul>
-                                <li>PSD to HTML</li>
-                                <li>Business Card</li>
-                                <li>Corporate Identity</li>
-                                <li>Banner Design</li>
-                            </ul>
 
-                            <a href="#" class="btn btn-primary btn-sm withradius secbtn withicon">Read more <i class="fa fa-long-arrow-right"></i></a>
-                        </div><!-- end box -->
-                    </div><!-- end col -->
+              <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid">
+            </div>
 
-                    <div class="col-md-4">
-                        <div class="service-box text-center">
-                            <img src="images/icons/icon_03.png" alt="" class="img-fluid">
-                            <h4>SEO Services</h4>
-                            <p>With our SEO service, would you like to increase the visibility of your business on Google and other search engines.</p>
+            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+                <h2><?php echo htmlspecialchars($club_name) ?></h2>
+                <strong>Study Pacts: <?php echo htmlspecialchars($associations) ?></strong>
+              </div>
+              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+                <span class="icon-room"></span> <?php echo htmlspecialchars($club_school); ?>
+              </div>
+              <div class="job-listing-meta">
+                <?php if($club_status!="unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span> <?php } else { ?>
+                <span class="badge badge-danger">VERIFIED ✖ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span><?php } ?>
+              </div>
+            </div>
 
-                            <ul>
-                                <li>Link Building Analysis</li>
-                                <li>Rank Guarantee</li>
-                                <li>W3 Validation Fix</li>
-                                <li>Social Media Support</li>
-                            </ul>
+          </li>
 
-                            <a href="#" class="btn btn-primary btn-sm withradius secbtn withicon">Read more <i class="fa fa-long-arrow-right"></i></a>
-                        </div><!-- end box -->
-                    </div><!-- end col -->
-                </div><!-- end row -->
-            </div><!-- end container -->
-        </section><!-- end section -->
 
-        <section class="section bt littlepad">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-md-5">
-                        <div class="screen-normal wow slideInLeft">
-                            <img src="upload/device_02.png" alt="" class="img-fluid">
-                        </div><!-- end screen -->
-                    </div><!-- end col -->
 
-                    <div class="col-md-7 mobmartop30">
-                        <div class="tagline-v2 padleft30">
-                            <h3>Take a Look Around our Outstanding Examples</h3>
-                            <p>We designed the most suitable module positions specific to your website needs. Edit your website in just a few steps. All control is in your hands.</p>
-                            <a href="#" class="btn btn-gradient grd4 withradius secbtn withicon">See more examples <i class="fa fa-long-arrow-right"></i></a>
-                        </div><!-- end tagline -->
-                    </div><!-- end col -->
-                </div><!-- end row -->
-            </div><!-- end container -->
-        </section><!-- end section -->
 
-        <section class="section lb">
-            <div class="container">
-                <div class="section-title text-center">
-                    <h4>Our Works</h4>
-                    <h2>Create a Beautifully Digital Market</h2>
-                </div><!-- end section-title -->
 
-                <div id="works_01" class="owl-carousel owl-theme owl-style-02">
-                    <div class="owl-work-item">
-                        <div class="portfolio-ver-01">
-                            <div class="media-element">
-                                <img src="upload/work_01.jpg" alt="" class="img-fluid">
-                            </div><!-- end media -->
-                            <div class="portfolio-details">
-                                <h4><a href="#">Illustration for the Everwill </a></h4>
-                                <p>Working on an illustrations with a stunning @Vlad Ches</p>
-                            </div><!-- end details -->
-                            <div class="portfolio-meta clearfix">
-                                <div class="float-left">
-                                    <mark>$21.00</mark>
-                                </div>
-                                <div class="float-right">
-                                    <a href="#"><i class="fa fa-folder-open-o"></i> Illustrator</a>
-                                </div>
-                            </div><!-- end meta -->
-                        </div><!-- end portfolio-ver -->
-                    </div><!-- end col -->
+          <!--li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
+            <a href="job-single.html"></a>
+            <div class="job-listing-logo">
+              <img src="images/job_logo_1.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
+            </div>
 
-                    <div class="owl-work-item">
-                        <div class="portfolio-ver-01">
-                            <div class="media-element">
-                                <img src="upload/work_02.jpg" alt="" class="img-fluid">
-                            </div><!-- end media -->
-                            <div class="portfolio-details">
-                                <h4><a href="#">The Dashboard Plus</a></h4>
-                                <p>Working on an illustrations with a stunning @Vlad Ches</p>
-                            </div><!-- end details -->
-                            <div class="portfolio-meta clearfix">
-                                <div class="float-left">
-                                    <mark>Free</mark>
-                                </div>
-                                <div class="float-right">
-                                    <a href="#"><i class="fa fa-folder-open-o"></i> PSD</a>
-                                </div>
-                            </div><!-- end meta -->
-                        </div><!-- end portfolio-ver -->
-                    </div><!-- end col -->
+            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+                <h2>Product Designer</h2>
+                <strong>Adidas</strong>
+              </div>
+              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+                <span class="icon-room"></span> New York, New York
+              </div>
+              <div class="job-listing-meta">
+                <span class="badge badge-danger">Part Time</span>
+              </div>
+            </div>
 
-                    <div class="owl-work-item">
-                        <div class="portfolio-ver-01">
-                            <div class="media-element">
-                                <img src="upload/work_03.jpg" alt="" class="img-fluid">
-                            </div><!-- end media -->
-                            <div class="portfolio-details">
-                                <h4><a href="#">Web Design Process</a></h4>
-                                <p>One of the options of the e-commerce layout for online</p>
-                            </div><!-- end details -->
-                            <div class="portfolio-meta clearfix">
-                                <div class="float-left">
-                                    <mark>$44.50</mark>
-                                </div>
-                                <div class="float-right">
-                                    <a href="#"><i class="fa fa-folder-open-o"></i> Webdesign</a>
-                                </div>
-                            </div><!-- end meta -->
-                        </div><!-- end portfolio-ver -->
-                    </div><!-- end col -->
+          </li>
+          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
+            <a href="job-single.html"></a>
+            <div class="job-listing-logo">
+              <img src="images/job_logo_2.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
+            </div>
 
-                    <div class="owl-work-item">
-                        <div class="portfolio-ver-01">
-                            <div class="media-element">
-                                <img src="upload/work_01.jpg" alt="" class="img-fluid">
-                            </div><!-- end media -->
-                            <div class="portfolio-details">
-                                <h4><a href="#">Illustration for the Everwill </a></h4>
-                                <p>Working on an illustrations with a stunning @Vlad Ches</p>
-                            </div><!-- end details -->
-                            <div class="portfolio-meta clearfix">
-                                <div class="float-left">
-                                    <mark>$21.00</mark>
-                                </div>
-                                <div class="float-right">
-                                    <a href="#"><i class="fa fa-folder-open-o"></i> Illustrator</a>
-                                </div>
-                            </div><!-- end meta -->
-                        </div><!-- end portfolio-ver -->
-                    </div><!-- end col -->
+            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+                <h2>Digital Marketing Director</h2>
+                <strong>Sprint</strong>
+              </div>
+              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+                <span class="icon-room"></span> Overland Park, Kansas
+              </div>
+              <div class="job-listing-meta">
+                <span class="badge badge-success">Full Time</span>
+              </div>
+            </div>
+          </li>
 
-                    <div class="owl-work-item">
-                        <div class="portfolio-ver-01">
-                            <div class="media-element">
-                                <img src="upload/work_02.jpg" alt="" class="img-fluid">
-                            </div><!-- end media -->
-                            <div class="portfolio-details">
-                                <h4><a href="#">The Dashboard Plus</a></h4>
-                                <p>Working on an illustrations with a stunning @Vlad Ches</p>
-                            </div><!-- end details -->
-                            <div class="portfolio-meta clearfix">
-                                <div class="float-left">
-                                    <mark>Free</mark>
-                                </div>
-                                <div class="float-right">
-                                    <a href="#"><i class="fa fa-folder-open-o"></i> PSD</a>
-                                </div>
-                            </div><!-- end meta -->
-                        </div><!-- end portfolio-ver -->
-                    </div><!-- end col -->
+          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
+            <a href="job-single.html"></a>
+            <div class="job-listing-logo">
+              <img src="images/job_logo_3.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
+            </div>
 
-                    <div class="owl-work-item">
-                        <div class="portfolio-ver-01">
-                            <div class="media-element">
-                                <img src="upload/work_03.jpg" alt="" class="img-fluid">
-                            </div><!-- end media -->
-                            <div class="portfolio-details">
-                                <h4><a href="#">Web Design Process</a></h4>
-                                <p>One of the options of the e-commerce layout for online</p>
-                            </div><!-- end details -->
-                            <div class="portfolio-meta clearfix">
-                                <div class="float-left">
-                                    <mark>$21.00</mark>
-                                </div>
-                                <div class="float-right">
-                                    <a href="#"><i class="fa fa-folder-open-o"></i> Webdesign</a>
-                                </div>
-                            </div><!-- end meta -->
-                        </div><!-- end portfolio-ver -->
-                    </div><!-- end col -->
-                </div><!-- end row -->
-            </div><!-- end container -->
-        </section><!-- end section -->
+            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+                <h2>Back-end Engineer (Python)</h2>
+                <strong>Amazon</strong>
+              </div>
+              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+                <span class="icon-room"></span> Overland Park, Kansas
+              </div>
+              <div class="job-listing-meta">
+                <span class="badge badge-success">Full Time</span>
+              </div>
+            </div>
+          </li>
 
-        <section class="section big-title-area parallax-off" style="background-image: url(upload/parallax_01.jpg);">
-            <div class="container">
-                <div class="parallax-desc text-center">
-                    <div class="row align-items-center">
-                        <div class="col-md-8 offset-md-2">
-                            <h2>Watch the video & learn why Micrology ideal solution for you</h2>
-                            <p class="lead"> Who says customization has to be complicated? Choose from more than 250+ components that are beautifully designed and ready to use. </p>
-                            <a href="//www.youtube.com/watch?v=3TC38Ao8h8o" data-lity class="playbutton"><i class="fa fa-play"></i> <small>Micrology Offical Video on Youtube</small></a>
-                        </div><!-- end col -->
-                    </div><!-- end row -->
-                </div><!-- end parallax-desc -->
-            </div><!-- end container -->
-        </section><!-- end section -->
+          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
+            <a href="job-single.html"></a>
+            <div class="job-listing-logo">
+              <img src="images/job_logo_4.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
+            </div>
 
-        <section class="section">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-md-7">
-                        <div class="screen-normal wow slideInLeft">
-                            <img src="upload/screen_03.jpg" alt="" class="img-fluid">
-                        </div><!-- end screen -->
-                    </div><!-- end col -->
+            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+                <h2>Senior Art Director</h2>
+                <strong>Microsoft</strong>
+              </div>
+              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+                <span class="icon-room"></span> Anywhere
+              </div>
+              <div class="job-listing-meta">
+                <span class="badge badge-success">Full Time</span>
+              </div>
+            </div>
+          </li>
 
-                    <div class="col-md-5 mobmartop30">
-                        <div class="tagline-v2 padleft30">
-                            <h3>is a creative company specializing in the web design and graphic design industry</h3>
-                            <p>We designed the most suitable module positions specific to your website needs. Edit your website in just a few steps. All control is in your hands.</p>
-                            <a href="#" class="btn btn-orange withradius secbtn withicon">See more examples <i class="fa fa-long-arrow-right"></i></a>
-                        </div><!-- end tagline -->
-                    </div><!-- end col -->
-                </div><!-- end row -->
-            </div><!-- end container -->
-        </section><!-- end section -->
+          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
+            <a href="job-single.html"></a>
+            <div class="job-listing-logo">
+              <img src="images/job_logo_5.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
+            </div>
 
-        <section class="section big-title-area parallax-off" style="background-image: url(upload/parallax_02.jpg);">
-            <div class="container">
-                <div class="parallax-desc text-center">
-                    <div class="row align-items-center">
-                        <div class="col-md-8 offset-md-2">
-                            <h2>We Can Change Life With Together!</h2>
-                            <p class="lead"> Who says customization has to be complicated? Choose from more than 250+ components that are beautifully designed and ready to use. </p>
-                            <a href="#" data-lity class="followbutton"><i class="fa fa-instagram grd4"></i> <small>Join 25.000+ Community Members</small></a>
-                        </div><!-- end col -->
-                    </div><!-- end row -->
+            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+                <h2>Product Designer</h2>
+                <strong>Puma</strong>
+              </div>
+              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+                <span class="icon-room"></span> San Mateo, CA
+              </div>
+              <div class="job-listing-meta">
+                <span class="badge badge-success">Full Time</span>
+              </div>
+            </div>
+          </li>
+          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
+            <a href="job-single.html"></a>
+            <div class="job-listing-logo">
+              <img src="images/job_logo_1.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
+            </div>
 
-                    <hr class="invis1">
+            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+                <h2>Product Designer</h2>
+                <strong>Adidas</strong>
+              </div>
+              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+                <span class="icon-room"></span> New York, New York
+              </div>
+              <div class="job-listing-meta">
+                <span class="badge badge-danger">Part Time</span>
+              </div>
+            </div>
 
-                    <div class="instagram-widget-large clearfix">
-                        <div class="insta-box">
-                            <a href="#">
-                                <div class="magnifier">
-                                    <i class="fa fa-instagram"></i>
-                                </div>
-                                <img src="upload/insta_01.jpg" alt="" class="img-fluid">
-                            </a>
-                        </div><!-- end insta-box -->
+          </li>
+          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
+            <a href="job-single.html"></a>
+            <div class="job-listing-logo">
+              <img src="images/job_logo_2.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
+            </div>
 
-                        <div class="insta-box">
-                            <a href="#">
-                                <div class="magnifier">
-                                    <i class="fa fa-instagram"></i>
-                                </div>
-                                <img src="upload/insta_02.jpg" alt="" class="img-fluid">
-                            </a>
-                        </div><!-- end insta-box -->
+            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+                <h2>Digital Marketing Director</h2>
+                <strong>Sprint</strong>
+              </div>
+              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+                <span class="icon-room"></span> Overland Park, Kansas
+              </div>
+              <div class="job-listing-meta">
+                <span class="badge badge-success">Full Time</span>
+              </div>
+            </div>
+          </li-->
 
-                        <div class="insta-box">
-                            <a href="#">
-                                <div class="magnifier">
-                                    <i class="fa fa-instagram"></i>
-                                </div>
-                                <img src="upload/insta_03.jpg" alt="" class="img-fluid">
-                            </a>
-                        </div><!-- end insta-box -->
 
-                        <div class="insta-box">
-                            <a href="#">
-                                <div class="magnifier">
-                                    <i class="fa fa-instagram"></i>
-                                </div>
-                                <img src="upload/insta_04.jpg" alt="" class="img-fluid">
-                            </a>
-                        </div><!-- end insta-box -->
 
-                        <div class="insta-box">
-                            <a href="#">
-                                <div class="magnifier">
-                                    <i class="fa fa-instagram"></i>
-                                </div>
-                                <img src="upload/insta_05.jpg" alt="" class="img-fluid">
-                            </a>
-                        </div><!-- end insta-box -->
 
-                        <div class="insta-box">
-                            <a href="#">
-                                <div class="magnifier">
-                                    <i class="fa fa-instagram"></i>
-                                </div>
-                                <img src="upload/insta_06.jpg" alt="" class="img-fluid">
-                            </a>
-                        </div><!-- end insta-box -->
+        </ul>
 
-                        <div class="insta-box">
-                            <a href="#">
-                                <div class="magnifier">
-                                    <i class="fa fa-instagram"></i>
-                                </div>
-                                <img src="upload/insta_07.jpg" alt="" class="img-fluid">
-                            </a>
-                        </div><!-- end insta-box -->
+        <div class="row pagination-wrap">
+          <div class="col-md-6 text-center text-md-left mb-4 mb-md-0">
+            <span>Showing 1-7 Of <?php echo htmlspecialchars($row_cnt); ?> Online Study Clubs</span>
+          </div>
+          <div class="col-md-6 text-center text-md-right">
+            <div class="custom-pagination ml-auto">
+              <!--a href="#" class="prev">Prev</a>
+              <div class="d-inline-block">
+              <a href="#" class="active">1</a>
+              <a href="#">2</a>
+              <a href="#">3</a>
+              <a href="#">4</a>
+              </div>
+              <a href="#" class="next">Next</a-->
+            </div>
+          </div>
+        </div>
 
-                        <div class="insta-box">
-                            <a href="#">
-                                <div class="magnifier">
-                                    <i class="fa fa-instagram"></i>
-                                </div>
-                                <img src="upload/insta_08.jpg" alt="" class="img-fluid">
-                            </a>
-                        </div><!-- end insta-box -->
+      </div>
+    </section>
+    <body id="next">
+    <section class="py-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h2 class="text-white">Introducing the Student Educator Program</h2>
+            <p class="mb-0 text-white lead">Community-powered student tutors set to empower students in need.</p>
+          </div>
+          <div class="col-md-3 ml-auto">
+            <a href="#" class="btn btn-warning btn-block btn-lg">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                        <div class="insta-box">
-                            <a href="#">
-                                <div class="magnifier">
-                                    <i class="fa fa-instagram"></i>
-                                </div>
-                                <img src="upload/insta_09.jpg" alt="" class="img-fluid">
-                            </a>
-                        </div><!-- end insta-box -->
 
-                        <div class="insta-box">
-                            <a href="#">
-                                <div class="magnifier">
-                                    <i class="fa fa-instagram"></i>
-                                </div>
-                                <img src="upload/insta_10.jpg" alt="" class="img-fluid">
-                            </a>
-                        </div><!-- end insta-box -->
-                    </div><!-- end instagram-widget -->
-                </div><!-- end parallax-desc -->
-            </div><!-- end container -->
-        </section><!-- end section -->
+    <section class="site-section py-4">
+      <div class="container">
 
-        <section class="section">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-10 offset-md-1">
-                        <div class="message-box grd4 absolute-widget text-center lightcolor">
-                            <h3>Daily web graphic design inspirations</h3>
-                            <p>We have profitable projects that will interest you if you are an employer or a professional freelancer web designers!</p>
-                            <a href="#" class="btn btn-transparent">Opened Jobs</a>
-                        </div><!-- end col -->
-                    </div>
-                </div><!-- end message-box -->
+        <div class="row align-items-center">
+          <div class="col-12 text-center mt-4 mb-5">
+            <div class="row justify-content-center">
+              <div class="col-md-7">
+                <h2 class="section-title mb-2">What is <i>Panic Study</i>?</h2>
+                <p class="lead">Panic Study is a assist hub for students. Run by students. Fueled by competition and charity. </p>
+              </div>
+            </div>
 
-                <hr class="invis2">
+          </div>
+          <!--div class="col-6 col-lg-3 col-md-6 text-center">
+            <img src="images/logo_mailchimp.svg" alt="Image" class="img-fluid logo-1">
+          </div>
+          <div class="col-6 col-lg-3 col-md-6 text-center">
+            <img src="images/logo_paypal.svg" alt="Image" class="img-fluid logo-2">
+          </div>
+          <div class="col-6 col-lg-3 col-md-6 text-center">
+            <img src="images/logo_stripe.svg" alt="Image" class="img-fluid logo-3">
+          </div>
+          <div class="col-6 col-lg-3 col-md-6 text-center">
+            <img src="images/logo_visa.svg" alt="Image" class="img-fluid logo-4">
+          </div>
 
-                <div class="section-title text-center">
-                    <h4>Testimonials</h4>
-                    <h2>What Other's Say About Micrology</h2>
-                </div><!-- end section-title -->
+          <div class="col-6 col-lg-3 col-md-6 text-center">
+            <img src="images/logo_apple.svg" alt="Image" class="img-fluid logo-5">
+          </div>
+          <div class="col-6 col-lg-3 col-md-6 text-center">
+            <img src="images/logo_tinder.svg" alt="Image" class="img-fluid logo-6">
+          </div>
+          <div class="col-6 col-lg-3 col-md-6 text-center">
+            <img src="images/logo_sony.svg" alt="Image" class="img-fluid logo-7">
+          </div>
+          <div class="col-6 col-lg-3 col-md-6 text-center">
+            <img src="images/logo_airbnb.svg" alt="Image" class="img-fluid logo-8">
+          </div-->
+          {placeholder; insert participating schools here?}
+        </div>
+      </div>
+    </section>
 
-                <div class="row">
-                    <div class="col-md-10 offset-md-1">
-                        <div id="testimonial_01" class="owl-carousel owl-theme owl-style-01">
-                            <div class="testi-style-01 clearfix">
-                                <img src="upload/team_01.jpg" alt="" class="img-fluid rounded-circle float-left">
-                                <h4>Amanda Johnson <small>Nebudebu.com <a href="#" title="visit website"><i class="fa fa-link"></i></a></small></h4>
-                                <p>Thanks to the independent blocks, I created my own web site in minutes with the Micrology template.</p>
-                            </div><!-- end testimonial -->
 
-                            <div class="testi-style-01 clearfix">
-                                <img src="upload/team_02.jpg" alt="" class="img-fluid rounded-circle float-left">
-                                <h4>Jonny Anderson <small>Kimbukila.com <a href="#" title="visit website"><i class="fa fa-link"></i></a></small></h4>
-                                <p>Just wanted to say thanks for the great item. I’ve recently expanded from HTML to HTML5 and am using your Micrology. </p>
-                            </div><!-- end testimonial -->
+    <!--section class="bg-light pt-5 testimony-full">
 
-                            <div class="testi-style-01 clearfix">
-                                <img src="upload/team_03.jpg" alt="" class="img-fluid rounded-circle float-left">
-                                <h4>Martin Donson <small>html.design <a href="#" title="visit website"><i class="fa fa-link"></i></a></small></h4>
-                                <p>Micrology is the best template I’ve ever bought! HTML.Design has the best support over the net! Keep it up!</p>
-                            </div><!-- end testimonial -->
+        <div class="owl-carousel single-carousel">
 
-                        </div><!-- end owl -->
-                    </div><!-- end col -->
-                </div><!-- end row -->
-            </div><!-- end container -->
-        </section><!-- end section -->
 
-        <div class="section bt littlepad">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-md-2 col-sm-6 col-xs-6">
-                        <div class="client-logo">
-                            <a href="#"><img src="upload/logo_01.png" alt="" class="img-fluid"></a>
-                        </div><!-- end screen -->
-                    </div><!-- end col -->
-                    <div class="col-md-2 col-sm-6 col-xs-6">
-                        <div class="client-logo">
-                            <a href="#"><img src="upload/logo_02.png" alt="" class="img-fluid"></a>
-                        </div><!-- end screen -->
-                    </div><!-- end col -->
-                    <div class="col-md-2 col-sm-6 col-xs-6">
-                        <div class="client-logo">
-                            <a href="#"><img src="upload/logo_03.png" alt="" class="img-fluid"></a>
-                        </div><!-- end screen -->
-                    </div><!-- end col -->
-                    <div class="col-md-2 col-sm-6 col-xs-6">
-                        <div class="client-logo">
-                            <a href="#"><img src="upload/logo_04.png" alt="" class="img-fluid"></a>
-                        </div><!-- end screen -->
-                    </div><!-- end col -->
-                    <div class="col-md-2 col-sm-6 col-xs-6">
-                        <div class="client-logo">
-                            <a href="#"><img src="upload/logo_05.png" alt="" class="img-fluid"></a>
-                        </div><!-- end screen -->
-                    </div><!-- end col -->
-                    <div class="col-md-2 col-sm-6 col-xs-6">
-                        <div class="client-logo">
-                            <a href="#"><img src="upload/logo_06.png" alt="" class="img-fluid"></a>
-                        </div><!-- end screen -->
-                    </div><!-- end col -->
-                </div><!-- end row -->
-            </div><!-- end container -->
-        </div><!-- end section -->
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-6 align-self-center text-center text-lg-left">
+                <blockquote>
+                  <p>&ldquo;Soluta quasi cum delectus eum facilis recusandae nesciunt molestias accusantium libero dolores repellat id in dolorem laborum ad modi qui at quas dolorum voluptatem voluptatum repudiandae.&rdquo;</p>
+                  <p><cite> &mdash; Corey Woods, @Dribbble</cite></p>
+                </blockquote>
+              </div>
+              <div class="col-lg-6 align-self-end text-center text-lg-right">
+                <img src="images/person_transparent_2.png" alt="Image" class="img-fluid mb-0">
+              </div>
+            </div>
+          </div>
 
-        <footer class="footer section">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="widget">
-                            <a href="index.html" title=""><img src="images/flogo.png" class="footer-logo" alt=""></a>
-                            <h4 class="widget-title">
-                                About Micrology
-                            </h4>
-                            <div class="about-widget">
-                                <p>We design professional website templates & WordPress themes for creative agency companies.</p>
-                            </div><!-- end about-widget -->
-                        </div><!-- end widget -->
-                    </div><!-- end col -->
-                    <div class="col-md-8 mobmartop30">
-                        <div class="widget">
-                            <div class="footer-links">
-                                <nav class="foot-link">
-                                    <ul>
-                                        <li><a href="#">Home</a></li>
-                                        <li><a href="#">About</a></li>
-                                        <li><a href="#">Works</a></li>
-                                        <li><a href="#">Blog</a></li>
-                                        <li><a href="#">Get In Touch</a></li>
-                                    </ul>
-                                </nav><!-- end foot -->
-                            </div><!-- end links -->
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-6 align-self-center text-center text-lg-left">
+                <blockquote>
+                  <p>&ldquo;Soluta quasi cum delectus eum facilis recusandae nesciunt molestias accusantium libero dolores repellat id in dolorem laborum ad modi qui at quas dolorum voluptatem voluptatum repudiandae.&rdquo;</p>
+                  <p><cite> &mdash; Chris Peters, @Google</cite></p>
+                </blockquote>
+              </div>
+              <div class="col-lg-6 align-self-end text-center text-lg-right">
+                <img src="images/person_transparent.png" alt="Image" class="img-fluid mb-0">
+              </div>
+            </div>
+          </div>
 
-                            <div class="widget">
-                                <div class="contact-widget">
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <h4 class="widget-title">
-                                                <i class="fa fa-map-marker"></i> Our Office
-                                            </h4>
-                                            <p>1382 Sok. No: 27/A Kultur Mah. Alsancak iZMiR </p>
-                                        </div><!-- end col -->
+      </div>
 
-                                        <div class="col-md-4">
-                                            <h4 class="widget-title">
-                                                <i class="fa fa-phone"></i> Phone
-                                            </h4>
-                                            <p>+90 (987) 654 32 10</p>
-                                        </div><!-- end col -->
+    </section-->
 
-                                        <div class="col-md-4">
-                                            <h4 class="widget-title">
-                                                <i class="fa fa-envelope-open-o"></i>  Email
-                                            </h4>
-                                            <p>info@yoursite.com</p>
-                                        </div><!-- end col -->
-                                    </div><!-- end row -->
-                                </div><!-- end contact-widget -->
-                            </div><!-- end widget -->
-                        </div><!-- end widget -->
-                    </div><!-- end col -->
-                </div><!-- end row -->
 
-                <div class="row">
-                    <div class="col-md-12 text-center">
-                        <div class="footer-social">
-                            <div itemscope="" itemtype="http://schema.org/Organization">
-                                <a class="social-icon" target="_blank" itemprop="sameAs" href="https://www.facebook.com/htmldotdesign/"><i class="fa fa-facebook"></i></a>
-                                <a class="social-icon" target="_blank" itemprop="sameAs" href="https://www.twitter.com/htmldotdesign/"><i class="fa fa-twitter"></i></a>
-                                <a class="social-icon" target="_blank" itemprop="sameAs" href="https://plus.google.com/+htmldesign"><i class="fa fa-google-plus"></i></a>
-                                <a class="social-icon" target="_blank" itemprop="sameAs" href="https://www.freelancer.com/u/JollyINC"><i class="fa fa-code"></i></a>
-                            </div>
-                        </div>
-                        <div class="footer-copy">
-                            <p>© 2018 All Rights Reserved <a href="#">YourSiteName</a> - Design: <a href="http://html.design">HTML Design</a></p>
-                        </div><!-- end copy -->
-                    </div><!-- end col -->
-                </div><!-- end row -->
-            </div><!-- end container -->
-        </footer><!-- end footer -->
-    </div><!-- end wrapper -->
 
-    <div class="dmtop"><i class="fa fa-long-arrow-up"></i></div>
+    <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
+            <h2 class="text-white">Form Your Online Study Club</h2>
+            <p class="mb-5 lead text-white">Automatically gather your schoolmates to form an online study club together.</p>
+            <p class="mb-0">
 
-    <!-- Core JavaScript
-    ================================================== -->
-    <script src="js/jquery.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/all.js"></script>
-    <script src="js/custom.js"></script>
 
-</body>
-</html>
+
+
+<a href="https://panicstudy.com/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a>
+</p>
+</div>
+<div class="col-md-6 ml-auto align-self-end">
+<img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -300px; margin-left: 68px; width: 80%; height: auto;">
+</div>
+</div>
+</div>
+<?php include('footer.php'); ?>
