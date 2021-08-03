@@ -27,7 +27,7 @@ if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_bind_result($stmt, $hours);
         mysqli_stmt_fetch($stmt);
 
-            die("User " . $param_username . "has " . $hours . "hours! :)");
+            die("User " . $param_username . " has " . $hours . " hours! :)");
     }
 
 }
