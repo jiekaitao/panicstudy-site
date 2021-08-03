@@ -17,7 +17,7 @@ $stmt = mysqli_prepare($link, $sql);
 mysqli_stmt_bind_param($stmt, "s", $param_username);
 $param_username = $_POST['username'];
 
-die("Username: " + $param_username);
+die("Username: " + $_POST['username'];);
 exit();
 
 
@@ -71,7 +71,7 @@ mysqli_stmt_close($stmt);
 <br>
 <br>
 <br>
-<input type="text" name="name" value="<?php echo $username;?>">
+<input type="text" name="username" value="<?php echo $username;?>">
 <br>
 <br>
 <br>
