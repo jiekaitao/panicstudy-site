@@ -17,10 +17,6 @@ $stmt = mysqli_prepare($link, $sql);
 mysqli_stmt_bind_param($stmt, "s", $param_username);
 $param_username = $_POST['username'];
 
-die("Username: ".$_POST['username']);
-exit();
-
-
 // Attempt to execute the prepared statement
 if (mysqli_stmt_execute($stmt)) {
         /* store result */
@@ -31,7 +27,7 @@ if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_bind_result($stmt, $hours);
         mysqli_stmt_fetch($stmt);
 
-            die("User " + $param_username + "has " + $hours + "hours! :)");
+            die("User " . $param_username . "has " . $hours . "hours! :)");
     }
 
 }
