@@ -31,7 +31,7 @@ if (mysqli_stmt_execute($stmt)) {
     }
 
 }
-die('Not successful.');
+die('Invalid user.');
 
 // Close statement
 mysqli_stmt_close($stmt);
