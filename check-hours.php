@@ -13,8 +13,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
 $sql = "SELECT total_hours FROM users WHERE username = ?";
 $stmt = mysqli_prepare($link, $sql);
 
+
 mysqli_stmt_bind_param($stmt, "s", $param_username);
 $param_username = $_POST['username'];
+
+die("Username: ".$_POST['username']);
+exit();
+
 
 // Attempt to execute the prepared statement
 if (mysqli_stmt_execute($stmt)) {
