@@ -516,7 +516,7 @@ window.onload = function() {
             <div class="row justify-content-center">
               <div class="col-md-7">
                 <h2 class="section-title mb-2">What is <i>Panic Study</i>?</h2>
-                <p class="lead">Panic Study is a assist hub for students. Run by students. Fueled by competition and charity. </p>
+                <p class="lead">Panic Study is an assist hub for students. Run by students. Fueled by competition and charity. </p>
               </div>
             </div>
 
