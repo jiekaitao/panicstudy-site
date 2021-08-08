@@ -10,7 +10,7 @@ mysqli_stmt_bind_param($stmt, "s", $param_username);
 $param_username = $_POST['username'];
 
 echo $_POST['username'];
-die("test" + strval($_POST['username']));
+die("test" . strval($_POST['username']));
 exit();
 
 
@@ -24,7 +24,7 @@ if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_bind_result($stmt, $hours);
         mysqli_stmt_fetch($stmt);
 
-        die("User " + $param_username + "has " + $hours + "hours! :)");
+        die("User " . $param_username . "has " . $hours . "hours! :)");
     }
 
 }
