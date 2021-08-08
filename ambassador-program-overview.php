@@ -1,0 +1,41 @@
+<?php 
+    session_start();
+    $_SESSION['page'] = "ambassador";
+    include('header.php'); 
+    require_once("config.php");
+
+?>
+
+<!DOCTYPE html>
+
+
+<!-- HOME -->
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-7">
+        <h1 class="text-white font-weight-bold">Ambassador Program Overview</h1>
+        <div class="custom-breadcrumbs">
+        <a href="https://panicstudy.com">Home</a> <span class="mx-2 slash">/</span>
+          <span class="text-white"><a href="#">Misc.</a></span><span class="mx-2 slash">/</span>
+          <span class="text-white"><strong>Ambassador Program Overview</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="form" style="background-color: #ffffff;" id="form-section">
+    <center>
+    <br>
+    <br>
+    <h1>About the Program</h1>
+    <br>
+    <p>Placeholder text</p>
+    <a href="student-educator-program" style='color: lightblue;'>Click here to apply!</a>
+    </center>
+</section>
+
+<?php
+require_once("footer.php");
+?>
+</html>
