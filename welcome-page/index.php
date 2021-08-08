@@ -28,8 +28,8 @@ $_SESSION["name"];
     <meta name="author" content="">
 
     <!-- Site Icons -->
-    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="shortcut icon" href="../images/favicon-32x32.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
         <!-- All core CSS -->
     <link href="css/bootstrap.css" rel="stylesheet">
     <link href="css/font-awesome.min.css" rel="stylesheet">

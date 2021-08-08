@@ -281,14 +281,8 @@ mysqli_free_result($result);
                   while($row=mysqli_fetch_assoc($result)){
                   $emailv = $row['email'];
                   
-                  $getdomain = $_SESSION["email-stored"];
-                  $domain = explode('@', $getdomain)[1];
-                    
-                  if ($domain === "gmail.com") {
-                    die("You may not sign up with gmail accounts at this specific time")
-                  }
                   //If this crashes, it could be the result of having null OR the emailv row element in the line above returned. 
-                  die("Trying to display $ emailv" + strval($emailv));
+                  die("Trying to display $ emailv: " . strval($emailv));
 
                     $email = new \SendGrid\Mail\Mail();
                     $email->setFrom("clubs-no-reply@panicstudy.com", "Panic Study Clubs");
