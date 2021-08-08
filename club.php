@@ -27,19 +27,18 @@ $clubsearch = htmlspecialchars($_GET['club']);
   
           mysqli_stmt_bind_result($stmt, $club_id);
           mysqli_stmt_fetch($stmt);
-  
-          die("User club id is" . $club_id);
+          
+          $clubsearch = htmlspecialchars($club_id);
       }
   
   }
-  die('Not successful.');
+
   
   // Close statement
   mysqli_stmt_close($stmt);
   
-  }
+}
 
-$clubsearch = $_SESSION['']
 
 
 ?>
