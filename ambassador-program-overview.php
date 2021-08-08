@@ -1,7 +1,7 @@
 <?php 
     session_start();
     $_SESSION['page'] = "ambassador";
-    include('header.php'); 
+    include('head.php'); 
     require_once("config.php");
 
 ?>
