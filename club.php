@@ -4,10 +4,48 @@ require_once("config.php");
 include('head.php');
 $_SESSION["page"] = "Club Homepage";
 
+if(isset($_GET['club'])) {
+
+$clubsearch = htmlspecialchars($_GET['club']);
+
+} else {
+
+  $sql = "SELECT club_id FROM clubs WHERE domain = ?";
+  $stmt = mysqli_prepare($link, $sql);
+  
+  
+  mysqli_stmt_bind_param($stmt, "s", $param_domain);
+  $param_domain = $_SESSION['domain'];
+  
+  
+  // Attempt to execute the prepared statement
+  if (mysqli_stmt_execute($stmt)) {
+          /* store result */
+          mysqli_stmt_store_result($stmt);
+  
+          if(mysqli_stmt_num_rows($stmt) == 1) {
+  
+          mysqli_stmt_bind_result($stmt, $club_id);
+          mysqli_stmt_fetch($stmt);
+  
+          die("User club id is" . $club_id);
+      }
+  
+  }
+  die('Not successful.');
+  
+  // Close statement
+  mysqli_stmt_close($stmt);
+  
+  }
+
+$clubsearch = $_SESSION['']
+
 
 ?>
 
 <!DOCTYPE html>
+
 
 
 <!-- HOME -->
