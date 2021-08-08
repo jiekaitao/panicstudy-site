@@ -3,7 +3,7 @@ require_once("config.php");
 
 
 $_SESSION["page"] = "Hours";
-//include('head.php');
+include('head.php');
 
 
 session_start();
@@ -80,6 +80,6 @@ mysqli_stmt_close($stmt);
 
 
 <?php
-//require_once("footer.php");
+require_once("footer.php");
 ?>
 </html>
