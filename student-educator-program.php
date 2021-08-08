@@ -26,7 +26,10 @@
 </section>
 <section class="form" style="background-color: #ffffff;" id="form-section">
     <center>
+    <br>
+    <br>
     <h1>Sign Up</h1>
+    <br>
     <p>Fill out the form below to apply for the Student Educator Program. Don't see the form? Click <a href='https://forms.gle/ENyhjz16T5cUkPbu9' target='blank_' style='color: lightblue;'>here.</a> </p> 
     <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSedU4YxV2arGaIVtjD9A8un62R-5mmFaDPZE1try0rj_UP14w/viewform?embedded=true" width="640" height="1700" frameborder="0" marginheight="0" marginwidth="0" scrolling='no'>Loading…</iframe>
     </center>
