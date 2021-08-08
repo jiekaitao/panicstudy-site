@@ -35,13 +35,12 @@ $_SESSION["page"] = "hours";
 <br>
 <center>
 <input type="text" style='width: 50%' class="form-control" name="username" value="<?php echo htmlspecialchars($username); ?>">
-</center>
 <br>
 <br>
 <br>
 <br>
 <input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit"> 
-
+</center>
 </form>
 
 
