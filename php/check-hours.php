@@ -2,6 +2,10 @@
 
 if($_SERVER["REQUEST_METHOD"] == "POST") {
 
+// Include config file
+require_once "config.php";
+
+
 $sql = "SELECT total_hours FROM users WHERE username = ?";
 $stmt = mysqli_prepare($link, $sql);
 
