@@ -1,6 +1,18 @@
 <?php
+//database config/password info
+require_once("config.php");
+
+//sendgrind (emails)
+require './vendor/autoload.php';
+
+// Check if the user is logged in, if not then redirect to login page.
+if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
+    header("location: https://panicstudy.com/");
+    exit;
+}
+        $emailv = $_SESSION['email'];
         $timee = new Datetime("now");
-                $timestamp = $timee->format('U');
+        $timestamp = $timee->format('U');
 
         #statement 1 gets the user_id
         $sql = "SELECT user_id FROM clubs WHERE email = ?";
@@ -102,6 +114,6 @@
 // Close connection
 mysqli_close($link);
 
-
+}
 
 ?>
