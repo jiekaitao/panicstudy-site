@@ -121,7 +121,7 @@ include('head.php');
     if($_SESSION['status']!="unverified") {
 
 //check if a club exists
-  $query = 'SELECT * FROM  WHERE domain = "' . $_SESSION['domain'] . '"';
+  $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
   
   // Execute the query and store the result set 
   $result = mysqli_query($link, $query);
