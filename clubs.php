@@ -137,7 +137,7 @@ include('head.php');
   mysqli_stmt_close($stmt);
 
     //Check if club association exists ( if user is enrolled )
-    $sql = "SELECT * FROM in_ WHERE user_id = ?";
+    $sql = "SELECT * FROM in_clubs WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
     $param_id = $_SESSION['id'];
@@ -162,7 +162,7 @@ include('head.php');
           // Close statement
           mysqli_stmt_close($stmt);
           //Check if club is verified by panicstudy
-            $sql = "SELECT status FROM  WHERE domain = ?";
+            $sql = "SELECT status FROM clubs WHERE domain = ?";
             $stmt = mysqli_prepare($link, $sql);
             mysqli_stmt_bind_param($stmt, "i", $param_domain);
             $param_domain = $_SESSION['domain'];
@@ -239,7 +239,7 @@ include('head.php');
           // Close statement
           mysqli_stmt_close($stmt);
           //Check if club is verified by panicstudy
-            $sql = "SELECT status FROM  WHERE domain = ?";
+            $sql = "SELECT status FROM clubs WHERE domain = ?";
             $stmt = mysqli_prepare($link, $sql);
             mysqli_stmt_bind_param($stmt, "i", $param_domain);
             $param_domain = $_SESSION['domain'];
