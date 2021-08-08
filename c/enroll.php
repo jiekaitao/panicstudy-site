@@ -1,1 +1,107 @@
-in the making
+<?php
+        $timee = new Datetime("now");
+                $timestamp = $timee->format('U');
+
+        #statement 1 gets the user_id
+        $sql = "SELECT user_id FROM clubs WHERE email = ?";
+        $stmt = mysqli_prepare($link, $sql);
+
+        mysqli_stmt_bind_param($stmt, "s", $param_email);
+        $param_email = $emailv;
+
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_store_result($stmt);
+        mysqli_stmt_bind_result($stmt, $user_id_bound);
+        if(mysqli_stmt_fetch($stmt)){
+
+            // Store data in session variables
+            $user_id_temp = $user_id_bound;
+
+        }
+
+        // close the result.
+        mysqli_free_result($result);
+    // Close statement
+    mysqli_stmt_close($stmt);
+
+
+
+
+    #Statement 2 gets the club id
+    $sql = "SELECT club_id FROM clubs WHERE domain = ?";
+    $stmt = mysqli_prepare($link, $sql);
+
+    mysqli_stmt_bind_param($stmt, "s", $param_domain);
+    $param_domain = $_SESSION['domain'];
+
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $club_id_temp);
+    if(mysqli_stmt_fetch($stmt)){
+
+    // Store data in session variables
+    $club_id = $club_id_temp;
+
+    // close the result.
+    mysqli_free_result($result);
+    // Close statement
+    mysqli_stmt_close($stmt);
+
+    }
+        
+
+
+    // Statement 3 will be the insertion
+    // Prepare an insert statement
+    $sql = "INSERT INTO in_clubs (user_id, assoc_time, club_id) VALUES (?, ?, ?)";
+
+
+
+    $stmt = mysqli_prepare($link, $sql);
+
+    if($stmt == false) {
+        die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
+    }
+
+
+
+
+
+
+
+
+    if ($stmt == true) {
+        //if($stmt = mysqli_prepare($link, $sql)){
+        // Bind variables to the prepared statement as parameters
+        // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
+        mysqli_stmt_bind_param($stmt, "iii", $param_userID, $param_assoc_time, $param_club_id);
+        
+        // Set parameters
+        $param_userID = $user_id_temp;
+        $param_assoc_time = $timestamp;
+        $param_club_id = $club_id;
+        
+
+        // Attempt to execute the prepared statement
+        if (!mysqli_stmt_execute($stmt)) {
+
+
+            $_SESSION['php_err'] = "general(2)";
+            $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
+            header("Location: https://panicstudy.com/");
+            exit();
+        }
+
+    // Where previous reversion comment ended
+
+
+    }
+    // Close statement
+    mysqli_stmt_close($stmt);
+
+// Close connection
+mysqli_close($link);
+
+
+
+?>

@@ -36,7 +36,8 @@
               </div>
               <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
               <?php } else { ?>
-              <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li>
+              <?php if($_SESSION['page']=='Club Homepage') {?><li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> <b>Visit Portal</b></a></li> <?php } else {?>
+              <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li> <?php } ?>
               <li class="d-lg-none"><a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Log In</a></li>
               <?php } ?>
             </ul>
