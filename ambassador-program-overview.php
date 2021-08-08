@@ -32,6 +32,8 @@
     <br>
     <p>Placeholder text</p>
     <a href="student-educator-program" style='color: lightblue;'>Click here to apply!</a>
+    <br>
+    <br>
     </center>
 </section>
 
