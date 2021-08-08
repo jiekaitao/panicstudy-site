@@ -2,7 +2,7 @@
 require_once("config.php");
 
 include('head.php');
-$_SESSION["page"] = "Hours";
+$_SESSION["page"] = "hours";
 
 
 ?>
@@ -33,7 +33,7 @@ $_SESSION["page"] = "Hours";
 <br>
 <br>
 <br>
-<input type="text" class="form-control" name="username" value="<?php echo $username; ?>">
+<input type="text" class="form-control" name="username" value="<?php echo htmlspecialchars($username); ?>">
 <br>
 <br>
 <br>
