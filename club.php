@@ -1,5 +1,5 @@
 <?php
-require_once("config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 include('head.php');
 $_SESSION["page"] = "Club Homepage";

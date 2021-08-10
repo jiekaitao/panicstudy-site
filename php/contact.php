@@ -35,7 +35,7 @@ require './vendor/autoload.php';
 use EmailChecker\EmailChecker;
 
 global $link;
-require_once("config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 // Close statement
 mysqli_stmt_close($stmt);

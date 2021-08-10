@@ -1,6 +1,6 @@
 <?php
 //database config/password info
-require_once("config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 //sendgrind (emails)
 require './vendor/autoload.php';

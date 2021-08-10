@@ -10,7 +10,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 
 
 
-require_once("config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 
 
