@@ -41,6 +41,8 @@ $_SESSION["page"] = "hours";
 <?php
 }
 ?>
+<br>
+<br>
 <h1> Please enter the respective username: </h1>
 <input type="text" style='width: 50%' class="form-control" name="username" value="<?php echo htmlspecialchars($username); ?>">
 <br>
