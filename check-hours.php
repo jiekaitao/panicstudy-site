@@ -1,7 +1,8 @@
 <?php
 require_once("config.php");
 
-$_SESSION["page"] = "check hours";
+session_start();
+$_SESSION["page"] = "check Hours";
 include('head.php');
 
 

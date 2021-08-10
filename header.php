@@ -27,7 +27,7 @@
 
 
               -->
-              <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login' || $_SESSION['page']=='captcha' || $_SESSION['page']=='terms' || $_SESSION['page']=='manage-clubs' || $_SESSION['page']=='verification' || $_SESSION['page']=='inviting' || $_SESSION['page']=='about Domains' || $_SESSION['page']=='faq' || $_SESSION['page']=='reset Password' || $_SESSION['page']=='ambassador' || $_SESSION['page']=='check hours') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
+              <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login' || $_SESSION['page']=='captcha' || $_SESSION['page']=='terms' || $_SESSION['page']=='manage-clubs' || $_SESSION['page']=='verification' || $_SESSION['page']=='inviting' || $_SESSION['page']=='about Domains' || $_SESSION['page']=='faq' || $_SESSION['page']=='reset Password' || $_SESSION['page']=='ambassador' || $_SESSION['page']=='check Hours') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
               
               
               
@@ -61,7 +61,7 @@
 
               <!-- Dynamic portal button, if on any of the following pages, this button will change to "Exit Portal"
                 (all of the following should be under the directory ./clubs/)
-                
+
                 + Club Homepage
 
 
