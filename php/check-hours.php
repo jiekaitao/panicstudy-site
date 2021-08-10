@@ -4,6 +4,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
 
 // Include config file
 require_once "config.php";
+session_start();
 
 
 $sql = "SELECT total_hours FROM users WHERE username = ?";
@@ -24,11 +25,22 @@ if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_bind_result($stmt, $hours);
         mysqli_stmt_fetch($stmt);
 
-        die("User " . $param_username . "has " . $hours . "hours! :)");
+        //die("User " . $param_username . "has " . $hours . "hours! :)");
+        $_SESSION['hours_temp_var'] = $hours;
+        $_SESSION['username_temp_var_external'] = $_POST['username'];
+        header("Location: https://panicstudy.com/check-hours");
+        exit();
+
+    } else {
+        $_SESSION['check-hours-toast'] = "no user";
+        header("Location: https://panicstudy.com/check-hours");
+        exit();
     }
 
 }
-die('Not successful.');
+$_SESSION['reg_err'] = "php error";
+header("Location: https://panicstudy.com/check-hours");
+exit();
 
 // Close statement
 mysqli_stmt_close($stmt);
