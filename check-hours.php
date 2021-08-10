@@ -49,15 +49,15 @@ include('head.php');
 <br>
 <br>
 <h1> Please enter the respective username: </h1>
-<input type="text" style='width: 50%' class="form-control" name="username" value="<?php echo htmlspecialchars($username); ?>">
+<input type="text" style='width: 50%' class="form-control" name="username" value="<?php echo htmlspecialchars($username); ?>" required>
 <br>
 <br>
 <br>
-<!-- Google reCAPTCHA box -->
-<div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca" required></div>
-<br>
-<br>
-<input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit"> 
+
+
+<?php include_once("g-recaptcha-front.php") ?>
+
+
 <br>
 <br>
 <br>

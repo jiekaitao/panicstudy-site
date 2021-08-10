@@ -2,7 +2,7 @@
   <head>
   <?php 
   session_start(); 
-  include_once("config.php");
+  require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 
   /*if($_SESSION['redirected']!='yes') {
@@ -980,7 +980,7 @@ $.toast({
     
 
     <!-- Header -->
-<?php include("header.php"); ?>
+<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/header.php");?>
 
 
 
