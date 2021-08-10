@@ -2,7 +2,7 @@
 require_once("config.php");
 
 include('head.php');
-$_SESSION["page"] = "hours";
+$_SESSION["page"] = "check hours";
 
 
 ?>
@@ -50,6 +50,9 @@ $_SESSION["page"] = "hours";
 <br>
 <br>
 <input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit"> 
+<br>
+<br>
+<br>
 </center>
 </form>
 
@@ -59,4 +62,26 @@ $_SESSION["page"] = "hours";
 <?php
 require_once("footer.php");
 ?>
+
+<?php if($_SESSION['check-hours-toast']=="no user")) { 
+$_SESSION['check-hours-toast']=null;
+unset($_SESSION['check-hours-toast']);
+?>
+<script>
+$.toast({
+    text: "Sorry, user <?php echo htmlspecialchars($_SESSION['username_temp_var_external']); ?> has either had too many requests or does not exist.", // Text that is to be shown in the toast
+    heading: 'Error', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
 </html>
