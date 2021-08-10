@@ -33,12 +33,14 @@ if (mysqli_stmt_execute($stmt)) {
 
     } else {
         $_SESSION['check-hours-toast'] = "no user";
+        $_SESSION['hours_temp_var'] = null;
         header("Location: https://panicstudy.com/check-hours");
         exit();
     }
 
 }
 $_SESSION['reg_err'] = "php error";
+$_SESSION['hours_temp_var'] = null;
 header("Location: https://panicstudy.com/check-hours");
 exit();
 

@@ -63,7 +63,7 @@ $_SESSION["page"] = "check hours";
 require_once("footer.php");
 ?>
 
-<?php if($_SESSION['check-hours-toast']=="no user")) { 
+<?php if($_SESSION['check-hours-toast']=="no user") { 
 $_SESSION['check-hours-toast']=null;
 unset($_SESSION['check-hours-toast']);
 ?>
