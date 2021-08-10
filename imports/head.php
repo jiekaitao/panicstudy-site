@@ -977,8 +977,11 @@ strong{font-weight:bold;}
   transition: all 300ms ease-in-out;
 }
 .modal-wrap {
+  z-index: 2147483647;
   position: relative;
   display: block;
+  height: auto;
+  max-height: auto;
   width: 100%;
   max-width: 700px;
   margin: 0 auto;

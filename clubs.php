@@ -207,10 +207,10 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
           //convert unix timestamp to format meant for mortals. 
           $date = new DateTime();
-          echo $date->format('U = Y-m-d H:i:s') . "\n";
+          //echo $date->format('U = Y-m-d H:i:s') . "\n";
 
           $date->setTimestamp($created_at);
-          echo $date->format('Y') . "\n";
+          //echo $date->format('Y') . "\n";
 
 
         ?>
