@@ -36,7 +36,7 @@ $_SESSION["page"] = "hours";
 <center>
 <?php if(isset($_SESSION['hours_temp_var'])) { ?>
   
-  <h3>User<?php echo " " htmlspecialchars($_SESSION['username_temp_var_external']); . " " ?>has <?php echo " " htmlspecialchars($_SESSION['hours_temp_var']); . " " ?> hours. </h3>
+  <h3>User <?php echo htmlspecialchars($_SESSION['username_temp_var_external']);?> has <?php echo htmlspecialchars($_SESSION['hours_temp_var']);?> hours. </h3>
 
 <?php
 }
