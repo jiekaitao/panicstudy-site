@@ -980,7 +980,7 @@ strong{font-weight:bold;}
   position: relative;
   display: block;
   width: 100%;
-  max-width: 400px;
+  max-width: 700px;
   margin: 0 auto;
   margin-top: 20px;
   margin-bottom: 20px;
