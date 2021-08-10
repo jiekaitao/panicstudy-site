@@ -185,25 +185,19 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br>
 
 
-      <a href="https://panicstudy.com/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Enroll &#8594;</a> 
+      <!--a href="https://panicstudy.com/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Enroll &#8594;</a--> 
       
 
 
 
-      <div class="section66 full-height">
       	<input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn"/>
-      	<label for="modal-btn">Open Modal <i class="uil uil-expand-arrows"></i></label> 		
+      	<label for="modal-btn">Enroll &#8594;<i class="uil uil-expand-arrows"></i></label> 		
       	<div class="modal">		
 	      	<div class="modal-wrap">	
 				<img src="https://assets.codepen.io/1462889/sl3.jpg" alt="">	
 	      		<p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old.</p>	          		
 	      	</div>			          		
       	</div>	
-
-		<a href="https://front.codes/" class="logo" target="_blank">
-			<img src="https://assets.codepen.io/1462889/fcy.png" alt="">
-		</a>	
-	</div>
 
 
       
