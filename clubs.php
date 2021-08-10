@@ -216,7 +216,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         ?>
 
       	<input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn"/>
-      	<label for="modal-btn">Enroll &#8594;<i class="fa-solid fa-xmark"></i></label> 		
+      	<label for="modal-btn">Enroll &#8594;<i class="fa-solid fa-xmark">x</i></label> 		
 
       	<div class="modal">		
 	      <div class="modal-wrap">	

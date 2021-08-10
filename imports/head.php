@@ -855,7 +855,8 @@ strong{font-weight:bold;}
 
 
 
-.section66{
+
+.section66 {
   position: relative;
   width: 100%;
   display: block;
@@ -950,8 +951,7 @@ strong{font-weight:bold;}
   pointer-events: auto;
   transform: translateY(0);
 }
-.modal {
-  z-index: 2147483647;
+.modal{
   position: fixed;
   display: block;
   display: -ms-flexbox;
@@ -980,9 +980,8 @@ strong{font-weight:bold;}
 .modal-wrap {
   position: relative;
   display: block;
-  height: 100%;
   width: 100%;
-  max-width: 700px;
+  max-width: 400px;
   margin: 0 auto;
   margin-top: 20px;
   margin-bottom: 20px;
@@ -1003,7 +1002,7 @@ strong{font-weight:bold;}
   height: auto;
 }
 .modal-wrap p {
-  padding: 40px 70px 0 70px;
+  padding: 20px 30px 0 30px;
 }
 .modal-btn:checked ~ .modal .modal-wrap{
   opacity: 1;
@@ -1042,7 +1041,6 @@ strong{font-weight:bold;}
 	  padding: 15px 20px 0 20px;
 	}
 }
-
 
 
 </style>
