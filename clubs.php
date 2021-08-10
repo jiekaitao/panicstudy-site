@@ -215,6 +215,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
         ?>
 
+        <div style="scale: 0.5;">
       	<input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn"/>
       	<label for="modal-btn">Enroll &#8594;<i class="fa-solid fa-xmark"></i></label> 		
       	<div class="modal">		
@@ -235,6 +236,10 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <br>
             <a href="https://panicstudy.com/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Confirm &#8594;</a>
+
+            </div>
+
+
 
             </p>	          		
 	      	</div>			          		
