@@ -998,12 +998,12 @@ $.toast({
 
 
 
-      <script>
-      $(".link1").click(function(){
+  <script>
+  $(".link1").click(function(){
 
-      window.location.href = "http://panicstudy.com/index";
+  window.location.href = "http://panicstudy.com/index";
 
-      });
-      </script>
+  });
+  </script>
 
-    </header>
+</header>
