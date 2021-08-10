@@ -1004,7 +1004,7 @@ strong{font-weight:bold;}
   height: auto;
 }
 .modal-wrap p {
-  padding: 60px 90px 0 90px;
+  padding: 40px 70px 0 70px;
 }
 .modal-btn:checked ~ .modal .modal-wrap{
   opacity: 1;
