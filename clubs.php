@@ -182,10 +182,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               for any improper descriptions. <br>
            </p>
             <?php } ?>
-      <br>
-
-
-      <!--a href="https://panicstudy.com/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Enroll &#8594;</a--> 
+      <br> 
       
 
 
@@ -195,7 +192,14 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       	<div class="modal">		
 	      	<div class="modal-wrap">	
 				<img src="https://assets.codepen.io/1462889/sl3.jpg" alt="">	
-	      		<p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old.</p>	          		
+	      		<p>
+            
+            <h3> Confirm Enrollment? </h3>
+            Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old.
+
+            <a href="https://panicstudy.com/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Confirm &#8594;</a>
+
+            </p>	          		
 	      	</div>			          		
       	</div>	
 
