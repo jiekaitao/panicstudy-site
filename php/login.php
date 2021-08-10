@@ -21,7 +21,7 @@ require_once './vendor/autoload.php';
 use EmailChecker\EmailChecker;
 
 // Include config file
-require_once "config.php";
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 // Define variables and initialize with empty values
 $username = $password = "";

@@ -5,7 +5,7 @@ session_start();
 
 
 // Include config file
-require_once "config.php";
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 // Define variables and initialize with empty values
 $username     = $password = "";
@@ -58,7 +58,7 @@ $username_err = $password_err = "";
 
                         // Close statement.
                         mysqli_stmt_close($stmt);
-                        require_once "config.php";
+                        require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
                         $sql = "UPDATE users SET passresethash = ?, hashtime = ? WHERE email = ?";
 

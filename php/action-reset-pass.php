@@ -5,7 +5,7 @@ session_start();
 if ($_SESSION['verified_hashtime']!=true) {
 
   // Include config file
-  require_once "config.php";
+  require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
   $_SESSION['passresethash_declared'] = $_GET['h'];
 
@@ -59,7 +59,7 @@ if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
   $_SESSION['verified_hashtime']=true;
 
   // Include config file
-  require_once "config.php";
+  require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
   $form = 'True';
 
 
@@ -70,7 +70,7 @@ if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
 if($_SERVER["REQUEST_METHOD"] == "POST"){
 
   // Include config file
-  require_once "config.php";
+  require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
   $form = 'True';
 
 
