@@ -6,9 +6,31 @@
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <?php if($_SESSION['page']=='main') { ?><li><a href="index"  class='nav-link active'> <!--button class="linkcss link1">Home</button-->Home</a></li><?php } else { ?><li><a href="index" class="nav-link"> Home</a> <?php } ?>
-<?php if($_SESSION['page']=='clubs') { ?><li><a href="clubs" class='nav-link active'>Clubs</a></li><?php } else { ?><li><a href="clubs">Clubs</a></li><?php } ?>
+              <?php if($_SESSION['page']=='clubs') { ?><li><a href="clubs" class='nav-link active'>Clubs</a></li><?php } else { ?><li><a href="clubs">Clubs</a></li><?php } ?>
               <li class="has-children">
+
+
+              <!-- Dynamic Misc hyperlink, if on any of the following pages, this link will become bold
+
+                + portal
+                + login
+                + captcha
+                + terms 
+                + manage-clubs
+                + verification
+                + inviting
+                + about Domains
+                + faq
+                + reset Password
+                + ambassador
+                + check hours
+
+
+              -->
               <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login' || $_SESSION['page']=='captcha' || $_SESSION['page']=='terms' || $_SESSION['page']=='manage-clubs' || $_SESSION['page']=='verification' || $_SESSION['page']=='inviting' || $_SESSION['page']=='about Domains' || $_SESSION['page']=='faq' || $_SESSION['page']=='reset Password' || $_SESSION['page']=='ambassador' || $_SESSION['page']=='check hours') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
+              
+              
+              
               <ul class="dropdown">
                   <li><a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li>
                   <li><a href="portal">Portal</a></li>
@@ -36,8 +58,19 @@
               </div>
               <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
               <?php } else { ?>
-              <?php if($_SESSION['page']=='Club Homepage') {?><li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> <b>Visit Portal</b></a></li> <?php } else {?>
-              <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li> <?php } ?>
+
+              <!-- Dynamic portal button, if on any of the following pages, this button will change to "Exit Portal"
+                (all of the following should be under the directory ./clubs/)
+                
+                + Club Homepage
+
+
+              -->
+              <?php if($_SESSION['page']=='Club Homepage') {?>
+              <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> <b>Visit Portal</b></a></li> <?php } else {?>
+              <li class="d-lg-none"><a href="portal"><span class="mr-2">-</span> Exit Portal</a></li> <?php } ?>
+
+
               <li class="d-lg-none"><a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Log In</a></li>
               <?php } ?>
             </ul>
@@ -45,7 +78,7 @@
 
           <div class="right-cta-menu text-right d-flex aligin-items-center col-6">
             <div class="ml-auto">
-
+            <!-- THIS IS WHERE THE DYNAMIC ACCOUNT BUTTON STARTS -->
             <?php if($_SESSION['loggedin']==true) { ?>
               <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
               <a href="portal" style='visibility: hidden;'> .</a>
