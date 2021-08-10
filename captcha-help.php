@@ -6,7 +6,7 @@
 <?php 
 session_start();
 $_SESSION['page'] = "captcha";
-include('head.php'); 
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 ?>
 
     <!-- HOME -->
