@@ -114,7 +114,7 @@ mysqli_stmt_execute($stmt);
     <meta name="robots" content="index, follow">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="language" content="English">
-    <meta name="author" content="CMD Book">
+    <meta name="author" content="WRPC">
     <meta name="memes" content="yeet">
 
     <script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>

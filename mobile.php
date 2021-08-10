@@ -23,7 +23,7 @@ if($_SESSION['redirected']!='yes') {
     <meta name="robots" content="index, follow">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="language" content="English">
-    <meta name="author" content="CMD Book">
+    <meta name="author" content="WRPC">
     <meta name="memes" content="yeet">
 
     <style>

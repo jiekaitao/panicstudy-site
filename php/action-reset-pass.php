@@ -215,7 +215,7 @@ $new_password_err = $confirm_password_err = "";
 <script src="https://contextual.media.net/dmedianet.js?cid=8CU1DO5JS" async="async"></script>
     </script>
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Bell Ninja - A CMD Book Creation
+    <title>Bell Ninja - A WRPC Creation
     </title>
     <meta name="description" content="A simple answer to a constant question. When is the class bell going to ring?">
     <!--This may be the devices problem!>

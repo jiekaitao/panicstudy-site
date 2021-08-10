@@ -33,7 +33,7 @@ define('SECRET_KEY', '6Lc6NMoZAAAAAA4btvDUPo0o3D6QRFp-x_ax_FGr')
     <meta name="robots" content="index, follow">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="language" content="English">
-    <meta name="author" content="CMD Book">
+    <meta name="author" content="WRPC">
     <meta name="memes" content="yeet">
 <script src="js/jquery.min.js"></script>
 <script src="js/jquery.toast.js"></script>
@@ -567,7 +567,7 @@ footer a {
 
 <footer style='opacity: 0.9;'>
 	<p>
-    CMD Book | &copy;<script type="text/javascript">document.write(new Date().getFullYear());</script> All rights reserved 
+    WRPC | &copy;<script type="text/javascript">document.write(new Date().getFullYear());</script> All rights reserved 
 		- By signing up you are agreeing to the <a target="_blank" href="https://panicstudy.com/privacy">privacy</a> 
         and <a target="_blank" href="https://panicstudy.com/terms">legal</a> terms.
 	</p>

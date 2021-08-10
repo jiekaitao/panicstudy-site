@@ -16,7 +16,7 @@ session_destroy();
 
 ?>
 <head>
-    <title>Successful Sign-Up - Welcome to CMD Book!</title>
+    <title>Successful Sign-Up - Welcome to WRPC!</title>
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -46,14 +46,14 @@ session_destroy();
             <div class="row">
                 <div class="col-md-12">
                     <nav class="navbar navbar-dark navbar-expand-lg">
-                        <a class="navbar-brand" href="index.html"><img src="https://cmdbook.com/assets/img/logo/logo.png" class="img-fluid" alt="logo"></a> <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
+                        <a class="navbar-brand" href="index.html"><img src="https://github.com/rps-wrpc/assets/img/logo/logo.png" class="img-fluid" alt="logo"></a> <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
                         <div class="collapse navbar-collapse" id="navbar">
                             <ul class="navbar-nav ml-auto">
                                 <li class="nav-item"> <a class="nav-link active" href="#home">TOP <span class="sr-only">(current)</span></a> </li>
                                 <li class="nav-item"> <a class="nav-link" href="#features">FEATURES</a> </li>
                                 <li class="nav-item"> <a class="nav-link" href="#pricing">RANKS</a> </li>
                                 <li class="nav-item"> <a class="nav-link" href="#contact">CONTACT</a> </li>
-                                <li class="nav-item"><a href="#" class="btn btn-outline-light my-3 my-sm-0 ml-lg-3">CMD Book >></a></li>
+                                <li class="nav-item"><a href="#" class="btn btn-outline-light my-3 my-sm-0 ml-lg-3">WRPC >></a></li>
                             </ul>
                         </div>
                     </nav>
@@ -66,7 +66,7 @@ session_destroy();
     <header class="bg-gradient" id="home">
         <div class="container mt-5">
             <h1>Successful Registration</h1>
-            <p class="tagline">Thanks for signing up. Welcome to CMD Book!<b style="color:lightblue; font-size: 28px;"><br>Please click the link sent to your email to verify your account.</b> </p>
+            <p class="tagline">Thanks for signing up. Welcome to WRPC!<b style="color:lightblue; font-size: 28px;"><br>Please click the link sent to your email to verify your account.</b> </p>
             
         </div>
         <div class="img-holder mt-3"><img src="images/iphonex.png" alt="Heres a pupper for your day :)" class="img-fluid"></div>
@@ -129,7 +129,7 @@ session_destroy();
                                 <span class="ti-lock gradient-fill ti-3x mr-3"></span>
                                 <div class="media-body">
                                     <h4 class="card-title">Data</h4>
-                                    <p class="card-text">We take extensive measures to secure your data. Because CMD Book's services are not essential, please don't save sensitive information.  </p>
+                                    <p class="card-text">We take extensive measures to secure your data. Because WRPC's services are not essential, please don't save sensitive information.  </p>
                                 </div>
                             </div>
                         </div>
@@ -146,7 +146,7 @@ session_destroy();
 
 
         <head>
-            <title>CMD Book - Onboarding</title>
+            <title>WRPC - Onboarding</title>
             <!-- Required meta tags -->
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -176,14 +176,14 @@ session_destroy();
                     <div class="row">
                         <div class="col-md-12">
                             <nav class="navbar navbar-dark navbar-expand-lg">
-                                <a class="navbar-brand" href="index.html"><img src="https://cmdbook.com/assets/img/logo/logo.png" class="img-fluid" alt="logo"></a> <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
+                                <a class="navbar-brand" href="index.html"><img src="https://github.com/rps-wrpc/assets/img/logo/logo.png" class="img-fluid" alt="logo"></a> <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
                                 <div class="collapse navbar-collapse" id="navbar">
                                     <ul class="navbar-nav ml-auto">
                                         <li class="nav-item"> <a class="nav-link active" href="#home">TOP <span class="sr-only">(current)</span></a> </li>
                                         <li class="nav-item"> <a class="nav-link" href="#features">FEATURES</a> </li>
                                         <li class="nav-item"> <a class="nav-link" href="#pricing">RANKS</a> </li>
                                         <li class="nav-item"> <a class="nav-link" href="https://bell.ninja/contact">CONTACT</a> </li>
-                                        <li class="nav-item"><a href="#" class="btn btn-outline-light my-3 my-sm-0 ml-lg-3">CMD Book >></a></li>
+                                        <li class="nav-item"><a href="#" class="btn btn-outline-light my-3 my-sm-0 ml-lg-3">WRPC >></a></li>
                                     </ul>
                                 </div>
                             </nav>
@@ -195,8 +195,8 @@ session_destroy();
         
             <header class="bg-gradient" id="home">
                 <div class="container mt-5">
-                    <h1>Welcome to CMD Book</h1>
-                    <p class="tagline">CMD Book is a parent site for it's many projects. </p>
+                    <h1>Welcome to WRPC</h1>
+                    <p class="tagline">WRPC is a parent site for it's many projects. </p>
                 </div>
                 <div class="img-holder mt-3"><img src="images/iphonex.png" alt="Heres a pupper for your day :)" class="img-fluid"></div>
             </header>
@@ -252,7 +252,7 @@ session_destroy();
                                         <span class="ti-lock gradient-fill ti-3x mr-3"></span>
                                         <div class="media-body">
                                             <h4 class="card-title">Data</h4>
-                                            <p class="card-text">We take extensive measures to secure your data. As CMD Book's services are not essential, please dont save sensitive information.  </p>
+                                            <p class="card-text">We take extensive measures to secure your data. As WRPC's services are not essential, please dont save sensitive information.  </p>
                                         </div>
                                     </div>
                                 </div>
@@ -292,7 +292,7 @@ session_destroy();
         <div class="container">
             <div class="section-title">
                 <small>SERVICES DETAILS</small>
-                <h3>Do more with a CMD Book account</h3>
+                <h3>Do more with a WRPC account</h3>
             </div>
 
             <ul class="nav nav-tabs nav-justified" role="tablist">
@@ -313,7 +313,7 @@ session_destroy();
                         <div>
 
                             <h2>Communicate with reason</h2>
-                            <p class="lead">Some of CMD Book's services allows for socialization at permissible times. </p>
+                            <p class="lead">Some of WRPC's services allows for socialization at permissible times. </p>
                             <p>By restricting several services at specific times, we hope that our applications and projects serves as a useful tool, instead of a distraction.
                             </p>
                             <p> 
@@ -326,7 +326,7 @@ session_destroy();
                         <div>
                             <h2>Tools</h2>
                             <p class="lead">Time-saving tools when you need them. </p>
-                            <p>CMD Book's online services allows for time-saving convienience features to be implemented into easily accessed websites.
+                            <p>WRPC's online services allows for time-saving convienience features to be implemented into easily accessed websites.
                             </p>
                             <p>
                             </p>
@@ -339,8 +339,8 @@ session_destroy();
                         <img src="images/graphic.png" alt="graphic" class="img-fluid rounded align-self-start mr-lg-5 mb-5 mb-lg-0">
                         <div>
                             <h2>Learn with us!</h2>
-                            <p class="lead">Join CMD Book! </p>
-                            <p>CMD Book is open to anyone willing to learn and program with us. Insane coding skills are never needed. A short and basic online course on any programming language will be great for project contribution. Of course, anyone is welcome to join to learn, with skills or not.
+                            <p class="lead">Join WRPC! </p>
+                            <p>WRPC is open to anyone willing to learn and program with us. Insane coding skills are never needed. A short and basic online course on any programming language will be great for project contribution. Of course, anyone is welcome to join to learn, with skills or not.
                             </p>
                         </div>
                     </div>
@@ -501,7 +501,7 @@ session_destroy();
                         <span class="price">Member<sub></sub></span>
                     </div>
                     <ul class="list-group list-group-flush">
-                        <div class="list-group-item">Access to CMD Book</div>
+                        <div class="list-group-item">Access to WRPC</div>
                         <div class="list-group-item">Acess to socialization features</div>
                         <div class="list-group-item">Priority Support</div>
                         <div class="list-group-item"><del>Access to early projects</del></div>
@@ -531,7 +531,7 @@ session_destroy();
                         <!--div class="list-group-item"></div-->
                     </ul>
                     <div class="card-body">
-                        <a href="https://cmdbook.com/adblock?intention=supporter" class="btn btn-primary btn-lg btn-block" target="blank">Help me get this</a>
+                        <a href="https://github.com/rps-wrpc/adblock?intention=supporter" class="btn btn-primary btn-lg btn-block" target="blank">Help me get this</a>
                     </div>
                 </div>
                 <div class="card pricing">
@@ -551,7 +551,7 @@ session_destroy();
                         </div>
                     </ul>
                     <div class="card-body">
-                        <a href="https://cmdbook.com/r/anks?intention=pro" class="btn btn-primary btn-lg btn-block" target="_blank">Help me get this</a>
+                        <a href="https://github.com/rps-wrpc/r/anks?intention=pro" class="btn btn-primary btn-lg btn-block" target="_blank">Help me get this</a>
                     </div>
                 </div>
             </div>
@@ -647,11 +647,11 @@ session_destroy();
     </div>
     <!-- // end .section -->
     <footer class="my-5 text-center">
-        <p class="mb-2"><small>COPYRIGHT © 2020. ALL RIGHTS RESERVED. CMD Book</small></p>
+        <p class="mb-2"><small>COPYRIGHT © 2020. ALL RIGHTS RESERVED. WRPC</small></p>
                             
         <small>
-            <a href="https://cmdbook.com/terms" class="m-2">TERMS</a>
-            <a href="https://cmdbook.com/privacy" class="m-2">PRIVACY</a>
+            <a href="https://github.com/rps-wrpc/terms" class="m-2">TERMS</a>
+            <a href="https://github.com/rps-wrpc/privacy" class="m-2">PRIVACY</a>
         </small>
     </footer>
 

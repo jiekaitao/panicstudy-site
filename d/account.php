@@ -31,7 +31,7 @@ require_once "refreshdata.php";
     <meta name="robots" content="index, follow">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="language" content="English">
-    <meta name="author" content="CMD Book">
+    <meta name="author" content="WRPC">
     <meta name="memes" content="yeet">
 
     <script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
@@ -87,7 +87,7 @@ require_once "refreshdata.php";
         <nav class="navbar navbar-dark align-items-start sidebar sidebar-dark accordion bg-gradient-primary p-0">
             <div class="container-fluid d-flex flex-column p-0" style='position: relative; top: -110px;'>
                 <a class="navbar-brand d-flex justify-content-center align-items-center sidebar-brand m-0" href="#">
-                    <div class="sidebar-brand-icon"><a src="https://cmdbook.com"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: 10px; max-width:35%; height: auto;'></img></a></div>
+                    <div class="sidebar-brand-icon"><a src="https://github.com/rps-wrpc"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: 10px; max-width:35%; height: auto;'></img></a></div>
                     <div class="sidebar-brand-text mx-3"><span></span></div>
                 </a>
                 <hr class="sidebar-divider my-0">
@@ -129,7 +129,7 @@ require_once "refreshdata.php";
                                     <div class="dropdown-menu dropdown-menu-right dropdown-list dropdown-menu-right animated--grow-in"
                                         role="menu">
                                         <h6 class="dropdown-header">alerts center</h6>
-                                        <a class="d-flex align-items-center dropdown-item" href="https://cmdbook.com/wanted" target="_blank">
+                                        <a class="d-flex align-items-center dropdown-item" href="https://github.com/rps-wrpc/wanted" target="_blank">
                                             <div class="mr-3">
                                                 <div class="bg-primary icon-circle"><i class="fas fa-file-alt text-white"></i></div>
                                             </div>
@@ -278,14 +278,14 @@ require_once "refreshdata.php";
                                 <div class="dropdown no-arrow"><button class="btn btn-link btn-sm dropdown-toggle" data-toggle="dropdown" aria-expanded="false" type="button"><i class="fas fa-ellipsis-v text-gray-400"></i></button>
                                     <div class="dropdown-menu shadow dropdown-menu-right animated--fade-in"
                                         role="menu">
-                                        <p class="text-center dropdown-header">dropdown header:</p><a class="dropdown-item" role="presentation" href="https://cmdbook.com" target="_blank">&nbsp;Visit CMD Book</a><a class="dropdown-item" role="presentation" href="https://panicstudy.com/contact">&nbsp;Contact</a>
+                                        <p class="text-center dropdown-header">dropdown header:</p><a class="dropdown-item" role="presentation" href="https://github.com/rps-wrpc" target="_blank">&nbsp;Visit WRPC</a><a class="dropdown-item" role="presentation" href="https://panicstudy.com/contact">&nbsp;Contact</a>
                                         <div class="dropdown-divider"></div><a class="dropdown-item" role="presentation" href="#">&nbsp;Refresh</a></div>
                                 </div>
                             </div>
                             <div class="card-body">
-                                <div class="chart-area"><canvas data-bs-chart="{&quot;type&quot;:&quot;doughnut&quot;,&quot;data&quot;:{&quot;labels&quot;:[&quot;Bell Ninja&quot;,&quot;CMD Book&quot;,&quot;Other&quot;],&quot;datasets&quot;:[{&quot;label&quot;:&quot;&quot;,&quot;backgroundColor&quot;:[&quot;#4e73df&quot;,&quot;#1cc88a&quot;,&quot;#36b9cc&quot;],&quot;borderColor&quot;:[&quot;#ffffff&quot;,&quot;#ffffff&quot;,&quot;#ffffff&quot;],&quot;data&quot;:[&quot;55&quot;,&quot;30&quot;,&quot;15&quot;]}]},&quot;options&quot;:{&quot;maintainAspectRatio&quot;:false,&quot;legend&quot;:{&quot;display&quot;:false},&quot;title&quot;:{}}}"></canvas></div>
+                                <div class="chart-area"><canvas data-bs-chart="{&quot;type&quot;:&quot;doughnut&quot;,&quot;data&quot;:{&quot;labels&quot;:[&quot;Bell Ninja&quot;,&quot;WRPC&quot;,&quot;Other&quot;],&quot;datasets&quot;:[{&quot;label&quot;:&quot;&quot;,&quot;backgroundColor&quot;:[&quot;#4e73df&quot;,&quot;#1cc88a&quot;,&quot;#36b9cc&quot;],&quot;borderColor&quot;:[&quot;#ffffff&quot;,&quot;#ffffff&quot;,&quot;#ffffff&quot;],&quot;data&quot;:[&quot;55&quot;,&quot;30&quot;,&quot;15&quot;]}]},&quot;options&quot;:{&quot;maintainAspectRatio&quot;:false,&quot;legend&quot;:{&quot;display&quot;:false},&quot;title&quot;:{}}}"></canvas></div>
                                 <div
-                                    class="text-center small mt-4"><span class="mr-2"><i class="fas fa-circle text-primary"></i>&nbsp;Bell Ninja</span><span class="mr-2"><i class="fas fa-circle text-success"></i>&nbsp;CMD Book</span><span class="mr-2"><i class="fas fa-circle text-info"></i>&nbsp;Other</span></div>
+                                    class="text-center small mt-4"><span class="mr-2"><i class="fas fa-circle text-primary"></i>&nbsp;Bell Ninja</span><span class="mr-2"><i class="fas fa-circle text-success"></i>&nbsp;WRPC</span><span class="mr-2"><i class="fas fa-circle text-info"></i>&nbsp;Other</span></div>
                         </div>
                     </div>
                 </div>
@@ -382,7 +382,7 @@ require_once "refreshdata.php";
     </div>
     <footer class="bg-white sticky-footer">
         <div class="container my-auto">
-            <div class="text-center my-auto copyright"><span>Copyright © CMD Book 2020</span></div>
+            <div class="text-center my-auto copyright"><span>Copyright © WRPC 2020</span></div>
         </div>
     </footer>
     </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a></div>

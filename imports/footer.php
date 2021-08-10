@@ -336,7 +336,7 @@ $.toast({
         <li><a href="about">About Us</a></li>
         <li><a href="team">Team</a></li>
         <li><a href="terms">Terms</a></li>
-        <li><a href="https://cmdbook.com">CMD Book</a></li>
+        <li><a href="https://github.com/rps-wrpc">WRPC</a></li>
       </ul>
     </div-->
     <div class="col-6 col-md-3 mb-4 mb-md-0">
