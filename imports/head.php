@@ -988,7 +988,7 @@ strong{font-weight:bold;}
   margin-top: 20px;
   margin-bottom: 20px;
   border-radius: 4px;
-  overflow: hidden;
+  /* overflow: hidden; */
   padding-bottom: 20px;
   background-color: #fff;
     -ms-flex-item-align: center;
