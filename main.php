@@ -124,12 +124,14 @@ window.onload = function() {
             <br>
 <div class="bodyj fade-in" style='animation-delay: 2.88s;'>
 <div id="containerj">
+  <a href="./clubs">
   <button class="learn-morej buttonj">
     <span class="circlej" aria-hidden="true">
       <span class="iconj arrowj"></span>
     </span>
     <span class="button-textj">Learn More</span>
   </button>
+</a>
 </div>
   </div>
 </div>
