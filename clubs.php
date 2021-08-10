@@ -188,7 +188,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
       	<input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn"/>
-      	<label for="modal-btn">Enroll &#8594;<i class="uil uil-expand-arrows"></i></label> 		
+      	<label for="modal-btn">Enroll &#8594;<i class="fa-solid fa-xmark"></i></label> 		
       	<div class="modal">		
 	      	<div class="modal-wrap">	
 				<img src="https://assets.codepen.io/1462889/sl3.jpg" alt="">	
