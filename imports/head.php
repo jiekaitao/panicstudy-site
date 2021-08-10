@@ -950,7 +950,8 @@ strong{font-weight:bold;}
   pointer-events: auto;
   transform: translateY(0);
 }
-.modal{
+.modal {
+  z-index: 2147483647;
   position: fixed;
   display: block;
   display: -ms-flexbox;
@@ -977,7 +978,6 @@ strong{font-weight:bold;}
   transition: all 300ms ease-in-out;
 }
 .modal-wrap {
-  z-index: 2147483647;
   position: relative;
   display: block;
   height: 100%;
