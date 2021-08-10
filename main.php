@@ -1,5 +1,3 @@
-
-
 <!doctype html>
 <html lang="en">
 
@@ -727,4 +725,4 @@ mysqli_stmt_close($stmt);
 // Close connection
 mysqli_close($link);
 ?>
-<?php include('footer.php'); ?>
+<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php')"); ?>
