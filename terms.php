@@ -152,4 +152,4 @@ WRPC installed ads. If we supersede this goal of $15, any remaining funds go to 
       </ul>
       </div>
     </section>
-    <?php include('footer.php'); ?>
+    <?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>

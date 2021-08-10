@@ -862,5 +862,5 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
 <br>
-<?php include('footer.php'); ?>
+<?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>
 </html>

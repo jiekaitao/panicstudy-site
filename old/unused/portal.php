@@ -63,7 +63,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 </div>
 </body> 
 </div>
-<?php include('footer.php'); ?>
+<?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>
 </html> 
 
 

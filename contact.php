@@ -246,4 +246,4 @@ mysqli_stmt_close($stmt);
 <br>
 </body>
 <footer>
-<?php include('footer.php'); ?>
+<?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>

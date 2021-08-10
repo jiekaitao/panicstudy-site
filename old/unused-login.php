@@ -94,4 +94,4 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </div>
     </section>
     
-    <?php include('footer.php'); ?>
+    <?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>

@@ -541,4 +541,4 @@ mysqli_close($link);
 <br>
 <br>
 
-<?php include('footer.php'); ?>
+<?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>

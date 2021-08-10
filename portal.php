@@ -310,5 +310,5 @@ include("head.php");
   </div>
 </div>
 </div>
-<?php include('footer.php'); ?>
+<?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>
 </html>
