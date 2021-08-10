@@ -16,3 +16,4 @@ boto3/
 .idea/jsLinters/jshint.xml
 .idea/inspectionProfiles/Project_Default.xml
 .idea/workspace.xml
+.vscode/launch.json
