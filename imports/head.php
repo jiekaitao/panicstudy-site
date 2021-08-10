@@ -980,7 +980,7 @@ strong{font-weight:bold;}
   z-index: 2147483647;
   position: relative;
   display: block;
-  height: 70%;
+  height: 100%;
   width: 100%;
   max-width: 700px;
   margin: 0 auto;
