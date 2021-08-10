@@ -725,4 +725,4 @@ mysqli_stmt_close($stmt);
 // Close connection
 mysqli_close($link);
 ?>
-<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php')"); ?>
+<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); ?>
