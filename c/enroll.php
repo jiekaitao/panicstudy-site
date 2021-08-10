@@ -10,31 +10,32 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header("location: https://panicstudy.com/");
     exit;
 }
-        $emailv = $_SESSION['email'];
-        $timee = new Datetime("now");
-        $timestamp = $timee->format('U');
 
-        #statement 1 gets the user_id
-        $sql = "SELECT user_id FROM clubs WHERE email = ?";
-        $stmt = mysqli_prepare($link, $sql);
+    $emailv = $_SESSION['email'];
+    $timee = new Datetime("now");
+    $timestamp = $timee->format('U');
 
-        mysqli_stmt_bind_param($stmt, "s", $param_email);
-        $param_email = $emailv;
+    #statement 1 gets the user_id
+    $sql = "SELECT user_id FROM clubs WHERE email = ?";
+    $stmt = mysqli_prepare($link, $sql);
 
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_store_result($stmt);
-        mysqli_stmt_bind_result($stmt, $user_id_bound);
-        if(mysqli_stmt_fetch($stmt)){
+    mysqli_stmt_bind_param($stmt, "s", $param_email);
+    $param_email = $emailv;
 
-            // Store data in session variables
-            $user_id_temp = $user_id_bound;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $user_id_bound);
+    if(mysqli_stmt_fetch($stmt)){
 
-        }
+        // Store data in session variables
+        $user_id_temp = $user_id_bound;
 
-        // close the result.
-        mysqli_free_result($result);
-    // Close statement
-    mysqli_stmt_close($stmt);
+    }
+
+    // close the result.
+    mysqli_free_result($result);
+// Close statement
+mysqli_stmt_close($stmt);
 
 
 
@@ -114,6 +115,6 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 // Close connection
 mysqli_close($link);
 
-}
+
 
 ?>
