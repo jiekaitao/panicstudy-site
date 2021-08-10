@@ -980,15 +980,14 @@ strong{font-weight:bold;}
   z-index: 2147483647;
   position: relative;
   display: block;
-  height: auto;
-  max-height: auto;
+  height: 70%;
   width: 100%;
   max-width: 700px;
   margin: 0 auto;
   margin-top: 20px;
   margin-bottom: 20px;
   border-radius: 4px;
-  /* overflow: hidden; */
+  overflow: hidden;
   padding-bottom: 20px;
   background-color: #fff;
     -ms-flex-item-align: center;
