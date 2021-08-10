@@ -185,18 +185,50 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br> 
       
 
+        <?php
+          //Already verified that user is NOT enrolled already!
+          //Get variables concerning user's home club.
 
+          // Include config file
+          require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+          
+          // Prepare a select statement
+          $sql = "SELECT club_name, created_at, school_state, logo FROM clubs WHERE domain = ?";
+          $stmt = mysqli_prepare($link, $sql);
+          mysqli_stmt_bind_param($stmt, "s", $param_domain);
+          $param_domain = $_SESSION['domain'];
+          mysqli_stmt_execute($stmt);
+          mysqli_stmt_store_result($stmt);
+          mysqli_stmt_bind_result($stmt, $club_name, $created_at, $school_state, $logo);
+          mysqli_stmt_fetch($stmt);
+
+          mysqli_stmt_close($stmt);
+          mysqli_close($link);
+
+          //convert unix timestamp to format meant for mortals. 
+          $date = new DateTime();
+          echo $date->format('U = Y-m-d H:i:s') . "\n";
+
+          $date->setTimestamp($created_at);
+          echo $date->format('Y') . "\n";
+
+
+        ?>
 
       	<input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn"/>
       	<label for="modal-btn">Enroll &#8594;<i class="fa-solid fa-xmark"></i></label> 		
       	<div class="modal">		
-	      	<div class="modal-wrap">	
+	      <div class="modal-wrap">	
 				<img src="https://assets.codepen.io/1462889/sl3.jpg" alt="">	
 	      		<p>
-            
+            <h1><?php echo htmlspecialchars($club_name); ?></h1><br>
+            <h4>Est. <?php echo htmlspecialchars($date->format('Y') . "\n"); ?>
+            <br>
+            <hr>
             <h3> Confirm Enrollment? </h3><hr>
+            <br>
 
-            Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old.
+            You are about to enroll in your school's study club, <?php echo htmlspecialchars($club_name); ?>.
             
             <br>
             <br>
