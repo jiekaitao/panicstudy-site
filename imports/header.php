@@ -46,7 +46,7 @@ function checkMisc() {
   $_SESSION['page']=='about Domains' || 
   $_SESSION['page']=='faq' || 
   $_SESSION['page']=='reset Password' || 
-  $_SESSION['page']=='ambassador' || 
+  $_SESSION['page']=='ambassador_overview' || 
   $_SESSION['page']=='check Hours') { ?>
   
   <a href="#" class="active">Misc.</a><?php } else { ?>
@@ -113,7 +113,7 @@ if($_SESSION['page']==$page) { ?>
                   <li><hr></li>
                   <li><a href="verification">Email Verification</a></li>
                   <li><a href="student-benefits">Student Benefits</a></li>
-                  <li><a href="ambassador-program-overview">Student Educator Program</a></li>
+                  <li><a href="student-educator-overview">Student Educator Program</a></li>
                   <li><a href="invite">Inviting Schoolmates</a></li>
                   <li><a href="about-domains">About Email Domains</a></li>
                   <li><a href="faq">Frequently Asked Questions (FAQ)</a></li>
