@@ -1,18 +1,3 @@
-<?php
-
-function checkPortal() {
-
-if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
-<li class="d-lg-none"><a href="portal"><span class="mr-2">-</span> Exit Portal</a></li> <?php } else {?>
-<li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li> 
-
-<?php 
-  }
-} 
-?>
-
-    
-    
     <!-- Header -->
     <header class="site-navbar mt-3">
       <div class="container-fluid">
@@ -42,9 +27,7 @@ if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
 
 
               -->
-              <?php if($_SESSION['page']=='login' || $_SESSION['page']=='captcha' || $_SESSION['page']=='terms' || $_SESSION['page']=='manage-clubs' || $_SESSION['page']=='verification' || $_SESSION['page']=='inviting' || $_SESSION['page']=='about Domains' || $_SESSION['page']=='faq' || $_SESSION['page']=='reset Password' || $_SESSION['page']=='ambassador' || $_SESSION['page']=='check Hours') { ?>
-                <a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a>
-              <?php } ?>
+              <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login' || $_SESSION['page']=='captcha' || $_SESSION['page']=='terms' || $_SESSION['page']=='manage-clubs' || $_SESSION['page']=='verification' || $_SESSION['page']=='inviting' || $_SESSION['page']=='about Domains' || $_SESSION['page']=='faq' || $_SESSION['page']=='reset Password' || $_SESSION['page']=='ambassador' || $_SESSION['page']=='check Hours') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
               
               
               
@@ -71,22 +54,26 @@ if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
               <?php if($_SESSION['page']=='covid-19') { ?><li><b><a href="./covid-19" class="active" style='color: #E2B96F;'>Covid-19</a></li></b><?php } else { ?><li><a href="./covid-19" style='color: #CC8400;'> Covid-19</a> <?php } ?>
               <?php if($_SESSION['loggedin']==true) { ?>
               <div style='position: relative; right: 20px;'>
-
-                <?php checkPortal(); ?>
+              
+                <?php if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
+                <li class="d-lg-none"><a href="portal"><span class="mr-2">-</span> Exit Portal</a></li> <?php } else {?>
+                <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li> <?php } ?>
 
               </div>
               <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
               <?php } else { ?>
 
               <!-- Dynamic portal button, if on any of the following pages, this button will change to "Exit Portal"
-                (all of the following should be under the directory ./clubs/) *Simplified to a function
+                (all of the following should be under the directory ./clubs/)
 
                 + Club Homepage
                 + Portal
 
 
               -->
-              <?php checkPortal(); ?>
+              <?php if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
+              <li class="d-lg-none"><a href="portal"><span class="mr-2">-</span> Exit Portal</a></li> <?php } else {?>
+                <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li> <?php } ?>
 
 
               <li class="d-lg-none"><a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Log In</a></li>
@@ -98,9 +85,7 @@ if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
             <div class="ml-auto">
             <!-- THIS IS WHERE THE DYNAMIC ACCOUNT BUTTON STARTS -->
             <?php if($_SESSION['loggedin']==true) { ?>
-
-                <?php checkPortal(); ?>
-
+              <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
               <a href="portal" style='visibility: hidden;'> .</a>
             <div class="dropdownf" style="float:right;">    
             <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
@@ -119,7 +104,7 @@ if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
             </div>  
           </div>
               <?php } else { ?>
-                <?php checkPortal(); ?>
+              <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
               <a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
             <?php } ?>
             </div>
