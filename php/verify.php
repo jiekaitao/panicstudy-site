@@ -65,11 +65,11 @@ if (isset($_GET['verhash'])) {
                         mysqli_stmt_execute($stmt);
 
                         $_SESSION['verified'] = "justdid";
-                        header("Location: https://panicstudy.com");
+                        header('location: $_SERVER["HTTP_HOST"]');
                         exit();
                     } else {
                         $_SESSION['verified'] = "alreadydid";
-                        header("Location: https://panicstudy.com");
+                        header('location: $_SERVER["HTTP_HOST"]');
                         exit();
                     }
                 
@@ -77,7 +77,7 @@ if (isset($_GET['verhash'])) {
             } else {
 
                 $_SESSION['ver_err'] = "invalid hash";
-                header("Location: https://panicstudy.com");
+                header('location: $_SERVER["HTTP_HOST"]');
                 exit();
             }
             echo $rank;

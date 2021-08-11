@@ -9,6 +9,6 @@ $_SESSION = array();
 session_destroy();
  
 // Redirect to login page
-header("location: https://panicstudy.com");
+header('location: $_SERVER["HTTP_HOST"]');
 exit();
 ?>

@@ -2,7 +2,7 @@
 session_start();
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-    header("Location: https://panicstudy.com/login.php?location=" . urlencode($_SERVER['REQUEST_URI']));
+    header('location: $_SERVER["HTTP_HOST"]/login.php?location=' . urlencode($_SERVER['REQUEST_URI']));
     exit();
   }
 //require_once "refreshdata.php";
@@ -38,7 +38,7 @@ mysqli_stmt_close($stmt);
   if ($row_cntf != 0) 
       { 
         $_SESSION['club_err'] = "club exists";
-        header("Location: https://panicstudy.com");
+        header('location: $_SERVER["HTTP_HOST"]');
         exit();
       } 
     // close the result. 
@@ -90,13 +90,13 @@ mysqli_stmt_close($stmt);
     if ($row_cntf != 0) 
         { 
           $_SESSION['club_err'] = "club exists";
-          header("Location: https://panicstudy.com");
+          header('location: $_SERVER["HTTP_HOST"]');
           exit();
         } 
 
     } else {
       $_SESSION['club_err'] = "need 3";
-      header("Location: https://panicstudy.com");
+      header('location: $_SERVER["HTTP_HOST"]');
       exit();
     }
 
@@ -129,7 +129,7 @@ mysqli_free_result($result);
 if ($row_cntf != 0) 
     { 
       $_SESSION['club_err'] = "club exists";
-      header("Location: https://panicstudy.com");
+      header('location: $_SERVER["HTTP_HOST"]');
       exit();
     } 
 
@@ -183,7 +183,7 @@ mysqli_free_result($result);
         if ($row_cntf != 0) 
         { 
           $_SESSION['club_err'] = "club exists";
-          header("Location: https://panicstudy.com");
+          header('location: $_SERVER["HTTP_HOST"]');
           exit();
         } else {
         //There is no club, create the club
@@ -196,7 +196,7 @@ mysqli_free_result($result);
         //Check if missing variables
         if(empty(trim($_POST["club_name"]))){
           $_SESSION['club_err'] = "missing club_name";
-          header("Location: https://panicstudy.com/initiate-club");
+          header('location: $_SERVER["HTTP_HOST"]/initiate-club');
           exit();
         } else {
           $club_name = trim($_POST["club_name"]);
@@ -205,7 +205,7 @@ mysqli_free_result($result);
         //Check if missing variables
         if(empty(trim($_POST["school_name"]))){
           $_SESSION['club_err'] = "missing school_name";
-          header("Location: https://panicstudy.com/initiate-club");
+          header('location: $_SERVER["HTTP_HOST"]/initiate-club');
           exit();
         } else {
           $school_name = trim($_POST["school_name"]);
@@ -214,7 +214,7 @@ mysqli_free_result($result);
         //Check if missing variables
         if(empty(trim($_POST["school_state"]))){
           $_SESSION['club_err'] = "missing school_state";
-          header("Location: https://panicstudy.com/initiate-club");
+          header('location: $_SERVER["HTTP_HOST"]/initiate-club');
           exit();
         } else {
           $school_state = trim($_POST["school_state"]);

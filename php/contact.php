@@ -2,7 +2,7 @@
 session_start();
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-    header("Location: https://panicstudy.com/login.php?location=" . urlencode($_SERVER['REQUEST_URI']));
+    header('location: $_SERVER["HTTP_HOST"]/login.php?location=' . urlencode($_SERVER['REQUEST_URI']));
     exit();
   }
 
