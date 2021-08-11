@@ -8,7 +8,7 @@ if($_SESSION["loggedin"] == true){
 
 $url = $_GET['location'];
 
-$final_url = $_SERVER["HTTP_HOST"] . $url;
+$final_url = "https://www." . $_SERVER["HTTP_HOST"] . $url;
 
 define('SITE_KEY', '6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd');
 define('SECRET_KEY', '6Lc6NMoZAAAAAA4btvDUPo0o3D6QRFp-x_ax_FGr')
