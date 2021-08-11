@@ -77,7 +77,7 @@ if($_SESSION['page']==$page) { ?>
 
 <li>
   <a href="<?php echo htmlspecialchars($redirect); ?>" 
-  <?php if($_SESSION['page']=="covid-19") { ?> 
+  <?php if($page=="covid-19") { ?> 
   style='color: #CC8400;'<?php } ?>
   >
   <?php echo htmlspecialchars($name); ?></a> 
