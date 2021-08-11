@@ -6,7 +6,7 @@ session_start();
 // Check if the user is already logged in, if yes then redirect him to welcome page
 
 if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
-   header("Location: https://panicstudy.com/");
+   header('location: $_SERVER["HTTP_HOST"]');
    exit();
 }
 

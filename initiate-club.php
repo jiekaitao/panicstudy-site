@@ -338,7 +338,7 @@ mysqli_free_result($result);
       */
 
       $_SESSION['clubs'] = "created";
-      header("Location: https://panicstudy.com/");
+      header('location: $_SERVER["HTTP_HOST"]');
       exit();
 
 
@@ -346,7 +346,7 @@ mysqli_free_result($result);
     //did not die here
     $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
     $_SESSION['php_err'] = "general(1)";
-    header("Location: https://panicstudy.com/");
+    header('location: $_SERVER["HTTP_HOST"]');
     exit();
   }
 }
@@ -354,7 +354,7 @@ mysqli_free_result($result);
 //did not die here
 $_SESSION['php_err'] = "general(2)";
 $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
-header("Location: https://panicstudy.com/");
+header('location: $_SERVER["HTTP_HOST"]');
 exit();
 
 
