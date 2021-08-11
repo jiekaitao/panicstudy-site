@@ -20,18 +20,18 @@ $clubsearch = htmlspecialchars($_GET['club']);
   
   // Attempt to execute the prepared statement
   if (mysqli_stmt_execute($stmt)) {
-          /* store result */
-          mysqli_stmt_store_result($stmt);
-  
-          if(mysqli_stmt_num_rows($stmt) == 1) {
-  
-          mysqli_stmt_bind_result($stmt, $club_id);
-          mysqli_stmt_fetch($stmt);
-          
-          $clubsearch = htmlspecialchars($club_id);
-      }
-  
-  }
+        /* store result */
+        mysqli_stmt_store_result($stmt);
+
+        if(mysqli_stmt_num_rows($stmt) == 1) {
+
+        mysqli_stmt_bind_result($stmt, $club_id);
+        mysqli_stmt_fetch($stmt);
+        
+        $clubsearch = htmlspecialchars($club_id);
+    }
+
+}
 
   
   // Close statement

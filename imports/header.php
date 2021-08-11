@@ -145,7 +145,7 @@ if($_SESSION['page']==$page) { ?>
               
               <a href="portal" style='visibility: hidden;'> .</a>
             <div class="dropdownf" style="float:right;">    
-            <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
+            <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
             <div class="dropdownf-content">
               <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
               <a href="https://panicstudy.com/d/account"><span><b>Manage Account</b></span></a><hr>
