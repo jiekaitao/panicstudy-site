@@ -63,10 +63,11 @@
                 (all of the following should be under the directory ./clubs/)
 
                 + Club Homepage
+                + Portal
 
 
               -->
-              <?php if($_SESSION['page']=='Club Homepage') {?>
+              <?php if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
               <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> <b>Visit Portal</b></a></li> <?php } else {?>
               <li class="d-lg-none"><a href="portal"><span class="mr-2">-</span> Exit Portal</a></li> <?php } ?>
 
