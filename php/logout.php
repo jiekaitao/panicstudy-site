@@ -9,10 +9,15 @@ $_SESSION = array();
 session_destroy();
  
 // Redirect to login page
-die($_SERVER["HTTP_HOST"] .
+die(
 
+"http_host".
+$_SERVER["HTTP_HOST"] .
+
+"http_name".
 $_SERVER['SERVER_NAME'] .
 
+"http_uri".
 $_SERVER['REQUEST_URI']
 
 );
