@@ -63,7 +63,21 @@ function checkMisc() {
 
 function checkSetActive($redirect, $page, $name) {
 
-if($_SESSION['page']==$page) { ?>
+
+//Custom check for COVID-19 page so that it can be orange instead of white.
+if($_SESSION['page']=="covid-19") { ?>
+
+<li><b><a href="./covid-19" class="active" style='color: #E2B96F;'>Covid-19</a></li></b>
+
+<?php return null; 
+} else { ?>
+
+  <li><a href="./covid-19" style='color: #CC8400;'> Covid-19</a>
+
+<?php }
+
+
+if($_SESSION['page']==$page && $_SESSION['page']<>"covid-19") { ?>
 
 <li>
   <a href="<?php echo htmlspecialchars($redirect); ?>" class="active"><?php echo htmlspecialchars($name); ?></a>
@@ -71,12 +85,10 @@ if($_SESSION['page']==$page) { ?>
 
 <li><a href="<?php echo htmlspecialchars($redirect); ?>"> <?php echo htmlspecialchars($name); ?></a> <?php }
 
+
 }
 
-
- 
 ?>
- 
  
  <!-- Header -->
     <header class="site-navbar mt-3">
