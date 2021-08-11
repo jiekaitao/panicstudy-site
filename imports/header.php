@@ -2,7 +2,7 @@
 
 function checkPortal() {
 
-if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') { die("display exit posrtal"); ?>
+if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
 <li class="d-lg-none"><a href="portal"><span class="mr-2">-</span> Exit Portal</a></li> <?php } else {?>
 <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li> 
 
