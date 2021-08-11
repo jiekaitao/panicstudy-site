@@ -86,7 +86,7 @@ if($_SESSION['redirected']!='yes') {
 <code><span>else if (<b>we_screwed_up_or_something_blew_up_back_here</b>)</span> {<em>alert</em>(<i>"We're really sorry about that."</i>); <span>window</span>.<em>location</em> = home;}</code>
 
 
-<center><a href="https://panicstudy.com/index.php">Back to home</a></center>
+<center><a href="<?php $_SERVER['HTTP_HOST'] ?>/index.php">Back to home</a></center>
 
 
 

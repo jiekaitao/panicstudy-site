@@ -65,7 +65,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <h2>WRPC's Endeavors</h2>
 <p>As of 5/27/2020, this website costs $15 a month to run. In order to alleviate the costs of running this web app,
 WRPC installed ads. If we supersede this goal of $15, any remaining funds go to a targeted charitable organization.  As of 5/26/2020 the targeted fundraiser is the CDC<br>
-  foundation. More information can be found <a href="https://panicstudy.com/fundraiser">here.</a><br><br>
+  foundation. More information can be found <a href="<?php $_SERVER['HTTP_HOST'] ?>/fundraiser">here.</a><br><br>
 <h2>Ranks</h2>
 <p>For the purposes of these Terms and Conditions:</p>
 <ul>
@@ -148,7 +148,7 @@ WRPC installed ads. If we supersede this goal of $15, any remaining funds go to 
     <p>By continuing to access or use Our Service after those revisions become effective, You agree to be bound by the revised terms. If You do not agree to the new terms, in whole or in part, please stop using the website and the Service.</p>
 
     <ul>
-          <li>To go back click here: <a href="https://panicstudy.com">panicstudy.com</a></li>
+          <li>To go back click here: <a href="<?php $_SERVER['HTTP_HOST'] ?>">panicstudy.com</a></li>
       </ul>
       </div>
     </section>
