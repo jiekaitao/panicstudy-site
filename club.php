@@ -54,7 +54,7 @@ $clubsearch = htmlspecialchars($_GET['club']);
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Club Homepage</h1>
         <div class="custom-breadcrumbs">
-        <a href="<?php $_SERVER['HTTP_HOST'] ?>">Home</a> <span class="mx-2 slash">/</span>
+        <a href="<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><a href="#">Portal</a></span><span class="mx-2 slash">/</span>
           <span class="text-white"><strong>Club Homepage</strong></span>
         </div>

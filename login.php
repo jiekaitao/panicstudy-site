@@ -505,7 +505,7 @@ footer a {
 			<span>or use your account</span>
 			<input type="text" id="username" placeholder="Email/Username/ID" name="username"/>
 			<input type="password" id="password" placeholder="Password" name="password" />
-      <a href="<?php $_SERVER['HTTP_HOST'] ?>/reset-password">Forgot your password?</a>
+      <a href="<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/reset-password">Forgot your password?</a>
       <?php $_SESSION['return-url'] = $final_url; ?>
       <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php // echo htmlspecialchars($final_url); ?>" />
       
