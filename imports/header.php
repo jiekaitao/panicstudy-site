@@ -111,9 +111,11 @@ if($_SESSION['page']==$page) { ?>
                   <li><a href="faq">Frequently Asked Questions (FAQ)</a></li>
                 </ul>
               </li>
+              
               <?php checkSetActive("about", "about", "About"); ?>
-              <?php if($_SESSION['page']=='contact') { ?><li><a href="contact" class="active">Contact</a></li><?php } else { ?><li><a href="contact"> Contact</a> <?php } ?>
-              <?php if($_SESSION['page']=='covid-19') { ?><li><b><a href="./covid-19" class="active" style='color: #E2B96F;'>Covid-19</a></li></b><?php } else { ?><li><a href="./covid-19" style='color: #CC8400;'> Covid-19</a> <?php } ?>
+              <?php checkSetActive("contact", "contact", "Contact"); ?>
+              <?php checkSetActive("covid-19", "covid-19", "Covid-19"); ?>
+      
               <?php if($_SESSION['loggedin']==true) { ?>
               <div style='position: relative; right: 20px;'>
               </div>
