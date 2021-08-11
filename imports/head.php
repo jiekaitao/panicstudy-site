@@ -1,3 +1,19 @@
+<?php
+$_SESSION['toast_login'] = null;
+$_SESSION['status'] = null;
+$_SESSION['contact'] = null;
+$_SESSION['passresetstatus'] = null;
+$_SESSION['foundemail'] = null;
+$_SESSION['pwdhash-expired'] = null;
+$_SESSION['foundemail'] = null;
+$_SESSION['club_err'] = null;
+$_SESSION['captcha_err'] = null;
+$_SESSION['club_err'] = null;
+$_SESSION['php_err'] = null;
+$_SESSION['clubs'] = null;
+$_SESSION['sql_err'] = null;
+?>
+
 
   <head>
   <?php 
