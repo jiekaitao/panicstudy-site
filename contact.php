@@ -7,7 +7,7 @@ session_start();
 $_SESSION['page'] = "contact";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
-include_once("config.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 ?>
 <body>
     <!-- HOME -->

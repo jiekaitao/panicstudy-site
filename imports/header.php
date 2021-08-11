@@ -1,4 +1,6 @@
 <?php
+//HEADER ASSUMES THAT SESSION HAS ALREADY BEEN STARTED ON THE MAIN PAGE.
+
 
 function checkPortal() {
 

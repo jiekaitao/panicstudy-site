@@ -5,7 +5,7 @@
             <div class="job-listing-logo">
 
             <?php
-            include_once("config.php");
+            include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
                 $sql = "SELECT club_id, club_name, associations, club_school FROM clubs WHERE club_id = ?"; 
                 $stmt = mysqli_prepare($link, $sql);

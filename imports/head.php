@@ -1,38 +1,51 @@
 <?php
-$_SESSION['toast_login'] = null;
-$_SESSION['status'] = null;
-$_SESSION['contact'] = null;
-$_SESSION['passresetstatus'] = null;
-$_SESSION['foundemail'] = null;
-$_SESSION['pwdhash-expired'] = null;
-$_SESSION['foundemail'] = null;
-$_SESSION['club_err'] = null;
-$_SESSION['captcha_err'] = null;
-$_SESSION['club_err'] = null;
-$_SESSION['php_err'] = null;
-$_SESSION['clubs'] = null;
-$_SESSION['sql_err'] = null;
+//HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
+
+function setNull($sessionVar) {
+//Checks if the respective session variable is set. If not, set it to null to prevent
+//undefined indexes
+
+  if(!isset($_SESSION["'$sessionVar'"])) {
+
+    $_SESSION["'$sessionVar'"] = null;
+
+  } 
+
+}
+
+
+setNull('loggedin');
+setNull('ver_err');
+setNull('sql_err');
+setNull('clubs');
+setNull('php_err');
+setNull('club_err');
+setNull('captcha_err');
+setNull('foundemail');
+setNull('pwdhash-expired');
+setNull('foundemail');
+setNull('passresetstatus');
+setNull('contact');
+setNull('status');
+setNull('toast_login');
+setNull('toast_sign_up');
+setNull('verified');
+
+
 ?>
 
 
   <head>
   <?php 
-  session_start(); 
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-
-
-  /*if($_SESSION['redirected']!='yes') {
-  $_SESSION['redirected'] = 'yes';
-  header("Location: https://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"], true, 301);
-  exit();
-  } else {
-    $_SESSION['redirected'] = 'null';
-  }*/
-
+  
+  /* DEVELOPER LOCK IS *DISABLED*
 
   if($_SESSION['webpass']!=getenv('DEV_PASS')) {
-    //header("Location: locked.php");
+    header("Location: locked.php");
   }
+
+  */
 
   if($_SESSION['loggedin']==true) {
       $salt              = getenv('SALT');

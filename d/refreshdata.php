@@ -3,7 +3,7 @@
 session_start(); 
 
 if($_SESSION['loggedin']==true) {
-  include_once("config.php");
+  include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
     $salt              = getenv('SALT');
     $salt2             = getenv('SALT1');
     $salt_for_0        = getenv('SALT2');
