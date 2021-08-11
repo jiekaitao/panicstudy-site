@@ -153,7 +153,7 @@ $new_password_err = $confirm_password_err = "";
                 mysqli_stmt_close($stmt);
                 // Close connection
                 mysqli_close($link);
-                header('location: $_SERVER["HTTP_HOST"]/index.php');
+                header('location: '.$_SERVER["HTTP_HOST"].'/index.php');
                 exit();
 
 
@@ -161,7 +161,7 @@ $new_password_err = $confirm_password_err = "";
 
 
               $_SESSION['php_error'] = 'general';
-              header('location: $_SERVER["HTTP_HOST"]/index.php');
+              header('location: '.$_SERVER["HTTP_HOST"].'/index.php');
               exit();
 
 

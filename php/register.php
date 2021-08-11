@@ -55,7 +55,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
             // Not verified - send user to v2 recaptcha
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "register";
-            header('location: $_SERVER["HTTP_HOST"]/captcha');
+            header('location: '.$_SERVER["HTTP_HOST"].'/captcha');
             exit();
         }
         
@@ -64,7 +64,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         die('no captcha resposne');
         echo "verficiation failed, not the user's fault";
         $_SESSION['captcha_err']=true;
-        header('location: $_SERVER["HTTP_HOST"]/login');
+        header('location: '.$_SERVER["HTTP_HOST"].'/login');
         exit();
     }
 }
@@ -111,7 +111,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
                 }
             } else {
                 $_SESSION['reg_err'] = "php error";
-                header('location: $_SERVER["HTTP_HOST"]/login');
+                header('location: '.$_SERVER["HTTP_HOST"].'/login');
                 exit();
             }
         }
@@ -127,13 +127,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     $checker->isValid($_SESSION["email-stored"]);
     if ($checker == false) {
         $_SESSION['email_err'] = "temp mail";
-        header('location: $_SERVER["HTTP_HOST"]/login');
+        header('location: '.$_SERVER["HTTP_HOST"].'/login');
         exit();
     }
     // Validate email
     if (empty(trim($_SESSION["email-stored"]))) {
         $_SESSION['email_err'] = "missing";
-        header('location: $_SERVER["HTTP_HOST"]/login');
+        header('location: '.$_SERVER["HTTP_HOST"].'/login');
         exit();
     } else {
         // Prepare a select statement
@@ -152,14 +152,14 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
                 
                 if (mysqli_stmt_num_rows($stmt) == 1) {
                     $_SESSION['email_err'] = "taken";
-                    header('location: $_SERVER["HTTP_HOST"]/login');
+                    header('location: '.$_SERVER["HTTP_HOST"].'/login');
                     exit();
                 } else {
 
                 }
             } else {
                 $_SESSION['reg_err'] = "php error";
-                header('location: $_SERVER["HTTP_HOST"]/login');
+                header('location: '.$_SERVER["HTTP_HOST"].'/login');
                 exit();
             }
         }
@@ -169,11 +169,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     // Validate password
     if (empty(trim($_SESSION["password-stored"]))) {
         $_SESSION['psswd_err'] = "missing";
-        header('location: $_SERVER["HTTP_HOST"]/login');
+        header('location: '.$_SERVER["HTTP_HOST"].'/login');
         exit();
     } elseif (strlen(trim($_SESSION["password-stored"])) < 6) {
         $_SESSION['psswd_err'] = "min6";
-        header('location: $_SERVER["HTTP_HOST"]/login');
+        header('location: '.$_SERVER["HTTP_HOST"].'/login');
         exit();
     } else {
         $salt              = getenv('SALT');
@@ -201,7 +201,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     // Validate Name
     if (empty(trim($_SESSION["name-stored"]))) {
         $_SESSION['name_err'] = "missing";
-        header('location: $_SERVER["HTTP_HOST"]/login');
+        header('location: '.$_SERVER["HTTP_HOST"].'/login');
         exit();
     } else {
         $name = trim($_SESSION["name-stored"]);
@@ -285,11 +285,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
                     $_SESSION["toast_sign_up"] = true;
                     $_SESSION["successful_register"] = true;
-                    header('location: $_SERVER["HTTP_HOST"]/welcome-page/index');
+                    header('location: '.$_SERVER["HTTP_HOST"].'/welcome-page/index');
                     exit();
                 } else {
                     $_SESSION['email_err'] = "temp mail";
-                    header('location: $_SERVER["HTTP_HOST"]/welcome-page/index');
+                    header('location: '.$_SERVER["HTTP_HOST"].'/welcome-page/index');
                     exit();
                 }
                 

@@ -62,7 +62,7 @@
                             mysqli_stmt_close($stmt);
 
                             $_SESSION['psswd_err'] = "account locked";
-                            header('location: $_SERVER["HTTP_HOST"]/login');
+                            header('location: '.$_SERVER["HTTP_HOST"].'/login');
                             exit();
                         }
                         if(password_verify($password, $hashed_password)){
@@ -166,19 +166,19 @@
                             mysqli_stmt_close($stmt);
 
                             $_SESSION['psswd_err'] = "incorrect";
-                            header('location: $_SERVER["HTTP_HOST"]/login');
+                            header('location: '.$_SERVER["HTTP_HOST"].'/login');
                             exit();
                         }
                     }
                 } else{
                     // Display an error message if username doesn't exist
                     $_SESSION['username_err'] = "no result";
-                    header('location: $_SERVER["HTTP_HOST"]/login');
+                    header('location: '.$_SERVER["HTTP_HOST"].'/login');
                     exit();
                 }
             } else{
                 $_SESSION['reg_err'] = "php error";
-                header('location: $_SERVER["HTTP_HOST"]/login');
+                header('location: '.$_SERVER["HTTP_HOST"].'/login');
                 exit();
             }
         }

@@ -31,20 +31,20 @@ if (mysqli_stmt_execute($stmt)) {
         //die("User " . $param_username . "has " . $hours . "hours! :)");
         $_SESSION['hours_temp_var'] = $hours;
         $_SESSION['username_temp_var_external'] = $_POST['username'];
-        header('location: $_SERVER["HTTP_HOST"]/check-hours');
+        header('location: '.$_SERVER["HTTP_HOST"].'/check-hours');
         exit();
 
     } else {
         $_SESSION['check-hours-toast'] = "no user";
         $_SESSION['hours_temp_var'] = null;
-        header('location: $_SERVER["HTTP_HOST"]/check-hours');
+        header('location: '.$_SERVER["HTTP_HOST"].'/check-hours');
         exit();
     }
 
 }
 $_SESSION['reg_err'] = "php error";
 $_SESSION['hours_temp_var'] = null;
-header('location: $_SERVER["HTTP_HOST"]/check-hours');
+header('location: '.$_SERVER["HTTP_HOST"].'/check-hours');
 exit();
 
 // Close statement

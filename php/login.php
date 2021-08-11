@@ -39,7 +39,7 @@ if($_SESSION['captcha-verified']!=true) {
     // Check if username is empty
     if(empty(trim($_POST['username']))){
         $_SESSION['username_err'] = "missing";
-        header('location: $_SERVER["HTTP_HOST"]/login');
+        header('location: '.$_SERVER["HTTP_HOST"].'/login');
         exit();
     } else {
 
@@ -49,7 +49,7 @@ if($_SESSION['captcha-verified']!=true) {
     // Check if password is empty
     if(empty(trim($_POST['password']))){
         $_SESSION['psswd_err'] = "missing";
-        header('location: $_SERVER["HTTP_HOST"]/login');
+        header('location: '.$_SERVER["HTTP_HOST"].'/login');
         exit();
     }
 
@@ -85,7 +85,7 @@ if($_SESSION['captcha-verified']!=true) {
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";
             
-            header('location: $_SERVER["HTTP_HOST"]/captcha');
+            header('location: '.$_SERVER["HTTP_HOST"].'/captcha');
             exit();
         }
 
@@ -103,7 +103,7 @@ if($_SESSION['captcha-verified']!=true) {
     // Check if username is empty
     if(empty(trim($_SESSION['username-stored']))){
         $_SESSION['username_err'] = "missing";
-        header('location: $_SERVER["HTTP_HOST"]/login');
+        header('location: '.$_SERVER["HTTP_HOST"].'/login');
         exit();
     } else {
         $username = trim($_SESSION['username-stored']);
@@ -112,7 +112,7 @@ if($_SESSION['captcha-verified']!=true) {
     // Check if password is empty
     if(empty(trim($_SESSION['password-stored']))){
         $_SESSION['psswd_err'] = "missing";
-        header('location: $_SERVER["HTTP_HOST"]/login');
+        header('location: '.$_SERVER["HTTP_HOST"].'/login');
         exit();
     } else {
             $salt              = getenv('SALT');
@@ -209,7 +209,7 @@ if($_SESSION['captcha-verified']!=true) {
                                     mysqli_stmt_close($stmt);
         
                                     $_SESSION['psswd_err'] = "account locked";
-                                    header('location: $_SERVER["HTTP_HOST"]/login');
+                                    header('location: '.$_SERVER["HTTP_HOST"].'/login');
                                     exit();
                                 }
                                 if(password_verify($password, $hashed_password)){
@@ -323,19 +323,19 @@ if($_SESSION['captcha-verified']!=true) {
                                     mysqli_stmt_close($stmt);
         
                                     $_SESSION['psswd_err'] = "incorrect";
-                                    header('location: $_SERVER["HTTP_HOST"]/login');
+                                    header('location: '.$_SERVER["HTTP_HOST"].'/login');
                                     exit();
                                 }
                             }
                         } else{
                             // Display an error message if username doesn't exist
                             $_SESSION['username_err'] = "no result";
-                            header('location: $_SERVER["HTTP_HOST"]/login');
+                            header('location: '.$_SERVER["HTTP_HOST"].'/login');
                             exit();
                         }
                     } else{
                         $_SESSION['reg_err'] = "php error";
-                        header('location: $_SERVER["HTTP_HOST"]/login');
+                        header('location: '.$_SERVER["HTTP_HOST"].'/login');
                         exit();
                     }
                 }
@@ -357,7 +357,7 @@ if($_SESSION['captcha-verified']!=true) {
     // Close connection
     mysqli_close($link);
 } else {
-    header('location: $_SERVER["HTTP_HOST"]/login');
+    header('location: '.$_SERVER["HTTP_HOST"].'/login');
 }
 header('location: '.$_SERVER["HTTP_HOST"].'');
 exit();
