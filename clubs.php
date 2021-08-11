@@ -2,8 +2,6 @@
 <!doctype html>
 <html lang="en">
 
-<!-- Wat are pool requests? -->
-
 <?php 
 session_start();
 $_SESSION['page'] = "clubs";
@@ -88,22 +86,22 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 <i>(Ex. example@<b><?php echo htmlspecialchars($_SESSION['domain']); ?></b>)</i> <?php } ?>
           
-          </p>
-            <p>So what exactly are they used for? </p>
-            <br>
-            <ul>
-                <li>Get your study club <b>connected</b> though this troubling time.</li>
-                <li>Engage your club in <b>a fun and competitive ranking system</b> by contributing and learning online. </li> <!-- Organize and grow your club's online presence by getting rewarded for supporting the community forums -->
-                <li>Get eligibility to the <a href="https://panicstudy.com/student-educator-program" style='text-decoration: none;'><b>Student Educator Program</b></a> and earn community service hours online! Plus get
-                the <span class="label bg-orange text-uppercase">EDU</span> tag to accompany your profile!</li>
-                <li>Get the <strong class="State State--green State--small f6 text-capitalize v-align-middle" title="Student" style='opacity: 0.8;'>Student</strong> tag and <a href="https://panicstudy.com/student-benefits" style='text-decoration: none;'><b>student benefits</b></a> to accompany your profiles.</li>
-          </ul>
-          <br>
-          <b> Scroll down to find out more about your online study club.
-          </div>
-        </div>
+      </p>
+        <p>So what exactly are they used for? </p>
+        <br>
+        <ul>
+            <li>Get your study club <b>connected</b> though this troubling time.</li>
+            <li>Engage your club in <b>a fun and competitive ranking system</b> by contributing and learning online. </li> <!-- Organize and grow your club's online presence by getting rewarded for supporting the community forums -->
+            <li>Get eligibility to the <a href="https://panicstudy.com/student-educator-program" style='text-decoration: none;'><b>Student Educator Program</b></a> and earn community service hours online! Plus get
+            the <span class="label bg-orange text-uppercase">EDU</span> tag to accompany your profile!</li>
+            <li>Get the <strong class="State State--green State--small f6 text-capitalize v-align-middle" title="Student" style='opacity: 0.8;'>Student</strong> tag and <a href="https://panicstudy.com/student-benefits" style='text-decoration: none;'><b>student benefits</b></a> to accompany your profiles.</li>
+      </ul>
+      <br>
+      <b> Scroll down to find out more about your online study club.
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
 
 <hr>
