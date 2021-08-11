@@ -66,7 +66,6 @@ function checkSetActive($redirect, $page, $name) {
 
 //Embedded is a check for COVID-19 page so that it can be orange instead of white.
 
-
 if($_SESSION['page']==$page) { ?>
 
 <li>
@@ -92,7 +91,8 @@ if($_SESSION['page']==$page) { ?>
         <div class="site-logo col-6"><a href="index">Panic Study <span style='color: orange;'> !</a></span></div>
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
-            <?php if($_SESSION['page']=='main') { ?><li><a href="index"  class='nav-link active'> Home</a></li><?php } else { ?><li><a href="index" class="nav-link"> Home</a> <?php } ?>
+            <?php checkSetActive("index", "main", "Home"); ?>
+            <?php checkSetActive("clubs", "clubs", "Clubs"); ?>
               <?php if($_SESSION['page']=='clubs') { ?><li><a href="clubs" class='nav-link active'>Clubs</a></li><?php } else { ?><li><a href="clubs">Clubs</a></li><?php } ?>
               <li class="has-children">
 
