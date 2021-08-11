@@ -139,7 +139,7 @@ window.onload = function() {
                     <option value="#">Riviera Prepratory School</option>
                     <option disabled></option>
                     <option disabled>Don't see your school?</option>
-                    <option value="https://panicstudy.com/school-invite">Click here</option>
+                    <option value<?php $_SERVER['HTTP_HOST'] ?>/school-invite">Click here</option>
                   </select>
                 </div>
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
@@ -630,10 +630,10 @@ if ($_SESSION['loggedin'] == true) {
     if(mysqli_stmt_num_rows($stmt) != 1){
     //user is not enrolled
 ?>
-<a href="https://panicstudy.com/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a>
+<a href<?php $_SERVER['HTTP_HOST'] ?>/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a>
 <?php
     } else { ?>
-    <a href="https://panicstudy.com/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a>
+    <a href<?php $_SERVER['HTTP_HOST'] ?>/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a>
     <?php }
     // close the result.
     mysqli_free_result($result);
@@ -704,7 +704,7 @@ if ($_SESSION['loggedin'] == true) {
 } else {
 
 ?>
-<a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>"" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
+<a href<?php $_SERVER['HTTP_HOST'] ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>"" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
 
 <?php
 

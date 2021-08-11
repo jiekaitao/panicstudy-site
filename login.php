@@ -505,7 +505,7 @@ footer a {
 			<span>or use your account</span>
 			<input type="text" id="username" placeholder="Email/Username/ID" name="username"/>
 			<input type="password" id="password" placeholder="Password" name="password" />
-      <a href="https://panicstudy.com/reset-password">Forgot your password?</a>
+      <a href<?php $_SERVER['HTTP_HOST'] ?>/reset-password">Forgot your password?</a>
       <?php $_SESSION['return-url'] = $final_url; ?>
       <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php // echo htmlspecialchars($final_url); ?>" />
       
@@ -568,8 +568,8 @@ footer a {
 <footer style='opacity: 0.9;'>
 	<p>
     WRPC | &copy;<script type="text/javascript">document.write(new Date().getFullYear());</script> All rights reserved 
-		- By signing up you are agreeing to the <a target="_blank" href="https://panicstudy.com/privacy">privacy</a> 
-        and <a target="_blank" href="https://panicstudy.com/terms">legal</a> terms.
+		- By signing up you are agreeing to the <a target="_blank" href<?php $_SERVER['HTTP_HOST'] ?>/privacy">privacy</a> 
+        and <a target="_blank" href<?php $_SERVER['HTTP_HOST'] ?>/terms">legal</a> terms.
 	</p>
 </footer>
 
