@@ -630,10 +630,10 @@ if ($_SESSION['loggedin'] == true) {
     if(mysqli_stmt_num_rows($stmt) != 1){
     //user is not enrolled
 ?>
-<a href="<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a>
+<a href="https://<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a>
 <?php
     } else { ?>
-    <a href="<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a>
+    <a href="https://<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a>
     <?php }
     // close the result.
     mysqli_free_result($result);
@@ -704,7 +704,7 @@ if ($_SESSION['loggedin'] == true) {
 } else {
 
 ?>
-<a href="<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>"" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
+<a href="https://<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>"" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
 
 <?php
 

@@ -341,12 +341,12 @@ $.toast({
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Search Trending</h3>
       <ul class="list-unstyled">
-        <li><a href="<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>">Main</a></li>
-        <li><a href="<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/signup">Sign Up</a></li>
-        <li><a href="<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/login">Login</a></li>
-        <li><a href="<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/courses">Courses</a></li>
-        <li><a href="<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/portal">Portal</a></li>
-        <li><a href="<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/faq">FAQ</a></li>
+        <li><a href="https://<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>">Main</a></li>
+        <li><a href="https://<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/signup">Sign Up</a></li>
+        <li><a href="https://<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/login">Login</a></li>
+        <li><a href="https://<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/courses">Courses</a></li>
+        <li><a href="https://<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/portal">Portal</a></li>
+        <li><a href="https://<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/faq">FAQ</a></li>
       </ul>
     </div>
     <!--div class="col-6 col-md-3 mb-4 mb-md-0">
