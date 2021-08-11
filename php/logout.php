@@ -9,11 +9,7 @@ $_SESSION = array();
 session_destroy();
  
 // Redirect to login page
-die('https://www.'.$_SERVER["HTTP_HOST"].'');
 
-header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
-
-header('location: https://www.'.$_SERVER["HTTP_HOST"].'
 header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
 
 exit();
