@@ -66,10 +66,10 @@ function checkSetActive($redirect, $page, $name) {
 if($_SESSION['page']==$page) { ?>
 
 <li>
-  <a href="<?php echo htmlspecialchars($redirect); ?>" class="active">About</a>
+  <a href="<?php echo htmlspecialchars($redirect); ?>" class="active"><?php echo htmlspecialchars($name); ?></a>
 </li> <?php } else { ?>
 
-<li><a href="about"> <?php echo htmlspecialchars($name); ?></a> <?php }
+<li><a href="<?php echo htmlspecialchars($redirect); ?>"> <?php echo htmlspecialchars($name); ?></a> <?php }
 
 }
 
@@ -111,7 +111,7 @@ if($_SESSION['page']==$page) { ?>
                   <li><a href="faq">Frequently Asked Questions (FAQ)</a></li>
                 </ul>
               </li>
-              
+
               <?php checkSetActive("about", "about", "About"); ?>
               <?php checkSetActive("contact", "contact", "Contact"); ?>
               <?php checkSetActive("covid-19", "covid-19", "Covid-19"); ?>
