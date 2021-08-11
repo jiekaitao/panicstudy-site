@@ -36,6 +36,6 @@
 </section>
 
 <?php
-require_once("footer.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 ?>
 </html>
