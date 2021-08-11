@@ -776,7 +776,7 @@ $_SESSION["name"];
                             <div class="footer-links">
                                 <nav class="foot-link">
                                     <ul>
-                                        <li><a href="#">Home</a></li>
+                                        <li><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Home</a></li>
                                         <li><a href="#">About</a></li>
                                         <li><a href="#">Works</a></li>
                                         <li><a href="#">Blog</a></li>
