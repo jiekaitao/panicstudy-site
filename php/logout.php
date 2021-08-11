@@ -9,20 +9,9 @@ $_SESSION = array();
 session_destroy();
  
 // Redirect to login page
-die(
+die('https://www.'.$_SERVER["HTTP_HOST"].'');
 
-"http_host".
-$_SERVER["HTTP_HOST"] .
+header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
 
-"http_name".
-$_SERVER['SERVER_NAME'] .
-
-"http_uri".
-$_SERVER['REQUEST_URI']
-
-);
-
-
-header('location: '.$_SERVER["HTTP_HOST"].'');
 exit();
 ?>
