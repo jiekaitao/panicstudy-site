@@ -54,7 +54,11 @@
               <?php if($_SESSION['page']=='covid-19') { ?><li><b><a href="./covid-19" class="active" style='color: #E2B96F;'>Covid-19</a></li></b><?php } else { ?><li><a href="./covid-19" style='color: #CC8400;'> Covid-19</a> <?php } ?>
               <?php if($_SESSION['loggedin']==true) { ?>
               <div style='position: relative; right: 20px;'>
-                <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li>
+              
+                <?php if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
+                <li class="d-lg-none"><a href="portal"><span class="mr-2">-</span> Exit Portal</a></li> <?php } else {?>
+                <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li> <?php } ?>
+
               </div>
               <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
               <?php } else { ?>
@@ -68,8 +72,8 @@
 
               -->
               <?php if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
-              <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> <b>Visit Portal</b></a></li> <?php } else {?>
-              <li class="d-lg-none"><a href="portal"><span class="mr-2">-</span> Exit Portal</a></li> <?php } ?>
+              <li class="d-lg-none"><a href="portal"><span class="mr-2">-</span> Exit Portal</a></li> <?php } else {?>
+                <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li> <?php } ?>
 
 
               <li class="d-lg-none"><a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Log In</a></li>
