@@ -63,20 +63,24 @@ function checkMisc() {
 
 function checkSetActive($redirect, $page, $name) {
 
-
 //Embedded is a check for COVID-19 page so that it can be orange instead of white.
 
 if($_SESSION['page']==$page) { ?>
 
 <li>
-  <a href="<?php echo htmlspecialchars($redirect); ?>" class="active"><?php echo htmlspecialchars($name); ?></a>
+  <a href="<?php echo htmlspecialchars($redirect); ?>" class="active" 
+  <?php if($_SESSION['page']=="covid-19"){ ?> style='color: #E2B96F;' <?php } ?>
+  >
+  <?php echo htmlspecialchars($name); ?></a>
 
 </li> <?php } else { ?>
 
 <li>
-  <a href="<?php echo htmlspecialchars($redirect); ?>"
-  <?php if($_SESSION['page']=="covid-19"){ ?> style='color: #E2B96F;' <?php } elseif($_SESSION['page']=="covid-19"){?> 
-  style='color: #CC8400;'<?php } ?>><?php echo htmlspecialchars($name); ?></a> 
+  <a href="<?php echo htmlspecialchars($redirect); ?>" 
+  <?php if($_SESSION['page']=="covid-19") { ?> 
+  style='color: #CC8400;'<?php } ?>
+  >
+  <?php echo htmlspecialchars($name); ?></a> 
 </li><?php }
 
 }
