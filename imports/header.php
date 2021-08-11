@@ -72,10 +72,13 @@ if($_SESSION['page']==$page) { ?>
 <li>
   <a href="<?php echo htmlspecialchars($redirect); ?>" class="active" 
   <?php if($_SESSION['page']=="covid-19"){ ?> style='color: #E2B96F;' <?php } ?>><?php echo htmlspecialchars($name); ?></a>
+
 </li> <?php } else { ?>
 
-<li><a href="<?php echo htmlspecialchars($redirect); ?>"
-<?php if($_SESSION['page']=="covid-19"){ ?> style='color: #CC8400;' <?php } ?>><?php echo htmlspecialchars($name); ?></a> <?php }
+<li>
+  <a href="<?php echo htmlspecialchars($redirect); ?>"
+<?php if($_SESSION['page']=="covid-19"){ ?> style='color: #CC8400;' <?php } ?>><?php echo htmlspecialchars($name); ?></a> 
+</li> <?php }
 
 
 }
