@@ -153,7 +153,7 @@ $new_password_err = $confirm_password_err = "";
                 mysqli_stmt_close($stmt);
                 // Close connection
                 mysqli_close($link);
-                header('location: '.$_SERVER["HTTP_HOST"].'/index.php');
+                header('location: https://www.'.$_SERVER["HTTP_HOST"].'/index.php');
                 exit();
 
 
@@ -161,7 +161,7 @@ $new_password_err = $confirm_password_err = "";
 
 
               $_SESSION['php_error'] = 'general';
-              header('location: '.$_SERVER["HTTP_HOST"].'/index.php');
+              header('location: https://www.'.$_SERVER["HTTP_HOST"].'/index.php');
               exit();
 
 
@@ -181,7 +181,7 @@ $new_password_err = $confirm_password_err = "";
 } else {
   // Display an error message if the seession of 15 minutres is expiritesdf
   $_SESSION['pwdhash-expired'] = "true";
-  header('location: '.$_SERVER["HTTP_HOST"].'');
+  header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
   exit();
 }
 

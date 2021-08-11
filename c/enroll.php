@@ -7,7 +7,7 @@ require './vendor/autoload.php';
 
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-    header('location: '.$_SERVER["HTTP_HOST"].'');
+    header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
     exit;
 }
 
@@ -101,7 +101,7 @@ mysqli_stmt_close($stmt);
 
             $_SESSION['php_err'] = "general(2)";
             $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
-            header('location: '.$_SERVER["HTTP_HOST"].'');
+            header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
             exit();
         }
 

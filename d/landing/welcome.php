@@ -2,7 +2,7 @@
 <html lang="en">
 
 <?php 
-header('location: '.$_SERVER["HTTP_HOST"].'');
+header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
 if($_GET['signup']=="successful") { 
     // Initialize the session
 session_start();

@@ -2,7 +2,7 @@
 session_start();
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-    header('location: '.$_SERVER["HTTP_HOST"].'/login.php?location=' . urlencode($_SERVER['REQUEST_URI']));
+    header('location: https://www.'.$_SERVER["HTTP_HOST"].'/login.php?location=' . urlencode($_SERVER['REQUEST_URI']));
     exit();
   }
 
@@ -193,7 +193,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $_SESSION['contact'] = "success";
-    header('location: '.$_SERVER["HTTP_HOST"].'');
+    header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
     exit();
 
 
@@ -205,7 +205,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     } else {
         $_SESSION['php_err'] = "general";
-        header('location: '.$_SERVER["HTTP_HOST"].'');
+        header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
         exit();
     }
     
