@@ -1,6 +1,6 @@
 <?php 
     session_start();
-    $_SESSION['page'] = "ambassador";
+    $_SESSION['page'] = "ambassador_overview";
     include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
@@ -14,11 +14,11 @@
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Ambassador Program Overview</h1>
+        <h1 class="text-white font-weight-bold">Student Educator Program Overview</h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><a href="#">Misc.</a></span><span class="mx-2 slash">/</span>
-          <span class="text-white"><strong>Ambassador Program Overview</strong></span>
+          <span class="text-white"><strong>Student Educator Program Overview</strong></span>
         </div>
       </div>
     </div>
