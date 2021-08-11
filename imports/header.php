@@ -76,9 +76,8 @@ if($_SESSION['page']==$page) { ?>
 
 <li>
   <a href="<?php echo htmlspecialchars($redirect); ?>"
-<?php if($_SESSION['page']=="covid-19"){ ?> style='color: #CC8400;' <?php } ?>><?php echo htmlspecialchars($name); ?></a> 
-</li> <?php }
-
+  <?php if($_SESSION['page']=="covid-19"){ ?> style='color: #CC8400;'<?php } ?>><?php echo htmlspecialchars($name); ?></a> 
+</li><?php }
 
 }
 
@@ -93,7 +92,6 @@ if($_SESSION['page']==$page) { ?>
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <?php checkSetActive("index", "main", "Home"); ?>
             <?php checkSetActive("clubs", "clubs", "Clubs"); ?>
-              <?php if($_SESSION['page']=='clubs') { ?><li><a href="clubs" class='nav-link active'>Clubs</a></li><?php } else { ?><li><a href="clubs">Clubs</a></li><?php } ?>
               <li class="has-children">
 
 
