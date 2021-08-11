@@ -9,6 +9,15 @@ $_SESSION = array();
 session_destroy();
  
 // Redirect to login page
+die($_SERVER["HTTP_HOST"] .
+
+$_SERVER['SERVER_NAME'] .
+
+$_SERVER['SERVER_NAME']
+
+);
+
+
 header('location: '.$_SERVER["HTTP_HOST"].'');
 exit();
 ?>
