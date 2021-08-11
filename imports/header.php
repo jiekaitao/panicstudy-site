@@ -1,4 +1,17 @@
-    <!-- Header -->
+<?php
+
+function checkPortal() {
+
+if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
+  <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-subtract"></span>Exit Portal</a> <?php } else {?>
+  <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a> <?php } 
+
+}
+ 
+?>
+ 
+ 
+ <!-- Header -->
     <header class="site-navbar mt-3">
       <div class="container-fluid">
         <div class="row align-items-center">
@@ -27,7 +40,7 @@
 
 
               -->
-              <?php if($_SESSION['page']=='portal' || $_SESSION['page']=='login' || $_SESSION['page']=='captcha' || $_SESSION['page']=='terms' || $_SESSION['page']=='manage-clubs' || $_SESSION['page']=='verification' || $_SESSION['page']=='inviting' || $_SESSION['page']=='about Domains' || $_SESSION['page']=='faq' || $_SESSION['page']=='reset Password' || $_SESSION['page']=='ambassador' || $_SESSION['page']=='check Hours') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
+              <?php if($_SESSION['page']=='login' || $_SESSION['page']=='captcha' || $_SESSION['page']=='terms' || $_SESSION['page']=='manage-clubs' || $_SESSION['page']=='verification' || $_SESSION['page']=='inviting' || $_SESSION['page']=='about Domains' || $_SESSION['page']=='faq' || $_SESSION['page']=='reset Password' || $_SESSION['page']=='ambassador' || $_SESSION['page']=='check Hours') { ?><a href="#" class="active">Misc.</a><?php } else { ?><a href="#">Misc.</a><?php } ?>
               
               
               
@@ -55,9 +68,7 @@
               <?php if($_SESSION['loggedin']==true) { ?>
               <div style='position: relative; right: 20px;'>
               
-                <?php if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
-                <li class="d-lg-none"><a href="portal"><span class="mr-2">-</span> Exit Portal</a></li> <?php } else {?>
-                <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li> <?php } ?>
+                <!-- Portal button was here -->
 
               </div>
               <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
@@ -71,9 +82,8 @@
 
 
               -->
-              <?php if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
-              <li class="d-lg-none"><a href="portal"><span class="mr-2">-</span> Exit Portal</a></li> <?php } else {?>
-                <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li> <?php } ?>
+
+              <!-- Portal button here? -->
 
 
               <li class="d-lg-none"><a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Log In</a></li>
@@ -86,10 +96,8 @@
             <!-- THIS IS WHERE THE DYNAMIC ACCOUNT BUTTON STARTS -->
             <?php if($_SESSION['loggedin']==true) { ?>
 
-              <?php if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
-              <li class="d-lg-none"><a href="portal"><span class="mr-2">-</span> Exit Portal</a></li> <?php } else {?>
-              <li class="d-lg-none"><a href="portal"><span class="mr-2">+</span> Visit Portal</a></li> <?php } ?>
-
+              <?php checkPortal(); ?>
+              
               <a href="portal" style='visibility: hidden;'> .</a>
             <div class="dropdownf" style="float:right;">    
             <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
@@ -108,7 +116,7 @@
             </div>  
           </div>
               <?php } else { ?>
-              <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a>
+              <?php checkPortal(); ?>
               <a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
             <?php } ?>
             </div>
