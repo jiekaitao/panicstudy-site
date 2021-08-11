@@ -62,7 +62,6 @@ function checkMisc() {
 function checkSetActive($redirect, $page, $name) {
 
 //Embedded is a check for COVID-19 page so that it can be orange instead of white.
-//This took me two hours but it was well fucking worth it babyyyyyyyyy.
 
 if($_SESSION['page']==$page) { ?>
 
