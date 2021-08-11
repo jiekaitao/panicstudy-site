@@ -92,9 +92,9 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <ul>
             <li>Get your study club <b>connected</b> though this troubling time.</li>
             <li>Engage your club in <b>a fun and competitive ranking system</b> by contributing and learning online. </li> <!-- Organize and grow your club's online presence by getting rewarded for supporting the community forums -->
-            <li>Get eligibility to the <a href<?php $_SERVER['HTTP_HOST'] ?>/student-educator-program" style='text-decoration: none;'><b>Student Educator Program</b></a> and earn community service hours online! Plus get
+            <li>Get eligibility to the <a href="https://panicstudy.com/student-educator-program" style='text-decoration: none;'><b>Student Educator Program</b></a> and earn community service hours online! Plus get
             the <span class="label bg-orange text-uppercase">EDU</span> tag to accompany your profile!</li>
-            <li>Get the <strong class="State State--green State--small f6 text-capitalize v-align-middle" title="Student" style='opacity: 0.8;'>Student</strong> tag and <a href<?php $_SERVER['HTTP_HOST'] ?>/student-benefits" style='text-decoration: none;'><b>student benefits</b></a> to accompany your profiles.</li>
+            <li>Get the <strong class="State State--green State--small f6 text-capitalize v-align-middle" title="Student" style='opacity: 0.8;'>Student</strong> tag and <a href="https://panicstudy.com/student-benefits" style='text-decoration: none;'><b>student benefits</b></a> to accompany your profiles.</li>
       </ul>
       <br>
       <b> Scroll down to find out more about your online study club.
@@ -233,7 +233,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <br>
             <br>
-            <a href<?php $_SERVER['HTTP_HOST'] ?>/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Confirm &#8594;</a>
+            <a href="https://panicstudy.com/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Confirm &#8594;</a>
 
 
 
@@ -321,7 +321,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <?php } ?> </p>
 
               <br>
-              <a href<?php $_SERVER['HTTP_HOST'] ?>/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Visit Club Space &#8594;</a> 
+              <a href="https://panicstudy.com/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Visit Club Space &#8594;</a> 
               <br>
               <div class="progress-bar green stripes">
               <span style="width: 95%"></span>
@@ -401,7 +401,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                      the "initiate" button found below. </p>
 
                   <br>
-                  <!--a href<?php $_SERVER['HTTP_HOST'] ?>/initiate-club" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Initiate Study Club &#8594;</a--> 
+                  <!--a href="https://panicstudy.com/initiate-club" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Initiate Study Club &#8594;</a--> 
 
 <button class="continue-application" onclick="window.location.href='https://panicstudy.com/initiate-club';">
     <div>
@@ -462,7 +462,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                   <h3>Progress</h3>
                   <br>
                   <br>
-            <a href<?php $_SERVER['HTTP_HOST'] ?>/invite" class="btn btn-dark btn-md px-4 border-width-2">Please invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain @<?php echo htmlspecialchars($_SESSION['domain']); ?> </a>
+            <a href="https://panicstudy.com/invite" class="btn btn-dark btn-md px-4 border-width-2">Please invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain @<?php echo htmlspecialchars($_SESSION['domain']); ?> </a>
               <br>
               <br>
               <div class="progress-bar green stripes">
@@ -513,7 +513,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <div class="col-lg-6 mb-5 mb-lg-0">
                   <center>
                   <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 280px;'></i>
-                  <a href<?php $_SERVER['HTTP_HOST'] ?>/verification" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>verify your account</b>.</a>
+                  <a href="https://panicstudy.com/verification" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>verify your account</b>.</a>
                 </center>
                 </div>
                 </div>
@@ -555,7 +555,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <div class="col-lg-6 mb-5 mb-lg-0">
                   <center>
                   <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 280px;'></i>
-                  <a href<?php $_SERVER['HTTP_HOST'] ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>login</b>.</a>
+                  <a href="https://panicstudy.com/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>login</b>.</a>
                 </center>
                 </div>
                 </div>

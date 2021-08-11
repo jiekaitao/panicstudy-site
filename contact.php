@@ -6,8 +6,8 @@
 session_start();
 $_SESSION['page'] = "contact";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 ?>
 <body>
     <!-- HOME -->
@@ -210,7 +210,7 @@ mysqli_stmt_close($stmt);
                     <br>
                     <br>
                   <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 280px;'></i>
-                <a href<?php $_SERVER['HTTP_HOST'] ?>/login" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Login >></b></a>
+                <a href="https://panicstudy.com/login" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Login >></b></a>
                 </center>
                 </div>
                 </div>

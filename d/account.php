@@ -206,7 +206,7 @@ require_once "refreshdata.php";
                                         class="dropdown-menu shadow dropdown-menu-right animated--grow-in" role="menu"><a class="dropdown-item" role="presentation" href="profile.php"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Profile</a><a class="dropdown-item" role="presentation" href="#"><i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Settings</a>
                                         <!--a
                                             class="dropdown-item" role="presentation" href="#"><i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Activity log</a-->
-                                            <div class="dropdown-divider"></div><a class="dropdown-item" role="presentation" href<?php $_SERVER['HTTP_HOST'] ?>/logout"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Logout</a></div>
+                                            <div class="dropdown-divider"></div><a class="dropdown-item" role="presentation" href="https://panicstudy.com/logout"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Logout</a></div>
                     </div>
                     </li>
                     </ul>
@@ -214,7 +214,7 @@ require_once "refreshdata.php";
             </nav>
             <div class="container-fluid">
                 <div class="d-sm-flex justify-content-between align-items-center mb-4">
-                    <h3 class="text-dark mb-0">Dashboard</h3><a class="btn btn-primary btn-sm d-none d-sm-inline-block" role="button" href<?php $_SERVER['HTTP_HOST'] ?>"><i class="fas fa-long-arrow-alt-left fa-sm text-white-50"></i>&nbsp; &nbsp;Back</a></div>
+                    <h3 class="text-dark mb-0">Dashboard</h3><a class="btn btn-primary btn-sm d-none d-sm-inline-block" role="button" href="https://panicstudy.com"><i class="fas fa-long-arrow-alt-left fa-sm text-white-50"></i>&nbsp; &nbsp;Back</a></div>
                 <div class="row">
                     <div class="col-md-6 col-xl-3 mb-4">
                         <div class="card shadow border-left-primary py-2">
@@ -278,7 +278,7 @@ require_once "refreshdata.php";
                                 <div class="dropdown no-arrow"><button class="btn btn-link btn-sm dropdown-toggle" data-toggle="dropdown" aria-expanded="false" type="button"><i class="fas fa-ellipsis-v text-gray-400"></i></button>
                                     <div class="dropdown-menu shadow dropdown-menu-right animated--fade-in"
                                         role="menu">
-                                        <p class="text-center dropdown-header">dropdown header:</p><a class="dropdown-item" role="presentation" href="https://github.com/rps-wrpc" target="_blank">&nbsp;Visit WRPC</a><a class="dropdown-item" role="presentation" href<?php $_SERVER['HTTP_HOST'] ?>/contact">&nbsp;Contact</a>
+                                        <p class="text-center dropdown-header">dropdown header:</p><a class="dropdown-item" role="presentation" href="https://github.com/rps-wrpc" target="_blank">&nbsp;Visit WRPC</a><a class="dropdown-item" role="presentation" href="https://panicstudy.com/contact">&nbsp;Contact</a>
                                         <div class="dropdown-divider"></div><a class="dropdown-item" role="presentation" href="#">&nbsp;Refresh</a></div>
                                 </div>
                             </div>
