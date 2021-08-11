@@ -1,4 +1,4 @@
-<?php header( 'Location: https://panicstudy.com/main' ) ;  
+<?php header( 'Location: $_SERVER["HTTP_HOST"]' ) ;  
 
 
 

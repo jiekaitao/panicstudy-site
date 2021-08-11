@@ -181,7 +181,7 @@ $new_password_err = $confirm_password_err = "";
 } else {
   // Display an error message if the seession of 15 minutres is expiritesdf
   $_SESSION['pwdhash-expired'] = "true";
-  header('location: $_SERVER["HTTP_HOST"]');
+  header('location: '.$_SERVER["HTTP_HOST"].'');
   exit();
 }
 

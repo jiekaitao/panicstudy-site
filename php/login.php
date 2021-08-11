@@ -6,7 +6,7 @@ session_start();
 // Check if the user is already logged in, if yes then redirect him to welcome page
 
 if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
-   header('location: $_SERVER["HTTP_HOST"]');
+   header('location: '.$_SERVER["HTTP_HOST"].'');
    exit();
 }
 
@@ -93,7 +93,7 @@ if($_SESSION['captcha-verified']!=true) {
 
         echo "verficiation failed, not the user's fault; the actual verification service failed.";
         $_SESSION['captcha_err']=true;
-        header('location: $_SERVER["HTTP_HOST"]');
+        header('location: '.$_SERVER["HTTP_HOST"].'');
         exit();
 
     }
@@ -301,7 +301,7 @@ if($_SESSION['captcha-verified']!=true) {
                                     if(isset($_SESSION['return-url'])){
                                         header("Location: $returnURL");
                                     } else {
-                                        header('location: $_SERVER["HTTP_HOST"]');
+                                        header('location: '.$_SERVER["HTTP_HOST"].'');
                                     }
                                     exit();
 
@@ -359,7 +359,7 @@ if($_SESSION['captcha-verified']!=true) {
 } else {
     header('location: $_SERVER["HTTP_HOST"]/login');
 }
-header('location: $_SERVER["HTTP_HOST"]');
+header('location: '.$_SERVER["HTTP_HOST"].'');
 exit();
 ?>
  

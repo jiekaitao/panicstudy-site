@@ -7,7 +7,7 @@ function setNull($sessionVar) {
 
   if(!isset($_SESSION["'$sessionVar'"])) {
 
-    $_SESSION["'$sessionVar'"] = null;
+    $_SESSION["'$sessionVar'"] = "null";
 
   } 
 

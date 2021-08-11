@@ -2,13 +2,13 @@
 session_start();
 // Check if the user is logged in, if not then redirect to login page.
 if($_SESSION["loggedin"] == true){
-  header('location: $_SERVER["HTTP_HOST"]');
+  header('location: '.$_SERVER["HTTP_HOST"].'');
   exit;
 }
 
 $url = $_GET['location'];
 
-$final_url = "https://panicstudy.com/" . $url;
+$final_url = $_SERVER["HTTP_HOST"] . $url;
 
 define('SITE_KEY', '6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd');
 define('SECRET_KEY', '6Lc6NMoZAAAAAA4btvDUPo0o3D6QRFp-x_ax_FGr')

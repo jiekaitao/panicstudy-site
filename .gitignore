@@ -17,3 +17,4 @@ boto3/
 .idea/inspectionProfiles/Project_Default.xml
 .idea/workspace.xml
 .vscode/launch.json
+.DS_Store

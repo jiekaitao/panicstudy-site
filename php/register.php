@@ -2,7 +2,7 @@
 session_start();
 
 if (isset($_SESSION['username']) && !empty($_SESSION['username'])) {
-    header('location: $_SERVER["HTTP_HOST"]');
+    header('location: '.$_SERVER["HTTP_HOST"].'');
     exit();
 }
 
@@ -303,7 +303,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     // Close connection
     mysqli_close($link);
 } else {
-    header('location: $_SERVER["HTTP_HOST"]');
+    header('location: '.$_SERVER["HTTP_HOST"].'');
     exit();
 }
 

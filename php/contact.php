@@ -193,7 +193,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $_SESSION['contact'] = "success";
-    header('location: $_SERVER["HTTP_HOST"]');
+    header('location: '.$_SERVER["HTTP_HOST"].'');
     exit();
 
 
@@ -205,7 +205,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     } else {
         $_SESSION['php_err'] = "general";
-        header('location: $_SERVER["HTTP_HOST"]');
+        header('location: '.$_SERVER["HTTP_HOST"].'');
         exit();
     }
     

@@ -38,7 +38,7 @@ mysqli_stmt_close($stmt);
   if ($row_cntf != 0) 
       { 
         $_SESSION['club_err'] = "club exists";
-        header('location: $_SERVER["HTTP_HOST"]');
+        header('location: '.$_SERVER["HTTP_HOST"].'');
         exit();
       } 
     // close the result. 
@@ -90,13 +90,13 @@ mysqli_stmt_close($stmt);
     if ($row_cntf != 0) 
         { 
           $_SESSION['club_err'] = "club exists";
-          header('location: $_SERVER["HTTP_HOST"]');
+          header('location: '.$_SERVER["HTTP_HOST"].'');
           exit();
         } 
 
     } else {
       $_SESSION['club_err'] = "need 3";
-      header('location: $_SERVER["HTTP_HOST"]');
+      header('location: '.$_SERVER["HTTP_HOST"].'');
       exit();
     }
 
@@ -129,7 +129,7 @@ mysqli_free_result($result);
 if ($row_cntf != 0) 
     { 
       $_SESSION['club_err'] = "club exists";
-      header('location: $_SERVER["HTTP_HOST"]');
+      header('location: '.$_SERVER["HTTP_HOST"].'');
       exit();
     } 
 
@@ -183,7 +183,7 @@ mysqli_free_result($result);
         if ($row_cntf != 0) 
         { 
           $_SESSION['club_err'] = "club exists";
-          header('location: $_SERVER["HTTP_HOST"]');
+          header('location: '.$_SERVER["HTTP_HOST"].'');
           exit();
         } else {
         //There is no club, create the club
@@ -338,7 +338,7 @@ mysqli_free_result($result);
       */
 
       $_SESSION['clubs'] = "created";
-      header('location: $_SERVER["HTTP_HOST"]');
+      header('location: '.$_SERVER["HTTP_HOST"].'');
       exit();
 
 
@@ -346,7 +346,7 @@ mysqli_free_result($result);
     //did not die here
     $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
     $_SESSION['php_err'] = "general(1)";
-    header('location: $_SERVER["HTTP_HOST"]');
+    header('location: '.$_SERVER["HTTP_HOST"].'');
     exit();
   }
 }
@@ -354,7 +354,7 @@ mysqli_free_result($result);
 //did not die here
 $_SESSION['php_err'] = "general(2)";
 $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
-header('location: $_SERVER["HTTP_HOST"]');
+header('location: '.$_SERVER["HTTP_HOST"].'');
 exit();
 
 
