@@ -3,7 +3,7 @@
 function checkPortal() {
 
 if($_SESSION['page']=='Club Homepage' || $_SESSION['page']=='portal') {?>
-  <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-subtract"></span>Exit Portal</a> <?php } else {?>
+  <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><i class="fas fa-minus"></i> Exit Portal</a> <?php } else {?>
   <a href="portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a> <?php } 
 
 }
