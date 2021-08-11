@@ -1,5 +1,4 @@
-<?php header( 'Location: '.$_SERVER["HTTP_HOST"].'' ) ;  
-
+<?php header('location: https://'.$_SERVER["HTTP_HOST"].'');
 
 
 //My name is Yoshikage Kira. I'm 33 years old.
