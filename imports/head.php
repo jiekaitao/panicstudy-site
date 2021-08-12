@@ -21,7 +21,7 @@ if($_SESSION['loggedin'] != true) {
 } 
   
 
-
+//Most of these are toasts
 setNull('ver_err');
 setNull('sql_err');
 setNull('clubs');
@@ -1108,7 +1108,7 @@ strong{font-weight:bold;}
 <!-- Toast Bars -->
 
 
-<?php if($_SESSION['toast_sign_up']==true) { 
+<?php if($_SESSION['toast_sign_up']==true <> $_SESSION['toast_sign_up']=="null") { 
 $_SESSION['toast_sign_up']=False;
 ?>
 <script>
