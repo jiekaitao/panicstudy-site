@@ -228,11 +228,16 @@ $_SESSION['captcha-verified']=false;
     mysqli_stmt_close($stmt);
 
 
-
-
-
-
+//Require_once line would have to be from login to close the sqli_link.
+//This is done because if this import is called from a head, chances are
+//the page below the head will use the link.
+//Example: Main.php uses the sqli link to get the top 9 clubs.
+if($_SESSION['loginReqSource'] == "login") {
 
 // Close connection
 mysqli_close($link);
+
+}
+
+
 ?>
