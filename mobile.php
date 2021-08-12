@@ -1,16 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-<?php session_start(); 
 
-if($_SESSION['redirected']!='yes') {
-    $_SESSION['redirected'] = 'yes';
-    header("Location: https://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"], true, 301);
-    } else {
-      $_SESSION['redirected'] = 'null';
-    }
 
-?>
+<?php session_start(); ?>
+
+
 <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="" />
