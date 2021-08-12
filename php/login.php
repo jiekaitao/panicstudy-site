@@ -325,7 +325,7 @@ if($_SESSION['captcha-verified']!=true) {
         
                                     // Close statement
                                     mysqli_stmt_close($stmt);
-                                    die('fff');
+
                                     $_SESSION['psswd_err'] = "incorrect";
                                     header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
                                     exit();
