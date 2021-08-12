@@ -142,8 +142,6 @@ $_SESSION['captcha-verified']=false;
 
                             $user_ip = getUserIP();
 
-                            echo $user_ip; // Output IP address [Ex: 177.87.193.134]
-
 
                         $timee         = new Datetime("now");
                         $timestamp     = $timee->format('U');
