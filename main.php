@@ -279,7 +279,9 @@ window.onload = function() {
                 $param_id = $club_ascending_id;
 
 
-                mysqli_stmt_execute($stmt);
+                if (mysqli_stmt_execute($stmt) == false) {
+                  $_SESSION['sql_err'] = "Sorry! A visual element on this page could not be displayed for server issues.";
+                }
                 mysqli_stmt_store_result($stmt);
                 mysqli_stmt_bind_result($stmt, $club_id_temp, $club_name_temp, $associations_temp, $club_school_temp, $status_temp);
                 if(mysqli_stmt_fetch($stmt)){
@@ -290,11 +292,6 @@ window.onload = function() {
                   $associations = $associations_temp;
                   $club_school = $club_school_temp;
                   $club_status = $status_temp;
-
-                // close the result.
-                mysqli_free_result($result);
-            // Close statement
-            mysqli_stmt_close($stmt);
             ?>
 
               <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid">
@@ -318,8 +315,11 @@ window.onload = function() {
 
 
           <?php
-            } else {
-              $_SESSION['sql_err'] = "Sorry! A visual element on this page could not be displayed for server issues.";
+            // close the result.
+            mysqli_free_result($result);
+            // Close statement
+            mysqli_stmt_close($stmt);
+            
             }
           }
           ?>
