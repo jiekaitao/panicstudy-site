@@ -82,9 +82,9 @@ setNull('verified');
       mysqli_stmt_bind_param($stmt, "sss", $param_username, $param_email, $param_id);
       
       // Set parameters
-      $param_username = $username;
-      $param_email = $username;
-      $param_id = $username;
+      $param_username = $_SESSION['username'];
+      $param_email = $_SESSION['username'];
+      $param_id = $_SESSION['username'];
   
   
       // Attempt to execute the prepared statement
