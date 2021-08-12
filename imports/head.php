@@ -38,14 +38,6 @@ setNull('toast_login');
 setNull('toast_sign_up');
 setNull('verified');
 
-
-if($_SESSION['toast_sign_up'] == "null") {
-
-  die("die command");
-
-}
-
-
 ?>
 
 
