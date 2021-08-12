@@ -17,7 +17,7 @@ function setNull($sessionVar) {
 }
 
 //Special iteration of setNull for $loggedin.
-if($_SESSION['loggedin'] != true && isset($_SESSION['loggedin'])) {
+if($_SESSION['loggedin'] != true) {
 
   $_SESSION['loggedin'] = false;
 
