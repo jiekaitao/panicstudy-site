@@ -6,7 +6,7 @@ session_start();
 // Check if the user is already logged in, if yes then redirect him to welcome page
 
 if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
-   header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
+   header('location: https://'.$_SERVER["HTTP_HOST"].'');
    exit();
 }
 
@@ -95,6 +95,7 @@ if($_SESSION['captcha-verified']!=true) {
 
         echo "verficiation failed, not the user's fault; the actual verification service failed.";
         $_SESSION['captcha_err']=true;
+        die("kkk");
         header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
         exit();
 
@@ -301,10 +302,10 @@ if($_SESSION['captcha-verified']!=true) {
                                     $returnURL = $_SESSION['return-url'];
 
                                     if(isset($_SESSION['return-url'])){
-
+                                        die("kkk");
                                         header("Location: $returnURL");
                                     } else {
-                                        die("kkk");
+
                                         header('location: https://'.$_SERVER["HTTP_HOST"].'');
                                     }
                                     exit();
@@ -361,9 +362,10 @@ if($_SESSION['captcha-verified']!=true) {
     // Close connection
     mysqli_close($link);
 } else {
-    header('location: https://www.'.$_SERVER["HTTP_HOST"].'/login');
+    header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
 }
-header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
+die("kkk");
+header('location: https://'.$_SERVER["HTTP_HOST"].'');
 exit();
 ?>
  
