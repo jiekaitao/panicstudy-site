@@ -94,7 +94,7 @@ if($_SESSION['captcha-verified']!=true) {
     } else {
 
         echo "verficiation failed, not the user's fault; the actual verification service failed.";
-        $_SESSION['captcha_err']=true;
+        $_SESSION['captcha_err']="true";
 
         header('location: https://'.$_SERVER["HTTP_HOST"].'');
         exit();

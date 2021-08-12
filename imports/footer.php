@@ -157,8 +157,8 @@ $_SESSION['club_err']=False;
 </script>
 <?php } ?>
 
-<?php if($_SESSION['captcha_err']==true) { 
-$_SESSION['captcha_err']=false;
+<?php if($_SESSION['captcha_err']=="true") { 
+$_SESSION['captcha_err']="null";
 ?>
 <script>
     $.toast({

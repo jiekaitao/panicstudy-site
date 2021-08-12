@@ -63,7 +63,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     } else {
         die('no captcha resposne');
         echo "verficiation failed, not the user's fault";
-        $_SESSION['captcha_err']=true;
+        $_SESSION['captcha_err'] = "true";
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
     }
