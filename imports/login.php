@@ -177,7 +177,7 @@ $_SESSION['captcha-verified']=false;
                         mysqli_stmt_close($stmt);
 
                         // Redirect user to home
-                        $_SESSION['toast_login'] = true;
+                        $_SESSION['toast_login'] = "true";
                         
                         $returnURL = $_SESSION['return-url'];
 

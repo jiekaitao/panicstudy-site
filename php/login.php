@@ -126,7 +126,7 @@ if($_SESSION['captcha-verified']!=true) {
     // Validate credentials
     if(empty($username_err) && empty($password_err)){
     //credentials made it through; re-establish need for captcha next login
-        $_SESSION['captcha-verified']=false;
+    $_SESSION['captcha-verified']=false;
 
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
