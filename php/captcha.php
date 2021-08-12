@@ -26,14 +26,14 @@ if($_SESSION['captcha_req']==true) {
 
             if($_SESSION['captcha-req-type'] == "login") {
                 //die("captcha success going back to login");
-                header('location: https://www.'.$_SERVER["HTTP_HOST"].'/php/login.php');
+                header('location: https://'.$_SERVER["HTTP_HOST"].'/php/login.php');
                 exit();
 
             }
 
             if($_SESSION['captcha-req-type'] == "register") {
                 //die("captcha success going back to register");
-                header('location: https://www.'.$_SERVER["HTTP_HOST"].'/php/register.php');
+                header('location: https://'.$_SERVER["HTTP_HOST"].'/php/register.php');
                 exit();
 
             }
@@ -49,7 +49,7 @@ if($_SESSION['captcha_req']==true) {
     }
 
 } else {
-
+    die("kkk");
 	header('Location: https://panicstudy.com');
 	exit();
 
