@@ -1,7 +1,6 @@
 <?php
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-
-include('head.php');
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 $_SESSION["page"] = "Club Homepage";
 
 if(isset($_GET['club'])) {
