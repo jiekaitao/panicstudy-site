@@ -335,7 +335,7 @@ if($_SESSION['captcha_req']==true) {
     <div>
       <span>solve&nbsp;the&nbsp;robot&nbsp;challenge&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
       <span>
-        <a href='https://panicstudy.com'>
+		<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">
           <b>go&nbsp;back?&nbsp;&#8592;</b>
         </a>
       </span>
@@ -369,10 +369,10 @@ if($_SESSION['captcha_req']==true) {
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
 <script>
-	setTimeout(function(){
-		alert("Error: Verification session expired (120s). Please retry action.");
-		window.location.replace("https://panicstudy.com/php/logout");
-		 }, 120000);
+setTimeout(function(){
+	alert("Error: Verification session expired (120s). Please retry action.");
+	window.location.replace("https://panicstudy.com/php/logout");
+	}, 120000);
 </script>
 
 

@@ -82,6 +82,7 @@ if($_SESSION['captcha-verified']!=true) {
 
 
         } else {
+            
             // Not verified - send user to v2 recaptcha (the one with the box) to be sure that the user is not a bot
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";

@@ -43,7 +43,7 @@ if($_SESSION['captcha_req']==true) {
             die("Bot verification failed, please try again. (Error 1 - Did you happen to skip tokenization of g-recaptcha?)");
         }
     } else {
-        header('location: https://www.'.$_SERVER["HTTP_HOST"].'/captcha');
+        header('location: https://'.$_SERVER["HTTP_HOST"].'/captcha');
         exit();
         //die("Bot verification failed, please try again. (Error 2 - Did you attempt the Captcha prompt?)");
     }
