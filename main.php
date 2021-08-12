@@ -318,6 +318,8 @@ window.onload = function() {
 
 
           <?php
+            } else {
+              $_SESSION['sql_err'] = "Sorry! A visual element on this page could not be displayed for server issues.";
             }
           }
           ?>
