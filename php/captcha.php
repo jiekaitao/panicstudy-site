@@ -3,7 +3,6 @@ session_start();
 
 
 if($_SESSION['captcha_req']==true) {
-    die('ff3');
 
     // Validate reCAPTCHA box 
     if(isset($_POST['g-recaptcha-response']) && !empty($_POST['g-recaptcha-response'])){ 
