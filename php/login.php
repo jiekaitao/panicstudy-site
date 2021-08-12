@@ -10,7 +10,7 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
    exit();
 }
 
-die("kkk");
+
 
 
 if($_SESSION['captcha-verified']!=true) {
@@ -33,7 +33,7 @@ $username_err = $password_err = "";
 
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
-    
+    die("kkk");
 
 if($_SESSION['captcha-verified']!=true) {
 
