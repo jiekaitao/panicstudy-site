@@ -112,11 +112,8 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <?php
 
 
-  // Close statement
-  mysqli_stmt_close($stmt);
-
-  if ($_SESSION['loggedin']==true) {
-    if($_SESSION['status']!="unverified") {
+if ($_SESSION['loggedin']==true) {
+  if($_SESSION['status']!="unverified") {
 
 //check if a club exists
   $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
