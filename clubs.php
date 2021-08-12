@@ -1,12 +1,22 @@
-
-<!doctype html>
-<html lang="en">
-
 <?php 
 session_start();
 $_SESSION['page'] = "clubs";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+
+
+
+if(!isset($dont_count)) {
+
+  $dont_count = "null";
+
+} 
+
+
+
 ?>
+
+<!doctype html>
+<html lang="en">
     
 
     <!-- HOME -->
