@@ -39,6 +39,13 @@ setNull('toast_sign_up');
 setNull('verified');
 
 
+if(isset($_SESSION['toast_sign_up'])) {
+
+  die("fuuck)");
+
+}
+
+
 ?>
 
 
