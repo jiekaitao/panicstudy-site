@@ -1107,7 +1107,7 @@ $_SESSION['toast_sign_up']=False;
 <script>
 $.toast({
     text: "Thanks for registering!", // Text that is to be shown in the toast
-    heading: 'Success', // Optional heading to be shown on the toast
+    heading: 'Success!', // Optional heading to be shown on the toast
     icon: 'success', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
