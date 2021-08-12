@@ -33,7 +33,6 @@ $username_err = $password_err = "";
 
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
-    die("kkk");
 
 if($_SESSION['captcha-verified']!=true) {
 
@@ -305,7 +304,8 @@ if($_SESSION['captcha-verified']!=true) {
 
                                         header("Location: $returnURL");
                                     } else {
-                                        header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
+                                        die("kkk");
+                                        header('location: https://'.$_SERVER["HTTP_HOST"].'');
                                     }
                                     exit();
 
