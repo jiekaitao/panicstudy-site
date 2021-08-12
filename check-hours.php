@@ -3,8 +3,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 session_start();
 $_SESSION["page"] = "check Hours";
-include('head.php');
-
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 ?>
@@ -68,7 +67,7 @@ include('head.php');
 
 
 <?php
-require_once("footer.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 ?>
 
 <?php if($_SESSION['check-hours-toast']=="no user") { 
