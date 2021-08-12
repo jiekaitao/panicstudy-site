@@ -13,8 +13,15 @@ function setNull($sessionVar) {
 
 }
 
+//Special iteration of setNull for $loggedin.
+if($_SESSION['loggedin'] != true) {
 
-setNull('loggedin');
+  $_SESSION['loggedin'] = false;
+
+} 
+  
+
+
 setNull('ver_err');
 setNull('sql_err');
 setNull('clubs');
