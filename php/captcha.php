@@ -3,7 +3,7 @@ session_start();
 
 
 if($_SESSION['captcha_req']==true) {
-
+    die('ff3');
 
     // Validate reCAPTCHA box 
     if(isset($_POST['g-recaptcha-response']) && !empty($_POST['g-recaptcha-response'])){ 
@@ -50,7 +50,7 @@ if($_SESSION['captcha_req']==true) {
 
 } else {
 
-	header('Location: https://panicstudy.com');
+	header('Location: https://'.$_SERVER["HTTP_HOST"].'');
 	exit();
 
 }
