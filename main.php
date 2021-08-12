@@ -242,10 +242,10 @@ window.onload = function() {
                         //printf("Number of rows in the table : " . $row_cnt);
                       }
                 // close the result.
-                mysqli_free_result($stmt);
+                //mysqli_free_result($result);
             }
             // Close statement
-            mysqli_stmt_close($stmt);
+            //mysqli_stmt_close($stmt);
 
             ?>
             <h2 class="section-title mb-2">There are currently <?php echo htmlspecialchars($row_cnt); ?> study clubs</h2>
@@ -316,7 +316,7 @@ window.onload = function() {
 
           <?php
             // close the result.
-            mysqli_free_result($result);
+            //mysqli_free_result($result);
             // Close statement
             mysqli_stmt_close($stmt);
             
