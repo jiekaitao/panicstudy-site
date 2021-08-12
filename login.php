@@ -455,7 +455,6 @@ footer a {
 <div class="move-logo">
 <h2><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>"><img src='./images/logo-black.png'></img></h2></a>
 </div>
-<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a>
 <div class="container" id="container">
 <br>
 
