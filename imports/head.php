@@ -1108,7 +1108,7 @@ strong{font-weight:bold;}
 <!-- Toast Bars -->
 
 
-<?php if($_SESSION['toast_sign_up']==true <> $_SESSION['toast_sign_up']=="null") { 
+<?php if($_SESSION['toast_sign_up']==true && $_SESSION['toast_sign_up']<>"null") { 
 $_SESSION['toast_sign_up']=False;
 ?>
 <script>
