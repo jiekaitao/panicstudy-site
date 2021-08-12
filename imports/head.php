@@ -22,8 +22,8 @@ if($_SESSION['loggedin'] != true) {
   
 
 //Most of these are toasts
+//sql_err is an exception as the $_SESSION variable itself is the error message.
 setNull('ver_err');
-setNull('sql_err');
 setNull('clubs');
 setNull('php_err');
 setNull('club_err');
