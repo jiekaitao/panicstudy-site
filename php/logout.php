@@ -10,7 +10,7 @@ session_destroy();
  
 // Redirect to login page
 
-header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
+header('location: https://'.$_SERVER["HTTP_HOST"].'');
 
 exit();
 ?>

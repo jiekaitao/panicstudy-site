@@ -2,7 +2,7 @@
 session_start();
 // Check if the user is logged in, if not then redirect to login page.
 if($_SESSION["loggedin"] == true){
-  header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
+  header('location: https://'.$_SERVER["HTTP_HOST"].'');
   exit;
 }
 

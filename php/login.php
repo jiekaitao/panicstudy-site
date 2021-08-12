@@ -41,7 +41,7 @@ if($_SESSION['captcha-verified']!=true) {
     // Check if username is empty
     if(empty(trim($_POST['username']))){
         $_SESSION['username_err'] = "missing";
-        header('location: https://www.'.$_SERVER["HTTP_HOST"].'/login');
+        header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
     } else {
 
@@ -51,7 +51,7 @@ if($_SESSION['captcha-verified']!=true) {
     // Check if password is empty
     if(empty(trim($_POST['password']))){
         $_SESSION['psswd_err'] = "missing";
-        header('location: https://www.'.$_SERVER["HTTP_HOST"].'/login');
+        header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
     }
 
@@ -82,7 +82,7 @@ if($_SESSION['captcha-verified']!=true) {
 
 
         } else {
-            
+
             // Not verified - send user to v2 recaptcha (the one with the box) to be sure that the user is not a bot
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";
@@ -96,7 +96,7 @@ if($_SESSION['captcha-verified']!=true) {
         echo "verficiation failed, not the user's fault; the actual verification service failed.";
         $_SESSION['captcha_err']=true;
 
-        header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
+        header('location: https://'.$_SERVER["HTTP_HOST"].'');
         exit();
 
     }
@@ -106,7 +106,7 @@ if($_SESSION['captcha-verified']!=true) {
     // Check if username is empty
     if(empty(trim($_SESSION['username-stored']))){
         $_SESSION['username_err'] = "missing";
-        header('location: https://www.'.$_SERVER["HTTP_HOST"].'/login');
+        header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
     } else {
         $username = trim($_SESSION['username-stored']);
@@ -115,7 +115,7 @@ if($_SESSION['captcha-verified']!=true) {
     // Check if password is empty
     if(empty(trim($_SESSION['password-stored']))){
         $_SESSION['psswd_err'] = "missing";
-        header('location: https://www.'.$_SERVER["HTTP_HOST"].'/login');
+        header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
     } else {
             $salt              = getenv('SALT');
@@ -212,7 +212,7 @@ if($_SESSION['captcha-verified']!=true) {
                                     mysqli_stmt_close($stmt);
         
                                     $_SESSION['psswd_err'] = "account locked";
-                                    header('location: https://www.'.$_SERVER["HTTP_HOST"].'/login');
+                                    header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
                                     exit();
                                 }
                                 if(password_verify($password, $hashed_password)){
@@ -327,19 +327,19 @@ if($_SESSION['captcha-verified']!=true) {
                                     mysqli_stmt_close($stmt);
         
                                     $_SESSION['psswd_err'] = "incorrect";
-                                    header('location: https://www.'.$_SERVER["HTTP_HOST"].'/login');
+                                    header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
                                     exit();
                                 }
                             }
                         } else{
                             // Display an error message if username doesn't exist
                             $_SESSION['username_err'] = "no result";
-                            header('location: https://www.'.$_SERVER["HTTP_HOST"].'/login');
+                            header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
                             exit();
                         }
                     } else{
                         $_SESSION['reg_err'] = "php error";
-                        header('location: https://www.'.$_SERVER["HTTP_HOST"].'/login');
+                        header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
                         exit();
                     }
                 }

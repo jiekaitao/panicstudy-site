@@ -2,7 +2,7 @@
 
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-    header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
+    header('location: https://'.$_SERVER["HTTP_HOST"].'');
     exit;
   }
 require_once "refreshdata.php";
