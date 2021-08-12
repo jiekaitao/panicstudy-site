@@ -1,6 +1,9 @@
 <?php
 //HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
 
+// Include config file for refreshdata (inherited from imports/login.php)
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+
 function setNull($sessionVar) {
 //Checks if the respective session variable is set. If not, set it to null to prevent
 //undefined indexes
