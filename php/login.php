@@ -87,7 +87,7 @@ if($_SESSION['captcha-verified']!=true) {
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";
             
-            header('location: https://www.'.$_SERVER["HTTP_HOST"].'/captcha');
+            header('location: https://'.$_SERVER["HTTP_HOST"].'/captcha');
             exit();
         }
 
@@ -95,7 +95,7 @@ if($_SESSION['captcha-verified']!=true) {
 
         echo "verficiation failed, not the user's fault; the actual verification service failed.";
         $_SESSION['captcha_err']=true;
-        die("kkk");
+
         header('location: https://www.'.$_SERVER["HTTP_HOST"].'');
         exit();
 
@@ -302,7 +302,6 @@ if($_SESSION['captcha-verified']!=true) {
                                     $returnURL = $_SESSION['return-url'];
 
                                     if(isset($_SESSION['return-url'])){
-                                        die("kkk");
                                         header("Location: $returnURL");
                                     } else {
 
@@ -364,7 +363,7 @@ if($_SESSION['captcha-verified']!=true) {
 } else {
     header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
 }
-die("kkk");
+
 header('location: https://'.$_SERVER["HTTP_HOST"].'');
 exit();
 ?>
