@@ -88,8 +88,8 @@ if(!isset($dont_count)) {
             </a>
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">What are online study ?</h2>
-            <p class="lead">Online study  are groups of users who share the same email domain. <br>
+            <h2 class="section-title mb-3">What are online study clubs?</h2>
+            <p class="lead">Online study clubs are groups of users who share the same email domain. <br>
             
 <?php if ($_SESSION['loggedin']!=true) { ?>
 <i>(Ex. example@<b>domain.com</b>)</i><?php } else { ?>
