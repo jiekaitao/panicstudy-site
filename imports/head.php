@@ -39,7 +39,7 @@ setNull('toast_sign_up');
 setNull('verified');
 
 
-if(isset($_SESSION['toast_sign_up'])) {
+if($_SESSION['toast_sign_up'] == "null") {
 
   die("die command");
 
