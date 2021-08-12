@@ -299,7 +299,7 @@ unset($_SESSION['sql_err']);
 <script>
 $.toast({
     text: "<?php echo htmlspecialchars($_SESSION['sql_err']); ?>", // Text that is to be shown in the toast
-    heading: 'SQL Error', // Optional heading to be shown on the toast
+    heading: 'SQL Error f4 4', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
