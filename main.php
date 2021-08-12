@@ -242,7 +242,7 @@ window.onload = function() {
                         //printf("Number of rows in the table : " . $row_cnt);
                       }
                 // close the result.
-                mysqli_free_result($stmt, $result);
+                mysqli_free_result($stmt);
             }
             // Close statement
             mysqli_stmt_close($stmt);
