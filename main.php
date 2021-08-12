@@ -227,10 +227,10 @@ window.onload = function() {
           <div class="col-md-7 text-center">
             <?php
 
-            $query = "SELECT club_id, club_name, associations FROM clubs";
+            $stmt = "SELECT club_id, club_name, associations FROM clubs";
 
             // Execute the query and store the result set
-            $result = mysqli_query($link, $query);
+            $result = mysqli_query($link, $stmt);
 
             if ($result)
             {
@@ -284,12 +284,12 @@ window.onload = function() {
                 mysqli_stmt_bind_result($stmt, $club_id_temp, $club_name_temp, $associations_temp, $club_school_temp, $status_temp);
                 if(mysqli_stmt_fetch($stmt)){
 
-                        // Store data in session variables
-                        $club_id = $club_id_temp;
-                        $club_name = $club_name_temp;
-                        $associations = $associations_temp;
-                        $club_school = $club_school_temp;
-                        $club_status = $status_temp;
+                  // Store data in more efficient variables
+                  $club_id = $club_id_temp;
+                  $club_name = $club_name_temp;
+                  $associations = $associations_temp;
+                  $club_school = $club_school_temp;
+                  $club_status = $status_temp;
 
                 // close the result.
                 mysqli_free_result($result);
