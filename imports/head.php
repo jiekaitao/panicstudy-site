@@ -60,7 +60,7 @@ $username = $_SESSION['username'];
 
 //Refresh data
 $_SESSION['loginReqSource'] = "head";
-include_once($_SERVER['DOCUMENT_ROOT']."imports/login.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 }
 ?>

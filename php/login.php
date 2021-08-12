@@ -128,7 +128,7 @@ if($_SESSION['captcha-verified']!=true) {
     //credentials made it through; re-establish need for captcha next login
         $_SESSION['captcha-verified']=false;
 
-    include_once($_SERVER['DOCUMENT_ROOT']."imports/login.php");
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
     }
 
