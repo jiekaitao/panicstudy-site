@@ -453,13 +453,13 @@ footer a {
 </head>
 <body>
 <div class="move-logo">
-<h2><a href='https://panicstudy.com'><img src='./images/logo-black.png'></img></h2></a>
+<h2><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>"><img src='./images/logo-black.png'></img></h2></a>
 </div>
-
+<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a>
 <div class="container" id="container">
 <br>
 
-<!-- This is here as an attempt to throw off scraper bots. Please don't remove.-->
+<!-- This is here as an attempt to throw off bots. Please don't remove.-->
 <input style="display: none;" name="content_email" type="email">
 <input style="display: none;" name="content" type="text">
 <input style="display: none;" name="bots" type="text">
@@ -700,7 +700,7 @@ $.toast({
 <?php if($_SESSION['reg_err']=="php error") { $_SESSION['reg_err']='null'; ?>
 <script>
 $.toast({
-    text: "Sorry! Something went wrong. Please try again or contact me support@panicstudy.com", // Text that is to be shown in the toast
+    text: "Sorry! Something went wrong. Please try again or contact us at support@panicstudy.com", // Text that is to be shown in the toast
     heading: 'Note', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
