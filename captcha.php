@@ -4,7 +4,7 @@ session_start();
 
 if($_SESSION['captcha_req']==true) {
 } else {
-	header('Location: https://panicstudy.com');
+	header('location: https://'.$_SERVER["HTTP_HOST"].'');
 	exit();
 }
 
