@@ -1,5 +1,8 @@
 <?php
 session_start();
+
+$_SESSION['loginReqSource'] = "login";
+
 // Check if the user is logged in, if not then redirect to login page.
 if($_SESSION["loggedin"] == true){
   header('location: https://'.$_SERVER["HTTP_HOST"].'');
