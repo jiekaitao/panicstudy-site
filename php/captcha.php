@@ -49,7 +49,7 @@ if($_SESSION['captcha_req']==true) {
     }
 
 } else {
-    die("kkk");
+
 	header('Location: https://panicstudy.com');
 	exit();
 

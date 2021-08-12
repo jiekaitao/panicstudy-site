@@ -57,7 +57,6 @@ if($_SESSION['captcha-verified']!=true) {
 
 
     if(isset($_POST['g-recaptcha-response'])) {
-        die("kkk");
 
         // Build POST request:
         $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
@@ -76,6 +75,7 @@ if($_SESSION['captcha-verified']!=true) {
 
         //Environment variable so that we can change it on the go without having to restart server
         if ($recaptcha->score >= getenv('captcha-filter-strength')) {
+            die('f2f');
             // Verified 
             //continue
             $_SESSION['captcha_req'] = false;
@@ -83,7 +83,7 @@ if($_SESSION['captcha-verified']!=true) {
 
 
         } else {
-
+            die('ff1');
             // Not verified - send user to v2 recaptcha (the one with the box) to be sure that the user is not a bot
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";
