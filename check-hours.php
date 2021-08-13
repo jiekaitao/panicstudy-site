@@ -54,7 +54,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <br>
 
 
-<?php include_once("g-recaptcha-front.php") ?>
+<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); ?>
 
 
 <br>
