@@ -3,28 +3,16 @@
 
 // Include config file for refreshdata (inherited from imports/login.php)
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+
+
+
+
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
-
-function setNull($sessionVar) {
-//Checks if the respective session variable is set. If not, set it to null to prevent
-//undefined indexes
-
-  if(!isset($_SESSION[$sessionVar])) {
-
-    $_SESSION[$sessionVar] = "null";
-
-  } 
-
-}
-
 //Special iteration of setNull for $loggedin.
 if($_SESSION['loggedin'] != true || $_SESSION['loggedin'] == null) {
-
   $_SESSION['loggedin'] = false;
-
 } 
   
-
 //Most of these are toasts
 //sql_err is an exception as the $_SESSION variable itself is the error message.
 setNull('ver_err');
