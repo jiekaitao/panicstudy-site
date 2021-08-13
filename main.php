@@ -244,8 +244,8 @@ window.onload = function() {
                 // close the result. (I commented this out because it's causing an unecessary error)
                 //mysqli_free_result($result);
             }
-            // Close statement
-            mysqli_stmt_close($stmt);
+            // Close statement (I commented this out because it's causing an unecessary error)
+            //mysqli_stmt_close($stmt);
 
             ?>
             <h2 class="section-title mb-2">There are currently <?php echo htmlspecialchars($row_cnt); ?> study clubs</h2>
