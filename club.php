@@ -42,8 +42,22 @@ function getClubSearch() {
     
 }
 
-$clubsearch = getClubSearch();
+function displayClubPage($clubsearch) {
+  $sql = "SELECT club_name FROM clubs WHERE domain = ?";
+  $stmt = mysqli_prepare($link, $sql);
+    
+    
+  mysqli_stmt_bind_param($stmt, "s", $param_domain);
+  $param_domain = $_SESSION['domain'];
 
+  if (mysqli_stmt_execute($stmt)) {
+    mysqli_stmt_bind_result($stmt, $club_name);
+    return htmlspecialchars($club_name);
+  }
+}
+
+$clubsearch = getClubSearch();
+$clubname = displayClubPage($clubsearch);
 
 ?>
 
@@ -68,26 +82,7 @@ $clubsearch = getClubSearch();
 </section>
 
 
-<form method="post" action="./php/check-hours.php">
-
-<br>
-<br>
-<br>
-<br>
-<center>
-<input type="text" style='width: 50%' class="form-control" name="username" value="<?php echo htmlspecialchars($username); ?>">
-<br>
-<br>
-<br>
-<br>
-<input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit"> 
-</center>
-</form>
-
-
-
-
 <?php
-require_once("footer.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 ?>
 </html>
