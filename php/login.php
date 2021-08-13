@@ -11,6 +11,25 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
 }
 
 
+function unsetNulledVars($errVar) {
+//Reverts setnull found on index/login.php for the purposes
+//of the check empty.
+
+    if($errVar == "null") {
+
+    unset($errVar);
+
+    } 
+
+}    
+
+//Most of these are toasts
+unsetNulledVars('email_err');
+unsetNulledVars('reg_err');
+unsetNulledVars('psswd_err');
+unsetNulledVars('name_err');
+unsetNulledVars('username_err');
+
 
 
 if($_SESSION['captcha-verified']!=true) {
