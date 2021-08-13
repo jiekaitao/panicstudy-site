@@ -230,8 +230,8 @@ $_SESSION['captcha-verified']=false;
         }
     }
     
-    // Close statement
-    mysqli_stmt_close($stmt);
+    // Close statement (commented out to prevent unecessary warning)
+    //mysqli_stmt_close($stmt);
 
 
 //Require_once line would have to be from login to close the sqli_link.
