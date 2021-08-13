@@ -3,6 +3,7 @@
 
 // Include config file for refreshdata (inherited from imports/login.php)
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
 
 function setNull($sessionVar) {
 //Checks if the respective session variable is set. If not, set it to null to prevent
