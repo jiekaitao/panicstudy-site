@@ -9,6 +9,29 @@ if($_SESSION["loggedin"] == true){
   exit;
 }
 
+
+function setNull($sessionVar) {
+//Checks if the respective session variable is set. If not, set it to null to prevent
+//undefined indexes
+
+  if(!isset($_SESSION[$sessionVar])) {
+
+    $_SESSION[$sessionVar] = "null";
+
+  } 
+
+}    
+
+//Most of these are toasts
+setNull('email_err');
+setNull('reg_err');
+setNull('psswd_err');
+setNull('name_err');
+setNull('username_err');
+
+
+
+
 $url = $_GET['location'];
 
 $final_url = "https://" . $_SERVER["HTTP_HOST"] . $url;

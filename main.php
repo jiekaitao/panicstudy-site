@@ -242,6 +242,8 @@ window.onload = function() {
                         //printf("Number of rows in the table : " . $row_cnt);
                       }
                 // close the result. (I commented this out because it's causing an unecessary error)
+                //might need to adjust for oop change
+
                 //mysqli_free_result($result);
             }
             // Close statement (I commented this out because it's causing an unecessary error)
