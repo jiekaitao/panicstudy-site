@@ -19,6 +19,7 @@ setNull('name_err');
 setNull('username_err');
 setNull('captcha-verified');
 setNull('username-stored');
+setNull('password-stored');
 setNull('location');
 
 
