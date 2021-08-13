@@ -30,7 +30,7 @@ function getClubSearch() {
           mysqli_stmt_fetch($stmt);
           
           return $clubsearch = htmlspecialchars($club_id);
-      }
+    }
   
   }
     
@@ -58,6 +58,7 @@ function displayClubPage($clubsearch) {
 
 $clubsearch = getClubSearch();
 $clubname = displayClubPage($clubsearch);
+die("Name of club is " . $clubname);
 
 ?>
 
