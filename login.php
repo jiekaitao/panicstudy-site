@@ -18,7 +18,8 @@ setNull('psswd_err');
 setNull('name_err');
 setNull('username_err');
 setNull('captcha-verified');
-
+setNull('username-stored');
+setNull('location');
 
 
 
