@@ -3,41 +3,46 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 $_SESSION["page"] = "Club Homepage";
 
-if(isset($_GET['club'])) {
 
-$clubsearch = htmlspecialchars($_GET['club']);
+function getClubSearch() {
+  if(isset($_GET['club'])) {
 
-} else {
-
-  $sql = "SELECT club_id FROM clubs WHERE domain = ?";
-  $stmt = mysqli_prepare($link, $sql);
+    return $clubsearch = htmlspecialchars($_GET['club']);
+    
+  } else {
   
+    $sql = "SELECT club_id FROM clubs WHERE domain = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    
+    
+    mysqli_stmt_bind_param($stmt, "s", $param_domain);
+    $param_domain = $_SESSION['domain'];
+    
+    
+    // Attempt to execute the prepared statement
+    if (mysqli_stmt_execute($stmt)) {
+          /* store result */
+          mysqli_stmt_store_result($stmt);
   
-  mysqli_stmt_bind_param($stmt, "s", $param_domain);
-  $param_domain = $_SESSION['domain'];
+          if(mysqli_stmt_num_rows($stmt) == 1) {
   
+          mysqli_stmt_bind_result($stmt, $club_id);
+          mysqli_stmt_fetch($stmt);
+          
+          return $clubsearch = htmlspecialchars($club_id);
+      }
   
-  // Attempt to execute the prepared statement
-  if (mysqli_stmt_execute($stmt)) {
-        /* store result */
-        mysqli_stmt_store_result($stmt);
-
-        if(mysqli_stmt_num_rows($stmt) == 1) {
-
-        mysqli_stmt_bind_result($stmt, $club_id);
-        mysqli_stmt_fetch($stmt);
-        
-        $clubsearch = htmlspecialchars($club_id);
+  }
+    
+      
+      // Close statement
+      mysqli_stmt_close($stmt);
+      
     }
-
+    
 }
 
-  
-  // Close statement
-  mysqli_stmt_close($stmt);
-  
-}
-
+$clubsearch = getClubSearch();
 
 
 ?>
