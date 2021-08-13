@@ -24,6 +24,8 @@ function unsetNulledVars($errVar) {
 }    
 
 //Most of these are toasts
+//captcha-verified is not unset for the purposes of the loop-back from
+//google recaptcha script to our login script.
 unsetNulledVars('email_err');
 unsetNulledVars('reg_err');
 unsetNulledVars('psswd_err');
@@ -32,7 +34,7 @@ unsetNulledVars('username_err');
 
 
 
-if($_SESSION['captcha-verified']!=true) {
+if($_SESSION['captcha-verified'] != true) {
 $_SESSION['password-stored'] = $_POST["password"];
 $_SESSION['username-stored'] = $_POST["username"];
 }
