@@ -10,18 +10,7 @@ if($_SESSION["loggedin"] == true){
 }
 
 
-function setNull($sessionVar) {
-//Checks if the respective session variable is set. If not, set it to null to prevent
-//undefined indexes
-
-  if(!isset($_SESSION[$sessionVar])) {
-
-    $_SESSION[$sessionVar] = "null";
-
-  } 
-
-}    
-
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
 //Most of these are toasts
 setNull('email_err');
 setNull('reg_err');

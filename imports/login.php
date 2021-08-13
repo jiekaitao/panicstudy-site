@@ -1,6 +1,13 @@
 <?php
 //OD5
 
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
+
+//Most of these are toasts
+setNull('captcha-verified');
+setNull('lastname');
+
+
 $salt              = getenv('SALT');
 $salt2             = getenv('SALT1');
 $salt_for_0        = getenv('SALT2');
