@@ -73,7 +73,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta name="author" content="WRPC">
     <meta name="memes" content="yeet">
 
-    <script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8825503060131060"
+     crossorigin="anonymous"></script>
 
     <!-- favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
