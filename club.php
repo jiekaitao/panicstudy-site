@@ -19,6 +19,7 @@ function displayClubPage() {
       mysqli_stmt_bind_result($stmt, $club_name);
       return htmlspecialchars($club_name);
     }
+    mysqli_stmt_close($stmt);
   }
 }
 
