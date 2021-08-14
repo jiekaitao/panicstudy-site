@@ -2,7 +2,6 @@
 session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-$_SESSION["page"] = "Clubs";
 
 if (isset($_GET['club'])) {
   $clubname = htmlspecialchars($_GET['club']);
@@ -20,6 +19,9 @@ if (isset($_GET['club'])) {
   }
   mysqli_stmt_close($stmt);
 }
+
+$_SESSION["page"] = $clubname;
+
 ?>
 
 <!DOCTYPE html>
