@@ -21,7 +21,7 @@ setNull('captcha-verified');
 setNull('username-stored');
 setNull('password-stored');
 setNull('location');
-
+setNull($_GET['location']);
 
 
 $url = $_GET['location'];
