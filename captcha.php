@@ -7,8 +7,6 @@ if($_SESSION['captcha_req']==true) {
 	header('location: https://'.$_SERVER["HTTP_HOST"].'');
 	exit();
 }
-
-
 ?>
 
 
