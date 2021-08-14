@@ -1,24 +1,28 @@
 <?php
+session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-$_SESSION["page"] = "Club Homepage";
+$_SESSION["page"] = "Clubs";
 
 function displayClubPage() {
-  $sql = "SELECT club_name FROM clubs WHERE domain = ?";
-  $stmt = mysqli_prepare($link, $sql);
-    
-    
-  mysqli_stmt_bind_param($stmt, "s", $param_domain);
-  $param_domain = $_SESSION['domain'];
+  if (isset($_GET['club'])) {
 
-  if (mysqli_stmt_execute($stmt)) {
-    mysqli_stmt_bind_result($stmt, $club_name);
-    return htmlspecialchars($club_name);
+  } else {
+    $sql = "SELECT club_name FROM clubs WHERE domain = ?";
+    $stmt = mysqli_prepare($link, $sql);
+      
+      
+    mysqli_stmt_bind_param($stmt, "s", $param_domain);
+    $param_domain = $_SESSION['domain'];
+  
+    if (mysqli_stmt_execute($stmt)) {
+      mysqli_stmt_bind_result($stmt, $club_name);
+      return htmlspecialchars($club_name);
+    }
   }
 }
 
 $clubname = displayClubPage();
-die("Name of club is " . $clubname);
 
 ?>
 
