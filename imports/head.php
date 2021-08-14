@@ -30,7 +30,7 @@ setNull('status');
 setNull('toast_login');
 setNull('toast_sign_up');
 setNull('verified');
-
+setNull($_SESSION['loggedin'])
 ?>
 
 
