@@ -5,7 +5,7 @@ $_SESSION["page"] = "Clubs";
 
 if (isset($_GET['club'])) {
   $clubname = htmlspecialchars($_GET['club']);
-  $sql = "SELECT club_name FROM clubs WHERE club_name = $clubname";
+  $sql = "SELECT club_name FROM clubs WHERE club_name = " . $clubname;
   $stmt = mysqli_prepare($link, $sql);
 
   die("fff ". $stmt);
