@@ -1,54 +1,50 @@
 <?php
+session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-$_SESSION["page"] = "Club Homepage";
+$_SESSION["page"] = "Clubs";
 
+if (isset($_GET['club'])) {
+  $clubname = htmlspecialchars($_GET['club']);
+  $sql = "SELECT club_name FROM clubs WHERE club_name = $clubname";
+  $stmt = mysqli_prepare($link, $sql);
 
-function getClubSearch() {
-  if(isset($_GET['club'])) {
+  if ($stmt !== false) {
+    mysqli_stmt_bind_param($stmt, 's', $param_club);
+    mysqli_stmt_execute($stmt);
 
-    return $clubsearch = htmlspecialchars($_GET['club']);
-    
-  } else {
-  
-    $sql = "SELECT club_name FROM clubs WHERE domain = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    
-    
-    mysqli_stmt_bind_param($stmt, "s", $param_domain);
-    $param_domain = $_SESSION['domain'];
-    
-    
-    // Attempt to execute the prepared statement
-    if (mysqli_stmt_execute($stmt)) {
-          /* store result */
-          mysqli_stmt_store_result($stmt);
-  
-          if(mysqli_stmt_num_rows($stmt) == 1) {
-  
-          mysqli_stmt_bind_result($stmt, $club_id);
-          mysqli_stmt_fetch($stmt);
-          
-          return $clubsearch = htmlspecialchars($club_id);
+    $result = mysqli_stmt_get_result();
+    if ($result !== false) {
+
+    } else {
+      die("Invalid club");
     }
-  
+  } 
+} else {
+  $sql = "SELECT club_name FROM clubs WHERE domain = ?";
+  $stmt = mysqli_prepare($link, $sql);
+    
+    
+  mysqli_stmt_bind_param($stmt, "s", $param_domain);
+  if (!isset($param_domain)) {
+    die("You are not in a club! Please specify a club to view by typing " . $_SERVER["HTTP_HOST"]."/club?club=CLUBNAMEHERE"); 
+
   }
-    
-      
-      // Close statement
-      mysqli_stmt_close($stmt);
-      
-    }
-    
+  $param_domain = $_SESSION['domain'];
+  if (mysqli_stmt_execute($stmt)) {
+    mysqli_stmt_bind_result($stmt, $club_name);
+    $clubname = htmlspecialchars($club_name);
+  }
+  mysqli_stmt_close($stmt);
+
+
 }
 
-$clubsearch = getClubSearch();
-die("Name of club is " . $clubsearch);
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 ?>
 
 <!DOCTYPE html>
-
+<link rel="stylesheet" href="css/club.css"/>
 
 
 <!-- HOME -->
@@ -56,7 +52,7 @@ die("Name of club is " . $clubsearch);
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Club Homepage</h1>
+        <h1 class="text-white font-weight-bold">Club Homepage | <?php print_r($clubname);?></h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><a href="#">Portal</a></span><span class="mx-2 slash">/</span>
@@ -66,7 +62,10 @@ die("Name of club is " . $clubsearch);
     </div>
   </div>
 </section>
-
+<div class="main-frame">
+  <br>
+  <center><h1 class="classes-text">Classes</h1></center>
+</div>
 
 <?php
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
