@@ -74,7 +74,6 @@ $username_err = $password_err = "";
                         // Attempt to execute the prepared statement
                         mysqli_stmt_execute($stmt);
 
-
                             require './vendor/autoload.php';
                             $email = new \SendGrid\Mail\Mail();
                             $email->setFrom("support@panicstudy.com", "Panic Study!");
@@ -83,7 +82,7 @@ $username_err = $password_err = "";
                             $email->addContent(
                                 "text/html", "
 
-                                To reset your password, please click here: <a href='https://panicstudy.com/php/action-reset-pass?h=".$passresethash."'>https://panicstudy.com/php/action-reset-pass?h=".$passresethash."</a>
+                                To reset your password, please click here: <a href='https://".$_SERVER["HTTP_HOST"]."/php/action-reset-pass?h=".$passresethash."'>https://panicstudy.com/php/action-reset-pass?h=".$passresethash."</a>
 
                                 "
                                 );
@@ -101,16 +100,16 @@ $username_err = $password_err = "";
 
 
                             $_SESSION['foundemail'] = "true";
-                            header('Location: https://panicstudy.com/index.php');
+                            header('location: https://'.$_SERVER["HTTP_HOST"].'/index');
                             exit();
 
                         } else{
                             $_SESSION['foundemail'] = "false";
-                            header('Location: https://panicstudy.com/reset-password.php');
+                            header('location: https://'.$_SERVER["HTTP_HOST"].'/reset-password');
                             exit();
                         }
                     } else{
-                        echo "Oops, you have been erased from the universe! Please try again later!";
+                        echo "Sorry. A technical error has occured. Please try again later";
                         exit();
                     }
                 }
