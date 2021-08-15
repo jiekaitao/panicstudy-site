@@ -41,6 +41,7 @@ if (isset($_GET[$is]) || isset($clubname)) {
     
     
   mysqli_stmt_bind_param($stmt, "s", $param_domain);
+
   if (!isset($param_domain)) {
     //replace; too aggressive
     //we can use toasts
@@ -48,13 +49,14 @@ if (isset($_GET[$is]) || isset($clubname)) {
 
   }
   $param_domain = $_SESSION['domain'];
+
   if (mysqli_stmt_execute($stmt)) {
     mysqli_stmt_bind_result($stmt, $club_name);
     $clubname = htmlspecialchars($club_name);
   }
-  mysqli_stmt_close($stmt);
 
 }
+mysqli_stmt_close($stmt);
 
 
 $_SESSION["page"] = "Clubs";
