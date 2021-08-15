@@ -6,6 +6,8 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");  
+
+
   $clubname = $_POST['club_domain'];
 
 }
@@ -42,7 +44,7 @@ if (isset($_GET['club']) || isset($clubname)) {
   mysqli_stmt_fetch($stmt);
 
   mysqli_stmt_close($stmt);
-  mysqli_close($link);
+
 
   //convert unix timestamp to format meant for mortals. 
   $date = new DateTime();
