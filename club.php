@@ -60,7 +60,7 @@ if (isset($_GET['club']) || isset($clubname)) {
     mysqli_stmt_bind_param($stmt, 's', $param_club);
     $param_club = $clubname;
     mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result();
+    $result = mysqli_stmt_get_result($stmt);
 
   } else {
     $_SESSION['clubQuery'] = "not found";
