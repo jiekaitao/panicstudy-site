@@ -63,8 +63,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 ?>
 
 <link rel="stylesheet" href="<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/css/club.css"/>
-
-
+<link rel="stylesheet" href="/css/club.css"/>
 
 <!-- HOME -->
 <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
