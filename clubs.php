@@ -221,7 +221,8 @@ if ($_SESSION['loggedin']==true) {
         ?>
 
             <!-- GO to imports/login and get club ID and save as SESSION['club_id'] -->
-          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs?<?php echo htmlspecialchars($_SESSION['domain']); ?>'" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Confirm &#8594;</a>
+          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?<?php echo htmlspecialchars($_SESSION['domain']); ?>'" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Enroll &#8594;</a>
+          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?<?php echo htmlspecialchars($_SESSION['domain']); ?>'" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Confirm &#8594;</a>
 
 
 

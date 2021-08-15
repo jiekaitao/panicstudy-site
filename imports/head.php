@@ -809,7 +809,8 @@ strong{font-weight:bold;}
 
 
 
-
+/*
+Modal is not in use at the moment
 
 
 
@@ -999,6 +1000,7 @@ strong{font-weight:bold;}
 	}
 }
 
+*/
 
 </style>
     
