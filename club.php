@@ -11,10 +11,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 
+//Checks if the respective session variable is set. If not, set it to null to prevent
+//undefined indexes
+
+if(!isset($clubname)) {
+
+  $clubname = "null";
+
+} 
+ 
 
 
 
-if (isset($_GET[$is]) || isset($clubname)) {
+if (isset($_GET['club']) || isset($clubname)) {
 
   if(!isset($clubname) && isset($_GET['club'])) {
     $clubname = htmlspecialchars($_GET['club']);
