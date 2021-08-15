@@ -29,6 +29,7 @@ if (isset($_GET['club']) || isset($clubname)) {
 
   if(!isset($clubname) && isset($_GET['club'])) {
     $clubname = htmlspecialchars($_GET['club']);
+    die($clubname);
   }
 
 
