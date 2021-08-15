@@ -30,7 +30,7 @@ if (isset($_GET[$is]) || isset($clubname)) {
   }  else {
     //replace; too aggressive
     //we can use toasts
-      die("Invalid club");
+    //die("Invalid club");
 
   }
 
@@ -44,7 +44,7 @@ if (isset($_GET[$is]) || isset($clubname)) {
   if (!isset($param_domain)) {
     //replace; too aggressive
     //we can use toasts
-    die("You are not in a club! Please specify a club to view by typing " . $_SERVER["HTTP_HOST"]."/club?club=CLUBNAMEHERE"); 
+    //die("You are not in a club! Please specify a club to view by typing " . $_SERVER["HTTP_HOST"]."/club?club=CLUBNAMEHERE"); 
 
   }
   $param_domain = $_SESSION['domain'];
