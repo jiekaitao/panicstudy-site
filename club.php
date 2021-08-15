@@ -6,6 +6,8 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");  
+
+
   $clubname = $_POST['club_domain'];
 
 }
@@ -27,7 +29,30 @@ if (isset($_GET['club']) || isset($clubname)) {
 
   if(!isset($clubname) && isset($_GET['club'])) {
     $clubname = htmlspecialchars($_GET['club']);
+    die($clubname);
   }
+
+
+  //SQL STMT #1 WORKS. IT SEARCHES FOR CLUBS WHERE DOMAIN IS USER PROVIDED (EITHER THROUGH GET VARIABLE OR POST)
+  // Prepare a select statement
+  $sql = "SELECT club_name, created_at, school_state, logo FROM clubs WHERE domain = ?";
+  $stmt = mysqli_prepare($link, $sql);
+  mysqli_stmt_bind_param($stmt, "s", $param_domain);
+  $param_domain = $_SESSION['domain'];
+  mysqli_stmt_execute($stmt);
+  mysqli_stmt_store_result($stmt);
+  mysqli_stmt_bind_result($stmt, $club_name, $created_at, $school_state, $logo);
+  mysqli_stmt_fetch($stmt);
+  mysqli_stmt_close($stmt);
+
+
+  //convert unix timestamp to format meant for mortals. 
+  $date = new DateTime();
+  //echo $date->format('U = Y-m-d H:i:s') . "\n";
+
+  $date->setTimestamp($created_at);
+  //echo $date->format('Y') . "\n";
+
   $sql = "SELECT club_name FROM clubs WHERE club_name = $clubname";
   $stmt = mysqli_prepare($link, $sql);
 
@@ -36,36 +61,44 @@ if (isset($_GET['club']) || isset($clubname)) {
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result();
 
-  }  else {
-    //replace; too aggressive
-    //we can use toasts
-    //die("Invalid club");
-
+  } else {
+    $_SESSION['clubQuery'] = "not found";
+    exit();
   }
 
 } else {
 
-  $sql = "SELECT club_name FROM clubs WHERE domain = ?";
+  //SQL STMT #2 HAS YET TO BE TESTED
+  //DESIGNED TO SEARCH FOR USER CLUB IF IT EXISTS
+  $sql = "SELECT club_name, created_at, school_state, logo FROM clubs WHERE domain = ?";
   $stmt = mysqli_prepare($link, $sql);
-    
-    
   mysqli_stmt_bind_param($stmt, "s", $param_domain);
-
-  if (!isset($param_domain)) {
-    //replace; too aggressive
-    //we can use toasts
-    //die("You are not in a club! Please specify a club to view by typing " . $_SERVER["HTTP_HOST"]."/club?club=CLUBNAMEHERE"); 
-
-  }
   $param_domain = $_SESSION['domain'];
+  if(mysqli_stmt_execute($stmt)) {
+  mysqli_stmt_store_result($stmt);
+  mysqli_stmt_bind_result($stmt, $club_name, $created_at, $school_state, $logo);
+  mysqli_stmt_fetch($stmt);
 
-  if (mysqli_stmt_execute($stmt)) {
-    mysqli_stmt_bind_result($stmt, $club_name);
-    $clubname = htmlspecialchars($club_name);
+  mysqli_stmt_close($stmt);
+  mysqli_close($link);
+
+  //convert unix timestamp to format meant for mortals. 
+  $date = new DateTime();
+  //echo $date->format('U = Y-m-d H:i:s') . "\n";
+
+  $date->setTimestamp($created_at);
+  //echo $date->format('Y') . "\n";
   }
 
 }
+
+
+
+
+
 mysqli_stmt_close($stmt);
+
+
 
 
 $_SESSION["page"] = "Clubs";
@@ -110,23 +143,23 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     </div>
     <br>
     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-    <hr>
-    <br>
-    <br>
-    <br>
-    <center>
-    <br>
-    <br>
-    <input type="text" placeholder="Search Study Clubs" style='width: 50%' class="form-control" name="club_domain" value="<?php echo htmlspecialchars($club_domain); ?>" required>
-    <br>
-    <br>
-    <hr>
-
-    <?php 
-    //g-recaptcha-front includes a button
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); 
-    ?>
-
+      <hr>
+      <br>
+      <br>
+      <br>
+      <center>
+      <br>
+      <br>
+      <input type="text" placeholder="Search Study Clubs" style='width: 50%' class="form-control" name="club_domain" value="<?php echo htmlspecialchars($club_domain); ?>" required>
+      <br>
+      <br>
+      <?php 
+      //g-recaptcha-front includes a button
+      require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); 
+      ?>
+      <br>
+      <br>
+      <hr>
     </form>
 
 
@@ -139,9 +172,9 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <img src="images/job_logo_5.jpg" alt="Image">
               </div>
               <div>
-                <h2>Product Designer</h2>
+                <h2><?php echo htmlspecialchars($club_name); ?></h2>
                 <div>
-                  <span class="ml-0 mr-2 mb-2"><span class="icon-briefcase mr-2"></span>Puma</span>
+                  <span class="ml-0 mr-2 mb-2"><span class="icon-briefcase mr-2"></span>School Club</span>
                   <span class="m-2"><span class="icon-room mr-2"></span>New York City</span>
                   <span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-primary">Full Time</span></span>
                 </div>
@@ -212,9 +245,10 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           </div>
           <div class="col-lg-4">
             <div class="bg-light p-3 border rounded mb-4">
-              <h3 class="text-primary  mt-3 h5 pl-3 mb-3 ">Job Summary</h3>
+              <h3 class="text-primary  mt-3 h5 pl-3 mb-3 ">Club Summary</h3>
               <ul class="list-unstyled pl-3 mb-0">
-                <li class="mb-2"><strong class="text-black">Published on:</strong> April 14, 2019</li>
+
+                <li class="mb-2"><strong class="text-black">Year Founded:</strong> <?php echo htmlspecialchars($date->format('Y') . "\n"); ?></li>
                 <li class="mb-2"><strong class="text-black">Vacancy:</strong> 20</li>
                 <li class="mb-2"><strong class="text-black">Employment Status:</strong> Full-time</li>
                 <li class="mb-2"><strong class="text-black">Experience:</strong> 2 to 3 year(s)</li>
