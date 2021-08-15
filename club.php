@@ -92,8 +92,8 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br>
       <center><h1 class="classes-text">Classes</h1></center>
     </div-->
-
-    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>"
+    
+    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
     <hr>
     <br>
     <br>
