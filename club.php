@@ -13,11 +13,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 
-//if (isset($_GET['club'])) {
+
 if (isset($_GET[$is]) || isset($clubname)) {
 
-  if(!isset($clubname) && isset($_GET[$is])) {
-    $clubname = htmlspecialchars($_GET[$is]);
+  if(!isset($clubname) && isset($_GET['club'])) {
+    $clubname = htmlspecialchars($_GET['club']);
   }
   $sql = "SELECT club_name FROM clubs WHERE club_name = $clubname";
   $stmt = mysqli_prepare($link, $sql);
