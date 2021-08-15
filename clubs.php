@@ -192,33 +192,8 @@ if ($_SESSION['loggedin']==true) {
 
         <?php
           //Already verified that user is NOT enrolled already!
-          //Get variables concerning user's home club.
-
-          // Include config file
-          require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-          
-          // Prepare a select statement
-          $sql = "SELECT club_name, created_at, school_state, logo FROM clubs WHERE domain = ?";
-          $stmt = mysqli_prepare($link, $sql);
-          mysqli_stmt_bind_param($stmt, "s", $param_domain);
-          $param_domain = $_SESSION['domain'];
-          mysqli_stmt_execute($stmt);
-          mysqli_stmt_store_result($stmt);
-          mysqli_stmt_bind_result($stmt, $club_name, $created_at, $school_state, $logo);
-          mysqli_stmt_fetch($stmt);
-
-          mysqli_stmt_close($stmt);
-          mysqli_close($link);
-
-          //convert unix timestamp to format meant for mortals. 
-          $date = new DateTime();
-          //echo $date->format('U = Y-m-d H:i:s') . "\n";
-
-          $date->setTimestamp($created_at);
-          //echo $date->format('Y') . "\n";
-
-
         ?>
+        
       <br>
         <!-- GO to imports/login and get club ID and save as SESSION['club_id'] -->
       <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo htmlspecialchars($_SESSION['domain']); ?>'" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Enroll &#8594;</a>
