@@ -8,39 +8,34 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");  
   $clubname = $_POST['club_domain'];
 
-} else {
-
-  $dataf = explode("/",trim($_SERVER["PATH_INFO"],"/"));
-
-  $lengthz = count($dataf);
-  for ($is = 1; $i <= $lengthz; $is++) {
-    $_GET[$is] = $data[$is-1];
-  }
-
 }
 
 
 
+
 //if (isset($_GET['club'])) {
-  if (isset($_GET[$is]) || isset($clubname)) {
-    if(!isset($clubname)) {
-      $clubname = htmlspecialchars($_GET[$is]);
-    }
-    $sql = "SELECT club_name FROM clubs WHERE club_name = $clubname";
-    $stmt = mysqli_prepare($link, $sql);
+if (isset($_GET[$is]) || isset($clubname)) {
 
-    if ($stmt !== false) {
-      mysqli_stmt_bind_param($stmt, 's', $param_club);
-      mysqli_stmt_execute($stmt);
+  if(!isset($clubname)) {
+    $clubname = htmlspecialchars($_GET[$is]);
+  }
+  $sql = "SELECT club_name FROM clubs WHERE club_name = $clubname";
+  $stmt = mysqli_prepare($link, $sql);
 
+  if ($stmt == true) {
+    mysqli_stmt_bind_param($stmt, 's', $param_club);
+    mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result();
-      if ($result == false) {
-      //replace; too aggressive
-      //we can use toasts
-        die("Invalid club");
-      }
-    } 
+
+  }  else {
+    //replace; too aggressive
+    //we can use toasts
+      die("Invalid club");
+
+  }
+
 } else {
+
   $sql = "SELECT club_name FROM clubs WHERE domain = ?";
   $stmt = mysqli_prepare($link, $sql);
     
@@ -58,7 +53,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $clubname = htmlspecialchars($club_name);
   }
   mysqli_stmt_close($stmt);
-
 
 }
 
