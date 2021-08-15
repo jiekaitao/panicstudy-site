@@ -88,34 +88,6 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     <!-- BODY -->
 
-    <div class="main-frame">
-      <br>
-      <center><h1 class="classes-text">Classes</h1></center>
-    </div>
-    <br>
-    <br>
-    <h3> Search new club </h3>
-    <br>
-    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-    <hr>
-    <br>
-    <br>
-    <br>
-    <center>
-    <br>
-    <br>
-    <input type="text" placeholder="Search Study Clubs" style='width: 50%' class="form-control" name="club_domain" value="<?php echo htmlspecialchars($club_domain); ?>" required>
-    <br>
-    <br>
-    <hr>
-
-    <?php 
-    //g-recaptcha-front includes a button
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); 
-    ?>
-
-    </form>
-
 
     <section class="site-section">
       <div class="container">
