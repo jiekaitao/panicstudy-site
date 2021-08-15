@@ -88,11 +88,14 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     <!-- BODY -->
 
-    <!--div class="main-frame">
+    <div class="main-frame">
       <br>
       <center><h1 class="classes-text">Classes</h1></center>
-    </div-->
-    
+    </div>
+    <br>
+    <br>
+    <h3> Search new club </h3>
+    <br>
     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
     <hr>
     <br>
