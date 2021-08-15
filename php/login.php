@@ -56,11 +56,7 @@ $username_err = $password_err = "";
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 if($_SESSION['captcha-verified']!=true) {
-    if ($_SERVER['HTTP_HOST'] === "localhost") {
-        $_SESSION['loggedin'] = true;        
-        header('location: https://'.$_SERVER["HTTP_HOST"].'/main');
-        exit();
-    }
+
     //variables pass through here
 
     // Check if username is empty
