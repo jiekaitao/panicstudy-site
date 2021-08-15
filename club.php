@@ -43,7 +43,6 @@ if (isset($_GET['club']) || isset($clubname)) {
   mysqli_stmt_store_result($stmt);
   mysqli_stmt_bind_result($stmt, $club_name, $created_at, $school_state, $logo);
   mysqli_stmt_fetch($stmt);
-
   mysqli_stmt_close($stmt);
 
 
@@ -144,23 +143,23 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     </div>
     <br>
     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-    <hr>
-    <br>
-    <br>
-    <br>
-    <center>
-    <br>
-    <br>
-    <input type="text" placeholder="Search Study Clubs" style='width: 50%' class="form-control" name="club_domain" value="<?php echo htmlspecialchars($club_domain); ?>" required>
-    <br>
-    <br>
-    <hr>
-
-    <?php 
-    //g-recaptcha-front includes a button
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); 
-    ?>
-
+      <hr>
+      <br>
+      <br>
+      <br>
+      <center>
+      <br>
+      <br>
+      <input type="text" placeholder="Search Study Clubs" style='width: 50%' class="form-control" name="club_domain" value="<?php echo htmlspecialchars($club_domain); ?>" required>
+      <br>
+      <br>
+      <?php 
+      //g-recaptcha-front includes a button
+      require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); 
+      ?>
+      <br>
+      <br>
+      <hr>
     </form>
 
 
@@ -173,9 +172,9 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <img src="images/job_logo_5.jpg" alt="Image">
               </div>
               <div>
-                <h2>Product Designer</h2>
+                <h2><?php echo htmlspecialchars($club_name); ?></h2>
                 <div>
-                  <span class="ml-0 mr-2 mb-2"><span class="icon-briefcase mr-2"></span>Puma</span>
+                  <span class="ml-0 mr-2 mb-2"><span class="icon-briefcase mr-2"></span>School Club</span>
                   <span class="m-2"><span class="icon-room mr-2"></span>New York City</span>
                   <span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-primary">Full Time</span></span>
                 </div>
