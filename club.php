@@ -53,11 +53,12 @@ if (isset($_GET['club']) || isset($clubname)) {
   $date->setTimestamp($created_at);
   //echo $date->format('Y') . "\n";
 
-  $sql = "SELECT club_name FROM clubs WHERE club_name = $clubname";
+  $sql = "SELECT club_name FROM clubs WHERE club_name = ?";
   $stmt = mysqli_prepare($link, $sql);
 
   if ($stmt == true) {
     mysqli_stmt_bind_param($stmt, 's', $param_club);
+    $param_club = $clubname;
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result();
 
