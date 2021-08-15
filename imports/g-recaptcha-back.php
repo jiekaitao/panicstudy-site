@@ -17,10 +17,16 @@ if(isset($_POST['g-recaptcha-response']) && !empty($_POST['g-recaptcha-response'
 
     } else {
         //asian failure
+        $_SESSION['captcha_err'] = "1";
+        header('Location: '.$_SERVER["HTTP_REFERER"].'');
+        exit();
         die("Bot verification failed, please try again. (Error 1)");
     }
 } else {
     //no request (box check) 
+    $_SESSION['captcha_err'] = "2";
+    header('Location: '.$_SERVER["HTTP_REFERER"].'');
+    exit();
     die("Bot verification failed, please try again. (Error 2)");
 }
 ?>

@@ -1,50 +1,5 @@
-<?php
-session_start();
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-$_SESSION["page"] = "Clubs";
-
-if (isset($_GET['club'])) {
-  $clubname = htmlspecialchars($_GET['club']);
-  $sql = "SELECT club_name FROM clubs WHERE club_name = $clubname";
-  $stmt = mysqli_prepare($link, $sql);
-
-  if ($stmt !== false) {
-    mysqli_stmt_bind_param($stmt, 's', $param_club);
-    mysqli_stmt_execute($stmt);
-
-    $result = mysqli_stmt_get_result();
-    if ($result !== false) {
-
-    } else {
-      die("Invalid club");
-    }
-  } 
-} else {
-  $sql = "SELECT club_name FROM clubs WHERE domain = ?";
-  $stmt = mysqli_prepare($link, $sql);
-    
-    
-  mysqli_stmt_bind_param($stmt, "s", $param_domain);
-  if (!isset($param_domain)) {
-    die("You are not in a club! Please specify a club to view by typing " . $_SERVER["HTTP_HOST"]."/club?club=CLUBNAMEHERE"); 
-
-  }
-  $param_domain = $_SESSION['domain'];
-  if (mysqli_stmt_execute($stmt)) {
-    mysqli_stmt_bind_result($stmt, $club_name);
-    $clubname = htmlspecialchars($club_name);
-  }
-  mysqli_stmt_close($stmt);
-
-
-}
-
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-
-?>
-
 <!DOCTYPE html>
-<link rel="stylesheet" href="css/club.css"/>
+<link rel="stylesheet" href="<?php echo $_SERVER['DOCUMENT_ROOT'] ?>/css/club.css"/>
 
 
 <!-- HOME -->
@@ -62,10 +17,42 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     </div>
   </div>
 </section>
+
+
+
+
+
+
 <div class="main-frame">
   <br>
   <center><h1 class="classes-text">Classes</h1></center>
 </div>
+
+
+
+<form method="post" action="./php/check-hours.php">
+<br>
+<br>
+<br>
+<br>
+<center>
+<?php if(isset($_SESSION['hours_temp_var'])) { ?>
+  
+  <h3>User <?php echo htmlspecialchars($_SESSION['username_temp_var_external']);?> has <?php echo htmlspecialchars($_SESSION['hours_temp_var']);?> hours. </h3>
+
+<?php
+}
+?>
+<br>
+<br>
+<h1> Please enter the respective username: </h1>
+<input type="text" style='width: 50%' class="form-control" name="username" value="<?php echo htmlspecialchars($username); ?>" required>
+<br>
+<br>
+<br>
+
+
+<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); ?>
 
 <?php
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
