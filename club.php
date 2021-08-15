@@ -82,14 +82,20 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="col-md-7">
       <?php if($clubname != "null") { ?>
         <h1 class="text-white font-weight-bold">Club Homepage | <?php echo htmlspecialchars($clubname); ?></h1>
-        <?php } else { ?>
-        <h1 class="text-white font-weight-bold">Club Search</h1>
-        <?php } ?>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
-          <span class="text-white"><a href="#">Portal</a></span><span class="mx-2 slash">/</span>
+          <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span><span class="mx-2 slash">/</span>
           <span class="text-white"><strong>Club Homepage</strong></span>
         </div>
+        <?php } else { ?>
+        <h1 class="text-white font-weight-bold">Club Search</h1>
+        <div class="custom-breadcrumbs">
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
+          <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span><span class="mx-2 slash">/</span>
+          <span class="text-white"><strong>Clubs Search</strong></span>
+        </div>
+        <?php } ?>
+
       </div>
     </div>
   </div>
