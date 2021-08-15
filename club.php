@@ -61,7 +61,6 @@ if (isset($_GET['club']) || isset($clubname)) {
 
   } else {
     $_SESSION['clubQuery'] = "not found";
-    header("Location: ".$_SERVER['HTTP_REFERER']);
     exit();
   }
 
