@@ -99,7 +99,6 @@ if($_SESSION['captcha-verified']!=true) {
             //continue
             $_SESSION['captcha_req'] = false;
             $_SESSION['captcha-req-type'] = "login";
-            die("ff");
 
 
         } else {
@@ -110,6 +109,7 @@ if($_SESSION['captcha-verified']!=true) {
             
             header('location: https://'.$_SERVER["HTTP_HOST"].'/captcha');
             exit();
+            die("ff");
         }
 
     } else {
