@@ -144,9 +144,6 @@ if($_SESSION['captcha-verified']!=true) {
     //credentials made it through; re-establish need for captcha next login
     $_SESSION['captcha-verified']=false;
 
-    die("ff3ff");
-
-
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
     } else {
