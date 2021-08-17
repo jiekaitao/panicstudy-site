@@ -76,7 +76,7 @@ if($_SESSION['captcha-verified']!=true) {
         exit();
     }
 
-
+    die("test");
     if(isset($_POST['g-recaptcha-response'])) {
 
         // Build POST request:
