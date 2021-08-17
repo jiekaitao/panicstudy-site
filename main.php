@@ -327,6 +327,16 @@ window.onload = function() {
           ?>
 
 
+          <br>
+          <br>
+          <br>
+          <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php"); ?>
+          <br>
+          <br>
+          <br>
+
+
+
 
           <!--li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.html"></a>

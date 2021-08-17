@@ -1,4 +1,6 @@
-<?php if ($_SESSIOIN['ads-choice'] != "false") { ?>
+<?php 
+//Set to when NOT FALSE in order to compensate for users not logged in (they have "null")
+if ($_SESSIOIN['ads-choice'] != "false") { ?>
 <center>
 <p id="sadface" style="font-size: 15px; color: brown;"></p>
 <p id="happyface" style="font-size: 10px; color: gray;"></p>
@@ -33,7 +35,7 @@ $(document).ready(function(){
         document.getElementById("happyface").innerHTML = "Thanks for being an ad supporter!";
         $.ajax({  
     type: 'POST',  
-    url: 'rankup.php', 
+    url: '<?php echo 'https://'.$_SERVER["HTTP_HOST"].'' ?>/php/rankup-ads.php',
     data: { adblock: 'false' },
     success: function(data) {
 
@@ -44,7 +46,7 @@ $(document).ready(function(){
         document.getElementById("sadface").innerHTML = "Hi user! This website costs exactly $8.51 USD per month to run. (Additional revenue will go to charity.) <br>Running ads helps cover the cost of keeping this online. Please consider <br>disabling AdBlocker on this website. Thank you :)<br><br><br>";
         $.ajax({  
     type: 'POST',  
-    url: 'rankdown.php', 
+    url: '<?php echo 'https://'.$_SERVER["HTTP_HOST"].'' ?>/php/rankdown-ads.php',
     data: { adblock: 'true' },
     success: function(data) {
 
