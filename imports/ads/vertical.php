@@ -1,4 +1,4 @@
-<?php if ($_SESSIOIN['ads-choice'] != "false") { ?>
+<?php if ($_SESSION['ads-choice'] != "false") { ?>
 <center>
 <p id="sadface" style="font-size: 15px; color: brown;"></p>
 <p id="happyface" style="font-size: 10px; color: gray;"></p>

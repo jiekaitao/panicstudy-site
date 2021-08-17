@@ -1,6 +1,6 @@
 <?php 
 //Set to when NOT FALSE in order to compensate for users not logged in (they have "null")
-if ($_SESSIOIN['ads-choice'] != "false") { ?>
+if ($_SESSION['ads-choice'] != "false") { ?>
 <center>
 <p id="sadface" style="font-size: 15px; color: brown;"></p>
 <p id="happyface" style="font-size: 10px; color: gray;"></p>
