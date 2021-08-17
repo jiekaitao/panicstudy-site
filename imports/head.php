@@ -20,7 +20,6 @@ setNull('lastname');
 setNull('clubs');
 setNull('php_err');
 setNull('club_err');
-setNull('captcha_err');
 setNull('foundemail');
 setNull('pwdhash-expired');
 setNull('foundemail');
@@ -32,6 +31,8 @@ setNull('toast_sign_up');
 setNull('verified');
 setNull('captcha_err');
 setNull('clubQuery');
+setNull('ads-choice');
+setNull('id');
 ?>
 
 
