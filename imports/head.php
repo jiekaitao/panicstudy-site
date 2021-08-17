@@ -20,7 +20,6 @@ setNull('lastname');
 setNull('clubs');
 setNull('php_err');
 setNull('club_err');
-setNull('captcha_err');
 setNull('foundemail');
 setNull('pwdhash-expired');
 setNull('foundemail');
@@ -30,7 +29,11 @@ setNull('status');
 setNull('toast_login');
 setNull('toast_sign_up');
 setNull('verified');
-setNull($_SESSION['loggedin'])
+setNull('captcha_err');
+setNull('clubQuery');
+setNull('ads-choice');
+setNull('id');
+
 ?>
 
 
@@ -809,7 +812,8 @@ strong{font-weight:bold;}
 
 
 
-
+/*
+Modal is not in use at the moment
 
 
 
@@ -999,6 +1003,7 @@ strong{font-weight:bold;}
 	}
 }
 
+*/
 
 </style>
     

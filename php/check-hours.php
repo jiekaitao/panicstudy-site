@@ -2,7 +2,7 @@
 
 if($_SERVER["REQUEST_METHOD"] == "POST") {
 
-//Google recaptcha v2 (box) import
+//Google recaptcha v2 (box) import backend
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");
 
 // Include config file
