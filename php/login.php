@@ -54,9 +54,9 @@ $username_err = $password_err = "";
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
-if($_SESSION['captcha-verified']!=true) {
-
     die("test");
+
+if($_SESSION['captcha-verified']!=true) {
 
     //variables pass through here
 
