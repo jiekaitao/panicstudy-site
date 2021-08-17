@@ -51,12 +51,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 $username = $password = "";
 $username_err = $password_err = "";
 
-die("test");
-
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 if($_SESSION['captcha-verified']!=true) {
+
+    die("test");
 
     //variables pass through here
 
