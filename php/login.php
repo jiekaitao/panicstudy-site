@@ -76,6 +76,7 @@ if($_SESSION['captcha-verified']!=true) {
         exit();
     }
 
+    die("1");
     if(isset($_POST['g-recaptcha-response'])) {
         die("f");
 
@@ -116,7 +117,6 @@ if($_SESSION['captcha-verified']!=true) {
 
         echo "verficiation failed, not the user's fault; the actual verification service failed.";
         $_SESSION['captcha_err']="true";
-
         header('location: https://'.$_SERVER["HTTP_HOST"].'');
         exit();
 
