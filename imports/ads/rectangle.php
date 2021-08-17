@@ -23,10 +23,6 @@ data-full-width-responsive="true"></ins>
 
 <p id="sadface" style="font-size: 15px; color: brown;"></p>
 <p id="happyface" style="font-size: 10px; color: gray;"></p>
-<script
-			  src="https://code.jquery.com/jquery-3.4.1.js"
-			  integrity="sha256-WpOohJOqMqqyKL9FccASB9O0KwACQJpFTUBLTYOVvVU="
-			  crossorigin="anonymous"></script>
 <script>
 $(document).ready(function(){
     if($("#wrapfabtest").height() > 0) {
