@@ -56,7 +56,6 @@ $username_err = $password_err = "";
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 if($_SESSION['captcha-verified']!=true) {
-
     //variables pass through here
 
     // Check if username is empty
@@ -101,13 +100,10 @@ if($_SESSION['captcha-verified']!=true) {
             $_SESSION['captcha_req'] = false;
             $_SESSION['captcha-req-type'] = "login";
 
-
         } else {
-
             // Not verified - send user to v2 recaptcha (the one with the box) to be sure that the user is not a bot
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";
-            
             header('location: https://'.$_SERVER["HTTP_HOST"].'/captcha');
             exit();
         }
@@ -116,12 +112,12 @@ if($_SESSION['captcha-verified']!=true) {
 
         echo "verficiation failed, not the user's fault; the actual verification service failed.";
         $_SESSION['captcha_err']="true";
-
         header('location: https://'.$_SERVER["HTTP_HOST"].'');
         exit();
 
     }
 }
+
     $return_url = trim($_SESSION['return-url']);
 
     // Check if username is empty
@@ -142,7 +138,6 @@ if($_SESSION['captcha-verified']!=true) {
         //pass
     }
     
-
 
     // Validate credentials
     if(empty($username_err) && empty($password_err)){

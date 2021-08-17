@@ -32,6 +32,8 @@ setNull('toast_sign_up');
 setNull('verified');
 setNull('captcha_err');
 setNull('clubQuery');
+setNull('ads-choice');
+setNull('id');
 ?>
 
 
