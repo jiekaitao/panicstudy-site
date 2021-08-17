@@ -51,10 +51,10 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 $username = $password = "";
 $username_err = $password_err = "";
 
+
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
-//Loopback prevention. If the v2 captcha is not verified, then go through the g-recaptcha-response for v3
 if($_SESSION['captcha-verified']!=true) {
 
     //variables pass through here
@@ -76,8 +76,8 @@ if($_SESSION['captcha-verified']!=true) {
         exit();
     }
 
+
     if(isset($_POST['g-recaptcha-response'])) {
-        die("f");
 
         // Build POST request:
         $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
@@ -151,12 +151,6 @@ if($_SESSION['captcha-verified']!=true) {
 
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
-    } else {
-
-        $_SESSION['psswd_err'] = "missing";
-        header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
-        exit();
-        
     }
 
 }
@@ -164,4 +158,3 @@ if($_SESSION['captcha-verified']!=true) {
 
 ?>
  
-
