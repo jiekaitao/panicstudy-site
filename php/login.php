@@ -77,6 +77,7 @@ if($_SESSION['captcha-verified']!=true) {
 
 
     if(isset($_POST['g-recaptcha-response'])) {
+        die("ff");
 
         // Build POST request:
         $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
