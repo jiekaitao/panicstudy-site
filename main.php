@@ -495,7 +495,7 @@ window.onload = function() {
           <br>
           <br>
           <br>
-          <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php"); ?>
+          <?php // require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php"); ?>
           <br>
           <br>
           <br>
