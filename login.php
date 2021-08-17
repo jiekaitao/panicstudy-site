@@ -22,7 +22,6 @@ setNull('username-stored');
 setNull('password-stored');
 setNull('location');
 
-
 $url = $_GET['location'];
 
 $final_url = "https://" . $_SERVER["HTTP_HOST"] . $url;
