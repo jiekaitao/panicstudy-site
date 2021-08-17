@@ -56,7 +56,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 //Loopback prevention. If the v2 captcha is not verified, then go through the g-recaptcha-response for v3
 if($_SESSION['captcha-verified']!=true) {
-
+die("f");
     //variables pass through here
 
     // Check if username is empty
