@@ -99,14 +99,13 @@ if($_SESSION['captcha-verified']!=true) {
             //continue
             $_SESSION['captcha_req'] = false;
             $_SESSION['captcha-req-type'] = "login";
-
+            die("ff3ff");
 
         } else {
-
+            die("ffeff33ff");
             // Not verified - send user to v2 recaptcha (the one with the box) to be sure that the user is not a bot
             $_SESSION['captcha_req'] = true;
             $_SESSION['captcha-req-type'] = "login";
-            die("ff3f");
             header('location: https://'.$_SERVER["HTTP_HOST"].'/captcha');
             exit();
         }
