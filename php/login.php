@@ -117,7 +117,7 @@ if($_SESSION['captcha-verified']!=true) {
 
     }
 }
-die("ff3ff");
+
     $return_url = trim($_SESSION['return-url']);
 
     // Check if username is empty
@@ -138,7 +138,7 @@ die("ff3ff");
         //pass
     }
     
-
+    die("ff3ff");
 
     // Validate credentials
     if(empty($username_err) && empty($password_err)){
