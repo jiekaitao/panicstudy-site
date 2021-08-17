@@ -54,8 +54,7 @@ $username_err = $password_err = "";
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
-    die("test");
-
+//Loopback prevention. If the v2 captcha is not verified, then go through the g-recaptcha-response for v3
 if($_SESSION['captcha-verified']!=true) {
 
     //variables pass through here
