@@ -4,6 +4,8 @@
 
 <?php if($_SESSION['toast_login']=="true") { 
 $_SESSION['toast_login']="null";
+die('login successful');
+
 ?>
 <script>
 $.toast({

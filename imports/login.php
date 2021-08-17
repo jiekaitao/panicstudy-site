@@ -187,7 +187,6 @@ $_SESSION['captcha-verified']=false;
                         $returnURL = $_SESSION['return-url'];
 
                         if(isset($_SESSION['return-url'])){
-                            die('login successful');
                             header("Location: $returnURL");
                         } else {
                             header('location: https://'.$_SERVER["HTTP_HOST"].'');
