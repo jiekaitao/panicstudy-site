@@ -327,15 +327,6 @@ window.onload = function() {
           ?>
 
 
-          <br>
-          <br>
-          <br>
-          <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php"); ?>
-          <br>
-          <br>
-          <br>
-
-
 
 
           <!--li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
@@ -499,8 +490,16 @@ window.onload = function() {
             </div>
           </div>
         </div>
-
       </div>
+
+          <br>
+          <br>
+          <br>
+          <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php"); ?>
+          <br>
+          <br>
+          <br>
+
     </section>
     <body id="next">
     <section class="py-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
