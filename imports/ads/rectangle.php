@@ -4,7 +4,7 @@
 <p id="happyface" style="font-size: 10px; color: gray;"></p>
 
 <!-- Rectangle Ad -->
-<div style="transform: scale(1); opacity: 0.6;">
+<div style="transform: scale(1); opacity: 0.6;" id="wrapfabtest">
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8825503060131060"
 crossorigin="anonymous"></script>
