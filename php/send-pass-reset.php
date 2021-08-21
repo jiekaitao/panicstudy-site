@@ -44,7 +44,6 @@ $username_err = $password_err = "";
                     // Set parameters
                     $param_email = trim($_POST["email"]);
                     $sendemail = $param_email;
-                    print_r($sendemail)
                     // Attempt to execute the prepared statement
                     if(mysqli_stmt_execute($stmt)){
                         /* store result */
@@ -54,7 +53,6 @@ $username_err = $password_err = "";
                             mysqli_stmt_bind_result($stmt, $id, $username);
 
                             $_SESSION['untemp12'] = $username;
-                            die("fff" . $_SESSION['untemp12']);
                             //email found send hash
                         $passresethash = md5(rand(0,99192));
 
