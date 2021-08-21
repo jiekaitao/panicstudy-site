@@ -51,7 +51,7 @@ $username_err = $password_err = "";
 
                         if(mysqli_stmt_num_rows($stmt) == 1){
                             mysqli_stmt_bind_result($stmt, $id, $username);
-
+                            die($username. "fffff")
                             $_SESSION['untemp12'] = $username;
                             //email found send hash
                         $passresethash = md5(rand(0,99192));
