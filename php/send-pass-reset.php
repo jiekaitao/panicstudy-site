@@ -120,7 +120,7 @@ $username_err = $password_err = "";
             // }
 // Close connection
 // mysqli_close($link);
-}
+// }
 
 
 ?>
