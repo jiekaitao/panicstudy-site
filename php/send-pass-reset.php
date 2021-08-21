@@ -44,8 +44,7 @@ $username_err = $password_err = "";
                     // Set parameters
                     $param_email = trim($_POST["email"]);
                     $sendemail = $param_email;
-                    die("fff". $sendemail)
-
+                    print_r($sendemail)
                     // Attempt to execute the prepared statement
                     if(mysqli_stmt_execute($stmt)){
                         /* store result */
