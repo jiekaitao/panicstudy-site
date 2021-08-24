@@ -32,7 +32,7 @@ $username_err = $password_err = "";
                 die('Please enter an email address. (Did $_POST fail?)');
             } else {
                 // Prepare a select statement
-                $sql = "SELECT id, username FROM users WHERE email = ?";
+                $sql = "SELECT username FROM users WHERE email = ?";
                 $stmt = mysqli_prepare($link, $sql);
                 if($stmt){
 
@@ -49,12 +49,12 @@ $username_err = $password_err = "";
                         /* store result */
                         mysqli_stmt_store_result($stmt);
                         if(mysqli_stmt_num_rows($stmt) == 1){
-                            mysqli_stmt_bind_result($stmt, $id, $username);
+                            mysqli_stmt_bind_result($stmt, $username);
                             $_SESSION['untemp12'] = $username;
 
                             //email found send hash
                         $passresethash = md5(rand(0,99192));
-                        die($id);
+                        die($_SESSION['untemp12']);
                         // Close statement.
                         mysqli_stmt_close($stmt);
 
