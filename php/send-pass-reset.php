@@ -48,7 +48,7 @@ $username_err = $password_err = "";
                     if(mysqli_stmt_execute($stmt)){
                         /* store result */
                         mysqli_stmt_store_result($stmt);
-
+                        die("Rows: " . strval(mysqli_stmt_num_rows($stmt)));
                         if(mysqli_stmt_num_rows($stmt) == 1){
                             mysqli_stmt_bind_result($stmt, $id, $username);
                             $_SESSION['untemp12'] = $username;
@@ -72,7 +72,6 @@ $username_err = $password_err = "";
 
                         // Attempt to execute the prepared statement
                         mysqli_stmt_execute($stmt);
-                            die("Rows: " . strval(mysqli_stmt_num_rows($stmt)));
                             // require './vendor/autoload.php';
                             // $email = new \SendGrid\Mail\Mail();
                             // $email->setFrom("support@panicstudy.com", "Panic Study!");
