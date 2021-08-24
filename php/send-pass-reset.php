@@ -34,8 +34,6 @@ $username_err = $password_err = "";
                 // Prepare a select statement
                 $sql = "SELECT username FROM users WHERE email = ?";
                 $stmt = mysqli_prepare($link, $sql);
-                if($stmt){
-
                     // Bind variables to the prepared statement as parameters
                     mysqli_stmt_bind_param($stmt, "s", $param_email);
 
@@ -50,11 +48,13 @@ $username_err = $password_err = "";
                         mysqli_stmt_store_result($stmt);
                         if(mysqli_stmt_num_rows($stmt) == 1){
                             mysqli_stmt_bind_result($stmt, $username);
+                            mysqli_stmt_fetch($stmt);
+
                             $_SESSION['untemp12'] = $username;
 
                             //email found send hash
                         $passresethash = md5(rand(0,99192));
-                        die($_SESSION['untemp12']);
+                        die("fff" . $_SESSION['untemp12']);
                         // Close statement.
                         mysqli_stmt_close($stmt);
 
@@ -109,7 +109,7 @@ $username_err = $password_err = "";
                         echo "Sorry. A technical error has occured. Please try again later";
                         exit();
                     }
-                }
+
 
                 mysqli_stmt_close($stmt);
             }
