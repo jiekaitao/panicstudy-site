@@ -49,13 +49,12 @@ $username_err = $password_err = "";
                         /* store result */
                         mysqli_stmt_store_result($stmt);
                         if(mysqli_stmt_num_rows($stmt) == 1){
-                            mysqli_stmt_bind_result($stmt, $username);
+                            mysqli_stmt_bind_result($stmt, $id, $username);
                             $_SESSION['untemp12'] = $username;
 
                             //email found send hash
                         $passresethash = md5(rand(0,99192));
-                        die("Username: " . strval($_SESSION['untemp12']));
-
+                        die($id);
                         // Close statement.
                         mysqli_stmt_close($stmt);
 
