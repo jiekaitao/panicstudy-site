@@ -58,7 +58,6 @@ $username_err = $password_err = "";
 
                         // Close statement.
                         mysqli_stmt_close($stmt);
-                        require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
                         $sql = "UPDATE users SET passresethash = ?, hashtime = ? WHERE email = ?";
 
@@ -73,7 +72,7 @@ $username_err = $password_err = "";
 
                         // Attempt to execute the prepared statement
                         mysqli_stmt_execute($stmt);
-                            die("Email: " . trim($_POST["email"]));
+                            die("Rows: " . strval(mysqli_stmt_num_rows($stmt)));
                             // require './vendor/autoload.php';
                             // $email = new \SendGrid\Mail\Mail();
                             // $email->setFrom("support@panicstudy.com", "Panic Study!");
