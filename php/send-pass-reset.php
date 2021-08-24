@@ -73,7 +73,7 @@ $username_err = $password_err = "";
 
                         // Attempt to execute the prepared statement
                         mysqli_stmt_execute($stmt);
-                            die("{$_SESSION['untemp12']}");
+                            die("Email: " . trim($_POST["email"]));
                             // require './vendor/autoload.php';
                             // $email = new \SendGrid\Mail\Mail();
                             // $email->setFrom("support@panicstudy.com", "Panic Study!");
