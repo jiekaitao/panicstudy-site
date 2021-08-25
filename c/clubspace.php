@@ -31,20 +31,20 @@ $param_id = $_SESSION['untempUID'];
 if (mysqli_stmt_execute($stmt)) {
     mysqli_stmt_store_result($stmt);
     die(mysqli_stmt_num_rows($stmt)) 
-    if (mysqli_stmt_num_rows($stmt) == 0) {
-        header('location: https://'.$_SERVER["HTTP_HOST"].'/');
-        exit();
-    }
-    mysqli_stmt_bind_result($stmt, $club_id);
-    mysqli_stmt_fetch($stmt);
+    // if (mysqli_stmt_num_rows($stmt) == 0) {
+    //     header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+    //     exit();
+    // }
+    // mysqli_stmt_bind_result($stmt, $club_id);
+    // mysqli_stmt_fetch($stmt);
 
-    $_SESSION['untempCID'] = $club_id;
+    // $_SESSION['untempCID'] = $club_id;
 }
 
 mysqli_stmt_close($stmt);
 
-$values = $_SESSION['untempCID'] . " | " . $_SESSION['untempUID'];
-die($values);
+// $values = $_SESSION['untempCID'] . " | " . $_SESSION['untempUID'];
+// die($values);
 
 
 ?>
