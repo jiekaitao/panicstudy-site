@@ -9,46 +9,43 @@ if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == fal
     exit();
 }
 
-function sqlChecks() {
-    $sql = "SELECT id FROM users WHERE username = ?";
-    $stmt = mysqli_prepare($link, $sql);
+$sql = "SELECT id FROM users WHERE username = ?";
+$stmt = mysqli_prepare($link, $sql);
 
-    mysqli_stmt_bind_param($stmt, "s", $param_username);
-    $param_username = $_SESSION['username'];
+mysqli_stmt_bind_param($stmt, "s", $param_username);
+$param_username = $_SESSION['username'];
 
-    if (mysqli_stmt_execute($stmt)) {
-        mysqli_stmt_bind_result($stmt, $id);
+if (mysqli_stmt_execute($stmt)) {
+    mysqli_stmt_bind_result($stmt, $id);
+    mysqli_stmt_fetch($stmt);
+    $_SESSION['untempUID'] = $id;
+}
+mysqli_stmt_close($stmt);
+
+$sql = "SELECT club_id FROM in_clubs WHERE user_id = ?";
+$stmt = mysqli_prepare($link, $sql);
+
+mysqli_stmt_bind_param($stmt, "i", $param_id);
+$param_id = $_SESSION['untempUID'];
+
+if (mysqli_stmt_execute($stmt)) {
+    mysqli_stmt_store_result($stmt);
+    if (mysqli_stmt_num_rows($stmt) == 0) {
+        header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+        exit();
+    }
+    if(mysqli_stmt_num_rows($stmt) == 1){
+        mysqli_stmt_bind_result($stmt, $club_id);
         mysqli_stmt_fetch($stmt);
-        $_SESSION['untempUID'] = $id;
+
+        $_SESSION['untempCID'] = $club_id;
     }
-    mysqli_stmt_close($stmt);
-
-    $sql = "SELECT club_id FROM in_clubs WHERE user_id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-
-    mysqli_stmt_bind_param($stmt, "i", $param_id);
-    $param_id = $_SESSION['untempUID'];
-
-    if (mysqli_stmt_execute($stmt)) {
-        mysqli_stmt_store_result($stmt);
-        if (mysqli_stmt_num_rows($stmt) == 0) {
-            header('location: https://'.$_SERVER["HTTP_HOST"].'/');
-            exit();
-        }
-        if(mysqli_stmt_num_rows($stmt) == 1){
-            mysqli_stmt_bind_result($stmt, $club_id);
-            mysqli_stmt_fetch($stmt);
-
-            $_SESSION['untempCID'] = $club_id;
-        }
-    }
-
-    mysqli_stmt_close($stmt);
-
-    $values = $_SESSION['untempCID'] . " | " . $_SESSION['untempUID'];
-    die($values);
 }
 
-sqlChecks()
+mysqli_stmt_close($stmt);
+
+$values = $_SESSION['untempCID'] . " | " . $_SESSION['untempUID'];
+die($values);
+
 
 ?>
