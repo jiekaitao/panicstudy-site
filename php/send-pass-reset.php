@@ -54,7 +54,6 @@ $username_err = $password_err = "";
 
                             //email found send hash
                         $passresethash = md5(rand(0,99192));
-                        die("fff" . $_SESSION['untemp12']);
                         // Close statement.
                         mysqli_stmt_close($stmt);
 
@@ -71,34 +70,34 @@ $username_err = $password_err = "";
 
                         // Attempt to execute the prepared statement
                         mysqli_stmt_execute($stmt);
-                            // require './vendor/autoload.php';
-                            // $email = new \SendGrid\Mail\Mail();
-                            // $email->setFrom("support@panicstudy.com", "Panic Study!");
-                            // $email->setSubject("Panic Study Password Reset for ".$_SESSION['untemp12']."");
-                            // $email->addTo($sendemail, "");
-                            // $email->addContent(
-                            //     "text/html", "
+                            require './vendor/autoload.php';
+                            $email = new \SendGrid\Mail\Mail();
+                            $email->setFrom("support@panicstudy.com", "Panic Study!");
+                            $email->setSubject("Panic Study Password Reset for ".$_SESSION['untemp12']."");
+                            $email->addTo($sendemail, "");
+                            $email->addContent(
+                                "text/html", "
 
-                            //     To reset your password, please click here: <a href='https://".$_SERVER["HTTP_HOST"]."/php/action-reset-pass?h=".$passresethash."'>https://panicstudy.com/php/action-reset-pass?h=".$passresethash."</a>
+                                To reset your password, please click here: <a href='https://".$_SERVER["HTTP_HOST"]."/php/action-reset-pass?h=".$passresethash."'>https://panicstudy.com/php/action-reset-pass?h=".$passresethash."</a>
 
-                            //     "
-                            //     );
+                                "
+                                );
 
-                            // $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
-                            // try {
-                            //     $response = $sendgrid->send($email);
-                            //     print $response->statusCode() . "\n";
-                            //     print_r($response->headers());
-                            //     print $response->body() . "\n";
-                            // } catch (Exception $e) {
-                            //     echo 'Caught exception: ',  $e->getMessage(), "\n";
-                            // }
+                            $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+                            try {
+                                $response = $sendgrid->send($email);
+                                print $response->statusCode() . "\n";
+                                print_r($response->headers());
+                                print $response->body() . "\n";
+                            } catch (Exception $e) {
+                                echo 'Caught exception: ',  $e->getMessage(), "\n";
+                            }
 
 
 
-                            // $_SESSION['foundemail'] = "true";
-                            // header('location: https://'.$_SERVER["HTTP_HOST"].'/index');
-                            // exit();
+                            $_SESSION['foundemail'] = "true";
+                            header('location: https://'.$_SERVER["HTTP_HOST"].'/index');
+                            exit();
 
                         } else{
                             $_SESSION['foundemail'] = "false";
