@@ -5,7 +5,7 @@ $_SESSION['page'] = "clubspace";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
-die($_SESSION['loggedin'])
+die($_SESSION['loggedin']);
 
 // if(isset($_SESSION['username']) == false){
 //     header('location: https://'.$_SERVER["HTTP_HOST"].'');
