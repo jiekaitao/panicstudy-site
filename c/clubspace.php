@@ -39,9 +39,9 @@ if (mysqli_stmt_execute($stmt)) {
     // mysqli_stmt_fetch($stmt);
 
     // $_SESSION['untempCID'] = $club_id;
-}
+// }
 
-mysqli_stmt_close($stmt);
+// mysqli_stmt_close($stmt);
 
 // $values = $_SESSION['untempCID'] . " | " . $_SESSION['untempUID'];
 // die($values);
