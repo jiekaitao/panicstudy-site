@@ -18,7 +18,7 @@ $param_username = $_SESSION['username'];
 if (mysqli_stmt_execute($stmt)) {
     mysqli_stmt_bind_result($stmt, $id);
     mysqli_stmt_fetch($stmt);
-    die("Id: " . strval($id));
+    die("Id: " . $_SESSION['username']);
 
 }
 
