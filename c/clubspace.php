@@ -30,11 +30,10 @@ $param_id = $_SESSION['untempUID'];
 
 if (mysqli_stmt_execute($stmt)) {
     mysqli_stmt_store_result($stmt);
-    if (mysqli_stmt_num_rows($stmt) == 0) {
+    if (mysqli_stmt_num_rows($stmt) != 1) {
         header('location: https://'.$_SERVER["HTTP_HOST"].'/');
         exit();
-    }
-    if(mysqli_stmt_num_rows($stmt) == 1){
+    } else {
         mysqli_stmt_bind_result($stmt, $club_id);
         mysqli_stmt_fetch($stmt);
 
