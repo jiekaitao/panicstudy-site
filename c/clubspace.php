@@ -4,8 +4,9 @@ $_SESSION['page'] = "clubspace";
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
-if (isset($_SESSION['loggedin']) == false) {
-    die("You are not logged in");
+if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == false) {
+    header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+    exit();
 }
 $sql = "SELECT id FROM users WHERE username = ?";
 $stmt = mysqli_prepare($link, $sql);
@@ -16,7 +17,7 @@ $param_username = $_SESSION['username'];
 if (mysqli_stmt_execute($stmt)) {
     mysqli_stmt_bind_result($stmt, $id);
     mysqli_stmt_fetch($stmt);
-    die("Id: " . $_SESSION['username']);
+    die("Username: " . $_SESSION['username']);
 }
 
 ?>
