@@ -42,6 +42,7 @@ if (mysqli_stmt_execute($stmt)) {
 }
 
 mysqli_stmt_close($stmt);
+sleep(1);
 die($_SESSION['rows']);
 
 ?>
