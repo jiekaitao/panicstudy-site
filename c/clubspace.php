@@ -44,5 +44,28 @@ if (mysqli_stmt_execute($stmt)) {
 
 mysqli_stmt_close($stmt);
 
+$sql = "SELECT club_name, school-state,  club_school FROM clubs WHERE club_id = ?";
+$stmt = mysqli_prepare($link, $sql);
+
+mysqli_stmt_bind_param($stmt, "i", $param_club_id);
+$param_club_id = $_SESSION['untempCID'];
+
+if (mysqli_stmt_execute($stmt)) {
+    mysqli_stmt_store_result($stmt);
+    if (mysqli_stmt_num_rows($stmt) == 0) {
+        header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+        exit();        
+    } else {
+        mysqli_stmt_bind_result($stmt, $state, $school, $club_name);
+        mysqli_stmt_fetch($stmt);
+    
+        $_SESSION['state'] = $state;
+        $_SESSION['school'] = $school;
+        $_SESSION['club'] = $club_name;
+    }
+}
+
+mysqli_stmt_close($stmt);
+die($_SESSION['state'] . $_SESSION['school'] . $_SESSION['club'])
 
 ?>
