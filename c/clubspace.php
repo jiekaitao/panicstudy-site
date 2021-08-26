@@ -25,7 +25,7 @@ if (mysqli_stmt_execute($stmt)) {
 }
 mysqli_stmt_close($stmt);
 
-die("State: " . $_SESSION['state'] . " Rank: " . $_SESSION['rank'] . " State: " . $_SESSION['state']);
+die("Club: " . $_SESSION['club'] . " Rank: " . $_SESSION['rank'] . " State: " . $_SESSION['state']);
 
 ?>
 
