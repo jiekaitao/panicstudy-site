@@ -38,10 +38,10 @@ if (mysqli_stmt_execute($stmt)) {
     mysqli_stmt_fetch($stmt);
 
     $_SESSION['untempCID'] = $club_id;
-    die(strval(mysqli_stmt_num_rows($stmt)))
+    die(strval(mysqli_stmt_num_rows($stmt)));
 }
 
 mysqli_stmt_close($stmt);
-sleep(1);
+
 
 ?>
