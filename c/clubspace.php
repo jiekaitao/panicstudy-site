@@ -44,7 +44,7 @@ if (mysqli_stmt_execute($stmt)) {
 
 mysqli_stmt_close($stmt);
 
-$sql = "SELECT club_name, school-state, club_school FROM clubs WHERE club_id = ?";
+$sql = "SELECT club_name, school_state, club_school FROM clubs WHERE club_id = ?";
 $stmt = mysqli_prepare($link, $sql);
 
 mysqli_stmt_bind_param($stmt, "i", $param_club_id);
@@ -62,7 +62,8 @@ if (mysqli_stmt_execute($stmt)) {
         $_SESSION['state'] = $state;
         $_SESSION['school'] = $school;
         $_SESSION['club'] = $club_name;
-        die("fff " . $_SESSION['state'] . $_SESSION['school'] . $_SESSION['club']);
+        die("fff " . $_SESSION['state'] . $_SESSION['school'] . $_SESSION['club'])
+
     }
 }
 
