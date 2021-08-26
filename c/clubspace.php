@@ -62,8 +62,7 @@ if (mysqli_stmt_execute($stmt)) {
         $_SESSION['state'] = $state;
         $_SESSION['school'] = $school;
         $_SESSION['club'] = $club_name;
-        die("fff " . $_SESSION['state'] . $_SESSION['school'] . $_SESSION['club'])
-
+        die("fff " . $_SESSION['state'] . $_SESSION['school'] . $_SESSION['club']);
     }
 }
 
