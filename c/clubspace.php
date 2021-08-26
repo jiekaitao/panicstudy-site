@@ -19,7 +19,7 @@ if (mysqli_stmt_execute($stmt)) {
     mysqli_stmt_bind_result($stmt, $club, $rank, $state);
     mysqli_stmt_fetch($stmt);
 
-    die($club . " " . $rank . " " . $state)
+    die($club . " " . $rank . " " . $state);
 }
 mysqli_stmt_close($stmt);
 
