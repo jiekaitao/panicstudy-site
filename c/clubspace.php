@@ -19,13 +19,10 @@ if (mysqli_stmt_execute($stmt)) {
     mysqli_stmt_bind_result($stmt, $club, $rank, $state);
     mysqli_stmt_fetch($stmt);
 
-    $_SESSION['club'] = $club;
-    $_SESSION['rank'] = $rank;
-    $_SESSION['state'] = $state;
 }
 mysqli_stmt_close($stmt);
 
-die("Club: " . $_SESSION['club'] . " Rank: " . $_SESSION['rank'] . " State: " . $_SESSION['state']);
+die("Club: " . $club . " Rank: " . $rank . " State: " . $state);
 
 ?>
 
