@@ -187,6 +187,25 @@ $_SESSION['captcha-verified']=false;
                         $returnURL = $_SESSION['return-url'];
 
                         if(isset($_SESSION['return-url'])){
+
+                                #Statement 2 gets the club id
+    $sql = "SELECT club_id FROM clubs WHERE domain = ?";
+    $stmt = mysqli_prepare($link, $sql);
+
+    mysqli_stmt_bind_param($stmt, "s", $param_domain);
+    $param_domain = $_SESSION['domain'];
+
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $club_id);
+    mysqli_stmt_fetch($stmt);
+
+    // Store data in session variables
+    die("fff" . $clud_id);
+
+    // Close statement
+    mysqli_stmt_close($stmt);
+
                             header("Location: $returnURL");
                         } else {
                             header('location: https://'.$_SERVER["HTTP_HOST"].'');

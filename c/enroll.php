@@ -48,8 +48,6 @@ mysqli_stmt_close($stmt);
     mysqli_stmt_bind_param($stmt, "s", $param_domain);
     $param_domain = $_SESSION['domain'];
 
-    die($param_domain);
-
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     mysqli_stmt_bind_result($stmt, $club_id);
