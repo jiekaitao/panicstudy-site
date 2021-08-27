@@ -17,6 +17,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     $timee = new Datetime("now");
     $timestamp = $timee->format('U');
 
+    /*
     #statement 1 gets the user_id
     $sql = "SELECT id FROM users WHERE email = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -36,11 +37,9 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     mysqli_stmt_free_result($stmt);
 // Close statement
 mysqli_stmt_close($stmt);
+*/
 
-
-die("fff" . $user_id_temp);
-
-
+//Ignoring statement one, we are using $_SESSION['id']
 
     #Statement 2 gets the club id
     $sql = "SELECT club_id FROM clubs WHERE domain = ?";
@@ -88,7 +87,7 @@ die("fff" . $user_id_temp);
         mysqli_stmt_bind_param($stmt, "iii", $param_userID, $param_assoc_time, $param_club_id);
         
         // Set parameters
-        $param_userID = $user_id_temp;
+        $param_userID = $_SESSION['id'];
         $param_assoc_time = $timestamp;
         $param_club_id = $club_id;
         
