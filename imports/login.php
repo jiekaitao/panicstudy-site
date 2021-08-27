@@ -197,8 +197,8 @@ $_SESSION['captcha-verified']=false;
 
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    mysqli_stmt_bind_result($stmt, $club_id);
-    if(mysqli_stmt_fetch($stmt)==true) {
+    if(mysqli_stmt_bind_result($stmt, $club_id)) {
+        mysqli_stmt_fetch($stmt);
 
     // Store data in session variables
     die("fff" . $clud_id);
