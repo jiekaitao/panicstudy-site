@@ -18,7 +18,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     $timestamp = $timee->format('U');
 
     #statement 1 gets the user_id
-    $sql = "SELECT user_id FROM clubs WHERE email = ?";
+    $sql = "SELECT user_id FROM users WHERE email = ?";
     $stmt = mysqli_prepare($link, $sql);
 
     mysqli_stmt_bind_param($stmt, "s", $param_email);
