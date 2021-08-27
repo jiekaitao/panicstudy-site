@@ -3,7 +3,7 @@
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 //sendgrind (emails)
-require './vendor/autoload.php';
+require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
@@ -29,6 +29,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 
         // Store data in session variables
         $user_id_temp = $user_id_bound;
+        die($user_id_temp);
 
     }
 
