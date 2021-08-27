@@ -220,7 +220,7 @@ mysqli_stmt_close($stmt);
         <a class="cardf" href="#">
           <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.95;"></div>
           <div class="cardf__content">
-            <p class="cardf__category">General Academics</p>
+            <p class="cardf__category"><?php echo $_SESSION['school']. ", " . $_SESSION['state'];?></p>
             <h3 class="cardf__heading">Forums</h3>
           </div>
         </a>
