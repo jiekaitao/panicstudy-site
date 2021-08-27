@@ -35,8 +35,6 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 
     }
 
-    // close the result.
-    mysqli_free_result($result);
 // Close statement
 mysqli_stmt_close($stmt);
 
@@ -58,12 +56,13 @@ mysqli_stmt_close($stmt);
     // Store data in session variables
     $club_id = $club_id_temp;
 
-    // close the result.
-    mysqli_free_result($result);
+
     // Close statement
     mysqli_stmt_close($stmt);
 
     }
+
+    die($clud_id);
         
 
 
@@ -96,7 +95,6 @@ mysqli_stmt_close($stmt);
         // Attempt to execute the prepared statement
         if (!mysqli_stmt_execute($stmt)) {
 
-            die('failed here');
             $_SESSION['php_err'] = "general(2)";
             $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
             header('location: https://'.$_SERVER["HTTP_HOST"].'');
