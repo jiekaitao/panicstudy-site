@@ -11,7 +11,8 @@ require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
     exit;
-  }
+}
+
     $emailv = $_SESSION['email'];
     $timee = new Datetime("now");
     $timestamp = $timee->format('U');
@@ -74,15 +75,10 @@ mysqli_stmt_close($stmt);
 
     $stmt = mysqli_prepare($link, $sql);
 
+    //debug line
     if($stmt == false) {
         die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
     }
-
-
-
-
-
-
 
 
     if ($stmt == true) {
