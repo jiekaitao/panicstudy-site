@@ -198,10 +198,14 @@ $_SESSION['captcha-verified']=false;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     mysqli_stmt_bind_result($stmt, $club_id);
-    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_fetch($stmt)==true) {
 
     // Store data in session variables
     die("fff" . $clud_id);
+
+    } else {
+        die("You are a failure, jack");
+    }
 
     // Close statement
     mysqli_stmt_close($stmt);
