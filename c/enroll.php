@@ -42,7 +42,7 @@ mysqli_stmt_close($stmt);
 //Ignoring (the working) statement one, we are using $_SESSION['id']
 
     #Statement 2 gets the club id
-    $sql = "SELECT club_name FROM clubs WHERE domain = ?";
+    $sql = "SELECT id FROM users WHERE domain = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param_domain);
     $param_domain = $_SESSION['domain'];
