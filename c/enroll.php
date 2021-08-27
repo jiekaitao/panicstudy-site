@@ -33,12 +33,14 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
         $user_id_temp = $user_id_bound;
 
     }
-
+    mysqli_stmt_free_result($stmt);
 // Close statement
 mysqli_stmt_close($stmt);
 
 
-die("fff34f" . $_SESSION['domain']);
+die($user_id_temp);
+
+
 
     #Statement 2 gets the club id
     $sql = "SELECT club_id FROM clubs WHERE domain = ?";
