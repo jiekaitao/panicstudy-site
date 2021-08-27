@@ -38,7 +38,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 mysqli_stmt_close($stmt);
 
 
-die($user_id_temp);
+die("fff" . $user_id_temp);
 
 
 
