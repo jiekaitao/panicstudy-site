@@ -50,18 +50,16 @@ mysqli_stmt_close($stmt);
 
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    mysqli_stmt_bind_result($stmt, $club_id_temp);
+    mysqli_stmt_bind_result($stmt, $club_id);
     mysqli_stmt_fetch($stmt);
 
     // Store data in session variables
-    $club_id = $club_id_temp;
-
+    die("fff" . $clud_id);
 
     // Close statement
     mysqli_stmt_close($stmt);
 
 
-    die("fff" . $clud_id);
         
 
 
