@@ -62,7 +62,7 @@ mysqli_stmt_close($stmt);
 
     }
 
-    die($clud_id);
+    die("fff" + $clud_id);
         
 
 
