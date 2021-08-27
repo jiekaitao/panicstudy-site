@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
@@ -7,11 +9,9 @@ require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-    die("logged in");
-    header('location: https://'.$_SERVER["HTTP_HOST"].'');
+    header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
     exit;
-}
-
+  }
     $emailv = $_SESSION['email'];
     $timee = new Datetime("now");
     $timestamp = $timee->format('U');
