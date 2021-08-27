@@ -38,7 +38,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 mysqli_stmt_close($stmt);
 
 
-
+die("fff34f" . $_SESSION['domain']);
 
     #Statement 2 gets the club id
     $sql = "SELECT club_id FROM clubs WHERE domain = ?";
