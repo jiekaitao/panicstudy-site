@@ -42,7 +42,7 @@ mysqli_stmt_close($stmt);
 //Ignoring (the working) statement one, we are using $_SESSION['id']
 
     #Statement 2 gets the club id
-    $sql = "SELECT club_id FROM clubs WHERE domain = ?";
+    $sql = "SELECT club_name FROM clubs WHERE domain = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param_domain);
     $param_domain = $_SESSION['domain'];
@@ -50,8 +50,12 @@ mysqli_stmt_close($stmt);
     mysqli_stmt_store_result($stmt);
     mysqli_stmt_bind_result($stmt, $club_id_temp);
     mysqli_stmt_fetch($stmt);
-    die($club_id_temp);
+    die("fff" . $club_id_temp);
     mysqli_stmt_close($stmt);
+
+
+
+
     // Statement 3 will be the insertion
     // Prepare an insert statement
     $sql = "INSERT INTO in_clubs (user_id, assoc_time, club_id) VALUES (?, ?, ?)";
