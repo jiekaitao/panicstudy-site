@@ -18,7 +18,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     $timestamp = $timee->format('U');
 
     #statement 1 gets the user_id
-    $sql = "SELECT user_id FROM users WHERE email = ?";
+    $sql = "SELECT id FROM users WHERE email = ?";
     $stmt = mysqli_prepare($link, $sql);
 
     mysqli_stmt_bind_param($stmt, "s", $param_email);
@@ -31,7 +31,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 
         // Store data in session variables
         $user_id_temp = $user_id_bound;
-        die($user_id_temp);
+        die("F" . $user_id_temp);
 
     }
 
@@ -62,7 +62,7 @@ mysqli_stmt_close($stmt);
 
     }
 
-    die("fff" + $clud_id);
+    die("fff" . $clud_id);
         
 
 
