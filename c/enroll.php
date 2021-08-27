@@ -50,7 +50,7 @@ mysqli_stmt_close($stmt);
     mysqli_stmt_store_result($stmt);
     mysqli_stmt_bind_result($stmt, $club_id_temp);
     mysqli_stmt_fetch($stmt);
-
+    die($club_id_temp);
     mysqli_stmt_close($stmt);
     // Statement 3 will be the insertion
     // Prepare an insert statement
