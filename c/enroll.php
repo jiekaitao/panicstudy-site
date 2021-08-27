@@ -39,7 +39,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 mysqli_stmt_close($stmt);
 */
 
-//Ignoring statement one, we are using $_SESSION['id']
+//Ignoring (the working) statement one, we are using $_SESSION['id']
 
     #Statement 2 gets the club id
     $sql = "SELECT club_id FROM clubs WHERE domain = ?";
@@ -47,6 +47,8 @@ mysqli_stmt_close($stmt);
 
     mysqli_stmt_bind_param($stmt, "s", $param_domain);
     $param_domain = $_SESSION['domain'];
+
+    die($param_domain);
 
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
