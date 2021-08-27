@@ -31,7 +31,6 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 
         // Store data in session variables
         $user_id_temp = $user_id_bound;
-        die("F" . $user_id_temp);
 
     }
 
