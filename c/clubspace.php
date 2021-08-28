@@ -1,14 +1,16 @@
 <?php
+
 session_start();
+if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == false) {
+  header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+  exit();
+}
 $_SESSION['page'] = "clubspace";
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
-if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == false) {
-    header('location: https://'.$_SERVER["HTTP_HOST"].'/');
-    exit();
-}
+
 
 $sql = "SELECT id FROM users WHERE username = ?";
 $stmt = mysqli_prepare($link, $sql);
