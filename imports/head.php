@@ -2,12 +2,12 @@
 //HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
 
 // Include config file for refreshdata (inherited from imports/login.php)
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['ROOT_DOMAIN']."/imports/config.php");
 
 
 
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
+require_once($_SERVER['ROOT_DOMAIN']."/imports/setNull.php");
 //Special iteration of setNull for $loggedin.
 if($_SESSION['loggedin'] != true || isset($_SESSION['loggedin']) == false) {
   $_SESSION['loggedin'] = false;
@@ -38,7 +38,7 @@ setNull('ads-choice');
 
   <head>
   <?php 
-  require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+  require_once($_SERVER['ROOT_DOMAIN']."/imports/config.php");
   
   /* DEVELOPER LOCK IS *DISABLED*
 
@@ -55,7 +55,7 @@ $username = $_SESSION['username'];
 
 //Refresh data
 $_SESSION['loginReqSource'] = "head";
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
+include_once($_SERVER['ROOT_DOMAIN']."/imports/login.php");
 
 }
 ?>
@@ -1142,7 +1142,7 @@ $.toast({
     
 
     <!-- Header -->
-<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/header.php");?>
+<?php require_once($_SERVER['ROOT_DOMAIN']."/imports/header.php");?>
 
 
 
