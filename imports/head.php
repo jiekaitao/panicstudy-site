@@ -38,7 +38,7 @@ setNull('ads-choice');
 
   <head>
   <?php 
-  require_once($_SERVER['ROOT_DOMAIN']."/imports/config.php");
+  require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
   
   /* DEVELOPER LOCK IS *DISABLED*
 
@@ -55,7 +55,7 @@ $username = $_SESSION['username'];
 
 //Refresh data
 $_SESSION['loginReqSource'] = "head";
-include_once($_SERVER['ROOT_DOMAIN']."/imports/login.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 }
 ?>
@@ -1142,7 +1142,7 @@ $.toast({
     
 
     <!-- Header -->
-<?php require_once($_SERVER['ROOT_DOMAIN']."/imports/header.php");?>
+<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/header.php");?>
 
 
 
