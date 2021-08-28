@@ -221,21 +221,5 @@ mysqli_stmt_close($stmt);
 </section>
 
 <?php
-
- /* Related to the images on the portal page 
-       <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
-          <div class="cardf__content">
-            <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">Study<span style='opacity: 0'>f</span>Guides</h3>
-          </div>
-        </a>
-        <a class="cardf" href="#">
-          <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1559721849-947ab8ad1ced?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
-          <div class="cardf__content">
-            <p class="cardf__category">General Academics</p>
-            <h3 class="cardf__heading">Panic<span style='opacity: 0'>f</span>Courses</h3>
-        </div>
-        </a> */
-
+  include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 ?>
