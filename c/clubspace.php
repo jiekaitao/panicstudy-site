@@ -3,9 +3,10 @@ session_start();
 $_SESSION['page'] = "clubspace";
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+require($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == false) {
+    $_SESSION['toast_need_login'] = true;
     header('location: https://'.$_SERVER["HTTP_HOST"].'/');
     exit();
 }
