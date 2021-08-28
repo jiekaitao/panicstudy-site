@@ -140,7 +140,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <br>
     <div class="main-frame">
       <br>
-      <center><h1 class="classes-text">Search new club</h1></center>
+      <center><h1 class="classes-text">Search For a New Club!</h1></center>
     </div>
     <br>
     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
@@ -188,7 +188,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <a href="#" class="btn btn-block btn-light btn-md"><span class="icon-heart-o mr-2 text-danger"></span>Save Job</a>
               </div>
               <div class="col-6">
-                <a href="#" class="btn btn-block btn-primary btn-md">Apply Now</a>
+                <a href="#" class="btn btn-block btn-primary btn-md">Apply Now!</a>
               </div>
             </div>
           </div>
