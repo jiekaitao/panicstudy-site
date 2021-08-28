@@ -7,7 +7,6 @@ if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == fal
 }
 $_SESSION['page'] = "clubspace";
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
