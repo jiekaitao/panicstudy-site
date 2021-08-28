@@ -70,7 +70,7 @@ mysqli_stmt_close($stmt);
 
     // Statement 3 will be the insertion
     // Prepare an insert statement
-    $sql = "INSERT INTO in_clubs (user_id, assoc_time, club_id) VALUES (?, ?, ?)";
+    $sql = "INSERT INTO in_clubs (user_id, assoc_time, club_id, role) VALUES (?, ?, ?, ?)";
 
 
 
@@ -86,12 +86,13 @@ mysqli_stmt_close($stmt);
         //if($stmt = mysqli_prepare($link, $sql)){
         // Bind variables to the prepared statement as parameters
         // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
-        mysqli_stmt_bind_param($stmt, "iii", $param_userID, $param_assoc_time, $param_club_id);
+        mysqli_stmt_bind_param($stmt, "iiis", $param_userID, $param_assoc_time, $param_club_id, $param_role);
         
         // Set parameters
         $param_userID = $_SESSION['id'];
         $param_assoc_time = $timestamp;
         $param_club_id = $club_id;
+        $param_role = "member";
         
 
         // Attempt to execute the prepared statement
