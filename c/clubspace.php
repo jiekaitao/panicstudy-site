@@ -77,7 +77,7 @@ mysqli_stmt_close($stmt);
 <style>
 
     ::-webkit-scrollbar {
-        display: none !important;
+        display: !important;
     }
 
     :root{
@@ -213,7 +213,7 @@ mysqli_stmt_close($stmt);
       gap: 1px 1px;
       grid-template-areas: ". ." ". .";
     }
-    
+
 </style>
 <section class="hero-section">
     <div class="cardf-grid" style='margin-top: 200px;'> 
