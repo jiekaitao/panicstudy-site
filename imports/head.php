@@ -1,6 +1,5 @@
 <?php
 //HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
-session_start();
 // Include config file for refreshdata (inherited from imports/login.php)
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
