@@ -159,11 +159,5 @@ mysqli_free_result($result);
 </section>
 <?php
   include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
-  if ($_SESSION['hasClubs'] == 0) {
-    die("No Open Clubs");
-  } else if ($_SESSION['hasClubs'] == 1){
-    die("fff" . strval($_SESSION['open_clubs']));
-  } else {
-    die("Broke");
-  }
+
 ?>
