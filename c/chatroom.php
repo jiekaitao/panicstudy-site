@@ -154,14 +154,15 @@ input { font:12px arial; }
   ?>
 
 
-<form name="message" action="">
-    <input name="clientmsg" type="text" id="clientmsg" size="63" />
+<form name="message" action="./chatrooms/message.php">
+<input name="text" type="text" id="usermsg" size="63" />
+    <!--input name="usermsg" type="text" id="usermsg" size="63" /-->
     <input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
 </form>
 </center>
 
 <script>
-
+/*
 window.onload = function() {
     if (window.jQuery) {  
         // jQuery is loaded  
@@ -188,13 +189,6 @@ $(document).ready(function(){
     });
 	
 
-
-
-
-
-
-
-
 	//Load the file containing the chat log
 	function loadLog(){		
 		var oldscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
@@ -217,7 +211,7 @@ $(document).ready(function(){
 		if(exit==true){window.location = 'contact.php';}		
 	});
 });
-
+*/
 
 </script>
 
