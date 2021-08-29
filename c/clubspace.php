@@ -97,7 +97,7 @@ if (mysqli_stmt_execute($stmt)) {
 
 mysqli_stmt_close($stmt);
 
-die("fff" . $_SESSION['open_clubs'])
+die("fff" . $_SESSION['open_clubs']);
 ?>
 
 <style>
