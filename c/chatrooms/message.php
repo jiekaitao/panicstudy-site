@@ -5,6 +5,8 @@ if (isset($_SESSION['username'])) {
 
 
     $text = $_POST['text'];
+    $clubid = $_POST['clubid'];
+
     $text = htmlspecialchars($text);
     if (empty($text)) {
         echo "Text was not posted correctly";
