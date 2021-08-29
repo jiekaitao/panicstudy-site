@@ -160,6 +160,9 @@ input { font:12px arial; }
 </form>
 </center>
 
+<script>
+alert('test');
+</script>
 </div>	
 </div>	
 </div>	
