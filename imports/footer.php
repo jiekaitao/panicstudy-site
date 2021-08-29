@@ -2,6 +2,7 @@
 
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
+
 <?php if($_SESSION['toast_login']=="true") { 
 $_SESSION['toast_login']="null";
 ?>
@@ -409,16 +410,16 @@ $.toast({
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Support</h3>
       <ul class="list-unstyled">
-        <li><a href="./contact">Inquiry</a></li>
-        <li><a href="./privacy">Privacy</a></li>
-        <li><a href="./terms">Terms of Service</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Inquiry</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/privacy">Privacy</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Terms of Service</a></li>
       </ul>
     </div>
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Contact Us</h3>
       <ul class="list-unstyled">
-        <li><a href="team">Team</a></li>
-        <li><a href="contact">Assistance</a><br><br></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/team">Team</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Assistance</a><br><br></li>
       <p>support@panicstudy.com</p><br>
     </ul>
       <div class="footer-social">
@@ -443,21 +444,16 @@ $.toast({
 </div>
 
 <!-- SCRIPTS -->
-<script src="js/jquery.min.js"></script>
-<script src="js/jquery.toast.js"></script>
-<script src="js/bootstrap.bundle.min.js"></script>
-<script src="js/isotope.pkgd.min.js"></script>
-<script src="js/stickyfill.min.js"></script>
-<script src="js/jquery.fancybox.min.js"></script>
-<script src="js/jquery.easing.1.3.js"></script>
-
-<script src="js/jquery.waypoints.min.js"></script>
-<script src="js/jquery.animateNumber.min.js"></script>
-<script src="js/owl.carousel.min.js"></script>
-
-<script src="js/bootstrap-select.min.js"></script>
-
-<script src="js/custom.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/isotope.pkgd.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/stickyfill.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.fancybox.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.easing.1.3.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.waypoints.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.animateNumber.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/owl.carousel.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/custom.js"></script>
 
 <script src="https://apis.google.com/js/platform.js" async defer></script>
 <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1yEtxqlhKbDmYHOhlWvou-fi1DBnMy4w&libraries=places"></script>
