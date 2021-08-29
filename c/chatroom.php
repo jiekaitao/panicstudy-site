@@ -157,6 +157,7 @@ input { font:12px arial; }
 <form name="message" action="">
 
     <input name="usermsg" type="text" id="usermsg" size="63" />
+	<input name="clubid" type="hidden" value="<?php echo htmlspecialchars($clubid); ?>" />
     <input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
 
 </form>
