@@ -7,6 +7,7 @@ if (isset($_SESSION['username'])) {
     $text = $_POST['text'];
     $text = htmlspecialchars($text);
     if (empty($text)) {
+        die("Text was not posted correctly");
         exit();
     }
     
