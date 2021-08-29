@@ -173,7 +173,7 @@ window.onload = function() {
 }
 
 
-//$(document).ready(function(){
+$(document).ready(function(){
 	//If user submits the form
 	$("#submitmsg").click(function(){	
 		var clientmsg = $("#usermsg").val();
@@ -217,7 +217,7 @@ window.onload = function() {
 	$("#exit").click(function(){
 		if(exit==true){window.location = 'contact.php';}		
 	});
-//});
+});
 
 </script>
 
