@@ -443,21 +443,21 @@ $.toast({
 </div>
 
 <!-- SCRIPTS -->
-<script src="js/jquery.min.js"></script>
-<script src="js/jquery.toast.js"></script>
-<script src="js/bootstrap.bundle.min.js"></script>
-<script src="js/isotope.pkgd.min.js"></script>
-<script src="js/stickyfill.min.js"></script>
-<script src="js/jquery.fancybox.min.js"></script>
-<script src="js/jquery.easing.1.3.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/bootstrap.bundle.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/isotope.pkgd.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/stickyfill.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.fancybox.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.easing.1.3.js"></script>
 
-<script src="js/jquery.waypoints.min.js"></script>
-<script src="js/jquery.animateNumber.min.js"></script>
-<script src="js/owl.carousel.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.waypoints.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.animateNumber.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/owl.carousel.min.js"></script>
 
-<script src="js/bootstrap-select.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/bootstrap-select.min.js"></script>
 
-<script src="js/custom.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/custom.js"></script>
 
 <script src="https://apis.google.com/js/platform.js" async defer></script>
 <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1yEtxqlhKbDmYHOhlWvou-fi1DBnMy4w&libraries=places"></script>
