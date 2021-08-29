@@ -1,16 +1,16 @@
 <?php session_start();
 
-//database config/password info
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-
-//sendgrind (emails)
-require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
-
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
     exit;
 }
+
+//database config/password info
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+
+//sendgrind (emails)
+require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
 $_SESSION["page"] = "chatroom";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
@@ -166,13 +166,14 @@ input { font:12px arial; }
 		<div style="clear:both"></div>
 	</div>	
 	<div id="chatbox"><?php
-	if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') > 0){
+
+	/*if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') > 0){
 		$handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', "r");
 		$contents = fread($handle, filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html'));
 		fclose($handle);
 		
 		echo $contents;
-	}
+	} */
     
   ?></div>
   
