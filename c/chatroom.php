@@ -200,7 +200,7 @@ $(document).ready(function(){
 	function loadLog(){		
 		var oldscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
 		$.ajax({
-			url: '<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/c/chatrooms/ROOM_'<?php echo htmlspecialchars($clubid); ?>'.html',
+			url: '<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/c/chatrooms/ROOM_<?php echo htmlspecialchars($clubid); ?>.html',
 			cache: false,
 			success: function(html){		
 				$("#chatbox").html(html); //Insert chat log into the #chatbox div				
