@@ -154,14 +154,13 @@ input { font:12px arial; }
   ?>
 
 
-<form name="message" action="./chatrooms/message.php">
+<form name="message" action="">
     <input name="usermsg" type="text" id="usermsg" size="63" />
     <input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
 </form>
 </center>
 
 <script>
-/*
 
 window.onload = function() {
     if (window.jQuery) {  
@@ -219,7 +218,7 @@ $(document).ready(function(){
 	});
 });
 
-*/
+
 </script>
 
 
