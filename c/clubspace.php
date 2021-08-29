@@ -102,15 +102,9 @@ mysqli_stmt_close($stmt);
       height: 100%;
     }
 
-    .clubspace-wrapper {
-      height: 80% !important;
-      width: 100%;
-      background-color: #ffffff;
-      
-    }
 </style>
-<section class="clubspace-wrapper">
-    <div class="clubcard">
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');">
+    <div class="container">
 
     </div>
 </section>
