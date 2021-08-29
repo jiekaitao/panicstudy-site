@@ -85,7 +85,7 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html')
 input { font:12px arial; }
 
  
-#wrapper, #loginform {
+#wrapperx {
 	margin:0 auto;
 	padding-bottom:25px;
 	background:#EBF4FB;
@@ -108,7 +108,7 @@ input { font:12px arial; }
 	width:395px;
 	border:1px solid #ACD8F0; }
  
-#submit { width: 60px; }
+#submitmsg { width: 60px; }
  
 .error { color: #ff0000; }
  
@@ -122,7 +122,7 @@ input { font:12px arial; }
 	</style>
 </head>
 <body>
-<div id="wrapper" style="position: relative; left: -150px;">
+<div id="wrapperx" style="position: relative; left: -150px;">
 	<div id="menu">
 		<p class="welcome">Welcome, <b><?php echo $_SESSION['username']; ?></b></p>
 		<p class="logout"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/contact.php">Report User</a></p>
@@ -243,5 +243,11 @@ $(document).ready(function(){
 
 
 
-
+</div>	
+</div>	
+</div>	
+</div>	
+</div>	
+</div>	
+</div>	
 <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); ?>
