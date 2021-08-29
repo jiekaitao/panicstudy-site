@@ -50,7 +50,14 @@ mysqli_stmt_close($stmt);
     mysqli_stmt_store_result($stmt);
     mysqli_stmt_bind_result($stmt, $club_id_temp);
     mysqli_stmt_fetch($stmt);
-    die(mysqli_error($link));
+
+        //debug line
+        if($stmt == false) {
+            die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
+        } else {
+            die('statement is true');
+        }
+
     mysqli_stmt_close($stmt);
 
     #Statement 2 gets the club id
