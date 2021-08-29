@@ -102,12 +102,17 @@ mysqli_stmt_close($stmt);
       height: 100%;
     }
 
+    .white-bg {
+      background-color: #ffffff;
+      height: 400px;
+      width: 100%;
+    }
 </style>
 <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Check Hours</h1>
+        <h1 class="text-white font-weight-bold">Clubspace</h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><a href="#">Misc.</a></span><span class="mx-2 slash">/</span>
@@ -117,8 +122,10 @@ mysqli_stmt_close($stmt);
     </div>
   </div>
 </section>
+<section class="white-bg">
 
 
+</section>
 <?php
   include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 ?>
