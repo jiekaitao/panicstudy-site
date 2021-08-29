@@ -10,7 +10,7 @@ $_SESSION['page'] = "clubspace";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
-
+// Gets user id
 $sql = "SELECT id FROM users WHERE username = ?";
 $stmt = mysqli_prepare($link, $sql);
 
@@ -24,6 +24,7 @@ if (mysqli_stmt_execute($stmt)) {
 }
 mysqli_stmt_close($stmt);
 
+// Gets club_id
 $sql = "SELECT club_id FROM in_clubs WHERE user_id = ?";
 $stmt = mysqli_prepare($link, $sql);
 
@@ -46,6 +47,7 @@ if (mysqli_stmt_execute($stmt)) {
 
 mysqli_stmt_close($stmt);
 
+// Gets club_name, state, and club_school
 $sql = "SELECT club_name, school_state, club_school FROM clubs WHERE club_id = ?";
 $stmt = mysqli_prepare($link, $sql);
 
@@ -80,24 +82,29 @@ $param_open = 1;
 if (mysqli_stmt_execute($stmt)) {
   mysqli_stmt_store_result($stmt);
   if (mysqli_stmt_num_rows($stmt) == 0) {
-    $_SESSION['open_clubs'] = array("no");
+    $_SESSION['hasClubs'] = 0;
   } else {
     $_SESSION['open_clubs'] = [];
     $result = mysqli_query($link, $sql);
-    $rows = mysqli_fetch_array($result);
+    $rows = mysqli_fetch_assoc($result);
 
-    foreach($rows as $row) {
-      array_push($_SESSION['open_clubs'], $row);
+    while($row=mysqli_fetch_assoc($result)) {
+      array_push($_SESSION['open_clubs'], $row['club_name'], $row['school_state'], $row['club_school']);
       print_r("yes");
     }
-
+    
     
   }
 }
 
 mysqli_stmt_close($stmt);
+mysqli_free_result($result); 
 
-die("fff" . $_SESSION['open_clubs']);
+if ($_SESSION['hasClubs'] == 0) {
+  die("No Open Clubs");
+} else {
+  die("fff" . $_SESSION['open_clubs']);
+}
 ?>
 
 <style>
@@ -155,4 +162,5 @@ die("fff" . $_SESSION['open_clubs']);
 </section>
 <?php
   include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
+
 ?>
