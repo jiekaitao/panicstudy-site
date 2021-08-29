@@ -60,8 +60,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 }
 ?>
-<script src="<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
-<script src="<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
     <meta charset="utf-8">
@@ -138,14 +138,14 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
 
     
-    <link rel="stylesheet" href="<?php echo $_SERVER['HTTP_HOST']; ?>/css/custom-bs.css">
-    <link rel="stylesheet" href="<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.fancybox.min.css">
-    <link rel="stylesheet" href="<?php echo $_SERVER['HTTP_HOST']; ?>/css/bootstrap-select.min.css">
-    <link rel="stylesheet" href="<?php echo $_SERVER['HTTP_HOST']; ?>/fonts/icomoon/style.css">
-    <link rel="stylesheet" href="<?php echo $_SERVER['HTTP_HOST']; ?>/fonts/line-icons/style.css">
-    <link rel="stylesheet" href="<?php echo $_SERVER['HTTP_HOST']; ?>/css/owl.carousel.min.css">
-    <link rel="stylesheet" href="<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.toast.css">
-    <link rel="stylesheet" href="<?php echo $_SERVER['HTTP_HOST']; ?>/css/animate.min.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/custom-bs.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/fonts/icomoon/style.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/fonts/line-icons/style.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.toast.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/animate.min.css">
         <!-- Navbar jQuery Workaround -->
     <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
@@ -1008,7 +1008,7 @@ Modal is not in use at the moment
 </style>
     
 <!-- MAIN CSS -->
-<link rel="stylesheet" href="<?php echo $_SERVER['HTTP_HOST']; ?>/css/style.css">    
+<link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/style.css">    
 
 
 
@@ -1164,7 +1164,7 @@ $.toast({
   <script>
   $(".link1").click(function(){
 
-  window.location.href = "<?php echo $_SERVER['HTTP_HOST']; ?>/index";
+  window.location.href = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/index";
 
   });
   </script>
