@@ -120,6 +120,27 @@ $_SESSION['captcha-verified']=false;
                         // Close statement
                         mysqli_stmt_close($stmt);
 
+                        include_once($_SERVER['DOCUMENT_ROOT'].'/imports/checkAdsEnabled.php');
+
+                        if(checkAdsEnabled($_SESSION['id']) && $_SESSION['status'] != "banned") {
+
+                            //USER IS AN AD SUPPORTER
+                            $_SESSION['status'] = "supporter";
+
+                        }
+
+                        if ($_SESSION["status"] == "member") {
+                            $_SESSION['chatcolor'] = "black";
+                        } elseif ($_SESSION["status"] == "supporter") {
+                            $_SESSION['chatcolor'] = "#00c3ff";
+                        } elseif ($_SESSION["status"] == "admin") {
+                            $_SESSION['chatcolor'] = "red";
+                        } elseif ($_SESSION["status"] == "jack") {
+                            $_SESSION['chatcolor'] = "black";
+                        } else {
+                            $_SESSION['chatcolor'] = "black";
+                        }
+
                         // Add timestamp for last logged in and add IP
                         function getUserIP()
                             {
