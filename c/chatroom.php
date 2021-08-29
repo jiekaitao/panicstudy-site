@@ -56,25 +56,25 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html')
 
     
 
-<!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
-    <div class="container">
-    <div class="row">
-        <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Chatroom </h1>
-        <div class="custom-breadcrumbs">
-            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Home</a> 
-            <span class="mx-2 slash">/</span>
-            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Portal</a> 
-            <span class="mx-2 slash">/</span>
-            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Club</a> 
-            <span class="mx-2 slash">/</span>
-            <span class="text-white"><strong>Chatroom</strong></span>
+    <!-- HOME -->
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7">
+            <h1 class="text-white font-weight-bold">Chatroom </h1>
+            <div class="custom-breadcrumbs">
+              <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Home</a> 
+              <span class="mx-2 slash">/</span>
+              <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Portal</a> 
+              <span class="mx-2 slash">/</span>
+              <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Club</a> 
+              <span class="mx-2 slash">/</span>
+              <span class="text-white"><strong>Chatroom</strong></span>
+            </div>
+          </div>
         </div>
-        </div>
-    </div>
-    </div>
-</section>
+      </div>
+    </section>
 
 <h1>General Chatroom</h1>
 <br>
@@ -105,12 +105,30 @@ anyone with an account. Thank you.<br>
 </div>
 
 <div id = "container" style = "width:100%">
-<div id = "left" style = "float:left; width: 25%;">
+<div id ="left" style = "float:left; width: 25%;">
 
+
+<h2></h2>
+<div id ="left" style = "float:left; width: 100%;">
+
+</div>
+</div>
+<div id = "middle" style = "float:left; width: 50%;">
+<h2></h2>
+<div id ="left" style = "float:left; width: 100%;">
 <style>
 /* CSS Document */
  
 input { font:12px arial; }
+
+ 
+#wrapper, #loginform {
+	margin:0 auto;
+	padding-bottom:25px;
+	background:#EBF4FB;
+	width:1000px;
+	border:1px solid #ACD8F0; }
+ 
  
 #chatbox {
 	text-align:left;
@@ -132,6 +150,8 @@ input { font:12px arial; }
 .error { color: #ff0000; }
  
 #menu { padding:19.5px 70px 19.5px 70px; }
+ 
+.welcome { float:left; }
  
 .msgln { margin:0 5px 0; overflow-y: auto; }
  
