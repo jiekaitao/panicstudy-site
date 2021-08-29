@@ -69,7 +69,7 @@ function checkSetActive($redirect, $page, $name) {
 if($_SESSION['page']==$page) { ?>
 
 <li>
-  <a href="<?php echo htmlspecialchars($redirect); ?>" class="active" 
+  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" class="active" 
   <?php if($_SESSION['page']=="covid-19"){ ?> style='color: #E2B96F;' <?php } ?>
   >
   <?php echo htmlspecialchars($name); ?></a>
@@ -77,7 +77,7 @@ if($_SESSION['page']==$page) { ?>
 </li> <?php } else { ?>
 
 <li>
-  <a href="<?php echo htmlspecialchars($redirect); ?>" 
+  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" 
   <?php if($page=="covid-19") { ?> 
   style='color: #CC8400;'<?php } ?>
   >
@@ -92,7 +92,7 @@ if($_SESSION['page']==$page) { ?>
     <header class="site-navbar mt-3">
       <div class="container-fluid">
         <div class="row align-items-center">
-        <div class="site-logo col-6"><a href="index">Panic Study <span style='color: orange;'> !</a></span></div>
+        <div class="site-logo col-6"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/index">Panic Study <span style='color: orange;'> !</a></span></div>
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <?php checkSetActive("index", "main", "Home"); ?>
