@@ -202,7 +202,7 @@ input { font:12px arial; }
 
 
 	
-	<form name="message" action="">
+	<form name="message">
 		<input name="usermsg" type="text" id="usermsg" size="63" />
 		<input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
 	</form>
