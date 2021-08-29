@@ -157,7 +157,7 @@ input { font:12px arial; }
 <form name="message" action="">
 
     <input name="usermsg" type="text" id="usermsg" size="63" />
-	<input name="clubid" type="hidden" value="<?php echo htmlspecialchars($clubid); ?>" />
+	<input name="clubid" type="hidden" value="<?php echo htmlspecialchars($clubid); ?>" id="clubid"/>
     <input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
 
 </form>
@@ -180,15 +180,21 @@ $(document).ready(function(){
 	//If user submits the form
 	$("#submitmsg").click(function(){	
 		var clientmsg = $("#usermsg").val();
-		$.post('https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/message.php', {text: clientmsg});
+		var clubid = $("#clubid").val();
+		$.post('https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/message.php', {text: clientmsg, clubid: clubid});
         $("#usermsg").attr("value", "");
+		$("#clubid").attr("value", "");
 		return false;
 	});
 
 	$("#submitmsg").click(
+
     function(){
         $("#usermsg").val('');
-    });
+		$("#clubid").val('');
+    }
+	
+	);
 	
 
 	//Load the file containing the chat log
