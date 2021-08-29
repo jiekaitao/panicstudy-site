@@ -159,8 +159,16 @@ input { font:12px arial; }
 </form>
 
 
+</div>	
+</div>	
+</div>	
+</div>	
+</div>	
+</div>	
+</div>	
 
 
+<footer>
 
 
 <script type="text/javascript">
@@ -226,7 +234,7 @@ $(document).ready(function(){
 
 
 
-
+</footer>
 
 
 
@@ -237,17 +245,4 @@ $(document).ready(function(){
 
 <br>
 <br>
-<br>
-</body>
-
-
-
-
-</div>	
-</div>	
-</div>	
-</div>	
-</div>	
-</div>	
-</div>	
 <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); ?>
