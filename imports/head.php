@@ -1,6 +1,5 @@
 <?php
 //HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
-
 // Include config file for refreshdata (inherited from imports/login.php)
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
@@ -28,12 +27,11 @@ setNull('contact');
 setNull('status');
 setNull('toast_login');
 setNull('toast_sign_up');
+setNull('toast_need');
 setNull('verified');
 setNull('captcha_err');
 setNull('clubQuery');
 setNull('ads-choice');
-setNull('id');
-
 ?>
 
 
@@ -60,10 +58,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 }
 ?>
+
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
-
-
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
+
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
     <meta charset="utf-8">
@@ -78,7 +76,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta name="author" content="WRPC">
     <meta name="memes" content="yeet">
 
-    <script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8825503060131060"
+    <script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead adsbygoogle.js?client=ca-pub-8825503060131060"
      crossorigin="anonymous"></script>
 
     <!-- favicons -->
@@ -140,6 +138,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
 
     
+
     <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/custom-bs.css">
     <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.fancybox.min.css">
     <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/fonts/icomoon/style.css">
