@@ -197,8 +197,6 @@ input { font:12px arial; }
     fwrite($fp, "<div class='msgln'><br>First Name: <b> " .$_SESSION['name']."</b> | ID: ".$_SESSION['id']." | Membership: ".$_SESSION['status']." | Email: ".$_SESSION['email']." | Username: " .$_SESSION['specusername'].".<br> <br></div>");
     fclose($fp);
 }
-  
-  
   ?>
 	
 	<form name="message" action="">
@@ -213,7 +211,7 @@ $(document).ready(function(){
 	//If user submits the form
 	$("#submitmsg").click(function(){	
 		var clientmsg = $("#usermsg").val();
-		$.post("f.php", {text: clientmsg});				
+		$.post("message.php", {text: clientmsg});				
 		$("#usermsg").attr("value", "");
 		return false;
 	});
