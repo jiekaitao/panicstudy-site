@@ -55,7 +55,7 @@ if (isset($_SESSION['username'])) {
             //$link = "<script>window.open('https://bell.ninja/commands.php', 'width=710,height=555,left=160,top=170')</script>";
             //echo $link;
             $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-            fwrite($fp, "<div class='msgln'> </p style='color: orange;'>Click <a href='https://".$_SERVER['DOCUMENT_ROOT']."/c/chatrooms/commands.php' target='_blank'>here to view a list of available commands. </a><br> </div>");
+            fwrite($fp, "<div class='msgln'> <p style='color: orange;'>Click <a href='https://".$_SERVER['DOCUMENT_ROOT']."/c/chatrooms/commands.php' target='_blank'>here to view a list of available commands. </a><br></p> </div>");
             fclose($fp);
         }
         
