@@ -2,7 +2,7 @@
 
 session_start();
 if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == false) {
-  header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+  header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
   exit();
 }
 $_SESSION['page'] = "clubspace";
