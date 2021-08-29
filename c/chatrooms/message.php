@@ -2,6 +2,10 @@
 session_start();
 
 if (isset($_SESSION['username'])) {
+
+    die("message reached"
+);
+
     $text = $_POST['text'];
     $text = htmlspecialchars($text);
     if (empty($text)) {
