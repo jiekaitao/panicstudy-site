@@ -17,14 +17,30 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 
-//check if user is enrolled in club
+//check if user is enrolled in at least one club
 
-//variable grab
+
+
+
+
+//1.2a 
+//variable grab (member, club_id, assoc_time, role) where user_id is 
+//2.0a
+//add variable grab where user_id is * AND domain = {domain}
 
 //clubid
 $clubid = 1;
+//$_SESSION['status'] if user is supporter or not
+
+
+
+
 
 //clubname
+
+
+
+
 
 //check if club chat room is created since last server reboot
 //if not, create one
@@ -260,10 +276,6 @@ $_SESSION["name"] = $_SESSION["specusername"];
 <style>
 /* CSS Document */
  
-form, p, span {
-	margin:0;
-	padding:0; }
- 
 input { font:12px arial; }
 
  
@@ -313,9 +325,9 @@ input { font:12px arial; }
 		<div style="clear:both"></div>
 	</div>	
 	<div id="chatbox"><?php
-	if(file_exists("log.html") && filesize("log.html") > 0){
-		$handle = fopen("log.html", "r");
-		$contents = fread($handle, filesize("log.html"));
+	if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') > 0){
+		$handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', "r");
+		$contents = fread($handle, filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html'));
 		fclose($handle);
 		
 		echo $contents;
@@ -323,24 +335,15 @@ input { font:12px arial; }
   ?></div>
   
   <?php
-  //PHP CLIENT AFFECTING COMMANDS
+  //PHP CLIENT-SIDE COMMANDS
   function whoami() {
-    $fp = fopen("log.html", 'a');
+    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
     fwrite($fp, "<div class='msgln'><br>First Name: <b> " .$_SESSION['name']."</b> | ID: ".$_SESSION['id']." | Membership: ".$_SESSION['status']." | Email: ".$_SESSION['email']." | Username: " .$_SESSION['specusername'].".<br> <br></div>");
     fclose($fp);
 }
   
   
   ?>
-  <div id="htmlinject"><?php
-	if(file_exists("code.html") && filesize("code.html") > 0){
-		$handle = fopen("code.html", "r");
-		$contents2 = fread($handle, filesize("code.html"));
-		fclose($handle);
-		
-		echo $contents2;
-	}
-	?>  <p id="notification"></p></div>
 	
 	<form name="message" action="">
 		<input name="usermsg" type="text" id="usermsg" size="63" />
@@ -354,7 +357,7 @@ $(document).ready(function(){
 	//If user submits the form
 	$("#submitmsg").click(function(){	
 		var clientmsg = $("#usermsg").val();
-		$.post("post.php", {text: clientmsg});				
+		$.post("f.php", {text: clientmsg});				
 		$("#usermsg").attr("value", "");
 		return false;
 	});
