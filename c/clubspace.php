@@ -162,7 +162,7 @@ mysqli_free_result($result);
   if ($_SESSION['hasClubs'] == 0) {
     die("No Open Clubs");
   } else if ($_SESSION['hasClubs'] == 1){
-    die("fff" . $_SESSION['open_clubs']);
+    die("fff" . strval($_SESSION['open_clubs']));
   } else {
     die("Broke");
   }
