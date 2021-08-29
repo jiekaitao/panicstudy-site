@@ -164,18 +164,6 @@ input { font:12px arial; }
 </center>
 
 <script>
-
-window.onload = function() {
-    if (window.jQuery) {  
-        // jQuery is loaded  
-        alert("jQuery is loaded");
-    } else {
-        // jQuery is not loaded
-        alert("Doesn't Work");
-    }
-}
-
-
 $(document).ready(function(){
 	//If user submits the form
 	$("#submitmsg").click(function(){	
