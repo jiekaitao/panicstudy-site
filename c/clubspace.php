@@ -71,6 +71,36 @@ if (mysqli_stmt_execute($stmt)) {
 
 mysqli_stmt_close($stmt);
 
+$sql = "SELECT club_name, school_state, club_school FROM clubs WHERE open = ?";
+$stmt = mysqli_prepare($link, $sql);
+
+mysqli_stmt_bind_param($stmt, "i", $param_open);
+$param_open = 1;
+
+if (mysqli_stmt_execute($stmt)) {
+  mysqli_stmt_store_result($stmt);
+  if (mysqli_stmt_num_rows($stmt) == 0) {
+    $_SESSION['open_clubs'] = [
+      "anyOpenClubs" => "NO",
+    ];
+  } else {
+    $_SESSION['open_clubs'] = [];
+    $result = mysqli_query($link, $sql);
+    while ($row = mysqli_fetch_array($result)) {
+      $rows[] = $row;
+    }
+
+    foreach($rows as $row) {
+      array_push($_SESSION['open_clubs'], $row);
+    }
+
+    
+  }
+}
+
+mysqli_stmt_close($stmt);
+
+die("fff" . $_SESSION['open_clubs'])
 ?>
 
 <style>
