@@ -12,8 +12,8 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 <style>
     ::-webkit-scrollbar {
-    display: none !important;
-}
+      display: none !important;
+    }
 
     :root{
       --background-dark: #2d3548 !important;
