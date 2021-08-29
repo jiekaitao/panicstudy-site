@@ -60,7 +60,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 }
 ?>
-<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
+<!--script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script-->
+
+<!-- jQuery Library (skip this step if already called on page ) -->
+<script type="text/javascript" src="https://cdn.dcodes.net/2/jquery.min.js"></script> <!-- (do not call twice) -->
+
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
