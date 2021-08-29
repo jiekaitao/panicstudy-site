@@ -155,7 +155,7 @@ input { font:12px arial; }
 
 
 <form name="message" action="">
-    <input name="usermsg" type="text" id="usermsg" size="63" />
+    <input name="clientmsg" type="text" id="clientmsg" size="63" />
     <input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
 </form>
 </center>
