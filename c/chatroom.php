@@ -54,11 +54,14 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html')
 
 ?>
 
+<head>
+<script
+  src="https://code.jquery.com/jquery-3.4.1.js"
+  integrity="sha256-WpOohJOqMqqyKL9FccASB9O0KwACQJpFTUBLTYOVvVU="
+  crossorigin="anonymous"></script>
+</head>
 
 
-
-<!DOCTYPE html>
-<html lang="en">
     
 
     <!-- HOME -->
@@ -107,30 +110,20 @@ anyone with an account. Thank you.<br>
 
 <div>
 
-    </div>
+</div>
 
-    <div id = "container" style = "width:100%">
-            <div id ="left" style = "float:left; width: 25%;">
+<div id = "container" style = "width:100%">
+<div id ="left" style = "float:left; width: 25%;">
 
 
-                <h2></h2>
-                <div id ="left" style = "float:left; width: 100%;">
-                
-                </div>
-            </div>
-            <div id = "middle" style = "float:left; width: 50%;">
-                <h2></h2>
-                <div id ="left" style = "float:left; width: 100%;">
-<?php
-$_SESSION["name"] = $_SESSION["specusername"];
-?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-<script
-  src="https://code.jquery.com/jquery-3.4.1.js"
-  integrity="sha256-WpOohJOqMqqyKL9FccASB9O0KwACQJpFTUBLTYOVvVU="
-  crossorigin="anonymous"></script>
+<h2></h2>
+<div id ="left" style = "float:left; width: 100%;">
+
+</div>
+</div>
+<div id = "middle" style = "float:left; width: 50%;">
+<h2></h2>
+<div id ="left" style = "float:left; width: 100%;">
 <style>
 /* CSS Document */
  
