@@ -85,6 +85,7 @@ if (mysqli_stmt_execute($stmt)) {
     $_SESSION['hasClubs'] = 0;
   } else {
     $_SESSION['open_clubs'] = [];
+    $_SESSION['hasClubs'] = 1;
     $result = mysqli_query($link, $sql);
     $rows = mysqli_fetch_assoc($result);
 
@@ -100,11 +101,7 @@ if (mysqli_stmt_execute($stmt)) {
 mysqli_stmt_close($stmt);
 mysqli_free_result($result); 
 
-if ($_SESSION['hasClubs'] == 0) {
-  die("No Open Clubs");
-} else {
-  die("fff" . $_SESSION['open_clubs']);
-}
+
 ?>
 
 <style>
@@ -162,5 +159,11 @@ if ($_SESSION['hasClubs'] == 0) {
 </section>
 <?php
   include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
-
+  if ($_SESSION['hasClubs'] == 0) {
+    die("No Open Clubs");
+  } else if ($_SESSION['hasClubs'] == 1){
+    die("fff" . $_SESSION['open_clubs']);
+  } else {
+    die("Broke");
+  }
 ?>
