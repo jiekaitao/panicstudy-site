@@ -165,15 +165,15 @@ input { font:12px arial; }
 window.onload = function() {
     if (window.jQuery) {  
         // jQuery is loaded  
-        alert("Yeah!");
+        alert("jQuery is loaded");
     } else {
         // jQuery is not loaded
         alert("Doesn't Work");
     }
 }
 
-/*
-$(document).ready(function(){
+
+//$(document).ready(function(){
 	//If user submits the form
 	$("#submitmsg").click(function(){	
 		var clientmsg = $("#usermsg").val();
@@ -217,8 +217,8 @@ $(document).ready(function(){
 	$("#exit").click(function(){
 		if(exit==true){window.location = 'contact.php';}		
 	});
-});
-*/
+//});
+
 </script>
 
 
