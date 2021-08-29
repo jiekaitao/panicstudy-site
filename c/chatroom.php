@@ -212,7 +212,7 @@ $(document).ready(function(){
 		if(exit==true){window.location = 'contact.php';}		
 	});
 });
-*/
+
 
 </script>
 
