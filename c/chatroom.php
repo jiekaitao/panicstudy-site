@@ -173,6 +173,7 @@ input { font:12px arial; }
 		
 		echo $contents;
 	}
+    
   ?></div>
   
   <?php
@@ -202,7 +203,7 @@ input { font:12px arial; }
 
 
 	
-	<form name="message" action="./chatrooms/message.php">
+	<form name="message" action="">
 		<input name="usermsg" type="text" id="usermsg" size="63" />
 		<input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
 	</form>
@@ -210,11 +211,23 @@ input { font:12px arial; }
 
 <script type="text/javascript">
 // jQuery Document
+
+window.onload = function() {
+    if (window.jQuery) {  
+        // jQuery is loaded  
+        alert("Yeah!");
+    } else {
+        // jQuery is not loaded
+        alert("Doesn't Work");
+    }
+}
+
+
 $(document).ready(function(){
 	//If user submits the form
 	$("#submitmsg").click(function(){	
 		var clientmsg = $("#usermsg").val();
-		//$.post('<?php //echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/c/chatrooms/message.php', {text: clientmsg});			
+		$.post('<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/c/chatrooms/message.php', {text: clientmsg});			
         $.post('./chatrooms/message.php', {text: clientmsg});			
 		$("#usermsg").attr("value", "");
 		return false;
