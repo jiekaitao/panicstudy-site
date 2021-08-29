@@ -2,6 +2,10 @@
 
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
+
+<?php if($_SESSION['page]'] == "chatroom") { include_once($_SERVER['DOCUMENT_ROOT']."js/chatroomjQuery.php"); } ?>
+
+
 <?php if($_SESSION['toast_login']=="true") { 
 $_SESSION['toast_login']="null";
 ?>
