@@ -62,7 +62,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 <script src="js/jquery.toast.js"></script>
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
-    <base href="<?php $_SERVER['HTTP_HOST']; ?>">  
+    <base href="<?php $_SERVER['SERVER_NAME']; ?>">  
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="shortcut icon" href="ftco-32x32.png">
@@ -75,14 +75,14 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta name="author" content="WRPC">
     <meta name="memes" content="yeet">
 
-    <script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8825503060131060"
+    <script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead adsbygoogle.js?client=ca-pub-8825503060131060"
      crossorigin="anonymous"></script>
 
     <!-- favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
-    <link rel="manifest" href="/images/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="images/site.webmanifest">
 
     <script src="https://kit.fontawesome.com/a80489d7eb.js" crossorigin="anonymous"></script>
 
@@ -137,13 +137,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
 
     
-    <link rel="stylesheet" href="/css/custom-bs.css">
-    <link rel="stylesheet" href="/css/jquery.fancybox.min.css">
-    <link rel="stylesheet" href="/fonts/icomoon/style.css">
-    <link rel="stylesheet" href="/fonts/line-icons/style.css">
-    <link rel="stylesheet" href="/css/owl.carousel.min.css">
-    <link rel="stylesheet" href="/css/jquery.toast.css">
-    <link rel="stylesheet" href="/css/animate.min.css">
+    <link rel="stylesheet" href="css/custom-bs.css">
+    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="fonts/icomoon/style.css">
+    <link rel="stylesheet" href="fonts/line-icons/style.css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/jquery.toast.css">
+    <link rel="stylesheet" href="css/animate.min.css">
         <!-- Navbar jQuery Workaround -->
     <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
@@ -1006,7 +1006,7 @@ Modal is not in use at the moment
 </style>
     
 <!-- MAIN CSS -->
-<link rel="stylesheet" href="/css/style.css">    
+<link rel="stylesheet" href="css/style.css">    
 
 
 
