@@ -208,10 +208,7 @@ input { font:12px arial; }
 	</form>
 </div>
 
-<script
-  src="https://code.jquery.com/jquery-3.4.1.js"
-  integrity="sha256-WpOohJOqMqqyKL9FccASB9O0KwACQJpFTUBLTYOVvVU="
-  crossorigin="anonymous">
+<script type="text/javascript">
 // jQuery Document
 $(document).ready(function(){
 	//If user submits the form
@@ -227,6 +224,14 @@ $(document).ready(function(){
         $("#usermsg").val('');
     });
 	
+
+
+
+
+
+
+
+
 	//Load the file containing the chat log
 	function loadLog(){		
 		var oldscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
@@ -250,6 +255,18 @@ $(document).ready(function(){
 	});
 });
 </script>
+
+
+
+
+
+
+
+
+
+
+
+
         <br>
         <br>
         <br>
