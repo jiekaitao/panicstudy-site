@@ -86,12 +86,11 @@ if (mysqli_stmt_execute($stmt)) {
   } else {
     $_SESSION['open_clubs'] = [];
     $result = mysqli_query($link, $sql);
-    while ($row = mysqli_fetch_array($result)) {
-      $rows[] = $row;
-    }
+    $rows = mysqli_fetch_array($result);
 
     foreach($rows as $row) {
       array_push($_SESSION['open_clubs'], $row);
+      print_r("yes");
     }
 
     
