@@ -163,15 +163,9 @@ input { font:12px arial; }
 <script>
 alert("test!");
 
-window.onload = function() {
-    if (window.jQuery) {  
-        // jQuery is loaded  
-        alert("Yeah!");
-    } else {
-        // jQuery is not loaded
-        alert("Doesn't Work");
-    }
-}
+window.addEventListener('load', (event) => {
+	alert(event);
+})
 
 
 $(document).ready(function(){
