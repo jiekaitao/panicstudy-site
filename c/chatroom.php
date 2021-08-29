@@ -284,39 +284,8 @@ $(document).ready(function(){
         <br>
         <br>
         <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-
 </body>
-</div>
-</div>
-<div id = "right" style = "float:left; width: 25%;">
-<h2></h2>
-<div id ="left" style = "float:left; width: 100%;">
 
-</div>
-</div>
-</div>
-<br>
-<br>
-<br>
 
 
 
