@@ -54,14 +54,6 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html')
 
 ?>
 
-<head>
-<script
-  src="https://code.jquery.com/jquery-3.4.1.js"
-  integrity="sha256-WpOohJOqMqqyKL9FccASB9O0KwACQJpFTUBLTYOVvVU="
-  crossorigin="anonymous"></script>
-</head>
-
-
     
 
     <!-- HOME -->
@@ -191,6 +183,24 @@ input { font:12px arial; }
     fclose($fp);
 }
   ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	
 	<form name="message" action="">
 		<input name="usermsg" type="text" id="usermsg" size="63" />
@@ -198,7 +208,10 @@ input { font:12px arial; }
 	</form>
 </div>
 
-<script type="text/javascript">
+<script
+  src="https://code.jquery.com/jquery-3.4.1.js"
+  integrity="sha256-WpOohJOqMqqyKL9FccASB9O0KwACQJpFTUBLTYOVvVU="
+  crossorigin="anonymous">
 // jQuery Document
 $(document).ready(function(){
 	//If user submits the form
