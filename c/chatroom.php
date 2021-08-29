@@ -161,6 +161,8 @@ input { font:12px arial; }
 </center>
 
 <script>
+alert("test!");
+
 window.onload = function() {
     if (window.jQuery) {  
         // jQuery is loaded  
