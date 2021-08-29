@@ -202,7 +202,7 @@ input { font:12px arial; }
 
 
 	
-	<form name="message">
+	<form name="message" action="">
 		<input name="usermsg" type="text" id="usermsg" size="63" />
 		<input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
 	</form>
@@ -214,7 +214,7 @@ $(document).ready(function(){
 	//If user submits the form
 	$("#submitmsg").click(function(){	
 		var clientmsg = $("#usermsg").val();
-		$.post($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/message.php', {text: clientmsg});				
+		$.post(<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>'/c/chatrooms/message.php', {text: clientmsg});				
 		$("#usermsg").attr("value", "");
 		return false;
 	});
