@@ -161,6 +161,7 @@ input { font:12px arial; }
 </center>
 
 <script>
+/*
 
 window.onload = function() {
     if (window.jQuery) {  
@@ -218,6 +219,7 @@ $(document).ready(function(){
 	});
 });
 
+*/
 </script>
 
 
