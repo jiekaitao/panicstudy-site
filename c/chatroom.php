@@ -118,7 +118,7 @@ anyone with an account. Thank you.<br>
 <div id ="left" style = "float:left; width: 100%;">
 <style>
 /* CSS Document */
- 
+ /*
 input { font:12px arial; }
 
  
@@ -154,7 +154,7 @@ input { font:12px arial; }
 .welcome { float:left; }
  
 .msgln { margin:0 5px 0; overflow-y: auto; }
- 
+ */
  
 	</style>
 </head>
@@ -166,14 +166,14 @@ input { font:12px arial; }
 		<div style="clear:both"></div>
 	</div>	
 	<div id="chatbox"><?php
-
-	/*if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') > 0){
+    
+	if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') > 0){
 		$handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', "r");
 		$contents = fread($handle, filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html'));
 		fclose($handle);
 		
 		echo $contents;
-	} */
+	}
     
   ?></div>
   
