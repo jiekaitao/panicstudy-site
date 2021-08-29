@@ -60,10 +60,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 }
 ?>
-<!--script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script-->
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
 
-<!-- jQuery Library (skip this step if already called on page ) -->
-<script type="text/javascript" src="https://cdn.dcodes.net/2/jquery.min.js"></script> <!-- (do not call twice) -->
 
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
@@ -84,9 +82,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
      crossorigin="anonymous"></script>
 
     <!-- favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo $_SERVER['HTTP_HOST']; ?>/images/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo $_SERVER['HTTP_HOST']; ?>/images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo $_SERVER['HTTP_HOST']; ?>/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/favicon-16x16.png">
     <link rel="manifest" href="images/site.webmanifest">
 
     <script src="https://kit.fontawesome.com/a80489d7eb.js" crossorigin="anonymous"></script>
