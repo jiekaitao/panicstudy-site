@@ -122,6 +122,7 @@ input { font:12px arial; }
 	</style>
 </head>
 <body>
+<center>
 <div id="wrapperx" style="position: relative; left: -150px;">
 	<div id="menu">
 		<p class="welcome">Welcome, <b><?php echo $_SESSION['username']; ?></b></p>
@@ -157,7 +158,7 @@ input { font:12px arial; }
     <input name="usermsg" type="text" id="usermsg" size="63" />
     <input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
 </form>
-
+</center>
 
 </div>	
 </div>	
