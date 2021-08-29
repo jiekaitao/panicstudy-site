@@ -2,11 +2,12 @@
 
 function checkAdsEnabled($user_id) {
 
+include($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+
 //check if user is an ad supporter
 
 $sql = "SELECT user_id FROM supporters WHERE user_id = ?";
 
-//ASSUMED THAT CONFIG HAS BEEN IMPORTED PROPERLY AS $link
 if($stmt = mysqli_prepare($link, $sql)){
         // Bind variables to the prepared statement as parameters
         mysqli_stmt_bind_param($stmt, "s", $param_id);
