@@ -162,16 +162,10 @@ input { font:12px arial; }
 
 <script>
 alert("test!");
-/*
-window.onload = function() {
-    if (window.jQuery) {  
-        // jQuery is loaded  
-        alert("Yeah!");
-    } else {
-        // jQuery is not loaded
-        alert("Doesn't Work");x
-    }
-}
+
+window.addEventListener('load', (event) => {
+	alert(event);
+})
 
 
 $(document).ready(function(){
@@ -219,7 +213,6 @@ $(document).ready(function(){
 		if(exit==true){window.location = 'contact.php';}		
 	});
 });
-*/
 </script>
 
 
