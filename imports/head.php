@@ -142,7 +142,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     
     <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/custom-bs.css">
     <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.fancybox.min.css">
-    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/bootstrap-select.min.css">
     <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/fonts/icomoon/style.css">
     <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/fonts/line-icons/style.css">
     <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/owl.carousel.min.css">

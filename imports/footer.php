@@ -418,8 +418,8 @@ $.toast({
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Contact Us</h3>
       <ul class="list-unstyled">
-        <li><a href="team">Team</a></li>
-        <li><a href="contact">Assistance</a><br><br></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/team">Team</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Assistance</a><br><br></li>
       <p>support@panicstudy.com</p><br>
     </ul>
       <div class="footer-social">
@@ -446,18 +446,13 @@ $.toast({
 <!-- SCRIPTS -->
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
-<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/bootstrap.bundle.min.js"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/isotope.pkgd.min.js"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/stickyfill.min.js"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.fancybox.min.js"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.easing.1.3.js"></script>
-
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.waypoints.min.js"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.animateNumber.min.js"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/owl.carousel.min.js"></script>
-
-<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/bootstrap-select.min.js"></script>
-
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/custom.js"></script>
 
 <script src="https://apis.google.com/js/platform.js" async defer></script>
