@@ -167,7 +167,7 @@ window.addEventListener('load', (event) => {
 	alert(event);
 })
 
-
+/*
 $(document).ready(function(){
 	//If user submits the form
 	$("#submitmsg").click(function(){	
@@ -213,6 +213,7 @@ $(document).ready(function(){
 		if(exit==true){window.location = 'contact.php';}		
 	});
 });
+*/
 </script>
 
 
