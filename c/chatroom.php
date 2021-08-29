@@ -56,69 +56,31 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html')
 
     
 
-    <!-- HOME -->
-    <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">Chatroom </h1>
-            <div class="custom-breadcrumbs">
-              <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Home</a> 
-              <span class="mx-2 slash">/</span>
-              <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Portal</a> 
-              <span class="mx-2 slash">/</span>
-              <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Club</a> 
-              <span class="mx-2 slash">/</span>
-              <span class="text-white"><strong>Chatroom</strong></span>
-            </div>
-          </div>
+<!-- HOME -->
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+    <div class="container">
+    <div class="row">
+        <div class="col-md-7">
+        <h1 class="text-white font-weight-bold">Chatroom </h1>
+        <div class="custom-breadcrumbs">
+            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Home</a> 
+            <span class="mx-2 slash">/</span>
+            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Portal</a> 
+            <span class="mx-2 slash">/</span>
+            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Club</a> 
+            <span class="mx-2 slash">/</span>
+            <span class="text-white"><strong>Chatroom</strong></span>
         </div>
-      </div>
-    </section>
+        </div>
+    </div>
+    </div>
+</section>
 
 <h1>General Chatroom</h1>
 <br>
-<br>
-<br>
-<br>
-<hr>
-<br>
-<br>
-<!--Clear-->
-
-<h2>Reminders</h2>
-<p>Please remember to follow the student handbook by avoiding usage during classtime. All misdemeanors are visible to <br>
-anyone with an account. Thank you.<br>
-</p>
-<p id="notification"></p>
-
-
-
-
-<br>
-<br>
-<br>
-<hr>
-
-<div>
-
-</div>
-
-<div id = "container" style = "width:100%">
-<div id ="left" style = "float:left; width: 25%;">
-
-
-<h2></h2>
-<div id ="left" style = "float:left; width: 100%;">
-
-</div>
-</div>
-<div id = "middle" style = "float:left; width: 50%;">
-<h2></h2>
-<div id ="left" style = "float:left; width: 100%;">
 <style>
 /* CSS Document */
- /*
+ 
 input { font:12px arial; }
 
  
@@ -154,7 +116,7 @@ input { font:12px arial; }
 .welcome { float:left; }
  
 .msgln { margin:0 5px 0; overflow-y: auto; }
- */
+ 
  
 	</style>
 </head>
@@ -163,9 +125,11 @@ input { font:12px arial; }
 	<div id="menu">
 		<p class="welcome">Welcome, <b><?php echo $_SESSION['username']; ?></b></p>
 		<p class="logout"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/contact.php">Report User</a></p>
-		<div style="clear:both"></div>
-	</div>	
-	<div id="chatbox"><?php
+		<div style="clear:both">
+    </div>
+</div>	
+
+<div id="chatbox"><?php
     
 	if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') > 0){
 		$handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', "r");
@@ -175,7 +139,8 @@ input { font:12px arial; }
 		echo $contents;
 	}
     
-  ?></div>
+  ?>
+</div>
   
   <?php
   //PHP CLIENT-SIDE COMMANDS
@@ -187,28 +152,15 @@ input { font:12px arial; }
   ?>
 
 
+<form name="message" action="">
+    <input name="usermsg" type="text" id="usermsg" size="63" />
+    <input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
+</form>
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-	
-	<form name="message" action="">
-		<input name="usermsg" type="text" id="usermsg" size="63" />
-		<input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
-	</form>
-</div>
 
 <script type="text/javascript">
 // jQuery Document
