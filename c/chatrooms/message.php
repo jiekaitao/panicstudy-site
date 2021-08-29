@@ -15,7 +15,8 @@ if($_SESSION['status'] == "banned") {
 }
 
 $text = $_POST['text'];
-$clubid = $_POST['clubid'];
+$clubid = $_SESSION['clubid'];
+//$clubid = $_POST['clubid'];
 //$chatcolor is set in imports/login.php
 
 

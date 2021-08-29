@@ -31,6 +31,7 @@ require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
 //clubid
 $clubid = 1;
+$_SESSION['clubid'] = $clubid;
 //$_SESSION['status'] if user is supporter or not
 
 
@@ -154,16 +155,23 @@ input { font:12px arial; }
   ?>
 
 
-<form name="message" action="">
+<!--form name="message" action="">
 
     <input name="usermsg" type="text" id="usermsg" size="63" />
 	<input name="clubid" type="hidden" value="<?php echo htmlspecialchars($clubid); ?>" id="clubid"/>
     <input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
 
-</form>
+</form-->
+
+<form name="message" action="">
+		<input name="usermsg" type="text" id="usermsg" size="63" />
+		<input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
+	</form>
+
 </center>
 
 <script>
+/*
 $(document).ready(function(){
 	//If user submits the form
 	$("#submitmsg").click(function(){	
@@ -183,6 +191,22 @@ $(document).ready(function(){
     }
 	
 	);
+*/
+
+// jQuery Document
+$(document).ready(function(){
+	//If user submits the form
+	$("#submitmsg").click(function(){	
+		var clientmsg = $("#usermsg").val();
+		$.post("post.php", {text: clientmsg});				
+		$("#usermsg").attr("value", "");
+		return false;
+	});
+
+	$("#submitmsg").click(
+    function(){
+        $("#usermsg").val('');
+    });
 	
 
 	//Load the file containing the chat log
