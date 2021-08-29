@@ -1,8 +1,6 @@
 <?
 session_start();
 
-die("message reached");
-
 if (isset($_SESSION['username'])) {
 
 
