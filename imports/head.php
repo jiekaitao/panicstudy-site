@@ -60,8 +60,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 }
 ?>
-<script src="js/jquery.min.js"></script>
-<script src="js/jquery.toast.js"></script>
+<script src="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/js/jquery.min.js"></script>
+<script src="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/js/jquery.toast.js"></script>
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
     <meta charset="utf-8">
