@@ -80,9 +80,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
      crossorigin="anonymous"></script>
 
     <!-- favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/images/favicon-16x16.png">
     <link rel="manifest" href="images/site.webmanifest">
 
     <script src="https://kit.fontawesome.com/a80489d7eb.js" crossorigin="anonymous"></script>
@@ -138,14 +138,14 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
 
     
-    <link rel="stylesheet" href="css/custom-bs.css">
-    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
-    <link rel="stylesheet" href="css/bootstrap-select.min.css">
-    <link rel="stylesheet" href="fonts/icomoon/style.css">
-    <link rel="stylesheet" href="fonts/line-icons/style.css">
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/jquery.toast.css">
-    <link rel="stylesheet" href="css/animate.min.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/css/custom-bs.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/fonts/icomoon/style.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/fonts/line-icons/style.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/css/jquery.toast.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/css/animate.min.css">
         <!-- Navbar jQuery Workaround -->
     <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
@@ -1008,7 +1008,7 @@ Modal is not in use at the moment
 </style>
     
 <!-- MAIN CSS -->
-<link rel="stylesheet" href="css/style.css">    
+<link rel="stylesheet" href="<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/css/style.css">    
 
 
 
