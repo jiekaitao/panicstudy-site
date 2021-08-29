@@ -36,7 +36,7 @@ if (isset($_SESSION['username'])) {
             $reportuser = $pieces[1];
             
             $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-            fwrite($fp, "<div class='msgln'><br><i>" . htmlspecialchars($_SESSION['username']) . ", </i> you have successfully submitted a report to the respective administrators. (Reported user ID " . htmlspecialchars($reportuser) . ")<br> <br></div>");
+            fwrite($fp, "<div class='msgln'><br><i>" . htmlspecialchars($_SESSION['chatName']) . ", </i> you have successfully submitted a report to the respective administrators. (Reported user ID " . htmlspecialchars($reportuser) . ")<br> <br></div>");
             fclose($fp);
             
             $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/reports.txt', 'a');
@@ -69,7 +69,7 @@ if (isset($_SESSION['username'])) {
             //$link = "<script>window.open('https://bell.ninja/commands.php', 'width=710,height=555,left=160,top=170')</script>";
             //echo $link;
             $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-            fwrite($fp, "<div class='msgln'><br>First Name: <b> " . $_SESSION['name'] . "</b> | ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | Username: " . $_SESSION['username'] . ".<br> <br></div>");
+            fwrite($fp, "<div class='msgln'><br>First Name: <b> " . $_SESSION['name'] . "</b> | ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | Username: " . $_SESSION['chatName'] . ".<br> <br></div>");
             fclose($fp);
         }
         
@@ -106,7 +106,7 @@ if (isset($_SESSION['username'])) {
                 // output data of each row
                 while ($row = $result->fetch_assoc()) {
                     echo "id: " . $row["id"] . " - Name: " . $row["name"] . "<br>";
-                    fwrite($fp, "<div class='msgln'><br>Name: <b> " . $_SESSION['name'] . "</b> | ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | Username: " . $_SESSION['specusername'] . ".<br> <br></div>");
+                    fwrite($fp, "<div class='msgln'><br>Name: <b> " . $_SESSION['name'] . "</b> | ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | Username: " . $_SESSION['username'] . ".<br> <br></div>");
                 }
             }
             
@@ -148,18 +148,19 @@ if (isset($_SESSION['username'])) {
             if ($pieces[0] == "/nick") {
                 //do code
                 if ($pieces2[1] == "reset") {
-                    $_SESSION["specusername"] = $_SESSION["username"];
+                    $_SESSION["chatName"] = $_SESSION["username"];
                     $fp                       = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
                     fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['username'] . ", </i>to undo your nickname, please refresh the page.<br> <br></div>");
                     fclose($fp);
+                    $_SESSION["usingalias"]   = "false";
                 } else {
                     $pieces[1] .= " ✻";
-                    $_SESSION['specusername'] = $pieces[1];
+                    $_SESSION['chatName'] = $pieces[1];
                     $_SESSION["usingalias"]   = "true";
                     
                     
                     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['name'] . ", </i>for Nickname changes to take effect, please refresh the page.<br> <br></div>");
+                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['username'] . ", </i>for Nickname changes to take effect, please refresh the page.<br> <br></div>");
                     fclose($fp);
                 }
                 
@@ -191,14 +192,14 @@ if (isset($_SESSION['username'])) {
                         }
                         
                         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                        fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['name'] . ", </i>your nametag color has reverted to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
+                        fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has reverted to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
                         fclose($fp);
                     } else {
                         
                         $_SESSION['chatcolor'] = $pieces2[1];
                         
                         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                        fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['name'] . ", </i>your nametag color has changed to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
+                        fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has changed to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
                         fclose($fp);
                         
                     }
@@ -229,18 +230,19 @@ if (isset($_SESSION['username'])) {
             if ($pieces[0] == "/nick") {
                 //do code
                 if ($pieces2[1] == "reset") {
-                    $_SESSION["specusername"] = $_SESSION["username"];
+                    $_SESSION["chatName"] = $_SESSION["username"];
                     $fp                       = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
                     fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['username'] . ", </i>to undo your nickname, please refresh the page.<br> <br></div>");
                     fclose($fp);
+                    $_SESSION["usingalias"]   = "false";
                 } else {
                     $pieces[1] .= " ✻";
-                    $_SESSION['specusername'] = $pieces[1];
+                    $_SESSION['chatName'] = $pieces[1];
                     $_SESSION["usingalias"]   = "true";
                     
                     
                     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['name'] . ", </i>for Nickname changes to take effect, please refresh the page.<br> <br></div>");
+                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>for Nickname changes to take effect, please refresh the page.<br> <br></div>");
                     fclose($fp);
                 }
             }
@@ -269,14 +271,14 @@ if (isset($_SESSION['username'])) {
                     }
                     
                     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['name'] . ", </i>your nametag color has reverted to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
+                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has reverted to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
                     fclose($fp);
                 } else {
                     
                     $_SESSION['chatcolor'] = $pieces2[1];
                     
                     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['name'] . ", </i>your nametag color has changed to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
+                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has changed to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
                     fclose($fp);
                     
                 }
@@ -311,18 +313,19 @@ if (isset($_SESSION['username'])) {
             if ($pieces[0] == "/nick") {
                 //do code
                 if ($pieces2[1] == "reset") {
-                    $_SESSION["specusername"] = $_SESSION["username"];
+                    $_SESSION["chatName"] = $_SESSION["username"];
                     $fp                       = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['username'] . ", </i>to undo your nickname, please refresh the page.<br> <br></div>");
+                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>to undo your nickname, please refresh the page.<br> <br></div>");
                     fclose($fp);
+                    $_SESSION["usingalias"]   = "false";
                 } else {
                     $pieces[1] .= " ✻";
-                    $_SESSION['specusername'] = $pieces[1];
+                    $_SESSION['chatName'] = $pieces[1];
                     $_SESSION["usingalias"]   = "true";
                     
                     
                     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['name'] . ", </i>for Nickname changes to take effect, please refresh the page.<br> <br></div>");
+                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>for Nickname changes to take effect, please refresh the page.<br> <br></div>");
                     fclose($fp);
                 }
                 
@@ -346,14 +349,14 @@ if (isset($_SESSION['username'])) {
                         }
                         
                         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                        fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['name'] . ", </i>your nametag color has reverted to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
+                        fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has reverted to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
                         fclose($fp);
                     } else {
                         
                         $_SESSION['chatcolor'] = $pieces2[1];
                         
                         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                        fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['name'] . ", </i>your nametag color has changed to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
+                        fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has changed to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
                         fclose($fp);
                         
                     }
@@ -402,37 +405,37 @@ if (isset($_SESSION['username'])) {
         if ($_SESSION["usingalias"] = "false") {
             if ($_SESSION["status"] == "supporter") {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['username'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
+                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['chatName'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
                 fclose($fp);
             } elseif ($_SESSION["status"] == "admin") {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['username'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
+                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['chatName'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
                 fclose($fp);
             } elseif ($_SESSION["status"] == "jack") {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['username'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
+                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['chatName'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
                 fclose($fp);
             } else {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['username'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
+                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['chatName'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
                 fclose($fp);
             }
         } else {
             if ($_SESSION["status"] == "supporter") {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | USING A NICKNAME'>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['username'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
+                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | USING A NICKNAME'>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['chatName'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
                 fclose($fp);
             } elseif ($_SESSION["status"] == "admin") {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | USING A NICKNAME'>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['username'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
+                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | USING A NICKNAME'>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['chatName'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
                 fclose($fp);
             } elseif ($_SESSION["status"] == "jack") {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | USING A NICKNAME'>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['username'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
+                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | USING A NICKNAME'>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['chatName'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
                 fclose($fp);
             } else {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | USING A NICKNAME'>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['username'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
+                fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | USING A NICKNAME'>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['chatName'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
                 fclose($fp);
             }
         }

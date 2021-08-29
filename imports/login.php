@@ -115,6 +115,8 @@ $_SESSION['captcha-verified']=false;
                         $_SESSION['unredeemed_hours'] = $unredeemed_hours;
                         $_SESSION['total_hours'] = $total_hours;
 
+                        $_SESSION['chatName'] = $_SESSION['username'];
+
                         // Close statement
                         mysqli_stmt_close($stmt);
 
