@@ -1,6 +1,8 @@
 <?php
 
 session_start();
+die($_SERVER['HTTP_HOST']);
+
 if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == false) {
   header('location: https://'.$_SERVER["HTTP_HOST"].'/');
   exit();
