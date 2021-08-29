@@ -50,7 +50,7 @@ mysqli_stmt_close($stmt);
     mysqli_stmt_store_result($stmt);
     mysqli_stmt_bind_result($stmt, $club_id_temp);
     mysqli_stmt_fetch($stmt);
-    die("fff3f4" . strval($club_id_temp));
+    die(mysqli_error($link));
     mysqli_stmt_close($stmt);
 
     #Statement 2 gets the club id
