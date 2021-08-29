@@ -31,7 +31,7 @@ require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
 //clubid
 $clubid = 1;
-$_SESSION['clubid'] = $clubid;
+$_SESSION['clubidChat'] = $clubid;
 //$_SESSION['status'] if user is supporter or not
 
 
@@ -198,7 +198,7 @@ $(document).ready(function(){
 	//If user submits the form
 	$("#submitmsg").click(function(){	
 		var clientmsg = $("#usermsg").val();
-		$.post("post.php", {text: clientmsg});				
+		$.post('https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/message.php', {text: clientmsg});				
 		$("#usermsg").attr("value", "");
 		return false;
 	});
