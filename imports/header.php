@@ -68,7 +68,7 @@ function checkSetActive($redirect, $page, $name) {
 if($_SESSION['page']==$page) { ?>
 
 <li>
-  <a href="<?php echo htmlspecialchars($redirect); ?>" class="active" 
+  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" class="active" 
   <?php if($_SESSION['page']=="covid-19"){ ?> style='color: #E2B96F;' <?php } ?>
   >
   <?php echo htmlspecialchars($name); ?></a>
@@ -76,7 +76,7 @@ if($_SESSION['page']==$page) { ?>
 </li> <?php } else { ?>
 
 <li>
-  <a href="<?php echo htmlspecialchars($redirect); ?>" 
+  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" 
   <?php if($page=="covid-19") { ?> 
   style='color: #CC8400;'<?php } ?>
   >

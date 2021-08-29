@@ -409,9 +409,9 @@ $.toast({
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Support</h3>
       <ul class="list-unstyled">
-        <li><a href="./contact">Inquiry</a></li>
-        <li><a href="./privacy">Privacy</a></li>
-        <li><a href="./terms">Terms of Service</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Inquiry</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/privacy">Privacy</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Terms of Service</a></li>
       </ul>
     </div>
     <div class="col-6 col-md-3 mb-4 mb-md-0">
