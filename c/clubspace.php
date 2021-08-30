@@ -75,7 +75,7 @@ if (mysqli_stmt_execute($stmt)) {
 mysqli_stmt_close($stmt);
 
 $sql = "SELECT club_name, school_state, club_school FROM clubs WHERE open = ?";
-$query = mysqli_query($link, $sql);
+$query = mysqli_prepare($link, $sql);
 
 mysqli_stmt_bind_param($query, "i", $param_open);
 $param_open = 1;
