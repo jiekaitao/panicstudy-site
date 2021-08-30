@@ -85,13 +85,17 @@ if (mysqli_stmt_execute($stmt)) {
   if (mysqli_stmt_num_rows($stmt) == 0) {
     $_SESSION['hasClubs'] = 0;
   } else {
-    $_SESSION['open_clubs'] = [];
+    $_SESSION['open_club_states'] = [];
+    $_SESSION['open_club_names'] = [];
+    $_SESSION['open_club_schools'] = [];
     $_SESSION['hasClubs'] = 1;
     $result = mysqli_query($link, $sql);
     $rows = mysqli_fetch_assoc($result);
 
     while($row=mysqli_fetch_assoc($result)) {
-      array_push($_SESSION['open_clubs'], $row['club_name'], $row['school_state'], $row['club_school']);
+      array_push($_SESSION['open_club_states'], $row['school_state']);
+      array_push($_SESSION['open_club_names'], $row['club_name']);
+      array_pusH($_SESSION['open_club_schools'], $row['club_school']);
       print_r("yes");
     }
     
