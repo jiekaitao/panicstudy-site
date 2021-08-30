@@ -115,8 +115,31 @@ $_SESSION['captcha-verified']=false;
                         $_SESSION['unredeemed_hours'] = $unredeemed_hours;
                         $_SESSION['total_hours'] = $total_hours;
 
+                        $_SESSION['chatName'] = $_SESSION['username'];
+
                         // Close statement
                         mysqli_stmt_close($stmt);
+
+                        include_once($_SERVER['DOCUMENT_ROOT'].'/imports/checkAdsEnabled.php');
+
+                        if(checkAdsEnabled($_SESSION['id']) && $_SESSION['status'] != "banned") {
+
+                            //USER IS AN AD SUPPORTER
+                            $_SESSION['status'] = "supporter";
+
+                        }
+
+                        if ($_SESSION["status"] == "member") {
+                            $_SESSION['chatcolor'] = "black";
+                        } elseif ($_SESSION["status"] == "supporter") {
+                            $_SESSION['chatcolor'] = "#00c3ff";
+                        } elseif ($_SESSION["status"] == "admin") {
+                            $_SESSION['chatcolor'] = "red";
+                        } elseif ($_SESSION["status"] == "jack") {
+                            $_SESSION['chatcolor'] = "black";
+                        } else {
+                            $_SESSION['chatcolor'] = "black";
+                        }
 
                         // Add timestamp for last logged in and add IP
                         function getUserIP()
@@ -187,6 +210,7 @@ $_SESSION['captcha-verified']=false;
                         $returnURL = $_SESSION['return-url'];
 
                         if(isset($_SESSION['return-url'])){
+
                             header("Location: $returnURL");
                         } else {
                             header('location: https://'.$_SERVER["HTTP_HOST"].'');

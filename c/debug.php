@@ -1,0 +1,262 @@
+<?php session_start();
+
+//database config/password info
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+
+//sendgrind (emails)
+require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
+
+// Check if the user is logged in, if not then redirect to login page.
+if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
+    header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
+    exit;
+}
+
+
+
+
+//check if user is enrolled in at least one club
+
+
+
+
+
+//1.2a 
+//variable grab (member, club_id, assoc_time, role) where user_id is 
+//2.0a
+//add variable grab where user_id is * AND domain = {domain}
+
+//clubid
+$clubid = 1;
+//$_SESSION['status'] if user is supporter or not
+
+
+
+
+
+//clubname
+
+
+
+
+
+//check if club chat room is created since last server reboot
+//if not, create one
+$templateFile5 = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/templateRoom.html');
+
+if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html')) {
+    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html','w+');
+    fwrite($handle, $templateFile5); 
+    fclose($handle); 
+}
+
+?>
+
+    
+
+    <!-- HOME -->
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7">
+            <h1 class="text-white font-weight-bold">Chatroom </h1>
+            <div class="custom-breadcrumbs">
+              <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Home</a> 
+              <span class="mx-2 slash">/</span>
+              <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Portal</a> 
+              <span class="mx-2 slash">/</span>
+              <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Club</a> 
+              <span class="mx-2 slash">/</span>
+              <span class="text-white"><strong>Chatroom</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<h1>General Chatroom</h1>
+<br>
+<br>
+<br>
+<br>
+<hr>
+<br>
+<br>
+<!--Clear-->
+
+<h2>Reminders</h2>
+<p>Please remember to follow the student handbook by avoiding usage during classtime. All misdemeanors are visible to <br>
+anyone with an account. Thank you.<br>
+</p>
+<p id="notification"></p>
+
+
+
+
+<br>
+<br>
+<br>
+<hr>
+
+<div>
+
+</div>
+
+<div id = "container" style = "width:100%">
+<div id ="left" style = "float:left; width: 25%;">
+
+
+<h2></h2>
+<div id ="left" style = "float:left; width: 100%;">
+
+</div>
+</div>
+<div id = "middle" style = "float:left; width: 50%;">
+<h2></h2>
+<div id ="left" style = "float:left; width: 100%;">
+<style>
+/* CSS Document */
+ 
+input { font:12px arial; }
+
+ 
+#wrapper, #loginform {
+	margin:0 auto;
+	padding-bottom:25px;
+	background:#EBF4FB;
+	width:1000px;
+	border:1px solid #ACD8F0; }
+ 
+ 
+#chatbox {
+	text-align:left;
+	margin:0 auto;
+	margin-bottom:25px;
+	padding:15px;
+	background:#fff;
+	height:690px;
+	width:1000px;
+	border:1px solid #ACD8F0;
+	overflow:auto; }
+ 
+#usermsg {
+	width:395px;
+	border:1px solid #ACD8F0; }
+ 
+#submit { width: 60px; }
+ 
+.error { color: #ff0000; }
+ 
+#menu { padding:19.5px 70px 19.5px 70px; }
+ 
+.welcome { float:left; }
+ 
+.msgln { margin:0 5px 0; overflow-y: auto; }
+ 
+ 
+	</style>
+</head>
+<body>
+<div id="wrapper" style="position: relative; left: -150px;">
+	<div id="menu">
+		<p class="welcome">Welcome, <b><?php echo $_SESSION['username']; ?></b></p>
+		<p class="logout"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/contact.php">Report User</a></p>
+		<div style="clear:both"></div>
+	</div>	
+	<div id="chatbox"><?php
+	if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') > 0){
+		$handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', "r");
+		$contents = fread($handle, filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html'));
+		fclose($handle);
+		
+		echo $contents;
+	}
+  ?></div>
+  
+  <?php
+  //PHP CLIENT-SIDE COMMANDS
+  function whoami() {
+    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
+    fwrite($fp, "<div class='msgln'><br>First Name: <b> " .$_SESSION['name']."</b> | ID: ".$_SESSION['id']." | Membership: ".$_SESSION['status']." | Email: ".$_SESSION['email']." | Username: " .$_SESSION['specusername'].".<br> <br></div>");
+    fclose($fp);
+}
+  ?>
+	
+	<form name="message" action="">
+		<input name="usermsg" type="text" id="usermsg" size="63" />
+		<input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
+	</form>
+</div>
+
+<script type="text/javascript">
+// jQuery Document
+$(document).ready(function(){
+	//If user submits the form
+	$("#submitmsg").click(function(){	
+		var clientmsg = $("#usermsg").val();
+		$.post($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/message.php', {text: clientmsg});				
+		$("#usermsg").attr("value", "");
+		return false;
+	});
+
+	$("#submitmsg").click(
+    function(){
+        $("#usermsg").val('');
+    });
+	
+	//Load the file containing the chat log
+	function loadLog(){		
+		var oldscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
+		$.ajax({
+			url: '<?php echo htmlspecialchars($_SERVER['DOCUMENT_ROOT']); ?>/c/chatrooms/ROOM_'.$clubid.'.html',
+			cache: false,
+			success: function(html){		
+				$("#chatbox").html(html); //Insert chat log into the #chatbox div				
+				var newscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
+				if(newscrollHeight > oldscrollHeight){
+					$("#chatbox").animate({ scrollTop: newscrollHeight }, "normal"); //Autoscroll to bottom of div
+				}				
+		  	},
+		});
+	}
+	setInterval (loadLog, 300);	//Reload file every 300 ms
+	
+	//If user wants to end session
+	$("#exit").click(function(){
+		if(exit==true){window.location = 'contact.php';}		
+	});
+});
+</script>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+
+</body>
+</div>
+</div>
+<div id = "right" style = "float:left; width: 25%;">
+<h2></h2>
+<div id ="left" style = "float:left; width: 100%;">
+
+</div>
+</div>
+</div>

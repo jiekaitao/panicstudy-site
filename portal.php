@@ -9,7 +9,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 ?>
 
-
+<!-- Portal Page Style (May be imported starting with 1.5a) -->
 <style>
     ::-webkit-scrollbar {
       display: none !important;

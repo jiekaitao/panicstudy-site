@@ -32,6 +32,7 @@ setNull('verified');
 setNull('captcha_err');
 setNull('clubQuery');
 setNull('ads-choice');
+setNull('debugLine');
 ?>
 
 
@@ -58,9 +59,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 }
 ?>
-<base target="_top" href="https://ps-test-andrew.herokuapp.com">  
-<script src="js/jquery.min.js"></script>
-<script src="js/jquery.toast.js"></script>
+
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
+
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
     <meta charset="utf-8">
@@ -79,9 +81,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
      crossorigin="anonymous"></script>
 
     <!-- favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/favicon-16x16.png">
     <link rel="manifest" href="images/site.webmanifest">
 
     <script src="https://kit.fontawesome.com/a80489d7eb.js" crossorigin="anonymous"></script>
@@ -137,13 +139,14 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
 
     
-    <link rel="stylesheet" href="css/custom-bs.css">
-    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
-    <link rel="stylesheet" href="fonts/icomoon/style.css">
-    <link rel="stylesheet" href="fonts/line-icons/style.css">
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/jquery.toast.css">
-    <link rel="stylesheet" href="css/animate.min.css">
+
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/custom-bs.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/fonts/icomoon/style.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/fonts/line-icons/style.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.toast.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/animate.min.css">
         <!-- Navbar jQuery Workaround -->
     <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
@@ -1006,7 +1009,7 @@ Modal is not in use at the moment
 </style>
     
 <!-- MAIN CSS -->
-<link rel="stylesheet" href="css/style.css">    
+<link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/style.css">    
 
 
 
@@ -1045,7 +1048,7 @@ $.toast({
 
 $.toast({
     heading: 'Information',
-    text: 'Please click the link sent to your email, <?php echo htmlspecialchars($_SESSION['email']) ?>, to verify your account.',
+    text: 'Please click the link sent to your email, <?php echo $_SESSION['email']; ?>, to verify your account.',
     icon: 'info',
     showHideTransition: 'fade', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
@@ -1162,7 +1165,7 @@ $.toast({
   <script>
   $(".link1").click(function(){
 
-  window.location.href = "http://panicstudy.com/index";
+  window.location.href = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/index";
 
   });
   </script>
