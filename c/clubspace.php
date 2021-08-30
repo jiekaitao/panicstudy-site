@@ -90,10 +90,7 @@ if (mysqli_stmt_execute($stmt)) {
     $_SESSION['open_club_schools'] = [];
     $_SESSION['hasClubs'] = 1;
     while($row=mysqli_fetch_assoc($result)) {
-      array_push($_SESSION['open_club_states'], $row['school_state']);
-      array_push($_SESSION['open_club_names'], $row['club_name']);
-      array_push($_SESSION['open_club_schools'], $row['club_school']);
-      print_r("yes");
+      print_r($row);
     }
     
     
