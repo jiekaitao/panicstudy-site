@@ -82,6 +82,7 @@ $param_open = 1;
 
 if (mysqli_stmt_execute($query)) {
   mysqli_stmt_store_result($query);
+  $result = mysqli_stmt_get_result($stmt);
   if (mysqli_stmt_num_rows($query) == 0) {
     $_SESSION['hasClubs'] = 0;
   } else {
@@ -89,9 +90,7 @@ if (mysqli_stmt_execute($query)) {
     $_SESSION['open_club_names'] = [];
     $_SESSION['open_club_schools'] = [];
     $_SESSION['hasClubs'] = 1;
-    $rows = mysqli_fetch_assoc($query);
-
-    while($row=mysqli_fetch_assoc($query)) {
+    while($row=mysqli_fetch_assoc($result)) {
       array_push($_SESSION['open_club_states'], $row['school_state']);
       array_push($_SESSION['open_club_names'], $row['club_name']);
       array_push($_SESSION['open_club_schools'], $row['club_school']);
@@ -102,8 +101,7 @@ if (mysqli_stmt_execute($query)) {
   }
 }
 
-mysqli_stmt_close($stmt);
-mysqli_free_result($result); 
+mysqli_stmt_close($query);
 
 
 ?>
