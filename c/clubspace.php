@@ -155,7 +155,9 @@ mysqli_stmt_close($stmt);
   </div>
 </section>
 <section class="white-bg">
-
+    <h1><?php echo $_SESSION['open_club_names'][0];?></h1>
+    <h2><?php echo $_SESSION['open_club_schools'][0];?></h2>
+    <h4><?php echo $_SESSION['open_club_states'][0];?></h4>
 
 </section>
 <?php
