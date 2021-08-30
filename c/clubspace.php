@@ -82,7 +82,7 @@ $param_open = 1;
 
 if (mysqli_stmt_execute($stmt)) {
   $result = mysqli_stmt_get_result($stmt);
-  if (mysqli_stmt_num_rows($result) == 0) {
+  if (mysqli_stmt_num_rows($stmt) == 0) {
     $_SESSION['hasClubs'] = 0;
   } else {
     $_SESSION['open_club_states'] = [];
