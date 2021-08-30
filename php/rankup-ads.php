@@ -31,12 +31,12 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
                 // Close statement
                 mysqli_stmt_close($stmt);
 
-                //Remove the supporter rank    
-                $sql = "DELETE FROM supporters WHERE user_id = ?";
+                //Add the supporter rank    
+                $sql = "INSERT INTO supporters (user_id) VALUES (?)";
                 
                 $stmt = mysqli_prepare($link, $sql);
                 // Bind variables to the prepared statement as parameters
-                mysqli_stmt_bind_param($stmt, "s", $param_id);
+                mysqli_stmt_bind_param($stmt, "i", $param_id);
                 
                 // Set parameters
                 $param_id = $_SESSION['id'];
@@ -46,6 +46,15 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
 
                 // Close statement
                 mysqli_stmt_close($stmt);
+
+                include_once($_SERVER['DOCUMENT_ROOT'].'/imports/checkAdsEnabled.php');
+
+                if(checkAdsEnabled($_SESSION['id']) && $_SESSION['status'] != "banned") {
+
+                    //USER IS AN AD SUPPORTER
+                    $_SESSION['status'] = "supporter";
+
+                }
 
             }
 
