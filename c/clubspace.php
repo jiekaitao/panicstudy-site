@@ -1,6 +1,7 @@
 <?php
 
 session_start();
+$_SESSION['debugLine'] = true;
 if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == false) {
   header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
   exit();
