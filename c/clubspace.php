@@ -81,15 +81,15 @@ mysqli_stmt_bind_param($stmt, "i", $param_open);
 $param_open = 1;
 
 if (mysqli_stmt_execute($stmt)) {
-  $result = mysqli_stmt_store_result($stmt);
-  if (mysqli_stmt_num_rows($stmt) == 0) {
+  $result = mysqli_stmt_get_result($stmt);
+  if (mysqli_stmt_num_rows($result) == 0) {
     $_SESSION['hasClubs'] = 0;
   } else {
     $_SESSION['open_club_states'] = [];
     $_SESSION['open_club_names'] = [];
     $_SESSION['open_club_schools'] = [];
     $_SESSION['hasClubs'] = 1;
-    while($row=mysqli_fetch_assoc($stmt)) {
+    while($row=mysqli_fetch_assoc($result)) {
       array_push($_SESSION['open_club_states'], $row['school_state']);
       array_push($_SESSION['open_club_names'], $row['club_name']);
       array_push($_SESSION['open_club_schools'], $row['club_school']);
