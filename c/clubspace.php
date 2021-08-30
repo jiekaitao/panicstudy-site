@@ -81,8 +81,7 @@ mysqli_stmt_bind_param($stmt, "i", $param_open);
 $param_open = 1;
 
 if (mysqli_stmt_execute($stmt)) {
-  mysqli_stmt_store_result($stmt);
-  $result = mysqli_stmt_get_result($stmt);
+  $result = mysqli_stmt_store_result($stmt);
   if (mysqli_stmt_num_rows($stmt) == 0) {
     $_SESSION['hasClubs'] = 0;
   } else {
