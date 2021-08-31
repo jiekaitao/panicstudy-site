@@ -74,30 +74,25 @@ if (mysqli_stmt_execute($stmt)) {
 
 mysqli_stmt_close($stmt);
 
-$sql = "SELECT club_name, school_state, club_school FROM clubs WHERE open = ?";
-$stmt = mysqli_prepare($link, $sql);
+$sql = "SELECT club_name, school_state, club_school FROM clubs WHERE open = 1";
+$stmt = mysqli_query($link, $sql);
 
-mysqli_stmt_bind_param($stmt, "i", $param_open);
-$param_open = 1;
-
-if (mysqli_stmt_execute($stmt)) {
-  $result = mysqli_stmt_get_result($stmt);
-  if (mysqli_stmt_num_rows($stmt) == 0) {
-    $_SESSION['hasClubs'] = 0;
-  } else {
-    $_SESSION['open_club_states'] = [];
-    $_SESSION['open_club_names'] = [];
-    $_SESSION['open_club_schools'] = [];
-    $_SESSION['hasClubs'] = 1;
-    while($row=mysqli_fetch_assoc($result)) {
-      print_r($row);
-    }
-    
-    
+$result = mysqli_stmt_get_result($stmt);
+if (mysqli_num_rows($stmt) == 0) {
+  $_SESSION['hasClubs'] = 0;
+} else {
+  $_SESSION['open_club_states'] = [];
+  $_SESSION['open_club_names'] = [];
+  $_SESSION['open_club_schools'] = [];
+  $_SESSION['hasClubs'] = 1;
+  while($row=mysqli_fetch_assoc($result)) {
+    print_r($row);
   }
+  
+  
 }
 
-mysqli_stmt_close($stmt);
+mysqli_free_result($stmt);
 
 
 ?>
