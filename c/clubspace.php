@@ -86,7 +86,9 @@ if (mysqli_num_rows($stmt) == 0) {
   $_SESSION['open_club_schools'] = [];
   $_SESSION['hasClubs'] = 1;
   while($row=mysqli_fetch_assoc($result)) {
-    print_r($row);
+    print_r($row['club_name']);
+    print_r($row['school_state']);  
+    print_r($row['club_school']);
   }
   
   
