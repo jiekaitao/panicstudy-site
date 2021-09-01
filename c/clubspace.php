@@ -75,9 +75,8 @@ if (mysqli_stmt_execute($stmt)) {
 mysqli_stmt_close($stmt);
 
 $sql = "SELECT club_name, school_state, club_school FROM clubs WHERE open = 1";
-$stmt = mysqli_prepare($link, $sql);
+$stmt = mysqli_query($link, $sql);
 
-$result = mysqli_stmt_get_result($stmt);
 if (mysqli_num_rows($stmt) == 0) {
   $_SESSION['hasClubs'] = 0;
 } else {
@@ -85,7 +84,7 @@ if (mysqli_num_rows($stmt) == 0) {
   $_SESSION['open_club_names'] = [];
   $_SESSION['open_club_schools'] = [];
   $_SESSION['hasClubs'] = 1;
-  while($row=mysqli_fetch_assoc($result)) {
+  while($row=mysqli_fetch_assoc($stmt)) {
     print_r($row['club_name']);
     print_r($row['school_state']);  
     print_r($row['club_school']);
