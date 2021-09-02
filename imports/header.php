@@ -105,21 +105,21 @@ if($_SESSION['page']==$page) { ?>
               
               <ul class="dropdown">
                   <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li>
-                  <li><a href="portal">Portal</a></li>
-                  <li><a href="terms">Terms</a></li>
-                  <li><a href="c/manage">Manage Clubs</a></li>
-                  <li><a href="check-hours">Check Hours</a></li>
-                  <li><a href="c/clubspace">Clubspace</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Portal</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Terms</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/manage">Manage Clubs</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/check-hours">Check Hours</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/clubspace">Clubspace</a></li>
                   <li><span style='opacity: 0'>f</span></li>
                   <li><hr></li>
                   <li><span style='opacity: 0'>f</span><b> Support Articles</b></li>
                   <li><hr></li>
-                  <li><a href="verification">Email Verification</a></li>
-                  <li><a href="student-benefits">Student Benefits</a></li>
-                  <li><a href="student-educator-overview">Student Educator Program</a></li>
-                  <li><a href="invite">Inviting Schoolmates</a></li>
-                  <li><a href="about-domains">About Email Domains</a></li>
-                  <li><a href="faq">Frequently Asked Questions (FAQ)</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification">Email Verification</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-benefits">Student Benefits</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-educator-overview">Student Educator Program</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/invite">Inviting Schoolmates</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains">About Email Domains</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/faq">Frequently Asked Questions (FAQ)</a></li>
 
                 </ul>
               </li>
