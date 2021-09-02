@@ -148,10 +148,14 @@ mysqli_free_result($stmt);
   </div>
 </section>
 <section class="white-bg">
-    <h1><?php echo $_SESSION['open_club_names'][0];?></h1>
-    <h2><?php echo $_SESSION['open_club_schools'][0];?></h2>
-    <h4><?php echo $_SESSION['open_club_states'][0];?></h4>
-
+    <?php
+      $count = 0;
+      foreach($_SESSION['open_club_names'] as $clubname) {
+        echo "<a class='cardf' href='#'> <div class='cardf__background' style='background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.95;'></div> <div class='cardf__content'><p class='cardf__category'>{$_SESSION['open_club_schools'][$count]}</p><h3 class='cardf__heading'>{$_SESSION['open_club_names'][$count]}</h3></div></a>";
+        $count++;
+      }
+    
+    ?>
 </section>
 <?php
   include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
