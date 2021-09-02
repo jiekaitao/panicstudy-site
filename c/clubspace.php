@@ -235,7 +235,6 @@ mysqli_free_result($stmt);
       gap: 1px 1px;
       grid-template-areas: ". ." ". .";
     }
-
 </style>
 <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
   <div class="container">
@@ -255,7 +254,6 @@ mysqli_free_result($stmt);
     <?php
       $count = 0;
       foreach($_SESSION['open_club_names'] as $clubname) {
-        echo "<a class='cardf' href='#'> <div class='cardf__background' style='background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.95;'></div> <div class='cardf__content'><p class='cardf__category'>{$_SESSION['open_club_schools'][$count]}</p><h3 class='cardf__heading'>{$_SESSION['open_club_names'][$count]}</h3></div></a>";
         $count++;
       }
     
