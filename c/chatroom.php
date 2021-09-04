@@ -30,7 +30,15 @@ require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 //add variable grab where user_id is * AND domain = {domain}
 
 //clubid
-$clubid = 1;
+$sql = "SELECT club_id FROM clubs WHERE domain = ?";
+$stmt = mysqli_prepare($link, $sql);
+mysqli_stmt_bind_param($stmt, "s", $param_domain);
+$param_domain = $_SESSION['domain'];
+mysqli_stmt_execute($stmt);
+mysqli_stmt_store_result($stmt);
+mysqli_stmt_bind_result($stmt, $clubid);
+mysqli_stmt_fetch($stmt);
+mysqli_stmt_close($stmt);
 $_SESSION['clubidChat'] = $clubid;
 //$_SESSION['status'] if user is supporter or not
 
