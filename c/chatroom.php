@@ -157,7 +157,7 @@ input { font:12px arial; }
   //PHP CLIENT-SIDE COMMANDS
   function whoami() {
     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-    fwrite($fp, "<div class='msgln'><br>First Name: <b> " .$_SESSION['name']."</b> | ID: ".$_SESSION['id']." | Membership: ".$_SESSION['status']." | Email: ".$_SESSION['email']." | Username: " .$_SESSION['specusername'].".<br> <br></div>");
+    fwrite($fp, "<div class='msgln'><br>First Name: <b> " .$_SESSION['name']."</b> | ID: ".$_SESSION['id']." | Membership: ".$_SESSION['status']." | Email: ".$_SESSION['email']." | Username: " .$_SESSION['chatName'].".<br> <br></div>");
     fclose($fp);
 }
   ?>
