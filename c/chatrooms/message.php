@@ -113,95 +113,109 @@ if ($commandtest == "/") {
     
     
     
-    //members
+//members
+
+
+if ($_SESSION["status"] == "member") {
     
+    if ($pieces[0] == "/nick") {
+        $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
+        fwrite($fp, "<div class='msgln'><br>Hey there! Only 'Supporters' can do that command. To become a supporter, please disable your adblocker. <br></div>");
+        fclose($fp);
+    }
     
-    if ($_SESSION["status"] == "member") {
-        
-        if ($pieces[0] == "/nick") {
+    if ($pieces[0] == "/color") {
+        $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
+        fwrite($fp, "<div class='msgln'><br>Hey there! Only 'Supporters' can do that command. To become a supporter, please disable your adblocker. <br></div>");
+        fclose($fp);
+    }
+    
+}
+
+
+if ($_SESSION["status"] == "supporter") {
+    if ($text == "/clear") {
+        //do code
+        $filealloc = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', "w") or die("Unable to open file!");
+        $txt = "<center><div class='msgln'><b>Panic Study!</b><br></div><div class='msgln' style='color: red';><i>Do not share sensitive or forbidden content.<br></div><div class='msgln' style='color: gray;'><i>Club Chatroom<br>Do not use during class.</div>★━━━━━━━━━━━━━━━━━━━━★<br><br><br></center>";
+        fwrite($filealloc, $txt);
+        fclose($filealloc);
+    }
+    
+
+
+
+
+
+
+    
+    //nickname
+    $pizza  = $text;
+    $pieces = explode(" ", $pizza);
+    if ($pieces[0] == "/nick") {
+        //do code
+        if ($pieces2[1] == "reset") {
+            $_SESSION["chatName"] = $_SESSION["username"];
+            $fp                       = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
+            fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>to undo your nickname, please refresh the page.<br> <br></div>");
+            fclose($fp);
+            $_SESSION["usingalias"]   = "false";
+        } else {
+            $pieces[1] .= " ✻";
+            $_SESSION['chatName'] = $pieces[1];
+            $_SESSION["usingalias"]   = "true";
+            
+            
             $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-            fwrite($fp, "<div class='msgln'><br>Hey there! Only 'Supporters' can do that command. To become a supporter, please disable your adblocker. <br></div>");
+            fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>for Nickname changes to take effect, please refresh the page.<br> <br></div>");
             fclose($fp);
         }
         
-        if ($pieces[0] == "/color") {
-            $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-            fwrite($fp, "<div class='msgln'><br>Hey there! Only 'Supporters' can do that command. To become a supporter, please disable your adblocker. <br></div>");
-            fclose($fp);
+        //color
+        $pizza2  = $text;
+        $pieces2 = explode(" ", $pizza2);
+        if ($pieces2[0] == "/color") {
+            
+            if ($pieces2[1] == "reset") {
+                
+                if ($_SESSION["status"] == "member") {
+                    $_SESSION['chatcolor'] = "black";
+                } elseif ($_SESSION["status"] == "supporter") {
+                    $_SESSION['chatcolor'] = "#00c3ff";
+                } elseif ($_SESSION["status"] == "admin") {
+                    $_SESSION['chatcolor'] = "red";
+                } elseif ($_SESSION["status"] == "jack") {
+                    $_SESSION['chatcolor'] = "black";
+                } else {
+                    $_SESSION['chatcolor'] = "black";
+                }
+                
+                $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
+                fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has reverted to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
+                fclose($fp);
+            } else {
+                
+                $_SESSION['chatcolor'] = $pieces2[1];
+                
+                $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
+                fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has changed to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
+                fclose($fp);
+                
+            }
         }
-        
-        
-        
         
         
     }
     
-    //supporters commands
-    if ($_SESSION["status"] == "supporter") {
-        //nickname
-        $pizza  = $text;
-        $pieces = explode(" ", $pizza);
-        if ($pieces[0] == "/nick") {
-            //do code
-            if ($pieces2[1] == "reset") {
-                $_SESSION["chatName"] = $_SESSION["username"];
-                $fp                       = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['username'] . ", </i>to undo your nickname, please refresh the page.<br> <br></div>");
-                fclose($fp);
-                $_SESSION["usingalias"]   = "false";
-            } else {
-                $pieces[1] .= " ✻";
-                $_SESSION['chatName'] = $pieces[1];
-                $_SESSION["usingalias"]   = "true";
-                
-                
-                $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['username'] . ", </i>for Nickname changes to take effect, please refresh the page.<br> <br></div>");
-                fclose($fp);
-            }
-            
-        }
-            
-            
-            
-            //color
-            
-            $pizza2  = $text;
-            $pieces2 = explode(" ", $pizza2);
-            if ($pieces2[0] == "/color") {
-                
-                //do code
-                
-                
-                if ($pieces2[1] == "reset") {
-                    
-                    if ($_SESSION["status"] == "member") {
-                        $_SESSION['chatcolor'] = "black";
-                    } elseif ($_SESSION["status"] == "supporter") {
-                        $_SESSION['chatcolor'] = "#00c3ff";
-                    } elseif ($_SESSION["status"] == "admin") {
-                        $_SESSION['chatcolor'] = "red";
-                    } elseif ($_SESSION["status"] == "jack") {
-                        $_SESSION['chatcolor'] = "black";
-                    } else {
-                        $_SESSION['chatcolor'] = "black";
-                    }
-                    
-                    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has reverted to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
-                    fclose($fp);
-                } else {
-                    
-                    $_SESSION['chatcolor'] = $pieces2[1];
-                    
-                    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has changed to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
-                    fclose($fp);
-                    
-                }
-            }
-        }
+}
+
     
+
+
+
+
+
+
     //admins commands
     if ($_SESSION["status"] == "admin") {
         
@@ -241,9 +255,6 @@ if ($commandtest == "/") {
         $pieces2 = explode(" ", $pizza2);
         if ($pieces2[0] == "/color") {
             
-            //do code
-            
-            
             if ($pieces2[1] == "reset") {
                 
                 if ($_SESSION["status"] == "member") {
@@ -276,80 +287,6 @@ if ($commandtest == "/") {
     
     
     
-    
-    
-    
-    
-    
-    
-    if ($_SESSION["status"] == "supporter") {
-        if ($text == "/clear") {
-            //do code
-            $filealloc = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', "w") or die("Unable to open file!");
-            $txt = "<center><div class='msgln'><b>Panic Study!</b><br></div><div class='msgln' style='color: red';><i>Do not share sensitive or forbidden content.<br></div><div class='msgln' style='color: gray;'><i>Club Chatroom<br>Do not use during class.</div>★━━━━━━━━━━━━━━━━━━━━★<br><br><br></center>";
-            fwrite($filealloc, $txt);
-            fclose($filealloc);
-        }
-        
-        //nickname
-        $pizza  = $text;
-        $pieces = explode(" ", $pizza);
-        if ($pieces[0] == "/nick") {
-            //do code
-            if ($pieces2[1] == "reset") {
-                $_SESSION["chatName"] = $_SESSION["username"];
-                $fp                       = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>to undo your nickname, please refresh the page.<br> <br></div>");
-                fclose($fp);
-                $_SESSION["usingalias"]   = "false";
-            } else {
-                $pieces[1] .= " ✻";
-                $_SESSION['chatName'] = $pieces[1];
-                $_SESSION["usingalias"]   = "true";
-                
-                
-                $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>for Nickname changes to take effect, please refresh the page.<br> <br></div>");
-                fclose($fp);
-            }
-            
-            //color
-            $pizza2  = $text;
-            $pieces2 = explode(" ", $pizza2);
-            if ($pieces2[0] == "/color") {
-                
-                if ($pieces2[1] == "reset") {
-                    
-                    if ($_SESSION["status"] == "member") {
-                        $_SESSION['chatcolor'] = "black";
-                    } elseif ($_SESSION["status"] == "supporter") {
-                        $_SESSION['chatcolor'] = "#00c3ff";
-                    } elseif ($_SESSION["status"] == "admin") {
-                        $_SESSION['chatcolor'] = "red";
-                    } elseif ($_SESSION["status"] == "jack") {
-                        $_SESSION['chatcolor'] = "black";
-                    } else {
-                        $_SESSION['chatcolor'] = "black";
-                    }
-                    
-                    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has reverted to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
-                    fclose($fp);
-                } else {
-                    
-                    $_SESSION['chatcolor'] = $pieces2[1];
-                    
-                    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-                    fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has changed to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
-                    fclose($fp);
-                    
-                }
-            }
-            
-            
-        }
-        
-    }
     
     if ($_SESSION["status"] == "jack") {
         if ($text == "/alert") {
