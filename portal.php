@@ -207,7 +207,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
             ?>
 
           <a class="cardf grid-container" href="/" style='opacity: 0.95; height: 50%;'>
-            <div class="cardf__background" style="background-image: url(https://<?php echo $_SERVER['HTTP_ROOT']; ?>/images/portalClubsBG.jpg ); opacity: 0.9;" id="stripes"></div>
+            <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
             <div class="cardf__content">
               <p class="cardf__category">Clubs</p>
               <h3 class="cardf__heading">Visit<span style='opacity: 0'>f</span>My Club<span style='opacity: 0'>f</span>Space</h3>
@@ -216,15 +216,15 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
           <a class="cardf grid-container" href="/" style='opacity: 0.95; height: 50%;'>
-            <div class="cardf__background" style="background-image: url(https://<?php echo $_SERVER['HTTP_ROOT']; ?>/images/portalClubsBG.jpg ); opacity: 0.9;" id="stripes"></div>
+            <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
             <div class="cardf__content">
               <p class="cardf__category">Clubs</p>
-              <h3 class="cardf__heading">Manage<span style='opacity: 0'>f</span>Club Subjects</h3>
+              <h3 class="cardf__heading">Manage My<span style='opacity: 0'>f</span>Club Subjects</h3>
             </div>
           </a>
 
           <a class="cardf grid-container" href="/" style='opacity: 0.95; height: 50%;'>
-            <div class="cardf__background" style="background-image: url(https://<?php echo $_SERVER['HTTP_ROOT']; ?>/images/portalClubsBG.jpg ); opacity: 0.9;" id="stripes"></div>
+            <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
             <div class="cardf__content">
               <p class="cardf__category">Clubs</p>
               <h3 class="cardf__heading">Manage My<span style='opacity: 0'>f</span>Clubs</h3>
@@ -233,7 +233,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
           <a class="cardf grid-container" href="/" style='opacity: 0.95; height: 50%;'>
-            <div class="cardf__background" style="background-image: url(https://<?php echo $_SERVER['HTTP_ROOT']; ?>/images/portalClubsBG.jpg ); opacity: 0.9;" id="stripes"></div>
+            <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
             <div class="cardf__content">
               <p class="cardf__category">Clubs</p>
               <h3 class="cardf__heading">Get Clubs<span style='opacity: 0'>f</span>Support</h3>
@@ -246,37 +246,37 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
           ?>
           <!-- Clubs (Has but not enrolled) -->
 
-          <a class="cardf grid-container" href="/" style='opacity: 0.50; height: 50%;'>
-            <div class="cardf__background" style="background-image: url(https://<?php echo $_SERVER['HTTP_ROOT']; ?>/images/portalClubsBG.jpg ); opacity: 0.9;" id="stripes"></div>
+          <a class="cardf grid-container" href="/" style='opacity: 0.95; height: 50%;'>
+            <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
             <div class="cardf__content">
               <p class="cardf__category">Clubs</p>
-              <h3 class="cardf__heading">Visit<span style='opacity: 0'>f</span>My Club<span style='opacity: 0'>f</span>Space <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
+              <h3 class="cardf__heading">Visit<span style='opacity: 0'>f</span>My Club<span style='opacity: 0'>f</span>Space</h3>
             </div>
           </a>
 
 
-          <a class="cardf grid-container" href="/" style='opacity: 0.50; height: 50%;'>
-            <div class="cardf__background" style="background-image: url(https://<?php echo $_SERVER['HTTP_ROOT']; ?>/images/portalClubsBG.jpg ); opacity: 0.9;" id="stripes"></div>
+          <a class="cardf grid-container" href="/" style='opacity: 0.95; height: 50%;'>
+            <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
             <div class="cardf__content">
               <p class="cardf__category">Clubs</p>
-              <h3 class="cardf__heading">Manage My<span style='opacity: 0'>f</span>Club Subjects <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
+              <h3 class="cardf__heading">Manage My<span style='opacity: 0'>f</span>Club Subjects</h3>
             </div>
           </a>
 
-          <a class="cardf grid-container" href="/" style='opacity: 0.50; height: 50%;'>
-            <div class="cardf__background" style="background-image: url(https://<?php echo $_SERVER['HTTP_ROOT']; ?>/images/portalClubsBG.jpg ); opacity: 0.9;" id="stripes"></div>
+          <a class="cardf grid-container" href="/" style='opacity: 0.95; height: 50%;'>
+            <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
             <div class="cardf__content">
               <p class="cardf__category">Clubs</p>
-              <h3 class="cardf__heading">Manage My<span style='opacity: 0'>f</span>Clubs <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
+              <h3 class="cardf__heading">Manage My<span style='opacity: 0'>f</span>Clubs</h3>
             </div>
           </a>
 
 
-          <a class="cardf grid-container" href="/" style='opacity: 0.50; height: 50%;'>
-            <div class="cardf__background" style="background-image: url(https://<?php echo $_SERVER['HTTP_ROOT']; ?>/images/portalClubsBG.jpg ); opacity: 0.9;" id="stripes"></div>
+          <a class="cardf grid-container" href="/" style='opacity: 0.95; height: 50%;'>
+            <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
             <div class="cardf__content">
               <p class="cardf__category">Clubs</p>
-              <h3 class="cardf__heading">Get Clubs<span style='opacity: 0'>f</span>Support <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
+              <h3 class="cardf__heading">Get Clubs<span style='opacity: 0'>f</span>Support</h3>
             </div>
           </a>
 
