@@ -5,11 +5,6 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php?location=' . urlencode($_SERVER['REQUEST_URI']));
     exit();
   }
-  
-
-  die("test");
-
-
 
 
 $DB_SERVER = getenv('DB_HOST');
