@@ -10,27 +10,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   $clubname = $_POST['club_domain'];
 
+} elseif(isset($_GET['club'])) {
+  $clubname = $_GET['club'];
+} else {
+  $clubname = false;
 }
 
-
-//Checks if the respective session variable is set. If not, set it to null to prevent
-//undefined indexes
-
-if(!isset($clubname)) {
-
-  $clubname = "null";
-
-} 
- 
-
-
-
-if (isset($_GET['club']) || isset($clubname)) {
-
-  if(!isset($clubname) && isset($_GET['club'])) {
-    $clubname = htmlspecialchars($_GET['club']);
-    die($clubname);
-  }
+if ($clubname != false) {
 
 
   //SQL STMT #1 WORKS. IT SEARCHES FOR CLUBS WHERE DOMAIN IS USER PROVIDED (EITHER THROUGH GET VARIABLE OR POST)
