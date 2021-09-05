@@ -37,6 +37,46 @@ function getUserID() {
   mysqli_stmt_close($stmt);
 }
 
+// -------------------------------------------------------------------------
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// |                            getOpenClubs                               |
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// -------------------------------------------------------------------------
+function getOpenClubs() {
+  $sql = "SELECT club_id FROM clubs WHERE open = 1";
+  $stmt = mysqli_prepare($link, $sql);
+
+  $open_clubs = [];
+  mysqli_stmt_execute($stmt);
+  mysqli_stmt_store_result($stmt);
+  if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $club_id);
+    mysqli_stmt_fetch($stmt);
+    array_push($open_clubs, $club_id);
+  } else if (mysqli_stmt_num_rows($stmt) == 0) {
+      return false;
+  } else {
+    $result = mysqli_stmt_get_result($stmt);
+    while ($row = mysqli_fetch_array($res)) {
+      foreach ($row as $r) {
+        array_push($open_clubs, $r);
+      }
+    }
+  }
+  sleep(0.5);
+  return $open_clubs;
+  mysqli_stmt_close($stmt);
+}
+
+if (checkEnrollment($link, getUserID(), getClubID($link, $_SESSION['domain'])) === false) {
+  die("You are not in a club!");
+}
+
+
 
 
 ?>
@@ -195,11 +235,7 @@ function getUserID() {
 </section>
 <section class="white-bg">
     <?php
-      $count = 0;
-      foreach($_SESSION['open_club_names'] as $clubname) {
-        
-        $count++;
-      }
+      echo getOpenClubs();
     
     ?>
 </section>
