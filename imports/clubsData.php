@@ -1,26 +1,7 @@
 <?php
 //This PHP script assumes that the logged in user is enrolled
 //This script can reach data variables externally
-session_start();
-
-
-
-
-
-
-
-
-//database config/password info
-require($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-
-
-
-
-
-
-
-
-
+//ASSUMES SESSION START AND CONFIG IMPORT
 
 
 
