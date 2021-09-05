@@ -33,7 +33,12 @@ $logo = getClubLogo($link, $clubname);
 
   $displayClub = true;
 
+} elseif(getClubName($link, $clubname)) {
+  //User entered club through get or post does not exist
+  $displayClub = "invalid";
+  
 } else {
+  //no post or get method evoked
   $displayClub = false;
 }
 ?>
@@ -46,7 +51,7 @@ $logo = getClubLogo($link, $clubname);
     <div class="row">
       <div class="col-md-7">
       <?php if($clubname != "null") { ?>
-        <h1 class="text-white font-weight-bold">Club Inspector | <?php echo htmlspecialchars($clubname); ?></h1>
+        <h1 class="text-white font-weight-bold">Club Inspector <?php if($displayClub) { echo htmlspecialchars($clubname); } ?></h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span><span class="mx-2 slash">/</span>
