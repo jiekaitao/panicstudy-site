@@ -17,12 +17,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $clubname = false;
 }
 
-if ($clubname != false && getClubName($clubname) != false) {
+if ($clubname != false && getClubName($link, $clubname) != false) {
 
-$club_name = getClubName($clubname);
-$created_at = getClubFoundingDate($clubname);
-$school_state = getClubState($clubname);
-$logo = getClubLogo($clubname);
+$club_name = getClubName($link, $clubname);
+$created_at = getClubFoundingDate($link, $clubname);
+$school_state = getClubState($link, $clubname);
+$logo = getClubLogo($link, $clubname);
 
   //convert unix timestamp to format meant for mortals. 
   $date = new DateTime();
