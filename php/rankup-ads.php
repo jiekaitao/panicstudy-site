@@ -25,8 +25,8 @@ if($_SESSION["loggedin"] == true) {
             // Store result
             mysqli_stmt_store_result($stmt);
             
-            // Check if username exists, if yes then continue to remove
-            if(mysqli_stmt_num_rows($stmt) == 1){
+            // Check if username exists, if not then add
+            if(mysqli_stmt_num_rows($stmt) != 1){
 
                 // Close statement
                 mysqli_stmt_close($stmt);
