@@ -49,14 +49,14 @@ $row_cntf = $row[0];
 mysqli_stmt_close($stmt);
 
     
-  if ($row_cntf != 0) 
-      { 
-        $_SESSION['club_err'] = "club exists";
-        header('location: https://'.$_SERVER["HTTP_HOST"].'');
-        exit();
-      } 
-    // close the result. 
-    mysqli_free_result($result); 
+if ($row_cntf != 0) 
+{ 
+  $_SESSION['club_err'] = "club exists";
+  header('location: https://'.$_SERVER["HTTP_HOST"].'');
+  exit();
+} 
+// close the result. 
+//mysqli_free_result($result); 
 
 
   $sql = "SELECT COUNT(id) AS verifiedUsers FROM users WHERE domain = ? AND status<>'unverified'"; 
@@ -75,7 +75,7 @@ mysqli_stmt_close($stmt);
   // Close statement
   mysqli_stmt_close($stmt);
   // close the result. 
-  mysqli_free_result($result); 
+  //mysqli_free_result($result); 
   
   if ($row_cnt >= 3) {
 
@@ -93,7 +93,7 @@ mysqli_stmt_close($stmt);
     $row_cntf = $row[0];
 
     
-    mysqli_stmt_store_result($stmt);
+    //mysqli_stmt_store_result($stmt);
     // Close statement
     mysqli_stmt_close($stmt);
     // close the result. 
@@ -133,7 +133,7 @@ $row = $stmt->get_result()->fetch_row();
 $row_cntf = $row[0];
 
 
-mysqli_stmt_store_result($stmt);
+//mysqli_stmt_store_result($stmt);
 // Close statement
 mysqli_stmt_close($stmt);
 // close the result. 
@@ -162,7 +162,7 @@ $row = $stmt->get_result()->fetch_row();
 $row_cnt = $row[0];
 
 
-mysqli_stmt_store_result($stmt);
+//mysqli_stmt_store_result($stmt);
 // Close statement
 mysqli_stmt_close($stmt);
 // close the result. 
@@ -187,7 +187,7 @@ mysqli_free_result($result);
       $row_cntf = $row[0];
       
       
-      mysqli_stmt_store_result($stmt);
+      //mysqli_stmt_store_result($stmt);
       // Close statement
       mysqli_stmt_close($stmt);
       // close the result. 
