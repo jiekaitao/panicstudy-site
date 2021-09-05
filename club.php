@@ -427,6 +427,21 @@ $logo = getClubLogo($link, $clubname);
 
     
 
+<?php } elseif($displayClub == "invalid") { ?>
+
+  
+  <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
+            <h2 class="text-red">Invalid Club</h2>
+            <p class="mb-5 lead text-white"><?php echo htmlspecialchars($club_name) ?> has not formed a study club yet!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
 <?php } else { ?>
 
 
@@ -438,7 +453,7 @@ $logo = getClubLogo($link, $clubname);
             <p class="mb-5 lead text-white">Easily find information regarding a study club.</p>
           </div>
           <div class="col-md-6 ml-auto align-self-end">
-            <img src="https://<?php echo $_SERVER['HTTP_HOST']?>/images/online-study.png" alt="Image" class="img-fluid" style='width: 50%; height: auto;'>
+            <img src="https://<?php echo $_SERVER['HTTP_HOST']?>/images/online-study.png" alt="Image" class="img-fluid" style='width: 35%; height: auto;'>
           </div>
         </div>
       </div>
