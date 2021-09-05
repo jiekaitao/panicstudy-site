@@ -439,7 +439,7 @@ mysqli_stmt_close($stmt);
             <p class="mb-5 lead text-white">Easily find information regarding a study club.</p>
           </div>
           <div class="col-md-6 ml-auto align-self-end">
-            <img src="https://<?php echo $_SERVER['HTTP_HOST']?>/images/online-study.png" alt="Image" class="img-fluid">
+            <img src="https://<?php echo $_SERVER['HTTP_HOST']?>/images/online-study.png" alt="Image" class="img-fluid" style='width: 50%; height: auto;'>
           </div>
         </div>
       </div>

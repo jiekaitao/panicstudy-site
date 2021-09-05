@@ -9,7 +9,9 @@ define('DB_PASSWORD', getenv('DB_PASSWORD'));
 define('DB_NAME', getenv('DB_NAME'));
 
 
-
+if($_SERVER['HTTP_HOST'] != "panicstudy.com") {
+    $_SESSION['debugLine'] = true;
+}
 
 
 if ($_SESSION['debugLine'] == true) {
