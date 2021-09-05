@@ -82,7 +82,7 @@ $logo = getClubLogo($link, $clubname);
       <center>
       <br>
       <br>
-      <input type="text" placeholder="Search Study Clubs by Domain" style='width: 50%' class="form-control" name="club_domain" value="<?php echo htmlspecialchars($club_domain); ?>" required>
+      <input type="text" placeholder="Search Study Clubs by Domain" style='width: 50%' class="form-control" name="club_domain" required>
       <br>
       <br>
       <?php 
