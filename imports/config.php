@@ -17,4 +17,13 @@ if($link === false){
     die("ERROR: Could not connect. " . mysqli_connect_error());
 }
 
+if($_SERVER['HTTP_HOST'] != "panicstudy.com") {
+    $_SESSION['debugLine'] = true;
+}
+
+
+if ($_SESSION['debugLine'] == true) {
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+}
+
 ?>
