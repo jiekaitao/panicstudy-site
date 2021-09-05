@@ -2,27 +2,15 @@
 //This PHP script assumes that the logged in user is enrolled
 //This script can reach data variables externally
 //ASSUMES SESSION START AND CONFIG IMPORT
-
-$DB_SERVER = getenv('DB_HOST');
-$DB_USERNAME = getenv('DB_USER');
-$DB_PASSWORD = getenv('DB_PASSWORD');
-$DB_NAME = getenv('DB_NAME');
-
-$link = mysqli_connect($DB_SERVER, $DB_USERNAME, $DB_PASSWORD, $DB_NAME);
-
-// Check connection
-if($link === false){
-    die("ERROR: Could not connect. " . mysqli_connect_error());
-}
-
-
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 //                                                     in_clubs table                                           //
 //                                                                                                              //
 //                      Most functions here need a user_id and club_id to cross compare with.                   //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 function checkEnrollment($user_id, $club_id) {
-    $sql = "SELECT * FROM in_clubs WHERE user_id = ? AND club_id = ?";
+    $sql = "SELECT role FROM in_clubs WHERE user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ss", $param_user_id, $param_club_id);
     $param_user_id = $user_id;
