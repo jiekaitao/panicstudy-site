@@ -1,7 +1,8 @@
 <?php
 session_start();
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-
+$_SESSION["page"] = "Search Club";
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -10,41 +11,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   $clubname = $_POST['club_domain'];
 
+} elseif(isset($_GET['club'])) {
+  $clubname = $_GET['club'];
+} else {
+  $clubname = false;
 }
 
+if ($clubname != false && getClubName($clubname) != false) {
 
-//Checks if the respective session variable is set. If not, set it to null to prevent
-//undefined indexes
-
-if(!isset($clubname)) {
-
-  $clubname = "null";
-
-} 
- 
-
-
-
-if (isset($_GET['club']) || isset($clubname)) {
-
-  if(!isset($clubname) && isset($_GET['club'])) {
-    $clubname = htmlspecialchars($_GET['club']);
-    die($clubname);
-  }
-
-
-  //SQL STMT #1 WORKS. IT SEARCHES FOR CLUBS WHERE DOMAIN IS USER PROVIDED (EITHER THROUGH GET VARIABLE OR POST)
-  // Prepare a select statement
-  $sql = "SELECT club_name, created_at, school_state, logo FROM clubs WHERE domain = ?";
-  $stmt = mysqli_prepare($link, $sql);
-  mysqli_stmt_bind_param($stmt, "s", $param_domain);
-  $param_domain = $_SESSION['domain'];
-  mysqli_stmt_execute($stmt);
-  mysqli_stmt_store_result($stmt);
-  mysqli_stmt_bind_result($stmt, $club_name, $created_at, $school_state, $logo);
-  mysqli_stmt_fetch($stmt);
-  mysqli_stmt_close($stmt);
-
+$club_name = getClubName($clubname);
+$created_at = getClubFoundingDate($clubname);
+$school_state = getClubState($clubname);
+$logo = getClubLogo($clubname);
 
   //convert unix timestamp to format meant for mortals. 
   $date = new DateTime();
@@ -53,73 +31,32 @@ if (isset($_GET['club']) || isset($clubname)) {
   $date->setTimestamp($created_at);
   //echo $date->format('Y') . "\n";
 
-  $sql = "SELECT club_name FROM clubs WHERE club_name = ?";
-  $stmt = mysqli_prepare($link, $sql);
+  $displayClub = true;
 
-  if ($stmt == true) {
-    mysqli_stmt_bind_param($stmt, 's', $param_club);
-    $param_club = $clubname;
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-
-  } else {
-    $_SESSION['clubQuery'] = "not found";
-    exit();
-  }
 
 } else {
-
-  //SQL STMT #2 HAS YET TO BE TESTED
-  //DESIGNED TO SEARCH FOR USER CLUB IF IT EXISTS
-  $sql = "SELECT club_name, created_at, school_state, logo FROM clubs WHERE domain = ?";
-  $stmt = mysqli_prepare($link, $sql);
-  mysqli_stmt_bind_param($stmt, "s", $param_domain);
-  $param_domain = $_SESSION['domain'];
-  if(mysqli_stmt_execute($stmt)) {
-  mysqli_stmt_store_result($stmt);
-  mysqli_stmt_bind_result($stmt, $club_name, $created_at, $school_state, $logo);
-  mysqli_stmt_fetch($stmt);
-
-  mysqli_stmt_close($stmt);
-  mysqli_close($link);
-
-  //convert unix timestamp to format meant for mortals. 
-  $date = new DateTime();
-  //echo $date->format('U = Y-m-d H:i:s') . "\n";
-
-  $date->setTimestamp($created_at);
-  //echo $date->format('Y') . "\n";
-  }
-
+  $displayClub = false;
 }
-
 
 
 
 
 mysqli_stmt_close($stmt);
-
-
-
-
-$_SESSION["page"] = "Clubs";
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-
 ?>
 
-<link rel="stylesheet" href="<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/css/club.css"/>
+<link rel="stylesheet" href="https://<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/css/club.css"/>
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/images/hero_1.jpg');" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">
       <?php if($clubname != "null") { ?>
-        <h1 class="text-white font-weight-bold">Club Homepage | <?php echo htmlspecialchars($clubname); ?></h1>
+        <h1 class="text-white font-weight-bold">Club Inspector | <?php echo htmlspecialchars($clubname); ?></h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span><span class="mx-2 slash">/</span>
-          <span class="text-white"><strong>Club Homepage</strong></span>
+          <span class="text-white"><strong>Club Inspector</strong></span>
         </div>
         <?php } else { ?>
         <h1 class="text-white font-weight-bold">Club Search</h1>
@@ -151,7 +88,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <center>
       <br>
       <br>
-      <input type="text" placeholder="Search Study Clubs" style='width: 50%' class="form-control" name="club_domain" value="<?php echo htmlspecialchars($club_domain); ?>" required>
+      <input type="text" placeholder="Search Study Clubs by Domain" style='width: 50%' class="form-control" name="club_domain" value="<?php echo htmlspecialchars($club_domain); ?>" required>
       <br>
       <br>
       <?php 
@@ -163,7 +100,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <hr>
     </form>
 
-
+<?php if($displayClub) { ?>
     <section class="site-section">
       <div class="container">
         <div class="row align-items-center mb-5">
@@ -488,24 +425,30 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     </section>
 
-    <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
+
+    
+
+<?php } else { ?>
+
+
+  <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
         <div class="row">
           <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
-            <h2 class="text-white">Get The Mobile Apps</h2>
-            <p class="mb-5 lead text-white">Lorem ipsum dolor sit amet consectetur adipisicing elit tempora adipisci impedit.</p>
-            <p class="mb-0">
-              <a href="#" class="btn btn-dark btn-md px-4 border-width-2"><span class="icon-apple mr-3"></span>App Store</a>
-              <a href="#" class="btn btn-dark btn-md px-4 border-width-2"><span class="icon-android mr-3"></span>Play Store</a>
-            </p>
+            <h2 class="text-white">Use the Search Bar Above!</h2>
+            <p class="mb-5 lead text-white">Easily find information regarding a study club.</p>
           </div>
           <div class="col-md-6 ml-auto align-self-end">
-            <img src="images/apps.png" alt="Image" class="img-fluid">
+            <img src="https://<?php echo $_SERVER['HTTP_HOST']?>/images/online-study.png" alt="Image" class="img-fluid" style='width: 50%; height: auto;'>
           </div>
         </div>
       </div>
     </section>
-    
+
+
+<?php } ?>
+
+
 <?php
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 ?>

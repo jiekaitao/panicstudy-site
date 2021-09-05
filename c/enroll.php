@@ -17,80 +17,23 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     $timee = new Datetime("now");
     $timestamp = $timee->format('U');
 
-    /*
-    #statement 1 gets the user_id
-    $sql = "SELECT id FROM users WHERE email = ?";
-    $stmt = mysqli_prepare($link, $sql);
 
-    mysqli_stmt_bind_param($stmt, "s", $param_email);
-    $param_email = $emailv;
-
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    mysqli_stmt_bind_result($stmt, $user_id_bound);
-    if(mysqli_stmt_fetch($stmt)){
-
-        // Store data in session variables
-        $user_id_temp = $user_id_bound;
-
-    }
-    mysqli_stmt_free_result($stmt);
-// Close statement
-mysqli_stmt_close($stmt);
-*/
-
-//Ignoring (the working) statement one, we are using $_SESSION['id']
-
-    #Statement 2 gets the club id
+    #Statement 1 gets the club id
     $sql = "SELECT club_id FROM clubs WHERE domain = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param_domain);
     $param_domain = $_SESSION['domain'];
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    mysqli_stmt_bind_result($stmt, $club_id_temp);
+    mysqli_stmt_bind_result($stmt, $club_id);
     mysqli_stmt_fetch($stmt);
-
-
-    die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
-
-        //debug line
-        if($stmt == false) {
-            die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
-        } else {
-            die('statement is true');
-        }
-
-    mysqli_stmt_close($stmt);
-
-    #Statement 2 gets the club id
-    $sql = "SELECT id FROM users WHERE domain = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "s", $param_domain);
-    $param_domain = $_SESSION['domain'];
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    mysqli_stmt_bind_result($stmt, $club_id_temp);
-    mysqli_stmt_fetch($stmt);
-    die("fff" . $club_id_temp);
     mysqli_stmt_close($stmt);
 
 
 
-
-    // Statement 3 will be the insertion
-    // Prepare an insert statement
+    // Statement 2 will be the insertion
     $sql = "INSERT INTO in_clubs (user_id, assoc_time, club_id, role) VALUES (?, ?, ?, ?)";
-
-
-
     $stmt = mysqli_prepare($link, $sql);
-
-    //debug line
-    if($stmt == false) {
-        die("<pre>".mysqli_error($link).PHP_EOL.$sql."</pre>");
-    }
-
 
     if ($stmt == true) {
         //if($stmt = mysqli_prepare($link, $sql)){
@@ -113,9 +56,6 @@ mysqli_stmt_close($stmt);
             header('location: https://'.$_SERVER["HTTP_HOST"].'');
             exit();
         }
-
-    // Where previous reversion comment ended
-
 
     }
     // Close statement
