@@ -44,7 +44,7 @@ $row = $stmt->get_result()->fetch_row();
 $row_cntf = $row[0];
 
 
-mysqli_stmt_store_result($stmt);
+//mysqli_stmt_store_result($stmt);
 // Close statement
 mysqli_stmt_close($stmt);
 
