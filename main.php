@@ -5,20 +5,21 @@
 <?php
 session_start();
 $_SESSION["page"] = "main";
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 ?>
 
 
 <!-- HOME -->
 
 <link href="https://fonts.googleapis.com/css?family=Raleway:200,100,400" rel="stylesheet" type="text/css" />
-    <section class="home-section section-hero overlay bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+<section class="home-section section-hero overlay bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
 
-      <div class="container">
-        <div class="row align-items-center justify-content-center">
-          <div class="col-md-12">
-            <div class="mb-5 text-center">
-            <div style='margin-top: -139px;'>
+<div class="container">
+<div class="row align-items-center justify-content-center">
+<div class="col-md-12">
+<div class="mb-5 text-center">
+<div style='margin-top: -139px;'>
 <div class='slide-in-blurred-top' style='animation-delay: 1.2s;'>
 <img src='https://rps-wrpc.github.io/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
 </div>
@@ -113,9 +114,9 @@ window.onload = function() {
   document.body.appendChild(css);
 };
 
-            </script>
-            <br>
-            <br>
+</script>
+<br>
+<br>
 <div class="bodyj fade-in" style='animation-delay: 2.88s;'>
 <div id="containerj">
   <a href="./clubs">
@@ -234,21 +235,10 @@ window.onload = function() {
 
             if ($result)
             {
-                // it return number of rows in the table.
-                $row_cnt = mysqli_num_rows($result);
-
-                  if ($row_cnt)
-                      {
-                        //printf("Number of rows in the table : " . $row_cnt);
-                      }
-                // close the result. (I commented this out because it's causing an unecessary error)
-                //might need to adjust for oop change
-
-                //mysqli_free_result($result);
+            // it return number of rows in the table.
+            $row_cnt = mysqli_num_rows($result);
             }
-            // Close statement (I commented this out because it's causing an unecessary error)
-            //mysqli_stmt_close($stmt);
-
+            
             ?>
             <h2 class="section-title mb-2">There are currently <?php echo htmlspecialchars($row_cnt); ?> study clubs</h2>
           </div>
@@ -267,48 +257,36 @@ window.onload = function() {
 
 
           <?php
-          for ($club_ascending_id = 1; $club_ascending_id <= 7; $club_ascending_id++) { ?>
-            <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <a href="job-single.html"></a>
-            <div class="job-listing-logo">
-
-            <?php
-
-                $sql = "SELECT club_id, club_name, associations, club_school, status FROM clubs WHERE club_id = ?";
+          for ($club_ascending_id = 1; $club_ascending_id <= 7; $club_ascending_id++) { 
+                $sql = "SELECT club_id, club_name, associations, club_school, status, domain FROM clubs WHERE club_id = ?";
                 $stmt = mysqli_prepare($link, $sql);
 
                 mysqli_stmt_bind_param($stmt, "i", $param_id);
                 $param_id = $club_ascending_id;
-
-
-                if (mysqli_stmt_execute($stmt) == false) {
-                  $_SESSION['sql_err'] = "Sorry! A visual element on this page could not be displayed for server issues.";
-                }
+                if (mysqli_stmt_execute($stmt) == false) { $_SESSION['sql_err'] = "Sorry! A visual element on this page could not be displayed for server issues.";}
                 mysqli_stmt_store_result($stmt);
-                mysqli_stmt_bind_result($stmt, $club_id_temp, $club_name_temp, $associations_temp, $club_school_temp, $status_temp);
+                mysqli_stmt_bind_result($stmt, $club_id_temp, $club_name_temp, $associations_temp, $club_school_temp, $status_temp, $domain_temp);
                 if(mysqli_stmt_fetch($stmt)){
-
-                  // Store data in more efficient variables
-                  $club_id = $club_id_temp;
-                  $club_name = $club_name_temp;
-                  $associations = $associations_temp;
-                  $club_school = $club_school_temp;
-                  $club_status = $status_temp;
+                  
             ?>
+            <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
+            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/?club=<?php echo $domain_temp; ?>"></a>
+            <div class="job-listing-logo">
 
+            
               <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid">
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
               <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2><?php echo htmlspecialchars($club_name) ?></h2>
-                <strong>Study Pacts: <?php echo htmlspecialchars($associations) ?></strong>
+                <h2><?php echo htmlspecialchars($club_name_temp) ?></h2>
+                <strong>Study Pacts: <?php echo htmlspecialchars($associations_temp) ?></strong>
               </div>
               <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> <?php echo htmlspecialchars($club_school); ?>
+                <span class="icon-room"></span> <?php echo htmlspecialchars($club_school_temp); ?>
               </div>
               <div class="job-listing-meta">
-                <?php if($club_status!="unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span> <?php } else { ?>
+                <?php if($status_temp!="unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span> <?php } else { ?>
                 <span class="badge badge-danger">VERIFIED ✖ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span><?php } ?>
               </div>
             </div>

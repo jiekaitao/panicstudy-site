@@ -6,9 +6,6 @@ session_start();
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
-//sendgrind (emails)
-require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
-
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 //                                                     in_clubs table                                           //
 //                                                                                                              //
