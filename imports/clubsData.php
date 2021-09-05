@@ -2,8 +2,8 @@
 //This PHP script assumes that the logged in user is enrolled
 //This script can reach data variables externally
 //ASSUMES SESSION START AND CONFIG IMPORT
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+
+
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 //                                                     in_clubs table                                           //
 //                                                                                                              //
