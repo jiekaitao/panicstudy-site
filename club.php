@@ -32,11 +32,6 @@ $logo = getClubLogo($link, $clubdomain);
   //echo $date->format('Y') . "\n";
 
   $displayClub = "valid";
-
-  if(getClubName($link, $clubdomain) == false) {
-    //User entered club through get or post does not exist
-    $displayClub = "invalid";
-  }
     
   
 } else {
@@ -44,6 +39,10 @@ $logo = getClubLogo($link, $clubdomain);
   $displayClub = "null";
 }
 
+if(getClubName($link, $clubdomain) == false) {
+  //User entered club through get or post does not exist
+  $displayClub = "invalid";
+}
 
 ?>
 
