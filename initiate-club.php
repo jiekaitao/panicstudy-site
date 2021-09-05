@@ -5,12 +5,31 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php?location=' . urlencode($_SERVER['REQUEST_URI']));
     exit();
   }
-//require_once "refreshdata.php";
+  
 
 
 
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+
+  $DB_SERVER = getenv('DB_HOST');
+$DB_USERNAME = getenv('DB_USER');
+$DB_PASSWORD = getenv('DB_PASSWORD');
+$DB_NAME = getenv('DB_NAME');
+
+$link = mysqli_connect($DB_SERVER, $DB_USERNAME, $DB_PASSWORD, $DB_NAME);
+
+// Check connection
+if($link === false){
+    die("ERROR: Could not connect. " . mysqli_connect_error());
+}
+
+
+
+
+
+
+
+//require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 
 
@@ -56,6 +75,7 @@ mysqli_stmt_close($stmt);
 
   $row = $stmt->get_result()->fetch_row();
   $row_cnt = $row[0];
+  mysqli_stmt_store_result($stmt);
 
   // Close statement
   mysqli_stmt_close($stmt);
