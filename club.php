@@ -2,7 +2,7 @@
 session_start();
 $_SESSION["page"] = "Search Club";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-require($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
