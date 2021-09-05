@@ -7,6 +7,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
   }
   
 
+  die("test");
 
 
 
@@ -24,8 +25,6 @@ if($link === false){
 }
 
 
-
-die("test");
 
 
 
