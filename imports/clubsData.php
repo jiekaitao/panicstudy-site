@@ -11,31 +11,7 @@ session_start();
 
 
 //database config/password info
-//require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-
-/* Database credentials. Assuming you are running MySQL
-server with default setting (user 'root' with no password) */
-
-if($_SERVER['HTTP_HOST'] != "panicstudy.com") {
-    $_SESSION['debugLine'] = true;
-}
-
-if ($_SESSION['debugLine'] == true) {
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-}
-
-/* Attempt to connect to MySQL database */
-$link = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
-
-// Check connection
-if($link === false){
-    die("ERROR: Could not connect. " . mysqli_connect_error());
-}
-
-
-
-
-
+require($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 
 
