@@ -7,7 +7,7 @@
     //g-recaptcha-front includes a button unless specified otherwise
 ?>
 
-<input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit"> 
+<input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit" id="captchaProtectedBtn" disabled="disabled"> 
 <?php } ?>
 
 
