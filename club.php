@@ -430,14 +430,14 @@ if(getClubName($link, $clubdomain) == false) {
 
     
 
-<?php } elseif($displayClub == "invalid") { ?>
+<?php } elseif($displayClub == "invalid") { $_SESSION['foundClub'] = "false"; ?>
 
   
   <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
         <div class="row">
           <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
-            <h2 class="text-red">Invalid Club</h2>
+            <h2 class="text-white" style="color: orange;">Invalid Club!</h2>
             <p class="mb-5 lead text-white"><?php echo htmlspecialchars($clubdomain) ?> has not formed a study club yet!</p>
           </div>
         </div>
