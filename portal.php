@@ -219,7 +219,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
             <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
             <div class="cardf__content">
               <p class="cardf__category">Clubs</p>
-              <h3 class="cardf__heading">Manage My<span style='opacity: 0'>f</span>Club Subjects</h3>
+              <h3 class="cardf__heading">Manage Club<span style='opacity: 0'>f</span>Subjects</h3>
             </div>
           </a>
 
@@ -259,7 +259,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
             <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
             <div class="cardf__content">
               <p class="cardf__category">Clubs</p>
-              <h3 class="cardf__heading">Manage My<span style='opacity: 0'>f</span>Club Subjects <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
+              <h3 class="cardf__heading">Manage Club<span style='opacity: 0'>f</span>Subjects <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
             </div>
           </a>
 
