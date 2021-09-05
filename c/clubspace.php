@@ -10,90 +10,202 @@ $_SESSION['page'] = "clubspace";
 
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
+// -------------------------------------------------------------------------
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// |                             getUserID                                 |
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// -------------------------------------------------------------------------
 
-// Gets user id
-$sql = "SELECT id FROM users WHERE username = ?";
-$stmt = mysqli_prepare($link, $sql);
+function getUserID() {
+  // Gets user id
+  $sql = "SELECT id FROM users WHERE username = ?";
+  $stmt = mysqli_prepare($link, $sql);
 
-mysqli_stmt_bind_param($stmt, "s", $param_username);
-$param_username = $_SESSION['username'];
+  mysqli_stmt_bind_param($stmt, "s", $param_username);
+  $param_username = $_SESSION['username'];
 
-if (mysqli_stmt_execute($stmt)) {
-    mysqli_stmt_bind_result($stmt, $id);
-    mysqli_stmt_fetch($stmt);
-    $_SESSION['untempUID'] = $id;
-}
-mysqli_stmt_close($stmt);
-
-// Gets club_id
-$sql = "SELECT club_id FROM in_clubs WHERE user_id = ?";
-$stmt = mysqli_prepare($link, $sql);
-
-mysqli_stmt_bind_param($stmt, "i", $param_id);
-$param_id = $_SESSION['untempUID'];
-
-if (mysqli_stmt_execute($stmt)) {
-    mysqli_stmt_store_result($stmt);
-    if (mysqli_stmt_num_rows($stmt) == 0) {
-        header('location: https://'.$_SERVER["HTTP_HOST"].'/');
-        exit();
-    } else if (mysqli_stmt_num_rows($stmt) === 1) {
-        mysqli_stmt_bind_result($stmt, $club_id);
-        mysqli_stmt_fetch($stmt);
-    
-        $_SESSION['untempCID'] = $club_id;
-    }
-
-}
-
-mysqli_stmt_close($stmt);
-
-// Gets club_name, state, and club_school
-$sql = "SELECT club_name, school_state, club_school FROM clubs WHERE club_id = ?";
-$stmt = mysqli_prepare($link, $sql);
-
-mysqli_stmt_bind_param($stmt, "i", $param_club_id);
-$param_club_id = $_SESSION['untempCID'];
-
-if (mysqli_stmt_execute($stmt)) {
-    mysqli_stmt_store_result($stmt);
-    if (mysqli_stmt_num_rows($stmt) == 0) {
-        header('location: https://'.$_SERVER["HTTP_HOST"].'/');
-        exit();        
-    } else {
-        mysqli_stmt_bind_result($stmt, $state, $school, $club_name);
-        mysqli_stmt_fetch($stmt);
-    
-        $_SESSION['state'] = $state;
-        $_SESSION['school'] = $school;
-        $_SESSION['club'] = $club_name;
-        
-
-    }
-}
-
-mysqli_stmt_close($stmt);
-
-$sql = "SELECT club_name, school_state, club_school FROM clubs WHERE open = 1";
-$stmt = mysqli_query($link, $sql);
-
-if (mysqli_num_rows($stmt) == 0) {
-  $_SESSION['hasClubs'] = 0;
-} else {
-  $_SESSION['open_club_states'] = [];
-  $_SESSION['open_club_names'] = [];
-  $_SESSION['open_club_schools'] = [];
-  $_SESSION['hasClubs'] = 1;
-  while($row=mysqli_fetch_assoc($stmt)) {
-    array_push($_SESSION['open_club_names'], $row['club_name']);
-    array_push($_SESSION['open_club_states'], $row['school_state']);
-    array_push($_SESSION['open_club_schools'], $row['club_school']);
+  if (mysqli_stmt_execute($stmt)) {
+      mysqli_stmt_bind_result($stmt, $id);
+      mysqli_stmt_fetch($stmt);
+      return $id;
   }
-  
-  
+  mysqli_stmt_close($stmt);
 }
 
-mysqli_free_result($stmt);
+// -------------------------------------------------------------------------
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// |                             getClubID                                 |
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// -------------------------------------------------------------------------
+function getClubID($user_id) {
+  // Gets club_id
+  $sql = "SELECT club_id FROM in_clubs WHERE user_id = ?";
+  $stmt = mysqli_prepare($link, $sql);
+
+  mysqli_stmt_bind_param($stmt, "i", $param_id);
+  $param_id = $user_id;
+
+  if (mysqli_stmt_execute($stmt)) {
+      mysqli_stmt_store_result($stmt);
+      if (mysqli_stmt_num_rows($stmt) == 0) {
+          header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+          exit();
+      } else if (mysqli_stmt_num_rows($stmt) === 1) {
+          mysqli_stmt_bind_result($stmt, $club_id);
+          mysqli_stmt_fetch($stmt);
+      
+          return $club_id;
+      }
+  }
+  mysqli_stmt_close($stmt);
+}
+
+// -------------------------------------------------------------------------
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// |                            getClubName                                |
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// -------------------------------------------------------------------------
+function getClubName($club_id) {
+  // Gets club_name, state, and club_school
+  $sql = "SELECT club_name FROM clubs WHERE club_id = ?";
+  $stmt = mysqli_prepare($link, $sql);
+
+  mysqli_stmt_bind_param($stmt, "i", $param_club_id);
+  $param_club_id = $club_id;
+
+  if (mysqli_stmt_execute($stmt)) {
+      mysqli_stmt_store_result($stmt);
+      if (mysqli_stmt_num_rows($stmt) == 0) {
+          header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+          exit();        
+      } else {
+          mysqli_stmt_bind_result($stmt, $club_name);
+          mysqli_stmt_fetch($stmt);
+      
+          return $club_name;
+
+      }
+  }
+  mysqli_stmt_close($stmt);
+}
+
+// -------------------------------------------------------------------------
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// |                            getClubState                               |
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// -------------------------------------------------------------------------
+
+function getClubState($club_id) {
+  // Gets club_name, state, and club_school
+  $sql = "SELECT school_state FROM clubs WHERE club_id = ?";
+  $stmt = mysqli_prepare($link, $sql);
+
+  mysqli_stmt_bind_param($stmt, "i", $param_club_id);
+  $param_club_id = $club_id;
+
+  if (mysqli_stmt_execute($stmt)) {
+      mysqli_stmt_store_result($stmt);
+      if (mysqli_stmt_num_rows($stmt) == 0) {
+          header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+          exit();        
+      } else {
+          mysqli_stmt_bind_result($stmt, $state, $school, $club_name);
+          mysqli_stmt_fetch($stmt);
+      
+          $_SESSION['state'] = $state;
+          $_SESSION['school'] = $school;
+          $_SESSION['club'] = $club_name;
+          
+
+      }
+  }
+  mysqli_stmt_close($stmt);
+}
+
+// -------------------------------------------------------------------------
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// |                           getClubSchool                               |
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// -------------------------------------------------------------------------
+function getClubSchool($club_id) {
+  // Gets club_name, state, and club_school
+  $sql = "SELECT club_name FROM clubs WHERE club_id = ?";
+  $stmt = mysqli_prepare($link, $sql);
+
+  mysqli_stmt_bind_param($stmt, "i", $param_club_id);
+  $param_club_id = $club_id;
+
+  if (mysqli_stmt_execute($stmt)) {
+      mysqli_stmt_store_result($stmt);
+      if (mysqli_stmt_num_rows($stmt) == 0) {
+          header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+          exit();        
+      } else {
+          mysqli_stmt_bind_result($stmt, $state, $school, $club_name);
+          mysqli_stmt_fetch($stmt);
+      
+          $_SESSION['state'] = $state;
+          $_SESSION['school'] = $school;
+          $_SESSION['club'] = $club_name;
+          
+
+      }
+  }
+  mysqli_stmt_close($stmt);
+}
+
+
+// -------------------------------------------------------------------------
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// |                           getOpenClubs                                |
+// |                                                                       |
+// |                                                                       |
+// |                                                                       |
+// -------------------------------------------------------------------------
+function getOpenClubs() {
+  $sql = "SELECT club_name, school_state, club_school FROM clubs WHERE open = 1";
+  $stmt = mysqli_query($link, $sql);
+
+  if (mysqli_num_rows($stmt) == 0) {
+    $_SESSION['hasClubs'] = 0;
+  } else {
+    $_SESSION['open_club_states'] = [];
+    $_SESSION['open_club_names'] = [];
+    $_SESSION['open_club_schools'] = [];
+    $_SESSION['hasClubs'] = 1;
+    while($row=mysqli_fetch_assoc($stmt)) {
+      array_push($_SESSION['open_club_names'], $row['club_name']);
+      array_push($_SESSION['open_club_states'], $row['school_state']);
+      array_push($_SESSION['open_club_schools'], $row['club_school']);
+    }
+    
+    
+  }
+
+  mysqli_free_result($stmt);
+}
 
 
 ?>
@@ -254,6 +366,7 @@ mysqli_free_result($stmt);
     <?php
       $count = 0;
       foreach($_SESSION['open_club_names'] as $clubname) {
+        
         $count++;
       }
     
