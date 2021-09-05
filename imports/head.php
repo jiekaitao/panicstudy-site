@@ -33,6 +33,7 @@ setNull('captcha_err');
 setNull('clubQuery');
 setNull('ads-choice');
 setNull('debugLine');
+setNull('foundClub');
 ?>
 
 
