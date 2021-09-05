@@ -9,20 +9,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");  
 
 
-  $clubname = $_POST['club_domain'];
+  $clubdomain = $_POST['club_domain'];
 
 } elseif(isset($_GET['club'])) {
-  $clubname = $_GET['club'];
+  $clubdomain = $_GET['club'];
 } else {
-  $clubname = false;
+  $clubdomain = false;
 }
 
-if ($clubname != false && getClubName($link, $clubname) != false) {
-
-$club_name = getClubName($link, $clubname);
-$created_at = intval(getClubFoundingDate($link, $clubname));
-$school_state = getClubState($link, $clubname);
-$logo = getClubLogo($link, $clubname);
+if ($clubdomain != false && getClubName($link, $clubdomain) != false) {
+//club domain is given and 
+$club_name = getClubName($link, $clubdomain);
+$created_at = intval(getClubFoundingDate($link, $clubdomain));
+$school_state = getClubState($link, $clubdomain);
+$logo = getClubLogo($link, $clubdomain);
 
   //convert unix timestamp to format meant for mortals. 
   $date = new DateTime();
@@ -33,7 +33,7 @@ $logo = getClubLogo($link, $clubname);
 
   $displayClub = true;
 
-} elseif(getClubName($link, $clubname) == false) {
+} elseif(getClubName($link, $clubdomain) == false) {
   //User entered club through get or post does not exist
   $displayClub = "invalid";
   
@@ -50,8 +50,8 @@ $logo = getClubLogo($link, $clubname);
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-      <?php if($clubname != "null") { ?>
-        <h1 class="text-white font-weight-bold">Club Inspector <?php if($displayClub) { echo htmlspecialchars("| " . $clubname); } ?></h1>
+      <?php if($clubdomain != "null") { ?>
+        <h1 class="text-white font-weight-bold">Club Inspector <?php if($displayClub) { echo htmlspecialchars("| " . $clubdomain); } ?></h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span><span class="mx-2 slash">/</span>
@@ -435,7 +435,7 @@ $logo = getClubLogo($link, $clubname);
         <div class="row">
           <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
             <h2 class="text-red">Invalid Club</h2>
-            <p class="mb-5 lead text-white"><?php echo htmlspecialchars($club_name) ?> has not formed a study club yet!</p>
+            <p class="mb-5 lead text-white"><?php echo htmlspecialchars($clubdomain) ?> has not formed a study club yet!</p>
           </div>
         </div>
       </div>
