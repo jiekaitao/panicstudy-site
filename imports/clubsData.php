@@ -4,6 +4,10 @@
 //ASSUMES SESSION START AND CONFIG IMPORT
 
 
+//require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+//require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+
+
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 //                                                     in_clubs table                                           //
 //                                                                                                              //
