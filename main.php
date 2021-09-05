@@ -270,10 +270,10 @@ window.onload = function() {
                   
             ?>
             <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/?club=<?php echo $domain_temp; ?>"></a>
+            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo $domain_temp; ?>"></a>
             <div class="job-listing-logo">
 
-            
+
               <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid">
             </div>
 
