@@ -596,33 +596,14 @@ window.onload = function() {
 <?php
 if ($_SESSION['loggedin'] == true) {
   if($_SESSION['status'] == "member") {
-
-
-    $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
-
-    // Execute the query and store the result set
-    $result = mysqli_query($link, $query);
-
-
-    // it return number of rows in the table.
-    $club_instances = mysqli_num_rows($result);
-
-    if ($club_instances >= 1) {
+    
+    if(getClubID($link, $_SESSION['domain']) != false) {
     //club exists with respective domaain
 
     $dont_count = true;
 
-    // Close statement
-    mysqli_stmt_close($stmt);
-
     //Check if club association exists ( if user is enrolled )
-    $sql = "SELECT * FROM in_clubs WHERE user_id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "i", $param_id);
-    $param_id = $_SESSION['id'];
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) != 1){
+    if(!checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
     //user is not enrolled
 ?>
 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a>
