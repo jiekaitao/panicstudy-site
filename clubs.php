@@ -42,19 +42,15 @@ if ($_SESSION['loggedin']==true) {
 
       $sql = "SELECT COUNT(id) AS verifiedMembers FROM users WHERE domain = ? AND status<>'unverified'"; 
       $stmt = mysqli_prepare($link, $sql);
-    
       mysqli_stmt_bind_param($stmt, "s", $param_domain);
       $param_domain = $_SESSION['domain'];
-      
       mysqli_stmt_execute($stmt);
     
     
       $row = $stmt->get_result()->fetch_row();
       $row_cnt = $row[0];
-    
       
-      mysqli_stmt_store_result($stmt);
-
+      //mysqli_stmt_store_result($stmt);
       if ($row_cnt >= 3) {
         //User is logged in and at least two other users are verified. Can create club
         $scenario = 4;
