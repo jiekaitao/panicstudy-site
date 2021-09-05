@@ -58,10 +58,15 @@ function getClubID($domain) {
     $param_clubid = $domain;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
     mysqli_stmt_bind_result($stmt, $club_idFunc);
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
     return $club_idFunc;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
 }
 
 function getClubName($domainORclubid) {
@@ -73,10 +78,15 @@ function getClubName($domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
     mysqli_stmt_bind_result($stmt, $club_nameFunc);
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
     return $club_nameFunc;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
 }
 
 function getClubSchool($domainORclubid) {    
@@ -88,10 +98,15 @@ function getClubSchool($domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
     mysqli_stmt_bind_result($stmt, $club_schoolFunc);
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
     return $club_schoolFunc;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
 }
 
 function getClubFoundingDate($domainORclubid) {    
@@ -103,11 +118,16 @@ function getClubFoundingDate($domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
     mysqli_stmt_bind_result($stmt, $club_dateFunc);
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
     return $club_dateFunc;
     //returns UNIX time of founding
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
 }
 
 function getClubLogo($domainORclubid) {    
@@ -119,10 +139,15 @@ function getClubLogo($domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
     mysqli_stmt_bind_result($stmt, $club_logoFunc);
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
     return $club_logoFunc;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
 }
 
 function getClubStatus($domainORclubid) {    
@@ -134,10 +159,15 @@ function getClubStatus($domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
     mysqli_stmt_bind_result($stmt, $club_statusFunc);
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
     return $club_statusFunc;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
 }
 
 function getClubState($domainORclubid) {    
@@ -149,10 +179,15 @@ function getClubState($domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
     mysqli_stmt_bind_result($stmt, $club_stateFunc);
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
     return $club_stateFunc;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
 }
 
 

@@ -1,6 +1,7 @@
 <?php
 session_start();
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+$_SESSION["page"] = "Search Club";
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -16,7 +17,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $clubname = false;
 }
 
-if ($clubname != false) {
+if ($clubname != false && getClubName($clubname) != false) {
+
 $club_name = getClubName($clubname);
 $created_at = getClubFoundingDate($clubname);
 $school_state = getClubState($clubname);
@@ -29,41 +31,23 @@ $logo = getClubLogo($clubname);
   $date->setTimestamp($created_at);
   //echo $date->format('Y') . "\n";
 
-  $sql = "SELECT club_name FROM clubs WHERE club_name = ?";
-  $stmt = mysqli_prepare($link, $sql);
+  $displayClub = true;
 
-  if ($stmt == true) {
-    mysqli_stmt_bind_param($stmt, 's', $param_club);
-    $param_club = $clubname;
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-
-  } else {
-    $_SESSION['clubQuery'] = "not found";
-    exit();
-  }
 
 } else {
-  $displayClub = true;
+  $displayClub = false;
 }
 
 
 
 
 mysqli_stmt_close($stmt);
-
-
-
-
-$_SESSION["page"] = "Clubs";
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-
 ?>
 
-<link rel="stylesheet" href="<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/css/club.css"/>
+<link rel="stylesheet" href="https://<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/css/club.css"/>
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/images/hero_1.jpg');" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">
@@ -453,13 +437,9 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
             <h2 class="text-white">Use the Search Bar Above!</h2>
             <p class="mb-5 lead text-white">Easily find information regarding a study club.</p>
-            <p class="mb-0">
-              <a href="#" class="btn btn-dark btn-md px-4 border-width-2"><span class="icon-apple mr-3"></span>App Store</a>
-              <a href="#" class="btn btn-dark btn-md px-4 border-width-2"><span class="icon-android mr-3"></span>Play Store</a>
-            </p>
           </div>
           <div class="col-md-6 ml-auto align-self-end">
-            <img src="<?php echo $_SERVER['HTTP_HOST']?>/images/online-study.png" alt="Image" class="img-fluid">
+            <img src="https://<?php echo $_SERVER['HTTP_HOST']?>/images/online-study.png" alt="Image" class="img-fluid">
           </div>
         </div>
       </div>
