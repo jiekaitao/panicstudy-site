@@ -33,7 +33,7 @@ $logo = getClubLogo($link, $clubname);
 
   $displayClub = true;
 
-} elseif(!getClubName($link, $clubname)) {
+} elseif(getClubName($link, $clubname) == false) {
   //User entered club through get or post does not exist
   $displayClub = "invalid";
   
@@ -99,7 +99,7 @@ $logo = getClubLogo($link, $clubname);
       <hr>
     </form>
 
-<?php if($displayClub) { ?>
+<?php if($displayClub != "invalid" && $displayClub) { ?>
     <section class="site-section">
       <div class="container">
         <div class="row align-items-center mb-5">
