@@ -33,7 +33,7 @@ $logo = getClubLogo($link, $clubname);
 
   $displayClub = true;
 
-} elseif(getClubName($link, $clubname)) {
+} elseif(!getClubName($link, $clubname)) {
   //User entered club through get or post does not exist
   $displayClub = "invalid";
   
