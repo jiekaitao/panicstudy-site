@@ -14,11 +14,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 } elseif(isset($_GET['club'])) {
   $clubdomain = $_GET['club'];
 } else {
-  $clubdomain = false;
+  $clubdomain = "null";
 }
 
-if ($clubdomain != false && getClubName($link, $clubdomain) != false) {
-//club domain is given and 
+if ($clubdomain != "null" && getClubName($link, $clubdomain) != false) {
+//club domain is given and is valid
 $club_name = getClubName($link, $clubdomain);
 $created_at = intval(getClubFoundingDate($link, $clubdomain));
 $school_state = getClubState($link, $clubdomain);
@@ -31,17 +31,17 @@ $logo = getClubLogo($link, $clubdomain);
   $date->setTimestamp($created_at);
   //echo $date->format('Y') . "\n";
 
-  $displayClub = true;
+  $displayClub = "valid";
 
   if(getClubName($link, $clubdomain) == false) {
     //User entered club through get or post does not exist
-    //$displayClub = "invalid";
+    $displayClub = "invalid";
   }
     
   
 } else {
   //no post or get method evoked
-  $displayClub = false;
+  $displayClub = "null";
 }
 
 
@@ -55,7 +55,7 @@ $logo = getClubLogo($link, $clubdomain);
     <div class="row">
       <div class="col-md-7">
       <?php if($clubdomain != "null") { ?>
-        <h1 class="text-white font-weight-bold">Club Inspector <?php if($displayClub) { echo htmlspecialchars("| " . $clubdomain); } ?></h1>
+        <h1 class="text-white font-weight-bold">Club Inspector <?php if($displayClub == "valid") { echo htmlspecialchars("| " . $clubdomain); } ?></h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span><span class="mx-2 slash">/</span>
@@ -103,7 +103,7 @@ $logo = getClubLogo($link, $clubdomain);
       <hr>
     </form>
 
-<?php if($displayClub != "invalid" && $displayClub) { ?>
+<?php if($displayClub == "valid") { ?>
     <section class="site-section">
       <div class="container">
         <div class="row align-items-center mb-5">
@@ -446,8 +446,8 @@ $logo = getClubLogo($link, $clubdomain);
     </section>
 
 
-<?php } else { ?>
-
+<?php } else { //$displayClub is "null" ?>
+  
 
   <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
