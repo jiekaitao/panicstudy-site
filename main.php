@@ -595,7 +595,7 @@ window.onload = function() {
 
 <?php
 if ($_SESSION['loggedin'] == true) {
-  if($_SESSION['status'] == "member") {
+  if($_SESSION['status'] != "unverified") {
     
     if(getClubID($link, $_SESSION['domain']) != false) {
     //club exists with respective domaain
