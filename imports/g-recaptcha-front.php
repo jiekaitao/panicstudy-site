@@ -10,6 +10,12 @@
 <input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit" id="captchaProtectedBtn" disabled="disabled"> 
 <?php } ?>
 
+<script>
+//recaptcha enable captchaProtectedBtn
+  function enableBtn(){
+   document.getElementById("captchaProtectedBtn").disabled = false;
+  }
+</script>
 
 <!--
 Example recaptcha protected button:
