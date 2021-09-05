@@ -1,8 +1,7 @@
 <?php
 //This PHP script assumes that the logged in user is enrolled
 //This script can reach data variables externally
-//ASSUMES SESSION START AND CONFIG IMPORT
-
+//REMEMBER TO PORT THROUGH $LINK!!!!!!!
 
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
@@ -13,7 +12,7 @@
 //                                                                                                              //
 //                      Most functions here need a user_id and club_id to cross compare with.                   //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-function checkEnrollment($user_id, $club_id) {
+function checkEnrollment($link, $user_id, $club_id) {
     $sql = "SELECT role FROM in_clubs WHERE user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ss", $param_user_id, $param_club_id);
@@ -30,7 +29,7 @@ function checkEnrollment($user_id, $club_id) {
     mysqli_stmt_close($stmt);
 }
 
-function getRole($user_id, $club_id) {
+function getRole($link, $user_id, $club_id) {
     //if it's not clear, it gets a user's role in a club
     $sql = "SELECT role FROM in_clubs WHERE user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -49,7 +48,7 @@ function getRole($user_id, $club_id) {
 //                                                        clubs table                                           //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
-function getClubID($domain) {
+function getClubID($link, $domain) {
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     //Input is rivieraschools.com or 3
     //Do not put something like jietao@rivieraschools.com
@@ -71,7 +70,7 @@ function getClubID($domain) {
     }
 }
 
-function getClubName($domainORclubid) {
+function getClubName($link, $domainORclubid) {
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT club_name FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -91,7 +90,7 @@ function getClubName($domainORclubid) {
     }
 }
 
-function getClubSchool($domainORclubid) {    
+function getClubSchool($link, $domainORclubid) {    
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT club_school FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -111,7 +110,7 @@ function getClubSchool($domainORclubid) {
     }
 }
 
-function getClubFoundingDate($domainORclubid) {    
+function getClubFoundingDate($link, $domainORclubid) {    
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT club_school FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -132,7 +131,7 @@ function getClubFoundingDate($domainORclubid) {
     }
 }
 
-function getClubLogo($domainORclubid) {    
+function getClubLogo($link, $domainORclubid) {    
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT logo FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -152,7 +151,7 @@ function getClubLogo($domainORclubid) {
     }
 }
 
-function getClubStatus($domainORclubid) {    
+function getClubStatus($link, $domainORclubid) {    
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT status FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -172,7 +171,7 @@ function getClubStatus($domainORclubid) {
     }
 }
 
-function getClubState($domainORclubid) {    
+function getClubState($link, $domainORclubid) {    
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT school_state FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
