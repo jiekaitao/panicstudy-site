@@ -1,6 +1,11 @@
 <footer class="site-footer">
 
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script>
+  //recaptcha enable captchaProtectedBtn
+  function enableBtn(){
+   document.getElementById("captchaProtectedBtn").disabled = false;
+  }
 
 
 <?php if($_SESSION['toast_login']=="true") { 

@@ -94,9 +94,11 @@ if(getClubName($link, $clubdomain) == false) {
       <br>
       <br>
       <?php 
-      //g-recaptcha-front includes a button
+      //g-recaptcha-front includes a button unless specified otherwise
+      $includeRecaptchaButton = false;
       require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); 
       ?>
+      <input type="button" id="captchaProtectedBtn" value="Submit" placeholder="Search Study Clubs by Domain" style='width: 50%' class="form-control" name="club_domain" disabled="disabled">
       <br>
       <br>
       <hr>
