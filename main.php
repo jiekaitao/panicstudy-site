@@ -274,7 +274,7 @@ window.onload = function() {
             <div class="job-listing-logo">
 
 
-              <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid">
+              <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid">
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">

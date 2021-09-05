@@ -4,7 +4,7 @@ session_start();
 
 //ADD USER TO LIST OF AD SUPPORTERS
 // Check if the user is logged in, if not then don't run this script
-if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
+if($_SESSION["loggedin"] == true) {
 
         // Include config file
         require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
