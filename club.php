@@ -33,14 +33,18 @@ $logo = getClubLogo($link, $clubdomain);
 
   $displayClub = true;
 
-} elseif(getClubName($link, $clubdomain) == false) {
-  //User entered club through get or post does not exist
-  $displayClub = "invalid";
+  if(getClubName($link, $clubdomain) == false) {
+    //User entered club through get or post does not exist
+    $displayClub = "invalid";
+  }
+    
   
 } else {
   //no post or get method evoked
   $displayClub = false;
 }
+
+
 ?>
 
 <link rel="stylesheet" href="https://<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/css/club.css"/>
