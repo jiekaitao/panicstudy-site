@@ -453,7 +453,7 @@ if($scenario == 4) { ?>
       <br>
 
     <!-- Special pencil button -->
-    <button class="continue-application" onclick="window.location.href='https://panicstudy.com/initiate-club';">
+    <button class="continue-application" onclick="window.location.href='https://<?php echo $_SERVER['HTTP_ROOT']; ?>/initiate-club';">
         <div>
             <div class="pencil"></div>
             <div class="folder">
