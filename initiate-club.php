@@ -11,7 +11,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 
 
 
-  $DB_SERVER = getenv('DB_HOST');
+$DB_SERVER = getenv('DB_HOST');
 $DB_USERNAME = getenv('DB_USER');
 $DB_PASSWORD = getenv('DB_PASSWORD');
 $DB_NAME = getenv('DB_NAME');
@@ -25,7 +25,7 @@ if($link === false){
 
 
 
-
+die("test");
 
 
 
