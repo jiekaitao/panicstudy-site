@@ -40,7 +40,7 @@ if ($_SESSION['loggedin']==true) {
       //User is logged in, and verified but club does not exist. Count how many 
       //verified members sharing domain.
 
-      $sql = "SELECT COUNT(id) AS verifiedMembers FROM users WHERE domain = ? AND status<>'unverified'"; 
+      $sql = "SELECT COUNT(id) AS verifiedUsers FROM users WHERE domain = ? AND status<>'unverified'"; 
       $stmt = mysqli_prepare($link, $sql);
       mysqli_stmt_bind_param($stmt, "s", $param_domain);
       $param_domain = $_SESSION['domain'];

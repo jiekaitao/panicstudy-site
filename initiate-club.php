@@ -45,7 +45,7 @@ mysqli_stmt_close($stmt);
     mysqli_free_result($result); 
 
 
-  $sql = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'"; 
+  $sql = "SELECT COUNT(id) AS verifiedUsers FROM users WHERE domain = ? AND status<>'unverified'"; 
   $stmt = mysqli_prepare($link, $sql);
 
   mysqli_stmt_bind_param($stmt, "s", $param_domain);
@@ -57,8 +57,6 @@ mysqli_stmt_close($stmt);
   $row = $stmt->get_result()->fetch_row();
   $row_cnt = $row[0];
 
-  
-  mysqli_stmt_store_result($stmt);
   // Close statement
   mysqli_stmt_close($stmt);
   // close the result. 
