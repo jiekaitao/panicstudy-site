@@ -20,7 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 if ($clubname != false && getClubName($link, $clubname) != false) {
 
 $club_name = getClubName($link, $clubname);
-$created_at = getClubFoundingDate($link, $clubname);
+$created_at = intval(getClubFoundingDate($link, $clubname));
 $school_state = getClubState($link, $clubname);
 $logo = getClubLogo($link, $clubname);
 
@@ -33,15 +33,9 @@ $logo = getClubLogo($link, $clubname);
 
   $displayClub = true;
 
-
 } else {
   $displayClub = false;
 }
-
-
-
-
-mysqli_stmt_close($stmt);
 ?>
 
 <link rel="stylesheet" href="https://<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/css/club.css"/>
