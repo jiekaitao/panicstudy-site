@@ -45,7 +45,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <p>On the other hand, <b>Public Study Clubs</b> are created for public email domains such as "gmail.com"</a></p>
             <br>
-            <p>Since they are not affiliated with any particular school, they are not eligible to make study pacts or apply for the Student Educator Program. </p>
+            <p>Since they are not affiliated with any particular school, they are not eligible to make study pacts or apply to the Student Educator Program. </p>
             <br>
             <p>If you need any more clarification, please do not hesitate to <a href='contact'>contact</a>.
             <br>
