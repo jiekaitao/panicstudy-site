@@ -770,7 +770,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <form name=”form1″ method=”post” action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" >
                     <p>Confirm enrollment to primary club?<br>
                        (The study club associated with your email domain, <?php echo htmlspecialchars($_SESSION['domain']); ?>)</p>
-                    <button action="Submit">Yes</button>
+                    <button name="null" value="Submit">Yes</button>
                 </form>
                 </article>
             </div>
