@@ -42,7 +42,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Statement 2 will be the insertion
         $sql = "INSERT INTO in_clubs (user_id, assoc_time, club_id, role) VALUES (?, ?, ?, ?)";
         $stmt = mysqli_prepare($link, $sql);
-        mysqli_stmt_execute($stmt);
 
         if ($stmt == true) {
             //if($stmt = mysqli_prepare($link, $sql)){
@@ -55,15 +54,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $param_assoc_time = $timestamp;
             $param_club_id = $club_id;
             $param_role = "member";
+            if(mysqli_stmt_execute($stmt)) {
             
             $_SESSION['clubEnroll'] = "success";
             header('location: https://'.$_SERVER["HTTP_HOST"].'');
             exit();
-
-          }
-
-        // Attempt to execute the prepared statement
-        if ($stmt == false) {
+            }
+          } else {
 
           $_SESSION['php_err'] = "general(2)";
           $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
