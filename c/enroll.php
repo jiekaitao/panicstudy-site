@@ -8,7 +8,6 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  die('test');
     //database config/password info
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
