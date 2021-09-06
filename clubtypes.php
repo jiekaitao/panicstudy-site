@@ -32,7 +32,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
-              <img src="images/about-domains.png" alt="Image" class="img-fluid img-shadow">
+              <img src="images/friendsStudyClub.jpg" alt="Image" class="img-fluid img-shadow">
             </a>
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
