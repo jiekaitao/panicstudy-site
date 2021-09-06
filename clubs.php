@@ -311,7 +311,7 @@ if($scenario == 2) {
             <?php } ?>
       <br> 
       <br>
-      <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo htmlspecialchars($_SESSION['domain']); ?>'" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Enroll &#8594;</a>
+    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo htmlspecialchars($_SESSION['domain']); ?>" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Enroll &#8594;</a>
       <br>
       <div class="progress-bar green stripes">
       <span style="width: 90%"></span>

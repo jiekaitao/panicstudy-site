@@ -39,9 +39,11 @@ $logo = getClubLogo($link, $clubdomain);
   $displayClub = "null";
 }
 
-if(getClubName($link, $clubdomain) == false) {
-  //User entered club through get or post does not exist
-  $displayClub = "invalid";
+if($displayClub != "null") {
+  if(getClubName($link, $clubdomain) == false) {
+    //User entered club through get or post does not exist
+    $displayClub = "invalid";
+  }
 }
 
 ?>
