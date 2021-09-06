@@ -110,7 +110,7 @@ if($clubdomain != "null") {
                 <h2><?php echo htmlspecialchars($club_name); ?></h2>
                 <div>
                   <span class="ml-0 mr-2 mb-2"><?php if($type == "school") { ?> <a href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/clubtypes">School Club</a> <?php } elseif($type == "public") { ?><a href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/clubtypes">Public Study Club</a><?php } ?></span>
-                  <span class="m-2"><?php if($type == "public") { ?><i class="fa-solid fa-earth-americas"></i><?php } ?><?php if($type == "school") { ?><span class="icon-room mr-2"></span><?php } ?><?php echo htmlspecialchars($school_state); ?></span>
+                  <span class="m-2"><?php if($type == "public") { ?><span class="fa-solid fa-earth-americas"></span><?php } ?><?php if($type == "school") { ?><span class="icon-room mr-2"></span><?php } ?><?php echo htmlspecialchars($school_state); ?></span>
                   <!--span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-primary">Full Time</span></span-->
                 </div>
               </div>
