@@ -77,29 +77,22 @@ if($clubdomain != "null") {
 
     <!-- BODY -->
     <br>
-    <br>
     <div class="main-frame">
       <br>
-      <center><h1 class="classes-text">Search For a New Club!</h1></center>
+      <center><h4 class="classes-text">Search For a New Club!</h4></center>
     </div>
     <br>
     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
       <hr>
       <br>
-      <br>
-      <br>
       <center>
       <br>
-      <br>
       <input type="text" placeholder="Search Study Clubs by Domain" style='width: 50%' class="form-control" name="club_domain" required>
-      <br>
       <br>
       <?php 
       //g-recaptcha-front includes a button unless specified otherwise
       require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); 
       ?>
-      <br>
-      <br>
       <hr>
     </form>
 
