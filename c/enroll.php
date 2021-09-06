@@ -10,6 +10,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //database config/password info
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
     //sendgrind (emails)
     require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
@@ -768,8 +769,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <article>
                 <form name=”form1″ method=”post” action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" >
                     <p>Confirm enrollment to primary club?<br>
-                       (The study club associated with your email)</p>
-                    <button>Yes</button>
+                       (The study club associated with your email domain, <?php echo htmlspecialchars($_SESSION['domain']); ?>)</p>
+                    <button action="Submit">Yes</button>
                 </form>
                 </article>
             </div>
