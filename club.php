@@ -3,7 +3,6 @@ session_start();
 $_SESSION["page"] = "Search Club";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -51,7 +50,7 @@ if($clubdomain != "null") {
 <link rel="stylesheet" href="https://<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/css/club.css"/>
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/images/hero_1.jpg');" id="home-section">
+<section class="section-hero overlay inner-page bg-image" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">
@@ -124,13 +123,23 @@ if($clubdomain != "null") {
               <div class="col-6">
                 <?php 
                 
-                if($scenario == 2) { ?>
+              if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $clubdomain)) == true) {
+                //The $clubdomain provided is the user's primary school and the user is enrolled ?>
+
+                  <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/portal" class="btn btn-block btn-primary btn-md">Club Portal &#8594;</a>
+                
+              <?php } 
+              
+              if((checkEnrollment($link, $_SESSION['id'], getClubID($link, $clubdomain)) == false) && ($_SESSION['domain'] == $clubdomain)) {
+                //The $clubdomain provided is the user's primary school and the user is NOT enrolled ?>
+
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" class="btn btn-block btn-primary btn-md">Enroll &#8594;</a>
-                <?php } elseif($scenario == 3) { ?>
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/portal" class="btn btn-block btn-primary btn-md">Club Portal &#8594;</a>
-                <?php } else { ?>
-                    <!-- Maybe allow for multiple emails to allow multiple clubs in the future -->
-                <?php } ?>
+                
+              <?php } ?>
+
+
+
+
               </div>
             </div>
           </div>

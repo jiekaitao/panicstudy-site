@@ -6,6 +6,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
     exit;
 }
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //database config/password info
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -68,234 +69,748 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 ?>
 
-<!DOCTYPE html>
-<html style="font-size: 16px;">
-  <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="utf-8">
-    <meta name="keywords" content="Welcome toSchool for Children">
-    <meta name="description" content="">
-    <meta name="page_type" content="np-template-header-footer-from-plugin">
-    <title>Page 4</title>
-    <link rel="stylesheet" href="/nicepage.css?version=bc19079c-39cc-4bff-bed3-96af2eb41972" media="screen">
-    <script class="u-script" type="text/javascript" src="//static.nicepage.com/shared/assets/jquery-1.9.1.min.js" defer=""></script>
-    <script class="u-script" type="text/javascript" src="//capp.nicepage.com/f63a4d4d4fcddfba370b934dca6c153b2f6471e2/nicepage.js" defer=""></script>
-    <meta name="generator" content="Nicepage 3.8.0, nicepage.com">
-    <link id="u-theme-google-font" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Ramabhadra:400|Palanquin:100,200,300,400,500,600,700">
-        <style class="u-style">.u-section-2 {
-    background-image: none;
-    }
-    .u-section-2 .u-sheet-1 {
-    min-height: 638px;
-    }
-    .u-section-2 .u-layout-wrap-1 {
-    margin-top: 60px;
-    margin-bottom: 60px;
-    }
-    .u-section-2 .u-layout-cell-1 {
-    min-height: 518px;
-    }
-    .u-section-2 .u-container-layout-1 {
-    padding: 30px 40px 30px 30px;
-    }
-    .u-section-2 .u-icon-1 {
-    height: 118px;
-    width: 118px;
-    margin: 0 auto 0 0;
-    }
-    .u-section-2 .u-text-1 {
-    font-size: 1.875rem;
-    font-style: italic;
-    font-weight: 400;
-    margin: -64px 0 0 36px;
-    }
-    .u-section-2 .u-layout-cell-2 {
-    min-height: 458px;
-    }
-    .u-section-2 .u-container-layout-2 {
-    padding: 91px 30px 30px;
-    }
-    .u-section-2 .u-text-2 {
-    font-style: normal;
-    font-size: 3rem;
+
+<!DOCTYPE html> 
+<html>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-165859904-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-165859904-1');
+</script>
+<head>
+  <style>
+  @import url("https://fonts.googleapis.com/css?family=Barlow+Condensed:300,400,500,600,700,800,900|Barlow:300,400,500,600,700,800,900&display=swap");
+  .about {
+    position: fixed;
+    z-index: 10;
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    transition: all 0.2s ease;
+  }
+  .about .bg_links {
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 100%;
+    backdrop-filter: blur(5px);
+    position: absolute;
+  }
+  .about .logo {
+    width: 40px;
+    height: 40px;
+    z-index: 9;
+    background-image: url(https://rafaelavlucas.github.io/assets/codepen/logo_white.svg);
+    background-size: 50%;
+    background-repeat: no-repeat;
+    background-position: 10px 7px;
+    opacity: 0.9;
+    transition: all 1s 0.2s ease;
+    bottom: 0;
+    right: 0;
+  }
+  .about .social {
+    opacity: 0;
+    right: 0;
+    bottom: 0;
+  }
+  .about .social .icon {
+    width: 100%;
+    height: 100%;
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    display: flex;
+    transition: all 0.2s ease, background-color 0.4s ease;
+    opacity: 0;
+    border-radius: 100%;
+  }
+  .about .social.portfolio {
+    transition: all 0.8s ease;
+  }
+  .about .social.portfolio .icon {
+    background-image: url(https://rafaelavlucas.github.io/assets/codepen/link.svg);
+  }
+  .about .social.dribbble {
+    transition: all 0.3s ease;
+  }
+  .about .social.dribbble .icon {
+    background-image: url(https://rafaelavlucas.github.io/assets/codepen/dribbble.svg);
+  }
+  .about .social.linkedin {
+    transition: all 0.8s ease;
+  }
+  .about .social.linkedin .icon {
+    background-image: url(https://rafaelavlucas.github.io/assets/codepen/linkedin.svg);
+  }
+  .about:hover {
+    width: 105px;
+    height: 105px;
+    transition: all 0.6s cubic-bezier(0.64, 0.01, 0.07, 1.65);
+  }
+  .about:hover .logo {
+    opacity: 1;
+    transition: all 0.6s ease;
+  }
+  .about:hover .social {
+    opacity: 1;
+  }
+  .about:hover .social .icon {
+    opacity: 0.9;
+  }
+  .about:hover .social:hover {
+    background-size: 28px;
+  }
+  .about:hover .social:hover .icon {
+    background-size: 65%;
+    opacity: 1;
+  }
+  .about:hover .social.portfolio {
+    right: 0;
+    bottom: calc(100% - 40px);
+    transition: all 0.3s 0s cubic-bezier(0.64, 0.01, 0.07, 1.65);
+  }
+  .about:hover .social.portfolio .icon:hover {
+    background-color: #698fb7;
+  }
+  .about:hover .social.dribbble {
+    bottom: 45%;
+    right: 45%;
+    transition: all 0.3s 0.15s cubic-bezier(0.64, 0.01, 0.07, 1.65);
+  }
+  .about:hover .social.dribbble .icon:hover {
+    background-color: #ea4c89;
+  }
+  .about:hover .social.linkedin {
+    bottom: 0;
+    right: calc(100% - 40px);
+    transition: all 0.3s 0.25s cubic-bezier(0.64, 0.01, 0.07, 1.65);
+  }
+  .about:hover .social.linkedin .icon:hover {
+    background-color: #0077b5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  ul,
+  li,
+  button,
+  a,
+  i,
+  input,
+  body {
     margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 0;
+    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
+    color: inherit;
+  }
+  h1:focus,
+  h2:focus,
+  h3:focus,
+  h4:focus,
+  h5:focus,
+  h6:focus,
+  p:focus,
+  ul:focus,
+  li:focus,
+  button:focus,
+  a:focus,
+  i:focus,
+  input:focus,
+  body:focus {
+    outline: 0;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    height: auto;
+    font-family: "Barlow", sans-serif;
+    background: #695681;
+  }
+
+  .logo {
+    position: fixed;
+    z-index: 5;
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 100%;
+    backdrop-filter: blur(5px);
+  }
+  .logo img {
+    width: 55%;
+    height: 55%;
+    transform: translateY(-1px);
+    opacity: 0.8;
+  }
+
+  nav .menu {
+    width: 100%;
+    height: 80px;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    box-sizing: border-box;
+    z-index: 3;
+  }
+  nav .menu .website_name {
+    color: #695681;
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: 1px;
+    background: white;
+    padding: 4px 8px;
+    border-radius: 2px;
+    opacity: 0.5;
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+  nav .menu .website_name:hover {
+    opacity: 1;
+  }
+  nav .menu .menu_links {
+    transition: all 0.4s ease;
+    opacity: 0.5;
+  }
+  nav .menu .menu_links:hover {
+    opacity: 1;
+  }
+  @media screen and (max-width: 799px) {
+    nav .menu .menu_links {
+      display: none;
     }
-    .u-section-2 .u-text-3 {
-    font-size: 1.25rem;
-    margin: 44px 0 0;
-    }
-    .u-section-2 .u-btn-1 {
-    background-image: none;
-    border-style: none;
+  }
+  nav .menu .menu_links .link {
+    color: white;
     text-transform: uppercase;
+    font-weight: 500;
+    margin-right: 50px;
     letter-spacing: 2px;
-    font-size: 0.875rem;
+    position: relative;
+    transition: all 0.3s 0.2s ease;
+  }
+  nav .menu .menu_links .link:last-child {
+    margin-right: 0;
+  }
+  nav .menu .menu_links .link:before {
+    content: "";
+    position: absolute;
+    width: 0px;
+    height: 4px;
+    background: linear-gradient(90deg, #FFEDC0 0%, #FF9D87 100%);
+    bottom: -10px;
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.82, 0.02, 0.13, 1.26);
+    left: 100%;
+  }
+  nav .menu .menu_links .link:hover {
+    opacity: 1;
+    color: #FB8A8A;
+  }
+  nav .menu .menu_links .link:hover:before {
+    width: 40px;
+    left: 0;
+  }
+  nav .menu .menu_icon {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+  @media screen and (max-width: 799px) {
+    nav .menu .menu_icon {
+      display: flex;
+    }
+  }
+  nav .menu .menu_icon .icon {
+    width: 24px;
+    height: 2px;
+    background: white;
+    position: absolute;
+  }
+  nav .menu .menu_icon .icon:before, nav .menu .menu_icon .icon:after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    position: absolute;
+    transition: all 0.3s cubic-bezier(0.49, 0.04, 0, 1.55);
+  }
+  nav .menu .menu_icon .icon:before {
+    transform: translateY(-8px);
+  }
+  nav .menu .menu_icon .icon:after {
+    transform: translateY(8px);
+  }
+  nav .menu .menu_icon:hover .icon {
+    background: #FFEDC0;
+  }
+  nav .menu .menu_icon:hover .icon:before {
+    transform: translateY(-10px);
+  }
+  nav .menu .menu_icon:hover .icon:after {
+    transform: translateY(10px);
+  }
+
+  .wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow-x: hidden;
+  }
+  .wrapper .container {
+    margin: 0 auto;
+    transition: all 0.4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .wrapper .container .scene {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    vertical-align: middle;
+  }
+  .wrapper .container .one,
+  .wrapper .container .two,
+  .wrapper .container .three,
+  .wrapper .container .circle,
+  .wrapper .container .p404 {
+    width: 60%;
+    height: 60%;
+    top: 20% !important;
+    left: 20% !important;
+    min-width: 400px;
+    min-height: 400px;
+  }
+  .wrapper .container .one .content,
+  .wrapper .container .two .content,
+  .wrapper .container .three .content,
+  .wrapper .container .circle .content,
+  .wrapper .container .p404 .content {
+    width: 600px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: content 0.8s cubic-bezier(1, 0.06, 0.25, 1) backwards;
+  }
+  @keyframes content {
+    0% {
+      width: 0;
+    }
+  }
+  .wrapper .container .one .content .piece,
+  .wrapper .container .two .content .piece,
+  .wrapper .container .three .content .piece,
+  .wrapper .container .circle .content .piece,
+  .wrapper .container .p404 .content .piece {
+    width: 200px;
+    height: 80px;
+    display: flex;
+    position: absolute;
+    border-radius: 80px;
+    z-index: 1;
+    animation: pieceLeft 8s cubic-bezier(1, 0.06, 0.25, 1) infinite both;
+  }
+  @keyframes pieceLeft {
+    50% {
+      left: 80%;
+      width: 10%;
+    }
+  }
+  @keyframes pieceRight {
+    50% {
+      right: 80%;
+      width: 10%;
+    }
+  }
+  @media screen and (max-width: 799px) {
+    .wrapper .container .one,
+  .wrapper .container .two,
+  .wrapper .container .three,
+  .wrapper .container .circle,
+  .wrapper .container .p404 {
+      width: 90%;
+      height: 90%;
+      top: 5% !important;
+      left: 5% !important;
+      min-width: 280px;
+      min-height: 280px;
+    }
+  }
+  @media screen and (max-height: 660px) {
+    .wrapper .container .one,
+  .wrapper .container .two,
+  .wrapper .container .three,
+  .wrapper .container .circle,
+  .wrapper .container .p404 {
+      min-width: 280px;
+      min-height: 280px;
+      width: 60%;
+      height: 60%;
+      top: 20% !important;
+      left: 20% !important;
+    }
+  }
+  .wrapper .container .text {
+    width: 60%;
+    height: 40%;
+    min-width: 400px;
+    min-height: 500px;
+    position: absolute;
+    margin: 40px 0;
+    animation: text 0.6s 1.8s ease backwards;
+  }
+  @keyframes text {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+  }
+  @media screen and (max-width: 799px) {
+    .wrapper .container .text {
+      min-height: 400px;
+      height: 80%;
+    }
+  }
+  .wrapper .container .text article {
+    width: 400px;
+    position: absolute;
+    bottom: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  @media screen and (max-width: 799px) {
+    .wrapper .container .text article {
+      width: 100%;
+    }
+  }
+  .wrapper .container .text article p {
+    color: white;
+    font-size: 18px;
+    letter-spacing: 0.6px;
+    margin-bottom: 40px;
+    text-shadow: 6px 6px 10px #32243E;
+  }
+  .wrapper .container .text article button {
+    height: 40px;
+    padding: 0 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0px 15px 20px rgba(54, 24, 79, 0.5);
+    z-index: 3;
+    color: #695681;
+    background-color: white;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 12px;
+    transition: all 0.3s ease;
+  }
+  .wrapper .container .text article button:hover {
+    box-shadow: 0px 10px 10px -10px rgba(54, 24, 79, 0.5);
+    transform: translateY(5px);
+    background: #FB8A8A;
+    color: white;
+  }
+  .wrapper .container .p404 {
+    font-size: 200px;
     font-weight: 700;
-    margin: 40px auto 0 0;
-    padding: 10px 40px;
+    letter-spacing: 4px;
+    color: white;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    z-index: 2;
+    animation: anime404 0.6s cubic-bezier(0.3, 0.8, 1, 1.05) both;
+    animation-delay: 1.2s;
+  }
+  @media screen and (max-width: 799px) {
+    .wrapper .container .p404 {
+      font-size: 100px;
     }
-    @media (max-width: 1199px) {
-    .u-section-2 .u-sheet-1 {
-        min-height: 547px;
+  }
+  @keyframes anime404 {
+    0% {
+      opacity: 0;
+      transform: scale(10) skew(20deg, 20deg);
     }
-    .u-section-2 .u-layout-cell-1 {
-        min-height: 427px;
+  }
+  .wrapper .container .p404:nth-of-type(2) {
+    color: #36184F;
+    z-index: 1;
+    animation-delay: 1s;
+    filter: blur(10px);
+    opacity: 0.8;
+  }
+  .wrapper .container .circle {
+    position: absolute;
+  }
+  .wrapper .container .circle:before {
+    content: "";
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background-color: rgba(54, 24, 79, 0.2);
+    border-radius: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: inset 5px 20px 40px rgba(54, 24, 79, 0.25), inset 5px 0px 5px rgba(50, 36, 62, 0.3), inset 5px 5px 20px rgba(50, 36, 62, 0.25), 2px 2px 5px rgba(255, 255, 255, 0.2);
+    animation: circle 0.8s cubic-bezier(1, 0.06, 0.25, 1) backwards;
+  }
+  @keyframes circle {
+    0% {
+      width: 0;
+      height: 0;
     }
-    .u-section-2 .u-icon-1 {
-        height: 118px;
-        width: 118px;
+  }
+  @media screen and (max-width: 799px) {
+    .wrapper .container .circle:before {
+      width: 400px;
+      height: 400px;
     }
-    .u-section-2 .u-text-1 {
-        font-size: 1.6875rem;
-        width: auto;
-        margin-top: -64px;
-        margin-left: 29px;
+  }
+  .wrapper .container .one .content:before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background-color: rgba(54, 24, 79, 0.3);
+    border-radius: 100%;
+    box-shadow: inset 5px 20px 40px rgba(54, 24, 79, 0.25), inset 5px 0px 5px rgba(50, 36, 62, 0.3), inset 5px 5px 20px rgba(50, 36, 62, 0.25), 2px 2px 5px rgba(255, 255, 255, 0.2);
+    animation: circle 0.8s 0.4s cubic-bezier(1, 0.06, 0.25, 1) backwards;
+  }
+  @media screen and (max-width: 799px) {
+    .wrapper .container .one .content:before {
+      width: 300px;
+      height: 300px;
     }
-    .u-section-2 .u-layout-cell-2 {
-        min-height: 378px;
-    }
-    .u-section-2 .u-text-2 {
-        font-size: 2.75rem;
-    }
-    }
-    @media (max-width: 991px) {
-    .u-section-2 .u-sheet-1 {
-        min-height: 220px;
-    }
-    .u-section-2 .u-layout-cell-1 {
-        min-height: 100px;
-    }
-    .u-section-2 .u-container-layout-1 {
-        padding-right: 30px;
-    }
-    .u-section-2 .u-text-1 {
-        font-size: 1.5rem;
-        margin-left: 30px;
-    }
-    .u-section-2 .u-layout-cell-2 {
-        min-height: 100px;
-    }
-    .u-section-2 .u-container-layout-2 {
-        padding-top: 93px;
-    }
-    .u-section-2 .u-text-2 {
-        font-size: 1.875rem;
-    }
-    }
-    @media (max-width: 767px) {
-    .u-section-2 .u-sheet-1 {
-        min-height: 320px;
-    }
-    .u-section-2 .u-container-layout-1 {
-        padding-right: 10px;
-        padding-left: 10px;
-    }
-    .u-section-2 .u-container-layout-2 {
-        padding-top: 30px;
-        padding-right: 10px;
-        padding-left: 40px;
-    }
-    }
-    @media (max-width: 575px) {
-    .u-section-2 .u-layout-cell-1 {
-        min-height: 418px;
-    }
-    .u-section-2 .u-icon-1 {
-        height: 108px;
-        width: 108px;
-    }
-    .u-section-2 .u-text-1 {
-        margin-top: -54px;
-        margin-left: 29px;
-    }
-    .u-section-2 .u-container-layout-2 {
-        padding-left: 10px;
-    }
-    }</style>
-        
-        <script type="application/ld+json">{
-            "@context": "http://schema.org",
-            "@type": "Organization",
-            "name": "",
-            "url": "https://website264813.nicepage.io/Page-4.html",
-            "logo": "//capp.nicepage.com/30a80ec42b1f060f82141484a3c900bcf93da1b1/images/default-logo.png"
-    }</script>
-    <meta name="theme-color" content="#478ac9">
-    <link rel="canonical" href="https://website264813.nicepage.io/Page-4.html">
-    <meta property="og:url" content="https://website264813.nicepage.io/Page-4.html">
-  
+  }
+  .wrapper .container .one .content .piece {
+    background: linear-gradient(90deg, #8077EA 13.7%, #EB73FF 94.65%);
+  }
+  .wrapper .container .one .content .piece:nth-child(1) {
+    right: 15%;
+    top: 18%;
+    height: 30px;
+    width: 120px;
+    animation-delay: 0.5s;
+    animation-name: pieceRight;
+  }
+  .wrapper .container .one .content .piece:nth-child(2) {
+    left: 15%;
+    top: 45%;
+    width: 150px;
+    height: 50px;
+    animation-delay: 1s;
+    animation-name: pieceLeft;
+  }
+  .wrapper .container .one .content .piece:nth-child(3) {
+    left: 10%;
+    top: 75%;
+    height: 20px;
+    width: 70px;
+    animation-delay: 1.5s;
+    animation-name: pieceLeft;
+  }
+  .wrapper .container .two .content .piece {
+    background: linear-gradient(90deg, #FFEDC0 0%, #FF9D87 100%);
+  }
+  .wrapper .container .two .content .piece:nth-child(1) {
+    left: 0%;
+    top: 25%;
+    height: 40px;
+    width: 120px;
+    animation-delay: 2s;
+    animation-name: pieceLeft;
+  }
+  .wrapper .container .two .content .piece:nth-child(2) {
+    right: 15%;
+    top: 35%;
+    width: 180px;
+    height: 50px;
+    animation-delay: 2.5s;
+    animation-name: pieceRight;
+  }
+  .wrapper .container .two .content .piece:nth-child(3) {
+    right: 10%;
+    top: 80%;
+    height: 20px;
+    width: 160px;
+    animation-delay: 3s;
+    animation-name: pieceRight;
+  }
+  .wrapper .container .three .content .piece {
+    background: #FB8A8A;
+  }
+  .wrapper .container .three .content .piece:nth-child(1) {
+    left: 25%;
+    top: 35%;
+    height: 20px;
+    width: 80px;
+    animation-name: pieceLeft;
+    animation-delay: 3.5s;
+  }
+  .wrapper .container .three .content .piece:nth-child(2) {
+    right: 10%;
+    top: 55%;
+    width: 140px;
+    height: 40px;
+    animation-name: pieceRight;
+    animation-delay: 4s;
+  }
+  .wrapper .container .three .content .piece:nth-child(3) {
+    left: 40%;
+    top: 68%;
+    height: 20px;
+    width: 80px;
+    animation-name: pieceLeft;
+    animation-delay: 4.5s;
+  }
+</style>
+
+<tite>Panic Study - Enroll in Club</title>
+
 </head>
-  <body class="u-body">
-<header class="u-clearfix u-header u-header" id="sec-918f"><div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-        <a href="https://nicepage.com" class="u-image u-logo u-image-1">
-          <img src="//capp.nicepage.com/30a80ec42b1f060f82141484a3c900bcf93da1b1/images/default-logo.png" class="u-logo-image u-logo-image-1">
-        </a>
-        <nav class="u-menu u-menu-dropdown u-offcanvas u-menu-1" data-responsive-from="XL">
-          <div class="menu-collapse" style="font-size: 1rem; letter-spacing: 0px;">
-            <a class="u-button-style u-custom-left-right-menu-spacing u-custom-padding-bottom u-custom-top-bottom-menu-spacing u-nav-link u-text-active-palette-1-base u-text-hover-palette-2-base" href="#">
-              <svg><use xlink:href="#menu-hamburger"></use></svg>
-              <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><symbol id="menu-hamburger" viewBox="0 0 16 16" style="width: 16px; height: 16px;"><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</symbol>
-</defs></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul class="u-nav u-unstyled u-nav-1"><li class="u-nav-item"><a class="u-button-style u-nav-link u-text-active-palette-1-base u-text-hover-palette-2-base" href="/Page-1.html" data-page-id="264844" style="padding: 10px 20px;">Page 1</a>
-<div class="u-nav-popup fake u-hidden">               <ul class="u-nav u-unstyled"><li class="u-nav-item"><a class="u-nav-link">Menu Item 1</a></li><li class="u-nav-item"><a class="u-nav-link">Menu Item 2</a></li><li class="u-nav-item"><a class="u-nav-link">Menu Item 3</a></li>               </ul>           </div></li></ul>
-          </div>
-          <div class="u-custom-menu u-nav-container-collapse">
-            <div class="u-black u-container-style u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-sidenav-overflow">
-                <div class="u-menu-close"></div>
-                <ul class="u-align-center u-nav u-popupmenu-items u-unstyled u-nav-2"><li class="u-nav-item"><a class="u-button-style u-nav-link" href="/Page-1.html" data-page-id="264844" style="padding: 10px 20px;">Page 1</a>
-</li></ul>
-              </div>
+
+
+
+
+
+
+
+
+<!-- about -->
+<div class="about">
+   <a class="bg_links social portfolio" href="https://www.rafaelalucas.com" target="_blank">
+      <span class="icon"></span>
+   </a>
+   <a class="bg_links social dribbble" href="https://dribbble.com/rafaelalucas" target="_blank">
+      <span class="icon"></span>
+   </a>
+   <a class="bg_links social linkedin" href="https://www.linkedin.com/in/rafaelalucas/" target="_blank">
+      <span class="icon"></span>
+   </a>
+   <a class="bg_links logo"></a>
+</div>
+<!-- end about -->
+
+    <nav>
+        <div class="menu">
+            <p class="website_name">LOGO</p>
+            <div class="menu_links">
+                <a href="" class="link">about</a>
+                <a href="" class="link">projects</a>
+                <a href="" class="link">contacts</a>
             </div>
-            <div class="u-black u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-        </nav>
-      </div></header>
-    
-    <section class="u-clearfix u-white u-section-2" id="sec-866f">
-      <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-        <div class="u-clearfix u-expanded-width u-layout-wrap u-layout-wrap-1">
-          <div class="u-layout">
-            <div class="u-layout-row">
-              <div class="u-container-style u-layout-cell u-size-30 u-layout-cell-1">
-                <div class="u-container-layout u-container-layout-1"><span class="u-icon u-icon-circle u-text-grey-10 u-icon-1"><svg class="u-svg-link" preserveAspectRatio="xMidYMin slice" viewBox="0 0 98.829 98.829" style=""><use xlink:href="#svg-7436"></use></svg><svg class="u-svg-content" id="svg-7436" style="enable-background:new 0 0 98.829 98.829;"><g><g><path d="M96.76,41.603C91.511,22.831,78.562,9.204,65.975,9.204c-1.011,0-2.021,0.088-3.005,0.262    c-0.558,0.098-1.046,0.426-1.348,0.902c-0.301,0.479-0.386,1.061-0.233,1.605l2.591,9.268c0.25,0.895,1.113,1.5,2.01,1.459    l0.206-0.004c4.668,0,13.199,6.996,17.548,22.545c0.172,0.617,0.335,1.248,0.492,1.906c-4.882-2.416-10.706-2.975-15.98-1.506    C56.358,48.97,49.388,61.356,52.714,73.252c2.696,9.639,11.563,16.373,21.563,16.373c2.037,0,4.071-0.281,6.046-0.834    c7.846-2.193,13.745-8.707,16.611-18.338C99.521,61.764,99.456,51.249,96.76,41.603z"></path><path d="M14.088,9.206c-1.009,0-2.02,0.086-3.003,0.26c-0.557,0.096-1.046,0.426-1.347,0.902    c-0.301,0.479-0.386,1.061-0.234,1.605l2.592,9.268c0.25,0.895,1.097,1.5,2.01,1.459l0.204-0.004    c4.668,0,13.2,6.996,17.549,22.545c0.173,0.621,0.336,1.252,0.492,1.906c-4.884-2.416-10.706-2.975-15.98-1.506    C4.475,48.97-2.497,61.356,0.831,73.252c2.696,9.639,11.563,16.373,21.563,16.373c2.037,0,4.071-0.281,6.047-0.834    c7.845-2.193,13.744-8.707,16.611-18.338c2.586-8.689,2.522-19.205-0.175-28.852C39.625,22.831,26.678,9.206,14.088,9.206z"></path>
-</g>
-</g></svg></span>
-                  <p class="u-align-justify u-custom-font u-heading-font u-text u-text-palette-2-base u-text-1">Our mission is to be a caring community of lifelong learners, with collaborative teaching in a workshop model where students are doing most of the talking and heavy lifting of their learning.&nbsp;</p>
-                </div>
-              </div>
-              <div class="u-align-justify u-container-style u-layout-cell u-size-30 u-layout-cell-2">
-                <div class="u-container-layout u-valign-top u-container-layout-2">
-                  <h1 class="u-align-left u-text u-text-2">Welcome to<br>School for Children
-                  </h1>
-                  <p class="u-text u-text-3">Mauris commodo quis imperdiet massa tincidunt nunc pulvinar sapien. Volutpat odio facilisis mauris sit amet massa vitae tortor condimentum. Metus aliquam eleifend mi in nulla posuere sollicitudin aliquam. Amet nulla facilisi morbi tempus iaculis. Leo duis ut diam quam.</p>
-                  <a href="#" class="u-btn u-button-style u-palette-2-base u-btn-1">learn more</a>
-                </div>
-              </div>
+            <div class="menu_icon">
+                <span class="icon"></span>
             </div>
-          </div>
         </div>
-      </div>
+    </nav>
+
+    <section class="wrapper">
+
+        <div class="container">
+
+            <div id="scene" class="scene" data-hover-only="false">
+
+
+                <div class="circle" data-depth="1.2"></div>
+
+                <div class="one" data-depth="0.9">
+                    <div class="content">
+                        <span class="piece"></span>
+                        <span class="piece"></span>
+                        <span class="piece"></span>
+                    </div>
+                </div>
+
+                <div class="two" data-depth="0.60">
+                    <div class="content">
+                        <span class="piece"></span>
+                        <span class="piece"></span>
+                        <span class="piece"></span>
+                    </div>
+                </div>
+
+                <div class="three" data-depth="0.40">
+                    <div class="content">
+                        <span class="piece"></span>
+                        <span class="piece"></span>
+                        <span class="piece"></span>
+                    </div>
+                </div>
+
+                <p class="p404" data-depth="0.50">404</p>
+                <p class="p404" data-depth="0.10">404</p>
+
+            </div>
+
+            <div class="text">
+                <article>
+                    <p>Uh oh! Looks like you got lost. <br>Go back to the homepage if you dare!</p>
+                    <button>i dare!</button>
+                </article>
+            </div>
+
+        </div>
     </section>
-    
-    
-<footer class="u-align-center u-clearfix u-footer u-grey-80 u-footer" id="sec-f772"><div class="u-clearfix u-sheet u-sheet-1">
-        <p class="u-small-text u-text u-text-variant u-text-1">Sample text. Click to select the text box. Click again or double click to start editing the text.</p>
-      </div></footer>
-    <section class="u-backlink u-clearfix u-grey-80">
-      <a class="u-link" href="https://nicepage.com/website-templates" target="_blank">
-        <span>Website Templates</span>
-      </a>
-      <p class="u-text">
-        <span>created with</span>
-      </p>
-      <a class="u-link" href="https://nicepage.com/" target="_blank">
-        <span>Website Builder Software</span>
-      </a>. 
-    </section>
-  </body>
-</html>
+
+
+    <footer>
+      <script>
+        // Parallax Code
+        var scene = document.getElementById('scene');
+        var parallax = new Parallax(scene);
+      </script>
+    <footer>
