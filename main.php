@@ -606,7 +606,7 @@ if ($_SESSION['loggedin'] == true) {
     if(!checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
     //user is not enrolled
 ?>
-<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Inspect &#8594;</a>
+<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo $_SESSION['domain']; ?>" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Inspect &#8594;</a>
 <?php
     } else { //user is enrolled ?>
     <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to the club portal &#8594;</a>
