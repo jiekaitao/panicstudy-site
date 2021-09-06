@@ -8,6 +8,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  die('test');
     //database config/password info
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
@@ -770,7 +771,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <form name=”form1″ method=”post” action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" >
                     <p>Confirm enrollment to primary club?<br>
                        (The study club associated with your email domain, <?php echo htmlspecialchars($_SESSION['domain']); ?>)</p>
-                    <button name="null" value="Submit">Yes</button>
+                    <button name="buttonField" value="Submit">Yes</button>
                 </form>
                 </article>
             </div>
