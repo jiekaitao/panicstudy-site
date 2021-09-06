@@ -718,45 +718,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   }
 </style>
 
-<tite>Panic Study - Enroll in Club</title>
+<title>Panic Study - Enroll in Club</title>
 
 </head>
 
 
 
-
-
-
-
-
-<!-- about -->
-<div class="about">
-   <a class="bg_links social portfolio" href="https://www.rafaelalucas.com" target="_blank">
-      <span class="icon"></span>
-   </a>
-   <a class="bg_links social dribbble" href="https://dribbble.com/rafaelalucas" target="_blank">
-      <span class="icon"></span>
-   </a>
-   <a class="bg_links social linkedin" href="https://www.linkedin.com/in/rafaelalucas/" target="_blank">
-      <span class="icon"></span>
-   </a>
-   <a class="bg_links logo"></a>
-</div>
-<!-- end about -->
-
-    <nav>
-        <div class="menu">
-            <p class="website_name">LOGO</p>
-            <div class="menu_links">
-                <a href="" class="link">about</a>
-                <a href="" class="link">projects</a>
-                <a href="" class="link">contacts</a>
-            </div>
-            <div class="menu_icon">
-                <span class="icon"></span>
-            </div>
-        </div>
-    </nav>
+<body>
 
     <section class="wrapper">
 
@@ -791,21 +759,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </div>
                 </div>
 
-                <p class="p404" data-depth="0.50">404</p>
-                <p class="p404" data-depth="0.10">404</p>
+                <p class="p404" data-depth="0.50">enroll</p>
+                <p class="p404" data-depth="0.10">enroll</p>
 
             </div>
 
             <div class="text">
                 <article>
-                    <p>Uh oh! Looks like you got lost. <br>Go back to the homepage if you dare!</p>
-                    <button>i dare!</button>
+                <form name=”form1″ method=”post” action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" >
+                    <p>Confirm enrollment to primary club?<br>
+                       (The study club associated with your email)</p>
+                    <button>Yes</button>
+                </form>
                 </article>
             </div>
 
         </div>
     </section>
 
+</body>
 
     <footer>
       <script>
