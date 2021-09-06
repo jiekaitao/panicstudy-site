@@ -347,7 +347,7 @@ if($scenario == 2) {
                 <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-users"> </i></p>
                 <p class="mb-4">Have at least three of your schoolmates register with their school provided email.</p>
                 <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
-                <?php if($club_status == "verified") { ?><p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation) Done ✔</b></i> </p><?php } else { ?>
+                <?php if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?><p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation) Done ✔</b></i> </p><?php } else { ?>
                 <p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation) Pending ✘</b></i> </p><?php } ?>
                 <hr>
                 <div style='opacity: 0.5;'>
