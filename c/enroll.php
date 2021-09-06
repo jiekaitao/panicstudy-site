@@ -1,6 +1,10 @@
 <?php
 session_start();
 
+//database config/password info
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+
+
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
   //User is already enrolled in primary club!
@@ -15,9 +19,6 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    //database config/password info
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-
     //sendgrind (emails)
     require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
