@@ -439,7 +439,7 @@ if($clubdomain != "null") {
         <div class="row">
           <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
             <h2 class="text-white" style="color: orange;">Invalid Club!</h2>
-            <p class="mb-5 lead text-white"><?php echo htmlspecialchars($clubdomain) ?> has not formed a study club yet!</p>
+            <p class="mb-5 lead text-white">The fine students at "<?php echo htmlspecialchars($clubdomain) ?>" has not formed a study club yet!</p>
           </div>
         </div>
       </div>
