@@ -49,7 +49,6 @@ if($clubdomain != "null") {
 
 ?>
 
-<link rel="stylesheet" href="https://<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/css/club.css"/>
 
 <!-- HOME -->
 <section class="section-hero overlay inner-page bg-image" id="home-section">
