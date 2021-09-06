@@ -86,6 +86,7 @@ if($clubdomain != "null") {
       <hr>
       <center>
       <input type="text" placeholder="Search Study Clubs by Domain" style='width: 50%' class="form-control" name="club_domain" required>
+      <br>
       <?php 
       //g-recaptcha-front includes a button unless specified otherwise
       require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); 
