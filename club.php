@@ -3,6 +3,7 @@ session_start();
 $_SESSION["page"] = "Search Club";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -119,7 +120,15 @@ if($clubdomain != "null") {
                 <a href="#" class="btn btn-block btn-light btn-md"><span class="icon-heart-o mr-2 text-danger"></span>Save Job</a>
               </div>
               <div class="col-6">
-                <a href="#" class="btn btn-block btn-primary btn-md">Apply Now!</a>
+                <?php 
+                
+                if($scenario == 2) { ?>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" class="btn btn-block btn-primary btn-md">Enroll &#8594;</a>
+                <?php } elseif($scenario == 3) { ?>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/portal" class="btn btn-block btn-primary btn-md">Club Portal &#8594;</a>
+                <?php }  else { ?>
+                    <!-- Maybe allow for multiple emails to allow multiple clubs in the future -->
+                <?php } ?>
               </div>
             </div>
           </div>
