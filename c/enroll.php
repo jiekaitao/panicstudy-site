@@ -1,21 +1,22 @@
 <?php
 session_start();
 
-//database config/password info
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-
-
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
-  //User is already enrolled in primary club!
-  header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+// Check if the user is logged in, if not then redirect to login page.
+if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
+  header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
   exit;
 }
 
-// Check if the user is logged in, if not then redirect to login page.
-if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-    header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
-    exit;
+//database config/password info
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+
+
+if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
+  //User is already enrolled in primary club!
+  $_SESSION['primaryClubAlreadyEnrolled'] = "true";
+  header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+  exit;
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {

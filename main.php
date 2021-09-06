@@ -670,7 +670,7 @@ if ($_SESSION['loggedin'] == true) {
   }
 
     // Close statement
-    mysqli_stmt_close($stmt);
+    //mysqli_stmt_close($stmt);
   } else { ?>
 <a href="verification" class="btn btn-dark btn-md px-4 border-width-2">Verify Your Account &#8594;</a>
 
@@ -695,7 +695,7 @@ if ($_SESSION['loggedin'] == true) {
 </section>
 <?php
 // Close statement
-mysqli_stmt_close($stmt);
+//mysqli_stmt_close($stmt);
 // Close connection
 mysqli_close($link);
 ?>

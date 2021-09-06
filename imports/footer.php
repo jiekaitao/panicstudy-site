@@ -140,7 +140,7 @@ $.toast({
 
 
 
-<?php if($_SESSION['primaryClubAlreadyEnrolled'] == "false") { $_SESSION['primaryClubAlreadyEnrolled'] = "null";
+<?php if($_SESSION['primaryClubAlreadyEnrolled'] == "true") { $_SESSION['primaryClubAlreadyEnrolled'] = "null";
 ?>
 <script>
     $.toast({
