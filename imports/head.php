@@ -34,6 +34,8 @@ setNull('clubQuery');
 setNull('ads-choice');
 setNull('debugLine');
 setNull('foundClub');
+setNull('clubEnroll');
+setNull('primaryClubAlreadyEnrolled');
 ?>
 
 
