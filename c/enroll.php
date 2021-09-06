@@ -1,6 +1,13 @@
 <?php
 session_start();
 
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
+  //User is already enrolled in primary club!
+  header('location: https://'.$_SERVER["HTTP_HOST"].'/');
+  exit;
+}
+
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
@@ -10,7 +17,6 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //database config/password info
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
     //sendgrind (emails)
     require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
@@ -36,6 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Statement 2 will be the insertion
         $sql = "INSERT INTO in_clubs (user_id, assoc_time, club_id, role) VALUES (?, ?, ?, ?)";
         $stmt = mysqli_prepare($link, $sql);
+        mysqli_stmt_execute($stmt);
 
         if ($stmt == true) {
             //if($stmt = mysqli_prepare($link, $sql)){
@@ -49,16 +56,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $param_club_id = $club_id;
             $param_role = "member";
             
+            $_SESSION['clubEnroll'] = "success";
+            header('location: https://'.$_SERVER["HTTP_HOST"].'');
+            exit();
 
-            // Attempt to execute the prepared statement
-            if (!mysqli_stmt_execute($stmt)) {
+          }
 
-                $_SESSION['php_err'] = "general(2)";
-                $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
-                header('location: https://'.$_SERVER["HTTP_HOST"].'');
-                exit();
-            }
+        // Attempt to execute the prepared statement
+        if ($stmt == false) {
 
+          $_SESSION['php_err'] = "general(2)";
+          $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
+          header('location: https://'.$_SERVER["HTTP_HOST"].'');
+          exit();
         }
         // Close statement
         mysqli_stmt_close($stmt);
