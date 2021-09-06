@@ -8,7 +8,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");  
 
-
   $clubdomain = $_POST['club_domain'];
 
 } elseif(isset($_GET['club'])) {
@@ -39,7 +38,7 @@ $logo = getClubLogo($link, $clubdomain);
   $displayClub = "null";
 }
 
-if($displayClub != "null") {
+if($clubdomain != "null") {
   if(getClubName($link, $clubdomain) == false) {
     //User entered club through get or post does not exist
     $displayClub = "invalid";
