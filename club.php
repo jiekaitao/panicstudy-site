@@ -110,8 +110,8 @@ if($clubdomain != "null") {
               <div>
                 <h2><?php echo htmlspecialchars($club_name); ?></h2>
                 <div>
-                  <span class="ml-0 mr-2 mb-2"><span class="icon-briefcase mr-2"></span><?php if($type == "school") { ?> <a href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/clubtypes">School Club</a> <?php } elseif($type == "public") { ?><a href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/clubtypes">Public Study Club</a><?php } ?></span>
-                  <span class="m-2"><span class="icon-room mr-2"></span><?php echo htmlspecialchars($school_state); ?></span>
+                  <span class="ml-0 mr-2 mb-2"><?php if($type == "school") { ?> <a href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/clubtypes">School Club</a> <?php } elseif($type == "public") { ?><a href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/clubtypes">Public Study Club</a><?php } ?></span>
+                  <span class="m-2"><?php if($type == "public") { ?><i class="fa-solid fa-earth-americas"></i><?php } ?><?php if($type == "school") { ?><span class="icon-room mr-2"></span><?php } ?><?php echo htmlspecialchars($school_state); ?></span>
                   <!--span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-primary">Full Time</span></span-->
                 </div>
               </div>
@@ -149,7 +149,7 @@ if($clubdomain != "null") {
         <div class="row">
           <div class="col-lg-8">
             <div class="mb-5">
-              <figure class="mb-5"><img src="images/job_single_img_1.jpg" alt="Image" class="img-fluid rounded"></figure>
+              <!--figure class="mb-5"><img src="images/job_single_img_1.jpg" alt="Image" class="img-fluid rounded"></figure-->
               <h3 class="h5 d-flex align-items-center mb-4 text-primary"><span class="icon-align-left mr-3"></span>Job Description</h3>
               <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Debitis illum fuga eveniet. Deleniti asperiores, commodi quae ipsum quas est itaque, ipsa, dolore beatae voluptates nemo blanditiis iste eius officia minus.</p>
               <p>Velit unde aliquam et voluptas reiciendis non sapiente labore, deleniti asperiores blanditiis nihil quia officiis dolor vero iste dolore vel molestiae saepe. Id nisi, consequuntur sunt impedit quidem, vitae mollitia!</p>
