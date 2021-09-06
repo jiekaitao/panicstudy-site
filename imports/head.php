@@ -87,7 +87,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <link rel="icon" type="image/png" sizes="16x16" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/favicon-16x16.png">
     <link rel="manifest" href="images/site.webmanifest">
 
-    <script src="https://kit.fontawesome.com/a80489d7eb.js" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/9b09cc88f7.js" crossorigin="anonymous"></script>
 
 
     <!-- Redirect if mobile -->
