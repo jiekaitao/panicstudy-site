@@ -22,6 +22,8 @@ $club_name = getClubName($link, $clubdomain);
 $created_at = intval(getClubFoundingDate($link, $clubdomain));
 $school_state = getClubState($link, $clubdomain);
 $logo = getClubLogo($link, $clubdomain);
+$status = getClubStatus($link, $clubdomain);
+$type = getClubType($link, $clubdomain);
 
   //convert unix timestamp to format meant for mortals. 
   $date = new DateTime();
@@ -108,18 +110,18 @@ if($clubdomain != "null") {
               <div>
                 <h2><?php echo htmlspecialchars($club_name); ?></h2>
                 <div>
-                  <span class="ml-0 mr-2 mb-2"><span class="icon-briefcase mr-2"></span>School Club</span>
-                  <span class="m-2"><span class="icon-room mr-2"></span>New York City</span>
-                  <span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-primary">Full Time</span></span>
+                  <span class="ml-0 mr-2 mb-2"><span class="icon-briefcase mr-2"></span><?php if($type == "school") { ?> <a href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/clubtypes">School Club</a> <?php } elseif($type == "public") { ?><a href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/clubtypes">Public Study Club</a><?php } ?></span>
+                  <span class="m-2"><span class="icon-room mr-2"></span><?php echo htmlspecialchars($school_state); ?></span>
+                  <!--span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-primary">Full Time</span></span-->
                 </div>
               </div>
             </div>
           </div>
           <div class="col-lg-4">
             <div class="row">
-              <div class="col-6">
+              <!--div class="col-6">
                 <a href="#" class="btn btn-block btn-light btn-md"><span class="icon-heart-o mr-2 text-danger"></span>Save Job</a>
-              </div>
+              </div-->
               <div class="col-6">
                 <?php 
                 
