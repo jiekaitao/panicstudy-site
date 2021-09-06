@@ -128,7 +128,7 @@ if($clubdomain != "null") {
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" class="btn btn-block btn-primary btn-md">Enroll &#8594;</a>
                 <?php } elseif($scenario == 3) { ?>
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/portal" class="btn btn-block btn-primary btn-md">Club Portal &#8594;</a>
-                <?php }  else { ?>
+                <?php } else { ?>
                     <!-- Maybe allow for multiple emails to allow multiple clubs in the future -->
                 <?php } ?>
               </div>

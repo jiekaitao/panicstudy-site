@@ -254,7 +254,7 @@ if ($scenario == 2) {
 ?>
 <!-- Clubs (Has but not enrolled) -->
 
-<a class="cardf grid-container" href="/" style='opacity: 0.50; height: 50%;'>
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 0.50; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Clubs</p>
@@ -263,7 +263,7 @@ if ($scenario == 2) {
 </a>
 
 
-<a class="cardf grid-container" href="/" style='opacity: 0.50; height: 50%;'>
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 0.50; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Clubs</p>
@@ -271,7 +271,7 @@ if ($scenario == 2) {
   </div>
 </a>
 
-<a class="cardf grid-container" href="/" style='opacity: 0.50; height: 50%;'>
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 0.50; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Clubs</p>
@@ -280,7 +280,7 @@ if ($scenario == 2) {
 </a>
 
 
-<a class="cardf grid-container" href="/" style='opacity: 0.50; height: 50%;'>
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 0.50; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Clubs</p>
