@@ -1,6 +1,5 @@
 <?php 
 session_start();
-header("Location: index.php");
 
 if($_SESSION['webpass']==getenv('DEV_PASS')) {
     header("Location: index.php");
