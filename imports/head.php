@@ -43,13 +43,13 @@ setNull('primaryClubAlreadyEnrolled');
   <?php 
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
   
-  /* DEVELOPER LOCK IS *DISABLED*
+   //DEVELOPER LOCK 
 
   if($_SESSION['webpass']!=getenv('DEV_PASS')) {
     header("Location: locked.php");
   }
 
-  */
+  
 
 //REFRESH LOGIN DATA
 if($_SESSION['loggedin']==true) {
