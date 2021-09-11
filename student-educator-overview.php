@@ -28,9 +28,9 @@
     <center>
     <br>
     <br>
-    <h1>About the Program</h1>
+    <h1>(Note: requires peer editing, please call me (Jack) Panic Study is undoubtedly an ambitious project serving as a student’s home within their school community while providing the best-specialized resources to excel. Even though that statement does not fully encompass all that the site offers, it should hopefully convey that it is an incredibly ambitious project. With this idea in mind, the team behind Panicstudy has created the Student Educator Program to help fill the educational deficits brought upon by online learning;</h1>
     <br>
-    <p>Placeholder text</p>
+    <h1>Placeholder text</h1>
     <a href="student-educator-program" style='color: lightblue;'>Click here to apply!</a>
     <br>
     <br>

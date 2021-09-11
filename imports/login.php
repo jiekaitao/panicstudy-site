@@ -34,7 +34,7 @@ $_SESSION['captcha-verified']=false;
 
 //Get data vars
     // Prepare a select statement
-    $sql = "SELECT id, username, password, name, created_at, status, email, domain, created_at, verhash, passresethash, unredeemed_hours, total_hours, failed_logins, last_ip FROM users WHERE username = ? OR email = ? OR id = ?";
+    $sql = "SELECT id, username, password, name, created_at, status, email, domain, created_at, verhash, passresethash, unredeemed_hours, total_hours, failed_logins, last_ip, adschoice FROM users WHERE username = ? OR email = ? OR id = ?";
 
     if($stmt = mysqli_prepare($link, $sql)){
         // Bind variables to the prepared statement as parameters
@@ -54,7 +54,7 @@ $_SESSION['captcha-verified']=false;
             // Check if username exists, if yes then verify password
             if(mysqli_stmt_num_rows($stmt) == 1){                    
                 // Bind result variables
-                mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email_send, $domain, $created_at, $verhash, $passresethash, $unredeemed_hours, $total_hours, $failed_logins, $last_ip);
+                mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email_send, $domain, $created_at, $verhash, $passresethash, $unredeemed_hours, $total_hours, $failed_logins, $last_ip, $adschoice);
                 if(mysqli_stmt_fetch($stmt)){
                     if($failed_logins >= 5 && $_SESSION['loginReqSource'] != "head") {
                         if($failed_logins==5) {
@@ -103,10 +103,10 @@ $_SESSION['captcha-verified']=false;
                         // Store data in session variables
                         $_SESSION["loggedin"] = true;
                         $_SESSION["id"] = $id;
+                        $_SESSION["adschoice"] = $adschoice;
                         $_SESSION["email"] = $email_send;
                         $_SESSION['username'] = $username;   
-                        $_SESSION["name"] = $name;   
-                        $_SESSION["lastname"] = $lastname;   
+                        $_SESSION["name"] = $name;
                         $_SESSION["created_at"] = $created_at;  
                         $_SESSION["status"] = $status;   
                         $_SESSION['password'] = $_SESSION['password-stored'];
@@ -114,8 +114,31 @@ $_SESSION['captcha-verified']=false;
                         $_SESSION['unredeemed_hours'] = $unredeemed_hours;
                         $_SESSION['total_hours'] = $total_hours;
 
+                        $_SESSION['chatName'] = $_SESSION['username'];
+
                         // Close statement
                         mysqli_stmt_close($stmt);
+
+                        include_once($_SERVER['DOCUMENT_ROOT'].'/imports/checkAdsEnabled.php');
+
+                        if(checkAdsEnabled($_SESSION['id']) && $_SESSION['status'] != "banned") {
+
+                            //USER IS AN AD SUPPORTER
+                            $_SESSION['status'] = "supporter";
+
+                        }
+
+                        if ($_SESSION["status"] == "member") {
+                            $_SESSION['chatcolor'] = "black";
+                        } elseif ($_SESSION["status"] == "supporter") {
+                            $_SESSION['chatcolor'] = "#00c3ff";
+                        } elseif ($_SESSION["status"] == "admin") {
+                            $_SESSION['chatcolor'] = "red";
+                        } elseif ($_SESSION["status"] == "jack") {
+                            $_SESSION['chatcolor'] = "black";
+                        } else {
+                            $_SESSION['chatcolor'] = "black";
+                        }
 
                         // Add timestamp for last logged in and add IP
                         function getUserIP()
@@ -186,9 +209,9 @@ $_SESSION['captcha-verified']=false;
                         $returnURL = $_SESSION['return-url'];
 
                         if(isset($_SESSION['return-url'])){
+
                             header("Location: $returnURL");
                         } else {
-
                             header('location: https://'.$_SERVER["HTTP_HOST"].'');
                         }
                         exit();

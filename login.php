@@ -21,14 +21,15 @@ setNull('captcha-verified');
 setNull('username-stored');
 setNull('password-stored');
 setNull('location');
-setNull('loggedin');
 
 $url = $_GET['location'];
 
 $final_url = "https://" . $_SERVER["HTTP_HOST"] . $url;
 
 define('SITE_KEY', '6Lc6NMoZAAAAAGjFzEtWGsjodxTmVB0W0o1NHRPd');
-define('SECRET_KEY', '6Lc6NMoZAAAAAA4btvDUPo0o3D6QRFp-x_ax_FGr')
+define('SECRET_KEY', '6Lc6NMoZAAAAAA4btvDUPo0o3D6QRFp-x_ax_FGr');
+
+$_SESSION['captcha-verified'] = false;
 ?>
 
 

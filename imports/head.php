@@ -1,6 +1,5 @@
 <?php
 //HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
-
 // Include config file for refreshdata (inherited from imports/login.php)
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
@@ -9,7 +8,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
 //Special iteration of setNull for $loggedin.
-if($_SESSION['loggedin'] != true || isset($_SESSION['loggedin']) == false) {
+if(isset($_SESSION['loggedin']) == false) {
   $_SESSION['loggedin'] = false;
 } 
   
@@ -20,7 +19,6 @@ setNull('lastname');
 setNull('clubs');
 setNull('php_err');
 setNull('club_err');
-setNull('captcha_err');
 setNull('foundemail');
 setNull('pwdhash-expired');
 setNull('foundemail');
@@ -29,8 +27,15 @@ setNull('contact');
 setNull('status');
 setNull('toast_login');
 setNull('toast_sign_up');
+setNull('toast_need');
 setNull('verified');
-setNull($_SESSION['loggedin'])
+setNull('captcha_err');
+setNull('clubQuery');
+setNull('ads-choice');
+setNull('debugLine');
+setNull('foundClub');
+setNull('clubEnroll');
+setNull('primaryClubAlreadyEnrolled');
 ?>
 
 
@@ -38,13 +43,13 @@ setNull($_SESSION['loggedin'])
   <?php 
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
   
-  /* DEVELOPER LOCK IS *DISABLED*
+   //DEVELOPER LOCK 
 
   if($_SESSION['webpass']!=getenv('DEV_PASS')) {
     header("Location: locked.php");
   }
 
-  */
+  
 
 //REFRESH LOGIN DATA
 if($_SESSION['loggedin']==true) {
@@ -57,8 +62,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 }
 ?>
-<script src="js/jquery.min.js"></script>
-<script src="js/jquery.toast.js"></script>
+
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
+
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
     <meta charset="utf-8">
@@ -73,16 +80,16 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta name="author" content="WRPC">
     <meta name="memes" content="yeet">
 
-    <script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8825503060131060"
+    <script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead adsbygoogle.js?client=ca-pub-8825503060131060"
      crossorigin="anonymous"></script>
 
     <!-- favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/favicon-16x16.png">
     <link rel="manifest" href="images/site.webmanifest">
 
-    <script src="https://kit.fontawesome.com/a80489d7eb.js" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/9b09cc88f7.js" crossorigin="anonymous"></script>
 
 
     <!-- Redirect if mobile -->
@@ -135,14 +142,14 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
 
     
-    <link rel="stylesheet" href="css/custom-bs.css">
-    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
-    <link rel="stylesheet" href="css/bootstrap-select.min.css">
-    <link rel="stylesheet" href="fonts/icomoon/style.css">
-    <link rel="stylesheet" href="fonts/line-icons/style.css">
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/jquery.toast.css">
-    <link rel="stylesheet" href="css/animate.min.css">
+
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/custom-bs.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/fonts/icomoon/style.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/fonts/line-icons/style.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.toast.css">
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/animate.min.css">
         <!-- Navbar jQuery Workaround -->
     <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
@@ -809,7 +816,8 @@ strong{font-weight:bold;}
 
 
 
-
+/*
+Modal is not in use at the moment
 
 
 
@@ -999,11 +1007,12 @@ strong{font-weight:bold;}
 	}
 }
 
+*/
 
 </style>
     
 <!-- MAIN CSS -->
-<link rel="stylesheet" href="css/style.css">    
+<link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/style.css">    
 
 
 
@@ -1042,7 +1051,7 @@ $.toast({
 
 $.toast({
     heading: 'Information',
-    text: 'Please click the link sent to your email, <?php echo htmlspecialchars($_SESSION['email']) ?>, to verify your account.',
+    text: 'Please click the link sent to your email, <?php echo $_SESSION['email']; ?>, to verify your account.',
     icon: 'info',
     showHideTransition: 'fade', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
@@ -1159,7 +1168,7 @@ $.toast({
   <script>
   $(".link1").click(function(){
 
-  window.location.href = "http://panicstudy.com/index";
+  window.location.href = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/index";
 
   });
   </script>

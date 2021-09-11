@@ -19,6 +19,7 @@ $.toast({
     loader: true,  // Whether to show loader or not. True by default
     loaderBg: '#9ec600',  // Background color of the toast loader
 });
+//Include reminder toasts that notify upon logging in:
   <?php if ($_SESSION['status']=="unverified") { ?>
     $.toast({
         heading: 'Reminder',
@@ -33,6 +34,31 @@ $.toast({
   <?php } ?>
 </script>
 <?php } ?>
+
+
+
+
+<?php if($_SESSION['clubEnroll']=="success") { 
+$_SESSION['clubEnroll']="null";
+?>
+<script>
+$.toast({
+    text: "Successfully enrolled in primary club!", // Text that is to be shown in the toast
+    heading: 'Success', // Optional heading to be shown on the toast
+    icon: 'success', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+<?php } ?>
+
+
+
 
 <?php if ($_SESSION['contact'] == "success") { $_SESSION['contact'] = null; ?>
 <script>
@@ -65,7 +91,28 @@ $.toast({
 </script>
   <?php } ?>
 
-
+<?php if($_SESSION['foundClub'] == "false") { $_SESSION['foundClub'] = "null";
+//Origin: club.php
+?>
+<script>
+    $.toast({
+    text: "Error! Club with given domain not found.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
 
 
 
@@ -90,6 +137,31 @@ $.toast({
 });
 </script>
 <?php } ?>
+
+
+
+<?php if($_SESSION['primaryClubAlreadyEnrolled'] == "true") { $_SESSION['primaryClubAlreadyEnrolled'] = "null";
+?>
+<script>
+    $.toast({
+    text: "Sorry! You have already been enrolled in your primary club.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 13000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
 
 <?php if($_SESSION['pwdhash-expired'] == "true") { $_SESSION['pwdhash-expired'] = "null";
 ?>
@@ -292,6 +364,71 @@ $.toast({
 </script>
 <?php } ?>
 
+
+
+<?php if($_SESSION['captcha_err']=="1") { 
+$_SESSION['captcha_err']="null";
+?>
+<script>
+$.toast({
+  text: "Sorry! Please reattempt the recaptcha. (Err 001)", // Text that is to be shown in the toast
+  heading: 'Note', // Optional heading to be shown on the toast
+  icon: 'error', // Type of toast icon
+  showHideTransition: 'slide', // fade, slide or plain
+  allowToastClose: true, // Boolean value true or false
+  hideAfter: 20000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+  stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+  position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+  textAlign: 'left',  // Text alignment i.e. left, right or center
+  loader: true,  // Whether to show loader or not. True by default
+  loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if($_SESSION['captcha_err']=="2") { 
+$_SESSION['captcha_err']="null";
+?>
+<script>
+$.toast({
+  text: "Sorry! Please reattempt the recaptcha. (Err 002)", // Text that is to be shown in the toast
+  heading: 'Note', // Optional heading to be shown on the toast
+  icon: 'error', // Type of toast icon
+  showHideTransition: 'slide', // fade, slide or plain
+  allowToastClose: true, // Boolean value true or false
+  hideAfter: 20000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+  stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+  position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+  textAlign: 'left',  // Text alignment i.e. left, right or center
+  loader: true,  // Whether to show loader or not. True by default
+  loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if($_SESSION['clubQuery']=="not found") { 
+$_SESSION['clubQuery']="null";
+?>
+<script>
+$.toast({
+  text: "Study Club does not exist with this domain!", // Text that is to be shown in the toast
+  heading: 'Note', // Optional heading to be shown on the toast
+  icon: 'error', // Type of toast icon
+  showHideTransition: 'slide', // fade, slide or plain
+  allowToastClose: true, // Boolean value true or false
+  hideAfter: 20000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+  stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+  position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+  textAlign: 'left',  // Text alignment i.e. left, right or center
+  loader: true,  // Whether to show loader or not. True by default
+  loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+
+
+
 <?php if(isset($_SESSION['sql_err'])) { 
 $sqlErrMsg = $_SESSION['sql_err'];
 $_SESSION['sql_err']=null;
@@ -313,6 +450,7 @@ $.toast({
 });
 </script>
 <?php } ?>
+
 
 <a href="#top" class="smoothscroll scroll-top">
   <span class="icon-keyboard_arrow_up"></span>
@@ -343,16 +481,16 @@ $.toast({
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Support</h3>
       <ul class="list-unstyled">
-        <li><a href="./contact">Inquiry</a></li>
-        <li><a href="./privacy">Privacy</a></li>
-        <li><a href="./terms">Terms of Service</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Inquiry</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/privacy">Privacy</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Terms of Service</a></li>
       </ul>
     </div>
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Contact Us</h3>
       <ul class="list-unstyled">
-        <li><a href="team">Team</a></li>
-        <li><a href="contact">Assistance</a><br><br></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/team">Team</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Assistance</a><br><br></li>
       <p>support@panicstudy.com</p><br>
     </ul>
       <div class="footer-social">
@@ -377,21 +515,16 @@ $.toast({
 </div>
 
 <!-- SCRIPTS -->
-<script src="js/jquery.min.js"></script>
-<script src="js/jquery.toast.js"></script>
-<script src="js/bootstrap.bundle.min.js"></script>
-<script src="js/isotope.pkgd.min.js"></script>
-<script src="js/stickyfill.min.js"></script>
-<script src="js/jquery.fancybox.min.js"></script>
-<script src="js/jquery.easing.1.3.js"></script>
-
-<script src="js/jquery.waypoints.min.js"></script>
-<script src="js/jquery.animateNumber.min.js"></script>
-<script src="js/owl.carousel.min.js"></script>
-
-<script src="js/bootstrap-select.min.js"></script>
-
-<script src="js/custom.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/isotope.pkgd.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/stickyfill.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.fancybox.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.easing.1.3.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.waypoints.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.animateNumber.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/owl.carousel.min.js"></script>
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/custom.js"></script>
 
 <script src="https://apis.google.com/js/platform.js" async defer></script>
 <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1yEtxqlhKbDmYHOhlWvou-fi1DBnMy4w&libraries=places"></script>
@@ -425,7 +558,7 @@ if( typeof console === 'object' ) {
         'time!                                                    (_Y_.)’  ._   )  `._ `. ``-..-’\n' +
         '                                                        _..`--’_..-_/  /--’_.’ ,’\n' +
         '                                                      (il),-’‘  (li),’  ((!.-‘\n' +
-        'Email: support@panicstudy.com \n' +
+        'Email: jietao@rivieraschools.com \n' +
         '\n' +
         'Have a great rest of your day!\n'
     );
