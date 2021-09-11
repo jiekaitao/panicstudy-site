@@ -1,87 +1,29 @@
 <?php
 session_start();
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-
+$_SESSION["page"] = "Search Club";
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");  
 
+  $clubdomain = $_POST['club_domain'];
 
-  $clubname = $_POST['club_domain'];
-
-}
-
-
-//Checks if the respective session variable is set. If not, set it to null to prevent
-//undefined indexes
-
-if(!isset($clubname)) {
-
-  $clubname = "null";
-
-} 
- 
-
-
-
-if (isset($_GET['club']) || isset($clubname)) {
-
-  if(!isset($clubname) && isset($_GET['club'])) {
-    $clubname = htmlspecialchars($_GET['club']);
-    die($clubname);
-  }
-
-
-  //SQL STMT #1 WORKS. IT SEARCHES FOR CLUBS WHERE DOMAIN IS USER PROVIDED (EITHER THROUGH GET VARIABLE OR POST)
-  // Prepare a select statement
-  $sql = "SELECT club_name, created_at, school_state, logo FROM clubs WHERE domain = ?";
-  $stmt = mysqli_prepare($link, $sql);
-  mysqli_stmt_bind_param($stmt, "s", $param_domain);
-  $param_domain = $_SESSION['domain'];
-  mysqli_stmt_execute($stmt);
-  mysqli_stmt_store_result($stmt);
-  mysqli_stmt_bind_result($stmt, $club_name, $created_at, $school_state, $logo);
-  mysqli_stmt_fetch($stmt);
-  mysqli_stmt_close($stmt);
-
-
-  //convert unix timestamp to format meant for mortals. 
-  $date = new DateTime();
-  //echo $date->format('U = Y-m-d H:i:s') . "\n";
-
-  $date->setTimestamp($created_at);
-  //echo $date->format('Y') . "\n";
-
-  $sql = "SELECT club_name FROM clubs WHERE club_name = ?";
-  $stmt = mysqli_prepare($link, $sql);
-
-  if ($stmt == true) {
-    mysqli_stmt_bind_param($stmt, 's', $param_club);
-    $param_club = $clubname;
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-
-  } else {
-    $_SESSION['clubQuery'] = "not found";
-    exit();
-  }
-
+} elseif(isset($_GET['club'])) {
+  $clubdomain = $_GET['club'];
 } else {
+  $clubdomain = "null";
+}
 
-  //SQL STMT #2 HAS YET TO BE TESTED
-  //DESIGNED TO SEARCH FOR USER CLUB IF IT EXISTS
-  $sql = "SELECT club_name, created_at, school_state, logo FROM clubs WHERE domain = ?";
-  $stmt = mysqli_prepare($link, $sql);
-  mysqli_stmt_bind_param($stmt, "s", $param_domain);
-  $param_domain = $_SESSION['domain'];
-  if(mysqli_stmt_execute($stmt)) {
-  mysqli_stmt_store_result($stmt);
-  mysqli_stmt_bind_result($stmt, $club_name, $created_at, $school_state, $logo);
-  mysqli_stmt_fetch($stmt);
-
-  mysqli_stmt_close($stmt);
-  mysqli_close($link);
+if ($clubdomain != "null" && getClubName($link, $clubdomain) != false) {
+//club domain is given and is valid
+$club_name = getClubName($link, $clubdomain);
+$created_at = intval(getClubFoundingDate($link, $clubdomain));
+$school_state = getClubState($link, $clubdomain);
+$logo = getClubLogo($link, $clubdomain);
+$status = getClubStatus($link, $clubdomain);
+$type = getClubType($link, $clubdomain);
 
   //convert unix timestamp to format meant for mortals. 
   $date = new DateTime();
@@ -89,37 +31,36 @@ if (isset($_GET['club']) || isset($clubname)) {
 
   $date->setTimestamp($created_at);
   //echo $date->format('Y') . "\n";
-  }
 
+  $displayClub = "valid";
+    
+  
+} else {
+  //no post or get method evoked
+  $displayClub = "null";
 }
 
-
-
-
-
-mysqli_stmt_close($stmt);
-
-
-
-
-$_SESSION["page"] = "Clubs";
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+if($clubdomain != "null") {
+  if(getClubName($link, $clubdomain) == false) {
+    //User entered club through get or post does not exist
+    $displayClub = "invalid";
+  }
+}
 
 ?>
 
-<link rel="stylesheet" href="<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/css/club.css"/>
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+<section class="section-hero overlay inner-page bg-image" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-      <?php if($clubname != "null") { ?>
-        <h1 class="text-white font-weight-bold">Club Homepage | <?php echo htmlspecialchars($clubname); ?></h1>
+      <?php if($clubdomain != "null") { ?>
+        <h1 class="text-white font-weight-bold">Club Inspector <?php if($displayClub == "valid") { echo htmlspecialchars("| " . $clubdomain); } ?></h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span><span class="mx-2 slash">/</span>
-          <span class="text-white"><strong>Club Homepage</strong></span>
+          <span class="text-white"><strong>Club Inspector</strong></span>
         </div>
         <?php } else { ?>
         <h1 class="text-white font-weight-bold">Club Search</h1>
@@ -137,33 +78,26 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     <!-- BODY -->
     <br>
-    <br>
     <div class="main-frame">
       <br>
-      <center><h1 class="classes-text">Search For a New Club!</h1></center>
+      <center><h4 class="classes-text">Search For a New Club!</h4></center>
     </div>
     <br>
     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
       <hr>
-      <br>
-      <br>
-      <br>
       <center>
+      <input type="text" placeholder="Search Study Clubs by Domain – Ex: rivieraschools.com" style='width: 50%' class="form-control" name="club_domain" required>
       <br>
-      <br>
-      <input type="text" placeholder="Search Study Clubs" style='width: 50%' class="form-control" name="club_domain" value="<?php echo htmlspecialchars($club_domain); ?>" required>
-      <br>
+      <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains">What is a domain?</a>
       <br>
       <?php 
-      //g-recaptcha-front includes a button
+      //g-recaptcha-front includes a button unless specified otherwise
       require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); 
       ?>
-      <br>
-      <br>
       <hr>
     </form>
 
-
+<?php if($displayClub == "valid") { ?>
     <section class="site-section">
       <div class="container">
         <div class="row align-items-center mb-5">
@@ -175,20 +109,39 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <div>
                 <h2><?php echo htmlspecialchars($club_name); ?></h2>
                 <div>
-                  <span class="ml-0 mr-2 mb-2"><span class="icon-briefcase mr-2"></span>School Club</span>
-                  <span class="m-2"><span class="icon-room mr-2"></span>New York City</span>
-                  <span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-primary">Full Time</span></span>
+                  <span class="ml-0 mr-2 mb-2"><?php if($type == "school") { ?> <a href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/clubtypes">School Club</a> <?php } elseif($type == "public") { ?><a href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/clubtypes">Public Study Club</a><?php } ?></span>
+                  <span class="m-2"><?php if($type == "public") { ?><span class="icon-room mr-2"></span><?php } ?><?php if($type == "school") { ?><span class="icon-room mr-2"></span><?php } ?>
+                  <?php echo htmlspecialchars($school_state); ?></span>
+                  <!--span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-primary">Full Time</span></span-->
                 </div>
               </div>
             </div>
           </div>
           <div class="col-lg-4">
             <div class="row">
-              <div class="col-6">
+              <!--div class="col-6">
                 <a href="#" class="btn btn-block btn-light btn-md"><span class="icon-heart-o mr-2 text-danger"></span>Save Job</a>
-              </div>
+              </div-->
               <div class="col-6">
-                <a href="#" class="btn btn-block btn-primary btn-md">Apply Now!</a>
+                <?php 
+                
+              if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $clubdomain)) == true) {
+                //The $clubdomain provided is the user's primary school and the user is enrolled ?>
+
+                  <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/portal" class="btn btn-block btn-primary btn-md">Club Portal &#8594;</a>
+                
+              <?php } 
+              
+              if((checkEnrollment($link, $_SESSION['id'], getClubID($link, $clubdomain)) == false) && ($_SESSION['domain'] == $clubdomain)) {
+                //The $clubdomain provided is the user's primary school and the user is NOT enrolled ?>
+
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" class="btn btn-block btn-primary btn-md">Enroll &#8594;</a>
+                
+              <?php } ?>
+
+
+
+
               </div>
             </div>
           </div>
@@ -196,7 +149,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <div class="row">
           <div class="col-lg-8">
             <div class="mb-5">
-              <figure class="mb-5"><img src="images/job_single_img_1.jpg" alt="Image" class="img-fluid rounded"></figure>
+              <!--figure class="mb-5"><img src="images/job_single_img_1.jpg" alt="Image" class="img-fluid rounded"></figure-->
               <h3 class="h5 d-flex align-items-center mb-4 text-primary"><span class="icon-align-left mr-3"></span>Job Description</h3>
               <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Debitis illum fuga eveniet. Deleniti asperiores, commodi quae ipsum quas est itaque, ipsa, dolore beatae voluptates nemo blanditiis iste eius officia minus.</p>
               <p>Velit unde aliquam et voluptas reiciendis non sapiente labore, deleniti asperiores blanditiis nihil quia officiis dolor vero iste dolore vel molestiae saepe. Id nisi, consequuntur sunt impedit quidem, vitae mollitia!</p>
@@ -488,24 +441,45 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     </section>
 
-    <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
+
+    
+
+<?php } elseif($displayClub == "invalid") { $_SESSION['foundClub'] = "false"; ?>
+
+  
+  <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
         <div class="row">
           <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
-            <h2 class="text-white">Get The Mobile Apps</h2>
-            <p class="mb-5 lead text-white">Lorem ipsum dolor sit amet consectetur adipisicing elit tempora adipisci impedit.</p>
-            <p class="mb-0">
-              <a href="#" class="btn btn-dark btn-md px-4 border-width-2"><span class="icon-apple mr-3"></span>App Store</a>
-              <a href="#" class="btn btn-dark btn-md px-4 border-width-2"><span class="icon-android mr-3"></span>Play Store</a>
-            </p>
-          </div>
-          <div class="col-md-6 ml-auto align-self-end">
-            <img src="images/apps.png" alt="Image" class="img-fluid">
+            <h2 class="text-white" style="color: orange;">Invalid Club!</h2>
+            <p class="mb-5 lead text-white">The fine students at "<?php echo htmlspecialchars($clubdomain) ?>" has not formed a study club yet!</p>
           </div>
         </div>
       </div>
     </section>
-    
+
+
+<?php } else { //$displayClub is "null" ?>
+  
+
+  <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
+            <h2 class="text-white">Use the Search Bar Above!</h2>
+            <p class="mb-5 lead text-white">Easily find information regarding a study club.</p>
+          </div>
+          <div class="col-md-6 ml-auto align-self-end">
+            <img src="https://<?php echo $_SERVER['HTTP_HOST']?>/images/online-study.png" alt="Image" class="img-fluid" style='width: 35%; height: auto;'>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+<?php } ?>
+
+
 <?php
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 ?>

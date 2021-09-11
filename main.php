@@ -5,20 +5,21 @@
 <?php
 session_start();
 $_SESSION["page"] = "main";
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 ?>
 
 
 <!-- HOME -->
 
 <link href="https://fonts.googleapis.com/css?family=Raleway:200,100,400" rel="stylesheet" type="text/css" />
-    <section class="home-section section-hero overlay bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+<section class="home-section section-hero overlay bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
 
-      <div class="container">
-        <div class="row align-items-center justify-content-center">
-          <div class="col-md-12">
-            <div class="mb-5 text-center">
-            <div style='margin-top: -139px;'>
+<div class="container">
+<div class="row align-items-center justify-content-center">
+<div class="col-md-12">
+<div class="mb-5 text-center">
+<div style='margin-top: -139px;'>
 <div class='slide-in-blurred-top' style='animation-delay: 1.2s;'>
 <img src='https://rps-wrpc.github.io/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
 </div>
@@ -113,9 +114,9 @@ window.onload = function() {
   document.body.appendChild(css);
 };
 
-            </script>
-            <br>
-            <br>
+</script>
+<br>
+<br>
 <div class="bodyj fade-in" style='animation-delay: 2.88s;'>
 <div id="containerj">
   <a href="./clubs">
@@ -234,21 +235,10 @@ window.onload = function() {
 
             if ($result)
             {
-                // it return number of rows in the table.
-                $row_cnt = mysqli_num_rows($result);
-
-                  if ($row_cnt)
-                      {
-                        //printf("Number of rows in the table : " . $row_cnt);
-                      }
-                // close the result. (I commented this out because it's causing an unecessary error)
-                //might need to adjust for oop change
-
-                //mysqli_free_result($result);
+            // it return number of rows in the table.
+            $row_cnt = mysqli_num_rows($result);
             }
-            // Close statement (I commented this out because it's causing an unecessary error)
-            //mysqli_stmt_close($stmt);
-
+            
             ?>
             <h2 class="section-title mb-2">There are currently <?php echo htmlspecialchars($row_cnt); ?> study clubs</h2>
           </div>
@@ -267,48 +257,36 @@ window.onload = function() {
 
 
           <?php
-          for ($club_ascending_id = 1; $club_ascending_id <= 7; $club_ascending_id++) { ?>
-            <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <a href="job-single.html"></a>
-            <div class="job-listing-logo">
-
-            <?php
-
-                $sql = "SELECT club_id, club_name, associations, club_school, status FROM clubs WHERE club_id = ?";
+          for ($club_ascending_id = 1; $club_ascending_id <= 7; $club_ascending_id++) { 
+                $sql = "SELECT club_id, club_name, associations, club_school, status, domain FROM clubs WHERE club_id = ?";
                 $stmt = mysqli_prepare($link, $sql);
 
                 mysqli_stmt_bind_param($stmt, "i", $param_id);
                 $param_id = $club_ascending_id;
-
-
-                if (mysqli_stmt_execute($stmt) == false) {
-                  $_SESSION['sql_err'] = "Sorry! A visual element on this page could not be displayed for server issues.";
-                }
+                if (mysqli_stmt_execute($stmt) == false) { $_SESSION['sql_err'] = "Sorry! A visual element on this page could not be displayed for server issues.";}
                 mysqli_stmt_store_result($stmt);
-                mysqli_stmt_bind_result($stmt, $club_id_temp, $club_name_temp, $associations_temp, $club_school_temp, $status_temp);
+                mysqli_stmt_bind_result($stmt, $club_id_temp, $club_name_temp, $associations_temp, $club_school_temp, $status_temp, $domain_temp);
                 if(mysqli_stmt_fetch($stmt)){
-
-                  // Store data in more efficient variables
-                  $club_id = $club_id_temp;
-                  $club_name = $club_name_temp;
-                  $associations = $associations_temp;
-                  $club_school = $club_school_temp;
-                  $club_status = $status_temp;
+                  
             ?>
+            <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
+            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo $domain_temp; ?>"></a>
+            <div class="job-listing-logo">
 
-              <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name); ?>" class="img-fluid">
+
+              <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid">
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
               <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2><?php echo htmlspecialchars($club_name) ?></h2>
-                <strong>Study Pacts: <?php echo htmlspecialchars($associations) ?></strong>
+                <h2><?php echo htmlspecialchars($club_name_temp) ?></h2>
+                <strong>Study Pacts: <?php echo htmlspecialchars($associations_temp) ?></strong>
               </div>
               <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> <?php echo htmlspecialchars($club_school); ?>
+                <span class="icon-room"></span> <?php echo htmlspecialchars($club_school_temp); ?>
               </div>
               <div class="job-listing-meta">
-                <?php if($club_status!="unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span> <?php } else { ?>
+                <?php if($status_temp!="unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span> <?php } else { ?>
                 <span class="badge badge-danger">VERIFIED ✖ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span><?php } ?>
               </div>
             </div>
@@ -617,46 +595,22 @@ window.onload = function() {
 
 <?php
 if ($_SESSION['loggedin'] == true) {
-  if($_SESSION['status'] == "member") {
-
-
-    $query = 'SELECT * FROM clubs WHERE domain = "' . $_SESSION['domain'] . '"';
-
-    // Execute the query and store the result set
-    $result = mysqli_query($link, $query);
-
-
-    // it return number of rows in the table.
-    $club_instances = mysqli_num_rows($result);
-
-    if ($club_instances >= 1) {
+  if($_SESSION['status'] != "unverified") {
+    
+    if(getClubID($link, $_SESSION['domain']) != false) {
     //club exists with respective domaain
 
     $dont_count = true;
 
-    // Close statement
-    mysqli_stmt_close($stmt);
-
     //Check if club association exists ( if user is enrolled )
-    $sql = "SELECT * FROM in_clubs WHERE user_id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "i", $param_id);
-    $param_id = $_SESSION['id'];
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) != 1){
+    if(!checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
     //user is not enrolled
 ?>
-<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a>
+<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo $_SESSION['domain']; ?>" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Inspect &#8594;</a>
 <?php
-    } else { ?>
-    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a>
+    } else { //user is enrolled ?>
+    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to the club portal &#8594;</a>
     <?php }
-    // close the result.
-    mysqli_free_result($result);
-    // Close statement
-    mysqli_stmt_close($stmt);
-
 
     $sql  = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'";
     $stmt = mysqli_prepare($link, $sql);
@@ -681,8 +635,9 @@ if ($_SESSION['loggedin'] == true) {
 
 
   if ($dont_count != true) {
+    //No club exists, so count the amount of verified users with a domain
 
-    $sql  = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'";
+    $sql  = "SELECT COUNT(id) AS verifiedCount FROM users WHERE domain = ? AND status<>'unverified'";
     $stmt = mysqli_prepare($link, $sql);
 
     mysqli_stmt_bind_param($stmt, "s", $param_domain);
@@ -699,21 +654,23 @@ if ($_SESSION['loggedin'] == true) {
     mysqli_stmt_close($stmt);
 
     if ($row_cnt >= 3) {
+    //More than three verified members can create a club AND no club exists yet
 ?>
 
 <a href="clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt));?>/3 Let's Go! &#8594;</a>
 
 <?php
 } else {
+//Not enough people (< 3) notify user why no club can be created.
 
 ?><a href="clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars($row_cnt);?>/3 Learn More &#8594;</a>
 
-                <?php
+<?php
     }
   }
 
     // Close statement
-    mysqli_stmt_close($stmt);
+    //mysqli_stmt_close($stmt);
   } else { ?>
 <a href="verification" class="btn btn-dark btn-md px-4 border-width-2">Verify Your Account &#8594;</a>
 
@@ -721,7 +678,7 @@ if ($_SESSION['loggedin'] == true) {
 } else {
 
 ?>
-<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>"" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
+<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
 
 <?php
 
@@ -738,7 +695,7 @@ if ($_SESSION['loggedin'] == true) {
 </section>
 <?php
 // Close statement
-mysqli_stmt_close($stmt);
+//mysqli_stmt_close($stmt);
 // Close connection
 mysqli_close($link);
 ?>
