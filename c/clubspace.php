@@ -71,10 +71,9 @@ function getOpenClubs() {
   return $open_clubs;
   mysqli_stmt_close($stmt);
 }
-
+die(getUserID($_SESSION['username']) . " " . getClubID($link, $_SESSION['domain']));
 if (checkEnrollment($link, getUserID($_SESSION['username']), getClubID($link, $_SESSION['domain'])) === false) {
-  header($_SERVER['HTTP_HOST'].'/404.php');
-  exit();
+
 }
 
 
