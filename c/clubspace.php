@@ -21,13 +21,13 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 // |                                                                       |
 // -------------------------------------------------------------------------
 
-function getUserID() {
+function getUserID($username) {
   // Gets user id
   $sql = "SELECT id FROM users WHERE username = ?";
   $stmt = mysqli_prepare($link, $sql);
 
   mysqli_stmt_bind_param($stmt, "s", $param_username);
-  $param_username = $_SESSION['username'];
+  $param_username = $username;
 
   if (mysqli_stmt_execute($stmt)) {
       mysqli_stmt_bind_result($stmt, $id);
@@ -72,8 +72,9 @@ function getOpenClubs() {
   mysqli_stmt_close($stmt);
 }
 
-if (checkEnrollment($link, getUserID(), getClubID($link, $_SESSION['domain'])) === false) {
-  die("You are not in a club!");
+if (checkEnrollment($link, getUserID($_SESSION['username']), getClubID($link, $_SESSION['domain'])) === false) {
+  header($_SERVER['HTTP_HOST'].'/404.php');
+  exit();
 }
 
 
