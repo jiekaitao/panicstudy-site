@@ -30,11 +30,12 @@ function getUserID($username) {
   $param_username = $username;
 
   if (mysqli_stmt_execute($stmt)) {
+      mysqli_stmt_store_result($stmt);
       mysqli_stmt_bind_result($stmt, $id);
       mysqli_stmt_fetch($stmt);
+      mysqli_stmt_close($stmt);
       return $id;
   }
-  mysqli_stmt_close($stmt);
 }
 
 // -------------------------------------------------------------------------
