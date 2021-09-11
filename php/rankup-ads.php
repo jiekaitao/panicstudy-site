@@ -4,7 +4,7 @@ session_start();
 
 //ADD USER TO LIST OF AD SUPPORTERS
 // Check if the user is logged in, if not then don't run this script
-if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
+if($_SESSION["loggedin"] == true) {
 
         // Include config file
         require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -25,8 +25,8 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
             // Store result
             mysqli_stmt_store_result($stmt);
             
-            // Check if username exists, if yes then continue to remove
-            if(mysqli_stmt_num_rows($stmt) == 1){
+            // Check if username exists, if not then add
+            if(mysqli_stmt_num_rows($stmt) != 1){
 
                 // Close statement
                 mysqli_stmt_close($stmt);

@@ -46,7 +46,13 @@ if(isset($_POST['submit']))
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 For quality and insurance purposes, this website is locked by the creator/founder/owner/admin/administrator/webmaster/{ADD.GROUP} to insure it is secure before accessible.<br>
 The presentation of this website will take place in approximately 3 months.<br>
-Questions? Contact the server owner at this email address: jack@panicstudy.com
+Questions? Contact the server manager at this email address: jack@panicstudy.com<br>
+<br>
+<br>
+
+Note: <div style='color: red;'> <br> You have been invited to this beta because I trust that you will not use this during class and get this site banned before it has a chance to do good.<br>
+Please do not dissapoint me! </div>
+<br>
 <br>
 <?php htmlspecialchars($_SESSION['webpass']) ?>
 <br>
