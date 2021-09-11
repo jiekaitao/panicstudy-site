@@ -10,7 +10,7 @@ $_SESSION['page'] = "clubspace";
 
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 // -------------------------------------------------------------------------
 // |                                                                       |
 // |                                                                       |
