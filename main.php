@@ -595,7 +595,7 @@ window.onload = function() {
 
 <?php
 if ($_SESSION['loggedin'] == true) {
-  if($_SESSION['status'] == "member") {
+  if($_SESSION['status'] != "unverified") {
     
     if(getClubID($link, $_SESSION['domain']) != false) {
     //club exists with respective domaain
@@ -606,16 +606,11 @@ if ($_SESSION['loggedin'] == true) {
     if(!checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
     //user is not enrolled
 ?>
-<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/enroll" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Enroll &#8594;</a>
+<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo $_SESSION['domain']; ?>" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #beaa7b;'>My Club Is Available: Inspect &#8594;</a>
 <?php
-    } else { ?>
-    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to my school club &#8594;</a>
+    } else { //user is enrolled ?>
+    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #7bb1be;'>Take me to the club portal &#8594;</a>
     <?php }
-    // close the result.
-    mysqli_free_result($result);
-    // Close statement
-    mysqli_stmt_close($stmt);
-
 
     $sql  = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'";
     $stmt = mysqli_prepare($link, $sql);
@@ -640,8 +635,9 @@ if ($_SESSION['loggedin'] == true) {
 
 
   if ($dont_count != true) {
+    //No club exists, so count the amount of verified users with a domain
 
-    $sql  = "SELECT COUNT(id) AS yo_wazzup_xD FROM users WHERE domain = ? AND status<>'unverified'";
+    $sql  = "SELECT COUNT(id) AS verifiedCount FROM users WHERE domain = ? AND status<>'unverified'";
     $stmt = mysqli_prepare($link, $sql);
 
     mysqli_stmt_bind_param($stmt, "s", $param_domain);
@@ -658,21 +654,23 @@ if ($_SESSION['loggedin'] == true) {
     mysqli_stmt_close($stmt);
 
     if ($row_cnt >= 3) {
+    //More than three verified members can create a club AND no club exists yet
 ?>
 
 <a href="clubs" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'><?php echo htmlspecialchars(strval($row_cnt));?>/3 Let's Go! &#8594;</a>
 
 <?php
 } else {
+//Not enough people (< 3) notify user why no club can be created.
 
 ?><a href="clubs" class="btn btn-dark btn-md px-4 border-width-2"><?php echo htmlspecialchars($row_cnt);?>/3 Learn More &#8594;</a>
 
-                <?php
+<?php
     }
   }
 
     // Close statement
-    mysqli_stmt_close($stmt);
+    //mysqli_stmt_close($stmt);
   } else { ?>
 <a href="verification" class="btn btn-dark btn-md px-4 border-width-2">Verify Your Account &#8594;</a>
 
@@ -680,7 +678,7 @@ if ($_SESSION['loggedin'] == true) {
 } else {
 
 ?>
-<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>"" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
+<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-dark btn-md px-4 border-width-2">Login ➡️</a>
 
 <?php
 
@@ -697,7 +695,7 @@ if ($_SESSION['loggedin'] == true) {
 </section>
 <?php
 // Close statement
-mysqli_stmt_close($stmt);
+//mysqli_stmt_close($stmt);
 // Close connection
 mysqli_close($link);
 ?>

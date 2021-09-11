@@ -191,5 +191,24 @@ function getClubState($link, $domainORclubid) {
     }
 }
 
+function getClubType($link, $domainORclubid) {    
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "SELECT type FROM clubs WHERE domain = ? OR club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "ss", $param_domain, $param_clubid);
+    $param_domain = $domainORclubid;
+    $param_clubid = $domainORclubid;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $club_typeFunc);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $club_typeFunc;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
 
 ?>

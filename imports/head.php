@@ -8,7 +8,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
 //Special iteration of setNull for $loggedin.
-if($_SESSION['loggedin'] != true || isset($_SESSION['loggedin']) == false) {
+if(isset($_SESSION['loggedin']) == false) {
   $_SESSION['loggedin'] = false;
 } 
   
@@ -33,6 +33,9 @@ setNull('captcha_err');
 setNull('clubQuery');
 setNull('ads-choice');
 setNull('debugLine');
+setNull('foundClub');
+setNull('clubEnroll');
+setNull('primaryClubAlreadyEnrolled');
 ?>
 
 
@@ -86,7 +89,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <link rel="icon" type="image/png" sizes="16x16" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/favicon-16x16.png">
     <link rel="manifest" href="images/site.webmanifest">
 
-    <script src="https://kit.fontawesome.com/a80489d7eb.js" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/9b09cc88f7.js" crossorigin="anonymous"></script>
 
 
     <!-- Redirect if mobile -->

@@ -48,7 +48,8 @@ function checkMisc() {
   $_SESSION['page']=='reset Password' || 
   $_SESSION['page']=='ambassador_overview' || 
   $_SESSION['page']=='check Hours' || 
-  $_SESSION['page']=='clubspace') { ?>
+  $_SESSION['page']=='about Club Types' ||
+  $_SESSION['page']=='Search Club') { ?>
   
   <a href="#" class="active">Misc.</a><?php } else { ?>
   <a href="#">Misc.</a><?php } 
@@ -105,21 +106,22 @@ if($_SESSION['page']==$page) { ?>
               
               <ul class="dropdown">
                   <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Portal</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Terms</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/manage">Manage Clubs</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/check-hours">Check Hours</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/clubspace">Clubspace</a></li>
+                  <li><a href="portal">Portal</a></li>
+                  <li><a href="terms">Terms</a></li>
+                  <li><a href="c/manage">Manage Clubs</a></li>
+                  <li><a href="check-hours">Check Hours</a></li>
+                  <li><a href="club">Inspect Club</a></li>
                   <li><span style='opacity: 0'>f</span></li>
                   <li><hr></li>
                   <li><span style='opacity: 0'>f</span><b> Support Articles</b></li>
                   <li><hr></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification">Email Verification</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-benefits">Student Benefits</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-educator-overview">Student Educator Program</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/invite">Inviting Schoolmates</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains">About Email Domains</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/faq">Frequently Asked Questions (FAQ)</a></li>
+                  <li><a href="verification">Email Verification</a></li>
+                  <li><a href="student-benefits">Student Benefits</a></li>
+                  <li><a href="student-educator-overview">Student Educator Program</a></li>
+                  <li><a href="invite">Inviting Schoolmates</a></li>
+                  <li><a href="about-domains">About Email Domains</a></li>
+                  <li><a href="clubtypes">Club Types</a></li>
+                  <li><a href="faq">Frequently Asked Questions (FAQ)</a></li>
 
                 </ul>
               </li>
@@ -145,7 +147,7 @@ if($_SESSION['page']==$page) { ?>
 
               <?php checkPortal(); ?>
               
-              <a href="<?php echo $_SERVER['HTTP_HOST']; ?>/portal" style='visibility: hidden;'> .</a>
+              <a href="portal" style='visibility: hidden;'> .</a>
             <div class="dropdownf" style="float:right;">    
             <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
             <div class="dropdownf-content">
