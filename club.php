@@ -97,7 +97,7 @@ if($clubdomain != "null") {
       <hr>
     </form>
 
-<?php if($displayClub == "valid") { ?>
+<?php if($displayClub == "valid" && $_SESSION['status'] <> "unverified") { ?>
     <section class="site-section">
       <div class="container">
         <div class="row align-items-center mb-5">
@@ -458,7 +458,17 @@ if($clubdomain != "null") {
       </div>
     </section>
 
-
+<?php } else if ($_SESSION['status'] == "unverified") {?>
+  <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
+            <h2 class="text-white" style="color: orange;">You must be verified!</h2>
+            <p class="mb-5 lead text-white">Please verify your account to enroll in a study club.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 <?php } else { //$displayClub is "null" ?>
   
 
