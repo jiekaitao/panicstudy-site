@@ -47,7 +47,7 @@ function getUserID($link, $username) {
 // |                                                                       |
 // |                                                                       |
 // -------------------------------------------------------------------------
-function getOpenClubs() {
+function getOpenClubs($link) {
   $sql = "SELECT club_id FROM clubs WHERE open = 1";
   $stmt = mysqli_prepare($link, $sql);
 
@@ -72,7 +72,7 @@ function getOpenClubs() {
   return $open_clubs;
   mysqli_stmt_close($stmt);
 }
-if (checkEnrollment($link, getUserID($_SESSION['username']), getClubID($link, $_SESSION['domain'])) === false) {
+if (checkEnrollment($link, getUserID($_SESSION['username'], getClubID($link, $_SESSION['domain']))) === false) {
   header($_SERVER['HTTP_HOST']."/404.php");
   exit();
 }
