@@ -102,7 +102,7 @@ die($_SESSION['status']);
       <hr>
     </form>
 
-<?php if($displayClub == "valid" && getVerified($link, $_SESSION['username']) === true) { ?>
+<?php if($displayClub == "valid" && $_SESSION['status'] <> "unverified") { ?>
     <section class="site-section">
       <div class="container">
         <div class="row align-items-center mb-5">
@@ -463,7 +463,7 @@ die($_SESSION['status']);
       </div>
     </section>
 
-<?php } else if (getVerified($link, $_SESSION['username']) === false) {?>
+<?php } else if ($_SESSION['status'] == "unverified") {?>
   <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
         <div class="row">
