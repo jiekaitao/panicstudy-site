@@ -72,7 +72,7 @@ function getOpenClubs($link) {
   return $open_clubs;
   mysqli_stmt_close($stmt);
 }
-if (checkEnrollment($link, getUserID($_SESSION['username'], getClubID($link, $_SESSION['domain']))) === false) {
+if (checkEnrollment($link, getUserID($_SESSION['username']), getClubID($link, $_SESSION['domain'])) === false) {
   header($_SERVER['HTTP_HOST']."/404.php");
   exit();
 }
