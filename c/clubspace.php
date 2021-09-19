@@ -47,32 +47,35 @@ function getUserID($link, $username) {
 // |                                                                       |
 // |                                                                       |
 // -------------------------------------------------------------------------
-function getOpenClubs($link) {
-  $sql = "SELECT club_id FROM clubs WHERE open = 1";
-  $stmt = mysqli_prepare($link, $sql);
+// function getOpenClubs($link) {
+//   $sql = "SELECT club_id FROM clubs WHERE open = 1";
+//   $stmt = mysqli_prepare($link, $sql);
 
-  $open_clubs = [];
-  mysqli_stmt_execute($stmt);
-  mysqli_stmt_store_result($stmt);
-  if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $club_id);
-    mysqli_stmt_fetch($stmt);
-    array_push($open_clubs, $club_id);
-  } else if (mysqli_stmt_num_rows($stmt) == 0) {
-      return false;
-  } else {
-    $result = mysqli_stmt_get_result($stmt);
-    while ($row = mysqli_fetch_array($res)) {
-      foreach ($row as $r) {
-        array_push($open_clubs, $r);
-      }
-    }
-  }
-  sleep(0.5);
-  return $open_clubs;
-  mysqli_stmt_close($stmt);
-}
-if (checkEnrollment($link, getUserID($link, $_SESSION['username']), getClubID($link, $_SESSION['domain'])) === false) {
+//   $open_clubs = [];
+//   mysqli_stmt_execute($stmt);
+//   mysqli_stmt_store_result($stmt);
+//   if(mysqli_stmt_num_rows($stmt) == 1) {
+//     mysqli_stmt_bind_result($stmt, $club_id);
+//     mysqli_stmt_fetch($stmt);
+//     array_push($open_clubs, $club_id);
+//   } else if (mysqli_stmt_num_rows($stmt) == 0) {
+//       return false;
+//   } else {
+//     $result = mysqli_stmt_get_result($stmt);
+//     while ($row = mysqli_fetch_array($res)) {
+//       foreach ($row as $r) {
+//         array_push($open_clubs, $r);
+//       }
+//     }
+//   }
+//   sleep(0.5);
+//   return $open_clubs;
+//   mysqli_stmt_close($stmt);
+// }
+
+$user_id = getUserID($link, $_SESSION['username']);
+$club_id = getClubID($link, $_SESSION['domain']);
+if (checkEnrollment($link, $user_id, $club_id) === false) {
   header($_SERVER['HTTP_HOST']."/404.php");
   exit();
 }
@@ -238,10 +241,7 @@ if (checkEnrollment($link, getUserID($link, $_SESSION['username']), getClubID($l
 <section class="white-bg">
     <div class="open-club-box">
       <h1 class="open-club-text">Open Clubs</h1>
-      <?php
-        echo getOpenClubs($link);
-      
-      ?>
+
     </div>
     
 </section>
