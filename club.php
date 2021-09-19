@@ -3,7 +3,7 @@ session_start();
 $_SESSION["page"] = "Search Club";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");  
@@ -49,6 +49,30 @@ if($clubdomain != "null") {
 
 ?>
 
+<?php
+
+function getVerified($link, $username) {
+  $sql = "SELECT status FROM users WHERE username = ?";
+  $stmt = mysqli_prepare($link, $sql);
+
+  mysqli_stmt_bind_param($stmt, "s", $param_username);
+  $param_username = $username;
+
+  if (mysqli_stmt_execute($stmt)) {
+      mysqli_stmt_store_result($stmt);
+      mysqli_stmt_bind_result($stmt, $status);
+      mysqli_stmt_fetch($stmt);
+      mysqli_stmt_close($stmt);
+      if ($status === "unverified") {
+        return false;
+      } else {
+        return true;
+      }
+  }
+
+}
+
+?>
 
 <!-- HOME -->
 <section class="section-hero overlay inner-page bg-image" id="home-section">
@@ -97,7 +121,7 @@ if($clubdomain != "null") {
       <hr>
     </form>
 
-<?php if($displayClub == "valid" && $_SESSION['status'] <> "unverified") { ?>
+<?php if($displayClub == "valid" && getVerified($link, $_SESSION['username']) === true) { ?>
     <section class="site-section">
       <div class="container">
         <div class="row align-items-center mb-5">
@@ -458,7 +482,7 @@ if($clubdomain != "null") {
       </div>
     </section>
 
-<?php } else if ($_SESSION['status'] == "unverified") {?>
+<?php } else if (getVerified($link, $_SESSION['username']) === false) {?>
   <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
         <div class="row">
