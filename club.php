@@ -49,11 +49,6 @@ if($clubdomain != "null") {
 
 ?>
 
-<?php
-
-die($_SESSION['status']);
-
-?>
 
 <!-- HOME -->
 <section class="section-hero overlay inner-page bg-image" id="home-section">
