@@ -80,6 +80,7 @@ if (checkEnrollment($link, getUserID($_SESSION['username']), getClubID($link, $_
 
 
 
+
 ?>
 
 <style>
@@ -235,10 +236,14 @@ if (checkEnrollment($link, getUserID($_SESSION['username']), getClubID($link, $_
   </div>
 </section>
 <section class="white-bg">
-    <?php
-      echo getOpenClubs();
+    <div class="open-club-box">
+      <h1 class="open-club-text">Open Clubs</h1>
+      <?php
+        echo getOpenClubs();
+      
+      ?>
+    </div>
     
-    ?>
 </section>
 <?php
   include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
