@@ -239,7 +239,7 @@ if (checkEnrollment($link, getUserID($_SESSION['username'], getClubID($link, $_S
     <div class="open-club-box">
       <h1 class="open-club-text">Open Clubs</h1>
       <?php
-        echo getOpenClubs();
+        echo getOpenClubs($link);
       
       ?>
     </div>
