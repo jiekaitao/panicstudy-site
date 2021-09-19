@@ -21,7 +21,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 // |                                                                       |
 // -------------------------------------------------------------------------
 
-function getUserID($username) {
+function getUserID($link, $username) {
   // Gets user id
   $sql = "SELECT id FROM users WHERE username = ?";
   $stmt = mysqli_prepare($link, $sql);
@@ -72,7 +72,7 @@ function getOpenClubs() {
   return $open_clubs;
   mysqli_stmt_close($stmt);
 }
-die(getUserID($_SESSION['username']) . " " . getClubID($link, $_SESSION['domain']));
+die(getUserID($link, $_SESSION['username']) . " " . getClubID($link, $_SESSION['domain']));
 if (checkEnrollment($link, getUserID($_SESSION['username']), getClubID($link, $_SESSION['domain'])) === false) {
 
 }
