@@ -75,6 +75,7 @@ function getUserID($link, $username) {
 
 $user_id = getUserID($link, $_SESSION['username']);
 $club_id = getClubID($link, $_SESSION['domain']);
+die($user_id . " " . $club_id);
 if (checkEnrollment($link, $user_id, $club_id) === false) {
   header($_SERVER['HTTP_HOST']."/404.php");
   exit();
