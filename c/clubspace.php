@@ -131,6 +131,11 @@ function getClassesForClub($link, $club_id) {
   return $class_names;
 }
 
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+
+
 ?>
 
 
