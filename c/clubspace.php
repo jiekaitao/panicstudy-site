@@ -73,9 +73,8 @@ function getUserID($link, $username) {
 //   mysqli_stmt_close($stmt);
 // }
 
-$user_id = trim(getUserID($link, $_SESSION['username']));
+$user_id = getUserID($link, $_SESSION['username']);
 $club_id = getClubID($link, $_SESSION['domain']);
-die($user_id . " " . $club_id);
 if (checkEnrollment($link, $user_id, $club_id) === false) {
   die("Get enrolled baldie");
 }
@@ -239,10 +238,7 @@ if (checkEnrollment($link, $user_id, $club_id) === false) {
   </div>
 </section>
 <section class="white-bg">
-    <div class="open-club-box">
-      <h1 class="open-club-text">Open Clubs</h1>
-
-    </div>
+    
     
 </section>
 <?php
