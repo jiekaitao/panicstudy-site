@@ -271,10 +271,7 @@ function getClassesForClub($link, $club_id) {
     <h2><?php echo "Name: " . getClubName($link, $_SESSION['domain']);?></h2>
     <h3><?php echo "School: " . getClubSchool($link, $_SESSION['domain']);?></h3>
     <h3><?php echo "State: " . getClubState($link, $_SESSION['domain']);?></h3>
-    <h3><?php echo "Founded: " . getClubFoundingDate($link, $_SESSION['domain']);?></h3>
-
-
-    <h3><?php echo "School: " . getClubSchool($link, $_SESSION['domain']);?></h3>
+    <h3><?php echo "Founded: " . date("m/d/y", getClubFoundingDate($link, $_SESSION['domain']));?></h3>
 
   </div>
   <div class="classes_box">
