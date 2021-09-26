@@ -270,7 +270,7 @@ function getClassesForClub($link, $club_id) {
   <div class="classes_box">
     <?php 
       if (getClassesForClub($link, getClubID($link, $_SESSION['domain'])) == false) {
-        echo "<h1>You do not have any classes within your club</hi>";
+        echo "<h3 class=\"no_classes_text\">You do not have any classes within your club</h3>";
       } else {
         $entries = getClassesForClub($link, getClubID($link, $_SESSION['domain']));
 
