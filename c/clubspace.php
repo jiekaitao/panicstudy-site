@@ -267,6 +267,16 @@ function getClassesForClub($link, $club_id) {
   </div>
 </section>
 <section class="white-bg">
+  <div class="club_info">
+    <h2><?php echo "Name: " . getClubName($link, $_SESSION['domain']);?></h2>
+    <h3><?php echo "School: " . getClubSchool($link, $_SESSION['domain']);?></h3>
+    <h3><?php echo "State: " . getClubState($link, $_SESSION['domain']);?></h3>
+    <h3><?php echo "Founded: " . getClubFoundingDate($link, $_SESSION['domain']);?></h3>
+
+
+    <h3><?php echo "School: " . getClubSchool($link, $_SESSION['domain']);?></h3>
+
+  </div>
   <div class="classes_box">
     <?php 
       if (getClassesForClub($link, getClubID($link, $_SESSION['domain'])) == false) {
