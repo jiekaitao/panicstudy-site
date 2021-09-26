@@ -28,11 +28,11 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 if($_SESSION["page"] == "main") {
 ?>
 <div class="fade-in" style='animation-delay: 1.5s;'>
-<h1>Make studying 
+<h1>Make learning
   <span
      class="txt-rotate"
      data-period="2000"
-     data-rotate='[ "competitive.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours.", "fun.", "not boring." ]'>
+     data-rotate=  '["yours.", "your friends’.", "your school’s.", "competitive.", "fun.", "collaborative.", "how it should be."]'>
   </span>
 </h1>
 </div>
