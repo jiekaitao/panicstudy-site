@@ -100,7 +100,7 @@ function checkEnrollmentCS($link, $user_id, $club_id) {
 }
 
 if (checkEnrollmentCS($link, $user_id, $club_id) === false) {
-  header($_SERVER['HTTP_HOST']."/404.php");
+  header("location: https://" . $_SERVER['HTTP_HOST']."/404.php");
   exit();
 }
 function getClassesForClub($link, $club_id) {
