@@ -102,7 +102,6 @@ if (checkEnrollmentCS($link, $user_id, $club_id) === false) {
   exit();
 }
 
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 function getClassesForClub($link, $club_id) {
   $class_names = [];
 
