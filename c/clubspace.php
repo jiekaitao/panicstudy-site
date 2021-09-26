@@ -82,6 +82,27 @@ function getUserID($link, $username) {
 $user_id = getUserID($link, $_SESSION['username']);
 $club_id = getClubID($link, $_SESSION['domain']);
 
+function checkEnrollmentCS($link, $user_id, $club_id) {
+  $sql = "SELECT role FROM in_clubs WHERE user_id = ? AND club_id = ?";
+  $stmt = mysqli_prepare($link, $sql);
+  mysqli_stmt_bind_param($stmt, "ii", $param_user_id, $param_club_id);
+  $param_user_id = $user_id;
+  $param_club_id = $club_id;
+  mysqli_stmt_execute($stmt);
+  mysqli_stmt_store_result($stmt);
+  mysqli_stmt_fetch($stmt);
+  if(mysqli_stmt_num_rows($stmt) == 1){       
+      return true;
+  } else {
+      return false;
+  }
+  mysqli_stmt_close($stmt);
+}
+
+if (checkEnrollmentCS($link, $user_id, $club_id) === false) {
+  header($_SERVER['HTTP_HOST']."/404.php");
+  exit();
+}
 function getClassesForClub($link, $club_id) {
   $class_names = [];
 
