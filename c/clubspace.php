@@ -6,7 +6,6 @@
 // SO GIVE ME ONE MORE CHANCEEEEEEEEEE
 // TO SAVE ME FROM THIS ROOOAD IMMMMMMMM ONNNNNNNNNNNNN
 
-ob_start();
 session_start();
 $_SESSION['debugLine'] = true;
 if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == false) {
@@ -102,6 +101,8 @@ if (checkEnrollmentCS($link, $user_id, $club_id) === false) {
   header("Location: https://" . $_SERVER['HTTP_HOST']."/404.php");
   exit();
 }
+
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 function getClassesForClub($link, $club_id) {
   $class_names = [];
 
