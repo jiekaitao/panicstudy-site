@@ -19,6 +19,7 @@ $clubid = $_SESSION['clubidChat'];
 //$clubid = $_POST['clubid'];
 //$chatcolor is set in imports/login.php
 
+$commandSuccess = false;
 
 $text = htmlspecialchars($text);
 if (empty($text)) {
@@ -61,6 +62,7 @@ if ($commandtest == "/") {
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/reports.txt', 'a');
         fwrite($fp, "" . htmlspecialchars($_SESSION['username']) . ", USER ID " . htmlspecialchars($_SESSION['ID']) . " (Reported user ID " . htmlspecialchars($reportuser) . ")  /  /  /  /  /");
         fclose($fp);
+        $commandSuccess = true;
     }
     
     
@@ -69,18 +71,24 @@ if ($commandtest == "/") {
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
         fwrite($fp, "<div class='msgln'> <p style='color: orange;'>Click <a href='https://".$_SERVER["HTTP_HOST"]."/c/chatrooms/commands.php' target='_blank'>here to view a list of available commands. </a><br></p> </div>");
         fclose($fp);
+        $commandSuccess = true;
+
     }
     
     if ($text == "/list") {
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
         fwrite($fp, "<div class='msgln'> <p>The list command does not do anything at the moment. </p><br> </div>");
         fclose($fp);
+        $commandSuccess = true;
+
     }
     
     if ($text == "/whoami") {
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
         fwrite($fp, "<div class='msgln'><br>First Name: <b> " . $_SESSION['name'] . "</b> | ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | Username: " . $_SESSION['chatName'] . ".<br> <br></div>");
         fclose($fp);
+        $commandSuccess = true;
+
     }
     
     //whois
@@ -102,6 +110,7 @@ if ($commandtest == "/") {
             $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
             fwrite($fp, "<?php if (\$_SESSION['id'] == " .$pieces2[1]. ") {whoami();} ?>");
             fclose($fp);
+            $commandSuccess = true;
             exit();
         }
         
@@ -119,12 +128,14 @@ if ($commandtest == "/") {
 if ($_SESSION["status"] == "member") {
     
     if ($pieces[0] == "/nick") {
+        $commandSuccess = true;
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
         fwrite($fp, "<div class='msgln'><br>Hey there! Only 'Supporters' can do that command. To become a supporter, please disable your adblocker. <br></div>");
         fclose($fp);
     }
     
     if ($pieces[0] == "/color") {
+        $commandSuccess = true;
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
         fwrite($fp, "<div class='msgln'><br>Hey there! Only 'Supporters' can do that command. To become a supporter, please disable your adblocker. <br></div>");
         fclose($fp);
@@ -136,6 +147,7 @@ if ($_SESSION["status"] == "member") {
 if ($_SESSION["status"] == "supporter") {
     if ($text == "/clear") {
         //do code
+        $commandSuccess = true;
         $filealloc = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', "w") or die("Unable to open file!");
         $txt = "<center><div class='msgln'><b>Panic Study!</b><br></div><div class='msgln' style='color: red';><i>Do not share sensitive or forbidden content.<br></div><div class='msgln' style='color: gray;'><i>Club Chatroom<br>Do not use during class.</div>★━━━━━━━━━━━━━━━━━━━━★<br><br><br></center>";
         fwrite($filealloc, $txt);
@@ -160,6 +172,7 @@ if ($_SESSION["status"] == "supporter") {
             fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>to undo your nickname, please refresh the page.<br> <br></div>");
             fclose($fp);
             $_SESSION["usingalias"]   = "false";
+            $commandSuccess = true;
         } else {
             $pieces[1] .= " ✻";
             $_SESSION['chatName'] = $pieces[1];
@@ -169,6 +182,7 @@ if ($_SESSION["status"] == "supporter") {
             $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
             fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>for Nickname changes to take effect, please refresh the page.<br> <br></div>");
             fclose($fp);
+            $commandSuccess = true;
         }
         
         //color
@@ -193,6 +207,8 @@ if ($_SESSION["status"] == "supporter") {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
                 fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has reverted to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
                 fclose($fp);
+                $commandSuccess = true;
+
             } else {
                 
                 $_SESSION['chatcolor'] = $pieces2[1];
@@ -200,6 +216,8 @@ if ($_SESSION["status"] == "supporter") {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
                 fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has changed to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
                 fclose($fp);
+                $commandSuccess = true;
+
                 
             }
         }
@@ -224,6 +242,8 @@ if ($_SESSION["status"] == "supporter") {
             $txt = "<center><div class='msgln'><b>Panic Study!</b><br></div><div class='msgln' style='color: red';><i>Do not share sensitive or forbidden content.<br></div><div class='msgln' style='color: gray;'><i>Club Chatroom<br>Do not use during class.</div>★━━━━━━━━━━━━━━━━━━━━★<br><br><br></center>";
             fwrite($filealloc, $txt);
             fclose($filealloc);
+            $commandSuccess = true;
+
         }
         
         //nickname
@@ -237,6 +257,8 @@ if ($_SESSION["status"] == "supporter") {
                 fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['username'] . ", </i>to undo your nickname, please refresh the page.<br> <br></div>");
                 fclose($fp);
                 $_SESSION["usingalias"]   = "false";
+                $commandSuccess = true;
+
             } else {
                 $pieces[1] .= " ✻";
                 $_SESSION['chatName'] = $pieces[1];
@@ -246,6 +268,8 @@ if ($_SESSION["status"] == "supporter") {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
                 fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>for Nickname changes to take effect, please refresh the page.<br> <br></div>");
                 fclose($fp);
+                $commandSuccess = true;
+
             }
         }
         
@@ -272,6 +296,8 @@ if ($_SESSION["status"] == "supporter") {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
                 fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has reverted to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
                 fclose($fp);
+                $commandSuccess = true;
+
             } else {
                 
                 $_SESSION['chatcolor'] = $pieces2[1];
@@ -279,7 +305,8 @@ if ($_SESSION["status"] == "supporter") {
                 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
                 fwrite($fp, "<div class='msgln'><br><i>" . $_SESSION['chatName'] . ", </i>your nametag color has changed to " . $_SESSION['chatcolor'] . ".<br> <br></div>");
                 fclose($fp);
-                
+                $commandSuccess = true;
+
             }
         }
         
@@ -296,6 +323,8 @@ if ($_SESSION["status"] == "supporter") {
             $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
             fwrite($fp, "<div class='msgln'> <p style='red;'>In a few moments, please refresh the page to login again. The website will be updated and everyone will log out. </p><br> </div>");
             fclose($fp);
+            $commandSuccess = true;
+
         }
     }
     
@@ -314,11 +343,18 @@ if ($_SESSION["status"] == "supporter") {
     */
     
     
-} elseif ($commandtest == "/") {
+} 
+
+if ($commandtest == "/" && $commandSuccess == false) {
+    
     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
     fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . stripslashes(htmlspecialchars($text)) . " does not appear to be a real command. Please try again.</b></span> <br> </div>");
     fclose($fp);
-} else {
+    $commandSuccess = true;
+
+}
+
+if ($commandtest != "/") {
     
     //final output for chat
     

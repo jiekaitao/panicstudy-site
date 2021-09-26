@@ -111,6 +111,7 @@ if($_SESSION['page']==$page) { ?>
                   <li><a href="c/manage">Manage Clubs</a></li>
                   <li><a href="check-hours">Check Hours</a></li>
                   <li><a href="club">Inspect Club</a></li>
+
                   <li><span style='opacity: 0'>f</span></li>
                   <li><hr></li>
                   <li><span style='opacity: 0'>f</span><b> Support Articles</b></li>
@@ -129,7 +130,7 @@ if($_SESSION['page']==$page) { ?>
               <?php checkSetActive("about", "about", "About"); ?>
               <?php checkSetActive("contact", "contact", "Contact"); ?>
               <?php checkSetActive("covid-19", "covid-19", "Covid-19"); ?>
-      
+              
               <?php if($_SESSION['loggedin']==true) { ?>
               <div style='position: relative; right: 20px;'>
               </div>
