@@ -492,7 +492,7 @@ footer a {
 			</div>
 			<span>or use your email for registration</span>
       <input type="text" placeholder="First & Last Name" name="name" />
-			<input type="email" placeholder="Email" name="email" />
+			<input type="email" placeholder="Email" name="email" readonly="" onfocus="this.removeAttribute('readonly');"/>
 			<input type="password" id="password" placeholder="Password (min 6 chars)" name="password" />
 
       <button>Sign Up</button>
@@ -520,7 +520,7 @@ footer a {
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your account</span>
-			<input type="text" id="username" placeholder="Email/Username/ID" name="username"/>
+			<input type="text" id="username" placeholder="Email/Username/ID" name="username" readonly="" onfocus="this.removeAttribute('readonly');"/>
 			<input type="password" id="password" placeholder="Password" name="password" />
       <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/reset-password">Forgot your password?</a>
       <?php $_SESSION['return-url'] = $final_url; ?>

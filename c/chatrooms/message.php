@@ -146,6 +146,13 @@ if ($_SESSION["status"] == "member") {
 
 if ($_SESSION["status"] == "supporter") {
     if ($text == "/clear") {
+
+        $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.html', "a") or die("Unable to open file!");
+        $txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html');
+        fwrite($handle, $txt); 
+        fclose($handle); 
+
+
         //do code
         $commandSuccess = true;
         $filealloc = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', "w") or die("Unable to open file!");
