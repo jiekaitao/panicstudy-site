@@ -111,6 +111,8 @@ if($_SESSION['page']==$page) { ?>
                   <li><a href="c/manage">Manage Clubs</a></li>
                   <li><a href="check-hours">Check Hours</a></li>
                   <li><a href="club">Inspect Club</a></li>
+                  <li><a href="c/clubspace">Clubspace</a></li>
+
                   <li><span style='opacity: 0'>f</span></li>
                   <li><hr></li>
                   <li><span style='opacity: 0'>f</span><b> Support Articles</b></li>
