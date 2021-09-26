@@ -473,7 +473,9 @@ window.onload = function() {
           <br>
           <br>
           <br>
-          <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php"); ?>
+          <div style="transform: scale(0.75);">
+            <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php"); ?>
+          </div>
           <br>
           <br>
           <br>
