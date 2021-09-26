@@ -311,8 +311,9 @@ function getClassesForClub($link, $club_id) {
   </div>
     
 </section>
-<?php
-  include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 
+
+<?php
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); 
 ?>
 
