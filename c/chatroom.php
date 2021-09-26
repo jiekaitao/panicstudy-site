@@ -10,6 +10,9 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     exit;
 }
 
+//Check if user is banned
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkBanned.php");
+
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
@@ -166,12 +169,13 @@ input { font:12px arial; }
   
   <?php
   //PHP CLIENT-SIDE COMMANDS
-  
+  /*
   function whoami() {
     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
     fwrite($fp, "<div class='msgln'><br>First Name: <b> " .$_SESSION['name']."</b> | ID: ".$_SESSION['id']." | Membership: ".$_SESSION['status']." | Email: ".$_SESSION['email']." | Username: " .$_SESSION['chatName'].".<br> <br></div>");
     fclose($fp);
-}
+	}
+	*/
 
   ?>
 
