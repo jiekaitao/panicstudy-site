@@ -123,7 +123,7 @@ function getClassesForClub($link, $club_id) {
   } else {
     $result = mysqli_stmt_get_result($stmt);
 
-    while ($row = mysqli_fetch_array($res)) {
+    while ($row = mysqli_fetch_array($result)) {
       foreach ($row as $r) {
         array_push($class_names, $r);
       }
