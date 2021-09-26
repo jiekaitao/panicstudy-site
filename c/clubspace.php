@@ -1,4 +1,10 @@
 <?php
+// Jesus take the wheeel.
+// Take it from my hands.
+// Cuz I can't do this on my own.
+// IM LETTING GOOOOOOOOOOOOOOOOOO
+// SO GIVE ME ONE MORE CHANCEEEEEEEEEE
+// TO SAVE ME FROM THIS ROOOAD IMMMMMMMM ONNNNNNNNNNNNN
 
 session_start();
 $_SESSION['debugLine'] = true;
@@ -75,15 +81,38 @@ function getUserID($link, $username) {
 
 $user_id = getUserID($link, $_SESSION['username']);
 $club_id = getClubID($link, $_SESSION['domain']);
-if (checkEnrollment($link, $user_id, $club_id) === false) {
-  die("Get enrolled baldie");
+
+function getClassesForClub($link, $club_id) {
+  $class_names = [];
+
+  $sql = "SELECT class_name FROM classes WHERE association = ?";
+  $stmt = mysqli_prepare($link, $sql);
+  mysqli_stmt_bind_param($stmt, "i", $association_param);
+  $association_param = $club_id;
+
+  mysqli_stmt_execute($stmt);
+  mysqli_stmt_store_result($stmt);
+
+  if (mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $class_name);
+    mysqli_stmt_fetch($stmt);
+    array_push($class_names, $class_name);
+  } else if (mysqli_stmt_num_rows($stmt) == 0) {
+    return false;
+  } else {
+    $result = mysqli_stmt_get_result($stmt);
+
+    while ($row = mysqli_fetch_array($res)) {
+      foreach ($row as $r) {
+        array_push($class_names, $r);
+      }
+    }
+  }
+  return $class_names;
 }
 
-
-
-
-
 ?>
+
 
 <style>
 
@@ -227,7 +256,7 @@ if (checkEnrollment($link, $user_id, $club_id) === false) {
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Clubspace</h1>
+        <h1 class="text-white font-weight-bold">Clubspace | <?php echo getClubName($link, $_SESSION['domain']); ?></h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><a href="#">Misc.</a></span><span class="mx-2 slash">/</span>
@@ -238,10 +267,24 @@ if (checkEnrollment($link, $user_id, $club_id) === false) {
   </div>
 </section>
 <section class="white-bg">
-    
+  <div class="classes_box">
+    <?php 
+      if (getClassesForClub($link, getClubID($link, $_SESSION['domain'])) == false) {
+        echo "<h1>You do not have any classes within your club</hi>";
+      } else {
+        $entries = getClassesForClub($link, getClubID($link, $_SESSION['domain']));
+
+        foreach($entries as $entry) {
+          echo "<div class=\"class_entry\"><h1> " . $entry . "</h1></div>";
+        }
+      }
+    ?>
+
+  </div>
     
 </section>
 <?php
   include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 
 ?>
+

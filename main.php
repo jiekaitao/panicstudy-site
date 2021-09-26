@@ -28,7 +28,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 if($_SESSION["page"] == "main") {
 ?>
 <div class="fade-in" style='animation-delay: 1.5s;'>
-<h1>Make studying
+<h1>Make studying 
   <span
      class="txt-rotate"
      data-period="2000"
