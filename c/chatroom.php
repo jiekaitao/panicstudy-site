@@ -62,6 +62,17 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html')
     fclose($handle); 
 }
 
+//check if club chat archive is created since last server reboot
+//if not, create one
+$templateFile6 = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/templateArchive.html');
+
+if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.html')) {
+    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.html','w+');
+    fwrite($handle, $templateFile6); 
+    fclose($handle); 
+}
+
+
 ?>
 
     
@@ -155,11 +166,13 @@ input { font:12px arial; }
   
   <?php
   //PHP CLIENT-SIDE COMMANDS
+  
   function whoami() {
     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
     fwrite($fp, "<div class='msgln'><br>First Name: <b> " .$_SESSION['name']."</b> | ID: ".$_SESSION['id']." | Membership: ".$_SESSION['status']." | Email: ".$_SESSION['email']." | Username: " .$_SESSION['chatName'].".<br> <br></div>");
     fclose($fp);
 }
+
   ?>
 
 
