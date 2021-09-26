@@ -6,6 +6,7 @@
 // SO GIVE ME ONE MORE CHANCEEEEEEEEEE
 // TO SAVE ME FROM THIS ROOOAD IMMMMMMMM ONNNNNNNNNNNNN
 
+ob_start();
 session_start();
 $_SESSION['debugLine'] = true;
 if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == false) {
@@ -14,9 +15,7 @@ if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == fal
 }
 $_SESSION['page'] = "clubspace";
 
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+ 
 // -------------------------------------------------------------------------
 // |                                                                       |
 // |                                                                       |

@@ -3,6 +3,7 @@
 session_start();
 $_SESSION['page'] = "chatroom";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+ob_start();
 
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
