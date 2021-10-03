@@ -267,9 +267,9 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     
     .chatroom_box {
       position: absolute;
-      width: 611px;
+      width: 550px;
       height: 50%;
-      left: 60%;
+      left: 53.5%;
       top: 50%;
 
       background: #C4C4C4;
