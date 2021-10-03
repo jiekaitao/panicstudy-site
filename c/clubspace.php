@@ -202,7 +202,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       font-family: Nunito;
       font-style: normal;
       font-weight: normal;
-      font-size: 48px;
+      font-size: 16px;
       line-height: 65px;
 
       color: #ffffff;
@@ -217,7 +217,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       font-family: Nunito;
       font-style: normal;
       font-weight: normal;
-      font-size: 48px;
+      font-size: 16px;
       line-height: 65px;
 
       color: #ffffff;
@@ -233,7 +233,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       font-family: Nunito;
       font-style: normal;
       font-weight: normal;
-      font-size: 48px;
+      font-size: 16px;
       line-height: 65px;
 
       color: #ffffff;
@@ -249,7 +249,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       font-family: Nunito;
       font-style: normal;
       font-weight: normal;
-      font-size: 48px;
+      font-size: 16px;
       line-height: 65px;
 
       color: #ffffff;
