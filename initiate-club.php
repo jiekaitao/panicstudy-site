@@ -21,9 +21,61 @@ if($link === false){
 */
 
 
+function autoEnrollCreator($link) {
+  $emailv = $_SESSION['email'];
+  $timee = new Datetime("now");
+  $timestamp = $timee->format('U');
+
+
+  #Statement 1 gets the club id
+  $sql = "SELECT club_id FROM clubs WHERE domain = ?";
+  $stmt = mysqli_prepare($link, $sql);
+  mysqli_stmt_bind_param($stmt, "s", $param_domain);
+  $param_domain = $_SESSION['domain'];
+  mysqli_stmt_execute($stmt);
+  mysqli_stmt_store_result($stmt);
+  mysqli_stmt_bind_result($stmt, $club_id);
+  mysqli_stmt_fetch($stmt);
+  mysqli_stmt_close($stmt);
 
 
 
+  // Statement 2 will be the insertion
+  $sql = "INSERT INTO in_clubs (user_id, assoc_time, club_id, role) VALUES (?, ?, ?, ?)";
+  $stmt = mysqli_prepare($link, $sql);
+
+  if ($stmt == true) {
+    //if($stmt = mysqli_prepare($link, $sql)){
+    // Bind variables to the prepared statement as parameters
+    // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
+    mysqli_stmt_bind_param($stmt, "iiis", $param_userID, $param_assoc_time, $param_club_id, $param_role);
+    
+    // Set parameters
+    $param_userID = $_SESSION['id'];
+    $param_assoc_time = $timestamp;
+    $param_club_id = $club_id;
+    $param_role = "member";
+    if(mysqli_stmt_execute($stmt)) {
+    
+    $_SESSION['clubEnroll'] = "success";
+    header('location: https://'.$_SERVER["HTTP_HOST"].'');
+    exit();
+    }
+  } else {
+
+  $_SESSION['php_err'] = "general(2)";
+  $_SESSION['sql_err'] = mysqli_error($link).PHP_EOL.$sql;
+  header('location: https://'.$_SERVER["HTTP_HOST"].'');
+  exit();
+  }
+  // Close statement
+  mysqli_stmt_close($stmt);
+
+  // Close connection
+  mysqli_close($link);
+}
+          
+  
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 
@@ -330,6 +382,9 @@ if ($row_cnt >= 3) {
           print_r($response->headers());
           print $response->body() . "\n";
           $_SESSION['clubs'] = "created";
+
+        autoEnrollCreator($link);
+
           header('location: https://'.$_SERVER["HTTP_HOST"].'');
           exit();
 

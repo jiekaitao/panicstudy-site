@@ -49,7 +49,8 @@ function checkMisc() {
   $_SESSION['page']=='ambassador_overview' || 
   $_SESSION['page']=='check Hours' || 
   $_SESSION['page']=='about Club Types' ||
-  $_SESSION['page']=='Search Club') { ?>
+  $_SESSION['page']=='Search Club' || 
+  $_SESSION['page']=='credits') { ?>
   
   <a href="#" class="active">Misc.</a><?php } else { ?>
   <a href="#">Misc.</a><?php } 
@@ -122,6 +123,7 @@ if($_SESSION['page']==$page) { ?>
                   <li><a href="about-domains">About Email Domains</a></li>
                   <li><a href="clubtypes">Club Types</a></li>
                   <li><a href="faq">Frequently Asked Questions (FAQ)</a></li>
+                  <li><a href="credits">Credits</a></li>
 
                 </ul>
               </li>
