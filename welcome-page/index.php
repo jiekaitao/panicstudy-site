@@ -213,7 +213,7 @@ $_SESSION["name"];
                 <div class="container">
                     <div class="row">
                         <div class="col-md-12">
-                            <p><strong>Micrology Template</strong> comes with custom homepage sections and content blocks. Build your own website today. <a class="aaclose" href="#" data-dismiss="alert" aria-label="close" title="close">×</a></p>
+                            <p><strong>Panic Study</strong> Your Panicstudying ends here. <a class="aaclose" href="#" data-dismiss="alert" aria-label="close" title="close">×</a></p>
                         </div><!-- end col -->
                     </div><!-- end row -->
                 </div><!-- end container -->
@@ -223,8 +223,8 @@ $_SESSION["name"];
         <section class="section">
             <div class="container">
                 <div class="section-title cpurple text-left">
-                    <h4>Find inspiration for your project</h4>
-                    <h2>Everyday, our team of experts hand picks the best new web designs from all over the world.</h2>
+                    <h4>Panic Study is a multifaceted website that provides school community through study clubs, effective study tools, and more! </h4>
+                    <h2></h2>
                 </div><!-- end section-title -->
 
                 <div class="row">
