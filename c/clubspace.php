@@ -185,7 +185,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     .club_info {
       position: absolute;
       width: 100%;
-      height: 5%;
+      height: 40px;
       left: 0px;
       top: auto;
 
@@ -193,10 +193,10 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       opacity: 1;
     }
     .club-info_name {
-      position: absolute;
-      width: 1000px;
+      position: relative;
+      width: auto;
       height: 73px;
-      left: 62px;
+      left: 3%;
       top: -10px;
 
       font-family: Nunito;
@@ -205,11 +205,11 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       font-size: 24px;
       line-height: 65px;
 
-      color: #ffffff;
+      color: #f3f3f3;
     }
     .club-info_school {
-      position: absolute;
-      width: 1000px;
+      position: relative;
+      width: auto;
       height: 78px;
       left: 526px;
       top: -10px;
@@ -220,14 +220,14 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       font-size: 24px;
       line-height: 65px;
 
-      color: #ffffff;
+      color: #f3f3f3;
     }
 
     .club-info_state {
-      position: absolute;
-      width: 1000px;
+      position: relative;
+      width: auto;
       height: 73px;
-      left: 1146px;
+      left: 77%;
       top: -10px;
 
       font-family: Nunito;
@@ -236,15 +236,15 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       font-size: 24px;
       line-height: 65px;
 
-      color: #ffffff;
+      color: #f3f3f3;
     }
 
     .club-info_founding-date {
       position: relative;
-      width: 1000px;
+      width: auto;
       height: 78px;
-      left: 1570px;
-      top: -10px;
+      left: 77%;
+      top: -90px;
 
       font-family: Nunito;
       font-style: normal;
@@ -252,7 +252,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       font-size: 24px;
       line-height: 65px;
 
-      color: #ffffff;
+      color: #f3f3f3;
     }
     
 </style>
