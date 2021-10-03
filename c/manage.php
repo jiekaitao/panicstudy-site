@@ -8,13 +8,46 @@
 
 <!DOCTYPE html>
 <style>
-  #home-section {
-    background-image: url('<?php echo $_SERVER['HTTP_HOST']; ?>/images/hero_1.jpg')
-  }
+    ::-webkit-scrollbar {
+        display: none !important;
+    }
 
-  .white-bg {
-    background-color: #ffffff;
-  }
+    :root{
+      --background-dark: #2d3548 !important;
+      --text-light: rgba(255,255,255,0.6) !important;
+      --text-lighter: rgba(255,255,255,0.9) !important;
+      --spacing-s: 8px !important;
+      --spacing-m: 16px !important;
+      --spacing-l: 24px !important;
+      --spacing-xl: 32px !important;
+      --spacing-xxl: 64px !important;
+      --width-container: 1200px !important;
+    }
+
+    html{
+      height: 100% !important;
+      font-family: 'Montserrat', sans-serif !important;
+      font-size: 14px;
+    }
+
+    body{
+      font-family: 'Montserrat', sans-serif !important;
+      height: 100%;
+    }
+
+    .white-bg {
+      background-color: #ffffff;
+      height: 400px;
+      width: 100%;
+    }
+    .hero-section{
+      align-items: flex-start !important;
+      background-image: linear-gradient(15deg, #0f4667 0%, #2a6973 150%) !important;
+      display: flex !important;
+      min-height: 100% !important;
+      justify-content: center !important;
+      padding: var(--spacing-xxl) var(--spacing-l) !important;
+    }
 </style>
 <section class="section-hero overlay inner-page bg-image" id="home-section">
   <div class="container">
