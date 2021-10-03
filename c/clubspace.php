@@ -185,7 +185,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     .club_info {
       position: absolute;
       width: 100%;
-      height: 3%;
+      height: 5%;
       left: 0px;
       top: auto;
 
