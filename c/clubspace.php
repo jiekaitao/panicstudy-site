@@ -254,7 +254,26 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
       color: #f3f3f3;
     }
+
+    .subjects_box {
+      position: absolute;
+      width: 611px;
+      height: 727px;
+      left: 31px;
+      top: 310px;
+
+      background: #C4C4C4;
+    }
     
+    .chatroom_box {
+      position: absolute;
+      width: 611px;
+      height: 767px;
+      left: 1284px;
+      top: 297px;
+
+      background: #C4C4C4;
+    }
 </style>
 <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
   <div class="container">
@@ -277,7 +296,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <h3 class="club-info_state"><?php echo "State: " . getClubState($link, $_SESSION['domain']);?></h3>
   <h3 class="club-info_founding-date"><?php echo "Founded: " . date("m/d/y", getClubFoundingDate($link, $_SESSION['domain']));?></h3>
 
-  <div class="classes_box">
+  <div class="subjects_box">
     <?php 
       if (getClassesForClub($link, getClubID($link, $_SESSION['domain'])) == false) {
         echo "<h3 class=\"no_classes_text\">You do not have any classes within your club</h3>";
@@ -290,6 +309,13 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       }
     ?>
 
+  </div>
+  <div class="chatroom_box"> 
+    <h1>SoonTM</h1>
+  </div>
+
+  <div class="leaderboard_box">
+    <h1>Leaderboard SoonTm</h1>
   </div>
     
 </section>
