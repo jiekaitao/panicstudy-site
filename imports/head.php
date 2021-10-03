@@ -45,9 +45,9 @@ setNull('primaryClubAlreadyEnrolled');
   
    //DEVELOPER LOCK 
 
-  if($_SESSION['webpass']!=getenv('DEV_PASS')) {
-    header("Location: locked.php");
-  }
+  // if($_SESSION['webpass']!=getenv('DEV_PASS')) {
+  //   header("Location: locked.php");
+  // }
 
   
 

@@ -170,7 +170,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     .white-bg {
       background-color: #ffffff;
-      height: 400px;
+      height: 800px;
       width: 100%;
     }
     .hero-section{
@@ -257,8 +257,8 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     .subjects_box {
       position: absolute;
-      width: 611px;
-      height: 727px;
+      width: 35%;
+      height: 45%;
       left: 31px;
       top: 310px;
 
