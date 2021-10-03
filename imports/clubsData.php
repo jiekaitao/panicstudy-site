@@ -15,7 +15,7 @@
 function checkEnrollment($link, $user_id, $club_id) {
     $sql = "SELECT role FROM in_clubs WHERE user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "ss", $param_user_id, $param_club_id);
+    mysqli_stmt_bind_param($stmt, "ii", $param_user_id, $param_club_id);
     $param_user_id = $user_id;
     $param_club_id = $club_id;
     mysqli_stmt_execute($stmt);
