@@ -232,8 +232,8 @@ $_SESSION["name"];
                         <div class="media service-style-03">
                             <i class="d-flex mr-4 flaticon-open-box"></i>
                             <div class="media-body">
-                                <h5 class="mt-0">Files In Your Dropbox</h5>
-                                <p>Sed vulputate turpis neque, non ultricies mi aliquet nec. Nam sed augue quis urna rutrum sagittis non et urna. Suspendisse vel lorem nullam.</p>
+                                <h5 class="mt-0">Clubs</h5>
+                                <p></p>
                             </div><!-- end media-body -->
                         </div><!-- end media -->
                     </div><!-- end col -->
@@ -242,8 +242,8 @@ $_SESSION["name"];
                         <div class="media service-style-03 mobmartop30">
                             <i class="d-flex mr-4 flaticon-mail-send"></i>
                             <div class="media-body">
-                                <h5 class="mt-0">E-Mail Support System</h5>
-                                <p>Morbi consectetur tortor vel varius laoreet. Cras ante diam, vestibulum sit amet dignissim sit amet, pellentesque eget diam aenean suscipit.</p>
+                                <h5 class="mt-0">Community</h5>
+                                <p></p>
                             </div><!-- end media-body -->
                         </div><!-- end media -->
                     </div><!-- end col -->
@@ -256,8 +256,8 @@ $_SESSION["name"];
                         <div class="media service-style-03">
                             <i class="d-flex mr-4 flaticon-check-list"></i>
                             <div class="media-body">
-                                <h5 class="mt-0">XML Import / Export</h5>
-                                <p>Nunc at dignissim leo. Nullam vulputate ac nulla consectetur tincidunt. Phasellus auctor malesuada odio vel eleifend. Suspendisse cras amet.</p>
+                                <h5 class="mt-0">Strategy</h5>
+                                <p></p>
                             </div><!-- end media-body -->
                         </div><!-- end media -->
                     </div><!-- end col -->
@@ -266,8 +266,8 @@ $_SESSION["name"];
                         <div class="media service-style-03 mobmartop30">
                             <i class="d-flex mr-4 flaticon-qr-code"></i>
                             <div class="media-body">
-                                <h5 class="mt-0">Mobile Optimized</h5>
-                                <p>Suspendisse ultricies tincidunt libero, ut ultricies orci ultricies nec. Cras laoreet interdum dapibus. Morbi aliquam finibus ipsum sit sed.</p>
+                                <h5 class="mt-0">Service</h5>
+                                <p></p>
                             </div><!-- end media-body -->
                         </div><!-- end media -->
                     </div><!-- end col -->
@@ -278,8 +278,8 @@ $_SESSION["name"];
         <section id="first-section" class="section lb">
             <div class="container">
                 <div class="section-title text-center">
-                    <h4>About Us</h4>
-                    <h2>Perfect for Designers & Developers</h2>
+                    <h4>About The PST</h4>
+                    <h2></h2>
                 </div><!-- end section-title -->
 
                 <div class="row">
@@ -334,10 +334,10 @@ $_SESSION["name"];
                             <p>If you are looking responsive retina website template this service suitable for you. We design beautiful items.</p>
 
                             <ul>
-                                <li>Website Templates</li>
-                                <li>WordPress Themes</li>
-                                <li>Mobile Applications</li>
-                                <li>Front-End Development</li>
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                                <li></li>
                             </ul>
 
                             <a href="#" class="btn btn-primary btn-sm withradius secbtn withicon">Read more <i class="fa fa-long-arrow-right"></i></a>
@@ -347,14 +347,14 @@ $_SESSION["name"];
                     <div class="col-md-4 mobmar30">
                         <div class="service-box text-center">
                             <img src="images/icons/icon_02.png" alt="" class="img-fluid">
-                            <h4>Graphic Design</h4>
-                            <p>We create amazing business card designs, banner amd corporate identity items for your next business projects.</p>
+                            <h4></h4>
+                            <p></p>
 
                             <ul>
-                                <li>PSD to HTML</li>
-                                <li>Business Card</li>
-                                <li>Corporate Identity</li>
-                                <li>Banner Design</li>
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                                <li></li>
                             </ul>
 
                             <a href="#" class="btn btn-primary btn-sm withradius secbtn withicon">Read more <i class="fa fa-long-arrow-right"></i></a>
@@ -364,14 +364,14 @@ $_SESSION["name"];
                     <div class="col-md-4">
                         <div class="service-box text-center">
                             <img src="images/icons/icon_03.png" alt="" class="img-fluid">
-                            <h4>SEO Services</h4>
-                            <p>With our SEO service, would you like to increase the visibility of your business on Google and other search engines.</p>
+                            <h4></h4>
+                            <p></p>
 
                             <ul>
-                                <li>Link Building Analysis</li>
-                                <li>Rank Guarantee</li>
-                                <li>W3 Validation Fix</li>
-                                <li>Social Media Support</li>
+                                <li></li>
+                                <li></li>
+                                <li><li>
+                                <li></li>
                             </ul>
 
                             <a href="#" class="btn btn-primary btn-sm withradius secbtn withicon">Read more <i class="fa fa-long-arrow-right"></i></a>

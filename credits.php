@@ -38,7 +38,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               </h3>
               <div id="collapseFive" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
                 <div class="body-text">
-                  <p>ffffffffffffffffff</p>
+                  <p>Hey Jack, lost my notes on the template page.</p>
                 </div>
               </div>
             </div> <!-- .accordion-item -->
@@ -49,7 +49,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               </h3>
               <div id="collapseSix" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
                 <div class="body-text">
-                  <p>fffffffffffffffffff</p>
+                  <p>This page was more so meant to be a practice.</p>
                 </div>
               </div>
             </div> <!-- .accordion-item -->
