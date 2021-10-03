@@ -99,7 +99,7 @@ function checkEnrollmentCS($link, $user_id, $club_id) {
 }
 
 if (checkEnrollmentCS($link, $user_id, $club_id) === false) {
-  header("Location: https://" . $_SERVER['HTTP_HOST']."/404.php");
+  header("Location: https://" . $_SERVER['HTTP_HOST']."/c/enroll.php");
   exit();
 }
 
@@ -192,6 +192,68 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       background: #89BA16;
       opacity: 1;
     }
+    .club-info_name {
+      position: absolute;
+      width: 245px;
+      height: 73px;
+      left: 62px;
+      top: 200px;
+
+      font-family: Nunito;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 48px;
+      line-height: 65px;
+
+      color: #ffffff;
+    }
+    .club-info_school {
+      position: absolute;
+      width: 504px;
+      height: 78px;
+      left: 526px;
+      top: 203px;
+
+      font-family: Nunito;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 48px;
+      line-height: 65px;
+
+      color: #ffffff;
+    }
+
+    .club-info_state {
+      position: absolute;
+      width: 245px;
+      height: 73px;
+      left: 1146px;
+      top: 203px;
+
+      font-family: Nunito;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 48px;
+      line-height: 65px;
+
+      color: #ffffff;
+    }
+
+    .club-info_founding-date {
+      position: absolute;
+      width: 504px;
+      height: 78px;
+      left: 1570px;
+      top: 200px;
+
+      font-family: Nunito;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 48px;
+      line-height: 65px;
+
+      color: #ffffff;
+    }
 </style>
 <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
   <div class="container">
@@ -208,13 +270,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   </div>
 </section>
 <section class="white-bg">
-  <div class="club_info">
-    <h2><?php echo "Name: " . getClubName($link, $_SESSION['domain']);?></h2>
-    <h3><?php echo "School: " . getClubSchool($link, $_SESSION['domain']);?></h3>
-    <h3><?php echo "State: " . getClubState($link, $_SESSION['domain']);?></h3>
-    <h3><?php echo "Founded: " . date("m/d/y", getClubFoundingDate($link, $_SESSION['domain']));?></h3>
+  <div class="club_info"></div>
+  <h3 class="club-info_name"><?php echo "Name: " . getClubName($link, $_SESSION['domain']);?></h2>
+  <h3 class="club-info_school"><?php echo "School: " . getClubSchool($link, $_SESSION['domain']);?></h3>
+  <h3 class="club-info_state"><?php echo "State: " . getClubState($link, $_SESSION['domain']);?></h3>
+  <h3 class="club-info_founding-date"><?php echo "Founded: " . date("m/d/y", getClubFoundingDate($link, $_SESSION['domain']));?></h3>
 
-  </div>
   <div class="classes_box">
     <?php 
       if (getClassesForClub($link, getClubID($link, $_SESSION['domain'])) == false) {
