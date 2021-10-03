@@ -2,13 +2,13 @@
 
 session_start();
 $_SESSION['page'] = "chatroom";
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
     exit;
 }
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 //Check if user is banned
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkBanned.php");
