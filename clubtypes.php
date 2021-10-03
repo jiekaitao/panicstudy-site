@@ -49,6 +49,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <p>If you need any more clarification, please do not hesitate to <a href='contact'>contact</a>.
             <br>
+            <p><b>Primary Clubs</b>
           </div>
         </div>
       </div>
