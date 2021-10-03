@@ -228,7 +228,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       width: auto;
       height: 73px;
       left: 48%;
-      top: -10px;
+      top: -165px;
 
       font-family: Nunito;
       font-style: normal;
@@ -240,7 +240,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     }
 
     .club-info_founding-date {
-      position: relative;
+      position: absolute;
       width: auto;
       height: 78px;
       left: 79%;
