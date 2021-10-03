@@ -260,7 +260,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       width: 611px;
       height: 50%;
       left: 2.5%;
-      top: 35%;
+      top: 50%;
 
       background: #C4C4C4;
     }
@@ -270,7 +270,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       width: 611px;
       height: 50%;
       left: 60%;
-      top: 35%;
+      top: 50%;
 
       background: #C4C4C4;
     }
