@@ -181,6 +181,17 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       justify-content: center !important;
       padding: var(--spacing-xxl) var(--spacing-l) !important;
     }
+
+    .club_info {
+      position: absolute;
+      width: 100%;
+      height: 2.5%;
+      left: 0px;
+      top: 197px;
+
+      background: #89BA16;
+      opacity: 0.27;
+    }
 </style>
 <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
   <div class="container">
