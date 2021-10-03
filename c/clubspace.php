@@ -257,10 +257,10 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     .subjects_box {
       position: absolute;
-      width: 35%;
-      height: 45%;
-      left: 31px;
-      top: 310px;
+      width: 611px;
+      height: 50%;
+      left: 2.5%;
+      top: 35%;
 
       background: #C4C4C4;
     }
@@ -268,9 +268,9 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     .chatroom_box {
       position: absolute;
       width: 611px;
-      height: 767px;
-      left: 1284px;
-      top: 297px;
+      height: 50%;
+      left: 60%;
+      top: 35%;
 
       background: #C4C4C4;
     }
@@ -312,10 +312,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   </div>
   <div class="chatroom_box"> 
     <h1>SoonTM</h1>
-  </div>
-
-  <div class="leaderboard_box">
-    <h1>Leaderboard SoonTm</h1>
   </div>
     
 </section>
