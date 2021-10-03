@@ -194,7 +194,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     }
     .club-info_name {
       position: absolute;
-      width: 245px;
+      width: 1000px;
       height: 73px;
       left: 62px;
       top: -10px;
@@ -209,7 +209,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     }
     .club-info_school {
       position: absolute;
-      width: 504px;
+      width: 1000px;
       height: 78px;
       left: 526px;
       top: -10px;
@@ -225,7 +225,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     .club-info_state {
       position: absolute;
-      width: 245px;
+      width: 1000px;
       height: 73px;
       left: 1146px;
       top: -10px;
@@ -241,7 +241,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     .club-info_founding-date {
       position: relative;
-      width: 504px;
+      width: 1000px;
       height: 78px;
       left: 1570px;
       top: -10px;
