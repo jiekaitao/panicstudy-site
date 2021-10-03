@@ -32,7 +32,7 @@ if($_SESSION["page"] == "main") {
   <span
      class="txt-rotate"
      data-period="2000"
-     data-rotate='[ "competitive.", "enjoyable.", "effective.", "rewarding.", "cooler.", "yours.", "fun.", "not boring." ]'>
+     data-rotate=  '["yours.", "your friends’.", "your school’s.", "competitive.", "fun.", "collaborative.", "how it should be."]'>
   </span>
 </h1>
 </div>
@@ -473,7 +473,9 @@ window.onload = function() {
           <br>
           <br>
           <br>
-          <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php"); ?>
+          <div style="transform: scale(0.75);">
+            <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php"); ?>
+          </div>
           <br>
           <br>
           <br>
