@@ -197,12 +197,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       width: 245px;
       height: 73px;
       left: 62px;
-      top: 200px;
+      top: -10px;
 
       font-family: Nunito;
       font-style: normal;
       font-weight: normal;
-      font-size: 16px;
+      font-size: 24px;
       line-height: 65px;
 
       color: #ffffff;
@@ -212,12 +212,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       width: 504px;
       height: 78px;
       left: 526px;
-      top: 203px;
+      top: -10px;
 
       font-family: Nunito;
       font-style: normal;
       font-weight: normal;
-      font-size: 16px;
+      font-size: 24px;
       line-height: 65px;
 
       color: #ffffff;
@@ -228,32 +228,33 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       width: 245px;
       height: 73px;
       left: 1146px;
-      top: 203px;
+      top: -10px;
 
       font-family: Nunito;
       font-style: normal;
       font-weight: normal;
-      font-size: 16px;
+      font-size: 24px;
       line-height: 65px;
 
       color: #ffffff;
     }
 
     .club-info_founding-date {
-      position: absolute;
+      position: relative;
       width: 504px;
       height: 78px;
       left: 1570px;
-      top: 200px;
+      top: -10px;
 
       font-family: Nunito;
       font-style: normal;
       font-weight: normal;
-      font-size: 16px;
+      font-size: 24px;
       line-height: 65px;
 
       color: #ffffff;
     }
+    
 </style>
 <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
   <div class="container">
