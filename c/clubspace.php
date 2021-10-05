@@ -227,7 +227,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       position: relative;
       width: auto;
       height: 73px;
-      left: 48%;
+      left: 57.5%;
       top: -175px;
 
       font-family: Nunito;
