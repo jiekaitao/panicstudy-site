@@ -303,7 +303,6 @@ if ($row_cnt >= 3) {
                   
 
                   $response = $sendgrid->send($email);
-                  print $response->statusCode() . "\n";
                   print $response->body() . "\n";
               //end if stmt was true (ran correctly)
               }
@@ -325,7 +324,6 @@ if ($row_cnt >= 3) {
             );
           $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
           $response = $sendgrid->send($email);
-          print $response->statusCode() . "\n";
           print $response->body() . "\n";
           $_SESSION['clubs'] = "created";
           header('location: https://'.$_SERVER["HTTP_HOST"].'');
