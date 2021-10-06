@@ -25,16 +25,16 @@
   </div>
 </section>
 <section class="form" style="background-color: #ffffff;" id="form-section">
-    <center>
-    <br>
-    <br>
-    <h1>(Note: requires peer editing, please call me (Jack) Panic Study is undoubtedly an ambitious project serving as a student’s home within their school community while providing the best-specialized resources to excel. Even though that statement does not fully encompass all that the site offers, it should hopefully convey that it is an incredibly ambitious project. With this idea in mind, the team behind Panicstudy has created the Student Educator Program to help fill the educational deficits brought upon by online learning;</h1>
-    <br>
-    <h1>Placeholder text</h1>
-    <a href="student-educator-program" style='color: lightblue;'>Click here to apply!</a>
-    <br>
-    <br>
-    </center>
+    <div class='center'>
+      <br>
+      <br>
+      <h1>(Note: requires peer editing, please call me (Jack) Panic Study is undoubtedly an ambitious project serving as a student’s home within their school community while providing the best-specialized resources to excel. Even though that statement does not fully encompass all that the site offers, it should hopefully convey that it is an incredibly ambitious project. With this idea in mind, the team behind Panicstudy has created the Student Educator Program to help fill the educational deficits brought upon by online learning;</h1>
+      <br>
+      <h1>Placeholder text</h1>
+      <a href="student-educator-program" style='color: lightblue;'>Click here to apply!</a>
+      <br>
+      <br>
+    </div>
 </section>
 
 <?php

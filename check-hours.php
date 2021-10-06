@@ -37,30 +37,28 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <br>
 <br>
 <br>
-<center>
-<?php if(isset($_SESSION['hours_temp_var'])) { ?>
+<div class='center'>
+  <?php if(isset($_SESSION['hours_temp_var'])) { ?>
   
-  <h3>User <?php echo htmlspecialchars($_SESSION['username_temp_var_external']);?> has <?php echo htmlspecialchars($_SESSION['hours_temp_var']);?> hours. </h3>
+    <h3>User <?php echo htmlspecialchars($_SESSION['username_temp_var_external']);?> has <?php echo htmlspecialchars($_SESSION['hours_temp_var']);?> hours. </h3>
 
-<?php
-}
-?>
-<br>
-<br>
-<h1> Please enter the respective username: </h1>
-<input type="text" style='width: 50%' class="form-control" name="username" value="<?php echo htmlspecialchars($username); ?>" required>
-<br>
-<br>
-<br>
+  <?php }?>
+  <br>
+  <br>
+  <h1> Please enter the respective username: </h1>
+  <input type="text" style='width: 50%' class="form-control" name="username" value="<?php echo htmlspecialchars($username); ?>" required>
+  <br>
+  <br>
+  <br>
 
 
-<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); ?>
+  <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); ?>
 
 
-<br>
-<br>
-<br>
-</center>
+  <br>
+  <br>
+  <br>
+</div>
 </form>
 
 

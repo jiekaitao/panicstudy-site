@@ -116,9 +116,9 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
 
 <hr>
 
-<center>
-<img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; align-content: center; width: 300px; height: auto; margin-top: 30px;">
-</center>
+
+<img class='center' src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; align-content: center; width: 300px; height: auto; margin-top: 30px;">
+
 
 
 <?php
@@ -134,10 +134,10 @@ if($scenario == 0) {
           <div class="container groove" style='margin-top: 15px;'>
             <div class="row" style='margin-top: 45px;'>
               <div class="col-lg-6 mb-5 mb-lg-0">
-                <center>
-                <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 280px;'></i>
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>login</b>.</a>
-              </center>
+                
+                <i class="fas fa-user-lock fa-5x center" style='position: absolute; margin-top: 280px;'></i>
+                <a class='center' href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>login</b>.</a>
+              
               </div>
               </div>
               <div class="col-lg-5 ml-auto">
@@ -187,10 +187,10 @@ if($scenario == 0) {
               <div class="container groove" style='margin-top: 15px;'>
                 <div class="row" style='margin-top: 45px;'>
                   <div class="col-lg-6 mb-5 mb-lg-0">
-                    <center>
-                    <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 280px;'></i>
-                    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>verify your account</b>.</a>
-                  </center>
+                    
+                    <i class="fas fa-user-lock fa-5x center" style='position: absolute; margin-top: 280px;'></i>
+                    <a class='center' href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Please <b>verify your account</b>.</a>
+                  
                   </div>
                   </div>
                   <div class="col-lg-5 ml-auto">
@@ -241,30 +241,30 @@ if($scenario == 2) {
   <div class="container groove" style='margin-top: 15px;'>
     <div class="row" style='margin-top: 45px;'>
       <div class="col-lg-6 mb-5 mb-lg-0">
-      <br>
-      <center>
-      <h3>Progress</h3>
-      <br>
-      <br>
-      <p>Awesome! You and your study club completed Step 2. <br>
-          Inspect your club and instantly enroll! <br><br>
-          <?php
-          //Check if club is verified by panicstudy
-          if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?>
-          Your club has also been verified! <br>
-           </p>
-            <?php } else { ?>
-              At the moment, your club is being examined<br>
-              for any improper descriptions. <br>
-           </p>
-            <?php } ?>
-      <br> 
-      <br>
-    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo htmlspecialchars($_SESSION['domain']); ?>" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Inspect &#8594;</a>
-      <br>
-      <div class="progress-bar green stripes">
-      <span style="width: 90%"></span>
-      </center>
+        <br>
+        <div class='center'>
+          <h3>Progress</h3>
+          <br>
+          <br>
+          <p>Awesome! You and your study club completed Step 2. <br>
+              Inspect your club and instantly enroll! <br><br>
+              <?php
+              //Check if club is verified by panicstudy
+              if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?>
+              Your club has also been verified! <br>
+              </p>
+                <?php } else { ?>
+                  At the moment, your club is being examined<br>
+                  for any improper descriptions. <br>
+              </p>
+                <?php } ?>
+          <br> 
+          <br>
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo htmlspecialchars($_SESSION['domain']); ?>" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Inspect &#8594;</a>
+          <br>
+          <div class="progress-bar green stripes">
+          <span style="width: 90%"></span>
+        </div>
       </div>
       <div class="col-lg-5 ml-auto">
       <hr width="1" size="500">
@@ -314,29 +314,29 @@ if($scenario == 2) {
           <div class="row" style='margin-top: 45px;'>
             <div class="col-lg-6 mb-5 mb-lg-0">
             <br>
-            <center>
-            <h3>Progress</h3>
-            <br>
-            <br>
-            <p>Awesome! You and your study club completed Step 2. <br>
-            You have been successfully enrolled in your school's club.<br><br>
-            <?php
-        //Check if club is verified by panicstudy
-        if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?>
-        Your club has also been verified! <br>
-          </p>
-          <?php } else { ?>
-            Your club is still being examined<br>
-            for any improper descriptions. <br>
-          </p>
-          <?php } ?> </p>
+              <div class='center'>
+                <h3>Progress</h3>
+                <br>
+                <br>
+                <p>Awesome! You and your study club completed Step 2. <br>
+                You have been successfully enrolled in your school's club.<br><br>
+                <?php
+            //Check if club is verified by panicstudy
+            if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?>
+            Your club has also been verified! <br>
+              </p>
+              <?php } else { ?>
+                Your club is still being examined<br>
+                for any improper descriptions. <br>
+              </p>
+              <?php } ?> </p>
 
-            <br>
-            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Take me to my club! &#8594;</a> 
-            <br>
-            <div class="progress-bar green stripes">
-            <span style="width: 95%"></span>
-            </center>
+                <br>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Take me to my club! &#8594;</a> 
+                <br>
+                <div class="progress-bar green stripes">
+                <span style="width: 95%"></span>
+              </div>
             </div>
             <div class="col-lg-5 ml-auto">
             <hr width="1" size="500">
@@ -391,35 +391,35 @@ if($scenario == 4) { ?>
     <div class="row" style='margin-top: 45px;'>
       <div class="col-lg-6 mb-5 mb-lg-0">
       <br>
-      <center>
-      <h3>Progress</h3>
-      <br>
-      <br>
-      <p>Great Job! You and your study club completed Step 1. <br><br>
-          Have yourself, or any one of your club members to push<br>
-          the "initiate" button found below. </p>
+        <div class='center'>
+          <h3>Progress</h3>
+          <br>
+          <br>
+          <p>Great Job! You and your study club completed Step 1. <br><br>
+              Have yourself, or any one of your club members to push<br>
+              the "initiate" button found below. </p>
 
-      <br>
+          <br>
 
-    <!-- Special pencil button -->
-    <button class="continue-application" onclick="window.location.href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/initiate-club';">
-        <div>
-            <div class="pencil"></div>
-            <div class="folder">
-                <div class="top">
-                    <svg viewBox="0 0 24 27">
-                        <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
-                    </svg>
+        <!-- Special pencil button -->
+        <button class="continue-application" onclick="window.location.href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/initiate-club';">
+            <div>
+                <div class="pencil"></div>
+                <div class="folder">
+                    <div class="top">
+                        <svg viewBox="0 0 24 27">
+                            <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
+                        </svg>
+                    </div>
+                    <div class="paper"></div>
                 </div>
-                <div class="paper"></div>
             </div>
+            Initiate Study Club
+        </button>
+          <br>
+          <div class="progress-bar green stripes">
+          <span style="width: 50%"></span>
         </div>
-        Initiate Study Club
-    </button>
-      <br>
-      <div class="progress-bar green stripes">
-      <span style="width: 50%"></span>
-      </center>
       </div>
       <div class="col-lg-5 ml-auto">
       <hr width="1" size="500">
@@ -470,16 +470,16 @@ if($scenario == 5) { ?>
   <div class="row" style='margin-top: 45px;'>
     <div class="col-lg-6 mb-5 mb-lg-0">
     <br>
-    <center>
-    <h3>Progress</h3>
-    <br>
-    <br>
-    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/invite" class="btn btn-dark btn-md px-4 border-width-2">Please invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain @<?php echo htmlspecialchars($_SESSION['domain']); ?> </a>
-    <br>
-    <br>
-    <div class="progress-bar green stripes">
-    <span style="width: 15%"></span>
-    <center>
+      <div class='center'>
+        <h3>Progress</h3>
+        <br>
+        <br>
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/invite" class="btn btn-dark btn-md px-4 border-width-2">Please invite at least <?php echo htmlspecialchars($amt_missing); ?> more <?php if ($amt_missing==1) { ?>classmate<?php } else { ?>classmates<?php } ?> with the email domain @<?php echo htmlspecialchars($_SESSION['domain']); ?> </a>
+        <br>
+        <br>
+        <div class="progress-bar green stripes">
+        <span style="width: 15%"></span>
+      </div>
       </div>
         </div>
         <div class="col-lg-5 ml-auto">

@@ -145,55 +145,55 @@ input { font:12px arial; }
 	</style>
 </head>
 <body>
-<center>
-<div id="wrapperx" style="position: relative; left: -150px;">
-	<div id="menu">
-		<p class="welcome">Welcome, <b><?php echo $_SESSION['username']; ?></b></p>
-		<p class="logout"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/contact.php">Report User</a></p>
-		<div style="clear:both">
-    </div>
-</div>	
+<div class='center'>
+	<div id="wrapperx" style="position: relative; left: -150px;">
+		<div id="menu">
+			<p class="welcome">Welcome, <b><?php echo $_SESSION['username']; ?></b></p>
+			<p class="logout"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/contact.php">Report User</a></p>
+			<div style="clear:both">
+		</div>
+	</div>	
 
-<div id="chatbox"><?php
-    
-	if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') > 0){
-		$handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', "r");
-		$contents = fread($handle, filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html'));
-		fclose($handle);
+	<div id="chatbox"><?php
 		
-		echo $contents;
-	}
-    
-  ?>
-</div>
-  
-  <?php
-  //PHP CLIENT-SIDE COMMANDS
-  /*
-  function whoami() {
-    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-    fwrite($fp, "<div class='msgln'><br>First Name: <b> " .$_SESSION['name']."</b> | ID: ".$_SESSION['id']." | Membership: ".$_SESSION['status']." | Email: ".$_SESSION['email']." | Username: " .$_SESSION['chatName'].".<br> <br></div>");
-    fclose($fp);
-	}
-	*/
+		if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html') > 0){
+			$handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', "r");
+			$contents = fread($handle, filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html'));
+			fclose($handle);
+			
+			echo $contents;
+		}
+		
+	?>
+	</div>
+	
+	<?php
+	//PHP CLIENT-SIDE COMMANDS
+	/*
+	function whoami() {
+		$fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
+		fwrite($fp, "<div class='msgln'><br>First Name: <b> " .$_SESSION['name']."</b> | ID: ".$_SESSION['id']." | Membership: ".$_SESSION['status']." | Email: ".$_SESSION['email']." | Username: " .$_SESSION['chatName'].".<br> <br></div>");
+		fclose($fp);
+		}
+		*/
 
-  ?>
+	?>
 
 
-<!--form name="message" action="">
+	<!--form name="message" action="">
 
-    <input name="usermsg" type="text" id="usermsg" size="63" />
-	<input name="clubid" type="hidden" value="<?php echo htmlspecialchars($clubid); ?>" id="clubid"/>
-    <input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
-
-</form-->
-
-<form name="message" action="">
 		<input name="usermsg" type="text" id="usermsg" size="63" />
+		<input name="clubid" type="hidden" value="<?php echo htmlspecialchars($clubid); ?>" id="clubid"/>
 		<input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
-	</form>
 
-</center>
+	</form-->
+
+	<form name="message" action="">
+			<input name="usermsg" type="text" id="usermsg" size="63" />
+			<input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
+		</form>
+
+</div>
 
 <script>
 /*

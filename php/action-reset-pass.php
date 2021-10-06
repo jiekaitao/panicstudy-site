@@ -791,57 +791,57 @@ $new_password_err = $confirm_password_err = "";
         .wrapper{ width: 350px; padding: 20px; }
     </style>
 </head>
-<center>
-<br>
-<br>
-<br>
-<br>
-<br>
-<?php if ($form == 'True') {?>
-<body>
-    <div class="wrapper"
-    <br>
-<br>
-    <button class="return_login" ID="close_main_but" onclick="return_to_login()">
-      <!--<img src='https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png' class='top_left_hand_corner'></img>-->
-    </button>
-    <button>
-        <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear' onclick="send_to_help()" style="transform: scale(0.1)"></img>
-    </button>
-<br>
-<br>
-<br>
-<br>
+<div class='center'>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <?php if ($form == 'True') {?>
+  <body>
+      <div class="wrapper"
+      <br>
+  <br>
+      <button class="return_login" ID="close_main_but" onclick="return_to_login()">
+        <!--<img src='https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png' class='top_left_hand_corner'></img>-->
+      </button>
+      <button>
+          <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear' onclick="send_to_help()" style="transform: scale(0.1)"></img>
+      </button>
+  <br>
+  <br>
+  <br>
+  <br>
 
-<button>
-<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' class="return_main" onclick="return_to_main()" style="transform: scale(0.1)"></img>
-</button>
-        <h2>Reset Password</h2>
-        <a>Please fill out this form to reset your password</p>
-        <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
-            <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
-                <label>Enter Your New Password</label>
-              <div>
-                <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" value="<?php echo $new_password; ?>">
-                <span class="help-block"><?php echo $new_password_err; ?></span>
+  <button>
+  <img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' class="return_main" onclick="return_to_main()" style="transform: scale(0.1)"></img>
+  </button>
+          <h2>Reset Password</h2>
+          <a>Please fill out this form to reset your password</p>
+          <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+              <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
+                  <label>Enter Your New Password</label>
+                <div>
+                  <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" value="<?php echo $new_password; ?>">
+                  <span class="help-block"><?php echo $new_password_err; ?></span>
+                </div>
               </div>
-            </div>
-            <div class="form-group <?php echo (!empty($confirm_password_err)) ? 'has-error' : ''; ?>">
-                <label>Please Confirm Your New Password</label>
-              <div>
-                <input type="password" name="confirm_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;">
-                <span class="help-block"><?php echo $confirm_password_err; ?></span>
+              <div class="form-group <?php echo (!empty($confirm_password_err)) ? 'has-error' : ''; ?>">
+                  <label>Please Confirm Your New Password</label>
+                <div>
+                  <input type="password" name="confirm_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;">
+                  <span class="help-block"><?php echo $confirm_password_err; ?></span>
+                </div>
               </div>
-            </div>
-            <div class="form-group">
-              <input type="submit" class="submit_button" style="border: groove; border-radius: 8px; padding: 5px; background-color: ##fefdfc;" value="Submit">
-              <a class="btn btn-link" href="settings.php">Cancel</a>
-            </div>
-        </form>
-    </div>
-</body>
-<?php } else { header("Location: passresetsend.php"); } ?>
-</center>
+              <div class="form-group">
+                <input type="submit" class="submit_button" style="border: groove; border-radius: 8px; padding: 5px; background-color: ##fefdfc;" value="Submit">
+                <a class="btn btn-link" href="settings.php">Cancel</a>
+              </div>
+          </form>
+      </div>
+  </body>
+  <?php } else { header("Location: passresetsend.php"); } ?>
+</div>
 
 
 <br>

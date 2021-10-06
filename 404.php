@@ -70,7 +70,7 @@
 
 </head>
 <p>HTTP: <span>404</span></p>
-<center><img src='https://panicstudy.com/images/shutterstock_516703561.png' style='border-radius:25px; width: 250px; opacity: 0.5;'></center>
+<img class='center' src='https://panicstudy.com/images/shutterstock_516703561.png' style='border-radius:25px; width: 250px; opacity: 0.5;'>
 <br>
 <br>
 <code><span>this_page</span>.<em>not_found</em> = true;</code>
@@ -78,7 +78,7 @@
 <code><span>else if (<b>we_screwed_up_or_something_blew_up_back_here</b>)</span> {<em>alert</em>(<i>"We're really sorry about that."</i>); <span>window</span>.<em>location</em> = home;}</code>
 
 
-<center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/index.php">Back to home</a></center>
+<a class='center' href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/index.php">Back to home</a>
 
 
 

@@ -203,15 +203,15 @@ mysqli_stmt_close($stmt);
             <div class="container groove" style='margin-top: 15px;'>
               <div class="row" style='margin-top: 45px;'>
                 <div class="col-lg-6 mb-5 mb-lg-0">
-                  <center>
-                    <center>
-                    <h2>Please login to use the contact form, or send us an email at support@panicstudy.com</h2>
-                    </center>
+                <div class='center'>
+                    
+                    <h2 class='center'>Please login to use the contact form, or send us an email at support@panicstudy.com</h2>
+                    
                     <br>
                     <br>
                   <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 280px;'></i>
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 350px;'>Login >></b></a>
-                </center>
+                </div>
                 </div>
                 </div>
           </section>

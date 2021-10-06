@@ -317,7 +317,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 
 
-
+.center {
+  text-align: center;
+}
 
 
 

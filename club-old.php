@@ -25,7 +25,7 @@
 
 <div class="main-frame">
   <br>
-  <center><h1 class="classes-text">Classes</h1></center>
+    <h1 class="classes-text center">Classes</h1>
 </div>
 
 
@@ -35,7 +35,7 @@
 <br>
 <br>
 <br>
-<center>
+
 <?php if(isset($_SESSION['hours_temp_var'])) { ?>
   
   <h3>User <?php echo htmlspecialchars($_SESSION['username_temp_var_external']);?> has <?php echo htmlspecialchars($_SESSION['hours_temp_var']);?> hours. </h3>
