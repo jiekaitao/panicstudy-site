@@ -228,7 +228,7 @@ $_SESSION["name"];
                 </div><!-- end section-title -->
 
                 <div class="row">
-                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-14">
                         <div class="media service-style-03">
                             <i class="d-flex mr-4 flaticon-open-box"></i>
                             <div class="media-body">
