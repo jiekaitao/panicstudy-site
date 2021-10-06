@@ -799,7 +799,7 @@ $new_password_err = $confirm_password_err = "";
   <br>
   <?php if ($form == 'True') {?>
   <body>
-      <div class="wrapper"
+      <div class="wrapper">
       <br>
   <br>
       <button class="return_login" ID="close_main_but" onclick="return_to_login()">
