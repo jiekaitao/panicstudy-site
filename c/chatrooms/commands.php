@@ -4,6 +4,7 @@ $_SESSION["page"] = "commands";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 ?>
 
+<!-- Commands in the chatroom allow for minor personal expression and quality of life features. Some more essential commands include /help and /report. If a commands is not working, check below as you may not meet the criteria to use said command. -->
 
 <!doctype html>
 <html lang="en">
@@ -32,44 +33,56 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-lg-5 ml-auto">
             <div class="accordion-item">
               <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseFive" role="button" aria-expanded="true" aria-controls="collapseFive">fffffffffffffffffff <span class="icon"></span></a>
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseFive" role="button" aria-expanded="true" aria-controls="collapseFive">/report<span class="icon"></span></a>
               </h3>
               <div id="collapseFive" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
                 <div class="body-text">
-                  <p>/Nick</p>
+                  <p>Rank Needed:</p> <!-- Feel free to change -->
                 </div>
               </div>
             </div> <!-- .accordion-item -->
 
             <div class="accordion-item">
               <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseSix" role="button" aria-expanded="false" aria-controls="collapseSix">fffffffffffffffffff <span class="icon"></span></a>
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseSix" role="button" aria-expanded="false" aria-controls="collapseSix">/whois<span class="icon"></span></a>
               </h3>
               <div id="collapseSix" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
                 <div class="body-text">
-                  <p>/Clear</p>
+                  <p>Rank Needed:</p>
                 </div>
               </div>
             </div> <!-- .accordion-item -->
 
             <div class="accordion-item">
               <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseSeven" role="button" aria-expanded="false" aria-controls="collapseSeven">ffffffffffffffff  <span class="icon"></span></a>
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseSeven" role="button" aria-expanded="false" aria-controls="collapseSeven">/whoami<span class="icon"></span></a>
               </h3>
               <div id="collapseSeven" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
                 <div class="body-text">
-                  <p>Command 1</p>
+                  <p>Rank Needed:</p>
+                </div>
+              </div>
+            </div> <!-- .accordion-item -->
+
+            
+            <div class="accordion-item">
+              <h3 class="mb-0 heading">
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseEight" role="button" aria-expanded="false" aria-controls="collapseEight">/help<span class="icon"></span></a>
+              </h3>
+              <div id="collapseEight" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+                <div class="body-text">
+                  <p>Rank Needed:</p>
                 </div>
               </div>
             </div> <!-- .accordion-item -->
 
             <div class="accordion-item">
               <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseEight" role="button" aria-expanded="false" aria-controls="collapseEight">ffffffffffffffff <span class="icon"></span></a>
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseNine" role="button" aria-expanded="false" aria-controls="collapseNine">/list <span class="icon"></span></a>
               </h3>
-              <div id="collapseEight" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+              <div id="collapseNine" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
                 <div class="body-text">
-                  <p>Command 2</p>
+                  <p>Rank Needed:</p>
                 </div>
               </div>
             </div> <!-- .accordion-item -->
