@@ -50,7 +50,8 @@ function checkMisc() {
   $_SESSION['page']=='check Hours' || 
   $_SESSION['page']=='about Club Types' ||
   $_SESSION['page']=='Search Club' || 
-  $_SESSION['page']=='credits') { ?>
+  $_SESSION['page']=='credits' ||
+  $_SESSION['page']=='commands') { ?>
   
   <a href="#" class="active">Misc.</a><?php } else { ?>
   <a href="#">Misc.</a><?php } 

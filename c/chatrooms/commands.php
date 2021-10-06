@@ -89,7 +89,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           </div>
         </div>
       </div>
-    </section>
+    </section> 
 
 
 
