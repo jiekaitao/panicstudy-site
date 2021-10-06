@@ -78,7 +78,7 @@ if($clubdomain != "null") {
 
     <!-- BODY -->
     <br>
-    <div class="main-frame">
+    <div class="main-frame center">
       <br>
       <h4 class="classes-text center">Search For a New Club!</h4>
     </div>
