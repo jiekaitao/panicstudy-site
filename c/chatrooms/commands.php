@@ -96,7 +96,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row mb-5">
           <div class="col-12 text-center" data-aos="fade">
-            <h2 class="section-title mb-3">Hello <a href="contact">1</a>2</h2>
+            <h2 class="section-title mb-3">Hello <a href="contact">.</a>.</h2>
      </div>
     </div>
    </div>
