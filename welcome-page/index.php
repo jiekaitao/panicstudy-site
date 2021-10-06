@@ -95,24 +95,14 @@ $_SESSION["name"];
                                         <ul class="dropdown-menu">
                                             <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
                                             <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
                                         </ul>
                                     </li>
                                     <li><a class="dropdown-item" href="#">Sub Dropdown <span class="hidden-md-down hidden-sm-down hidden-xs-down"><i class="fa fa-angle-right"></i></span></a>
                                         <ul class="dropdown-menu">
                                             <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
                                             <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
-                                            <li><a class="dropdown-item" href="#">Sub Dropdown Item</a></li>
                                         </ul>
                                     </li>
-                                    <li><a class="dropdown-item" href="#">Dropdown Item</a></li>
-                                    <li><a class="dropdown-item" href="#">Dropdown Item</a></li>
-                                    <li><a class="dropdown-item" href="#">Dropdown Item</a></li>
-                                    <li><a class="dropdown-item" href="#">Dropdown Item</a></li>
                                     <li><a class="dropdown-item" href="#">Dropdown Item</a></li>
                                 </ul>
                             </li>
@@ -128,16 +118,6 @@ $_SESSION["name"];
                                                         <li><a href="#">Mega Menu Item</a></li>
                                                         <li><a href="#">Mega Menu Item</a></li>
                                                         <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
                                                     </ol>
                                                 </div><!-- end mega-menu-items -->
                                             </div>
@@ -145,17 +125,6 @@ $_SESSION["name"];
                                                 <div class="mega-menu-items">
                                                     <h4>Second Block</h4>
                                                     <ol>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
-                                                        <li><a href="#">Mega Menu Item</a></li>
                                                         <li><a href="#">Mega Menu Item</a></li>
                                                         <li><a href="#">Mega Menu Item</a></li>
                                                     </ol>
@@ -281,6 +250,9 @@ $_SESSION["name"];
                     <h4>About The PST</h4>
                     <h2></h2>
                 </div><!-- end section-title -->
+
+
+               <!-- APPROX END HERE -->
 
                 <div class="row">
                     <div class="col-md-4">
