@@ -27,20 +27,21 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     <section class="site-section" id="accordion">
       <div class="container">
-        
+  
         <div class="row accordion justify-content-center block__76208">
-         <div class="col-lg-6">
-          <div class="col-lg-5 ml-auto">
-            <div class="accordion-item">
+         <div class="col-lg-5 ml-auto">
+           <div class="accordion-item">
               <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseFive" role="button" aria-expanded="true" aria-controls="collapseFive">/report<span class="icon"></span></a>
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseFive" role="button" aria-expanded="true" aria-controls="collapseFive">/report <span class="icon"></span></a>
               </h3>
               <div id="collapseFive" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
                 <div class="body-text">
-                  <p>Rank Needed:</p> <!-- Feel free to change -->
+                  <p>Rank Needed:</p>
                 </div>
               </div>
             </div> <!-- .accordion-item -->
+
+
 
             <div class="accordion-item">
               <h3 class="mb-0 heading">
@@ -91,6 +92,15 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </div>
     </section> 
 
+    <section class="site-section bg-light">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-12 text-center" data-aos="fade">
+            <h2 class="section-title mb-3">Hello <a href="contact">1</a>2</h2>
+     </div>
+    </div>
+   </div>
+  </section>
 
 
 <?php
