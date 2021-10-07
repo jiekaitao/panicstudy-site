@@ -40,7 +40,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <p class="center">Please tell us the email that you used to register your account. We will send a email with a link to reset your password, which will secure and reset your account. </p>
 
 
-                    <form class="form" method="post" action="./php/send-pass-reset.php" class="center">
+                    <form class="form" method="post" action="./php/send-pass-reset.php" class="centerimage">
                     <fieldset>
                         <div class="form-group">
                         <div class="input-group">
