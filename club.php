@@ -78,9 +78,9 @@ if($clubdomain != "null") {
 
     <!-- BODY -->
     <br>
-    <div class="main-frame center">
+    <div class="main-frame" style="text-align: center;">
       <br>
-      <h4 class="classes-text center">Search For a New Club!</h4>
+      <h4 class="classes-text">Search For a New Club!</h4>
     </div>
     <br>
     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
