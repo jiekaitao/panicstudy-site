@@ -329,7 +329,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
   text-align: center;
 }
 
-
+.positionrelative {
+  position: relative;
+  right: 200px;
+  color: magenta;
+}
 
 
 
