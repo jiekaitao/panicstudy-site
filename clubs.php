@@ -262,7 +262,7 @@ if($scenario == 2) {
           <br>
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo htmlspecialchars($_SESSION['domain']); ?>" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>Inspect &#8594;</a>
           <br>
-          <div class="progress-bar green stripes">
+          <div class="progress-bar green stripes centerimage">
           <span style="width: 90%"></span>
         </div>
       </div>
