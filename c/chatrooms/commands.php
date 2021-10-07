@@ -31,11 +31,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <div class="row accordion justify-content-center block__76208">
          <div class="col-lg-5 ml-auto">
            <div class="accordion-item">
-              <h3 class="mb-0 heading">
+              <h3 class="mb-4 heading">
                 <a class="btn-block h4" data-toggle="collapse" href="#collapseFive" role="button" aria-expanded="true" aria-controls="collapseFive">/report <span class="icon"></span></a>
               </h3>
               <div id="collapseFive" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
-                <div class="body-text">
+                <div class="col-12 text-center">
                   <p>Rank Needed:</p>
                 </div>
               </div>
@@ -44,22 +44,22 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
             <div class="accordion-item">
-              <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseSix" role="button" aria-expanded="false" aria-controls="collapseSix">/whois<span class="icon"></span></a>
+              <h3 class="mb-4 heading">
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseSix" role="button" aria-expanded="true" aria-controls="collapseSix">/whois<span class="icon"></span></a>
               </h3>
               <div id="collapseSix" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
-                <div class="body-text">
+                <div class="col-12 text-center">
                   <p>Rank Needed:</p>
                 </div>
               </div>
             </div> <!-- .accordion-item -->
 
             <div class="accordion-item">
-              <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseSeven" role="button" aria-expanded="false" aria-controls="collapseSeven">/whoami<span class="icon"></span></a>
+              <h3 class="mb-4 heading">
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseSeven" role="button" aria-expanded="true" aria-controls="collapseSeven">/whoami<span class="icon"></span></a>
               </h3>
               <div id="collapseSeven" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
-                <div class="body-text">
+                <div class="col-12 text-center">
                   <p>Rank Needed:</p>
                 </div>
               </div>
@@ -67,22 +67,22 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
             
             <div class="accordion-item">
-              <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseEight" role="button" aria-expanded="false" aria-controls="collapseEight">/help<span class="icon"></span></a>
+              <h3 class="mb-4 heading">
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseEight" role="button" aria-expanded="true" aria-controls="collapseEight">/help<span class="icon"></span></a>
               </h3>
               <div id="collapseEight" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
-                <div class="body-text">
+                <div class="col-12 text-center">
                   <p>Rank Needed:</p>
                 </div>
               </div>
             </div> <!-- .accordion-item -->
 
             <div class="accordion-item">
-              <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseNine" role="button" aria-expanded="false" aria-controls="collapseNine">/list <span class="icon"></span></a>
+              <h3 class="mb-4 heading">
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseNine" role="button" aria-expanded="true" aria-controls="collapseNine">/list <span class="icon"></span></a>
               </h3>
               <div id="collapseNine" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
-                <div class="body-text">
+                <div class="col-12 text-center">
                   <p>Rank Needed:</p>
                 </div>
               </div>
