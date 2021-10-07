@@ -1,33 +1,35 @@
-<?php header("Location: ranks.php"); ?>
-
-<HTML>
-
-<title>Administrator Commands</title>
-
-<center>
-
-
-
-<p> <b>/help </b>Opens this tab...</p>
-
-<p> <b>/list </b>Shows how many users are registerd.</p>
-
-<p> <b>/whoami </b>Shows your acount values.</p>
-
-<p> <b>/nick </b>Change nickname.</p>
-
-<p> <b>/ban </b>Bans user (No-one is getting banned yet)</p>
-
-<p> <b>/color </b>Change nametag color (Admin)</p>
-
-<p> <b>/alert </b>Displays a warning of when the site is being updated. (Special)</p>
-
-<p> <b>/ban </b>Bans user (No-one is getting banned yet)</p>
-
-<p> <b>/link </b>?!?!?!?!11!</p>
-
-
-
+<!doctype html>
+<html lang="en">
+    <br>
+    <h1>Prefix: /</h1>
+    <br>
+    <br>
+    <h1>Members (Most supporters only, see message.php - Status should equal "supporter".)</h1>
+    <br>
+    <h2>Command: report</h2>
+    <h3>Args</h3>
+    <h4>[1] - Reports user to administrators</h4>
+    <br>
+    <h2>Command: whois</h2>
+    <br>
+    <h2>Command: help</h2>
+    <br>
+    <h2>Command: list</h2>
+    <br>
+    <h2>Command: whoami</h2>
+    <br>
+    <h2>Command: clear</h2>
+    <br>
+    <h2>Command: nick/nickname</h2>
+    <h3>Args</h3>
+    <h4>[1] - Reset</h4>
+    <h4>[*] - Sets requested nickname</h4>
+    <br>
+    <h2>Command: color</h2>
+    <h3>Args</h3>
+    <h4>[1] - Reset</h4>
+    <h4>[*] - Sets requested name color</h4>
+    <br>
+    <br>
+    <h1>Admin</h1>
 </html>
-
-</center>
