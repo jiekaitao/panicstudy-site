@@ -4,9 +4,11 @@
 <br>
 <br>
 
+<div style='text-align:center;'>
 <?php if(($includeRecaptchaButton != false) || !isset($includeRecaptchaButton)) { 
     //g-recaptcha-front includes a button unless specified otherwise
 ?>
+</div>
 
 <input style='text-align:center;'type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit" id="captchaProtectedBtn" disabled="disabled"> 
 <?php } ?>
