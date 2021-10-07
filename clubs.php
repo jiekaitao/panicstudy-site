@@ -117,7 +117,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
 <hr>
 
 
-<img class='center' src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; align-content: center; width: 300px; height: auto; margin-top: 30px;">
+<img class='centerimage' src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; align-content: center; width: 300px; height: auto; margin-top: 30px;">
 
 
 
