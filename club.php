@@ -83,6 +83,7 @@ if($clubdomain != "null") {
       <h4 class="classes-text">Search For a New Club!</h4>
     </div>
     <br>
+    <div class='center'>
     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
       <hr>
 
@@ -96,6 +97,7 @@ if($clubdomain != "null") {
       ?>
       <hr>
     </form>
+        </div>
 
 <?php if($displayClub == "valid" && $_SESSION['status'] <> "unverified") { ?>
     <section class="site-section">
