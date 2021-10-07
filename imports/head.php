@@ -326,6 +326,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
   margin-left: auto;
   margin-right: auto;
   width: 50%;
+  text-align: center;
 }
 
 
