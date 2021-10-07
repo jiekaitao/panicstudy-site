@@ -31,7 +31,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <br>
       <div class="container">
         <div class="row align-items-center">
-          <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
+          <div class="col-lg-6 mb-5 mb-lg-0 order-md-2 centerimage center plswork">
           <hr>
                 <h3 class="center"><i class="fa fa-lock fa-4x"></i></h3>
                 <br>
