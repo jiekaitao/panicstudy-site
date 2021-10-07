@@ -33,11 +33,11 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
           <hr>
-                <center><h3><i class="fa fa-lock fa-4x"></i></h3></center>
+                <h3 class="center"><i class="fa fa-lock fa-4x"></i></h3>
                 <br>
                 <br>
                 <h2 class="text-center">Forgot Password?</h2>
-                <center><p>Please tell us the email that you used to register your account. We will send a email with a link to reset your password, which will secure and reset your account. </p></center>
+                <p class="center">Please tell us the email that you used to register your account. We will send a email with a link to reset your password, which will secure and reset your account. </p>
 
 
                     <form class="form" method="post" action="./php/send-pass-reset.php">
