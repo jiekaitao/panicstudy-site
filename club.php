@@ -87,7 +87,7 @@ if($clubdomain != "null") {
     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
       <hr>
 
-      <input type="text" placeholder="Search Study Clubs by Domain – Ex: rivieraschools.com" style='width: 50%' class="form-control" name="club_domain" required>
+      <input style="text-align: center;"type="text" placeholder="Search Study Clubs by Domain – Ex: rivieraschools.com" style='width: 50%' class="form-control" name="club_domain" required>
       <br>
       <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains">What is a domain?</a>
       <br>
