@@ -242,7 +242,7 @@ if($scenario == 2) {
     <div class="row" style='margin-top: 45px;'>
       <div class="col-lg-6 mb-5 mb-lg-0">
         <br>
-        <div class='center'>
+        <div class='centerimage'>
           <h3>Progress</h3>
           <br>
           <br>
