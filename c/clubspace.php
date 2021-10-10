@@ -14,9 +14,8 @@ if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == fal
 }
 $_SESSION['page'] = "clubspace";
 
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 // -------------------------------------------------------------------------
 // |                                                                       |
 // |                                                                       |
@@ -100,9 +99,10 @@ function checkEnrollmentCS($link, $user_id, $club_id) {
 }
 
 if (checkEnrollmentCS($link, $user_id, $club_id) === false) {
-  header("location: https://" . $_SERVER['HTTP_HOST']."/404.php");
+  header("Location: https://" . $_SERVER['HTTP_HOST']."/c/enroll.php");
   exit();
 }
+
 function getClassesForClub($link, $club_id) {
   $class_names = [];
 
@@ -131,6 +131,10 @@ function getClassesForClub($link, $club_id) {
   }
   return $class_names;
 }
+
+
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+
 
 ?>
 
@@ -166,7 +170,7 @@ function getClassesForClub($link, $club_id) {
 
     .white-bg {
       background-color: #ffffff;
-      height: 400px;
+      height: 800px;
       width: 100%;
     }
     .hero-section{
@@ -178,99 +182,97 @@ function getClassesForClub($link, $club_id) {
       padding: var(--spacing-xxl) var(--spacing-l) !important;
     }
 
-    .cardf-grid{
-      display: grid !important;
-      grid-template-columns: repeat(1, 1fr);
-      grid-column-gap: var(--spacing-l) !important;
-      grid-row-gap: var(--spacing-l) !important;
-      max-width: var(--width-container) !important;
-      width: 100% !important;
-    }
+    .club_info {
+      position: absolute;
+      width: 100%;
+      height: 40px;
+      left: 0px;
+      top: auto;
 
-    @media(min-width: 540px){
-      .cardf-grid{
-        grid-template-columns: repeat(2, 1fr) !important;
-      }
+      background: #89BA16;
+      opacity: 1;
     }
-
-    @media(min-width: 960px){
-      .cardf-grid{
-        grid-template-columns: repeat(4, 1fr) !important;
-      }
-    }
-
-    .cardf{
-      list-style: none !important;
-      position: relative !important;
-    }
-
-    .cardf:before{
-      content: '' !important;
-      display: block !important;
-      padding-bottom: 150% !important;
-      width: 100% !important;
-    }
-
-    .cardf__background{
-      background-size: cover !important;
-      background-position: center !important;
-      border-radius: var(--spacing-l) !important;
-      bottom: 0 !important;
-      filter: brightness(0.75) saturate(1.2) contrast(0.85) !important;
-      left: 0 !important;
-      position: absolute !important;
-      right: 0 !important;
-      top: 0 !important;
-      transform-origin: center !important;
-      transform: scale(1) translateZ(0) !important;
-      transition:
-        filter 200ms linear,
-        transform 200ms linear !important;
-    }
-
-    .cardf:hover .cardf__background{
-      transform: scale(1.05) translateZ(0) !important;
-    }
-
-    .cardf-grid:hover > .cardf:not(:hover) .cardf__background{
-      filter: brightness(0.5) saturate(0) contrast(1.2) blur(20px) !important;
-    }
-
-    .cardf__content{
-      left: 0 !important;
-      padding: var(--spacing-l) !important;
-      position: absolute !important;
-      top: 0 !important;
-    }
-
-    .cardf__category{
-      color: var(--text-light) !important;
-      font-size: 0.9rem !important;
-      margin-bottom: var(--spacing-s) !important;
-      text-transform: uppercase !important;
-    }
-
-    .cardf__heading{
-      color: var(--text-lighter) !important;
-      font-size: 1.9rem !important;
-      text-shadow: 2px 2px 20px rgba(0,0,0,0.2) !important;
-      line-height: 1.4 !important;
-      word-spacing: 100vw !important;
-    }
-
-    div#stripes {
-      background-image: linear-gradient(45deg, #000 25%, transparent 25%, transparent 50%, #000 50%, #000 75%, transparent 75%, #fff);
-      background-size: 50px 50px;
-    }
-
-    .grid-containerf {
+    .club-info_name {
       position: relative;
-      margin-top: 120px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 1px 1px;
-      grid-template-areas: ". ." ". .";
+      width: auto;
+      height: 73px;
+      left: 3%;
+      top: -10px;
+
+      font-family: Nunito;
+      font-style: normal;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 65px;
+
+      color: #f3f3f3;
+    }
+    .club-info_school {
+      position: relative;
+      width: auto;
+      height: 78px;
+      left: 30%;
+      top: -90px;
+
+      font-family: Nunito;
+      font-style: normal;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 65px;
+
+      color: #f3f3f3;
+    }
+
+    .club-info_state {
+      position: relative;
+      width: auto;
+      height: 73px;
+      left: 57.5%;
+      top: -175px;
+
+      font-family: Nunito;
+      font-style: normal;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 65px;
+
+      color: #f3f3f3;
+    }
+
+    .club-info_founding-date {
+      position: absolute;
+      width: auto;
+      height: 78px;
+      left: 79%;
+      top: 312.5px;
+
+      font-family: Nunito;
+      font-style: normal;
+      font-weight: 700; 
+      font-size: 24px;
+      line-height: 65px;
+
+      color: #f3f3f3;
+    }
+
+    .subjects_box {
+      position: absolute;
+      width: 611px;
+      height: 50%;
+      left: 2.5%;
+      top: 50%;
+
+      background: #C4C4C4;
+    }
+    
+    .chatroom_box {
+      position: absolute;
+      width: 550px;
+      height: 50%;
+      left: 53.5%;
+      top: 50%;
+
+      background: #C4C4C4;
     }
 </style>
 <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
@@ -288,14 +290,13 @@ function getClassesForClub($link, $club_id) {
   </div>
 </section>
 <section class="white-bg">
-  <div class="club_info">
-    <h2><?php echo "Name: " . getClubName($link, $_SESSION['domain']);?></h2>
-    <h3><?php echo "School: " . getClubSchool($link, $_SESSION['domain']);?></h3>
-    <h3><?php echo "State: " . getClubState($link, $_SESSION['domain']);?></h3>
-    <h3><?php echo "Founded: " . date("m/d/y", getClubFoundingDate($link, $_SESSION['domain']));?></h3>
+  <div class="club_info"></div>
+  <h3 class="club-info_name"><?php echo "Name: " . getClubName($link, $_SESSION['domain']);?></h2>
+  <h3 class="club-info_school"><?php echo "School: " . getClubSchool($link, $_SESSION['domain']);?></h3>
+  <h3 class="club-info_state"><?php echo "State: " . getClubState($link, $_SESSION['domain']);?></h3>
+  <h3 class="club-info_founding-date"><?php echo "Founded: " . date("m/d/y", getClubFoundingDate($link, $_SESSION['domain']));?></h3>
 
-  </div>
-  <div class="classes_box">
+  <div class="subjects_box">
     <?php 
       if (getClassesForClub($link, getClubID($link, $_SESSION['domain'])) == false) {
         echo "<h3 class=\"no_classes_text\">You do not have any classes within your club</h3>";
@@ -308,6 +309,9 @@ function getClassesForClub($link, $club_id) {
       }
     ?>
 
+  </div>
+  <div class="chatroom_box"> 
+    <h1>SoonTM</h1>
   </div>
     
 </section>
