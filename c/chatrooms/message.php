@@ -47,7 +47,7 @@ if ($commandtest == "/") {
     
     
     function sendReportEmail($chat_logs) {
-        require $_SERVER['HTTP_ROOT'].'/vendor/autoload.php';
+        require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
         $email = new \SendGrid\Mail\Mail();
         $email->setFrom('no-reply@panicstudy.com', 'Panic Study');
         $email->setSubject('New Panic Study Report from: ' . $_SESSION['username']);
