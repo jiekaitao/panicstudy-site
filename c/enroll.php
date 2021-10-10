@@ -72,7 +72,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $_SESSION['captcha-verified']=false;
                 // this is a valid email domain! 
                 
-                require './vendor/autoload.php';
+                require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
                 $email = new \SendGrid\Mail\Mail();
                 $email->setFrom("no-reply@panicstudy.com", "Panic Study");
                 $email->setSubject("Panic Study School Club Joined");
