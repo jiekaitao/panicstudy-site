@@ -1,6 +1,6 @@
 <?
 session_start();
-
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
@@ -61,6 +61,8 @@ if ($commandtest == "/") {
         } elseif($_SESSION['reportInterval'] <= 15) {
             
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
+        $report_contents = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html');
+        print_r($report_contents);
         fwrite($fp, "<div class='msgln'><br><i>" . htmlspecialchars($_SESSION['chatName']) . ", </i> You have already used the report function in the last 15 seconds.<br> <br></div>");
         fclose($fp);
 
@@ -69,6 +71,9 @@ if ($commandtest == "/") {
         $reportuser = $pieces[1];
         
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
+        $report_contents = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html');
+        print_r($report_contents);
+
         fwrite($fp, "<div class='msgln'><br><i>" . htmlspecialchars($_SESSION['chatName']) . ", </i> you have successfully submitted a report to the respective administrators. (Reported user ID " . htmlspecialchars($reportuser) . ")<br> <br></div>");
         fclose($fp);
         
