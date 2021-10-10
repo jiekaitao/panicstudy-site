@@ -3,7 +3,7 @@ session_start();
 $_SESSION["page"] = "Search Club";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");  
@@ -97,7 +97,7 @@ if($clubdomain != "null") {
       <hr>
     </form>
 
-<?php if($displayClub == "valid") { ?>
+<?php if($displayClub == "valid" && $_SESSION['status'] <> "unverified") { ?>
     <section class="site-section">
       <div class="container">
         <div class="row align-items-center mb-5">
@@ -177,7 +177,7 @@ if($clubdomain != "null") {
             </div>
 
             <div class="mb-5">
-              <h3 class="h5 d-flex align-items-center mb-4 text-primary"><span class="icon-turned_in mr-3"></span>Other Benifits</h3>
+              <h3 class="h5 d-flex align-items-center mb-4 text-primary"><span class="icon-turned_in mr-3"></span>Other Benefits</h3>
               <ul class="list-unstyled m-0 p-0">
                 <li class="d-flex align-items-start mb-2"><span class="icon-check_circle mr-2 text-muted"></span><span>Necessitatibus quibusdam facilis</span></li>
                 <li class="d-flex align-items-start mb-2"><span class="icon-check_circle mr-2 text-muted"></span><span>Velit unde aliquam et voluptas reiciendis non sapiente labore</span></li>
@@ -458,7 +458,17 @@ if($clubdomain != "null") {
       </div>
     </section>
 
-
+<?php } else if ($_SESSION['status'] == "unverified") {?>
+  <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
+            <h2 class="text-white" style="color: orange;">You must be verified!</h2>
+            <p class="mb-5 lead text-white">Please verify your account to enroll in a study club.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 <?php } else { //$displayClub is "null" ?>
   
 

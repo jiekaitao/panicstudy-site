@@ -15,7 +15,7 @@
 function checkEnrollment($link, $user_id, $club_id) {
     $sql = "SELECT role FROM in_clubs WHERE user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "ss", $param_user_id, $param_club_id);
+    mysqli_stmt_bind_param($stmt, "ii", $param_user_id, $param_club_id);
     $param_user_id = $user_id;
     $param_club_id = $club_id;
     mysqli_stmt_execute($stmt);
@@ -112,7 +112,7 @@ function getClubSchool($link, $domainORclubid) {
 
 function getClubFoundingDate($link, $domainORclubid) {    
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
-    $sql = "SELECT club_school FROM clubs WHERE domain = ? OR club_id = ?";
+    $sql = "SELECT created_at FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "si", $param_domain, $param_clubid);
     $param_domain = $domainORclubid;
