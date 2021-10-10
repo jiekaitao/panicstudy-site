@@ -150,6 +150,7 @@ input { font:12px arial; }
 	<div id="menu">
 		<p class="welcome">Welcome, <b><?php echo $_SESSION['username']; ?></b></p>
 		<p class="logout"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/contact.php">Report User</a></p>
+		<p class="text-white"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/commands.php">Command List</a></p>
 		<div style="clear:both">
     </div>
 </div>	
