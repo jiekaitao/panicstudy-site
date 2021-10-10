@@ -46,7 +46,29 @@ if ($commandtest == "/") {
     
     
     
-    
+    function sendReportEmail($chat_logs) {
+        require $_SERVER['HTTP_ROOT'].'/vendor/autoload.php';
+        $email = new \SendGrid\Mail\Mail();
+        $email->setFrom('no-reply@panicstudy.com', 'Panic Study');
+        $email->setSubject('New Panic Study Report from: ' . $_SESSION['username']);
+
+        $email->addTo('andrewtamayo6@gmail.com', ""); // Will remove after tests
+
+        $email->addContent(
+            "text/html", "
+
+                <h1>There is a new chat report incoming</h1>
+                <h2>Logs: " . $chat_logs . "</h2>
+            "
+            );
+
+        $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+        try {
+            $response = $sendgrid->send($email);
+        } catch (Exception $e) {
+            echo 'Caught exception: ',  $e->getMessage(), "\n";
+        }
+    }
     //report
     $pizza  = $text;
     $pieces = explode(" ", $pizza);
@@ -62,7 +84,9 @@ if ($commandtest == "/") {
             
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
         $report_contents = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html');
-        echo $report_contents;
+        
+        sendReportEmail($report_contents);
+        
         fwrite($fp, "<div class='msgln'><br><i>" . htmlspecialchars($_SESSION['chatName']) . ", </i> You have already used the report function in the last 15 seconds.<br> <br></div>");
         fclose($fp);
 
@@ -72,8 +96,10 @@ if ($commandtest == "/") {
         
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
         $report_contents = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html');
-        echo $report_contents;
 
+        sendReportEmail($report_contents);
+  
+        
         fwrite($fp, "<div class='msgln'><br><i>" . htmlspecialchars($_SESSION['chatName']) . ", </i> you have successfully submitted a report to the respective administrators. (Reported user ID " . htmlspecialchars($reportuser) . ")<br> <br></div>");
         fclose($fp);
         
