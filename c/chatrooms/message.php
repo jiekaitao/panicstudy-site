@@ -62,7 +62,7 @@ if ($commandtest == "/") {
             
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
         $report_contents = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html');
-        print_r($report_contents);
+        echo $report_contents;
         fwrite($fp, "<div class='msgln'><br><i>" . htmlspecialchars($_SESSION['chatName']) . ", </i> You have already used the report function in the last 15 seconds.<br> <br></div>");
         fclose($fp);
 
@@ -72,13 +72,13 @@ if ($commandtest == "/") {
         
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
         $report_contents = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html');
-        print_r($report_contents);
+        echo $report_contents;
 
         fwrite($fp, "<div class='msgln'><br><i>" . htmlspecialchars($_SESSION['chatName']) . ", </i> you have successfully submitted a report to the respective administrators. (Reported user ID " . htmlspecialchars($reportuser) . ")<br> <br></div>");
         fclose($fp);
         
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/reports.txt', 'a');
-        fwrite($fp, "" . htmlspecialchars($_SESSION['username']) . ", USER ID " . htmlspecialchars($_SESSION['ID']) . " (Reported user ID " . htmlspecialchars($reportuser) . ")  /  /  /  /  /");
+        fwrite($fp, "" . htmlspecialchars($_SESSION['username']) . ", USER ID " . htmlspecialchars($_SESSION['id']) . " (Reported user ID " . htmlspecialchars($reportuser) . ")  /  /  /  /  /");
         fclose($fp);
 
         }
