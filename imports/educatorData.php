@@ -1,64 +1,120 @@
 <?php
+
+
 // Requires db link
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
-// Gets all the subjects for each nhs tutor
-function getNHSTutorsSubjects($link) {
-    $sql = "SELECT Subjects FROM nhs-educator-values WHERE IsTutor = 1";
+// ------------------------------------------------------------------------------------------------------------------
+//
+//  One person get functions
+//
+// ------------------------------------------------------------------------------------------------------------------
+
+
+// ----------------------------------------------
+//
+//    Gets all the subjects for an nhs tutor
+// 
+// ----------------------------------------------
+function getNHSTutorSubjects($link, $cid, $uid) {
+    $sql = "SELECT Subjects FROM nhs-educator-values WHERE IsTutor = 1 AND user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
+
+    mysqli_stmt_bind_param($stmt, "ii", $param_user_id, $param_club_id);
+    $param_club_id = $cid;
+    $param_user_id = $uid;
 
     if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_store_result($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-        return mysqli_fetch_array($result);
+        mysqli_stmt_bind_result($stmt, $subjects);
+        return $subjects;
     }
 }
 
-// Gets all the styles for each nhs tutor
-function getNHSTutorsStyles($link) {
-    $sql = "SELECT Styles FROM nhs-educator-values WHERE IsTutor = 1";
+// ----------------------------------------------
+//
+//    Gets all the styles for an nhs tutor
+// 
+// ----------------------------------------------
+function getNHSTutorStyles($link, $cid, $uid) {
+    $sql = "SELECT Styles FROM nhs-educator-values WHERE IsTutor = 1 AND user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
+
+    mysqli_stmt_bind_param($stmt, "ii", $param_user_id, $param_club_id);
+    $param_club_id = $cid;
+    $param_user_id = $uid;
 
     if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_store_result($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-        return mysqli_fetch_array($result);
+        mysqli_stmt_bind_result($stmt, $styles);
+        return $styles;
     }
 }
 
-// Gets all the genders for each nhs tutor
-function getNHSTutorsGenders($link) {
-    $sql = "SELECT Gender FROM nhs-educator-values WHERE IsTutor = 1";
+// ----------------------------------------------
+//
+//    Gets the gender for an nhs tutor
+// 
+// ----------------------------------------------
+
+function getNHSTutorGender($link, $cid, $uid) {
+    $sql = "SELECT Gender FROM nhs-educator-values WHERE IsTutor = 1 AND user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
+
+    mysqli_stmt_bind_param($stmt, "ii", $param_user_id, $param_club_id);
+    $param_club_id = $cid;
+    $param_user_id = $uid;
 
     if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_store_result($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-        return mysqli_fetch_array($result);
+        mysqli_stmt_bind_result($stmt, $gender);
+        return $gender;
     }
 }
 
-// Gets all the tutees for each nhs tutor
-function getNHSTutorsTutees($link) {
-    $sql = "SELECT Tutees FROM nhs-educator-values WHERE IsTutor = 1";
+// ----------------------------------------------
+//
+//    Gets all the tutees for an nhs tutor
+// 
+// ----------------------------------------------
+
+function getNHSTutorTutees($link, $cid, $uid) {
+    $sql = "SELECT Tutees FROM nhs-educator-values WHERE IsTutor = 1 AND user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
+
+    mysqli_stmt_bind_param($stmt, "ii", $param_user_id, $param_club_id);
+    $param_club_id = $cid;
+    $param_user_id = $uid;
 
     if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_store_result($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-        return mysqli_fetch_array($result);
+        mysqli_stmt_bind_result($stmt, $tutees);
+        return $tutees;
     }
 }
 
-// Gets all the conflicts for each nhs tutor
-function getNHSTutorsConflicts($link) {
-    $sql = "SELECT TutoringConflicts FROM nhs-educator-values WHERE IsTutor = 1";
+
+// ----------------------------------------------
+//
+//    Gets all the conflicts for an nhs tutor
+// 
+// ----------------------------------------------
+
+function getNHSTutorConflicts($link, $uid, $cid) {
+    $sql = "SELECT TutoringConflicts FROM nhs-educator-values WHERE IsTutor = 1 AND user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
 
+    mysqli_stmt_bind_param($stmt, "ii", $param_user_id, $param_club_id);
+    $param_club_id = $cid;
+    $param_user_id = $uid;
+    
     if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_store_result($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-        return mysqli_fetch_array($result);
+        mysqli_stmt_bind_result($stmt, $subjects);
+        return $subjects;
     }
-}
+} 
+
+
+// ------------------------------------------------------------------------------------------------------------------
 ?>
