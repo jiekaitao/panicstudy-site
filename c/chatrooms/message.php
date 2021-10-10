@@ -52,6 +52,19 @@ if ($commandtest == "/") {
     $pieces = explode(" ", $pizza);
     if ($pieces[0] == "/report") {
         //do code//
+
+        $timee         = new Datetime("now");
+        $timestamp     = $timee->format('U');
+
+        if(!isset($_SESSION['reportInterval'])) {
+            $_SESSION['reportInterval'] = $timestamp;
+        } elseif($_SESSION['reportInterval'] <= 15) {
+            
+        $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
+        fwrite($fp, "<div class='msgln'><br><i>" . htmlspecialchars($_SESSION['chatName']) . ", </i> You have already used the report function in the last 15 seconds.<br> <br></div>");
+        fclose($fp);
+
+        } else {
         
         $reportuser = $pieces[1];
         
@@ -62,7 +75,11 @@ if ($commandtest == "/") {
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/reports.txt', 'a');
         fwrite($fp, "" . htmlspecialchars($_SESSION['username']) . ", USER ID " . htmlspecialchars($_SESSION['ID']) . " (Reported user ID " . htmlspecialchars($reportuser) . ")  /  /  /  /  /");
         fclose($fp);
+
+        }
+      
         $commandSuccess = true;
+
     }
     
     
