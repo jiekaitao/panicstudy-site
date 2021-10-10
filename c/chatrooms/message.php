@@ -52,7 +52,7 @@ if ($commandtest == "/") {
         $email->setFrom('no-reply@panicstudy.com', 'Panic Study');
         $email->setSubject('New Panic Study Report from: ' . $_SESSION['username']);
 
-        $email->addTo('andrewtamayo6@gmail.com', ""); // Will remove after tests
+        $email->addTo('jietao@rivieraschools.com', ""); // Will remove after tests
 
         $email->addContent(
             "text/html", "
