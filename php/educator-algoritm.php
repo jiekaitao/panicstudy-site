@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         if (getNHSStyles($link, $tuteeCID, $tutorUID) === getNHSStyles($link, $tuteeCID, $tuteeID)) {
             $currentScore += 7;
         }
+        // 1 = Male || 2 = Female
         if (getNHSGender($link, $tuteeCID, $tutorUID) === getNHSGender($link, $tuteeCID, $tuteeID)) {
             $currentScore += 13;
         } 
@@ -30,11 +31,13 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             $currentScore -= 760;
         }
         $overallScores += [$tutorUID => $currentScore];
+        print_r($tutorUID);
+        print_r($currentScore);
     }
 
     sleep(1);
     $_SESSION['TUTOR_MATCHING'] = $overallScores;
-
+    
 }
 
 ?>
