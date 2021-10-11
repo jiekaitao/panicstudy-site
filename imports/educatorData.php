@@ -272,11 +272,11 @@ function setNHSTutorConflicts($link, $cid, $uid, $conflicts) {
 
 // ------------------------------------------------------------------------------------------------------------------
 //
-//  Get all functions
+//  Get all functions 
 //
 // ------------------------------------------------------------------------------------------------------------------
 
-function getNHSTutorUserIDS($link, $cid) {
+function getNHSTutorUserIDSInClub($link, $cid) {
   $user_ids = [];
 
   $sql = "SELECT user_id FROM nhs-educator-values WHERE IsTutor = 1 AND club_id = ?";
@@ -296,6 +296,25 @@ function getNHSTutorUserIDS($link, $cid) {
   sleep(0.5);
   return $user_ids;
   mysqli_stmt_close($stmt);
+}
+
+// ------------------------------------------------------------------------------------------------------------------
+//
+//  Special NHS Functions(RegisterNHS) 
+//
+// ------------------------------------------------------------------------------------------------------------------
+
+function registerStudentEducatorNHS($link, $uid) {
+    $sql = "UPDATE users SET status = 'student.educator' WHERE user_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+
+    mysqli_stmt_bind_param($stmt, 'i', $param_user_id);
+    $param_user_id = $uid;
+ 
+    mysqli_stmt_execute($stmt);
+    sleep(0.5);
+    mysqli_stmt_close($stmt);
+
 }
 
 ?>
