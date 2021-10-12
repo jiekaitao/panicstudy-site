@@ -343,24 +343,16 @@ function registerStudentEducatorDetails($link, $isTutor, $user_id, $subjects, $s
 
 }
 
-function validateNHSCode($link, $uuid, $uid) {
-    $sql = "SELECT hasBeenUsed FROM nhs-educator-uuids WHERE user_id = ? AND hasBeenUsed = 0";
-    $stmt = mysqli_prepare($link, $sql);
+function generateUUID($data = null) {
+    $data = $data ?? random_bytes(16);
+    assert(strlen($data) == 16);
 
-    mysqli_stmt_bind_param($stmt, "si", $param_uuid, $param_user_id);
-    $param_uuid = $uuid;
-    $param_user_id = $uid;
+    $data[6] = chr(ord($data[6]) & 0x0f | 0x40);
 
-    if (mysqli_stmt_execute($stmt)) {
-        if (mysqli_stmt_num_rows($stmt) != 1) {
-            return false;
-        } else {
-            return true;
-        }
-    }
+    $data[8] = chr(ord($data[8]) & 0x3f | 0x80);
 
-    sleep(0.5);
-    mysqli_stmt_close($stmt);
-
+    return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
 }
+
+
 ?>

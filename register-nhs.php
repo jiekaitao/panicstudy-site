@@ -3,9 +3,9 @@ session_start();
 require_once($_SERVER["DOCUMENT_ROOT"]."/imports/config.php");
 require_once($_SERVER["DOCUMENT_ROOT"]."/imports/educatorData.php");
 
-
+print_r(generateUUID());
 if ($_SERVER["REQUEST_METHOD"] == "GET") {
-    if (isset($_GET['uuid']) && validateNHSCode($link, $_GET['uuid'], $_SESSION['id'])) {
+    if (isset($_GET['uuid']) && $_GET['uuid'] === "") {
         
     } else {
         die("Invalid Request. You probably shouldn't be here.");
