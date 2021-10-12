@@ -51,3 +51,6 @@ include_once($_SERVER["DOCUMENT_ROOT"]."/imports/head.php");
     </form>
 </section>
 
+<?php 
+include_once($_SERVER["DOCUMENT_ROOT"]."/imports/footer.php");
+?>
