@@ -3,9 +3,8 @@ session_start();
 require_once($_SERVER["DOCUMENT_ROOT"]."/imports/config.php");
 require_once($_SERVER["DOCUMENT_ROOT"]."/imports/educatorData.php");
 
-print_r(generateUUID());
 if ($_SERVER["REQUEST_METHOD"] == "GET") {
-    if (isset($_GET['uuid']) && $_GET['uuid'] === "") {
+    if (isset($_GET['uuid']) && $_GET['uuid'] === "b6207fa0-ab6a-4139-b567-cba5df89ec78") {
         
     } else {
         die("Invalid Request. You probably shouldn't be here.");
