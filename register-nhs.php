@@ -47,7 +47,7 @@ include_once($_SERVER["DOCUMENT_ROOT"]."/imports/head.php");
   </div>
 </section>
 <section class="white-bg">
-    <form method="post" action="./php/register.php">
+    <form method="post" action="./php/registerspecial.php">
 
     </form>
 </section>

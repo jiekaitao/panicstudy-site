@@ -344,7 +344,7 @@ function registerStudentEducatorDetails($link, $isTutor, $user_id, $subjects, $s
 }
 
 function validateNHSCode($link, $uuid, $uid) {
-    $sql = "SELECT hasBeenUsed FROM nhs-educator-uuids WHERE uuid = ? AND user_id = ? AND hasBeenUsed = 0";
+    $sql = "SELECT hasBeenUsed FROM nhs-educator-uuids WHERE user_id = ? AND hasBeenUsed = 0";
     $stmt = mysqli_prepare($link, $sql);
 
     mysqli_stmt_bind_param($stmt, "si", $param_uuid, $param_user_id);
