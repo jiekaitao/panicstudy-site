@@ -19,14 +19,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 //sendgrind (emails)
 require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
-
-
-//check if user is enrolled in at least one club
-
-
-
-
-
 //1.2a 
 //variable grab (member, club_id, assoc_time, role) where user_id is 
 //2.0a
@@ -50,7 +42,13 @@ $_SESSION['clubidChat'] = $clubid;
 
 
 //clubname
+//check if user is enrolled in at least one club
+require_once($_SERVER['DOCUMENT_ROOT'].'/imports/clubsData.php');
 
+if (checkEnrollment($link, $_SESSION['id'], $_SESSION['clubidChat']) === false) {
+	header($_SERVER["HTTP_HOST"]."/c/enroll.php");
+	exit();
+}
 
 
 
@@ -150,6 +148,7 @@ input { font:12px arial; }
 	<div id="menu">
 		<p class="welcome">Welcome, <b><?php echo $_SESSION['username']; ?></b></p>
 		<p class="logout"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/contact.php">Report User</a></p>
+		<p class="text-white"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/commands.php">Command List</a></p>
 		<div style="clear:both">
     </div>
 </div>	
