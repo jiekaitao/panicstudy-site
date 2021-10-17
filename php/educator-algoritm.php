@@ -14,10 +14,10 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
     foreach($tutorUIDs as $tutorUID) {
         $currentScore = 0;
-        if (getNHSSubjects($link, $tuteeCID, $tutorUID) == getNHSSubjects($link, $tuteeCID, $tuteeID)) {
+        if (strpos(getNHSSubjects($link, $tuteeCID, $tutorUID), getNHSSubjects($link, $tuteeCID, $tuteeID)) != false) {
             $currentScore += 1000;
         } 
-        if (getNHSStyles($link, $tuteeCID, $tutorUID) === getNHSStyles($link, $tuteeCID, $tuteeID)) {
+        if (strpos(getNHSStyles($link, $tuteeCID, $tutorUID), getNHSStyles($link, $tuteeCID, $tuteeID)) != false) {
             $currentScore += 7;
         }
         // 1 = Male || 2 = Female
