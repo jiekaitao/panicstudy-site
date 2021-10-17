@@ -266,7 +266,7 @@ $new_password_err = $confirm_password_err = "";
     </script>
     <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
-   
+
     <script>
     //send them back to the home page when they click on the icon
     function return_to_main(){
@@ -310,8 +310,8 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <?php if ($form == 'True') {?>
 <body>
-    <div class="wrapper"
-    <br>
+    <div class="wrapper">
+<br>
 <br>
     <button class="return_login" ID="close_main_but" onclick="return_to_login()">
       <!--<img src='https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png' class='top_left_hand_corner'></img>-->
