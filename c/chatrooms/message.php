@@ -1,6 +1,6 @@
 <?
 session_start();
-
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
@@ -46,7 +46,28 @@ if ($commandtest == "/") {
     
     
     
-    
+    function sendReportEmail($chat_logs) {
+        require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
+        $email = new \SendGrid\Mail\Mail();
+        $email->setFrom('no-reply@panicstudy.com', 'Panic Study');
+        $email->setSubject('New Panic Study Report from: ' . $_SESSION['username']);
+
+        $email->addTo('jietao@rivieraschools.com', ""); 
+        $email->addContent(
+            "text/html", "
+
+                <h1>There is a new chat report incoming</h1>
+                <h2>Logs: " . $chat_logs . "</h2>
+            "
+            );
+
+        $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+        try {
+            $response = $sendgrid->send($email);
+        } catch (Exception $e) {
+            echo 'Caught exception: ',  $e->getMessage(), "\n";
+        }
+    }
     //report
     $pizza  = $text;
     $pieces = explode(" ", $pizza);
@@ -61,6 +82,10 @@ if ($commandtest == "/") {
         } elseif($_SESSION['reportInterval'] <= 15) {
             
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
+        $report_contents = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html');
+        
+        sendReportEmail($report_contents);
+        
         fwrite($fp, "<div class='msgln'><br><i>" . htmlspecialchars($_SESSION['chatName']) . ", </i> You have already used the report function in the last 15 seconds.<br> <br></div>");
         fclose($fp);
 
@@ -69,11 +94,16 @@ if ($commandtest == "/") {
         $reportuser = $pieces[1];
         
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
+        $report_contents = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html');
+
+        sendReportEmail($report_contents);
+  
+        
         fwrite($fp, "<div class='msgln'><br><i>" . htmlspecialchars($_SESSION['chatName']) . ", </i> you have successfully submitted a report to the respective administrators. (Reported user ID " . htmlspecialchars($reportuser) . ")<br> <br></div>");
         fclose($fp);
         
         $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/reports.txt', 'a');
-        fwrite($fp, "" . htmlspecialchars($_SESSION['username']) . ", USER ID " . htmlspecialchars($_SESSION['ID']) . " (Reported user ID " . htmlspecialchars($reportuser) . ")  /  /  /  /  /");
+        fwrite($fp, "" . htmlspecialchars($_SESSION['username']) . ", USER ID " . htmlspecialchars($_SESSION['id']) . " (Reported user ID " . htmlspecialchars($reportuser) . ")  /  /  /  /  /");
         fclose($fp);
 
         }
