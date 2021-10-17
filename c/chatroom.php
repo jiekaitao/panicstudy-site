@@ -19,14 +19,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 //sendgrind (emails)
 require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
-
-
-//check if user is enrolled in at least one club
-
-
-
-
-
 //1.2a 
 //variable grab (member, club_id, assoc_time, role) where user_id is 
 //2.0a
@@ -50,7 +42,13 @@ $_SESSION['clubidChat'] = $clubid;
 
 
 //clubname
+//check if user is enrolled in at least one club
+require_once($_SERVER['DOCUMENT_ROOT'].'/imports/clubsData.php');
 
+if (checkEnrollment($link, $_SESSION['id'], $_SESSION['clubidChat']) === false) {
+	header($_SERVER["HTTP_HOST"]."/c/enroll.php");
+	exit();
+}
 
 
 
