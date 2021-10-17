@@ -15,6 +15,7 @@ function checkCode() {
   if($signup_code == "OIHFOIWUH") {
       return "unverified.student.educator";
   } else {
+      return null;
   }
 }
 
