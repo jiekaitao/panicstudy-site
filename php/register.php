@@ -219,7 +219,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
         // Prepare an insert statement
         // $sql = "INSERT INTO users (username, password, email, firstname, lastname, gradyear) VALUES (?, ?, ?, ?, ?, ?)";
-        $sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
 
 
@@ -235,9 +235,14 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
             //if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
             // mysqli_stmt_bind_param($stmt, "ssssss", $param_username, $param_password, $param_firstname, $param_lastname, $param_email);
-            mysqli_stmt_bind_param($stmt, "ssssssss", $param_username, $param_password, $param_name, $param_email, $param_domain, $param_created_at, $param_verhash, $param_passresethash);
+            mysqli_stmt_bind_param($stmt, "sssssssss", $param_username, $param_password, $param_name, $param_email, $param_domain, $param_created_at, $param_verhash, $param_passresethash, $param_status);
             
             // Set parameters
+            if (isset($_SESSION['codeSignup'])) {
+                $param_status = $_SESSION['codeSignup'];
+            } else {
+                $param_status = "unverified";
+            }
             $param_verhash       = $verhash;
             $param_username      = $username;
             $param_password      = password_hash($password, PASSWORD_DEFAULT); // Creates a password hash

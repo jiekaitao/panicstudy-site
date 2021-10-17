@@ -11,6 +11,7 @@ if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
 }
 
 
+
 function unsetNulledVars($errVar) {
 //Special function to revert setnull found on index/login.php for the purposes
 //of the check empty.

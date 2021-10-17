@@ -9,6 +9,20 @@ if($_SESSION["loggedin"] == true){
   exit;
 }
 
+function checkCode() {
+  $signup_code = $_GET['code'];
+
+  if($signup_code == "OIHFOIWUH") {
+      return "unverified.student.educator";
+  } else {
+      return null;
+  }
+}
+
+if(isset($_GET['code'])) {
+  $_SESSION['codeSignup'] = checkCode();
+}
+
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
 //Most of these are toasts
