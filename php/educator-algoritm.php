@@ -33,6 +33,7 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
                     }
             }
         }
+
         // 1 = Male || 2 = Female
         if (getNHSGender($link, $tuteeCID, $tutorUID) == getNHSGender($link, $tuteeCID, $tuteeID)) {
             $currentScore += 13;
