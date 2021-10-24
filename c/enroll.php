@@ -45,6 +45,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $sql = "INSERT INTO in_clubs (user_id, assoc_time, club_id, role) VALUES (?, ?, ?, ?)";
         $stmt = mysqli_prepare($link, $sql);
 
+        if ($club_id == null) {
+          header($_SERVER['HTTP_HOST']."/clubs");
+          exit();
+        }
+        
         if ($stmt == true) {
             //if($stmt = mysqli_prepare($link, $sql)){
             // Bind variables to the prepared statement as parameters
