@@ -30,7 +30,7 @@ function checkEnrollment($link, $user_id, $club_id) {
 }
 
 function getRole($link, $user_id, $club_id) {
-    //if it's not clear, it gets a user's role in a club
+    //Gets a user's role in a club (Does not have to necessarily be the user's club)
     $sql = "SELECT role FROM in_clubs WHERE user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_user_id, $param_club_id);
