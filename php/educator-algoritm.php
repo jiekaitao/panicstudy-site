@@ -18,6 +18,7 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
             $currentScore += 7;
         }*/
 
+        
         $tuteeStyles = getNHSStyles($link, $tuteeCID, $tutorUID);
         $tutorStyles = getNHSStyles($link, $tuteeCID, $tuteeID);
         $tuteeStylesLength = strlen($tuteeStyles);
@@ -33,6 +34,27 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
                     }
             }
         }
+
+        //ALTERNATIVE METHOD TO COMPARE LEARNING STYLES
+        if(strpos($tuteeStyles, "1") != false){
+            if(strpos($tutorStyles, "1") != false) {
+                $currentScore += 7;
+            }
+        } 
+
+        if(strpos($tuteeStyles, "2") != false){
+            if(strpos($tutorStyles, "2") != false) {
+                $currentScore += 7;
+            }
+        } 
+
+        if(strpos($tuteeStyles, "3") != false){
+            if(strpos($tutorStyles, "3") != false) {
+                $currentScore += 7;
+            }
+        } 
+
+        
 
         // 1 = Male || 2 = Female
         if (getNHSGender($link, $tuteeCID, $tutorUID) == getNHSGender($link, $tuteeCID, $tuteeID)) {
