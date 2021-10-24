@@ -4,7 +4,21 @@ session_start();
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
   header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
-  exit;
+  exit();
+}
+
+function getClubIDTwo($link, $domain) {
+  #Statement 1 gets the club id
+  $sql = "SELECT club_id FROM clubs WHERE domain = ?";
+  $stmt = mysqli_prepare($link, $sql);
+  mysqli_stmt_bind_param($stmt, "s", $param_domain);
+  $param_domain = $domain;
+  mysqli_stmt_execute($stmt);
+  mysqli_stmt_store_result($stmt);
+  mysqli_stmt_bind_result($stmt, $club_id);
+  mysqli_stmt_fetch($stmt);
+  mysqli_stmt_close($stmt);
+  return $club_id;
 }
 
 //database config/password info
@@ -16,8 +30,15 @@ if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain'])
   //User is already enrolled in primary club!
   $_SESSION['primaryClubAlreadyEnrolled'] = "true";
   header('location: https://'.$_SERVER["HTTP_HOST"].'/');
-  exit;
+  exit();
 }
+
+if (getClubIDTwo($link, $_SESSION['domain']) == null) {
+  header("location: https://" . $_SERVER['HTTP_HOST']."/clubs");
+  exit();  
+}
+
+
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //sendgrind (emails)
@@ -28,17 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $timestamp = $timee->format('U');
 
 
-        #Statement 1 gets the club id
-        $sql = "SELECT club_id FROM clubs WHERE domain = ?";
-        $stmt = mysqli_prepare($link, $sql);
-        mysqli_stmt_bind_param($stmt, "s", $param_domain);
-        $param_domain = $_SESSION['domain'];
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_store_result($stmt);
-        mysqli_stmt_bind_result($stmt, $club_id);
-        mysqli_stmt_fetch($stmt);
-        mysqli_stmt_close($stmt);
-
+        $club_id = getClubIDTwo($link, $_SESSION['domain']);
 
 
         // Statement 2 will be the insertion
