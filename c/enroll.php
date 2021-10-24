@@ -7,6 +7,20 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
   exit();
 }
 
+function getClubID($link, $domain) {
+  #Statement 1 gets the club id
+  $sql = "SELECT club_id FROM clubs WHERE domain = ?";
+  $stmt = mysqli_prepare($link, $sql);
+  mysqli_stmt_bind_param($stmt, "s", $param_domain);
+  $param_domain = $domain;
+  mysqli_stmt_execute($stmt);
+  mysqli_stmt_store_result($stmt);
+  mysqli_stmt_bind_result($stmt, $club_id);
+  mysqli_stmt_fetch($stmt);
+  mysqli_stmt_close($stmt);
+  return $club_id;
+}
+
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
@@ -19,6 +33,13 @@ if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain'])
   exit();
 }
 
+if (getClubID($link, $_SESSION['domain']) == null) {
+  header($_SERVER['HTTP_HOST']."/clubs");
+  exit();  
+}
+
+
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //sendgrind (emails)
     require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
@@ -28,21 +49,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $timestamp = $timee->format('U');
 
 
-        #Statement 1 gets the club id
-        $sql = "SELECT club_id FROM clubs WHERE domain = ?";
-        $stmt = mysqli_prepare($link, $sql);
-        mysqli_stmt_bind_param($stmt, "s", $param_domain);
-        $param_domain = $_SESSION['domain'];
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_store_result($stmt);
-        mysqli_stmt_bind_result($stmt, $club_id);
-        mysqli_stmt_fetch($stmt);
-        mysqli_stmt_close($stmt);
+        $club_id = getClubID($link, $_SESSION['domain']);
 
-        if ($club_id == null) {
-          header($_SERVER['HTTP_HOST']."/clubs");
-          exit();
-        }
 
         // Statement 2 will be the insertion
         $sql = "INSERT INTO in_clubs (user_id, assoc_time, club_id, role) VALUES (?, ?, ?, ?)";
