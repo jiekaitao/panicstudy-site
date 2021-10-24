@@ -202,7 +202,7 @@ $new_password_err = $confirm_password_err = "";
 
 ?>
 
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
   <?php //$_SESSION["specusername"] = $_SESSION["username"];?>
   <head>

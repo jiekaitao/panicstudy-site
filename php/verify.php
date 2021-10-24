@@ -49,28 +49,37 @@ if (isset($_GET['verhash'])) {
                     $status   = $status_temp;
                     $userid = $id;
                     
+                    // Close statement
+                    mysqli_stmt_close($stmt);
+
+                    $sql = "UPDATE users SET status = ? WHERE verhash = ?";
+                    
+                    $stmt = mysqli_prepare($link, $sql);
+                    // Bind variables to the prepared statement as parameters
+                    mysqli_stmt_bind_param($stmt, "ss", $param_newstatus, $param_verhash);
                     
                     if ($status == 'unverified') {
-                        
-                        // Close statement
-                        mysqli_stmt_close($stmt);
-                        
-                        $sql = "UPDATE users SET status = 'member' WHERE verhash = ?";
-                        
-                        $stmt = mysqli_prepare($link, $sql);
-                        // Bind variables to the prepared statement as parameters
-                        mysqli_stmt_bind_param($stmt, "s", $param_verhash);
 
-                        // Attempt to execute the prepared statement
+                        $param_newstatus = 'member';
                         mysqli_stmt_execute($stmt);
-
                         $_SESSION['verified'] = "justdid";
                         header('location: https://'.$_SERVER["HTTP_HOST"].'');
                         exit();
+
+                    } elseif ($status == 'unverified.student.educator') {
+
+                        $param_newstatus = 'member.student.educator';
+                        mysqli_stmt_execute($stmt);
+                        $_SESSION['verified'] = "justdid";
+                        header('location: https://'.$_SERVER["HTTP_HOST"].'');
+                        exit();
+
                     } else {
+
                         $_SESSION['verified'] = "alreadydid";
                         header('location: https://'.$_SERVER["HTTP_HOST"].'');
                         exit();
+
                     }
                 
                 }
