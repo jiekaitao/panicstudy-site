@@ -23,8 +23,10 @@ function checkEnrollment($link, $user_id, $club_id) {
     mysqli_stmt_fetch($stmt);
     if(mysqli_stmt_num_rows($stmt) == 1){       
         return true;
-    } else {
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
+    } else {
+        return true;
     }
     mysqli_stmt_close($stmt);
 }
