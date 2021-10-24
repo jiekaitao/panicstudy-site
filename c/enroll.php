@@ -34,7 +34,7 @@ if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain'])
 }
 
 if (getClubIDTwo($link, $_SESSION['domain']) == null) {
-  header("location: " . $_SERVER['HTTP_HOST']."/clubs");
+  header("location: https://" . $_SERVER['HTTP_HOST']."/clubs");
   exit();  
 }
 
