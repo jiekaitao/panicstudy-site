@@ -3,12 +3,17 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/educatorData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 
+<<<<<<< Updated upstream
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
     session_start();
 
     $tuteeID = $_POST['id']; 
     $tuteeCID = $_POST['cid'];   
     
+=======
+function matchEDU($link, $tuteeID, $tuteeCID) {
+    //Gets all the NHS tutors in a club
+>>>>>>> Stashed changes
     $tutorUIDs = getNHSTutorUserIDSInClub($link, $tuteeCID);
     $overallScores = [];
 
