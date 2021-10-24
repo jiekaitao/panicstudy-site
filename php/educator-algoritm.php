@@ -13,11 +13,28 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
         if (getNHSSubjects($link, $tuteeCID, $tutorUID) == getNHSSubjects($link, $tuteeCID, $tuteeID)) {
             $currentScore += 1000;
         } 
-        if (getNHSStyles($link, $tuteeCID, $tutorUID) === getNHSStyles($link, $tuteeCID, $tuteeID)) {
+        
+        /*if (getNHSStyles($link, $tuteeCID, $tutorUID) == getNHSStyles($link, $tuteeCID, $tuteeID)) {
             $currentScore += 7;
+        }*/
+
+        $tuteeStyles = getNHSStyles($link, $tuteeCID, $tutorUID);
+        $tutorStyles = getNHSStyles($link, $tuteeCID, $tuteeID);
+        $tuteeStylesLength = strlen($tuteeStyles);
+        $tutorStylesLength = strlen($tuteeStyles);
+        $tuteeStyleIteration = array();
+        $tutorStyleIteration = array();
+        for ($i=0; $i<$tuteeStylesLength; $i++) {
+        $tuteeStyleIteration[$i] = $tuteeStyles[$i];
+            for ($ii=0; $ii<$tutorStylesLength; $ii++) {
+                $tutorStyleIteration[$ii] = $tutorStyles[$i];
+                    if($tuteeStyleIteration[$i]==$tutorStyleIteration[$ii]) {
+                        $currentScore += 7;
+                    }
+            }
         }
         // 1 = Male || 2 = Female
-        if (getNHSGender($link, $tuteeCID, $tutorUID) === getNHSGender($link, $tuteeCID, $tuteeID)) {
+        if (getNHSGender($link, $tuteeCID, $tutorUID) == getNHSGender($link, $tuteeCID, $tuteeID)) {
             $currentScore += 13;
         } 
         if (getNHSTutorTutees($link, $tuteeCID, $tutorUID) > 0) {

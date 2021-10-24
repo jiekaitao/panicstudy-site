@@ -23,11 +23,22 @@ $tuteeID = $_SESSION['id'];
 $tuteeCID = getClubID($link, $_SESSION['domain']);
 
 //The standard register page for Panicstudy does not gather the grade level, gender, or learning styles.
+//If this page was loaded from the form, then update the values.
 if(($_SERVER['REQUEST_METHOD'] == "POST") && ($_SESSION['firstTimeUpdatedProfile'] == false)) {
 
     $gradeLevel = $_POST['grade'];
     $gender = $_POST['gender'];
-    $learningStyle
+    $learningStyle = "";
+    if($_POST['learningstyle1'] == "true") {
+        $learningStyle = $learningStyle."1";
+    }
+    if($_POST['learningstyle2'] == "true") {
+        $learningStyle = $learningStyle."2";
+    }
+    if($_POST['learningstyle3'] == "true") {
+        $learningStyle = $learningStyle."3";
+    }
+
 
 }
 
