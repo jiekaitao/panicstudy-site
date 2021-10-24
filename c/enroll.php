@@ -7,7 +7,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
   exit();
 }
 
-function getClubID($link, $domain) {
+function getClubIDTwo($link, $domain) {
   #Statement 1 gets the club id
   $sql = "SELECT club_id FROM clubs WHERE domain = ?";
   $stmt = mysqli_prepare($link, $sql);
@@ -33,7 +33,7 @@ if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain'])
   exit();
 }
 
-if (getClubID($link, $_SESSION['domain']) == null) {
+if (getClubIDTwo($link, $_SESSION['domain']) == null) {
   header($_SERVER['HTTP_HOST']."/clubs");
   exit();  
 }
@@ -49,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $timestamp = $timee->format('U');
 
 
-        $club_id = getClubID($link, $_SESSION['domain']);
+        $club_id = getClubIDTwo($link, $_SESSION['domain']);
 
 
         // Statement 2 will be the insertion
