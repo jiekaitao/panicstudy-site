@@ -78,7 +78,6 @@ function getUserID($link, $username) {
 //   mysqli_stmt_close($stmt);
 // }
 
-$user_id = getUserID($link, $_SESSION['username']);
 $club_id = getClubID($link, $_SESSION['domain']);
 
 function checkEnrollmentCS($link, $user_id, $club_id) {
@@ -98,7 +97,7 @@ function checkEnrollmentCS($link, $user_id, $club_id) {
   mysqli_stmt_close($stmt);
 }
 
-if (checkEnrollmentCS($link, $user_id, $club_id) === false) {
+if (checkEnrollmentCS($link, $_SESSION['id'], $club_id) === false) {
   header("Location: https://" . $_SERVER['HTTP_HOST']."/c/enroll.php");
   exit();
 }
