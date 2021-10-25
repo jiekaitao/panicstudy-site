@@ -15,7 +15,7 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
         } 
         if (strpos(getNHSStyles($link, $tuteeCID, $tutorUID), getNHSStyles($link, $tuteeCID, $tuteeID)) != false) {
             $currentScore += 7;
-        }*/
+        }
 
         
         $tuteeStyles = getNHSStyles($link, $tuteeCID, $tutorUID);
@@ -69,6 +69,7 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
         print_r($tutorUID);
         print_r($currentScore);
     }
+    //If tutor score is greater than last tutor score, then use this tutor score and replace $tutorscore
 
     sleep(1);
     $_SESSION['TUTOR_MATCHING'] = $overallScores;
