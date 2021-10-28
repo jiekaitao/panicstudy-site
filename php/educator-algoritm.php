@@ -15,8 +15,9 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
         } 
         if (strpos(getNHSStyles($link, $tuteeCID, $tutorUID), getNHSStyles($link, $tuteeCID, $tuteeID)) != false) {
             $currentScore += 7;
-        }*/
+        }
 
+        
         $tuteeStyles = getNHSStyles($link, $tuteeCID, $tutorUID);
         $tutorStyles = getNHSStyles($link, $tuteeCID, $tuteeID);
         $tuteeStylesLength = strlen($tuteeStyles);
@@ -32,6 +33,28 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
                     }
             }
         }
+
+        //ALTERNATIVE METHOD TO COMPARE LEARNING STYLES
+        if(strpos($tuteeStyles, "1") != false){
+            if(strpos($tutorStyles, "1") != false) {
+                $currentScore += 7;
+            }
+        } 
+
+        if(strpos($tuteeStyles, "2") != false){
+            if(strpos($tutorStyles, "2") != false) {
+                $currentScore += 7;
+            }
+        } 
+
+        if(strpos($tuteeStyles, "3") != false){
+            if(strpos($tutorStyles, "3") != false) {
+                $currentScore += 7;
+            }
+        } 
+
+        
+
         // 1 = Male || 2 = Female
         if (getNHSGender($link, $tuteeCID, $tutorUID) == getNHSGender($link, $tuteeCID, $tuteeID)) {
             $currentScore += 13;
@@ -46,6 +69,7 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
         print_r($tutorUID);
         print_r($currentScore);
     }
+    //If tutor score is greater than last tutor score, then use this tutor score and replace $tutorscore
 
     sleep(1);
     $_SESSION['TUTOR_MATCHING'] = $overallScores;
