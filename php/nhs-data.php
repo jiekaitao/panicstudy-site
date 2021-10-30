@@ -6,12 +6,11 @@ if ($_SERVER['REQUEST_METHOD'] != "POST" && (!isset($_SESSION["loggedin"]) || $_
     exit();
 }
 
-//This form interprets the data from nhs-form
+//This script interprets the data from nhs-form
 session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/educatorData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteeData.php");
-
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/php/educator-algorithm.php");
 
