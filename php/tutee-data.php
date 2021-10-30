@@ -14,8 +14,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteeData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/php/educator-algorithm.php");
 
-
-
 //Tutee ID
 $tuteeID = $_SESSION['id']; 
 //Tutee Club ID (Get through query)
@@ -37,6 +35,7 @@ if(($_SERVER['REQUEST_METHOD'] == "POST") && ($_SESSION['firstTimeUpdatedProfile
     if($_POST['learningstyle3'] == "true") {
         $learningStyle = $learningStyle."3";
     }
+    
 
 
 }

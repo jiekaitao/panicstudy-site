@@ -79,25 +79,35 @@
                 </div>
 
                 <div class="row form-group">
+                  <?php
+                  function yearsd($year, $sd) {
+                    $adjusted_year = $year + $sd;
+                    echo $adjusted_year;
+                  }
+                  function gradesd($sd) {
+                    $adjusted_grade = 6 + $sd;
+                    echo $adjusted_grade."th";
+                  }
+                  $year = date("Y"); 
+
+                  ?> 
                 
                     <div class="col-md-12">
-                        <label class="text-black" for="subject">Grade</label> <br>
-                        <input type="radio" id="grade1" name="grade" value="6th">
-                        <label for="grade1"> 6th Grade</label><br>
-                        <input type="radio" id="grade2" name="grade" value="7th">
-                        <label for="grade2"> 7th Grade</label><br>
-                        <input type="radio" id="grade3" name="grade" value="8th">
-                        <label for="grade3"> 8th Grade</label><br>
-                        <input type="radio" id="grade4" name="grade" value="10th">
-                        <label for="grade4"> 9th Grade</label><br>
-                        <input type="radio" id="grade5" name="grade" value="10th">
-                        <label for="grade5"> 10th Grade</label><br>
-                        <input type="radio" id="grade6" name="grade" value="11th">
-                        <label for="grade6"> 11th Grade</label><br>
-                        <input type="radio" id="grade7" name="grade" value="12th">
-                        <label for="grade7"> 12th Grade</label><br>
-                        <input type="radio" id="grade8" name="grade" value="superomegaawesomegrade">
-                        <label for="grade8"> Ultra Cookie Grade</label>
+                        <label class="text-black" for="subject">Graduation Year</label> <br>
+                        <input type="radio" id="grade0" name="grade" value="<?php yearsd($year, 0); ?>">
+                        <label for="grade1"> <?php yearsd($year, 0); ?> (<?php gradesd(0); ?> grade)</label><br>
+                        <input type="radio" id="grade1" name="grade" value="<?php yearsd($year, 1); ?>">
+                        <label for="grade2"> <?php yearsd($year, 1); ?> (<?php gradesd(1); ?> grade)</label><br>
+                        <input type="radio" id="grade2" name="grade" value="<?php yearsd($year, 2); ?>">
+                        <label for="grade3"> <?php yearsd($year, 2); ?> (<?php gradesd(2); ?> grade)</label><br>
+                        <input type="radio" id="grade3" name="grade" value="<?php yearsd($year, 3); ?>">
+                        <label for="grade4"> <?php yearsd($year, 3); ?> (<?php gradesd(3); ?> grade)</label><br>
+                        <input type="radio" id="grade4" name="grade" value="<?php yearsd($year, 4); ?>">
+                        <label for="grade5"> <?php yearsd($year, 4); ?> (<?php gradesd(4); ?> grade)</label><br>
+                        <input type="radio" id="grade5" name="grade" value="<?php yearsd($year, 5); ?>">
+                        <label for="grade6"> <?php yearsd($year, 5); ?> (<?php gradesd(5); ?> grade)</label><br>
+                        <input type="radio" id="grade6" name="grade" value="<?php yearsd($year, 6); ?>">
+                        <label for="grade7"> <?php yearsd($year, 6); ?> (<?php gradesd(6); ?> grade)</label><br>
                     </div>
 
                 </div>
