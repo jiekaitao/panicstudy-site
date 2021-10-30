@@ -97,17 +97,17 @@
                         <input type="radio" id="grade0" name="grade" value="<?php yearsd($year, 0); ?>">
                         <label for="grade1"> <?php yearsd($year, 0); ?> (<?php gradesd(0); ?> grade)</label><br>
                         <input type="radio" id="grade1" name="grade" value="<?php yearsd($year, 1); ?>">
-                        <label for="grade2"> <?php yearsd($year, 1); ?> (<?php gradesd(1); ?> grade)</label><br>
+                        <label for="grade2"> <?php yearsd($year, 1); ?> (<?php gradesd(-1); ?> grade)</label><br>
                         <input type="radio" id="grade2" name="grade" value="<?php yearsd($year, 2); ?>">
-                        <label for="grade3"> <?php yearsd($year, 2); ?> (<?php gradesd(2); ?> grade)</label><br>
+                        <label for="grade3"> <?php yearsd($year, 2); ?> (<?php gradesd(-2); ?> grade)</label><br>
                         <input type="radio" id="grade3" name="grade" value="<?php yearsd($year, 3); ?>">
-                        <label for="grade4"> <?php yearsd($year, 3); ?> (<?php gradesd(3); ?> grade)</label><br>
+                        <label for="grade4"> <?php yearsd($year, 3); ?> (<?php gradesd(-3); ?> grade)</label><br>
                         <input type="radio" id="grade4" name="grade" value="<?php yearsd($year, 4); ?>">
-                        <label for="grade5"> <?php yearsd($year, 4); ?> (<?php gradesd(4); ?> grade)</label><br>
+                        <label for="grade5"> <?php yearsd($year, 4); ?> (<?php gradesd(-4); ?> grade)</label><br>
                         <input type="radio" id="grade5" name="grade" value="<?php yearsd($year, 5); ?>">
-                        <label for="grade6"> <?php yearsd($year, 5); ?> (<?php gradesd(5); ?> grade)</label><br>
+                        <label for="grade6"> <?php yearsd($year, 5); ?> (<?php gradesd(-5); ?> grade)</label><br>
                         <input type="radio" id="grade6" name="grade" value="<?php yearsd($year, 6); ?>">
-                        <label for="grade7"> <?php yearsd($year, 6); ?> (<?php gradesd(6); ?> grade)</label><br>
+                        <label for="grade7"> <?php yearsd($year, 6); ?> (<?php gradesd(-6); ?> grade)</label><br>
                     </div>
 
                 </div>
