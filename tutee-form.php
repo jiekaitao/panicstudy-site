@@ -85,7 +85,7 @@
                     echo $adjusted_year;
                   }
                   function gradesd($sd) {
-                    $adjusted_grade = 6 + $sd;
+                    $adjusted_grade = 12 + $sd;
                     echo $adjusted_grade."th";
                   }
                   $year = date("Y"); 
