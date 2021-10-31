@@ -4,7 +4,7 @@ session_start();
 
 if ($_SESSION['verified_hashtime']!=true) {
 
-  include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php")
+  include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
   // Include config file
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -209,16 +209,10 @@ $new_password_err = $confirm_password_err = "";
     <meta charset="utf-8">
     <meta name="propeller" content="0e936dc8a1f7f38682a37085c1dd8dcc">
     <script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js">
-    <script type="text/javascript">
-    window._mNHandle = window._mNHandle || {};
-    window._mNHandle.queue = window._mNHandle.queue || [];
-    medianet_versionId = "3121199";
 </script>
 <script src="https://contextual.media.net/dmedianet.js?cid=8CU1DO5JS" async="async"></script>
     </script>
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Bell Ninja - A WRPC Creation
-    </title>
     <meta name="description" content="A simple answer to a constant question. When is the class bell going to ring?">
     <!--This may be the devices problem!>
 <meta name="viewport" content="width=device-width, initial-scale=1"-->
