@@ -6,13 +6,19 @@ if ($_SERVER['REQUEST_METHOD'] != "POST" && (!isset($_SESSION["loggedin"]) || $_
     exit();
 }
 
+//ABOUT THIS SCRIPT
+//
+//The variables posted include gradeLevel, gender, tuteeStyles, classes, 
+//The variables grabbed from session include $tuteeID, tuteeCID
+
+
+
 //This script interprets the data from nhs-form
 session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/educatorData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteeData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/php/educator-algorithm.php");
 
 //Tutee ID
 $tuteeID = $_SESSION['id']; 
@@ -28,18 +34,16 @@ if(($_SERVER['REQUEST_METHOD'] == "POST") && ($_SESSION['firstTimeUpdatedProfile
     $gender = $_POST['gender'];
 
     //
-    $learningStyle = "";
+    $tuteeStyles = "";
     if($_POST['learningstyle1'] == "true") {
-        $learningStyle = $learningStyle."1";
+        $tuteeStyles = $tuteeStyles."1";
     }
     if($_POST['learningstyle2'] == "true") {
-        $learningStyle = $learningStyle."2";
+        $tuteeStyles = $tuteeStyles."2";
     }
     if($_POST['learningstyle3'] == "true") {
-        $learningStyle = $learningStyle."3";
+        $tuteeStyles = $tuteeStyles."3";
     }
-    
-    $tuteeStyles = $learningStyle;
 
     //
     $classes = "";
@@ -52,12 +56,22 @@ if(($_SERVER['REQUEST_METHOD'] == "POST") && ($_SESSION['firstTimeUpdatedProfile
     if($_POST['subject3'] == "true") {
         $classes = $classes."3";
     }
-    
-    $
+
+    //
+    $optionaladdclass = $_POST['addclass'];
+
+
+    //Error messages and situations
+    //Add failsafes if user edits front-end to post stupid stuff.
+    if ($classes == "") {
+        die('User selected one class, make this look nice');
+    }
+
 
 
 }
 
+require_once($_SERVER['DOCUMENT_ROOT']."/php/educator-algorithm.php");
 
 
 ?>

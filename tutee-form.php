@@ -25,15 +25,15 @@
       <div class="container">
         <div class="row">
           <div class="col-lg-6 mb-5 mb-lg-0">
-            <form action="#" class="">
+            <form action="./php/tutee-data.php" class="">
               <hr>
                 <div class="row form-group">
                 <div class="col-md-6 mb-3 mb-md-0">
-                    <label class="text-black" for="fname">First Name</label>
+                    <label class="text-black" for="fname">Legal First Name</label>
                     <input type="text" id="fname" class="form-control" required>
                 </div>
                 <div class="col-md-6">
-                    <label class="text-black" for="lname">Last Name</label>
+                    <label class="text-black" for="lname">Legal Last Name</label>
                     <input type="text" id="lname" class="form-control" required>
                 </div>
                 </div>
@@ -131,8 +131,8 @@
 
                 <div class="row form-group">
                 <div class="col-md-12">
-                    <label class="text-black" for="message">Any class/subject not listed above?</label> 
-                    <textarea name="message" id="message" cols="30" rows="7" class="form-control" placeholder="Eg. Anatomy"></textarea>
+                    <label class="text-black" for="addclass">Any class/subject not listed above?</label> 
+                    <textarea name="addclass" id="addclass" cols="30" rows="7" class="form-control" placeholder="Eg. Anatomy"></textarea>
                 </div>
                 </div>
 
