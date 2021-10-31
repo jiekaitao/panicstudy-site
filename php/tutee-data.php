@@ -1,5 +1,8 @@
 <?php
 
+header("Location: https://ps-crashtest.herokuapp.com/nhs-matched.php");
+exit();
+
 //User must post and be loggedin
 if ($_SERVER['REQUEST_METHOD'] != "POST" && (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true)) {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
@@ -12,10 +15,6 @@ if ($_SERVER['REQUEST_METHOD'] != "POST" && (!isset($_SESSION["loggedin"]) || $_
 //The variables grabbed from session include $tuteeID, tuteeCID
 //
 //Another script for updating these variables will need to be created.
-
-header("Location: https://ps-crashtest.herokuapp.com/nhs-matched.php");
-exit();
-
 
 
 //This script interprets the data from nhs-form
