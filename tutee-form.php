@@ -42,11 +42,11 @@
                 
                 <div class="col-md-12">
                     <label class="text-black" for="email">Learning Styles</label> <br>
-                    <input type="checkbox" id="style" name="style" value="A">
+                    <input type="checkbox" name="style" value="A">
                     <label for="style1"> Learning Style 1</label><br>
-                    <input type="checkbox" id="style2" name="style2" value="B">
+                    <input type="checkbox" name="style2" value="B">
                     <label for="style2"> Learning Style 2</label><br>
-                    <input type="checkbox" id="style3" name="style3" value="C">
+                    <input type="checkbox" name="style3" value="C">
                     <label for="style3"> Learning Style 3 etc</label>
                 </div>
                 </div>
@@ -55,11 +55,11 @@
                 
                 <div class="col-md-12">
                     <label class="text-black" for="subject">Gender</label> <br>
-                    <input type="radio" id="gender1" name="gender" value="M">
+                    <input type="radio" name="gender" value="M">
                     <label for="gender1"> Male</label><br>
-                    <input type="radio" id="gender2" name="gender" value="F">
+                    <input type="radio" name="gender" value="F">
                     <label for="gender2"> Female</label><br>
-                    <input type="radio" id="gender3" name="gender" value="O">
+                    <input type="radio" name="gender" value="O">
                     <label for="gender3"> Other</label>
                 </div>
                 </div>
@@ -67,13 +67,13 @@
                 <div class="row form-group">
                 
                     <div class="col-md-12">
-                        <label class="text-black" for="subject">Classes You Can Tutor</label> <br>
-                        <input type="checkbox" id="subject1" name="subject1" value="A">
+                        <label class="text-black" for="subject">Select The Classes You Need Help In</label> <br>
+                        <input type="checkbox" name="subject1" value="true">
                         <label for="subject1"> Subject A</label><br>
-                        <input type="checkbox" id="subject2" name="subject2" value="B">
+                        <input type="checkbox" name="subject2" value="true">
                         <label for="subject2"> Subject B</label><br>
-                        <input type="checkbox" id="subject3" name="subject3" value="C">
-                        <label for="subject3"> Subject C etc</label>
+                        <input type="checkbox" name="subject3" value="true">
+                        <label for="subject3"> Subject C</label>
                     </div>
 
                 </div>

@@ -23,8 +23,11 @@ $tuteeCID = getClubID($link, $_SESSION['domain']);
 //If this page was loaded from the form, then update the values.
 if(($_SERVER['REQUEST_METHOD'] == "POST") && ($_SESSION['firstTimeUpdatedProfile'] == false)) {
 
+    //
     $gradeLevel = $_POST['grade'];
     $gender = $_POST['gender'];
+
+    //
     $learningStyle = "";
     if($_POST['learningstyle1'] == "true") {
         $learningStyle = $learningStyle."1";
@@ -36,6 +39,19 @@ if(($_SERVER['REQUEST_METHOD'] == "POST") && ($_SESSION['firstTimeUpdatedProfile
         $learningStyle = $learningStyle."3";
     }
     
+    $tuteeStyles = $learningStyle;
+
+    //
+    $classes = "";
+    if($_POST['learningstyle1'] == "true") {
+        $classes = $classes."1";
+    }
+    if($_POST['learningstyle2'] == "true") {
+        $classes = $classes."2";
+    }
+    if($_POST['learningstyle3'] == "true") {
+        $classes = $classes."3";
+    }
 
 
 }
