@@ -8,6 +8,15 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <!doctype html>
 <html lang="en">
 
+<!--
+
+Significant Contributors
+
+Front-End
+
+Back-End
+-->
+
     <!-- HOME -->
     <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
       <div class="container">
