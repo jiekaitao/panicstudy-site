@@ -106,7 +106,7 @@
                         <input type="checkbox" name="HS-PSYCHOLOGY-AP" value="true">
                         <label for="HS-PSYCHOLOGY-AP">Psychology</label><br>
                         <input type="checkbox" name="HS-EURO-AP" value="true">
-                        <label for="HS-EURO-AP">HS-EURO-AP</label><br>
+                        <label for="HS-EURO-AP">European History</label><br>
                         <input type="checkbox" name="HS-WORLD-AP" value="true">
                         <label for="HS-WORLD-AP">World History</label><br>
                         <input type="checkbox" name="HS-HUMANGEO-AP" value="true">
@@ -132,7 +132,7 @@
                 <div class="row form-group">
                 <div class="col-md-12">
                     <label class="text-black" for="addclass">Any class/subject not listed above?</label> 
-                    <textarea name="addclass" id="addclass" cols="30" rows="7" class="form-control" placeholder="Eg. Anatomy"></textarea>
+                    <textarea name="addclass" id="addclass" cols="30" rows="7" class="form-control" placeholder="This will send and email to Panic Study. We will try to add the course ASAP. Please allow up to two business days."></textarea>
                 </div>
                 </div>
 

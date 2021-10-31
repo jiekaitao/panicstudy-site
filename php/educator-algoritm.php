@@ -43,6 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             }
 
             //Method 2 - NESTED IF STATEMENTS (Bogosort-like)
+            /*
             if(strpos($tuteeStyles, "1") != false){
                 if(strpos($tutorStyles, "1") != false) {
                     $currentScore += 7;
@@ -60,6 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                     $currentScore += 7;
                 }
             } 
+            */
 
             
 
