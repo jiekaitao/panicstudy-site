@@ -70,8 +70,7 @@
                 <div class="row form-group">
                 
                     <div class="col-md-12">
-                        <label class="text-black" for="subject">Select The Classes You Need Help In</label> <br>
-                        <br>
+                        <label class="text-black" for="subject"><b>Select The Classes You Need Help In</b></label> <br>
                         <br>
                         <h3>Middle School Subjects</h3>
                         <input type="checkbox" name="MS-MATH" value="true">
@@ -88,11 +87,11 @@
                         <input type="checkbox" name="HS-ALGEBRA-II" value="true">
                         <label for="HS-ALGEBRA-II">Algebra II</label><br>
                         <input type="checkbox" name="HS-GEOMETRY" value="true">
-                        <label for="HS-GEOMETRY">Geometry</label>
+                        <label for="HS-GEOMETRY">Geometry</label><br>
                         <input type="checkbox" name="HS-HISTORY" value="true">
-                        <label for="HS-HISTORY">History</label>
+                        <label for="HS-HISTORY">History</label><br>
                         <input type="checkbox" name="HS-PHYSICS" value="true">
-                        <label for="HS-PHYSICS">Physics</label>
+                        <label for="HS-PHYSICS">Physics</label><br>
                         <input type="checkbox" name="HS-ORGO-CHEM" value="true">
                         <label for="HS-ORGO-CHEM">Organic Chemistry</label>
                         <br>
@@ -115,9 +114,9 @@
                         <input type="checkbox" name="HS-BIOLOGY-AP" value="true">
                         <label for="HS-BIOLOGY-AP">Biology</label><br>
                         <input type="checkbox" name="HS-CHEMISTRY-AP" value="true">
-                        <label for="HS-CHEMISTRY-AP">Chemistry</label>
+                        <label for="HS-CHEMISTRY-AP">Chemistry</label><br>
                         <input type="checkbox" name="HS-PHYSICS-I-AP" value="true">
-                        <label for="HS-PHYSICS-I-AP">Physics I</label>
+                        <label for="HS-PHYSICS-I-AP">Physics I</label><br>
                         <input type="checkbox" name="HS-PHYSICS-II-AP" value="true">
                         <label for="HS-PHYSICS-II-AP">Physics II</label>
                         <br>
@@ -133,7 +132,7 @@
                 <div class="row form-group">
                 <div class="col-md-12">
                     <label class="text-black" for="message">Any class/subject not listed above?</label> 
-                    <textarea name="message" id="message" cols="30" rows="7" class="form-control" placeholder="Give us input for a cookie..."></textarea>
+                    <textarea name="message" id="message" cols="30" rows="7" class="form-control" placeholder="Eg. Anatomy"></textarea>
                 </div>
                 </div>
 
