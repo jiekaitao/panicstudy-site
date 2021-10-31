@@ -26,7 +26,7 @@
         <div class="row">
           <div class="col-lg-6 mb-5 mb-lg-0">
             <form action="#" class="">
-
+              <hr>
                 <div class="row form-group">
                 <div class="col-md-6 mb-3 mb-md-0">
                     <label class="text-black" for="fname">First Name</label>
@@ -37,6 +37,7 @@
                     <input type="text" id="lname" class="form-control" required>
                 </div>
                 </div>
+                <hr>
 
                 <div class="row form-group">
                 
@@ -50,6 +51,7 @@
                     <label for="style3"> Learning Style 3 etc</label>
                 </div>
                 </div>
+                <hr>
 
                 <div class="row form-group">
                 
@@ -63,19 +65,76 @@
                     <label for="gender3"> Other</label>
                 </div>
                 </div>
+                <hr>
 
                 <div class="row form-group">
                 
                     <div class="col-md-12">
                         <label class="text-black" for="subject">Select The Classes You Need Help In</label> <br>
-                        <input type="checkbox" name="subject1" value="true">
-                        <label for="subject1"> Subject A</label><br>
-                        <input type="checkbox" name="subject2" value="true">
-                        <label for="subject2"> Subject B</label><br>
-                        <input type="checkbox" name="subject3" value="true">
-                        <label for="subject3"> Subject C</label>
+                        <br>
+                        <br>
+                        <h3>Middle School Subjects</h3>
+                        <input type="checkbox" name="MS-MATH" value="true">
+                        <label for="MS-MATH">Math (For 6th-8th Grade)</label><br>
+                        <input type="checkbox" name="MS-GEOGRAPHRY" value="true">
+                        <label for="MS-GEOGRAPHRY">Geography</label><br>
+                        <input type="checkbox" name="MS-HISTORY" value="true">
+                        <label for="MS-HISTORY"> History</label>
+                        <br>
+                        <br>
+                        <h3>High School Subjects (Honors/CP)</h3>
+                        <input type="checkbox" name="HS-ALGEBRA-I" value="true">
+                        <label for="HS-ALGEBRA-I">Algebra I</label><br>
+                        <input type="checkbox" name="HS-ALGEBRA-II" value="true">
+                        <label for="HS-ALGEBRA-II">Algebra II</label><br>
+                        <input type="checkbox" name="HS-GEOMETRY" value="true">
+                        <label for="HS-GEOMETRY">Geometry</label>
+                        <input type="checkbox" name="HS-HISTORY" value="true">
+                        <label for="HS-HISTORY">History</label>
+                        <input type="checkbox" name="HS-PHYSICS" value="true">
+                        <label for="HS-PHYSICS">Physics</label>
+                        <input type="checkbox" name="HS-ORGO-CHEM" value="true">
+                        <label for="HS-ORGO-CHEM">Organic Chemistry</label>
+                        <br>
+                        <br>
+                        <h3>High School Subjects (AP/Dual Enrollment)</h3>
+                        <input type="checkbox" name="HS-CALCULUS-AB-AP" value="true">
+                        <label for="HS-CALCULUS-AB-AP">Calculus AB</label><br>
+                        <input type="checkbox" name="HS-CALCULUS-BC-AP" value="true">
+                        <label for="HS-CALCULUS-BC-AP">Calculus BC</label><br>
+                        <input type="checkbox" name="HS-APUSH-AP" value="true">
+                        <label for="HS-APUSH-AP">American History</label><br>
+                        <input type="checkbox" name="HS-PSYCHOLOGY-AP" value="true">
+                        <label for="HS-PSYCHOLOGY-AP">Psychology</label><br>
+                        <input type="checkbox" name="HS-EURO-AP" value="true">
+                        <label for="HS-EURO-AP">HS-EURO-AP</label><br>
+                        <input type="checkbox" name="HS-WORLD-AP" value="true">
+                        <label for="HS-WORLD-AP">World History</label><br>
+                        <input type="checkbox" name="HS-HUMANGEO-AP" value="true">
+                        <label for="HS-HUMANGEO-AP">Human Geography</label><br>
+                        <input type="checkbox" name="HS-BIOLOGY-AP" value="true">
+                        <label for="HS-BIOLOGY-AP">Biology</label><br>
+                        <input type="checkbox" name="HS-CHEMISTRY-AP" value="true">
+                        <label for="HS-CHEMISTRY-AP">Chemistry</label>
+                        <input type="checkbox" name="HS-PHYSICS-I-AP" value="true">
+                        <label for="HS-PHYSICS-I-AP">Physics I</label>
+                        <input type="checkbox" name="HS-PHYSICS-II-AP" value="true">
+                        <label for="HS-PHYSICS-II-AP">Physics II</label>
+                        <br>
+                        <br>
+
+
+
                     </div>
 
+                </div>
+                <hr>
+
+                <div class="row form-group">
+                <div class="col-md-12">
+                    <label class="text-black" for="message">Any class/subject not listed above?</label> 
+                    <textarea name="message" id="message" cols="30" rows="7" class="form-control" placeholder="Give us input for a cookie..."></textarea>
+                </div>
                 </div>
 
                 <div class="row form-group">
@@ -109,15 +168,8 @@
                         <input type="radio" id="grade6" name="grade" value="<?php yearsd($year, 6); ?>">
                         <label for="grade7"> <?php yearsd($year, 6); ?> (<?php gradesd(-6); ?> grade)</label><br>
                     </div>
-
                 </div>
-
-                <div class="row form-group">
-                <div class="col-md-12">
-                    <label class="text-black" for="message">Feedback</label> 
-                    <textarea name="message" id="message" cols="30" rows="7" class="form-control" placeholder="Give us input for a cookie..."></textarea>
-                </div>
-                </div>
+                <hr>
 
                 <div class="row form-group">
                 <div class="col-md-12">

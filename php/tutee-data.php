@@ -43,15 +43,17 @@ if(($_SERVER['REQUEST_METHOD'] == "POST") && ($_SESSION['firstTimeUpdatedProfile
 
     //
     $classes = "";
-    if($_POST['learningstyle1'] == "true") {
+    if($_POST['subject1'] == "true") {
         $classes = $classes."1";
     }
-    if($_POST['learningstyle2'] == "true") {
+    if($_POST['subject2'] == "true") {
         $classes = $classes."2";
     }
-    if($_POST['learningstyle3'] == "true") {
+    if($_POST['subject3'] == "true") {
         $classes = $classes."3";
     }
+    
+    $
 
 
 }
