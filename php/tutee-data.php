@@ -1,7 +1,7 @@
 <?php
 
-header("Location: https://ps-crashtest.herokuapp.com/nhs-matched.php");
-exit();
+//header("Location: https://ps-crashtest.herokuapp.com/nhs-matched.php");
+//exit();
 
 //User must post and be loggedin
 if ($_SERVER['REQUEST_METHOD'] != "POST" && (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true)) {
