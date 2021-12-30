@@ -4,9 +4,10 @@
 //example test case: matchEDU($link, $)
 
 function matchEDU($link, $tuteeID, $tuteeCID) {
+    global $bestFit;
     $tutorUIDs = getNHSTutorUserIDSInClub($link, $tuteeCID);
-    $overallScores = [];
     $bestFitScore = 0;
+    $bestFit = 0;
 
     foreach($tutorUIDs as $tutorUID) {
         $currentScore = 0;
@@ -68,10 +69,9 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
         if (strpos(getNHSTutorConflicts($link, $tutorUID, $tuteeCID), $tuteeID) != false) {
             $currentScore -= 760;
         }
-        //$overallScores += [$tutorUID => $currentScore];
         //If tutor score is greater than last tutor score, then use this tutor score and replace $tutorscore
         //This is virtually bogosort but as long as this algorithm is not used to compare a larger database, it
-        //should not cause any problems.
+        //should not cause any problems. This uses less RAM but more processing and CPU time.
         if($currentScore > $bestFitScore) {
             $bestFitScore = $currentScore;
             $bestFit = $tutorUID;
@@ -79,7 +79,7 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
         print_r("Check " . $tutorUID . " score " . $currentScore);
     }
 
-    print_r("Best match found " . $tutorUID);
+    print_r("Best match found " . $bestFit);
         
 }
 
