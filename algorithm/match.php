@@ -1,7 +1,9 @@
 <?php
 //Do not need because importing from nhs-form-data.php
+//require_once($_SERVER['DOCUMENT_ROOT']."/imports/educatorData.php");
+//require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
-//example test case: matchEDU($link, $)
+//example test case: matchEDU($link, $_SESSION['id'], getClubID($link, $_SESSION['domain]))
 
 function matchEDU($link, $tuteeID, $tuteeCID) {
     global $bestFit;
@@ -11,10 +13,10 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
 
     foreach($tutorUIDs as $tutorUID) {
         $currentScore = 0;
-        if (strpos(getNHSSubjects($link, $tuteeCID, $tutorUID), getNHSSubjects($link, $tuteeCID, $tuteeID)) != false) {
+        if (strpos(getNHSSubjects($link, $tuteeCID, $tutorUID), getNHSSubjects($link, $tuteeCID, $tuteeID)) == true) {
             $currentScore += 1000;
         } 
-        if (strpos(getNHSStyles($link, $tuteeCID, $tutorUID), getNHSStyles($link, $tuteeCID, $tuteeID)) != false) {
+        if (strpos(getNHSStyles($link, $tuteeCID, $tutorUID), getNHSStyles($link, $tuteeCID, $tuteeID)) == true) {
             $currentScore += 7;
         }
 
@@ -59,6 +61,7 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
         
 
         // 1 = Male || 2 = Female
+        //Gender is preferred only in lieu of TWO or more shared styles
         if (getNHSGender($link, $tuteeCID, $tutorUID) == getNHSGender($link, $tuteeCID, $tuteeID)) {
             $currentScore += 13;
         } 

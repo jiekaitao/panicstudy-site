@@ -26,6 +26,8 @@ function getNHSClubID($link, $uid) {
         mysqli_stmt_store_result($stmt);
         mysqli_stmt_bind_result($stmt, $club_id);
         return $club_id;
+    } else {
+        return "err";
     }
 
     sleep(0.5);
