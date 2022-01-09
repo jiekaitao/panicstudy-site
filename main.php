@@ -8,7 +8,7 @@ $_SESSION["page"] = "main";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 ?>
-
+<!--This is a test edit by Santi to confirm github is working-->
 
 <!-- HOME -->
 
