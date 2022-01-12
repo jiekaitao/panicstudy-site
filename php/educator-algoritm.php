@@ -15,7 +15,7 @@ function matchEDU($link, $tuteeID, $tuteeCID) {
         } 
         if (strpos(getNHSStyles($link, $tuteeCID, $tutorUID), getNHSStyles($link, $tuteeCID, $tuteeID)) != false) {
             $currentScore += 7;
-        }*/
+        }
 
         $tuteeStyles = getNHSStyles($link, $tuteeCID, $tutorUID);
         $tutorStyles = getNHSStyles($link, $tuteeCID, $tuteeID);

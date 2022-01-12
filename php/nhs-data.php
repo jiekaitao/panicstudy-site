@@ -29,6 +29,8 @@ if(($_SERVER['REQUEST_METHOD'] == "POST") && ($_SESSION['firstTimeUpdatedProfile
     $gradeLevel = $_POST['grade'];
     $gender = $_POST['gender'];
     $learningStyle = "";
+
+    //The "algorithm" uses strval to find the number in text
     if($_POST['learningstyle1'] == "true") {
         $learningStyle = $learningStyle."1";
     }
