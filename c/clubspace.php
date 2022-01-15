@@ -1,11 +1,4 @@
 <?php
-// Jesus take the wheeel.
-// Take it from my hands.
-// Cuz I can't do this on my own.
-// IM LETTING GOOOOOOOOOOOOOOOOOO
-// SO GIVE ME ONE MORE CHANCEEEEEEEEEE
-// TO SAVE ME FROM THIS ROOOAD IMMMMMMMM ONNNNNNNNNNNNN
-
 session_start();
 $_SESSION['debugLine'] = true;
 if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == false) {
