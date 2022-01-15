@@ -19,10 +19,10 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             if (strpos(getNHSSubjects($link, $tuteeCID, $tutorUID), getNHSSubjects($link, $tuteeCID, $tuteeID)) != false) {
                 $currentScore += 1000;
             } 
-            /* Does not theoretically work?
+
             if (strpos(getNHSStyles($link, $tuteeCID, $tutorUID), getNHSStyles($link, $tuteeCID, $tuteeID)) != false) {
                 $currentScore += 7;
-            } */
+            }
 
             //Method 1 - NESTED FOR LOOPS
             $tuteeStyles = getNHSStyles($link, $tuteeCID, $tutorUID);
