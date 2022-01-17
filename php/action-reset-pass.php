@@ -4,7 +4,7 @@ session_start();
 
 if ($_SESSION['verified_hashtime']!=true) {
 
-  include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php")
+  include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
   // Include config file
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
