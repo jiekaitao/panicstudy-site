@@ -1,4 +1,6 @@
 <?php
+//This form interprets the data from nhs-form
+session_start();
 
 //User must post and be loggedin
 if ($_SERVER['REQUEST_METHOD'] != "POST" && (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true)) {
@@ -6,8 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] != "POST" && (!isset($_SESSION["loggedin"]) || $_
     exit();
 }
 
-//This form interprets the data from nhs-form
-session_start();
+
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/educatorData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteeData.php");
