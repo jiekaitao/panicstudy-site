@@ -309,10 +309,6 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
 <br>
-
-<button>
-<img src='https://github.com/jiekaitao/assets/blob/master/ps-img/account_locked.png?raw=true' class="return_main" onclick="return_to_main()" style="transform: scale(0.1)"></img>
-</button>
         <h2>Reset Password</h2>
         <a>Please fill out this form to reset your password</p>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
