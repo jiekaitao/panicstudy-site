@@ -21,7 +21,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 <div class="mb-5 text-center">
 <div style='margin-top: -139px;'>
 <div class='slide-in-blurred-top' style='animation-delay: 1.2s;'>
-<img src='https://jiekaitao.github.io/assets/front-page-logo.png' style="width: 30%; height: auto;"></img>
+<img src='https://jiekaitao.github.io/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
 </div>
 <?php
 //if(rand(1,2)==1) {
