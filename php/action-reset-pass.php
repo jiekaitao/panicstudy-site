@@ -306,19 +306,6 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <?php if ($form == 'True') {?>
 <body>
-    <div class="wrapper">
-<br>
-<br>
-    <button class="return_login" ID="close_main_but" onclick="return_to_login()">
-      <!--<img src='https://www.typing.com/dist/student/images/lessons/coding/tweeter/images/close.png' class='top_left_hand_corner'></img>-->
-    </button>
-    <button>
-        <img src='https://static.thenounproject.com/png/1241-200.png' class='help_gear' onclick="send_to_help()" style="transform: scale(0.1)"></img>
-    </button>
-<br>
-<br>
-<br>
-<br>
 
 <button>
 <img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' class="return_main" onclick="return_to_main()" style="transform: scale(0.1)"></img>
