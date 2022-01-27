@@ -306,6 +306,11 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <?php if ($form == 'True') {?>
 <body>
+    <div class="wrapper">
+<br>
+<br>
+<br>
+<br>
 
 <button>
 <img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' class="return_main" onclick="return_to_main()" style="transform: scale(0.1)"></img>
