@@ -18,3 +18,32 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^([^\.]+)$ $1.php [NC,L]
 
 ErrorDocument 404 /404.php
+
+SetEnv captcha-filter-strength "0.8"
+SetEnv captcha_key "6Lc6NMoZAAAAAA4btvDUPo0o3D6QRFp-x_ax_FGr"
+SetEnv captcha_key_challenge "6LfEO8oZAAAAAL1s6QGC0d7341ATmQh-OuYM9Mu9"
+SetEnv CLEARDB_DATABASE_URL "mysql://b62bf19af9e4c2:d3decbad@us-cdbr-east-06.cleardb.net/heroku_a0100a60d78baad?reconnect=true"
+SetEnv DB_HOST "us-cdbr-east-06.cleardb.net"
+SetEnv DB_NAME "heroku_a0100a60d78baad"
+SetEnv DB_PASSWORD "ffce606728a1d98"
+SetEnv DB_USER "b62bf19af9e4c2"
+SetEnv DEV_PASS "passwordLOL"
+SetEnv IPINVESTIGATOR_API_KEY "1E7GR63HV8O4CPS28Y50T59U3X79FB1QLIZ2K046ADMWNJ"
+SetEnv IPINVESTIGATOR_CLIENT_ID "7800"
+SetEnv SALT "MDk.6:ic.*"
+SetEnv SALT1 "=]m%"
+SetEnv SALT2 "7F{k"
+SetEnv SALT3 ":}{}{#!"
+SetEnv SALT4 ".QG{[i}o"
+SetEnv SALT5 "!f=i{H)m"
+SetEnv SALT6 ":;#>"
+SetEnv SALT7 "(&!("
+SetEnv SALT8 "*#Rko|"
+SetEnv SALT9 "&%.N+"
+SetEnv SENDGRID_API_KEY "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"
+SetEnv SENDGRID_PASSWORD "ogo19bqj3549"
+SetEnv SENDGRID_USERNAME "app163142138@heroku.com"
+SetEnv SERPSCAN_API_KEY "d1nqpYdkaMJh_O6UVgxj75NSFWZnkpWySEoi5tz61zMj7NMIyE59A"
+SetEnv TILL_URL "https://platform.tillmobile.com/api/send?username=477480661f5a42bc802f30577c456f&api_key=e192366216fb8dd1351fcf097d746e6caa278ca5"
+
+
