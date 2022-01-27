@@ -311,7 +311,7 @@ $new_password_err = $confirm_password_err = "";
 <br>
 
 <button>
-<img src='https://github.com/rps-wrpc/assets/blob/master/ps-img/account_locked.png?raw=true' class="return_main" onclick="return_to_main()" style="transform: scale(0.1)"></img>
+<img src='https://github.com/jiekaitao/assets/blob/master/ps-img/account_locked.png?raw=true' class="return_main" onclick="return_to_main()" style="transform: scale(0.1)"></img>
 </button>
         <h2>Reset Password</h2>
         <a>Please fill out this form to reset your password</p>
@@ -359,5 +359,4 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
 <br>
-<?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>
 </html>
