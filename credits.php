@@ -50,12 +50,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>Evan Gerson</td>
-          <td>22 Lifetime Commits w/ > 53 Hours Planning & Coding</td>
-        </tr>
-        <tr>
-          <td>Centro comercial Moctezuma</td>
-          <td>Francisco Chang</td>
-          <td>Mexico</td>
+          <td>22 Lifetime Commits w/ 53 Hours Planning & Coding</td>
         </tr>
       </table>
       <br>
@@ -69,12 +64,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <th>Contributions</th>
         </tr>
         <tr>
-          <td>Evan Gerson</td>
-          <td>22 Lifetime Commits w/ > 53 Hours Planning & Coding</td>
-        </tr>
-        <tr>
           <td>Andrew Tamayo</td>
-          <td>293 Commits w/ > 31 Hours Planning & Coding</td>
+          <td>293 Commits w/ 31 Hours Planning & Coding</td>
         </tr>
       </table>
       <br>
@@ -125,7 +116,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row mb-5">
           <div class="col-12 text-center" data-aos="fade">
-            <h2 class="section-title mb-3">Thank you to everyone who supported and contributed to this project! <i class="fas fa-heart"></i></h2>
+            <h2 class="section-title mb-3">Thank you to all who supported and contributed to this project! <i class="fas fa-heart"></i></h2>
      </div>
     </div>
    </div>
