@@ -45,7 +45,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <br>
         <br>
 
-      <center><img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Image" class="img-fluid rounded"></center>
+      <center><img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Image" class="img-fluid rounded" styl='width: 350px; height: auto;'></center>
       <br>
       <br>
       <br>
