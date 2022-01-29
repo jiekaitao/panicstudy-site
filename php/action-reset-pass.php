@@ -153,7 +153,7 @@ $new_password_err = $confirm_password_err = "";
                 mysqli_stmt_close($stmt);
                 // Close connection
                 mysqli_close($link);
-                header('location: https://'.$_SERVER["HTTP_HOST"].'/index.php');
+                header('location: https://'.$_SERVER["HTTP_HOST"].'/php/logout.php');
                 exit();
 
 
