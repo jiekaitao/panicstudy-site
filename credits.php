@@ -58,7 +58,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <p><b>Code To Plan Ratio</b> is the estimated amount of coding programming divided by the estimated amount of time planning.<br><br>
             <b>Planning time</b> includes time spent in the mandatory 3-hour weekly planning meetings. <br><br>
-            <b>Coding time</b> is a rough estimate based on commit quality and time spent. This quantity is self-reported through ClickUp, the task management platform that we use.</p>
+            <b>Coding time</b> is a rough estimate based on commit quality and time spent. This quantity is self-reported through ClickUp. (The task management platform that we use.)</p>
             <br>
             <br>
             <p>If you need any more clarification, please do not hesitate to <a href='contact'>contact.</a>
