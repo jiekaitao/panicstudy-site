@@ -20,6 +20,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 <br>
 <br>
 <?php
+print(getClubID($link, $_SESSION['domain']));
+
+echo "\n";
+echo "\n";
+echo "\n";
+echo "\n";
 
 if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
     print("true");
