@@ -23,6 +23,8 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
     print("true");
+} else {
+    print("false");
 }
 
 ?>
