@@ -71,7 +71,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>Andrew Tamayo</td>
-          <td>293 Commits w/ 31 Hours Planning & Coding</td>
+          <td>293 Commits w/ 64 Hours Planning & Coding</td>
         </tr>
       </table>
       <br>
