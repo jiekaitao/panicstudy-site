@@ -87,8 +87,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <td>22 Lifetime Commits w/ 7 Hours Planning & FE Coding</td>
         </tr>
         <tr>
-          <th>Taran Ramu</th>
-          <th>5 Hours Planning & UX/UI Dev</th>
+          <td>Taran Ramu</td>
+          <td>5 Hours Planning & UX/UI Dev</td>
         </tr>
         <tr>
           <td>Pedro De Castilho</td>
