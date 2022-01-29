@@ -40,10 +40,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     <section class="site-section" id="accordion">
       <div class="container">
-        <br>
-      <br>
-      <br>
       <section class="site-section pt-0">
+      <br>
       <br>
       <div class="container">
         <div class="row align-items-center">
