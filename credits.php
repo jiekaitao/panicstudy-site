@@ -4,18 +4,23 @@ $_SESSION["page"] = "credits";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 ?>
 
+<style>
+  table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
 
-<!doctype html>
-<html lang="en">
+  td, th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
 
-<!--
-
-Significant Contributors
-
-Front-End
-
-Back-End
--->
+  tr:nth-child(even) {
+    background-color: #dddddd;
+  }
+</style>
 
     <!-- HOME -->
     <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
@@ -35,69 +40,85 @@ Back-End
 
     <section class="site-section" id="accordion">
       <div class="container">
-        
-        <div class="row accordion justify-content-center block__76208">
-          <div class="col-lg-6">
-            <img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Image" class="img-fluid rounded">
-          </div>
-          <div class="col-lg-5 ml-auto">
-            <div class="accordion-item">
-              <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseFive" role="button" aria-expanded="true" aria-controls="collapseFive">Significant Front-End Developers<span class="icon"></span></a>
-              </h3>
-              <div id="collapseFive" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
-                <div class="body-text">
-                  <p>
-                    Evan Gerson (22 Lifetime Commits w/ > 53 Hours Planning & Coding)<br>
 
-                    <br></p>
-                </div>
-              </div>
-            </div> <!-- .accordion-item -->
+      <h2>Significant Front-End Developers</h2>
 
-            <div class="accordion-item">
-              <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseSix" role="button" aria-expanded="false" aria-controls="collapseSix">Significant Back-End Developers<span class="icon"></span></a>
-              </h3>
-              <div id="collapseSix" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
-                <div class="body-text">
-                  <p>Andrew Tamayo (293 Commits w/ > 31 Hours Planning & Coding)</p>
-                </div>
-              </div>
-            </div> <!-- .accordion-item -->
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Contributions</th>
+        </tr>
+        <tr>
+          <td>Evan Gerson</td>
+          <td>22 Lifetime Commits w/ > 53 Hours Planning & Coding</td>
+        </tr>
+        <tr>
+          <td>Centro comercial Moctezuma</td>
+          <td>Francisco Chang</td>
+          <td>Mexico</td>
+        </tr>
+      </table>
+      <br>
+      <br>
+      <br>
+      <h2>Significant Back-End Developers</h2>
 
-            <div class="accordion-item">
-              <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseSeven" role="button" aria-expanded="false" aria-controls="collapseSeven">Special Thanks To...<span class="icon"></span></a>
-              </h3>
-              <div id="collapseSeven" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
-                <div class="body-text">
-                  <p>
-                  Taran Ramu (5 Hours Planning & UX/UI Dev) <br>
-                  Sirikorn Unsri (22 Lifetime Commits w/ 7 Hours Planning & FE Coding)<br>
-                  Pedro De Castilho (1 Lifetime Commit w/ 3 Hours Planning, Coding, & UI/UX Dev)<br>
-                  Santiago Lardiez (41 Lifetime Commits w/ 8 Hours Planning & Coding</p>
-                </div>
-              </div>
-            </div> <!-- .accordion-item -->
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Contributions</th>
+        </tr>
+        <tr>
+          <td>Evan Gerson</td>
+          <td>22 Lifetime Commits w/ > 53 Hours Planning & Coding</td>
+        </tr>
+        <tr>
+          <td>Andrew Tamayo</td>
+          <td>293 Commits w/ > 31 Hours Planning & Coding</td>
+        </tr>
+      </table>
+      <br>
+      <br>
+      <br>
+      <h2>Special Thanks To:</h2>
 
-            <div class="accordion-item">
-              <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseEight" role="button" aria-expanded="false" aria-controls="collapseEight">Various Code Sources<span class="icon"></span></a>
-              </h3>
-              <div id="collapseEight" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
-                <div class="body-text">
-                  <p>We borrowed some user interface code from the following sources:<br>
-                  <br>
-                  https://codepen.io/rafaelavlucas/pen/NWWQNjZ
-                  <br>
-                  </p>
-                </div>
-              </div>
-            </div> <!-- .accordion-item -->
-          </div>
-        </div>
-      </div>
+      <table>
+      <tr>
+          <th>Name</th>
+          <th>Contributions</th>
+        </tr>
+        <tr>
+          <td>Santiago Lardiez</td>
+          <td>41 Lifetime Commits w/ 7 Hours Planning & Coding</td>
+        </tr>
+        <tr>
+          <td>Sirikorn Unsri</td>
+          <td>22 Lifetime Commits w/ 7 Hours Planning & FE Coding</td>
+        </tr>
+        <tr>
+          <th>Taran Ramu</th>
+          <th>5 Hours Planning & UX/UI Dev</th>
+        </tr>
+        <tr>
+          <td>Pedro De Castilho</td>
+          <td>1 Lifetime Commit w/ 4 Hours Planning, Coding, & UI/UX Dev</td>
+        </tr>
+      </table>
+      <br>
+      <br>
+      <br>
+      <h2>We borrowed some user interface code from the following sources:</h2>
+
+      <table>
+      <tr>
+          <th>Link</th>
+        </tr>
+        <tr>
+          <td>https://codepen.io/rafaelavlucas/pen/NWWQNjZ</td>
+        </tr>
+      </table>
+
+
     </section>
 
     <section class="site-section bg-light">

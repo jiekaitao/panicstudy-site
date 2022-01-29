@@ -50,20 +50,20 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           </div>
           <div class="col-lg-5 ml-auto">
             
-          <h2>HTML Table</h2>
+          <h2>Frequently Asked Questions</h2>
 
             <table>
               <tr>
-                <th>Company</th>
-                <th>Contact</th>
-                <th>Country</th>
+                <th>Question</th>
+                <th>Answer</th>
+                <th>Added</th>
               </tr>
               <tr>
-                <td>Alfreds Futterkiste</td>
-                <td>Maria Anders</td>
-                <td>Germany</td>
+                <td>How do I join my club?</td>
+                <td>f</td>
+                <td>1/29/2021</td>
               </tr>
-              <tr>
+              <!--tr>
                 <td>Centro comercial Moctezuma</td>
                 <td>Francisco Chang</td>
                 <td>Mexico</td>
@@ -87,7 +87,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <td>Magazzini Alimentari Riuniti</td>
                 <td>Giovanni Rovelli</td>
                 <td>Italy</td>
-              </tr>
+              </tr-->
             </table>
 
           </div>
