@@ -489,7 +489,7 @@ $.toast({
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Contact Us</h3>
       <ul class="list-unstyled">
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/team">Team</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/credits">Team / Credits</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Assistance</a><br><br></li>
       <p>support@panicstudy.com</p><br>
     </ul>

@@ -43,44 +43,54 @@ Back-End
           <div class="col-lg-5 ml-auto">
             <div class="accordion-item">
               <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseFive" role="button" aria-expanded="true" aria-controls="collapseFive">fffffffffffffffffff <span class="icon"></span></a>
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseFive" role="button" aria-expanded="true" aria-controls="collapseFive">Significant Front-End Developers<span class="icon"></span></a>
               </h3>
               <div id="collapseFive" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
                 <div class="body-text">
-                  <p>Hey Jack, lost my notes on the template page.</p>
+                  <p>
+                    Evan Gerson (22 Lifetime Commits w/ > 53 Hours Planning & Coding)<br>
+
+                    <br></p>
                 </div>
               </div>
             </div> <!-- .accordion-item -->
 
             <div class="accordion-item">
               <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseSix" role="button" aria-expanded="false" aria-controls="collapseSix">fffffffffffffffffff <span class="icon"></span></a>
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseSix" role="button" aria-expanded="false" aria-controls="collapseSix">Significant Back-End Developers<span class="icon"></span></a>
               </h3>
               <div id="collapseSix" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
                 <div class="body-text">
-                  <p>This page was more so meant to be a practice.</p>
+                  <p>Andrew Tamayo (293 Commits w/ > 31 Hours Planning & Coding)</p>
                 </div>
               </div>
             </div> <!-- .accordion-item -->
 
             <div class="accordion-item">
               <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseSeven" role="button" aria-expanded="false" aria-controls="collapseSeven">ffffffffffffffff  <span class="icon"></span></a>
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseSeven" role="button" aria-expanded="false" aria-controls="collapseSeven">Special Thanks To...<span class="icon"></span></a>
               </h3>
               <div id="collapseSeven" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
                 <div class="body-text">
-                  <p>fffffffffffffffffff</p>
+                  <p>
+                  Taran Ramu (5 Hours Planning & UX/UI Dev) <br>
+                  Sirikorn Unsri (22 Lifetime Commits w/ 7 Hours Planning & FE Coding)<br>
+                  Pedro De Castilho (1 Lifetime Commit w/ 3 Hours Planning, Coding, & UI/UX Dev)<br>
+                  Santiago Lardiez (41 Lifetime Commits w/ 8 Hours Planning & Coding</p>
                 </div>
               </div>
             </div> <!-- .accordion-item -->
 
             <div class="accordion-item">
               <h3 class="mb-0 heading">
-                <a class="btn-block h4" data-toggle="collapse" href="#collapseEight" role="button" aria-expanded="false" aria-controls="collapseEight">ffffffffffffffff <span class="icon"></span></a>
+                <a class="btn-block h4" data-toggle="collapse" href="#collapseEight" role="button" aria-expanded="false" aria-controls="collapseEight">Various Code Sources<span class="icon"></span></a>
               </h3>
               <div id="collapseEight" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
                 <div class="body-text">
-                  <p>fffffffffffffffffffff</p>
+                  <p>We borrowed some user interface code from the following sources:<br>
+                  <br>
+                  <br>
+                  </p>
                 </div>
               </div>
             </div> <!-- .accordion-item -->
