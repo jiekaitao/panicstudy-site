@@ -27,7 +27,7 @@ print("ClubID:" . $xre);
 
 
 
-print($_SESSION['id']);
+print("UserID:" . $_SESSION['id']);
 
 
 if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
