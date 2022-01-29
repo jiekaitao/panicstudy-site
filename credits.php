@@ -68,7 +68,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     </section>
     <center><hr></center>
 
-      <h2>Significant Front-End Developers</h2>
+      <!--h2>Significant Front-End Developers</h2>
 
       <table>
         <tr>
@@ -86,7 +86,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </table>
       <br>
       <br>
-      <br>
+      <br-->
       <h2>Significant Back-End Developers</h2>
 
       <table>
@@ -112,14 +112,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <tr>
           <th>Name</th>
           <th>Contributions</th>
-        </tr>
-        <tr>
-          <td>Santiago Lardiez</td>
-          <td>41 Lifetime Commits w/ 7 Hours Planning & FE Coding</td>
-        </tr>
-        <tr>
-          <td>Sirikorn Unsri</td>
-          <td>22 Lifetime Commits w/ 7 Hours Planning & FE Coding</td>
         </tr>
         <tr>
           <td>Taran Ramu</td>
