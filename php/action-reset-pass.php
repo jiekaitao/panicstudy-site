@@ -310,7 +310,7 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
         <h2>Reset Password<hr>
-            |Panic Study |<hr></h2>
+            Panic Study<hr></h2>
         <a>Please fill out this form to reset your password</p>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
