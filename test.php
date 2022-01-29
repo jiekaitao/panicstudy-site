@@ -24,7 +24,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 $xre = getClubID($link, $_SESSION['domain']);
 
 if(isset($xre)) {
-    print("ClubID is present");
+    print("ClubID is present" . $xre);
 } else {
     print("club ID is not present");
 }
