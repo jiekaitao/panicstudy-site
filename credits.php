@@ -38,7 +38,7 @@ Back-End
         
         <div class="row accordion justify-content-center block__76208">
           <div class="col-lg-6">
-            <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1350&q=80" alt="Image" class="img-fluid rounded">
+            <img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Image" class="img-fluid rounded">
           </div>
           <div class="col-lg-5 ml-auto">
             <div class="accordion-item">
