@@ -42,7 +42,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <br>
 
-      <center><img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Styled PS Logo" class="img-fluid rounded" style='width: 150px; height: auto;'></center>
+      <center><img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Styled PS Logo" class="img-fluid rounded" style='width: 350px; height: auto;'></center>
       <br>
       <br>
       <br>
