@@ -41,8 +41,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <section class="site-section" id="accordion">
       <div class="container">
         <br>
-
-      <center><img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Styled PS Logo" class="img-fluid rounded" style='width: 350px; height: auto;'></center>
       <br>
       <br>
       <section class="site-section pt-0">
@@ -67,6 +65,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </div>
       </div>
     </section>
+    <center><hr></center>
       <br>
 
       <h2>Significant Front-End Developers</h2>
@@ -153,7 +152,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br>
       <br>
 
-      <img src="images/about-domains.png" alt="Image" class="img-fluid img-shadow">
+      <center><img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Styled PS Logo" class="img-fluid rounded" style='width: 350px; height: auto;'></center>
 
 
     </section>
