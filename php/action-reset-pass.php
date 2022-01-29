@@ -47,7 +47,7 @@ if ($_SESSION['verified_hashtime']!=true) {
       mysqli_close($link);
 
       } else {
-        die("Sorry your user doesn't exist");
+        die("Sorry your password reset link is either broken or expired.");
       }
     }
   }
@@ -308,6 +308,9 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
 <br>
+<center>
+  <img src='https://jiekaitao.github.io/assets/ps-img/logo-white.png'></img>
+</center>
 <br>
         <h2>Reset Password<hr>
             Panic Study<hr></h2>
@@ -324,7 +327,7 @@ $new_password_err = $confirm_password_err = "";
                 <label>Please Confirm Your New Password</label>
               <div>
                 <input type="password" name="confirm_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;">
-                <span class="help-block"><?php echo $confirm_password_err; ?></span>
+                <span class="help-block"><br><?php echo $confirm_password_err; ?></span>
               </div>
             </div>
             <div class="form-group">
