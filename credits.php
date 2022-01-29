@@ -114,6 +114,14 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <th>Contributions</th>
         </tr>
         <tr>
+          <td>Santiago Lardiez</td>
+          <td>41 Lifetime Commits w/ 7 Hours Planning & FE Coding</td>
+        </tr>
+        <tr>
+          <td>Sirikorn Unsri</td>
+          <td>22 Lifetime Commits w/ 7 Hours Planning & FE Coding</td>
+        </tr>
+        <tr>
           <td>Taran Ramu</td>
           <td>6 Hours Planning & UX/UI Dev</td>
         </tr>
