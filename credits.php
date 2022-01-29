@@ -40,6 +40,15 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     <section class="site-section" id="accordion">
       <div class="container">
+        <br>
+        <br>
+        <br>
+        <br>
+
+      <center><img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Image" class="img-fluid rounded"></center>
+      <br>
+      <br>
+      <br>
 
       <h2>Significant Front-End Developers</h2>
 
