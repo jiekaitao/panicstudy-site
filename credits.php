@@ -86,11 +86,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>Santiago Lardiez</td>
-          <td>41 Lifetime Commits w/ 7 Hours Planning & Coding</td>
+          <td>41 Lifetime Commits w/ 7 Hours Planning & FE Coding</td>
         </tr>
         <tr>
           <td>Sirikorn Unsri</td>
-          <td>22 Lifetime Commits w/ 7 Hours Planning & Coding</td>
+          <td>22 Lifetime Commits w/ 7 Hours Planning & FE Coding</td>
         </tr>
         <tr>
           <td>Taran Ramu</td>
@@ -98,7 +98,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>Pedro De Castilho</td>
-          <td>1 Lifetime Commit w/ 4 Hours Planning, Coding, & UI/UX Dev</td>
+          <td>1 Lifetime Commit w/ 4 Hours Planning, FE Coding & UI/UX Dev</td>
         </tr>
       </table>
       <br>
