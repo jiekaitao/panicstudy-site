@@ -23,16 +23,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 $xre = getClubID($link, $_SESSION['domain']);
 
-if(isset($xre)) {
-    print("ClubID is present" . $xre);
-} else {
-    print("club ID is not present");
-}
+print("ClubID:" . $xre);
 
-echo "\n";
-echo "\n";
-echo "\n";
-echo "\n";
+
+
+print($_SESSION['id']);
+
 
 if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
     print("true");
