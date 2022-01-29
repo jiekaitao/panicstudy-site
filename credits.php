@@ -45,6 +45,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br>
       <div class="container">
         <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
+              <img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Image" class="img-fluid img-shadow">
+            </a>
+          </div>
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
             </a>
           </div>
@@ -52,19 +56,17 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <h2 class="section-title mb-3">Our work</h2>
             <p class="lead">Thank you for checking out our team! These hours are NOT certified community service hours and should serve more as a guideline.</p>
             <br>
-            <p><b>Code To Plan Ratio</b> is the estimated amount of coding programming divided by the estimated amount of time planning.<br>
-            <b>Planning time</b> includes time spent in the mandatory 3-hour weekly planning meetings. <br>
+            <p><b>Code To Plan Ratio</b> is the estimated amount of coding programming divided by the estimated amount of time planning.<br><br>
+            <b>Planning time</b> includes time spent in the mandatory 3-hour weekly planning meetings. <br><br>
             <b>Coding time</b> is a rough estimate based on commit quality and time spent. This quantity is self-reported through ClickUp, the task management platform that we use.</p>
             <br>
             <br>
             <p>If you need any more clarification, please do not hesitate to <a href='contact'>contact.</a>
-            <br>
           </div>
         </div>
       </div>
     </section>
     <center><hr></center>
-      <br>
 
       <h2>Significant Front-End Developers</h2>
 
@@ -149,8 +151,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br>
       <br>
       <br>
-
-      <center><img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Styled PS Logo" class="img-fluid rounded" style='width: 350px; height: auto;'></center>
 
 
     </section>
