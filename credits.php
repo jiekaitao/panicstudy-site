@@ -26,7 +26,7 @@ Back-End
             <div class="custom-breadcrumbs">
             <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
               <span class="text-white"><a href="#">Misc.</a></span><span class="mx-2 slash">/</span>
-              <span class="text-white"><strong>Websites Bases</strong></span>
+              <span class="text-white"><strong>Websites Team</strong></span>
             </div>
           </div>
         </div>
@@ -89,6 +89,7 @@ Back-End
                 <div class="body-text">
                   <p>We borrowed some user interface code from the following sources:<br>
                   <br>
+                  https://codepen.io/rafaelavlucas/pen/NWWQNjZ
                   <br>
                   </p>
                 </div>
