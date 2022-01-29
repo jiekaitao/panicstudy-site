@@ -94,7 +94,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>Taran Ramu</td>
-          <td>5 Hours Planning & UX/UI Dev</td>
+          <td>6 Hours Planning & UX/UI Dev</td>
         </tr>
         <tr>
           <td>Pedro De Castilho</td>
