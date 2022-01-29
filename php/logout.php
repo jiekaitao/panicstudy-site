@@ -1,4 +1,5 @@
 <?php
+
 // Initialize the session
 session_start();
  
@@ -9,6 +10,12 @@ $_SESSION = array();
 session_destroy();
  
 // Redirect to login page
+
+$status = $_GET['status'];
+
+if($status == 'passreset') {
+    $_SESSION['passresetstatus'] = 'true';
+}
 
 header('location: https://'.$_SERVER["HTTP_HOST"].'');
 
