@@ -93,7 +93,7 @@ Back-End
       <div class="container">
         <div class="row mb-5">
           <div class="col-12 text-center" data-aos="fade">
-            <h2 class="section-title mb-3">Made you look <a href="contact">lm</a>ao.</h2>
+            <h2 class="section-title mb-3">Thank you to everyone who supported and contributed to this project! <i class="fas fa-heart"></i></h2>
      </div>
     </div>
    </div>
