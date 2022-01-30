@@ -88,7 +88,7 @@ echo "POIERWUPOWEIRU " . $domain . "werlgihwerog";
 <br>
 <?php
 
-$xre = getClubID($link, $_SESSION['domain']);
+$xre = getClubID($_SESSION['domain']);
 
 //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
 //Input is rivieraschools.com or 3
