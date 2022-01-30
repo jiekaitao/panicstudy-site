@@ -2,6 +2,7 @@
     session_start();
     $_SESSION['page'] = "ambassador";
     include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+    include($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 ?>
@@ -27,6 +28,56 @@
 <section class="form" style="background-color: #ffffff;" id="form-section">
     <center>
     <br>
+
+    <section class="site-section pt-0">
+    <br>
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
+              <img src="images/about-domains.png" alt="Image" class="img-fluid img-shadow">
+            </a>
+          </div>
+          <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
+            <h2 class="section-title mb-3">What is the student educator program?</h2>
+            <p class="lead">This <b>peer education</b> program makes one-on-one tutoring possible!</a></p>
+            <br>
+            <p>Steps to getting into this program:<br>
+            <br>
+            <ul>
+              <?php if(isset(getClubFoundingDate($link, $_SESSION['domain']))) { ?>
+
+                <?php if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) { ?>
+
+                <li><b>Step 1:</b> Join your school's study club <i class="fas fa-check"></i></li>
+
+                <?php } else { ?>
+
+                <li><b>Step 1:</b> Join your school's study club <i class="fa-solid fa-xmark"></i></li>
+
+                <?php } ?>
+
+            <?php } else { ?>
+
+              <li><b>Step 1:</b> Create your school's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-clubs.php">online study club!</a></li>
+
+            <?php } ?>
+
+            <li><b>Step 2:</b> Get your school's administration in on the scoop! Send them a nice email asking them to register for an administrator account. If you'd like, you can use our letter (attached below) containing all the information your school needs to properly implement our programs.</li>
+
+            <li><b>Step 3:</b> Form a study pact so your school can exchange tutoring services with other schools, orphanages, or anywhere that needs your skills and abilities!</li>
+
+            </ul>
+
+            </p>
+            <br>
+            <p>If you need any more clarification, please do not hesitate to <a href='contact'>contact.</a>
+            <br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
     </center>
 </section>
 

@@ -490,7 +490,7 @@ window.onload = function() {
             <p class="mb-0 text-white lead">Community-powered student tutors set to empower students in need.</p>
           </div>
           <div class="col-md-3 ml-auto">
-            <a href="#" class="btn btn-warning btn-block btn-lg">Learn More</a>
+            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-educator-program" class="btn btn-warning btn-block btn-lg">Learn More</a>
           </div>
         </div>
       </div>
