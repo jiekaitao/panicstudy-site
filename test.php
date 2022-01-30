@@ -233,29 +233,15 @@ function getClubType($link, $domainORclubid) {
 <br>
 <?php
 
-//$xre = getClubID($link, $_SESSION['domain']);
+$xre = getClubID($link, $_SESSION['domain']);
 
 //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
 //Input is rivieraschools.com or 3
 //Do not put something like jietao@rivieraschools.com
 
-$sql = "SELECT club_id FROM clubs WHERE domain = 'rivieraschools.com'";
-$stmt = mysqli_prepare($link, $sql);
-mysqli_stmt_bind_param($stmt, "i", $param_clubid);
-$param_clubid = $domain;
-mysqli_stmt_execute($stmt);
-mysqli_stmt_store_result($stmt);
-if(mysqli_stmt_num_rows($stmt) == 1) {
-mysqli_stmt_bind_result($stmt, $club_idFunc);
-mysqli_stmt_fetch($stmt);
-mysqli_stmt_close($stmt);
-echo $club_idFunc;
-} else {
-    //0 or more than 1 row, which is impossible
-    echo "failed";
-}
 
-//print("ClubID:" . $xre);
+
+print("ClubID:" . $xre);
 
 
 
