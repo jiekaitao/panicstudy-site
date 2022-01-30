@@ -452,7 +452,10 @@ if($clubdomain != "null") {
         </div>
       </div>
     </section>
-<?php } elseif ($displayClub == null) { //$displayClub is "null" ?>
+
+
+
+<?php }  else { ?>
 
   <br>
       <center><h4 class="classes-text">Search For a New Club!</h4></center>
@@ -471,24 +474,6 @@ if($clubdomain != "null") {
       ?>
       <hr>
     </form>
-  
-
-  <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
-            <h2 class="text-white">Use the Search Bar Above!</h2>
-            <p class="mb-5 lead text-white">Easily find information regarding a school's study club.</p>
-          </div>
-          <div class="col-md-6 ml-auto align-self-end">
-            <img src="https://<?php echo $_SERVER['HTTP_HOST']?>/images/online-study.png" alt="Image" class="img-fluid" style='width: 35%; height: auto;'>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-<?php }  else { ?>
 
 <div class="main-frame">
       <br>
