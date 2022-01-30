@@ -128,7 +128,7 @@ body {
   </form>
 
   <div class="terminal">
-      <p class="prompt">The page you requested cannot be found right meow. Try typing 'kittens'.</p>
+      <p class="prompt">Sorry! This feature is coming soon. It's either this or reading huckleberry finn. (And I need to bring my english grade up) Try typing 'kittens'.</p>
       <p class="prompt output new-output"></p>
   </div>
 </div>
