@@ -453,6 +453,24 @@ if($clubdomain != "null") {
       </div>
     </section>
 <?php } elseif ($displayClub == null) { //$displayClub is "null" ?>
+
+  <br>
+      <center><h4 class="classes-text">Search For a New Club!</h4></center>
+    </div>
+    <br>
+    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+      <hr>
+      <center>
+      <input type="text" placeholder="Search Study Clubs by Domain – Ex: rivieraschools.com" style='width: 50%' class="form-control" name="club_domain" required>
+      <br>
+      <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains">What is a domain?</a>
+      <br>
+      <?php 
+      //g-recaptcha-front includes a button unless specified otherwise
+      require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); 
+      ?>
+      <hr>
+    </form>
   
 
   <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
@@ -490,20 +508,6 @@ if($clubdomain != "null") {
       ?>
       <hr>
     </form>
-
-    <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
-            <h2 class="text-white">Use the Search Bar Above!</h2>
-            <p class="mb-5 lead text-white">Easily find information regarding a school's study club.</p>
-          </div>
-          <div class="col-md-6 ml-auto align-self-end">
-            <img src="https://<?php echo $_SERVER['HTTP_HOST']?>/images/online-study.png" alt="Image" class="img-fluid" style='width: 35%; height: auto;'>
-          </div>
-        </div>
-      </div>
-    </section>
 
 
 <?php
