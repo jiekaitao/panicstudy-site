@@ -103,11 +103,11 @@ print("ClubID:" . $xre);
 print("UserID:" . $_SESSION['id']);
 
 
-if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
+/*if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
     print("true");
 } else {
     print("false");
-}
+}*/
 
 ?>
 
