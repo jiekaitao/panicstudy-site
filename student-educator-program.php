@@ -41,32 +41,32 @@
             <h2 class="section-title mb-3">What is the student educator program?</h2>
             <p class="lead">This <b>peer education</b> program makes one-on-one tutoring possible! At the moment, we only support in-school tutoring.</p>
             <br>
-            <p>Steps to getting into this program:<br>
+            <i>Steps to getting into this program:</i><br>
             <br>
-            <ul>
+
               <?php if(null !== getClubFoundingDate($link, $_SESSION['domain'])) { ?>
 
                 <?php if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) { ?>
 
-                <li><b>Step 1:</b> Join your school's study club <i class="fas fa-check"></i></li>
+                <b>Step 1:</b> Join your school's study club <i class="fas fa-check"></i><br><br>
 
                 <?php } else { ?>
 
-                <li><b>Step 1:</b> Join your school's study club <i class="fa-solid fa-xmark"></i></li>
+                <b>Step 1:</b> Join your school's study club <i class="fa-solid fa-xmark"></i><br><br>
 
                 <?php } ?>
 
             <?php } else { ?>
 
-              <li><b>Step 1:</b> Create your school's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-clubs.php">online study club!</a></li>
+              <b>Step 1:</b> Create your school's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-clubs.php">online study club!</a><br><br>
 
             <?php } ?>
 
-            <li><b>Step 2:</b> Get your school's administration in on the scoop! Send them a nice email asking them to register for an administrator account. If you'd like, you can use our letter (attached below) containing all the information your school needs to properly implement our programs.</li>
+            <b>Step 2:</b> Get your school's administration in on the scoop! Send them a nice email asking them to register for an administrator account. If you'd like, you can use our letter (attached below) containing all the information your school needs to properly implement our programs.<br><br>
 
-            <li><b>Step 3:</b> Form a study pact so your school can exchange tutoring services with other schools, orphanages, or anywhere that needs your skills and abilities!</li>
+            <b>Step 3:</b> Form a study pact so your school can exchange tutoring services with other schools, orphanages, or anywhere that needs your skills and abilities. If saved an impoverished family $30 in tutoring fees, you effectively saved that family a day’s food budget.
 
-            </ul>
+
 
             </p>
             <br>
