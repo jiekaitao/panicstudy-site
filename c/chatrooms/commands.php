@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
     <br>
-    <h1>Prefix: /</h1>
+    <h1>Command Prefix: /</h1>
     <br>
     <br>
-    <h1>Members (Most supporters only, see message.php - Status should equal "supporter".)</h1>
+    <h1>Members</h1>
     <br>
     <h2>Command: report</h2>
     <h3>Args</h3>

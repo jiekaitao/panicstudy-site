@@ -60,7 +60,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               </tr>
               <tr>
                 <td>How do I join my club?</td>
-                <td>f</td>
+                <td>Test</td>
                 <td>1/29/2021</td>
               </tr>
               <!--tr>

@@ -83,13 +83,13 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.
     <div class="container">
     <div class="row">
         <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Chatroom </h1>
+        <h1 class="text-white font-weight-bold">Chatroom (Club Space)</h1>
         <div class="custom-breadcrumbs">
             <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Home</a> 
             <span class="mx-2 slash">/</span>
             <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Portal</a> 
             <span class="mx-2 slash">/</span>
-            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Club</a> 
+            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Club (Club Space)</a> 
             <span class="mx-2 slash">/</span>
             <span class="text-white"><strong>Chatroom</strong></span>
         </div>
@@ -97,8 +97,6 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.
     </div>
     </div>
 </section>
-
-<h1>General Chatroom</h1>
 <br>
 <style>
 /* CSS Document */
@@ -147,8 +145,8 @@ input { font:12px arial; }
 <div id="wrapperx" style="position: relative; left: -150px;">
 	<div id="menu">
 		<p class="welcome">Welcome, <b><?php echo $_SESSION['username']; ?></b></p>
-		<p class="logout"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/contact.php">Report User</a></p>
-		<p class="text-white"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/commands.php">Command List</a></p>
+		<!--p class="logout"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/contact.php">Report User</a></p-->
+		<!--p class="text-white"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/commands.php">Command List</a></p-->
 		<div style="clear:both">
     </div>
 </div>	
