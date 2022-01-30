@@ -70,7 +70,7 @@
 
             </p>
             <br>
-            <p>If you need any more clarification, please do not hesitate to <a href='contact'>contact.</a>
+            <p>If you need any more clarification or for us to step in and answer inquires for your school, please do not hesitate to <a href='contact'>contact.</a>
             <br>
           </div>
         </div>
