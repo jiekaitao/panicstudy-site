@@ -39,12 +39,12 @@
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">What is the student educator program?</h2>
-            <p class="lead">This <b>peer education</b> program makes one-on-one tutoring possible!</a></p>
+            <p class="lead">This <b>peer education</b> program makes one-on-one tutoring possible! At the moment, we only support in-school tutoring.</p>
             <br>
             <p>Steps to getting into this program:<br>
             <br>
             <ul>
-              <?php if(isset(getClubFoundingDate($link, $_SESSION['domain']))) { ?>
+              <?php if(null !== getClubFoundingDate($link, $_SESSION['domain'])) { ?>
 
                 <?php if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) { ?>
 
