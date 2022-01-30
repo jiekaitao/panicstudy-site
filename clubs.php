@@ -116,11 +116,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
 
 <hr>
 
-<center>
-<img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; align-content: center; width: 300px; height: auto; margin-top: 30px;">
-</center>
-
-
 <?php
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 //                                                     Scenario 0                                               //
@@ -511,6 +506,11 @@ if($scenario == 5) { ?>
 <?php } ?>
 <br>
 <br>
+
+<center>
+<img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; align-content: center; width: 300px; height: auto; margin-top: 30px;">
+</center>
+
 <br>
 <br>
 <br>
