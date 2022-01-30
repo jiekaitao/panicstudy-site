@@ -456,7 +456,7 @@ if($clubdomain != "null") {
 
 
 
-<?php }  else { ?>
+<?php } ?>
 
 <div class="main-frame">
       <br>
@@ -495,7 +495,8 @@ if($clubdomain != "null") {
 
 <?php
 
-}
+
+
 
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
