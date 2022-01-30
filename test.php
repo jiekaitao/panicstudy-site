@@ -255,7 +255,7 @@ echo $club_idFunc;
     echo "failed";
 }
 
-print("ClubID:" . $xre);
+//print("ClubID:" . $xre);
 
 
 
