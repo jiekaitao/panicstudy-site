@@ -44,6 +44,7 @@ function getClubID($link, $domain) {
 
     $sql = "SELECT club_id FROM clubs WHERE domain = ?";
     $stmt = mysqli_prepare($link, $sql);
+    die($link);
     mysqli_stmt_bind_param($stmt, "i", $param_clubid);
     $param_clubid = $domain;
     mysqli_stmt_execute($stmt);
