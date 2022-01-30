@@ -37,10 +37,18 @@ function checkEnrollment($link, $user_id, $club_id) {
 //                                                        clubs table                                           //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
-function getClubID($link, $domain) {
+function getClubID($domain) {
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     //Input is rivieraschools.com or 3
     //Do not put something like jietao@rivieraschools.com
+
+    define('DB_SERVER', getenv('DB_HOST'));
+define('DB_USERNAME', getenv('DB_USER'));
+define('DB_PASSWORD', getenv('DB_PASSWORD'));
+define('DB_NAME', getenv('DB_NAME'));
+ 
+/* Attempt to connect to MySQL database */
+$link = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
 
     $sql = "SELECT club_id FROM clubs WHERE domain = ?";
     $stmt = mysqli_prepare($link, $sql);
