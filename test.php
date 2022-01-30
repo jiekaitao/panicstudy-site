@@ -50,6 +50,8 @@ define('DB_NAME', getenv('DB_NAME'));
 /* Attempt to connect to MySQL database */
 $link = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
 
+echo "POIERWUPOWEIRU " . $domain . "werlgihwerog";
+
     $sql = "SELECT club_id FROM clubs WHERE domain = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_clubid);
