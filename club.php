@@ -107,27 +107,27 @@ if($clubdomain != "null") {
               <!--div class="col-6">
                 <a href="#" class="btn btn-block btn-light btn-md"><span class="icon-heart-o mr-2 text-danger"></span>Save Job</a>
               </div-->
-              <div class="col-6">
+
                 <?php 
                 
               if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $clubdomain)) == true) {
                 //The $clubdomain provided is the user's primary school and the user is enrolled ?>
 
-                  <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/portal" class="btn btn-block btn-primary btn-md">Club Portal &#8594;</a>
+                  <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/portal" style='align:right;' class="btn btn-block btn-primary btn-md">Club Portal &#8594;</a>
                 
               <?php } 
               
               if((checkEnrollment($link, $_SESSION['id'], getClubID($link, $clubdomain)) == false) && ($_SESSION['domain'] == $clubdomain)) {
                 //The $clubdomain provided is the user's primary school and the user is NOT enrolled ?>
 
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" class="btn btn-block btn-primary btn-md">Enroll &#8594;</a>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='align:right;' class="btn btn-block btn-primary btn-md">Enroll &#8594;</a>
                 
               <?php } ?>
 
 
 
 
-              </div>
+
             </div>
           </div>
         </div>
@@ -432,12 +432,13 @@ if($clubdomain != "null") {
 <?php } ?>
 
 <div class="main-frame">
-      <br>
-      <center><h4 class="classes-text">Search For a New Club!</h4></center>
     </div>
     <br>
     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
       <hr>
+      <br>
+      <center><h4 class="classes-text">Search For a New Club!</h4></center>
+      <br>
       <center>
       <input type="text" placeholder="Search Study Clubs by Domain – Ex: rivieraschools.com" style='width: 50%' class="form-control" name="club_domain" required>
       <br>
