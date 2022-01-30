@@ -211,4 +211,25 @@ function getClubType($link, $domainORclubid) {
     }
 }
 
+function getClubUserCount($link, $club_id) {
+
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "SELECT COUNT(*) FROM in_clubs WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_clubid);
+    $param_clubid = $club_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $users_count);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $users_count;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+
+}
+
 ?>
