@@ -452,26 +452,7 @@ if($clubdomain != "null") {
         </div>
       </div>
     </section>
-<?php } else { //$displayClub is "null" ?>
-
-  <div class="main-frame">
-      <br>
-      <center><h4 class="classes-text">Search For a New Club!</h4></center>
-    </div>
-    <br>
-    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-      <hr>
-      <center>
-      <input type="text" placeholder="Search Study Clubs by Domain – Ex: rivieraschools.com" style='width: 50%' class="form-control" name="club_domain" required>
-      <br>
-      <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains">What is a domain?</a>
-      <br>
-      <?php 
-      //g-recaptcha-front includes a button unless specified otherwise
-      require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); 
-      ?>
-      <hr>
-    </form>
+<?php } elseif ($displayClub == null) { //$displayClub is "null" ?>
   
 
   <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
@@ -489,9 +470,32 @@ if($clubdomain != "null") {
     </section>
 
 
-<?php } ?>
+<?php }  else { ?>
+
+<div class="main-frame">
+      <br>
+      <center><h4 class="classes-text">Search For a New Club!</h4></center>
+    </div>
+    <br>
+    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+      <hr>
+      <center>
+      <input type="text" placeholder="Search Study Clubs by Domain – Ex: rivieraschools.com" style='width: 50%' class="form-control" name="club_domain" required>
+      <br>
+      <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains">What is a domain?</a>
+      <br>
+      <?php 
+      //g-recaptcha-front includes a button unless specified otherwise
+      require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); 
+      ?>
+      <hr>
+    </form>
 
 
 <?php
+
+}
+
+
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 ?>
