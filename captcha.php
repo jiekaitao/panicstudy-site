@@ -351,7 +351,7 @@ if($_SESSION['captcha_req']==true) {
 
 <!-- Google reCAPTCHA box -->
 <div class='slide-in-elliptic-top-fwd'>
-	<div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca"></div>
+	<div class="g-recaptcha" data-sitekey="6LfGplweAAAAAJvUg8NZnItn-abu_0k3AHw6ncE6"></div>
 	<br>
 	<input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
 	<i style='font-size: 0.6em;' onclick="window.location.href='https://panicstudy.com/captcha-help'" class="learn-more">Learn More</i>

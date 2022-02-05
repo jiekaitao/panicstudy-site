@@ -16,7 +16,7 @@ if(isset($_POST['g-recaptcha-response']) && !empty($_POST['g-recaptcha-response'
         //pass
 
     } else {
-        //asian failure
+
         $_SESSION['captcha_err'] = "1";
         header('Location: '.$_SERVER["HTTP_REFERER"].'');
         exit();
