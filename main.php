@@ -142,10 +142,8 @@ if($_SESSION["page"] == "main") {
 
 <div class="fade-in" style='animation-delay: 2.4s;'>
 <p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></q></a></p>
-</div>
 
-
-<div class="sticky-container" style="position: absolute;">
+<div class="sticky-container" style="left: 100px;">
   <div class="sticky-outer">
     <div class="sticky">
       <svg width="0" height="0">
@@ -166,6 +164,11 @@ if($_SESSION["page"] == "main") {
     </div>
   </div>
 </div>
+
+</div>
+
+
+
 
 
 
