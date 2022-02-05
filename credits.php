@@ -87,7 +87,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br>
       <br>
       <br-->
-      <h2>Back-End Developers</h2>
+      <h2>Back-End Team</h2>
 
       <table>
         <tr>
@@ -98,11 +98,34 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>Andrew Tamayo</td>
-          <td>293 Commits w/ 64 Hours Planning & Coding</td>
+          <td>293 Commits w/ 14+ Hours Coding</td>
           <td>7 : 1</td>
           <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
         </tr>
       </table>
+      <br>
+      <br>
+      <h2>Front-End Team</h2>
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Contributions</th>
+        <th>Code To Plan Ratio</th>
+        <!--th>GitHub</th-->
+      </tr>
+      <tr>
+        <td>Santiago Lardiez</td>
+        <td>41 Lifetime Commits w/ 4 Hours Coding</td>
+        <td>1 : 1</td>
+        <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
+      </tr>
+      <tr>
+        <td>Sirikorn Unsri</td>
+        <td>22 Lifetime Commits w/ 3 Hours Coding</td>
+        <td>1 : 3</td>
+        <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
+      </tr>
+    </table>
       <br>
       <br>
       <br>
@@ -112,14 +135,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <tr>
           <th>Name</th>
           <th>Contributions</th>
-        </tr>
-        <tr>
-          <td>Santiago Lardiez</td>
-          <td>41 Lifetime Commits w/ 7 Hours Planning & FE Coding</td>
-        </tr>
-        <tr>
-          <td>Sirikorn Unsri</td>
-          <td>22 Lifetime Commits w/ 7 Hours Planning & FE Coding</td>
         </tr>
         <tr>
           <td>Taran Ramu</td>
