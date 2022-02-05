@@ -64,9 +64,7 @@
 
             <b>Step 2:</b> Get your school's administration in on the scoop! Send them a nice email asking them to register for an administrator account. If you'd like, you can use our letter (attached below) containing all the information your school needs to properly implement our programs.<br><br>
 
-            <b>Step 3:</b> Form a study pact so your school can exchange tutoring services with other schools, orphanages, or anywhere that needs your skills and abilities. If saved an impoverished family $30 in tutoring fees, you effectively saved that family a day’s food budget.
-
-
+            <span style="opacity: 0.2;"><b>Step 3:</b> Form a study pact so your school can exchange tutoring services with other schools, orphanages, or anywhere that needs your skills and abilities. If saved an impoverished family $30 in tutoring fees, you effectively saved that family a day’s food budget. <b><i>Coming soon...</b></i></span>
 
             </p>
             <br>
