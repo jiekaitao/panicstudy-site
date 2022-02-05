@@ -102,6 +102,12 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <td>1 : 3</td>
           <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
         </tr>
+        <tr>
+          <td>Taran Ramu</td>
+          <td>7 Lifetime Commits w/ 3+ Hours Coding, and UI/UX Dev</td>
+          <td>1 : 2</td>
+          <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
+        </tr>
       </table>
       <br>
       <br>
