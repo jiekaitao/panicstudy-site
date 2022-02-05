@@ -28,14 +28,14 @@ if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_bind_result($stmt, $hours);
         mysqli_stmt_fetch($stmt);
 
-        die("User " . $param_username . "has " . $hours . "hours! :)");
+        //die("User " . $param_username . "has " . $hours . "hours! :)");
         $_SESSION['hours_temp_var'] = $hours;
         $_SESSION['username_temp_var_external'] = $_POST['username'];
         header('location: https://'.$_SERVER["HTTP_HOST"].'/check-hours');
         exit();
 
     } else {
-        die("User " . $param_username . "has no user! :)");
+        //die("User " . $param_username . "has no user! :)");
         $_SESSION['check-hours-toast'] = "no user";
         $_SESSION['hours_temp_var'] = null;
         header('location: https://'.$_SERVER["HTTP_HOST"].'/check-hours');

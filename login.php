@@ -507,7 +507,7 @@ footer a {
 			<span>or use your email for registration</span>
       <input type="text" placeholder="First & Last Name" name="name" />
 			<input type="email" placeholder="Email" name="email" readonly="" onfocus="this.removeAttribute('readonly');"/>
-			<input type="password" id="password" placeholder="Password (min 6 chars)" name="password" />
+			<input type="password" id="password" placeholder="Password (min 6 chars)" name="password" minlength="6"/>
 
       <button>Sign Up</button>
 
@@ -598,7 +598,7 @@ footer a {
 
 <footer style='opacity: 0.9;'>
 	<p>
-    WRPC | &copy;<script type="text/javascript">document.write(new Date().getFullYear());</script> All rights reserved 
+    Panic Study | &copy;<script type="text/javascript">document.write(new Date().getFullYear());</script> All rights reserved 
 		- By signing up you are agreeing to the <a target="_blank" href="<?php $_SERVER['HTTP_HOST'] ?>/privacy">privacy</a> 
         and <a target="_blank" href="<?php $_SERVER['HTTP_HOST'] ?>/terms">legal</a> terms.
 	</p>
