@@ -262,7 +262,7 @@ if($_SESSION["page"] == "main") {
 <p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></q></a></p>
 
 <div class='div99'>
-  <a href="javascript:;" class="button" id="add_new">Add New Note</a>
+
   <div id="board">
     
 </div>
@@ -925,4 +925,30 @@ if ($_SESSION['loggedin'] == true) {
 // Close connection
 mysqli_close($link);
 ?>
+
+<script>
+
+var noteTemp =  '<div class="note">'
+				+	'<a href="javascript:;" class="button remove">X</a>'
+				+ 	'<div class="note_cnt">'
+				+		'<textarea class="title" placeholder="Enter note title"></textarea>'
+				+ 		'<textarea class="cnt" placeholder="Enter note description here"></textarea>'
+				+	'</div> '
+				+'</div>';
+
+var noteZindex = 1;
+
+  $(document).ready(function() {
+    
+    $("#board").height($(document).height());
+    
+    $("#add_new").click(newNote);
+    
+    $('.remove').click(deleteNote);
+    newNote();
+	  
+    return false;
+});
+  </script>
+
 <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); ?>
