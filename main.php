@@ -261,15 +261,6 @@ if($_SESSION["page"] == "main") {
 <div class="fade-in" style='animation-delay: 2.4s;'>
 <p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></q></a></p>
 
-<head>
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-		<title>Sticky Notes board</title>
-		<meta name="description" content="Sticky Notes by Edmond Ko">
-    <meta name="author" content="Edmond Ko">
- 		<link href='https://fonts.googleapis.com/css?family=Gloria+Hallelujah' rel='stylesheet' type='text/css'>
-	
-	</head>
 	<div class='div99'>
 		<a href="javascript:;" class="button" id="add_new">Add New Note</a>
 		<div id="board">
