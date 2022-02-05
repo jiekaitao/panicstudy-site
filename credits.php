@@ -87,7 +87,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br>
       <br>
       <br-->
-      <h2>Significant Back-End Developers</h2>
+      <h2>Back-End Developers</h2>
 
       <table>
         <tr>
@@ -100,7 +100,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <td>Andrew Tamayo</td>
           <td>293 Commits w/ 64 Hours Planning & Coding</td>
           <td>7 : 1</td>
-          <td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td>
+          <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
         </tr>
       </table>
       <br>
@@ -141,6 +141,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>https://codepen.io/rafaelavlucas/pen/NWWQNjZ</td>
+        </tr>
+        <tr>
           <td>https://codepen.io/team/nclud/pen/doGgLG</td>
         </tr>
       </table>
