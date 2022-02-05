@@ -54,6 +54,7 @@ function checkMisc() {
   $_SESSION['page']=='tuteeform' ||
   $_SESSION['page']=='nhsform' ||
   $_SESSION['page']=='tutor Form' ||
+  $_SESSION['page']=='student Educator Program' ||
   $_SESSION['page']=='commands') { ?>
   
   <a href="#" class="active">Misc.</a><?php } else { ?>
