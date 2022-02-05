@@ -130,6 +130,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <td>1 Lifetime Commit w/ 2 Hours Coding & UI/UX Dev</td>
         <td>1 : 9</td>
         <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
+      </tr>
     </table>
       <br>
       <br>
