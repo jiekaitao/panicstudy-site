@@ -145,7 +145,7 @@ if($_SESSION["page"] == "main") {
 </div>
 
 
-<div class="sticky-container" style="position: absolute; top: 50%; left: 30px;">
+<div class="sticky-container" style="position: absolute;">
   <div class="sticky-outer">
     <div class="sticky">
       <svg width="0" height="0">
