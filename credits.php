@@ -98,8 +98,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>Andrew Tamayo</td>
-          <td>293 Commits w/ 14+ Hours Coding</td>
-          <td>7 : 1</td>
+          <td>293 Lifetime Commits w/ 14+ Hours Coding</td>
+          <td>1 : 3</td>
           <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
         </tr>
       </table>
@@ -125,6 +125,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <td>1 : 3</td>
         <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
       </tr>
+      <tr>
+        <td>Pedro De Castilho</td>
+        <td>1 Lifetime Commit w/ 2 Hours Coding & UI/UX Dev</td>
+        <td>1 : 9</td>
+        <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
     </table>
       <br>
       <br>
@@ -137,12 +142,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <th>Contributions</th>
         </tr>
         <tr>
-          <td>Taran Ramu</td>
-          <td>6 Hours Planning & UX/UI Dev</td>
-        </tr>
-        <tr>
-          <td>Pedro De Castilho</td>
-          <td>1 Lifetime Commit w/ 4 Hours Planning, FE Coding & UI/UX Dev</td>
+          <td>Mr. Brett Bernstein</td>
+          <td>Our wonderful computer science teacher that brought us to the world of Heroku, Github, and the IoT!</td>
         </tr>
       </table>
       <br>
