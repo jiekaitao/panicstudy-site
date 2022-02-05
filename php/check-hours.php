@@ -35,6 +35,7 @@ if (mysqli_stmt_execute($stmt)) {
         exit();
 
     } else {
+        die("User " . $param_username . "has no user! :)");
         $_SESSION['check-hours-toast'] = "no user";
         $_SESSION['hours_temp_var'] = null;
         header('location: https://'.$_SERVER["HTTP_HOST"].'/check-hours');
