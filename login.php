@@ -40,8 +40,9 @@ $url = $_GET['location'];
 
 $final_url = "https://" . $_SERVER["HTTP_HOST"] . $url;
 
-define('SITE_KEY', getenv('captcha_key'));
-define('SECRET_KEY', getenv('captcha_key_challenge'));
+//V3 recaptcha
+define('SITE_KEY', getenv('6LcVsFweAAAAAIjyaG9Lphno6h4e8--rziZJjfgc'));
+define('SECRET_KEY', getenv('6LcVsFweAAAAAIKQynmynmDBnbvTuzMgTcu07jKs'));
 
 $_SESSION['captcha-verified'] = false;
 ?>
