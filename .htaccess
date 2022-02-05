@@ -20,8 +20,8 @@ RewriteRule ^([^\.]+)$ $1.php [NC,L]
 ErrorDocument 404 /404.php
 
 SetEnv captcha-filter-strength "0.8"
-SetEnv captcha_key "6Lc6NMoZAAAAAA4btvDUPo0o3D6QRFp-x_ax_FGr"
-SetEnv captcha_key_challenge "6LfEO8oZAAAAAL1s6QGC0d7341ATmQh-OuYM9Mu9"
+SetEnv captcha_key "6LfGplweAAAAAJvUg8NZnItn-abu_0k3AHw6ncE6"
+SetEnv captcha_key_challenge "6LfGplweAAAAAC0zoslPaG_jvAwU2oAole24uCIa"
 SetEnv CLEARDB_DATABASE_URL "mysql://b62bf19af9e4c2:d3decbad@us-cdbr-east-06.cleardb.net/heroku_a0100a60d78baad?reconnect=true"
 SetEnv DB_HOST "us-cdbr-east-06.cleardb.net"
 SetEnv DB_NAME "heroku_a0100a60d78baad"
