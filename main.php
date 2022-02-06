@@ -10,9 +10,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 ?>
 
 
+
+
 <!-- HOME -->
 
 <link href="https://fonts.googleapis.com/css?family=Raleway:200,100,400" rel="stylesheet" type="text/css" />
+<link href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/stickyNote.css" rel="stylesheet" type="text/css" />
 <section class="home-section section-hero overlay bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
 
 <div class="container">
@@ -54,6 +57,27 @@ if($_SESSION["page"] == "main") {
 
 <div class="fade-in" style='animation-delay: 2.4s;'>
 <p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></q></a></p>
+
+<div class="container bootstrap snippets bootdeys">
+<div class="row">
+
+    
+    <div class="content-card" style='position: absolute; left: -160px; bottom: 130px;'>
+        <div class="card-big-shadow">
+            <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
+                <div class="content">
+                    <h6 class="category">Best cards</h6>
+                    <h4 class="title"><a href="#">Yellow Card</a></h4>
+                    <p class="description">What all of these have in common is that they're pulling information out of the app or the service and making it relevant to the moment. </p>
+                </div>
+            </div> 
+        </div>
+    </div>
+
+        </div>
+    </div>
+</div>
+</div>
 
 <script>
 

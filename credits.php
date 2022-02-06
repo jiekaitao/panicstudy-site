@@ -168,6 +168,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <tr>
           <td>https://codepen.io/team/nclud/pen/doGgLG</td>
         </tr>
+        <tr>
+          <td>https://www.bootdey.com/snippets/view/Note-cards</td>
+        </tr>
       </table>
 
       <br>

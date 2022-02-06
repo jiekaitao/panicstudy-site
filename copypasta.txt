@@ -1,0 +1,5 @@
+PHP
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php");
+
+HTML
+href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"

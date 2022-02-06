@@ -124,9 +124,7 @@
       <br>
       <br>
       <br>
-      <h1 style='color: white; font-size: 5em;'>Sorry! This is still being worked on. 
-        <br>It's either this or reading Huckleberry Finn. 
-        <br>And I need to raise my english grade, among other things ;-;</h1><br><br>
+      <h1 style='color: white; font-size: 5em;'>Sorry! This is still being worked on.</h1><br><br>
       <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>' style='font-size: 5em;'> Back Home</a>
     </center>
 <div class="shadow"></div>
