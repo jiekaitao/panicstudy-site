@@ -67,7 +67,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
     }
-} 
+}
 
 
 
@@ -75,56 +75,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         // Include config file
         require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
-        function checkUniqueUsername($link, $generatedUN) {
-            $sql = "SELECT name FROM users WHERE username = ?";
-            $stmt = mysqli_prepare($link, $sql);
-            mysqli_stmt_bind_param($stmt, "s", $param_generatedUN);
-            $param_generatedUN = $generatedUN;
-            if (mysqli_stmt_execute($stmt)) {
-            mysqli_stmt_store_result($stmt);
-            if (mysqli_stmt_num_rows($stmt) == 1) {
-                //Someone with same un exists
-                return false;
-                } else {
-                //It is true that the username is unique
-                return true;
-                }
-            } else {
-                $_SESSION['reg_err'] = "php error";
-                header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
-                exit();
-            }
-        }
-
-        function genUsername($link) {
-            $name     = $_SESSION["name-stored"];
-            $email    = $_SESSION["email-stored"];
-            $password = $_SESSION["password-stored"];
-            // Get Username
-            $mailid = $email;
-            $random_id = rand(1231, 9999);
-            $username_naked = strstr($mailid, '@', true);
-            $username = $username_naked."#".$random_id; 
-
-            if(checkUniqueUsername($link, $username) == false) {
-                $username = genUsername($link);
-            } else {
-                return $username;
-            }
-        } 
-
-        // Prepare a select statement to check if their is (SOMEHOW) someone with the same username.
-        // Keep doing it until a unique username is found
-        $username = genUsername($link); 
-
-
-
-
-
-////////
-
-
-        /*
         $name     = $_SESSION["name-stored"];
         $email    = $_SESSION["email-stored"];
         $password = $_SESSION["password-stored"];
@@ -138,15 +88,17 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         if ($stmt = mysqli_prepare($link, $sql)) {
             // Bind variables to the prepared statement as parameters
             mysqli_stmt_bind_param($stmt, "s", $param_username);
+
             // Set parameters
             $param_username = $username;
             
             // Attempt to execute the prepared statement
             if (mysqli_stmt_execute($stmt)) {
-
+                /* store result */
                 mysqli_stmt_store_result($stmt);
                 
                 if (mysqli_stmt_num_rows($stmt) == 1) {
+
                 } else {
                     // Get Username
                     $mailid = $email;
@@ -159,14 +111,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
                 }
             } else {
                 $_SESSION['reg_err'] = "php error";
+                header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
                 exit();
             }
         }
         // Close statement
         mysqli_stmt_close($stmt);
-        */
     
-
 
     //get domain
     $getdomain = $_SESSION["email-stored"];
@@ -203,6 +154,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
                     $_SESSION['email_err'] = "taken";
                     header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
                     exit();
+                } else {
+
                 }
             } else {
                 $_SESSION['reg_err'] = "php error";
@@ -311,7 +264,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
                 $domain_name = substr(strrchr($email, "@"), 1);
                 echo "Domain name is :" . $domain_name;
-                //if (checkdnsrr($domain_name, "MX")) {
+                if (checkdnsrr($domain_name, "MX")) {
                     $_SESSION['captcha-verified']=false;
                     // this is a valid email domain! 
                     
@@ -337,13 +290,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
                     $_SESSION["toast_sign_up"] = true;
                     $_SESSION["successful_register"] = true;
-                    header('location: https://'.$_SERVER["HTTP_HOST"].'');
+                    header('location: https://'.$_SERVER["HTTP_HOST"].'/welcome-page/index');
                     exit();
-                /*} else {
+                } else {
                     $_SESSION['email_err'] = "temp mail";
-                    header('location: https://'.$_SERVER["HTTP_HOST"].'');
+                    header('location: https://'.$_SERVER["HTTP_HOST"].'/welcome-page/index');
                     exit();
-                }*/
+                }
                 
             }
         }
