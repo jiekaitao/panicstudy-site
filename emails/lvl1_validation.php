@@ -158,8 +158,35 @@ strong{font-weight:bold;}
                                           <td width='560' valign='top' align='center' style='padding:0;Margin:0;'> 
                                            <table style='mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;background-position:left top;' width='100%' cellspacing='0' cellpadding='0' role='presentation'> 
                                              <tr style='border-collapse:collapse;'> 
-                                              <td align='center' style='padding:0;Margin:0;padding-top:5px;padding-bottom:5px;font-size:0;'><img src='https://jiekaitao.github.io/assets/ps-img/online-study.png' width='250'></td> 
+                                              <td align='center' style='padding:0;Margin:0;padding-top:5px;padding-bottom:5px;font-size:0;'><img src='https://jiekaitao.github.io/assets/ps-img/lvlup1.png' width='80'></td> 
                                              </tr> 
+
+
+
+
+                                             <?php 
+                                             
+                                             if(getClubLogo($link, $domain_temp) == 'f') { 
+                                                $clubImgSrc = 'https://panicstudy.com/images/school-png.png';
+                                             } else { 
+                                                $clubImgSrc = getClubLogo($link, $domain_temp);
+                                            }
+
+                                            ?>
+
+
+
+                                             <tr style='border-collapse:collapse;'> 
+                                              <td align='center' style='padding:0;Margin:0;padding-top:5px;padding-bottom:5px;font-size:0;'><img src='<?php echo htmlspecialchars($clubImgSrc); ?>' width='250'></td> 
+                                             </tr> 
+
+
+
+
+
+
+
+
                                              <tr style='border-collapse:collapse;'> 
                                               <td align='center' style='padding:0;Margin:0;padding-top:15px;padding-bottom:15px;'><h1 style='Margin:0;line-height:24px;mso-line-height-rule:exactly;font-family:arial, "."helvetica neue".", helvetica, sans-serif;font-size:20px;font-style:normal;font-weight:normal;color:#333333;'><strong>Your study club has achieved Level 1 verification! </strong></h1></td> 
                                              </tr> 
@@ -296,8 +323,17 @@ strong{font-weight:bold;}
                                           <td width='560' valign='top' align='center' style='padding:0;Margin:0;'> 
                                            <table width='100%' cellspacing='0' cellpadding='0' role='presentation' style='mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;'> 
                                              <tr style='border-collapse:collapse;'> 
-                                              <td align='center' style='padding:0;Margin:0;'><p style='Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:12px;font-family:helvetica, "."helvetica neue".", arial, verdana, sans-serif;line-height:18px;color:#666666;'>This email was sent to ".$_SESSION['email']." from Panic Study, a website from WRPC, because you are a verified member on our website and somebody with the same email domain as you have just created an online study club of the 'school' varient. This is different from public study clubs, because only users with the same email domain as you can participate. Thanks for taking the time to read this email! </p></td> 
-                                             </tr> 
+                                              <td align='center' style='padding:0;Margin:0;'><p style='Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:12px;font-family:helvetica, "."helvetica neue".", arial, verdana, sans-serif;line-height:18px;color:#666666;'>
+                                              
+                                              
+                                              
+                                              
+                                              This email was sent to ".$_SESSION['email']." from Panic Study, because you are enrolled in your school's club, which just achieved level one validation. </p></td> 
+                                             
+                                            
+                                            
+                                            
+                                            </tr> 
                                            </table></td> 
                                          </tr> 
                                        </table></td> 
