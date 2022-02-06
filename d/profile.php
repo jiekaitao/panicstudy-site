@@ -1,5 +1,24 @@
 <?php session_start();
 
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+
+  if(isset($_POST['name']) && preg_match('/^[\p{L&} -]+$/u', $_POST['name'])) {
+
+      if(updateName($link, $_POST['name'], $_SESSION['email'])) {
+        $_SESSION['informationUpdated'] = true;
+      }
+
+  } else {
+    die('gwerewrg');
+      $_SESSION['informationUpdated'] = "error";
+  }
+
+}
+
 if($_SESSION['redirected']!='yes') {
     $_SESSION['redirected'] = 'yes';
     header("Location: https://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"], true, 301);
@@ -14,7 +33,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'');
     exit;
   }
-  require_once "refreshdata.php";
+
 ?>
 
 <!DOCTYPE html>
@@ -41,6 +60,11 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     <meta name="language" content="English">
     <meta name="author" content="WRPC">
     <meta name="memes" content="yeet">
+
+    <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
+    <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
+    <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.toast.css">
+
 
     <script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 
@@ -95,7 +119,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
         <nav class="navbar navbar-dark align-items-start sidebar sidebar-dark accordion bg-gradient-primary p-0">
             <div class="container-fluid d-flex flex-column p-0" style='position: relative; top: -110px;'>
                 <a class="navbar-brand d-flex justify-content-center align-items-center sidebar-brand m-0" href="#">
-                    <div class="sidebar-brand-icon"><a src="https://github.com/rps-wrpc"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: 10px; max-width:35%; height: auto;'></img></a></div>
+                    <div class="sidebar-brand-icon"><a src="https://github.com/rps-wrpc"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: -60px; max-width:35%; height: auto;'></img></a></div>
                     <div class="sidebar-brand-text mx-3"><span></span></div>
                 </a>
                 <hr class="sidebar-divider my-0">
@@ -132,96 +156,20 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                     </form>
                                 </div>
                             </li>
-                            <!--li class="nav-item dropdown no-arrow mx-1" role="presentation">
-                                <div class="nav-item dropdown no-arrow"><a class="dropdown-toggle nav-link" data-toggle="dropdown" aria-expanded="false" href="#"><span class="badge badge-danger badge-counter">3+</span><i class="fas fa-bell fa-fw"></i></a>
-                                    <div class="dropdown-menu dropdown-menu-right dropdown-list dropdown-menu-right animated--grow-in"
-                                        role="menu">
-                                        <h6 class="dropdown-header">alerts center</h6>
-                                        <a class="d-flex align-items-center dropdown-item" href="https://github.com/rps-wrpc/wanted" target="_blank">
-                                            <div class="mr-3">
-                                                <div class="bg-primary icon-circle"><i class="fas fa-file-alt text-white"></i></div>
-                                            </div>
-                                            <div><span class="small text-gray-500">April 3, 2020</span>
-                                                <p>Looking for computer programmers with a bit of knowledge of any language!</p>
-                                            </div>
-                                        </a>
-                                        <a class="d-flex align-items-center dropdown-item" href="#">
-                                            <div class="mr-3">
-                                                <div class="bg-primary icon-circle"><i class="fas fa-file-alt text-white"></i></div>
-                                            </div>
-                                            <div><span class="small text-gray-500">March 20, 2020</span>
-                                                <p>Stay safe everyone!</p>
-                                            </div>
-                                        </a>
-                                        <a class="d-flex align-items-center dropdown-item" href="#">
-                                            <div class="mr-3">
-                                                <div class="bg-warning icon-circle"><i class="fas fa-exclamation-triangle text-white"></i></div>
-                                            </div>
-                                            <div><span class="small text-gray-500">2020</span>
-                                                <p>This page is not complete yet! Sorry</p>
-                                            </div>
-                                        </a><a class="text-center dropdown-item small text-gray-500" href="#">Show All Alerts</a></div>
-                                </div>
-                            </li-->
-                            <!--li class="nav-item dropdown no-arrow mx-1" role="presentation" style='visibility: hidden;'>
-                                <div class="nav-item dropdown no-arrow"><a class="dropdown-toggle nav-link" data-toggle="dropdown" aria-expanded="false" href="#"><i class="fas fa-envelope fa-fw"></i><span class="badge badge-danger badge-counter">7</span></a>
-                                    <div class="dropdown-menu dropdown-menu-right dropdown-list dropdown-menu-right animated--grow-in"
-                                        role="menu">
-                                        <h6 class="dropdown-header">alerts center</h6>
-                                        <a class="d-flex align-items-center dropdown-item" href="#">
-                                            <div class="dropdown-list-image mr-3"><img class="rounded-circle" src="assets/img/avatars/avatar4.jpeg?h=fefb30b61c8459a66bd338b7d790c3d5">
-                                                <div class="bg-success status-indicator"></div>
-                                            </div>
-                                            <div class="font-weight-bold">
-                                                <div class="text-truncate"><span>Hi there! I am wondering if you can help me with a problem I've been having.</span></div>
-                                                <p class="small text-gray-500 mb-0">Emily Fowler - 58m</p>
-                                            </div>
-                                        </a>
-                                        <a class="d-flex align-items-center dropdown-item" href="#">
-                                            <div class="dropdown-list-image mr-3"><img class="rounded-circle" src="assets/img/avatars/avatar2.jpeg?h=5d142be9441885f0935b84cf739d4112">
-                                                <div class="status-indicator"></div>
-                                            </div>
-                                            <div class="font-weight-bold">
-                                                <div class="text-truncate"><span>I have the photos that you ordered last month!</span></div>
-                                                <p class="small text-gray-500 mb-0">Jae Chun - 1d</p>
-                                            </div>
-                                        </a>
-                                        <a class="d-flex align-items-center dropdown-item" href="#">
-                                            <div class="dropdown-list-image mr-3"><img class="rounded-circle" src="assets/img/avatars/avatar3.jpeg?h=c5166867f10a4e454b5b2ae8d63268b3">
-                                                <div class="bg-warning status-indicator"></div>
-                                            </div>
-                                            <div class="font-weight-bold">
-                                                <div class="text-truncate"><span>Last month's report looks great, I am very happy with the progress so far, keep up the good work!</span></div>
-                                                <p class="small text-gray-500 mb-0">Morgan Alvarez - 2d</p>
-                                            </div>
-                                        </a>
-                                        <a class="d-flex align-items-center dropdown-item" href="#">
-                                            <div class="dropdown-list-image mr-3"><img class="rounded-circle" src="assets/img/avatars/avatar5.jpeg?h=35dc45edbcda6b3fc752dab2b0f082ea">
-                                                <div class="bg-success status-indicator"></div>
-                                            </div>
-                                            <div class="font-weight-bold">
-                                                <div class="text-truncate"><span>Am I a good boy? The reason I ask is because someone told me that people say this to all dogs, even if they aren't good...</span></div>
-                                                <p class="small text-gray-500 mb-0">Chicken the Dog · 2w</p>
-                                            </div>
-                                        </a><a class="text-center dropdown-item small text-gray-500" href="#">Show All Alerts</a></div>
-                                </div>
-                                <div class="shadow dropdown-list dropdown-menu dropdown-menu-right" aria-labelledby="alertsDropdown"></div>
-                            </li-->
+
                             <div class="d-none d-sm-block topbar-divider"></div>
                             <li class="nav-item dropdown no-arrow" role="presentation">
                                 <div class="nav-item dropdown no-arrow"><a class="dropdown-toggle nav-link" data-toggle="dropdown" aria-expanded="false" href="#"><span class="d-none d-lg-inline mr-2 text-gray-600 small"><?php echo htmlspecialchars($_SESSION["email"]); ?></span><img class="border rounded-circle img-profile" src="./assets/img/white.jpg"></a>
                                     <div
-                                        class="dropdown-menu shadow dropdown-menu-right animated--grow-in" role="menu"><a class="dropdown-item" role="presentation" href="profile.php"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Profile</a><a class="dropdown-item" role="presentation" href="#"><i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Settings</a>
-                                        <!--a
-                                            class="dropdown-item" role="presentation" href="#"><i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Activity log</a-->
-                                            <div class="dropdown-divider"></div><a class="dropdown-item" role="presentation" href="<?php $_SERVER['HTTP_HOST'] ?>/logout"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Logout</a></div>
+                                        class="dropdown-menu shadow dropdown-menu-right animated--grow-in" role="menu"><a class="dropdown-item" role="presentation" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/d/profile"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Profile</a><a class="dropdown-item" role="presentation" href="#"><i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Settings</a>
+                                            <div class="dropdown-divider"></div><a class="dropdown-item" role="presentation" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/logout"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Logout</a></div>
                     </div>
                     </li>
                     </ul>
             </div>
             </nav>
             <div class="container-fluid">
-                <h3 class="text-dark mb-4"><?php echo htmlspecialchars($_SESSION["firstname"]); ?>'s Profile</h3>
+                <h3 class="text-dark mb-4"><?php echo htmlspecialchars($_SESSION["name"]); ?>'s Profile</h3>
                 <div class="row mb-3">
                     <div class="col-lg-4">
                         <!--div class="card mb-3">
@@ -298,7 +246,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                     <div class="card-body">
                         <div class="row">
                             <div class="col-md-6">
-                            <form>
+                            <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
                                 <div class="form-row">
                                 <div class="col">
                                         <div class="form-group"><label for="emailf"><strong>Username&nbsp;</strong>🔒<br></label><input class="form-control" type="emailf" placeholder="<?php echo htmlspecialchars($_SESSION["username"]); ?>" name="emailf" disabled></div>
@@ -309,7 +257,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                 </div>
                                 <div class="form-row">
                                     <div class="col">
-                                        <div class="form-group"><label for="firstname"><strong>Name</strong></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["firstname"]); ?>" name="firstname"></div>
+                                        <div class="form-group"><label for="name"><strong>Name</strong></label><input class="form-control" type="text" placeholder="Name" name="name" value="<?php echo htmlspecialchars($_SESSION["name"]); ?>"></input></div>
                                     </div>
                                     <!--div class="col">
                                         <div class="form-group"><label for="lastname"><strong>Last Name</strong></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["lastname"]); ?>" name="lastname"></div>
@@ -345,7 +293,6 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                         </div>
                     </div-->
 
-
                     <div class="card shadow mb-5">
                     <div class="card-header py-3">
                         <p class="text-primary m-0 font-weight-bold">Miscellaneous&nbsp;</p>
@@ -353,8 +300,8 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                     <div class="card-body">
                         <div class="row">
                             <div class="col-md-6">
-                                <form>
-                                    <div class="form-group"><label for="bio"><strong>Bio</strong> (Only shown to verified club members)<br></label><textarea class="form-control" rows="4" name="bio" maxlength="500" placeholder="<?php echo htmlspecialchars($_SESSION["bio"]); ?>"></textarea></div>
+                            <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+                                    <div class="form-group"><label for="bio"><strong>Bio</strong> (Only shown to verified members of your club)<br></label><textarea class="form-control" rows="4" name="bio" maxlength="500" placeholder="Type something to make your profile unique!!"><?php echo htmlspecialchars(getBio($link, $_SESSION['email'])); ?></textarea></div>
                                     <div class="form-group">
                                     <!--if empty, assume False-->
                                     <!--div class="custom-control custom-switch"><input class="custom-control-input" type="checkbox" id="formCheck-1" name="private" value="private"><label class="custom-control-label" for="formCheck-1"><strong>Show only to WRPC members</strong></label></div-->
@@ -380,6 +327,52 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
         <div class="container my-auto">
             <div class="text-center my-auto copyright"><span>Panic Study!</span></div>
         </div>
+
+<?php if($_SESSION['informationUpdated']==true && $_SESSION['toast_sign_up']<>"null") { 
+$_SESSION['informationUpdated']="null";
+?>
+<script>
+$.toast({
+text: "Information Updated", // Text that is to be shown in the toast
+heading: 'Success!', // Optional heading to be shown on the toast
+icon: 'success', // Type of toast icon
+showHideTransition: 'slide', // fade, slide or plain
+allowToastClose: true, // Boolean value true or false
+hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+textAlign: 'left',  // Text alignment i.e. left, right or center
+loader: true,  // Whether to show loader or not. True by default
+loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if($_SESSION['informationUpdated'] == "error") { $_SESSION['foundClub'] = "null";
+//Origin: club.php
+?>
+<script>
+    $.toast({
+    text: "Error! Club with given domain not found.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+
+
     </footer>
     </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a></div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>

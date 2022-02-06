@@ -6,6 +6,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     exit;
   }
 require_once "refreshdata.php";
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 
 ?>
 
@@ -87,7 +88,7 @@ require_once "refreshdata.php";
         <nav class="navbar navbar-dark align-items-start sidebar sidebar-dark accordion bg-gradient-primary p-0">
             <div class="container-fluid d-flex flex-column p-0" style='position: relative; top: -110px;'>
                 <a class="navbar-brand d-flex justify-content-center align-items-center sidebar-brand m-0" href="#">
-                    <div class="sidebar-brand-icon"><a src="https://github.com/rps-wrpc"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: 10px; max-width:35%; height: auto;'></img></a></div>
+                <div class="sidebar-brand-icon"><a src="https://github.com/rps-wrpc"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: -60px; max-width:35%; height: auto;'></img></a></div>
                     <div class="sidebar-brand-text mx-3"><span></span></div>
                 </a>
                 <hr class="sidebar-divider my-0">
@@ -141,7 +142,7 @@ require_once "refreshdata.php";
             </nav>
             <div class="container-fluid">
                 <div class="d-sm-flex justify-content-between align-items-center mb-4">
-                    <h3 class="text-dark mb-0">Dashboard</h3><a class="btn btn-primary btn-sm d-none d-sm-inline-block" role="button" href="<?php $_SERVER['HTTP_HOST'] ?>"><i class="fas fa-long-arrow-alt-left fa-sm text-white-50"></i>&nbsp; &nbsp;Back</a></div>
+                    <h3 class="text-dark mb-0">Dashboard</h3><a class="btn btn-primary btn-sm d-none d-sm-inline-block" role="button" href="https://<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>"><i class="fas fa-long-arrow-alt-left fa-sm text-white-50"></i>&nbsp; &nbsp;Back</a></div>
                 <div class="row">
                     <div class="col-md-6 col-xl-3 mb-4">
                         <div class="card shadow border-left-primary py-2">
