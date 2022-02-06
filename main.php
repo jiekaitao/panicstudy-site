@@ -61,21 +61,21 @@ if($_SESSION["page"] == "main") {
 <div class="container bootstrap snippets bootdeys">
 <div class="row">
 
-    
-    <div class="content-card" style='position: absolute; left: -160px; bottom: 130px;'>
-        <div class="card-big-shadow">
-            <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
-                <div class="content">
-                    <h6 class="category">Best cards</h6>
-                    <h4 class="title"><a href="#">Yellow Card</a></h4>
-                    <p class="description">What all of these have in common is that they're pulling information out of the app or the service and making it relevant to the moment. </p>
-                </div>
-            </div> 
-        </div>
-    </div>
-
-        </div>
-    </div>
+<!--div style='position: relative; left: -50px; bottom: 350px;'>
+  <div class="content-card" style='position: absolute;'>
+      <div class="card-big-shadow">
+          <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
+              <div class="content">
+                  <h6 class="category">suggested action</h6>
+                  <h4 class="title"><a href="#">Clubs</a></h4>
+                  <p class="description">f</p>
+              </div>
+          </div> 
+      </div>
+  </div>
+  </div>
+</div>
+</div-->
 </div>
 </div>
 
@@ -298,7 +298,11 @@ window.onload = function() {
             <div class="job-listing-logo">
 
 
+            <?php if(getClubLogo($link, $domain_temp) == "f") { ?>
               <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid">
+              <?php } else { ?>
+                <img src="<?php echo htmlspecialchars(getClubLogo($link, $domain_temp)); ?>" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid">
+              <?php } ?>
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
@@ -494,15 +498,15 @@ window.onload = function() {
         </div>
       </div>
 
-          <br>
+          <!--br>
           <br>
           <br>
           <div style="transform: scale(0.75);">
-            <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php"); ?>
+            <?php // require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php"); ?>
           </div>
           <br>
           <br>
-          <br>
+          <br-->
 
     </section>
     <body id="next">
