@@ -1,5 +1,5 @@
 <!-- Google reCAPTCHA box -->
-<div class="g-recaptcha" data-sitekey="6LfEO8oZAAAAACD5GTtc_uKHnCeagf15rP3oH0ca" data-callback="enableBtn"></div>
+<div class="g-recaptcha" data-sitekey="<?php echo htmlspecialchars(getenv('captcha_key')); ?>" data-callback="enableBtn"></div>
 <br>
 <br>
 

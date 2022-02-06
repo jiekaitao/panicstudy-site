@@ -113,15 +113,19 @@ if($clubdomain != "null") {
               if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $clubdomain)) == true) {
                 //The $clubdomain provided is the user's primary school and the user is enrolled ?>
 
-                  <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/portal" style='align:right;' class="btn btn-block btn-primary btn-md">Club Portal &#8594;</a>
+                  <!--a href="https://<?php echo $_SERVER['HTTP_HOST']?>/portal" class="btn btn-block btn-primary btn-md">Club Portal &#8594;</a-->
                 
               <?php } 
               
               if((checkEnrollment($link, $_SESSION['id'], getClubID($link, $clubdomain)) == false) && ($_SESSION['domain'] == $clubdomain)) {
                 //The $clubdomain provided is the user's primary school and the user is NOT enrolled ?>
+                <br>
+                <br>
 
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='align:right;' class="btn btn-block btn-primary btn-md">Enroll &#8594;</a>
                 
+                <br>
+                <br>
               <?php } ?>
 
 
@@ -196,7 +200,7 @@ if($clubdomain != "null") {
               <ul class="list-unstyled pl-3 mb-0">
 
                 <li class="mb-2"><strong class="text-black">Year Founded:</strong> <?php echo htmlspecialchars($date->format('Y') . "\n"); ?></li>
-                <li class="mb-2"><strong class="text-black">Size:</strong> <?php echo htmlspecialchars($ff); ?></li>
+                <li class="mb-2"><strong class="text-black">Enrolled Count:</strong> <?php echo htmlspecialchars(getClubUserCount($link, getClubID($link, $clubdomain))); ?></li>
                 <!--li class="mb-2"><strong class="text-black">Employment Status:</strong> Full-time</li>
                 <li class="mb-2"><strong class="text-black">Experience:</strong> 2 to 3 year(s)</li>
                 <li class="mb-2"><strong class="text-black">Job Location:</strong> New ork City</li>
@@ -459,7 +463,7 @@ if($clubdomain != "null") {
             <h2 class="text-white">Use the Search Bar Above!</h2>
             <p class="mb-5 lead text-white">Easily find information regarding a school's study club.</p>
           </div>
-          <div class="col-md-6 ml-auto align-self-end">
+          <div class="col-md-6 ml-auto align-self-end" style='position: relative; bottom: 150px;'>
             <img src="https://<?php echo $_SERVER['HTTP_HOST']?>/images/online-study.png" alt="Image" class="img-fluid" style='width: 35%; height: auto;'>
           </div>
         </div>
