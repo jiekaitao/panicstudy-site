@@ -533,7 +533,7 @@ window.onload = function() {
             <div class="row justify-content-center">
               <div class="col-md-7">
                 <h2 class="section-title mb-2">What is <i>Panic Study</i>?</h2>
-                <p class="lead">Panic Study is an assist hub for students. Run by students. Fueled by competition and charity. </p>
+                <p class="lead">Share study resources, exchange peer tutoring resources, and build direct community involvement with an ad-free experience! In short, Panic Study is an assist hub for students. Run by students! </p>
               </div>
             </div>
 
