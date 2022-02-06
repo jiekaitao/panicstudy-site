@@ -1,12 +1,14 @@
 <?php session_start();
-
-// Check if the user is logged in, if not then redirect to login page.
-if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-    header('location: https://'.$_SERVER["HTTP_HOST"].'');
-    exit;
-  }
-require_once "refreshdata.php";
+ 
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+checkLI("login");
+
+//Refresh data
+$_SESSION['loginReqSource'] = "head";
+$username = $_SESSION['username'];
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 ?>
 

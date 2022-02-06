@@ -3,36 +3,68 @@
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+checkLI("login");
+
+//Refresh data
+$_SESSION['loginReqSource'] = "head";
+$username = $_SESSION['username'];
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
+  if(trim($_POST['name'] != "")) {
+    $posted_name = "";
+    //Trim only removes whitespace from both sides of string.
+    $posted_name =  trim($_POST['name']);
 
-  if(isset($_POST['name']) && preg_match('/^[\p{L&} -]+$/u', $_POST['name'])) {
+    if($posted_name != getName($link, $_SESSION['email'])) {
 
-      if(updateName($link, $_POST['name'], $_SESSION['email'])) {
-        $_SESSION['informationUpdated'] = true;
-      }
 
-  } else {
-    die('gwerewrg');
-      $_SESSION['informationUpdated'] = "error";
-  }
+            if(preg_match('/^[\p{L&} -]+$/u', $posted_name)) {
 
+                    if (strlen($name) > 50) {
+                        $name = (substr($name, 0, 47));
+                        $_SESSION['nameTrimmed'] = "true";
+                    }
+
+                    if(updateName($link, $posted_name, $_SESSION['email'])) {
+                        $_SESSION['informationUpdated'] = "true";
+                    }
+            } else {
+
+                $_SESSION['informationUpdated'] = "error";
+
+            }
+
+    }
 }
 
-if($_SESSION['redirected']!='yes') {
-    $_SESSION['redirected'] = 'yes';
-    header("Location: https://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"], true, 301);
-    exit();
-    } else {
-      $_SESSION['redirected'] = 'null';
-}
 
+  if(isset($_POST['bio'])) {
+    if(trim($_POST['bio']) != getBio($link, $_SESSION['email'])) {
+
+            //Trim only removes whitespace from both sides of string.
+            $bio = trim($_POST['bio']);
+
+            if (strlen($bio) > 500) {
+                $name = (substr($name, 0, 500));
+                //This is a different "trim". It should really be called "shortened"
+                $_SESSION['bioTrimmed'] = "true";
+            }
+
+            if(updateBio($link, $bio, $_SESSION['email']) && $_SESSION['informationUpdated'] != "true") {
+                $_SESSION['informationUpdated'] = "true";
+            }
+
+        }
+    } 
+}
 
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'');
     exit;
-  }
+}
 
 ?>
 
@@ -162,7 +194,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                 <div class="nav-item dropdown no-arrow"><a class="dropdown-toggle nav-link" data-toggle="dropdown" aria-expanded="false" href="#"><span class="d-none d-lg-inline mr-2 text-gray-600 small"><?php echo htmlspecialchars($_SESSION["email"]); ?></span><img class="border rounded-circle img-profile" src="./assets/img/white.jpg"></a>
                                     <div
                                         class="dropdown-menu shadow dropdown-menu-right animated--grow-in" role="menu"><a class="dropdown-item" role="presentation" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/d/profile"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Profile</a><a class="dropdown-item" role="presentation" href="#"><i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Settings</a>
-                                            <div class="dropdown-divider"></div><a class="dropdown-item" role="presentation" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/logout"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Logout</a></div>
+                                            <div class="dropdown-divider"></div><a class="dropdown-item" role="presentation" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Home</a></div>
                     </div>
                     </li>
                     </ul>
@@ -257,7 +289,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                 </div>
                                 <div class="form-row">
                                     <div class="col">
-                                        <div class="form-group"><label for="name"><strong>Name</strong></label><input class="form-control" type="text" placeholder="Name" name="name" value="<?php echo htmlspecialchars($_SESSION["name"]); ?>"></input></div>
+                                        <div class="form-group"><label for="name"><strong>Name</strong></label><input class="form-control" type="text" placeholder="Name" name="name" value="<?php echo htmlspecialchars(getName($link, $_SESSION["email"])); ?>"></input></div>
                                     </div>
                                     <!--div class="col">
                                         <div class="form-group"><label for="lastname"><strong>Last Name</strong></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["lastname"]); ?>" name="lastname"></div>
@@ -328,7 +360,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
             <div class="text-center my-auto copyright"><span>Panic Study!</span></div>
         </div>
 
-<?php if($_SESSION['informationUpdated']==true && $_SESSION['toast_sign_up']<>"null") { 
+<?php if($_SESSION['informationUpdated']=="true") { 
 $_SESSION['informationUpdated']="null";
 ?>
 <script>
@@ -348,13 +380,13 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 </script>
 <?php } ?>
 
-<?php if($_SESSION['informationUpdated'] == "error") { $_SESSION['foundClub'] = "null";
-//Origin: club.php
+<?php if($_SESSION['informationUpdated'] == "error") { $_SESSION['informationUpdated'] = "null";
+//Origin: self
 ?>
 <script>
     $.toast({
-    text: "Error! Club with given domain not found.", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
+    text: "Sorry! You cannot have numbers or symbols in your name.", // Text that is to be shown in the toast
+    heading: 'Error', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
@@ -371,6 +403,22 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 </script>
 <?php } ?>
 
+<?php if($_SESSION['nameTrimmed'] == "true") { $_SESSION['nameTrimmed'] = "null";
+//Origin: self
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Sorry. Your name exceeded the maximum allowed number of characters. It has been trimmed to sit nicely in our database.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
 
 
     </footer>

@@ -7,7 +7,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
-//Special iteration of setNull for $loggedin.
+//Special version of setNull for $loggedin.
 if(isset($_SESSION['loggedin']) == false) {
   $_SESSION['loggedin'] = false;
 } 

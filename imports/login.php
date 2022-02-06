@@ -240,13 +240,13 @@ $_SESSION['captcha-verified']=false;
                         exit();
                     }
                 }
-            } else{
+            } else {
                 // Display an error message if username doesn't exist
                 $_SESSION['username_err'] = "no result";
                 header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
                 exit();
             }
-        } else{
+        } else {
             $_SESSION['reg_err'] = "php error";
             header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
             exit();
