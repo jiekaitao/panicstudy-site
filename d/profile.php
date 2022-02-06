@@ -132,7 +132,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                     </form>
                                 </div>
                             </li>
-                            <li class="nav-item dropdown no-arrow mx-1" role="presentation">
+                            <!--li class="nav-item dropdown no-arrow mx-1" role="presentation">
                                 <div class="nav-item dropdown no-arrow"><a class="dropdown-toggle nav-link" data-toggle="dropdown" aria-expanded="false" href="#"><span class="badge badge-danger badge-counter">3+</span><i class="fas fa-bell fa-fw"></i></a>
                                     <div class="dropdown-menu dropdown-menu-right dropdown-list dropdown-menu-right animated--grow-in"
                                         role="menu">
@@ -162,8 +162,8 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                             </div>
                                         </a><a class="text-center dropdown-item small text-gray-500" href="#">Show All Alerts</a></div>
                                 </div>
-                            </li>
-                            <li class="nav-item dropdown no-arrow mx-1" role="presentation" style='visibility: hidden;'>
+                            </li-->
+                            <!--li class="nav-item dropdown no-arrow mx-1" role="presentation" style='visibility: hidden;'>
                                 <div class="nav-item dropdown no-arrow"><a class="dropdown-toggle nav-link" data-toggle="dropdown" aria-expanded="false" href="#"><i class="fas fa-envelope fa-fw"></i><span class="badge badge-danger badge-counter">7</span></a>
                                     <div class="dropdown-menu dropdown-menu-right dropdown-list dropdown-menu-right animated--grow-in"
                                         role="menu">
@@ -206,7 +206,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                         </a><a class="text-center dropdown-item small text-gray-500" href="#">Show All Alerts</a></div>
                                 </div>
                                 <div class="shadow dropdown-list dropdown-menu dropdown-menu-right" aria-labelledby="alertsDropdown"></div>
-                            </li>
+                            </li-->
                             <div class="d-none d-sm-block topbar-divider"></div>
                             <li class="nav-item dropdown no-arrow" role="presentation">
                                 <div class="nav-item dropdown no-arrow"><a class="dropdown-toggle nav-link" data-toggle="dropdown" aria-expanded="false" href="#"><span class="d-none d-lg-inline mr-2 text-gray-600 small"><?php echo htmlspecialchars($_SESSION["email"]); ?></span><img class="border rounded-circle img-profile" src="./assets/img/white.jpg"></a>
@@ -224,12 +224,12 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                 <h3 class="text-dark mb-4"><?php echo htmlspecialchars($_SESSION["firstname"]); ?>'s Profile</h3>
                 <div class="row mb-3">
                     <div class="col-lg-4">
-                        <div class="card mb-3">
+                        <!--div class="card mb-3">
                             <div class="card-body text-center shadow"><img class="rounded-circle mb-3 mt-4" src="assets/img/dogs/image2.jpeg?h=a0a7d00bcd8e4f84f4d8ce636a8f94d4" width="160" height="160">
                                 <div class="mb-3"><button class="btn btn-primary btn-sm" type="button" disabled>Change Photo (Unavailable)</button></div>
                             </div>
-                        </div>
-                        <div class="card shadow mb-4">
+                        </div-->
+                        <!--div class="card shadow mb-4">
                             <div class="card-header py-3">
                                 <h6 class="text-primary font-weight-bold m-0">Projects Contributions</h6>
                             </div>
@@ -255,7 +255,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                     <div class="progress-bar bg-success" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"><span class="sr-only">0%</span></div>
                                 </div>
                             </div>
-                        </div>
+                        </div-->
                     </div>
                     <div class="col-lg-8">
                         <div class="row mb-3 d-none">
@@ -264,8 +264,8 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                     <div class="card-body">
                                         <div class="row mb-2">
                                             <div class="col">
-                                                <p class="m-0">Peformance</p>
-                                                <p class="m-0"><strong>65.2%</strong></p>
+                                                <p class="m-0">DO NOT REMOVE - DEADSPACE</p>
+                                                <p class="m-0"><strong>>******</strong></p>
                                             </div>
                                             <div class="col-auto"><i class="fas fa-rocket fa-2x"></i></div>
                                         </div>
@@ -278,8 +278,8 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                     <div class="card-body">
                                         <div class="row mb-2">
                                             <div class="col">
-                                                <p class="m-0">Peformance</p>
-                                                <p class="m-0"><strong>65.2%</strong></p>
+                                                <p class="m-0">DO NOT REMOVE - DEADSPACE</p>
+                                                <p class="m-0"><strong>******</strong></p>
                                             </div>
                                             <div class="col-auto"><i class="fas fa-rocket fa-2x"></i></div>
                                         </div>
@@ -288,58 +288,65 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <div class="card shadow mb-5">
+                    <div class="card-header py-3">
+                        <p class="text-primary m-0 font-weight-bold">Contact Settings&nbsp;</p>
+                    </div>
+                    <div class="card-body">
                         <div class="row">
-                            <div class="col">
-                                <div class="card shadow mb-3">
-                                    <div class="card-header py-3">
-                                        <p class="text-primary m-0 font-weight-bold">User Settings</p>
+                            <div class="col-md-6">
+                            <form>
+                                <div class="form-row">
+                                <div class="col">
+                                        <div class="form-group"><label for="emailf"><strong>Username&nbsp;</strong>🔒<br></label><input class="form-control" type="emailf" placeholder="<?php echo htmlspecialchars($_SESSION["username"]); ?>" name="emailf" disabled></div>
                                     </div>
-                                    <div class="card-body">
-                                        <form>
-                                            <div class="form-row">
-                                                <div class="col">
-                                                    <div class="form-group"><label for="username"><strong>Username</strong></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["username"]); ?>" name="username"></div>
-                                                </div>
-                                                <div class="col">
-                                                    <div class="form-group"><label for="emailf"><strong>Email Address&nbsp;</strong>🔒<br></label><input class="form-control" type="emailf" placeholder="<?php echo htmlspecialchars($_SESSION["email"]); ?>" name="emailf" disabled></div>
-                                                </div>
-                                            </div>
-                                            <div class="form-row">
-                                                <div class="col">
-                                                    <div class="form-group"><label for="firstname"><strong>First Name</strong></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["firstname"]); ?>" name="firstname"></div>
-                                                </div>
-                                                <div class="col">
-                                                    <div class="form-group"><label for="lastname"><strong>Last Name</strong></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["lastname"]); ?>" name="lastname"></div>
-                                                </div>
-                                            </div>
-                                            <div class="form-group"><button class="btn btn-primary btn-sm" type="submit">Save Settings</button></div>
-                                        </form>
+                                    <div class="col">
+                                        <div class="form-group"><label for="emailf"><strong>Email Address&nbsp;</strong>🔒<br></label><input class="form-control" type="emailf" placeholder="<?php echo htmlspecialchars($_SESSION["email"]); ?>" name="emailf" disabled></div>
                                     </div>
                                 </div>
-                                <div class="card shadow">
-                                    <div class="card-header py-3">
-                                        <p class="text-primary m-0 font-weight-bold">Contact Settings</p>
+                                <div class="form-row">
+                                    <div class="col">
+                                        <div class="form-group"><label for="firstname"><strong>Name</strong></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["firstname"]); ?>" name="firstname"></div>
                                     </div>
-                                    <div class="card-body">
-                                        <form>
-                                            <div class="form-group"><label for="period8number"><strong>Period 8 Room Number</strong></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["period8number"]); ?>" name="address"></div>
-                                            <div class="form-row">
-                                                <div class="col">
-                                                    <div class="form-group"><label for="period8classteacher"><strong>Period 8 Class Teacher</strong></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["period8classteacher"]); ?>" name="city"></div>
-                                                </div>
-                                                <div class="col">
-                                                    <div class="form-group"><label for="afterschool"><strong>Where am I after School?</strong><br></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["afterschool"]); ?>" name="country"></div>
-                                                </div>
-                                            </div>
-                                            <div class="form-group"><button class="btn btn-primary btn-sm" type="submit">Save&nbsp;Settings</button></div>
-                                        </form>
-                                    </div>
+                                    <!--div class="col">
+                                        <div class="form-group"><label for="lastname"><strong>Last Name</strong></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["lastname"]); ?>" name="lastname"></div>
+                                    </div-->
                                 </div>
+                                <div class="form-group"><button class="btn btn-primary btn-sm" type="submit">Save Settings</button></div>
+                            </form>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="card shadow mb-5">
+ 
+
+                    <!--div class="card shadow mb-5">
+                    <div class="card-header py-3">
+                        <p class="text-primary m-0 font-weight-bold">Contacts&nbsp;</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                            <form>
+                                <div class="form-group"><label for="period8number"><strong>Period 8 Room Number</strong></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["period8number"]); ?>" name="address"></div>
+                                <div class="form-row">
+                                    <div class="col">
+                                        <div class="form-group"><label for="period8classteacher"><strong>Period 8 Class Teacher</strong></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["period8classteacher"]); ?>" name="city"></div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-group"><label for="afterschool"><strong>Where am I after School?</strong><br></label><input class="form-control" type="text" placeholder="<?php echo htmlspecialchars($_SESSION["afterschool"]); ?>" name="country"></div>
+                                    </div>
+                                </div>
+                                <div class="form-group"><button class="btn btn-primary btn-sm" type="submit">Save&nbsp;Settings</button></div>
+                            </form>
+                            </div>
+                        </div>
+                    </div-->
+
+
+                    <div class="card shadow mb-5">
                     <div class="card-header py-3">
                         <p class="text-primary m-0 font-weight-bold">Miscellaneous&nbsp;</p>
                     </div>
@@ -347,10 +354,10 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                         <div class="row">
                             <div class="col-md-6">
                                 <form>
-                                    <div class="form-group"><label for="bio"><strong>Bio</strong><br></label><textarea class="form-control" rows="4" name="bio" maxlength="500" placeholder="<?php echo htmlspecialchars($_SESSION["bio"]); ?>"></textarea></div>
+                                    <div class="form-group"><label for="bio"><strong>Bio</strong> (Only shown to verified club members)<br></label><textarea class="form-control" rows="4" name="bio" maxlength="500" placeholder="<?php echo htmlspecialchars($_SESSION["bio"]); ?>"></textarea></div>
                                     <div class="form-group">
                                     <!--if empty, assume False-->
-                                        <div class="custom-control custom-switch"><input class="custom-control-input" type="checkbox" id="formCheck-1" name="private" value="private"><label class="custom-control-label" for="formCheck-1"><strong>Show only to WRPC members</strong></label></div>
+                                    <!--div class="custom-control custom-switch"><input class="custom-control-input" type="checkbox" id="formCheck-1" name="private" value="private"><label class="custom-control-label" for="formCheck-1"><strong>Show only to WRPC members</strong></label></div-->
                                     </div>
                                     <div class="form-group"><button class="btn btn-primary btn-sm" type="submit">Save Settings</button></div>
                                 </form>
@@ -358,28 +365,12 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                         </div>
                     </div>
  
+
+
             <!-- End: Chart -->
             <div class="row">
                 <div class="col">
                     <div class="row">
-                        <div class="col-lg-6 mb-4">
-                            <div class="card text-white bg-primary shadow"></div>
-                        </div>
-                        <div class="col-lg-6 mb-4">
-                            <div class="card text-white bg-success shadow"></div>
-                        </div>
-                        <div class="col-lg-6 mb-4">
-                            <div class="card text-white bg-info shadow"></div>
-                        </div>
-                        <div class="col-lg-6 mb-4">
-                            <div class="card text-white bg-warning shadow"></div>
-                        </div>
-                        <div class="col-lg-6 mb-4">
-                            <div class="card text-white bg-danger shadow"></div>
-                        </div>
-                        <div class="col-lg-6 mb-4">
-                            <div class="card text-white bg-secondary shadow"></div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -387,7 +378,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     </div>
     <footer class="bg-white sticky-footer">
         <div class="container my-auto">
-            <div class="text-center my-auto copyright"><span>Copyright © WRPC 2020</span></div>
+            <div class="text-center my-auto copyright"><span>Panic Study!</span></div>
         </div>
     </footer>
     </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a></div>

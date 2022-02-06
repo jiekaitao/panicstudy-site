@@ -108,7 +108,7 @@ input { font:12px arial; }
 	margin:0 auto;
 	padding-bottom:25px;
 	background:#EBF4FB;
-	width:1000px;
+	width:1250px;
 	border:1px solid #ACD8F0; }
  
  
@@ -142,7 +142,7 @@ input { font:12px arial; }
 </head>
 <body>
 <center>
-<div id="wrapperx" style="position: relative; left: -150px;">
+<div id="wrapperx" style="position: relative; left: 50px;">
 	<div id="menu">
 		<p class="welcome">Welcome, <b><?php echo $_SESSION['username']; ?></b></p>
 		<!--p class="logout"><a href="<?php echo $_SERVER['HTTP_HOST']; ?>/contact.php">Report User</a></p-->

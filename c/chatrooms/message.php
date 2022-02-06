@@ -172,7 +172,7 @@ if ($commandtest == "/") {
 //members
 
 
-if ($_SESSION["status"] == "member") {
+if ($_SESSION['status_ads'] != "enabled") {
     
     if ($pieces[0] == "/nick") {
         $commandSuccess = true;
@@ -191,7 +191,7 @@ if ($_SESSION["status"] == "member") {
 }
 
 
-if ($_SESSION["status"] == "supporter") {
+if ($_SESSION['status_ads'] == "enabled") {
     if ($text == "/clear") {
 
         $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.html', "a") or die("Unable to open file!");

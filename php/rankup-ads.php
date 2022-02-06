@@ -52,7 +52,7 @@ if($_SESSION["loggedin"] == true) {
                 if(checkAdsEnabled($_SESSION['id']) && $_SESSION['status'] != "banned") {
 
                     //USER IS AN AD SUPPORTER
-                    $_SESSION['status'] = "supporter";
+                    $_SESSION['status_ads'] = "enabled";
 
                 }
 
