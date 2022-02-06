@@ -159,7 +159,51 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
 <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
 <div class='boxxes'>
 <section class="hero-section">
+
+
 <div class="cardf-grid" style='margin-top: 200px;'>
+
+<?php
+//Is Administrator
+if ($_SESSION['status'] == "admin") {
+?>
+
+<!-- Administrator -->
+
+
+<h1 style='color: white;'> Administrative Panel <i class="fa fa-user-tie"></i></h1>
+
+
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/admin/check_hours" style='opacity: 1; height: 50%;'>
+  <div class="cardf__background" style="background-image: url(https://<?php echo $_SEVER['HTTP_HOST'] ?>/images/adminPortalButton.jpg); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">Admin</p>
+    <h3 class="cardf__heading">Check<span style='opacity: 0'>f</span>My Club's<span style='opacity: 0'>f</span>Hours </h3>
+  </div>
+</a>
+
+
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/admin" style='opacity: 1; height: 50%;'>
+  <div class="cardf__background" style="background-image: url(https://<?php echo $_SEVER['HTTP_HOST'] ?>/images/adminPortalButton.jpg); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">Admin</p>
+    <h3 class="cardf__heading">Check<span style='opacity: 0'>f</span>My Club's<span style='opacity: 0'>f</span>Hours </h3>
+  </div>
+</a>
+
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 1; height: 50%;'>
+  <div class="cardf__background" style="background-image: url(https://<?php echo $_SEVER['HTTP_HOST'] ?>/images/adminPortalButton.jpg); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">Admin</p>
+    <h3 class="cardf__heading">Check<span style='opacity: 0'>f</span>My Club's<span style='opacity: 0'>f</span>Hours </h3>
+  </div>
+</a>
+
+
+<?php
+} ?>
+
+
 <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.3;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.95;"></div>
   <div class="cardf__content">
@@ -194,17 +238,13 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
 
 
 
-
-
-
-
 <!-- Clubs, only appears if logged in -->
 
 
 <?php
 if ($scenario == 3) {
   //User is enrolled with school club
-  ?>
+?>
 
 <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom" style='opacity: 0.95; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
@@ -288,56 +328,7 @@ if ($scenario == 2) {
   </div>
 </a>
 
-<?php } 
-
-
-
-
-
-
-//Is Administrator
-if ($_SESSION['status'] == "admin") {
-?>
-
-<!-- Administrator -->
-
-<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 1; height: 50%;'>
-  <div class="cardf__background" style="background-image: url(https://<?php echo $_SEVER['HTTP_HOST'] ?>/images/adminPortalButton.jpg); opacity: 0.9;" id="stripes"></div>
-  <div class="cardf__content">
-    <p class="cardf__category">Clubs</p>
-    <h3 class="cardf__heading">Visit<span style='opacity: 0'>f</span>My Club<span style='opacity: 0'>f</span>Space <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
-  </div>
-</a>
-
-
-<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 1; height: 50%;'>
-  <div class="cardf__background" style="background-image: url(https://<?php echo $_SEVER['HTTP_HOST'] ?>/images/adminPortalButton.jpg); opacity: 0.9;" id="stripes"></div>
-  <div class="cardf__content">
-    <p class="cardf__category">Clubs</p>
-    <h3 class="cardf__heading">Upgrade<span style='opacity: 0'>f</span>Club <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
-  </div>
-</a>
-
-<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 1; height: 50%;'>
-  <div class="cardf__background" style="background-image: url(https://<?php echo $_SEVER['HTTP_HOST'] ?>/images/adminPortalButton.jpg); opacity: 0.9;" id="stripes"></div>
-  <div class="cardf__content">
-    <p class="cardf__category">Clubs</p>
-    <h3 class="cardf__heading">Inspect My<span style='opacity: 0'>f</span>Club <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
-  </div>
-</a>
-
-
-<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 1; height: 50%;'>
-  <div class="cardf__background" style="background-image: url(https://<?php echo $_SEVER['HTTP_HOST'] ?>/images/adminPortalButton.jpg); opacity: 0.9;" id="stripes"></div>
-  <div class="cardf__content">
-    <p class="cardf__category">Clubs</p>
-    <h3 class="cardf__heading">Get Clubs<span style='opacity: 0'>f</span>Support <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
-  </div>
-</a>
-
-
-<?php
-} ?>
+<?php } ?>
 
 </div>
 </section>

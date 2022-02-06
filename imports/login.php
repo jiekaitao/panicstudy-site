@@ -119,18 +119,18 @@ $_SESSION['captcha-verified']=false;
                         // Close statement
                         mysqli_stmt_close($stmt);
 
-                        include_once($_SERVER['DOCUMENT_ROOT'].'/imports/checkAdsEnabled.php');
+                        include_once($_SERVER['DOCUMENT_ROOT'].'/imports/userData.php');
 
-                        if(checkAdsEnabled($_SESSION['id']) && $_SESSION['status'] != "banned") {
+                        if(checkAdsEnabled($link, $_SESSION['id']) && $_SESSION['status'] != "banned") {
 
                             //USER IS AN AD SUPPORTER
-                            $_SESSION['status'] = "supporter";
+                            $_SESSION['status_ads'] = "enabled";
 
                         }
 
                         if ($_SESSION["status"] == "member") {
                             $_SESSION['chatcolor'] = "black";
-                        } elseif ($_SESSION["status"] == "supporter") {
+                        } elseif ($_SESSION["status_ads"] == "supporter") {
                             $_SESSION['chatcolor'] = "#00c3ff";
                         } elseif ($_SESSION["status"] == "admin") {
                             $_SESSION['chatcolor'] = "red";

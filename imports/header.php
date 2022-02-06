@@ -157,12 +157,20 @@ if($_SESSION['page']==$page) { ?>
               
               <a href="portal" style='visibility: hidden;'> .</a>
             <div class="dropdownf" style="float:right;">    
-            <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" style='background-color: royalblue; border-color: #3454B4'><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
+            <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" <?php if($_SESSION['status']=="admin") { ?>style='background-color: #C41E3A; border-color: #8A2232'<?php } else { ?>style='background-color: royalblue; border-color: #3454B4'<?php } ?>><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
             <div class="dropdownf-content">
               <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
               <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/account"><span><b>Manage Account</b></span></a><hr>
-              <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/manage"><span><b>Manage Clubs</b></a><hr>
+              <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.2;'><span><b>Manage Clubs</b disabled></a><hr>
               <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 35px;">Log Out</button></center></a>
+              <?php 
+                if($_SESSION['status']=="admin") { ?>
+
+                  <hr>
+                  <p style='text-align: left; position: relative; left: 10px;'>You are currently logged in as an administrative account for the study club belonging to <?php echo htmlspecialchars($_SESSION['domain']); ?>.</p>
+                  <hr>
+
+                <?php } ?>
 
                 <script type="text/javascript">
                     document.getElementById("aightimaheadout").onclick = function () {

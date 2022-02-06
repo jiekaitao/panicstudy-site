@@ -219,12 +219,12 @@ function checkAdminAccount($link, $domainORclubid) {
     $param_domain = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
+    if(mysqli_stmt_num_rows($stmt) >= 1) {
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
     return true;
     } else {
-        //0 or more than 1 row, which is impossible
+        //0 rows
         return false;
     }
 }
@@ -267,6 +267,25 @@ function getClubUserCount($link, $club_id) {
         //0 or more than 1 row, which is impossible
         return false;
     }
+
+}
+
+function updateClubStatus($link, $newStatus, $club_domain) {
+
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "UPDATE clubs SET status = ? WHERE domain = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "ss", $param_status, $param_domain);
+    $param_status = $newStatus;
+    $param_domain = $club_domain;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
 
 }
 

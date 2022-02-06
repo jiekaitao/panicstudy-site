@@ -1,8 +1,8 @@
 <?php 
 session_start();
 $_SESSION['page'] = "clubs";
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-include($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 if ($_SESSION['loggedin']!=true) {
 
@@ -150,7 +150,12 @@ if($scenario == 0) {
                   </div>
                   <div style='opacity: 0.18;'>
                   <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
-                  <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <!--b><i>(Level 2 Validation) ✘</b></i--></p>
+                  <p class="mb-0">Request official school validation to enroll in the Student-Educator program. (Level 1 Validation)</p>
+                  </div>
+                  <br>
+                  <div style='opacity: 0.09;'>
+                  <p class="mb-0 font-weight-bold">Step 4 (Optional) <i class="fas fa-school"></i> <i class="fas fa-heart"></i> <i class="fas fa-school"></i></p>
+                  <p class="mb-0">Request that your school participate in study pacts. <i>This feature is coming soon...</i> (Level 2 Validation)</p>
                   </div>
                   <br>
                   <br>
@@ -203,7 +208,12 @@ if($scenario == 0) {
                       </div>
                       <div style='opacity: 0.18;'>
                       <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
-                      <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <!--b><i>(Level 2 Validation) ✘</b></i--></p>
+                      <p class="mb-0">Request official school validation to enroll in the Student-Educator program. (Level 1 Validation)</p>
+                      </div>
+                      <br>
+                      <div style='opacity: 0.08;'>
+                      <p class="mb-0 font-weight-bold">Step 4 (Optional) <i class="fas fa-school"></i> <i class="fas fa-heart"></i> <i class="fas fa-school"></i></p>
+                      <p class="mb-0">Request that your school participate in study pacts. <i>This feature is coming soon...</i> (Level 2 Validation)</p>
                       </div>
                       <br>
                       <br>
@@ -275,7 +285,12 @@ if($scenario == 2) {
           <hr>
           <div style='opacity: 0.5;'>
           <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
-          <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <!--b><i>(Level 2 Validation) ✘</b></i--></p>
+          <p class="mb-0">Request official school validation to enroll in the Student-Educator program. (Level 1 Validation)</p>
+          </div>
+          <br>
+          <div style='opacity: 0.3;'>
+          <p class="mb-0 font-weight-bold">Step 4 (Optional) <i class="fas fa-school"></i> <i class="fas fa-heart"></i> <i class="fas fa-school"></i></p>
+          <p class="mb-0">Request that your school participate in study pacts. <i>This feature is coming soon...</i> (Level 2 Validation)</p>
           </div>
           <br>
           <br>
@@ -334,8 +349,13 @@ if($scenario == 2) {
                 <p class="mb-4">Head to this page and initiate your club. <!--b><i>(Level 1 Validation) Pending ✘</b></i--> </p><?php } ?>
                 <hr>
                 <div style='opacity: 0.5;'>
-                <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"></i> <!--i class="fa fa-heart"></i> <i class="fas fa-school"></i--></p>
-                <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <!--b><i>(Level 2 Validation) &#10008;</b></i--></p>
+                <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
+                <p class="mb-0">Request official school validation to enroll in the Student-Educator program. (Level 1 Validation)</p>
+                </div>
+                <br>
+                <div style='opacity: 0.3;'>
+                <p class="mb-0 font-weight-bold">Step 4 (Optional) <i class="fas fa-school"></i> <i class="fas fa-heart"></i> <i class="fas fa-school"></i></p>
+                <p class="mb-0">Request that your school participate in study pacts. <i>This feature is coming soon...</i> (Level 2 Validation)</p>
                 </div>
                 <br>
                 <br>
@@ -422,20 +442,20 @@ if($scenario == 2) {
                 <hr>
                 <br>
 
-                <p class="mb-0 font-weight-bold">Requirement 1 <i class="fa fa-id-card-o"> </i></p>
+                <p class="mb-0 font-weight-bold">Requirement 1 <i class="fa fa-id-card-alt"></i></p>
                 <?php if(getClubStatus($link, $_SESSION['domain']) == "unverified") { ?>
-                <p class="mb-4">Get level 1 validation to proof school's legitimancy <b><i>Pending ✘</b></i></p>
+                <p class="mb-4">Get level 1 validation to proof school's legitimancy. <b><i>Pending ✘</b></i></p>
                 <?php } elseif(getClubStatus($link, $_SESSION['domain']) == "verified") { ?>
-                <p class="mb-4">Get level 1 validation to proof school's legitimancy <b><i>Done ✔</b></i></p><?php } ?>
+                <p class="mb-4">Get level 1 validation to proof school's legitimancy. <b><i>Done ✔</b></i></p><?php } ?>
 
-                <p class="mb-0 font-weight-bold">Requirement 2 <i class="fa fa-bank"> </i></p>
+                <p class="mb-0 font-weight-bold">Requirement 2 <i class="fa fa-people-carry"> </i></p>
                 <?php if(true) { ?>
                 <p class="mb-4">Have at least five members that meet our academic requirements. <b><i>Pending ✘</b></i></p>
                 <?php } else { ?>
                 <p class="mb-4">fffffff <b><i>Done ✔</b></i></p>
                 <?php } ?>
 
-                <p class="mb-0 font-weight-bold">Requirement 3<i class="fa fa-bank"> </i></p>
+                <p class="mb-0 font-weight-bold">Requirement 3 <i class="fa fa-network-wired"></i></p>
                 <?php if(true) { ?>
                 <p class="mb-4">Have your school's administrator finalize the validation process. <b><i>Pending ✘</b></i></p>
                 <?php } else { ?>
@@ -527,10 +547,16 @@ if($scenario == 4) { ?>
           <p class="mb-4">Head to this page and initiate your club. <!--b><i>(Level 1 Validation) ✘</b></i--> </p>
           </div>
           <div style='opacity: 0.3;'>
-          <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
-          <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <!--b><i>(Level 2 Validation) ✘</b></i--></p>
-          <br>
-          <br>
+            <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
+            <p class="mb-0">Request official school validation to enroll in the Student-Educator program. (Level 1 Validation)</p>
+            </div>
+            <br>
+            <div style='opacity: 0.2;'>
+            <p class="mb-0 font-weight-bold">Step 4 (Optional) <i class="fas fa-school"></i> <i class="fas fa-heart"></i> <i class="fas fa-school"></i></p>
+            <p class="mb-0">Request that your school participate in study pacts. <i>This feature is coming soon...</i> (Level 2 Validation)</p>
+            </div>
+            <br>
+            <br>
           </div>
         </div>
       </div>
@@ -590,7 +616,12 @@ if($scenario == 5) { ?>
             </div>
             <div style='opacity: 0.2;'>
             <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
-            <p class="mb-0">Request official school validation to enroll in the Student-Educator program. <!--b><i>(Level 2 Validation) ✘</b></i--></p>
+            <p class="mb-0">Request official school validation to enroll in the Student-Educator program. (Level 1 Validation)</p>
+            </div>
+            <br>
+            <div style='opacity: 0.1;'>
+            <p class="mb-0 font-weight-bold">Step 4 (Optional) <i class="fas fa-school"></i> <i class="fas fa-heart"></i> <i class="fas fa-school"></i></p>
+            <p class="mb-0">Request that your school participate in study pacts. <i>This feature is coming soon...</i> (Level 2 Validation)</p>
             </div>
             <br>
             <br>

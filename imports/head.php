@@ -3,9 +3,6 @@
 // Include config file for refreshdata (inherited from imports/login.php)
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
-
-
-
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
 //Special version of setNull for $loggedin.
 if(isset($_SESSION['loggedin']) == false) {
@@ -37,12 +34,15 @@ setNull('foundClub');
 setNull('clubEnroll');
 setNull('primaryClubAlreadyEnrolled');
 setNull('clubs');
+
+if($_SESSION['status'] == "admin") {require_once($_SERVER['DOCUMENT_ROOT']."/imports/admin.php");}
+
 ?>
+
 
 
   <head>
   <?php 
-  require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
   
    //DEVELOPER LOCK 
 
