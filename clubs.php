@@ -146,7 +146,7 @@ if($scenario == 0) {
                   </div>
                   <div style='opacity: 0.3;'>
                   <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
-                  <p class="mb-4">Head to this page and initiate your club. <!--b><i>(Level 1 Validation) ✘</b></i--> </p>
+                  <p class="mb-4">Head to this page and initiate your club.</p>
                   </div>
                   <div style='opacity: 0.18;'>
                   <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
@@ -347,13 +347,27 @@ if($scenario == 2) {
                 <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
                 <?php if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?><p class="mb-4">Head to this page and initiate your club.</p><?php } else { ?>
                 <p class="mb-4">Head to this page and initiate your club. <!--b><i>(Level 1 Validation) Pending ✘</b></i--> </p><?php } ?>
+                
+                <?php if(getClubState($link, $_SESSION['domain'])=="unverified") { ?>
                 <hr>
                 <div style='opacity: 0.5;'>
+                <?php } else { ?>
+                <div style='opacity: 1;'> 
+                <?php } ?>
+                
+                
                 <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
                 <p class="mb-0">Request official school validation to enroll in the Student-Educator program. (Level 1 Validation)</p>
                 </div>
                 <br>
+
+                <?php if(getClubState($link, $_SESSION['domain'])=="unverified") { ?>
                 <div style='opacity: 0.3;'>
+                <?php } else { ?>
+                <div style='opacity: 0.5;'> 
+                <hr>
+                <?php } ?>
+
                 <p class="mb-0 font-weight-bold">Step 4 (Optional) <i class="fas fa-school"></i> <i class="fas fa-heart"></i> <i class="fas fa-school"></i></p>
                 <p class="mb-0">Request that your school participate in study pacts. <i>This feature is coming soon...</i> (Level 2 Validation)</p>
                 </div>
@@ -373,16 +387,23 @@ if($scenario == 2) {
             <div class="col-lg-6 mb-5 mb-lg-0">
             <br>
             <center>
-            <h3>Level 1 Club Validation</h3>
+            <h3>Level 1 Club Validation 
+
+            <?php if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?>
+              <span style='color: green;'>✔</span>
+            <?php } else { ?>
+              <span style='color: red;'>✘</span>
+            <?php } ?>
+            </h3>
             <br>
             <br>
             <p>In order for participation in the <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-educator-program">Student Educator Program</a>, 
               your club needs to be checked for improper descriptions and your school needs to create an administrator account
               for your club. <br><br><br>
               <?php if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?>
-              Your club already has level 1 validation, which means the requirement to the right have been completed. <br>
+              Your club <b style='color: green'>already has</b> level 1 validation, which means the requirements to the right have been completed. <br>
             <?php } else { ?>
-            Your club <b>does not</b> have level 1 validation. The requirement listed on the right need to be completed. They do not have be completed in any particular order.<br>
+            Your club <b style='color: red'>does not</b> have level 1 validation. The requirement listed on the right need to be completed. They do not have be completed in any particular order.<br>
           </p>
           <?php } ?> </p>
             </center>
