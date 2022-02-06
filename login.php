@@ -501,9 +501,9 @@ footer a {
 		<form id="form_id" method="post" action="./php/register.php">
 			<h1>Create Account</h1>
 			<div class="social-container">
-				<a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
-				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
-				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
+				<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
+				<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
+				<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" class="social"><b><i style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your email for registration</span>
       <input type="text" placeholder="First & Last Name" name="name" />
@@ -530,9 +530,9 @@ footer a {
 	<form id="form_id" method="post" action="./php/login.php">
 			<h1>Sign in</h1>
 			<div class="social-container">
-			  <a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
-				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
-				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
+			  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
+				<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
+				<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a>
 			</div>
 			<span>or use your account</span>
 			<input type="text" id="username" placeholder="Email/Username/ID" name="username" readonly="" onfocus="this.removeAttribute('readonly');"/>
