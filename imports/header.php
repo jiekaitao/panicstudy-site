@@ -13,6 +13,7 @@ function getHeaderMode() {
   if (
   $_SESSION['page']=='Club Homepage' || 
   $_SESSION['page']=='portal' || 
+  $_SESSION['page']=='clubspace' ||
   $_SESSION['page']=='Check Hours Admin') { 
 
   //CLUBS HEADER MODE
@@ -308,11 +309,11 @@ if($headerMode == 2) {
     <header class="site-navbar mt-3">
       <div class="container-fluid">
         <div class="row align-items-center">
-        <div class="site-logo col-6"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Panic Study <span style='color: orange;'> !</a></span></div>
+        <div class="site-logo col-6"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">PS Clubs<span style='color: orange;'> <i class="fas fa-cubes"></i></a></span></div>
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <?php checkSetActive("clubspace", "c/clubspace", "Clubs Space"); ?>
-            <?php checkSetActive("clubs", "c/f", "Inspect Club"); ?>
+            <?php checkSetActive("clubs", "c/inspect", "Inspect Club"); ?>
               <li class="has-children">
 
               <?php checkMisc(); ?>

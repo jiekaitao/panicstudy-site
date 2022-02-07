@@ -1,11 +1,17 @@
 <?php
 session_start();
+
+$_SESSION['page'] = "clubspace";
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+
+
+
 $_SESSION['debugLine'] = true;
 if (isset($_SESSION['loggedin']) == false || isset($_SESSION['username']) == false) {
   header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
   exit();
 }
-$_SESSION['page'] = "clubspace";
+
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
@@ -123,10 +129,6 @@ function getClassesForClub($link, $club_id) {
   }
   return $class_names;
 }
-
-
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-
 
 ?>
 
