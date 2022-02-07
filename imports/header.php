@@ -124,7 +124,7 @@ if($_SESSION['page']==$page) { ?>
                   <li><hr></li>
                   <li><a href="verification">Email Verification</a></li>
                   <li><a href="student-benefits">Student Benefits</a></li>
-                  <li><a href="student-educator-overview">Student Educator Program</a></li>
+                  <li><a href="student-educator-program">Student Educator Program</a></li>
                   <li><a href="invite">Inviting Schoolmates</a></li>
                   <li><a href="about-domains">About Email Domains</a></li>
                   <li><a href="clubtypes">Club Types</a></li>
