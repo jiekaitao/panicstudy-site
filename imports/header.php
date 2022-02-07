@@ -2,25 +2,60 @@
 //HEADER ASSUMES THAT SESSION HAS ALREADY BEEN STARTED ON THE MAIN PAGE.
 
 
-function checkPortal() {
+function getHeaderMode() {
 
-  /*
-  Dynamic portal button, if on any of the following pages, this button will change to "Exit Portal"
-  (all of the following should be under the directory ./clubs/)
+    /*
+    Dynamic portal button, if on any of the following pages, this button will change to "Exit Portal"
+    (all of the following should be under the directory ./clubs/)
 
-  */
+    */
 
-if (
+  if (
+  $_SESSION['page']=='Club Homepage' || 
+  $_SESSION['page']=='portal' || 
+  $_SESSION['page']=='Check Hours Admin') { 
 
-$_SESSION['page']=='Club Homepage' || 
-$_SESSION['page']=='portal') { ?>
+  //CLUBS HEADER MODE
+  return 2;
+
+  } else { 
+    
+  return 1;
 
 
-<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/main" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><i class="fas fa-minus"></i> Exit Portal</a> <?php } else {?>
-<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a> <?php } 
+  }
 
 }
 
+$headerMode = getHeaderMode();
+
+
+function checkPortal($headerMode) {
+
+      /*
+      Dynamic portal button, if on any of the following pages, this button will change to "Exit Portal"
+      (all of the following should be under the directory ./clubs/)
+
+      */
+
+    if ($headerMode == 2) {
+
+    ?>
+
+
+    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/main" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><i class="fas fa-minus"></i> Exit Portal</a> <?php 
+
+    } elseif($headerMode == 1) { ?>
+
+
+
+    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Visit Portal</a> <?php 
+
+    }
+
+}
+
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 
 
 
@@ -64,48 +99,221 @@ function checkMisc() {
   
 }
 
+function checkAdmin() {
+
+  /*
+
+  Dynamic Misc hyperlink, if on any of the following pages, this link will become bold
+
+  */
+
+  if (
+    
+  $_SESSION['page']=='login' || 
+  $_SESSION['page']=='captcha' || 
+  $_SESSION['page']=='terms') { ?>
+  
+  <a href="#" class="active">Misc.</a><?php } else { ?>
+  <a href="#">Misc.</a><?php } 
+
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 function checkSetActive($redirect, $page, $name) {
 
-//Embedded is a check for COVID-19 page so that it can be orange instead of white.
-//This was the hardest 16 lines of code I've ever written.
+  if($_SESSION['page']==$page) { ?>
+
+    <li>
+      <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" class="active" 
+      <?php if($_SESSION['page']=="covid-19"){ ?> style='color: #E2B96F;' <?php } ?>
+      >
+      <?php echo htmlspecialchars($name); ?></a>
+
+    </li> <?php } else { ?>
+
+    <li>
+      <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" 
+      <?php if($page=="covid-19") { ?> 
+      style='color: #CC8400;'<?php } ?>
+      >
+      <?php echo htmlspecialchars($name); ?></a> 
+    </li>
+
+  <?php }
+
+  }
 
 
-if($_SESSION['page']==$page) { ?>
 
-<li>
-  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" class="active" 
-  <?php if($_SESSION['page']=="covid-19"){ ?> style='color: #E2B96F;' <?php } ?>
-  >
-  <?php echo htmlspecialchars($name); ?></a>
 
-</li> <?php } else { ?>
 
-<li>
-  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" 
-  <?php if($page=="covid-19") { ?> 
-  style='color: #CC8400;'<?php } ?>
-  >
-  <?php echo htmlspecialchars($name); ?></a> 
-</li><?php }
 
-}
+
+
+
+
+
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+//                                                     headerMode 1                                             //
+//                                                                                                              //
+//                      Normal header for main page.                                                            //
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+
+if($headerMode == 1) {
+
+  //Embedded is a check for COVID-19 page so that it can be orange instead of white.
+  //This was the hardest 16 lines of code I've ever written.
+
+  ?>
+  
+  <!-- Header -->
+      <header class="site-navbar mt-3">
+        <div class="container-fluid">
+          <div class="row align-items-center">
+          <div class="site-logo col-6"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/index">Panic Study <span style='color: orange;'> !</a></span></div>
+            <nav class="mx-auto site-navigation">
+              <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
+              <?php checkSetActive("index", "main", "Home"); ?>
+              <?php checkSetActive("clubs", "clubs", "Clubs"); ?>
+                <li class="has-children">
+
+                <?php checkMisc(); ?>
+                
+                
+                <ul class="dropdown">
+                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li>
+                    <li><a href="portal">Portal</a></li>
+                    <li><a href="terms">Terms</a></li>
+                    <li><a href="c/manage">Manage Clubs</a></li>
+                    <li><a href="check-hours">Check Hours</a></li>
+                    <li><a href="club">Inspect Club</a></li>
+
+                    <li><span style='opacity: 0'>f</span></li>
+                    <li><hr></li>
+                    <li><span style='opacity: 0'>f</span><b> Support Articles</b></li>
+                    <li><hr></li>
+                    <li><a href="verification">Email Verification</a></li>
+                    <li><a href="student-benefits">Student Benefits</a></li>
+                    <li><a href="student-educator-program">Student Educator Program</a></li>
+                    <li><a href="invite">Inviting Schoolmates</a></li>
+                    <li><a href="about-domains">About Email Domains</a></li>
+                    <li><a href="clubtypes">Club Types</a></li>
+                    <li><a href="faq">Frequently Asked Questions (FAQ)</a></li>
+                    <li><a href="credits">Credits</a></li>
+
+                  </ul>
+                </li>
+
+                <?php checkSetActive("about", "about", "About"); ?>
+                <?php checkSetActive("contact", "contact", "Contact"); ?>
+                <?php checkSetActive("covid-19", "covid-19", "Covid-19"); ?>
+                
+                <?php if($_SESSION['loggedin']==true) { ?>
+                <div style='position: relative; right: 20px;'>
+                </div>
+                <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
+                <?php } else { ?>
+                <li class="d-lg-none"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Log In</a></li>
+                <?php } ?>
+              </ul>
+            </nav>
+
+            <div class="right-cta-menu text-right d-flex aligin-items-center col-6">
+              <div class="ml-auto">
+              <!-- THIS IS WHERE THE DYNAMIC ACCOUNT BUTTON STARTS -->
+              <?php if($_SESSION['loggedin']==true) { ?>
+
+                <?php 
+                  checkPortal($headerMode);
+                ?>
+                
+                <a href="portal" style='visibility: hidden;'> .</a>
+              <div class="dropdownf" style="float:right;">    
+              <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" <?php if($_SESSION['status']=="admin") { ?>style='background-color: #C41E3A; border-color: #8A2232'<?php } else { ?>style='background-color: royalblue; border-color: #3454B4'<?php } ?>><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php echo htmlspecialchars($_SESSION['username']); ?> </a>
+              <div class="dropdownf-content">
+                <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/account"><span><b>Manage Account</b></span></a><hr>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.2;'><span><b>Manage Clubs</b disabled></a><hr>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 35px;">Log Out</button></center></a>
+                <?php 
+                  if($_SESSION['status']=="admin") { ?>
+
+                    <hr>
+                    <p style='text-align: left; position: relative; left: 10px;'>You are currently logged in as an administrative account for the study club belonging to <?php echo htmlspecialchars($_SESSION['domain']); ?>.</p>
+                    <hr>
+
+                  <?php } ?>
+
+                  <script type="text/javascript">
+                      document.getElementById("aightimaheadout").onclick = function () {
+                          location.href = "https://panicstudy.com/php/logout";
+                      };
+                  </script>
+
+              </div>  
+            </div>
+                <?php } else { ?>
+                <?php checkPortal($headerMode); ?>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
+              <?php } ?>
+              </div>
+              <a href="#" class="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"><span class="icon-menu h3 m-0 p-0 mt-2"></span></a>
+            </div>
+
+          </div>
+        </div>
+
+
+
+<?php } ?>
+
+
+
+
+
+
+
+
+
+
+<?php
+
+if($headerMode == 2) {
+
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+//                                                     headerMode 2                                             //
+//                                                                                                              //
+//                      Clubs Portal Header                                                                     //
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
 ?>
- 
- <!-- Header -->
+
+<!-- Header -->
     <header class="site-navbar mt-3">
       <div class="container-fluid">
         <div class="row align-items-center">
-        <div class="site-logo col-6"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/index">Panic Study <span style='color: orange;'> !</a></span></div>
+        <div class="site-logo col-6"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Panic Study <span style='color: orange;'> !</a></span></div>
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
-            <?php checkSetActive("index", "main", "Home"); ?>
-            <?php checkSetActive("clubs", "clubs", "Clubs"); ?>
+            <?php checkSetActive("clubspace", "c/clubspace", "Clubs Space"); ?>
+            <?php checkSetActive("clubs", "c/f", "Inspect Club"); ?>
               <li class="has-children">
-
 
               <?php checkMisc(); ?>
               
@@ -115,21 +323,6 @@ if($_SESSION['page']==$page) { ?>
                   <li><a href="portal">Portal</a></li>
                   <li><a href="terms">Terms</a></li>
                   <li><a href="c/manage">Manage Clubs</a></li>
-                  <li><a href="check-hours">Check Hours</a></li>
-                  <li><a href="club">Inspect Club</a></li>
-
-                  <li><span style='opacity: 0'>f</span></li>
-                  <li><hr></li>
-                  <li><span style='opacity: 0'>f</span><b> Support Articles</b></li>
-                  <li><hr></li>
-                  <li><a href="verification">Email Verification</a></li>
-                  <li><a href="student-benefits">Student Benefits</a></li>
-                  <li><a href="student-educator-program">Student Educator Program</a></li>
-                  <li><a href="invite">Inviting Schoolmates</a></li>
-                  <li><a href="about-domains">About Email Domains</a></li>
-                  <li><a href="clubtypes">Club Types</a></li>
-                  <li><a href="faq">Frequently Asked Questions (FAQ)</a></li>
-                  <li><a href="credits">Credits</a></li>
 
                 </ul>
               </li>
@@ -153,7 +346,9 @@ if($_SESSION['page']==$page) { ?>
             <!-- THIS IS WHERE THE DYNAMIC ACCOUNT BUTTON STARTS -->
             <?php if($_SESSION['loggedin']==true) { ?>
 
-              <?php checkPortal(); ?>
+              <?php 
+                  checkPortal($headerMode);
+              ?>
               
               <a href="portal" style='visibility: hidden;'> .</a>
             <div class="dropdownf" style="float:right;">    
@@ -181,7 +376,7 @@ if($_SESSION['page']==$page) { ?>
             </div>  
           </div>
               <?php } else { ?>
-              <?php checkPortal(); ?>
+              <?php checkPortal($headerMode); ?>
               <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
             <?php } ?>
             </div>
@@ -190,3 +385,6 @@ if($_SESSION['page']==$page) { ?>
 
         </div>
       </div>
+
+
+<?php } ?>
