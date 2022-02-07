@@ -64,6 +64,7 @@ function getClubID($link, $domain) {
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
     return $club_idFunc;
+
     } else {
         //0 or more than 1 row, which is impossible
         return false;

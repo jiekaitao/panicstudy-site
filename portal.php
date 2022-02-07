@@ -225,7 +225,7 @@ if ($_SESSION['status'] == "admin") {
     <h3 class="cardf__heading">Panic<span style='opacity: 0'>f</span>Courses</h3>
   </div>
 </a>
-<a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-educator-program">
+<a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">General Academics</p>

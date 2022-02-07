@@ -1,7 +1,7 @@
 <?php 
 
 session_start();
-$_SESSION['page'] = "chatroom";
+$_SESSION['page'] = "clubspace";
 
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
@@ -79,7 +79,7 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.
     
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/images/hero_1.jpg');" id="home-section">
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('/images/portal-bottom-row-bg.jpeg');" id="home-section">
     <div class="container">
     <div class="row">
         <div class="col-md-7">

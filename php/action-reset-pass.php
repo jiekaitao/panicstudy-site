@@ -309,7 +309,7 @@ $new_password_err = $confirm_password_err = "";
 <br>
 <br>
 <center>
-  <img src='https://jiekaitao.github.io/assets/ps-img/logo-white.png'></img>
+  <img src='https://jiekaitao.github.io/assets/ps-img/logo-black.png'></img>
 </center>
 <br>
         <h2>Reset Password<hr>

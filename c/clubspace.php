@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-$_SESSION['page'] = "clubspace";
+$_SESSION['page'] = 'clubspace';
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 

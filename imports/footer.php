@@ -150,6 +150,33 @@ $.toast({
   <?php } ?>
 
 
+
+<?php if ($_SESSION['NoticeNotEnrolled'] == "true") { $_SESSION['NoticeNotEnrolled'] = null; ?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'You are not enrolled to a club with level one validation, so we redirected you to the information page.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+  <?php } ?>
+
+
+
+
+
+
+
+
+
+
+
+
   <?php if ($_SESSION['passresetstatus'] == 'true') { $_SESSION['passresetstatus'] = null; ?>
 <script>
     $.toast({
