@@ -3,3 +3,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php");
 
 HTML
 href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"
+
+IMG
+https://jiekaitao.github.io/assets/ps-img/front-page-logo.png

@@ -34,6 +34,7 @@ setNull('foundClub');
 setNull('clubEnroll');
 setNull('primaryClubAlreadyEnrolled');
 setNull('clubs');
+setNull('justValidated1');
 
 if($_SESSION['status'] == "admin") {require_once($_SERVER['DOCUMENT_ROOT']."/imports/admin.php");}
 

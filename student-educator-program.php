@@ -1,8 +1,8 @@
 <?php 
     session_start();
     $_SESSION['page'] = "student Educator Program";
-    include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-    include($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 ?>
@@ -34,7 +34,7 @@
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
-              <img src="images/about-domains.png" alt="Image" class="img-fluid img-shadow">
+              <img src="https://jiekaitao.github.io/assets/ps-img/student_educator_program.png" alt="Image" class="img-fluid img-shadow">
             </a>
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">

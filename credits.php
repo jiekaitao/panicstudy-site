@@ -171,6 +171,12 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <tr>
           <td>https://www.bootdey.com/snippets/view/Note-cards</td>
         </tr>
+        <tr>
+          <td>https://unsplash.com/photos/gIVzDR6JRWc</td>
+        </tr>
+        <tr>
+          <td><i>Please bear with us... We lost our source list and we are re-adding sources over time...</i></td>
+        </tr>
       </table>
 
       <br>

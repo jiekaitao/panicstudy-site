@@ -335,8 +335,50 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                             <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
                                     <div class="form-group"><label for="bio"><strong>Bio</strong> (Only shown to verified members of your club)<br></label><textarea class="form-control" rows="4" name="bio" maxlength="500" placeholder="Type something to make your profile unique!!"><?php echo htmlspecialchars(getBio($link, $_SESSION['email'])); ?></textarea></div>
                                     <div class="form-group">
-                                    <!--if empty, assume False-->
-                                    <!--div class="custom-control custom-switch"><input class="custom-control-input" type="checkbox" id="formCheck-1" name="private" value="private"><label class="custom-control-label" for="formCheck-1"><strong>Show only to WRPC members</strong></label></div-->
+
+                                    <div class="custom-control custom-switch">
+
+
+
+
+
+                                    <!--input type="hidden" name="enable_ads" value="no" />
+                                    <input class="custom-control-input" type="checkbox" id="formCheck-1" name="enable_ads" value="yes">
+                                    
+                                    <label class="custom-control-label" for="formCheck-1">
+                                        <strong>Support us with ads</strong>
+                                    </label>
+
+                                    <br>
+
+
+
+                                    <input type="hidden" name="private" value="no" />
+                                    <input class="custom-control-input" type="checkbox" id="formCheck-2" name="private" value="yes">
+                                    
+                                    <label class="custom-control-label" for="formCheck-2">
+                                        <strong>Profile Privacy</strong>
+                                    </label-->
+
+
+
+
+
+                                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                                     </div>
                                     <div class="form-group"><button class="btn btn-primary btn-sm" type="submit">Save Settings</button></div>
                                 </form>

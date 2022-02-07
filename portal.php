@@ -175,7 +175,7 @@ if ($_SESSION['status'] == "admin") {
 
 
 <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/admin/check_hours" style='opacity: 1; height: 50%;'>
-  <div class="cardf__background" style="background-image: url(https://<?php echo $_SEVER['HTTP_HOST'] ?>/images/adminPortalButton.jpg); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__background" style="background-image: url(https://jiekaitao.github.io/assets/ps-img/admin_background.jpeg); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Admin</p>
     <h3 class="cardf__heading">Check<span style='opacity: 0'>f</span>My Club's<span style='opacity: 0'>f</span>Hours </h3>
@@ -184,18 +184,18 @@ if ($_SESSION['status'] == "admin") {
 
 
 <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/admin" style='opacity: 1; height: 50%;'>
-  <div class="cardf__background" style="background-image: url(https://<?php echo $_SEVER['HTTP_HOST'] ?>/images/adminPortalButton.jpg); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__background" style="background-image: url(https://jiekaitao.github.io/assets/ps-img/admin_background.jpeg); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Admin</p>
-    <h3 class="cardf__heading">Check<span style='opacity: 0'>f</span>My Club's<span style='opacity: 0'>f</span>Hours </h3>
+    <h3 class="cardf__heading">Manage<span style='opacity: 0'>f</span>My Club's<span style='opacity: 0'>f</span>Admins </h3>
   </div>
 </a>
 
 <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 1; height: 50%;'>
-  <div class="cardf__background" style="background-image: url(https://<?php echo $_SEVER['HTTP_HOST'] ?>/images/adminPortalButton.jpg); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__background" style="background-image: url(https://jiekaitao.github.io/assets/ps-img/admin_background.jpeg); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Admin</p>
-    <h3 class="cardf__heading">Check<span style='opacity: 0'>f</span>My Club's<span style='opacity: 0'>f</span>Hours </h3>
+    <h3 class="cardf__heading">Manage<span style='opacity: 0'>f</span>My Club's<span style='opacity: 0'>f</span>Settings </h3>
   </div>
 </a>
 

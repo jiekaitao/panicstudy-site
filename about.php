@@ -80,7 +80,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Our Goal</h2>
             <p class="lead">Founded during the peak of the Coronavirus (COVID-19) pandemic, our intentions are to create a community-supported platform to connect and empower students who have fallen behind achedemically due to the impacts created by the Coronavirus.</p>
-            <p>To be fair, there is not much you need to know about us. We are a small group of highschool students in the Miami area that coalesced under this concept. </p>
+            <p>To be fair, there is not much you need to know about us. We are a small group of highschool students in the Miami area that coalesced under this concept. We hope to help where we can! Let us know what else we can do by emailing contact@panicstudy.com</p>
           </div>
         </div>
       </div>
