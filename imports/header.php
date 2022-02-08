@@ -13,7 +13,7 @@ function getHeaderMode() {
   if (
   $_SESSION['page']=='Club Homepage' || 
   $_SESSION['page']=='portal' || 
-  $_SESSION['page']=='clubspace' ||
+  $_SESSION['page']=='Club Space' ||
   $_SESSION['page']=='Student Educator Program' ||
   $_SESSION['page']=='Check Hours Admin') { 
 
@@ -340,8 +340,11 @@ if($headerMode == 2) {
         <div class="site-logo col-6"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">PS Clubs<span style='color: orange;'> <i class="fas fa-cubes"></i></a></span></div>
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
-            <?php checkSetActive("clubspace", "c/clubspace", "Club Space"); ?>
-            <?php checkSetActive("clubs", "c/inspect", "Inspect Club"); ?>
+            <?php checkSetActive("c/chatroom", "Club Space", "Club Space"); ?>
+            <?php checkSetActive("c/inspect", "Clubs Inspect", "Introspection"); ?>
+              <?php checkSetActive("c/sep", "Student Educator Program", "SEP"); ?>
+              <?php checkSetActive("contact", "contact", "Contact"); ?>
+
               <li class="has-children">
               
               <?php
@@ -360,10 +363,6 @@ if($headerMode == 2) {
               </li>
 
               <?php } ?>
-
-              <?php checkSetActive("about", "about", "About"); ?>
-              <?php checkSetActive("contact", "contact", "Contact"); ?>
-              <?php checkSetActive("covid-19", "covid-19", "Covid-19"); ?>
               
               <?php if($_SESSION['loggedin']==true) { ?>
               <div style='position: relative; right: 20px;'>

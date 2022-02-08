@@ -15,17 +15,19 @@
 
     $club_id = getClubID($link, $_SESSION['domain']);
 
-    if(checkEnrollment($link, $_SESSION['id'], $club_id)){
-    die("dead");
-    }
-
-    if(!(checkEnrollment($link, $_SESSION['id'], $club_id) && getClubStatus($link, $_SESSION['domain'])=="unverified")) {
+    if((CheckEnrollment($link, $_SESSION['id'], $club_id) == false)) {
       $_SESSION['NoticeNotEnrolled'] = "true";
       header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
       //Be sure to include exit, otherwise the new session variables don't save
       exit();
     }
 
+    if(getClubStatus($link, $_SESSION['domain'])=="unverified" || 0) {
+      $_SESSION['NoticeNotEnrolled'] = "true";
+      header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
+      //Be sure to include exit, otherwise the new session variables don't save
+      exit();
+    }
 
 
     $_SESSION['page'] = "Student Educator Program";
@@ -45,9 +47,8 @@
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Student Educator Program</h1>
         <div class="custom-breadcrumbs">
-        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
-          <span class="text-white"><a href="#">Misc.</a></span><span class="mx-2 slash">/</span>
-          <span class="text-white"><strong>Student Educator Program</strong></span>
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
+          <span class="text-white"><strong>Student Educator Program (SEP)</strong></span>
         </div>
       </div>
     </div>
@@ -56,8 +57,7 @@
 <section class="form" style="background-color: #ffffff;" id="form-section">
     <center>
     <br>
-
-    <section class="site-section pt-0">
+    <br>
     <br>
       <div class="container">
         <div class="row align-items-center">

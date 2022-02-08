@@ -1,7 +1,7 @@
 <?php 
 
 session_start();
-$_SESSION['page'] = "clubspace";
+$_SESSION['page'] = "Club Space";
 
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){

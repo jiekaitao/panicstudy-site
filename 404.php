@@ -79,6 +79,8 @@
 
 
 <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/index.php">Back to home</a></center>
+<br>
+<center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Back to portal</a></center>
 
 
 
