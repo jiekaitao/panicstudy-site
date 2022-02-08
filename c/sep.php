@@ -8,11 +8,7 @@
 
 
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
-    checkLI("login");
-
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-
     $club_id = getClubID($link, $_SESSION['domain']);
 
     if((CheckEnrollment($link, $_SESSION['id'], $club_id) == false)) {
@@ -21,6 +17,7 @@
       //Be sure to include exit, otherwise the new session variables don't save
       exit();
     }
+
 
     if(getClubStatus($link, $_SESSION['domain'])=="unverified" || 0) {
       $_SESSION['NoticeNotEnrolled'] = "true";
