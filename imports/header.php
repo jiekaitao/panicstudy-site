@@ -349,8 +349,12 @@ if($headerMode == 2) {
         <div class="site-logo col-6"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">PS Clubs<span style='color: orange;'> <i class="fas fa-cubes"></i></a></span></div>
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
+            <?php 
+            //Check if user is enrolled in the primary club
+            if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $domain))) { ?>
             <?php checkSetActive("c/chatroom", "Club Space", "Club Space"); ?>
             <?php checkSetActive("c/inspect", "Introspect", "Introspection"); ?>
+            <?php } ?>
             <?php checkSetActive("c/sep", "Student Educator Program", "SEP"); ?>
 
               <li class="has-children">

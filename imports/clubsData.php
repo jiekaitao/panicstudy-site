@@ -30,6 +30,7 @@ function checkEnrollment($link, $user_id, $club_id) {
     mysqli_stmt_close($stmt);
 }
 
+//A derivitive of the above function:
 function bootNotEnrolled($link, $domain) {
     if(!checkEnrollment($link, $_SESSION['id'], getClubID($link, $domain))) {
         $_SESSION['not_enrolled'] = "true";
