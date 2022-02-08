@@ -1,6 +1,6 @@
 <?php 
     session_start();
-    $_SESSION['page'] = "student Educator Program";
+    $_SESSION['page'] = "Student Educator Program";
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");

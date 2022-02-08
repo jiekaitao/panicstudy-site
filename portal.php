@@ -183,7 +183,7 @@ if ($_SESSION['status'] == "admin") {
 </a>
 
 
-<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/admin" style='opacity: 1; height: 50%;'>
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/admin/manage_admins" style='opacity: 1; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://jiekaitao.github.io/assets/ps-img/admin_background.jpeg); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Admin</p>
@@ -191,7 +191,7 @@ if ($_SESSION['status'] == "admin") {
   </div>
 </a>
 
-<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 1; height: 50%;'>
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/admin/club_settings" style='opacity: 1; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://jiekaitao.github.io/assets/ps-img/admin_background.jpeg); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Admin</p>
@@ -204,21 +204,21 @@ if ($_SESSION['status'] == "admin") {
 } ?>
 
 
-<a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.3;'>
+<a class="cardf" href="#" style='opacity: 0.3;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.95;"></div>
   <div class="cardf__content">
     <p class="cardf__category">General Academics</p>
     <h3 class="cardf__heading">Forums</h3>
   </div>
 </a>
-<a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.3;'>
+<a class="cardf" href="#" style='opacity: 0.3;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
   <div class="cardf__content">
     <p class="cardf__category">General Academics</p>
     <h3 class="cardf__heading">Study<span style='opacity: 0'>f</span>Guides</h3>
   </div>
 </a>
-<a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.3;'>
+<a class="cardf" href="#" style='opacity: 0.3;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1559721849-947ab8ad1ced?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
   <div class="cardf__content">
     <p class="cardf__category">General Academics</p>
@@ -255,7 +255,7 @@ if ($scenario == 3) {
 </a>
 
 
-<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.5; height: 50%;'>
+<a class="cardf grid-container" href="#" style='opacity: 0.5; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Clubs</p>

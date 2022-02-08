@@ -13,8 +13,11 @@ function getHeaderMode() {
   if (
   $_SESSION['page']=='Club Homepage' || 
   $_SESSION['page']=='portal' || 
+  $_SESSION['page']=='Introspect' || 
   $_SESSION['page']=='Club Space' ||
   $_SESSION['page']=='Student Educator Program' ||
+  $_SESSION['page']=='Manage Admin' ||
+  $_SESSION['page']=='Manage Club' ||
   $_SESSION['page']=='Check Hours Admin') { 
 
   //CLUBS HEADER MODE
@@ -44,8 +47,15 @@ function checkPortal($headerMode) {
 
     ?>
 
+    <?php 
 
-    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/main" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><i class="fas fa-minus"></i> Exit Portal</a> <?php 
+      if ($_SESSION['page'] != "portal") { ?>
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Back To Portal</a>
+      <?php } else { ?>
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/main" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><i class="fas fa-minus"></i> Exit Portal</a> 
+      <?php }
+
+
 
     } elseif($headerMode == 1) { ?>
 
@@ -116,8 +126,8 @@ function checkAdminMisc() {
   if (
     
   $_SESSION['page']=='Check Hours Admin' || 
-  $_SESSION['page']=='f' || 
-  $_SESSION['page']=='ff') { ?>
+  $_SESSION['page']=='Manage Admins' || 
+  $_SESSION['page']=='Manage Club') { ?>
   
   <a href="#" class="active">Admin</a><?php } else { ?>
   <a href="#">Admin</a><?php } 
@@ -229,7 +239,6 @@ if($headerMode == 1) {
                     <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li>
                     <li><a href="portal">Portal</a></li>
                     <li><a href="terms">Terms</a></li>
-                    <li><a href="c/manage">Manage Clubs</a></li>
                     <li><a href="check-hours">Check Hours</a></li>
                     <li><a href="club">Inspect Club</a></li>
 
@@ -354,10 +363,13 @@ if($headerMode == 2) {
               
               
               <ul class="dropdown">
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li>
-                  <li><a href="portal">Portal</a></li>
-                  <li><a href="terms">Terms</a></li>
-                  <li><a href="c/manage">Manage Clubs</a></li>
+                 <li><hr></li>
+                  <li><b><i style='margin-left: 5px;'>Only admins can see this.</i></b></li>
+                  <li><hr></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/check_hours.php">Check Hours</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_admins.php">Manage Admins</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_club.php">Manage Clubs</a></li>
+                  <li><br></li>
 
                 </ul>
               </li>

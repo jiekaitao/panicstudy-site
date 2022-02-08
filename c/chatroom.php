@@ -83,15 +83,11 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.
     <div class="container">
     <div class="row">
         <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Chatroom (Club Space)</h1>
+        <h1 class="text-white font-weight-bold">Club Inspect | <?php echo htmlspecialchars($_SESSION['domain']); ?></h1>
         <div class="custom-breadcrumbs">
-            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Home</a> 
+            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a> 
             <span class="mx-2 slash">/</span>
-            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Portal</a> 
-            <span class="mx-2 slash">/</span>
-            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Club (Club Space)</a> 
-            <span class="mx-2 slash">/</span>
-            <span class="text-white"><strong>Chatroom</strong></span>
+            <span class="text-white"><strong>Club Space</strong></span>
         </div>
         </div>
     </div>

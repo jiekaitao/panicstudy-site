@@ -3,6 +3,11 @@
 
 <?php 
 session_start();
+
+if($_SESSION['status'] != "admin") {
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+}
+
 $_SESSION['club_hours_count'] = 0;
 
 $_SESSION['page'] = "Check Hours Admin";
@@ -98,18 +103,18 @@ $club_id = getClubID($link, $_SESSION['domain']);
             <br>
             <b>Study Club Hours</b>
             <br>
-            <p>Listed below are the email-verified students enrolled in your study club. </p>
+            <p>Listed below are the email-verified students enrolled in your study club. Click on each user's name to find more information about their tutoring sessions.</p>
             <input type="text" style='width: 94.75%;' id="myInput" onkeyup="myFunction()" placeholder="Search for names..">
 
             <table id="myTable">
               <tr class="header">
                 <th style="width:40%;">Name</th>
                 <th style="width:30%;">E-Mail</th>
-                <th style="width:30%;">Hours</th>
+                <th style="width:30%;">Hours Tutored</th>
               </tr>
 
               <?php
-                $sql = 'SELECT name, email, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'"';
+                $sql = 'SELECT name, email, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
 
                 $result=mysqli_query($link,$sql);
                 
