@@ -350,9 +350,8 @@ if($headerMode == 2) {
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <?php checkSetActive("c/chatroom", "Club Space", "Club Space"); ?>
-            <?php checkSetActive("c/inspect", "Club Inspect", "Introspection"); ?>
-              <?php checkSetActive("c/sep", "Student Educator Program", "SEP"); ?>
-              <?php checkSetActive("contact", "contact", "Contact"); ?>
+            <?php checkSetActive("c/inspect", "Introspect", "Introspection"); ?>
+            <?php checkSetActive("c/sep", "Student Educator Program", "SEP"); ?>
 
               <li class="has-children">
               

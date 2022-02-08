@@ -83,7 +83,7 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.
     <div class="container">
     <div class="row">
         <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Club Inspect | <?php echo htmlspecialchars($_SESSION['domain']); ?></h1>
+        <h1 class="text-white font-weight-bold">Club Space</h1>
         <div class="custom-breadcrumbs">
             <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a> 
             <span class="mx-2 slash">/</span>
