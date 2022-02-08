@@ -1,6 +1,7 @@
 <?php
 //HEADER ASSUMES THAT SESSION HAS ALREADY BEEN STARTED ON THE MAIN PAGE.
 
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 function getHeaderMode() {
 
@@ -351,11 +352,15 @@ if($headerMode == 2) {
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <?php 
             //Check if user is enrolled in the primary club
-            if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $domain))) { ?>
-            <?php checkSetActive("c/chatroom", "Club Space", "Club Space"); ?>
-            <?php checkSetActive("c/inspect", "Introspect", "Introspection"); ?>
-            <?php } ?>
-            <?php checkSetActive("c/sep", "Student Educator Program", "SEP"); ?>
+            if($_SESSION['loggedin']==true) {
+              if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $domain))) {
+
+              checkSetActive("c/chatroom", "Club Space", "Club Space");
+              checkSetActive("c/inspect", "Introspect", "Introspection"); 
+
+              }
+            }
+             checkSetActive("c/sep", "Student Educator Program", "SEP"); ?>
 
               <li class="has-children">
               
