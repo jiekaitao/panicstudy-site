@@ -30,6 +30,13 @@ function checkEnrollment($link, $user_id, $club_id) {
     mysqli_stmt_close($stmt);
 }
 
+function bootNotEnrolled($link, $domain) {
+    if(!checkEnrollment($link, $_SESSION['id'], getClubID($link, $domain))) {
+        $_SESSION['not_enrolled'] = "true";
+        header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+    }
+}
+
 function getRole($link, $user_id, $club_id) {
     //Gets a user's role in a club (Does not have to necessarily be the user's club)
     $sql = "SELECT role FROM in_clubs WHERE user_id = ? AND club_id = ?";

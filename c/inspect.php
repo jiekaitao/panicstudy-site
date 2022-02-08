@@ -16,6 +16,10 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkBanned.php");
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+//Check if user is actually in the primary club
+bootNotEnrolled($link, $_SESSION['domain']);
+
 //sendgrind (emails)
 require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
