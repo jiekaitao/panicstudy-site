@@ -1143,7 +1143,7 @@ $.toast({
 
 <script> 
 $.toast({
-    text: "Success! You have enrolled in a primary study club", // Text that is to be shown in the toast
+    text: "Success! You have enrolled in your primary study club.", // Text that is to be shown in the toast
     heading: 'Success!', // Optional heading to be shown on the toast
     icon: 'success', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
@@ -1158,6 +1158,19 @@ $.toast({
     loader: true,  // Whether to show loader or not. True by default
     loaderBg: '#9ec600',  // Background color of the toast loader
 });
+
+$.toast({
+    heading: 'Suggested',
+    text: 'Click on the portal button at the top right to visit your club space or check out the Student Educator Program (SEP), a peer education program that is offered in your club.',
+    icon: 'info',
+    showHideTransition: 'fade', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+})
+
+
  </script>
 <?php } ?>
 
