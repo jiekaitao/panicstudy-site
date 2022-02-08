@@ -47,15 +47,14 @@
 
               <?php if(null !== getClubFoundingDate($link, $_SESSION['domain'])) { ?>
 
-                <?php if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) { ?>
-
-                <b>Step 1:</b> Join your school's study club <i class="fas fa-check"></i><br><br>
-
-                <?php } else { ?>
-
-                <b>Step 1:</b> Join your school's study club <i class="fa-solid fa-xmark"></i><br><br>
-
+                <b>Step 1:</b> Join your school's study club 
+                <?php if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) { 
+                  $req1 = true;?>
+                  <i class="fas fa-check"></i>
+                  <?php } else { ?>
+                  <i class="fa-solid fa-xmark"></i>
                 <?php } ?>
+                <br><br>
 
             <?php } else { ?>
 
@@ -63,11 +62,32 @@
 
             <?php } ?>
 
-            <b>Step 2:</b> Get your school's administration in on the scoop! Send them a nice email asking them to register for an administrator account. If you'd like, you can use our letter (attached below) containing all the information your school needs to properly implement our programs.<br><br>
+            <b>Step 2:</b> Get your school's administration in on the scoop! Send them a nice email asking them to register for an administrator account. If you'd like, you can use <b><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/reg_admin"> our article</a></b> containing all the information your school needs to properly implement our programs. 
+            <?php 
+            if($_SESSION['loggedin']) {
+              if(checkAdminAccount($link, $_SESSION['domain'])) {
+                if($req1) {
+                  $req2 = true;
+                } ?>
+              <i class="fas fa-check"></i>
+              <?php } else { ?>
+              <i class="fa-solid fa-xmark"></i>
+            <?php }
+              } ?>
+              
+              <br>
+              <br>
 
-            <span style="opacity: 0.2;"><b>Step 3:</b> Form a study pact so your school can exchange tutoring services with other schools, orphanages, or anywhere that needs your skills and abilities. If saved an impoverished family $30 in tutoring fees, you effectively saved that family a day’s food budget. <b><i>Coming soon...</b></i></span>
+            <span style="opacity: 0.2;"><b>Step 3:</b> Form a study pact so your school can exchange tutoring services with other schools, orphanages, or anywhere that needs your skills and abilities. If you save an impoverished family $30 in tutoring fees, you effectively save that family a day’s food budget. <b><i>Coming soon...</b></i></span>
 
             </p>
+            <br>
+            <?php
+            if($req1 && $req2) { ?>
+              <br>
+              <h4 style='color: darkgreen'>Your club has been level 1 verified, which means it has fulfilled all of the requirements for participating in the student educator program! To get started, <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"> head to the portal</a> and check out the Student Educator Program. (SEP)</h4>
+              <br>
+            <?php } ?>
             <br>
             <p>If you need any more clarification or for us to step in and answer inquires for your school, please do not hesitate to <a href='contact'>contact.</a>
             <br>

@@ -221,12 +221,12 @@ function getClubType($link, $domainORclubid) {
     }
 }
 
-function checkAdminAccount($link, $domainORclubid) {    
+function checkAdminAccount($link, $domain) {    
     //ONLY INPUT IS DOMAIN
     $sql = "SELECT status FROM users WHERE domain = ? AND status = 'admin'";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param_domain);
-    $param_domain = $domainORclubid;
+    $param_domain = $domain;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_num_rows($stmt) >= 1) {
