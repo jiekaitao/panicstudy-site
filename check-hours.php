@@ -5,11 +5,9 @@ session_start();
 $_SESSION["page"] = "check Hours";
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
-
 ?>
 
 <!DOCTYPE html>
-
 
 <!-- HOME -->
 <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
@@ -78,6 +76,26 @@ unset($_SESSION['check-hours-toast']);
 $.toast({
     text: "Sorry, user <?php echo htmlspecialchars($_SESSION['username_temp_var_external']); ?> has either had too many requests or does not exist.", // Text that is to be shown in the toast
     heading: 'Error', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+
+<?php if($_SESSION['status']=="admin") { 
+?>
+<script>
+$.toast({
+    text: "Administrators, you have a full listed view of your club's hours through the <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/check_hours'>Admin's panel.</a>", // Text that is to be shown in the toast
+    heading: 'Attention', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false

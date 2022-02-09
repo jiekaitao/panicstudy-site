@@ -94,6 +94,10 @@ $club_id = getClubID($link, $_SESSION['domain']);
       </style>
     </section>
 
+    <div id="iframe">
+      This is my DIV element.
+    </div>
+
     <section class="site-section" id="accordion">
       <div class="container">
         
@@ -104,7 +108,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
             <b>Study Club Hours</b>
             <br>
             <p>Listed below are the email-verified students enrolled in your study club. Click on each user's name to find more information about their tutoring sessions.</p>
-            <input type="text" style='width: 94.75%;' id="myInput" onkeyup="myFunction()" placeholder="Search for names..">
+            <input type="text" style='width: 94.75%;' id="myInput" onkeyup="displayTable()" placeholder="Search for names..">
 
             <table id="myTable">
               <tr class="header">
@@ -129,7 +133,9 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
 
               <tr>
-                <td><?php echo htmlspecialchars($namev) ?></td>
+                <td>
+                  <button onclick="displayiframe(<?php echo htmlspecialchars($emailv) ?>);"><?php echo htmlspecialchars($namev) ?></button>
+                </td>
                 <td><?php echo htmlspecialchars($emailv) ?></td>
                 <td><?php echo htmlspecialchars($total_hoursv) ?></td>
               </tr>
@@ -189,7 +195,18 @@ $club_id = getClubID($link, $_SESSION['domain']);
 </section>
 
 <script>
-  function myFunction() {
+
+function displayiframe() {
+  var x = document.getElementById("iframe");
+  if (x.style.display === "none") {
+    x.style.display = "block";
+  } else {
+    x.style.display = "none";
+  }
+}
+
+
+  function displayTable() {
     // Declare variables 
     var input, filter, table, tr, td, i, txtValue;
     input = document.getElementById("myInput");

@@ -17,7 +17,7 @@ function getHeaderMode() {
   $_SESSION['page']=='Introspect' || 
   $_SESSION['page']=='Club Space' ||
   $_SESSION['page']=='Student Educator Program' ||
-  $_SESSION['page']=='Manage Admin' ||
+  $_SESSION['page']=='Manage Admins' ||
   $_SESSION['page']=='Manage Club' ||
   $_SESSION['page']=='Check Hours Admin') { 
 

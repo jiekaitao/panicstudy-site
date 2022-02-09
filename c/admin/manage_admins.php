@@ -62,7 +62,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
             <div class="custom-breadcrumbs">
             <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
               <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span><span class="mx-2 slash">/</span>
-              <span class="text-white"><strong>Check Hours</strong></span>
+              <span class="text-white"><strong>Manage Admins</strong></span>
               
               <div style='position: absolute'>  
                 <img style='position: relative; right: -800px; bottom: 120px; width: 80%; height: auto' src="<?php echo htmlspecialchars(getClubLogo($link, $_SESSION['domain'])); ?>" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid rounded">
@@ -99,9 +99,9 @@ $club_id = getClubID($link, $_SESSION['domain']);
           <div class="col-lg-12 ml-auto">
             <br>
             <br>
-            <b>Study Club Hours</b>
+            <b>Manage Your Club's Helper Admins</b>
             <br>
-            <p>Listed below are the email-verified students enrolled in your study club. </p>
+            <p>Listed below are everyone who are administrators for your school's study club. </p>
             <input type="text" style='width: 94.75%;' id="myInput" onkeyup="myFunction()" placeholder="Search for names..">
 
             <table id="myTable">
@@ -133,6 +133,11 @@ $club_id = getClubID($link, $_SESSION['domain']);
               </tr>
 
             <?php } ?>
+            <tr> (use ripped github code)
+                <td>ADD</td>
+                <td>REMOVE</td>
+                <td>MODIFY</td>
+              </tr>
 
             </table>
 
