@@ -95,6 +95,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
     </section>
 
     <div id="iframe">
+      <iframe id="frame" src=""></iframe>
       This is my DIV element.
     </div>
 
@@ -134,7 +135,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
               <tr>
                 <td>
-                  <button onclick="displayiframe(<?php echo htmlspecialchars($emailv) ?>);"><?php echo htmlspecialchars($namev) ?></button>
+                  <button class="buttonlink" onclick="displayiframe(<?php echo htmlspecialchars($emailv) ?>);"><?php echo htmlspecialchars($namev) ?></button>
                 </td>
                 <td><?php echo htmlspecialchars($emailv) ?></td>
                 <td><?php echo htmlspecialchars($total_hoursv) ?></td>
@@ -196,13 +197,17 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
 <script>
 
-function displayiframe() {
+function displayiframe(email) {
   var x = document.getElementById("iframe");
   if (x.style.display === "none") {
     x.style.display = "block";
   } else {
     x.style.display = "none";
   }
+
+  var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin?email=" + email;
+  document.getElementById('frame').src = link;
+
 }
 
 
