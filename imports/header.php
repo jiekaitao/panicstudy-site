@@ -288,7 +288,7 @@ if($headerMode == 1) {
               <div class="dropdownf-content">
                 <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/account"><span><b>Manage Account</b></span></a><hr>
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.2;'><span><b>Manage Clubs</b disabled></a><hr>
+                <!--a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.2;'><span><b>Manage Clubs</b disabled></a><hr-->
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 35px;">Log Out</button></center></a>
                 <?php 
                   if($_SESSION['status']=="admin") { ?>
@@ -376,7 +376,7 @@ if($headerMode == 2) {
                   <li><hr></li>
                   <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/check_hours.php">Check Hours</a></li>
                   <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_admins.php">Manage Admins</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_club.php">Manage Clubs</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_club.php">Manage Club</a></li>
                   <li><br></li>
 
                 </ul>
