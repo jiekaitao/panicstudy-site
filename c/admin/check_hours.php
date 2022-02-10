@@ -91,13 +91,28 @@ $club_id = getClubID($link, $_SESSION['domain']);
         tr:nth-child(even) {
           background-color: #dddddd;
         }
+
+        .pane {
+          display: inline-block;
+          overflow-y: scroll;
+          max-height: 600px;
+          width: 1170px;
+        }
+        
       </style>
     </section>
 
-    <div id="iframe">
-      <iframe id="frame" src=""></iframe>
-      This is my DIV element.
+    <center>
+    <div id="iframe" style='display: none; position: relative; top: 100px;'>
+    <h2>Inspect</h2>
+      <hr>
+      <iframe id="frame" width="900" height="300" frameBorder="0" src=""></iframe>
+      <hr>
+      <i>Showing user profile for user belonging to ID <span id="userInspected"></span>.</i>
+      <hr>
     </div>
+    </center>
+    
 
     <section class="site-section" id="accordion">
       <div class="container">
@@ -111,21 +126,24 @@ $club_id = getClubID($link, $_SESSION['domain']);
             <p>Listed below are the email-verified students enrolled in your study club. Click on each user's name to find more information about their tutoring sessions.</p>
             <input type="text" style='width: 94.75%;' id="myInput" onkeyup="displayTable()" placeholder="Search for names..">
 
+            <div class="pane">
             <table id="myTable">
               <tr class="header">
                 <th style="width:40%;">Name</th>
                 <th style="width:30%;">E-Mail</th>
-                <th style="width:30%;">Hours Tutored</th>
+                <th style="width:20%;">Hours Tutored</th>
+                <th style="width:10%;">ID</th>
               </tr>
 
               <?php
-                $sql = 'SELECT name, email, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
+                $sql = 'SELECT id, name, email, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
 
                 $result=mysqli_query($link,$sql);
                 
                 while($row=mysqli_fetch_assoc($result)){
                 
                 $namev = $row['name'];
+                $idv = $row['id'];
                 $emailv = $row['email'];
                 $total_hoursv = $row['total_hours'];
                 $_SESSION['club_hours_count'] = $_SESSION['club_hours_count'] + $total_hoursv;
@@ -135,15 +153,18 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
               <tr>
                 <td>
-                  <button class="buttonlink" onclick="displayiframe(<?php echo htmlspecialchars($emailv) ?>);"><?php echo htmlspecialchars($namev) ?></button>
+                  <button class="buttonlink" onclick="displayiframe(<?php echo htmlspecialchars($idv) ?>);"><?php echo htmlspecialchars($namev) ?></button>
                 </td>
                 <td><?php echo htmlspecialchars($emailv) ?></td>
                 <td><?php echo htmlspecialchars($total_hoursv) ?></td>
+                <td><?php echo htmlspecialchars($idv) ?></td>
               </tr>
 
             <?php } ?>
 
             </table>
+
+          </div>
 
             <br>
             <hr>
@@ -197,19 +218,37 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
 <script>
 
-function displayiframe(email) {
-  var x = document.getElementById("iframe");
-  if (x.style.display === "none") {
-    x.style.display = "block";
+activated = 0;
+function displayiframe(id) {
+
+  if(activated == 0) {
+
+    var x = document.getElementById("iframe");
+
+    if (x.style.display === "none") {
+      x.style.display = "block";
+      activated = 1;
+    } else {
+      //x.style.display = "none";
+    }
+
+    var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=" + id;
+    document.getElementById('frame').src = link;
+    document.getElementById('userInspected').innerHTML = id;
+
   } else {
-    x.style.display = "none";
+
+    var x = document.getElementById("iframe");
+
+      x.style.display = "block";
+
+    var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=" + id;
+    document.getElementById('frame').src = link;
+    document.getElementById('userInspected').innerHTML = id;
+
   }
-
-  var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin?email=" + email;
-  document.getElementById('frame').src = link;
-
+  
 }
-
 
   function displayTable() {
     // Declare variables 
@@ -232,6 +271,18 @@ function displayiframe(email) {
       } 
     }
   }
+
+
+
+
+function closeiframe() {
+
+var x = document.getElementById("iframe");
+
+x.style.display = "none";
+
+}
+
 </script>
 
 

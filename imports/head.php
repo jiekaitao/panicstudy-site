@@ -35,6 +35,9 @@ setNull('clubEnroll');
 setNull('primaryClubAlreadyEnrolled');
 setNull('clubs');
 setNull('justValidated1');
+if(!isset($displayHeadFoot)) {
+  $displayHeadFoot = true;
+};
 
 if($_SESSION['status'] == "admin") {require_once($_SERVER['DOCUMENT_ROOT']."/imports/admin.php");}
 
@@ -1200,7 +1203,11 @@ $.toast({
     
 
     <!-- Header -->
-<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/header.php");?>
+<?php 
+if($displayHeadFoot != false) {
+  require_once($_SERVER['DOCUMENT_ROOT']."/imports/header.php");
+}
+?>
 
 
 
