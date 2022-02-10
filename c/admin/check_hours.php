@@ -106,7 +106,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
     <div id="iframe" style='display: none; position: relative; top: 100px;'>
     <h2>Inspect</h2>
       <hr>
-      <iframe id="frame" width="900" height="300" frameBorder="0" src=""></iframe>
+      <iframe id="frame" width="800" height="400" frameBorder="0" src=""></iframe>
       <hr>
       <i>Showing user profile for user belonging to ID <span id="userInspected"></span>.</i>
       <hr>
@@ -123,7 +123,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
             <br>
             <b>Study Club Hours</b>
             <br>
-            <p>Listed below are the email-verified students enrolled in your study club. Click on each user's name to find more information about their tutoring sessions.</p>
+            <p>Listed below are the email-verified students enrolled in your study club. Click on names to find detailed information about their tutoring sessions.</p>
             <input type="text" style='width: 94.75%;' id="myInput" onkeyup="displayTable()" placeholder="Search for names..">
 
             <div class="pane">
@@ -244,7 +244,6 @@ function displayiframe(id) {
 
     var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=" + id;
     document.getElementById('frame').src = link;
-    document.getElementById('userInspected').innerHTML = id;
 
   }
   
@@ -273,15 +272,6 @@ function displayiframe(id) {
   }
 
 
-
-
-function closeiframe() {
-
-var x = document.getElementById("iframe");
-
-x.style.display = "none";
-
-}
 
 </script>
 
