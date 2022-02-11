@@ -58,7 +58,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">Check Club's Hours (Admin Access)</h1>
+            <h1 class="text-white font-weight-bold">Manage Admins</h1>
             <div class="custom-breadcrumbs">
             <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
               <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span><span class="mx-2 slash">/</span>
@@ -107,21 +107,20 @@ $club_id = getClubID($link, $_SESSION['domain']);
             <table id="myTable">
               <tr class="header">
                 <th style="width:40%;">Name</th>
-                <th style="width:30%;">E-Mail</th>
-                <th style="width:30%;">Hours</th>
+                <th style="width:40%;">E-Mail</th>
+                <th style="width:10%;"></th>
               </tr>
 
               <?php
-                $sql = 'SELECT name, email, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
+                $sql = 'SELECT id, name, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
 
                 $result=mysqli_query($link,$sql);
                 
                 while($row=mysqli_fetch_assoc($result)){
                 
+                $idv = $row['id'];
                 $namev = $row['name'];
                 $emailv = $row['email'];
-                $total_hoursv = $row['total_hours'];
-                $_SESSION['club_hours_count'] = $_SESSION['club_hours_count'] + $total_hoursv;
 
               ?>
 
@@ -129,14 +128,15 @@ $club_id = getClubID($link, $_SESSION['domain']);
               <tr>
                 <td><?php echo htmlspecialchars($namev) ?></td>
                 <td><?php echo htmlspecialchars($emailv) ?></td>
-                <td><?php echo htmlspecialchars($total_hoursv) ?></td>
+                <td><center><a href='href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/rmv_admin?id=<?php echo htmlspecialchars($emailv); ?>"'><span class="label bg-orange text-uppercase">REMOVE</span></center></a></td>
               </tr>
 
             <?php } ?>
-            <tr> (use ripped github code)
-                <td>ADD</td>
-                <td>REMOVE</td>
-                <td>MODIFY</td>
+            <tr style='height: 108%; background-color: #dddddd;'>
+                <td style='opacity: 0; visbility: none;'></td>
+                <hr>
+                <td><a href='href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/add_admin"'><center><span style='position: relative; left: -195px; height: 40px; width: 80px;' class="label bg-green text-uppercase"><span style='position: relative; top: 12px;'>ADD ( <i class="fa fa-plus"></i> )</span></center></a></td>
+                <td style='opacity: 0; visbility: none;'></td>
               </tr>
 
             </table>
