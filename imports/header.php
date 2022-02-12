@@ -174,30 +174,41 @@ function checkAdmin() {
 
 
 
-function checkSetActive($redirect, $page, $name) {
+function checkSetActive($redirect, $page, $name, $enabled = true) {
 
-  if($_SESSION['page']==$page) { ?>
+  $checkactive = true;
 
+  if($enabled == false) { ?>
     <li>
-      <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" class="active" 
-      <?php if($_SESSION['page']=="covid-19"){ ?> style='color: #E2B96F;' <?php } ?>
-      >
-      <?php echo htmlspecialchars($name); ?></a>
+    <a href="#" style='opacity: 0.15;' class='disabled'> <?php echo htmlspecialchars($name); ?> </a>
+  </li>
+  
+  <?php 
+      $checkactive = false;
+  } 
 
-    </li> <?php } else { ?>
+  if ($checkactive) {
+    if($_SESSION['page']==$page ) { ?>
 
-    <li>
-      <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" 
-      <?php if($page=="covid-19") { ?> 
-      style='color: #CC8400;'<?php } ?>
-      >
-      <?php echo htmlspecialchars($name); ?></a> 
-    </li>
+      <li>
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" class="active" 
+        <?php if($_SESSION['page']=="covid-19"){ ?> style='color: #E2B96F;' <?php } ?>
+        >
+        <?php echo htmlspecialchars($name); ?></a>
 
-  <?php }
+      </li> <?php } else { ?>
 
-  }
+      <li>
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" 
+        <?php if($page=="covid-19") { ?> 
+        style='color: #CC8400;'<?php } ?>
+        >
+        <?php echo htmlspecialchars($name); ?></a> 
+      </li>
 
+    <?php }
+  } 
+}
 
 
 
@@ -213,7 +224,6 @@ function checkSetActive($redirect, $page, $name) {
 //                                                                                                              //
 //                      Normal header for main page.                                                            //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-
 
 if($headerMode == 1) {
 
@@ -358,7 +368,13 @@ if($headerMode == 2) {
               checkSetActive("c/chatroom", "Club Space", "Club Space");
               checkSetActive("c/inspect", "Introspect", "Introspection"); 
 
+              } else {
+                checkSetActive("c/chatroom", "Club Space", "Club Space", false);
+                checkSetActive("c/inspect", "Introspect", "Introspection", false); 
               }
+            } else {
+              checkSetActive("c/chatroom", "Club Space", "Club Space", false);
+              checkSetActive("c/inspect", "Introspect", "Introspection", false); 
             }
              checkSetActive("c/sep", "Student Educator Program", "SEP"); ?>
 
@@ -409,7 +425,7 @@ if($headerMode == 2) {
             <div class="dropdownf-content">
               <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
               <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/account"><span><b>Manage Account</b></span></a><hr>
-              <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.2;'><span><b>Manage Clubs</b disabled></a><hr>
+              <!--a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.2;'><span><b>Manage Clubs</b disabled></a><hr-->
               <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 35px;">Log Out</button></center></a>
               <?php 
                 if($_SESSION['status']=="admin") { ?>

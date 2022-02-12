@@ -1,5 +1,7 @@
 <?php 
     session_start();
+    $req1 = false;
+    $req2 = false;
     //THE LOWERCASE IS THE INFO-ONLY STUDENT EDUCATOR SYSTEM
     $_SESSION['page'] = "student Educator Program";
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
@@ -40,7 +42,7 @@
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">What is the student educator program?</h2>
-            <p class="lead">This <b>peer education</b> program makes one-on-one tutoring possible! At the moment, we only support in-school tutoring.</p>
+            <p class="lead">This <b>peer education</b> program makes free one-on-one or group tutoring possible! At the moment, we only support same-school tutoring.</p>
             <br>
             <i>Steps to getting into this program:</i><br>
             <br>
@@ -73,8 +75,10 @@
               <?php } else { ?>
               <i class="fa-solid fa-xmark"></i>
             <?php }
-              } ?>
-              
+              } else { ?>
+              <i class="fa-solid fa-xmark"></i>
+            <?php } ?>
+
               <br>
               <br>
 

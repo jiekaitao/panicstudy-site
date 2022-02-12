@@ -12,6 +12,11 @@ if(isset($_SESSION['loggedin']) == false) {
 //Most of these are toasts
 //sql_err is an exception as the $_SESSION variable itself is the error message.
 setNull('ver_err');
+setNull('domain');
+setNull('id');
+setNull('email_err');
+setNull('NoticeNotEnrolled');
+setNull('not_enrolled');
 setNull('lastname');
 setNull('clubs');
 setNull('php_err');
@@ -165,6 +170,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
     <style>
+
+ .disabled {
+  cursor: not-allowed;
+}
+
 
 @-webkit-keyframes slide-in-elliptic-top-fwd {
   0% {

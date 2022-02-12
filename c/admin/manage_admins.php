@@ -4,6 +4,7 @@
 <?php 
 session_start();
 
+
 if($_SESSION['status'] != "admin") {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
 }
@@ -174,7 +175,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                       </span>         		
                       <hr>
 
-                      <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/add_admin">
+                      <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/add_admin" method="post">
                         <center>
                           <br>
                           <label for="fname">New Helper Admin's School Email</label>
@@ -190,63 +191,18 @@ $club_id = getClubID($link, $_SESSION['domain']);
                   </div>			          		
             </div>      	
         </div>
-
-
-            <br>
-            <hr>
-
-
-
-
-
-
-
-
-            <br>
-
-            <b>Total Club Statistics</b>
-            <br>
-            <p>Listed below all of the SEP statistics of your club. </p>
-            <br>
-            <table>
-              <tr class="header">
-                <th style="width:40%;">Total Club Hours</th>
-                <!--th style="width:30%;">Total Tutoring Sessions</th>
-                <th style="width:30%;">Total Club Members Enrolled</th>
-                <th style="width:30%;">Total Tutors</th>
-                <th style="width:30%;">Total Tutees</th-->
-              </tr>
-
-              <tr>
-                <td><?php echo htmlspecialchars($_SESSION['club_hours_count']); ?></td>
-                <!--td>Germany</td>
-                <td>Germany</td>
-                <td>Germany</td>
-                <td>Germany</td-->
-              </tr>
-            </table>
-
-
-
-
-
-
-
-
-          </div>
-
-          
-        </div>
-      </div>
-    </section>
+      </div>   
+    </div>
+  </div>
+</section>
 
     <section class="site-section bg-light">
       <div class="container">
         <div class="row mb-5">
           <div class="col-12 text-center" data-aos="fade">
             <h2 class="section-title mb-3">Inquires sent from the <a href="contact">contact</a> form by administrators have extreme priority. Inquiries are answered within 48 business hours.</h2>
-</div>
-</div>
+       </div>
+    </div>
 </div>
 </section>
 
@@ -284,7 +240,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
-    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
     stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
     position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
     
@@ -297,6 +253,181 @@ $club_id = getClubID($link, $_SESSION['domain']);
 </script>
 <?php } ?>
 
+<?php if ($_SESSION['user_added'] == 'already admin') { $_SESSION['user_added'] = "null"; 
+//origin: add_admin ?>
+<script>
+    $.toast({
+    text: "Error! The requested user is already an administrator for your club.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+
+<?php if ($_SESSION['user_added'] == 'the new admin is not in the requesters club') { $_SESSION['user_added'] = "null"; 
+//origin: add_admin ?>
+<script>
+    $.toast({
+    text: "Error! The person you tried to add to the admin list is not enrolled in your school's club.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if ($_SESSION['user_added'] == 'requester not enrolled in current club') { $_SESSION['user_added'] = "null"; 
+//origin: add_admin ?>
+<script>
+    $.toast({
+    text: "Error! You are not enrolled in your club! This error should be impossible.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if ($_SESSION['user_added'] == 'mismatched domain; dissimilar club') { $_SESSION['user_added'] = "null"; 
+//origin: add_admin ?>
+<script>
+    $.toast({
+    text: "Error! The requested user does not have the same email domain as your club.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if ($_SESSION['user_added'] == 'no; user is not even registerd') { $_SESSION['user_added'] = "null"; 
+//origin: add_admin ?>
+<script>
+    $.toast({
+    text: "The user you tried to add is not registered on Panic Study.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+
+
+<?php if ($_SESSION['user_added'] == 'done') { $_SESSION['user_added'] = "null"; 
+//origin: add_admin ?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'You have successfully added a helper admin.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+<?php if($_SESSION['user_added'] == "the new admin is not in the requester's club") { $_SESSION['user_added'] = "null";
+//Origin: add_admin.php
+?>
+<script>
+    $.toast({
+    text: "Error! The user you tried to add is not enrolled in your study club. (But is eligible to enroll.) Perhaps ask this person to visit https://panicstudy.com/c/enroll and enroll.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+
+<?php if($_SESSION['user_added'] == "no; user is not verified") { $_SESSION['user_added'] = "null";
+//Origin: add_admin.php
+?>
+<script>
+    $.toast({
+    text: "Error! The user you tried to add is registered on the site but is not email-verified. Please inform this person to check his/her email for a verification email by us.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
 
 
 <?php if ($_SESSION['user_removed'] == 'done') { $_SESSION['user_removed'] = "null"; 
@@ -315,6 +446,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
 </script>
 <?php } ?>
 
+
 <?php if($_SESSION['user_removed'] == "not user") { $_SESSION['user_removed'] = "null";
 //Origin: club.php
 ?>
@@ -325,7 +457,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
-    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
     stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
     position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
     
@@ -348,7 +480,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
-    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
     stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
     position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
     
@@ -361,6 +493,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
 </script>
 <?php } ?>
 
+
 <?php if($_SESSION['user_removed'] == "no perms; head admin") { $_SESSION['user_removed'] = "null";
 //Origin: club.php
 ?>
@@ -371,7 +504,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false
-    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
     stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
     position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
     

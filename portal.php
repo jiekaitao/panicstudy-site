@@ -7,6 +7,7 @@ session_start();
 $_SESSION["page"] = "portal";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+$scenario = 0;
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
 
 

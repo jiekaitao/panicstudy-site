@@ -22,27 +22,69 @@ if($_SESSION['email'] == $emailv) {
     exit();
 }
 
-//Must be equal vartype in case somebody managed to inject string
-if(!(getClubID($link, $_SESSION['domain']) === getClubID($link, getUserDomain($link, getUserIDFromEmail($link, $emailv))))) {
-    $_SESSION['user_added'] = "not in club";
+if(getDomain($link, getUserIDFromEmail($link, $emailv)) == false) {
+    //Check if the user is actually registered
+    $_SESSION['user_added'] = "no; user is not even registerd";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
     exit();
 }
 
+
+if(getUserStatus($link, getUserIDFromEmail($link, $emailv)) == "unverified") {
+    //Check if the user is verified
+    $_SESSION['user_added'] = "no; user is not verified";
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+    exit();
+}
+
+if(!(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain'])))) {
+    $_SESSION['user_added'] = "requester not enrolled in current club";
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+    exit();
+}
+
+
+if(!(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain'])))) {
+    $_SESSION['user_added'] = "requester not enrolled in current club";
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+    exit();
+}
+
+if(!(checkEnrollment($link, getUserIDFromEmail($link, $emailv), getClubID($link, $_SESSION['domain'])))) {
+    $_SESSION['user_added'] = "the new admin is not in the requester's club";
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+    exit();
+}
+
+//Must be equal vartype in case somebody managed to inject string
+if(!(getClubID($link, $_SESSION['domain']) === getClubID($link, getUserDomain($link, getUserIDFromEmail($link, $emailv))))) {
+    $_SESSION['user_added'] = "mismatched domain; dissimilar club";
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+    exit();
+}
+
+if(getAdminType($link, getUserIDFromEmail($link, $emailv)) == "HEAD") {
+    //Change the admin type from the default HEAD to HELPER because whoever made this website is a total doofus.
+    if(!updateAdminType($link, "HELPER", getUserIDFromEmail($link, $emailv))) {
+        die("Error 20d8x.2 - The update admin type function failed. USER_ID_REQ" . getUserIDFromEmail($link, $emailv));
+    }
+}
+
 if(($_SESSION['admin_type'] == "HEAD" || "HELPER")) {
     //HEAD ADMIN PERMS
-    if((getUserStatus($link, $idv) == ("HELPER")) && (getUserStatus($link, $idv))) {
-        //The user is in fact a removable (helper) admin
-        if(updateUserStatus($link, "member", $idv)) {
-            $_SESSION['user_removed'] = "done";
+    if((getUserStatus($link, getUserIDFromEmail($link, $emailv)) == ("member" || "banned"))) {
+        //The user is in fact an addable admin
+        if(updateUserStatus($link, "admin", getUserIDFromEmail($link, $emailv))) {
+            $_SESSION['user_added'] = "done";
             header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
         } else {
             $_SESSION['php_err'] = "general";
             header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
         }
     } else {
-        //Requested user isn't admin
-        $_SESSION['user_removed'] = "not user";
+        //Requested user isn't addable as a helper admin (the update admin type didn't work) or the requested user's
+        //status is already "admin"
+        $_SESSION['user_added'] = "already admin";
         header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
     }
 }

@@ -3,9 +3,9 @@
 //GET USER ID
 
 function getUserIDFromEmail($link, $email) {
-    $sql = "SELECT id FROM users WHERE id = ?";
+    $sql = "SELECT id FROM users WHERE email = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "i", $param_email);
+    mysqli_stmt_bind_param($stmt, "s", $param_email);
     $param_email = $email;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
@@ -240,7 +240,7 @@ function updateBio($link, $newBio, $email) {
 function updateUserStatus($link, $newUserStatus, $id) {
     $sql = "UPDATE users SET status = ? WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "ss", $param_status, $param_id);
+    mysqli_stmt_bind_param($stmt, "si", $param_status, $param_id);
     $param_status = $newUserStatus;
     $param_id = $id;
     if(mysqli_stmt_execute($stmt)){
@@ -251,7 +251,19 @@ function updateUserStatus($link, $newUserStatus, $id) {
     mysqli_stmt_close($stmt);
 }
 
-
+function updateAdminType($link, $newAdminType, $id) {
+    $sql = "UPDATE users SET admin_type = ? WHERE id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "si", $param_admintype, $param_id);
+    $param_admintype = $newAdminType;
+    $param_id = $id;
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
 
 
 ?>
