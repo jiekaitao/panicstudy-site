@@ -21,6 +21,7 @@ setNull('pwdhash-expired');
 setNull('foundemail');
 setNull('passresetstatus');
 setNull('user_removed');
+setNull('user_added');
 setNull('contact');
 setNull('status');
 setNull('toast_login');

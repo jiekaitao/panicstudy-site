@@ -6,6 +6,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
+$idv = $_GET['id'];
+
+if(!(getClubID($link, $_SESSION['domain']) == getClubID($link, getUserDomain($link, $idv)))) {
+    die("Error 92px.22 - User requested to remove is NOT in requester's club");
+}
+
 if($_SESSION['id'] == $_GET['id']) {
     $_SESSION['user_removed'] = "self";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
@@ -15,8 +21,6 @@ if($_SESSION['id'] == $_GET['id']) {
 if($_SESSION['status'] != "admin") {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
 }
-
-$idv = $_GET['id'];
 
 if($_SESSION['admin_type'] == "HEAD") {
     //HEAD ADMIN PERMS
