@@ -3,6 +3,7 @@
 
 <?php 
 session_start();
+checkLI("login");
 
 if($_SESSION['status'] != "admin") {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
@@ -58,11 +59,11 @@ $club_id = getClubID($link, $_SESSION['domain']);
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">Check Club's Hours (Admin Access)</h1>
+            <h1 class="text-white font-weight-bold">Manage School Study Club</h1>
             <div class="custom-breadcrumbs">
             <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
               <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span><span class="mx-2 slash">/</span>
-              <span class="text-white"><strong>Check Hours</strong></span>
+              <span class="text-white"><strong>Manage Club</strong></span>
               
               <div style='position: absolute'>  
                 <img style='position: relative; right: -800px; bottom: 120px; width: 80%; height: auto' src="<?php echo htmlspecialchars(getClubLogo($link, $_SESSION['domain'])); ?>" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid rounded">
@@ -97,11 +98,11 @@ $club_id = getClubID($link, $_SESSION['domain']);
         
         <div class="row accordion justify-content-center block__76208">
           <div class="col-lg-12 ml-auto">
+            <b>Managing School's Study Club</b>
             <br>
-            <br>
-            <b>Study Club Hours</b>
-            <br>
-            <p>Listed below are the email-verified students enrolled in your study club. </p>
+            <p>More settings are added on a weekly basis. (The website has a major update every Saturday at 12:00 AM) </p>
+
+
             <input type="text" style='width: 94.75%;' id="myInput" onkeyup="myFunction()" placeholder="Search for names..">
 
             <table id="myTable">

@@ -116,7 +116,7 @@ if(getClubID($link, $_SESSION['domain']) != getClubID($link, getDomain($link, $_
         <br>
         <br>
         <hr>
-        <i>This link is <b>not</b> shareable. Only you, <?php echo htmlspecialchars($_SESSION['name']) ?>, can see this as a logged in administrative user.</i>
+        <i>This link is <b>not</b> shareable. Only you, <?php echo htmlspecialchars($_SESSION['name']) ?>, can see this as a logged-in administrative user.</i>
     <?php } ?>
 
 

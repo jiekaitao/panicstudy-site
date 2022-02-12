@@ -3,6 +3,7 @@
 
 <?php 
 session_start();
+checkLI("login");
 
 
 if($_SESSION['status'] != "admin") {
@@ -101,7 +102,17 @@ $club_id = getClubID($link, $_SESSION['domain']);
             <br>
             <b>Manage Your Club's Helper Admins</b>
             <br>
-            <p>Listed below are everyone who are administrators for your school's study club. </p>
+            <p>Listed below are everyone who are administrators for your school's study club.<br><br>
+            <h5>A few things to note...</h5>
+            <ul>
+              <li>The <b>head</b> administrator cannot be removed. Please contact us if this permission set needs to be transferred. </li>
+              <li>Adding or removing <b>helper</b> administrators do <b><i>not</b></i> send emails. These people will not be notified.</li>
+              <li>Club administrators <b><i>cannot</b></i> participate in the student educator program.</li>
+              <li>New helper administrators <i>must</i> be registered, email-verified, and enrolled in your school's study club. </li>
+            </ul></p>
+
+            <br>
+            <hr>
             <input type="text" style='width: 94.75%;' id="myInput" onkeyup="myFunction()" placeholder="Search for names..">
 
             <table id="myTable">
@@ -153,7 +164,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                         <ul>
                           <li>Registered with your club domain</li>
                           <li>Enrolled in your school's club</li>
-                          <li>Verified</li>
+                          <li>Email Account Verified</li>
                         </ul>
                       </span>
                       <hr>
@@ -169,7 +180,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                       <span style='position: relative; left: 20px;'>
                         <b>Helper administrators <span style='color: red'>cannot do the following:</span></b>
                         <ul>
-                          <li>Remove the first club administrator<br>
+                          <li>Remove the first "head" club administrator<br>
                           (This can be done through contact)</li>
                         </ul>
                       </span>         		

@@ -51,7 +51,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <?php } else { ?>
               <br>
               <b> Sorry, it does not seem like you are verified yet.<br></b>
-              If you need help, please feel free to contact us <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact'>
+              <br>
               <?php } ?>
             <?php } ?>
           </div>

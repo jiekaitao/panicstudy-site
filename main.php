@@ -61,21 +61,29 @@ if($_SESSION["page"] == "main") {
 <div class="container bootstrap snippets bootdeys">
 <div class="row">
 
-<!--div style='position: relative; left: -50px; bottom: 350px;'>
+<?php if($_SESSION['status'] == "unverified") { ?>
+<div style='position: relative; left: -50px; bottom: 350px;'>
   <div class="content-card" style='position: absolute;'>
       <div class="card-big-shadow">
           <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
               <div class="content">
-                  <h6 class="category">suggested action</h6>
-                  <h4 class="title"><a href="#">Clubs</a></h4>
-                  <p class="description">f</p>
+                  <h6 class="category">SUGGESTED ACTION</h6>
+                  <hr>
+                  <h4 class="title" style="color: brown;">Verify</h4>
+                  <hr>
+                  <p class="description" style='width: 180px'>Hi there! Please <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification" style='color: blue'>verify your email</a></u> to access our services.</p>
               </div>
           </div> 
       </div>
   </div>
   </div>
 </div>
-</div-->
+</div>
+
+<?php } ?>
+
+
+
 </div>
 </div>
 

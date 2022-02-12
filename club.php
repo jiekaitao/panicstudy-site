@@ -1,7 +1,6 @@
 <?php
 session_start();
 $_SESSION["page"] = "Search Club";
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -15,6 +14,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 } else {
   $clubdomain = "null";
 }
+
+//If user is enrolled in primary club and the clubdomain is the user's own club, then redirect to a fuller view
+if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $clubdomain))) {
+  $_SESSION['directFullerViewForOwnClub'] = "true";
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/inspect');
+  exit();
+}
+
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 if ($clubdomain != "null" && getClubName($link, $clubdomain) != false) {
 //club domain is given and is valid
@@ -48,6 +56,7 @@ if($clubdomain != "null") {
     $displayClub = "invalid";
   }
 }
+
 
 ?>
 

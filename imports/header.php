@@ -392,7 +392,7 @@ if($headerMode == 2) {
                   <li><hr></li>
                   <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/check_hours.php">Check Hours</a></li>
                   <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_admins.php">Manage Admins</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_club.php">Manage Club</a></li>
+                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings.php">Manage Club</a></li>
                   <li><br></li>
 
                 </ul>

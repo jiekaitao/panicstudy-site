@@ -3,11 +3,10 @@
 session_start();
 $_SESSION['page'] = "Introspect";
 
+
 // Check if the user is logged in, if not then redirect to login page.
-if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-    header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
-    exit;
-}
+checkLI("login");
+
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 //Check if user is banned
@@ -71,4 +70,33 @@ require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
 <br>
 <br>
-<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); ?>
+
+
+
+
+
+
+
+
+
+<?php if($_SESSION['directFullerViewForOwnClub'] == "true") { 
+$_SESSION['directFullerViewForOwnClub']="null";
+?>
+<script>
+    $.toast({
+    heading: 'Reminder',
+        text: "It seems that you are trying to inspect your own club. We redirected to your club's introspection page, which has more information accessibile to you. Alternatively, you can <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/club'>go back.",
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    });
+</script>
+<?php } 
+
+
+
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); 
+?>
