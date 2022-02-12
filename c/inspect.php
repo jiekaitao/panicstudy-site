@@ -9,12 +9,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 // Check if the user is logged in, if not then redirect to login page.
 checkLI("login");
 
+//database config/password info
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 //Check if user is banned
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkBanned.php");
-
-//database config/password info
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 //Check if user is actually in the primary club

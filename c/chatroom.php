@@ -3,6 +3,10 @@
 session_start();
 $_SESSION['page'] = "Club Space";
 
+//database config/password info
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+
+
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
@@ -14,7 +18,8 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 bootNotEnrolled($link, $_SESSION['domain']);
 
 
-if(!getClubSpaceBool($link, $_SESSION['domain'])) {
+if(getClubSpaceBool($link, $_SESSION['domain'])==0) {
+	die(getClubSpaceBool($link, $_SESSION['domain']));
 	$_SESSION['admin_disabled'] = "yep :(";
 	header('Location: https://'.$_SERVER["HTTP_HOST"].'/portal');
 	exit();
@@ -25,9 +30,6 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 //Check if user is banned
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkBanned.php");
-
-//database config/password info
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 //sendgrind (emails)
 require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
