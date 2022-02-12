@@ -836,8 +836,6 @@ strong{font-weight:bold;}
 
 
 
-/*
-Modal is not in use at the moment
 
 
 
@@ -909,16 +907,16 @@ Modal is not in use at the moment
   top: 30px;
   right: 30px;
   z-index: 110;
-  width: 40px;
+  width: 120px;
   border-radius: 3px;
-  height: 30px;
+  height: 90px;
   text-align: center;
   line-height: 30px;
   font-size: 18px;
   background-color: #ffeba7;
   color: #102770;
   font-family: 'unicons';
-  content: '\eac6'; 
+  /* content: ''; */
   box-shadow: 0 12px 25px 0 rgba(16,39,112,.25);
   transition: all 200ms linear;
   opacity: 0;
@@ -1027,7 +1025,7 @@ Modal is not in use at the moment
 	}
 }
 
-*/
+
 
 </style>
     

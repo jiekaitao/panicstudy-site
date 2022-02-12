@@ -175,6 +175,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <td>https://unsplash.com/photos/gIVzDR6JRWc</td>
         </tr>
         <tr>
+          <td>https://www.frontendtrick.com/2021/08/amazing-modal-design-using-html-and-css_01066564384.html</td>
+        </tr>
+        <tr>
           <td><i>Please bear with us... We lost our source list and we are re-adding sources over time...</i></td>
         </tr>
       </table>

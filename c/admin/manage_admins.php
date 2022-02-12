@@ -52,7 +52,6 @@ $club_id = getClubID($link, $_SESSION['domain']);
 }
 </style>
 
-
     <!-- HOME -->
     <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/dark_bg.jpg');" id="home-section">
       <div class="container">
@@ -128,21 +127,38 @@ $club_id = getClubID($link, $_SESSION['domain']);
               <tr>
                 <td><?php echo htmlspecialchars($namev) ?></td>
                 <td><?php echo htmlspecialchars($emailv) ?></td>
-                <td><center><a href='href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/rmv_admin?id=<?php echo htmlspecialchars($emailv); ?>"'><span class="label bg-orange text-uppercase">REMOVE</span></center></a></td>
+                <td><center><a href='href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/rmv_admin?id=<?php echo htmlspecialchars($emailv); ?>"'><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a></td>
               </tr>
 
             <?php } ?>
-            <tr style='height: 108%; background-color: #dddddd;'>
-                <td style='opacity: 0; visbility: none;'></td>
-                <hr>
-                <td><a href='href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/add_admin"'><center><span style='position: relative; left: -195px; height: 40px; width: 80px;' class="label bg-green text-uppercase"><span style='position: relative; top: 12px;'>ADD ( <i class="fa fa-plus"></i> )</span></center></a></td>
-                <td style='opacity: 0; visbility: none;'></td>
-              </tr>
-
             </table>
-
+            <br>
+            <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/add_admin'><center><span style='height: 40px; width: 80px;' class="label bg-green text-uppercase"><span style='position: relative; top: 12px;'>ADD ( <i class="fa fa-plus"></i> )</span></center></a>
             <br>
             <hr>
+
+
+
+            <div class="section full-height">
+    <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn"/>
+    <label for="modal-btn">Open Modal</label> 		
+    <div class="modal">		
+        <div class="modal-wrap">          	
+        <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn"/> 	
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid minus voluptates, magni ipsa neque, architecto animi netur nemo laudantium!</p>	          		
+            <hr>
+            <center><label for="modal-btn">Click here to cancel</label><center>	
+            <hr>
+          </div>			          		
+    </div>      	
+</div>
+
+
+
+
+
+
+
             <br>
 
             <b>Total Club Statistics</b>
