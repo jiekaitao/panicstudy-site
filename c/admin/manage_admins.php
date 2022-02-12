@@ -3,8 +3,9 @@
 
 <?php 
 session_start();
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+// Check if the user is logged in, if not then redirect to login page.
 checkLI("login");
-
 
 if($_SESSION['status'] != "admin") {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
@@ -98,8 +99,6 @@ $club_id = getClubID($link, $_SESSION['domain']);
         
         <div class="row accordion justify-content-center block__76208">
           <div class="col-lg-12 ml-auto">
-            <br>
-            <br>
             <b>Manage Your Club's Helper Admins</b>
             <br>
             <p>Listed below are everyone who are administrators for your school's study club.<br><br>

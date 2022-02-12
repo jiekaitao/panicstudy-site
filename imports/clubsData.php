@@ -80,6 +80,33 @@ function getClubID($link, $domain) {
     }
 }
 
+
+
+
+
+function getClubStickyNote($link, $domain) {
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    //Input is rivieraschools.com or 3
+    //Do not put something like jietao@rivieraschools.com
+
+    $sql = "SELECT sticky_note FROM clubs WHERE domain = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "s", $param_clubdomain);
+    $param_clubdomain = $domain;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $saved_data);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $saved_data;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
+
 function getClubName($link, $domainORclubid) {
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT club_name FROM clubs WHERE domain = ? OR club_id = ?";
@@ -221,6 +248,29 @@ function getClubType($link, $domainORclubid) {
     }
 }
 
+function getClubSpaceBool($link, $domainORclubid) {    
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "SELECT club_space FROM clubs WHERE domain = ? OR club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "si", $param_domain, $param_clubid);
+    $param_domain = $domainORclubid;
+    $param_clubid = $domainORclubid;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $output);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $output;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
+
+
+
 function checkAdminAccount($link, $domain) {    
     //ONLY INPUT IS DOMAIN
     $sql = "SELECT status FROM users WHERE domain = ? AND status = 'admin'";
@@ -298,6 +348,38 @@ function updateClubStatus($link, $newStatus, $club_domain) {
     mysqli_stmt_close($stmt);
 
 }
+
+
+
+function updateClubNote($link, $newNote, $club_id) {
+    $sql = "UPDATE clubs SET sticky_note = ? WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "si", $param_stickynote, $param_clubid);
+    $param_stickynote = $newNote;
+    $param_clubid = $club_id;
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+//Table has boolean value, which is actualy "tiny int"
+function updateClubSpace($link, $bool, $club_id) {
+    $sql = "UPDATE clubs SET club_space = ? WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "ii", $param_bool, $param_clubid);
+    $bool = $param_bool;
+    $param_clubid = $club_id;
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
 
 
 ?>

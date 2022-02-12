@@ -3,6 +3,8 @@
 
 <?php 
 session_start();
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+// Check if the user is logged in, if not then redirect to login page.
 checkLI("login");
 
 if($_SESSION['status'] != "admin") {
@@ -102,115 +104,255 @@ $club_id = getClubID($link, $_SESSION['domain']);
             <br>
             <p>More settings are added on a weekly basis. (The website has a major update every Saturday at 12:00 AM) </p>
 
-
-            <input type="text" style='width: 94.75%;' id="myInput" onkeyup="myFunction()" placeholder="Search for names..">
-
             <table id="myTable">
               <tr class="header">
-                <th style="width:40%;">Name</th>
-                <th style="width:30%;">E-Mail</th>
-                <th style="width:30%;">Hours</th>
+                <th style="width:40%;">Setting</th>
+                <th style="width:40%;">Description</th>
+                <th style="width:20%;">Enable?</th>
               </tr>
 
-              <?php
-                $sql = 'SELECT name, email, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
+            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveClubSettings" method="post">
+            <!-- Special pencil button -->
+            <div style='position: absolute;'>
+            <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;">
+                <div>
+                    <div class="pencil"></div>
+                    <div class="folder">
+                        <div class="top">
+                            <svg viewBox="0 0 24 27">
+                                <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
+                            </svg>
+                        </div>
+                        <div class="paper"></div>
+                    </div>
+                </div>
+                Save Settings
+            </button>
+            </div>
 
-                $result=mysqli_query($link,$sql);
-                
-                while($row=mysqli_fetch_assoc($result)){
-                
-                $namev = $row['name'];
-                $emailv = $row['email'];
-                $total_hoursv = $row['total_hours'];
-                $_SESSION['club_hours_count'] = $_SESSION['club_hours_count'] + $total_hoursv;
+              <tr style='background-color: white;'>
+                  <td><b>Club Space</b></td>
+                  <td>The club space is a chatroom that all account verified students in your club can partake in.
+                    This is the bottom left option in the portal. It can be disabled. 
+                    <?php if($_SESSION['domain'] == "rivieraschools.com") { ?>
+                      <br>
+                      <hr>
+                      <i>Special note that only Riv Prep can see:</i> <b style='color: blue;'><i>Riviera Schools</i></b> students are not able to access
+                      the chatroom <i>during class time</i>. A program script derived from 
+                      <a href="https://bell.ninja" target="_blank">Bell Ninja</a> is automatically used to determine when
+                      students are in class. The chat is only accessible during 
+                      break time and after school. The chat has a report system that saves chat logs.
 
-              ?>
+                      
+                    <?php } ?>
+                  </td>
+                  
 
+                  <td>
+                    <div class="custom-control custom-checkbox">
+                    <center>
+                      <!-- Rounded switch -->
+                      <label class="switch">
+                        <?php if(getClubSpaceBool($link, $_SESSION['domain'])) { ?>
+                        <input type="checkbox" name="enable_clubspace" value="y" checked>
+                        <?php } else { ?>
+                        <input type="checkbox" name="enable_clubspace" value="y">
+                        <?php } ?>
+                        <span class="slider round"></span>
+                      </label>
+                      <br>
+                    </center>
 
-              <tr>
-                <td><?php echo htmlspecialchars($namev) ?></td>
-                <td><?php echo htmlspecialchars($emailv) ?></td>
-                <td><?php echo htmlspecialchars($total_hoursv) ?></td>
+                  </td>
               </tr>
 
-            <?php } ?>
 
+
+
+
+
+
+              <tr style='background-color: white;'>
+                  <td><b>Club Bulletin Sticky Note</b></td>
+                  <td>Give your students a note that appears on the <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">front page</a> in the form of a sticky note.
+                  </td>
+                  
+
+                  <td>
+                    <center>
+
+                      <label for="bio">
+                        <strong>Sticky Note Text</strong><br></label>
+                        
+                        <textarea rows="5" cols="33" name="sticky_note" maxlength="500" placeholder="This will show up on the main page for your students. (Max length of 500 characters)">
+                          <?php echo htmlspecialchars(getClubStickyNote($link, $_SESSION['domain'])); ?>
+                        </textarea>
+
+                    </center>
+
+                  </td>
+              </tr>
+
+
+
+
+
+
+              <tr style='background-color: white;'>
+                  <td><b>Enable Group Tutoring Sessions</b></td>
+                  <td>Group tutoring sessions consist of up to three student tutors in a meeting with up to 5 students.
+                    <br>
+                    <hr>
+                    We have yet to implement one-on-one tutoring. 
+                    We will increase efforts as we determined to provide the option.
+                    This is currently enabled by default while we determine the "supply" and "demand" of tutors and tutees.
+                    <br>
+                  </td>
+                  
+                  <td>
+                    <center>
+                      <!-- Rounded switch -->
+                      <label class="switch" style='opacity: 0.3;'>
+                        <input type="checkbox" checked disabled>
+                        <span class="slider round" style='cursor: not-allowed;'></span>
+                      </label>
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+              <tr style='background-color: white;'>
+                  <td><b>Enable One-On-One Tutoring Sessions</b></td>
+                  <td>One student of a higher grade or understanding of the material can tutor a student
+                    that needs help.
+                    <br>
+                    <hr>
+                    This is being worked on. It is expected to be completed by April 2022. We will adjust our priorities
+                    if the "demand and supply" of tutors and tutees allows for it.
+                    <br>
+                  </td>
+                  
+                  <td>
+                    <center>
+                      <!-- Rounded switch -->
+                      <label class="switch" style='opacity: 0.3;'>
+                        <input type="checkbox" disabled>
+                        <span class="slider round" style='cursor: not-allowed;'></span>
+                      </label>
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+              <tr style='background-color: white;'>
+                  <td><b>Enable SAT Tutoring Sessions</b></td>
+                  <td>We recommend that SAT tutoring sessions be enabled with group sessions.
+                      The tutor/tutee is expected to be higher for SAT tutoring. 
+                  </td>
+                  
+                  <td>
+                    <center>
+                      <!-- Rounded switch -->
+                      <label class="switch" style='opacity: 0.3;'>
+                        <input type="checkbox" checked disabled>
+                        <span class="slider round" style='cursor: not-allowed;'></span>
+                      </label>
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+              <tr style='background-color: white;'>
+                  <td><b>Enable Subject Tutoring Sessions</b></td>
+                  <td>We recommend that subject tutoring is coupled with one-on-one tutoring. 
+                      The range of topics can stretch the tutor/tutee ratio thin and group sessions
+                      are difficult to implement properly.
+              </td>
+                  
+                  <td>
+                    <center>
+                      <!-- Rounded switch -->
+                      <label class="switch" style='opacity: 0.3;'>
+                        <input type="checkbox" disabled>
+                        <span class="slider round" style='cursor: not-allowed;'></span>
+                      </label>
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+              </form>
             </table>
-
-            <br>
-            <hr>
-            <br>
-
-            <b>Total Club Statistics</b>
-            <br>
-            <p>Listed below all of the SEP statistics of your club. </p>
-            <br>
-            <table>
-              <tr class="header">
-                <th style="width:40%;">Total Club Hours</th>
-                <!--th style="width:30%;">Total Tutoring Sessions</th>
-                <th style="width:30%;">Total Club Members Enrolled</th>
-                <th style="width:30%;">Total Tutors</th>
-                <th style="width:30%;">Total Tutees</th-->
-              </tr>
-
-              <tr>
-                <td><?php echo htmlspecialchars($_SESSION['club_hours_count']); ?></td>
-                <!--td>Germany</td>
-                <td>Germany</td>
-                <td>Germany</td>
-                <td>Germany</td-->
-              </tr>
-            </table>
-
-
-
-
-
-
-
 
           </div>
 
-          
+          <br>
         </div>
-      </div>
-    </section>
 
-    <section class="site-section bg-light">
-      <div class="container">
-        <div class="row mb-5">
-          <div class="col-12 text-center" data-aos="fade">
-            <h2 class="section-title mb-3">Inquires sent from the <a href="contact">contact</a> form by administrators have extreme priority. Inquiries are answered within 48 business hours.</h2>
+        
+      </div>
+    </div>
+  </section>
+
+<section class="site-section bg-light">
+<div class="container">
+<div class="row mb-5">
+<div class="col-12 text-center" data-aos="fade">
+<h2 class="section-title mb-3">Inquires sent from the <a href="contact">contact</a> form by administrators have extreme priority. Inquiries are answered within 48 business hours.</h2>
 </div>
 </div>
 </div>
 </section>
 
-<script>
-  function myFunction() {
-    // Declare variables 
-    var input, filter, table, tr, td, i, txtValue;
-    input = document.getElementById("myInput");
-    filter = input.value.toUpperCase();
-    table = document.getElementById("myTable");
-    tr = table.getElementsByTagName("tr");
 
-    // Loop through all table rows, and hide those who don't match the search query
-    for (i = 0; i < tr.length; i++) {
-      td = tr[i].getElementsByTagName("td")[0];
-      if (td) {
-        txtValue = td.textContent || td.innerText;
-        if (txtValue.toUpperCase().indexOf(filter) > -1) {
-          tr[i].style.display = "";
-        } else {
-          tr[i].style.display = "none";
-        }
-      } 
-    }
-  }
+<script>
+// Enable navigation prompt
+window.onbeforeunload = function() {
+    return true;
+};
+// Remove navigation prompt
+window.onbeforeunload = null;
 </script>
 
 
 
+
+<?php if($_SESSION['informationUpdated']=="true") { 
+$_SESSION['informationUpdated']="null";
+//Origin: saveclubsettings.php
+?>
+<script>
+$.toast({
+text: "Information Updated", // Text that is to be shown in the toast
+heading: 'Success!', // Optional heading to be shown on the toast
+icon: 'success', // Type of toast icon
+showHideTransition: 'slide', // fade, slide or plain
+allowToastClose: true, // Boolean value true or false
+hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+textAlign: 'left',  // Text alignment i.e. left, right or center
+loader: true,  // Whether to show loader or not. True by default
+loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+
+<?php if($_SESSION['noteTrimmed'] == "true") { $_SESSION['noteTrimmed'] = "null";
+//Origin: saveclubsettings.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Sorry. Your name exceeded the maximum allowed number of characters. It has been trimmed to sit nicely in our database.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
 <?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>

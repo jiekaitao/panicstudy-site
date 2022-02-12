@@ -8,6 +8,19 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
     exit;
 }
+
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+//Check if user is actually in the primary club
+bootNotEnrolled($link, $_SESSION['domain']);
+
+
+if(!getClubSpaceBool($link, $_SESSION['domain'])) {
+	$_SESSION['admin_disabled'] = "yep :(";
+	header('Location: https://'.$_SERVER["HTTP_HOST"].'/portal');
+	exit();
+}
+
+
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 //Check if user is banned
@@ -15,10 +28,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkBanned.php");
 
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-//Check if user is actually in the primary club
-bootNotEnrolled($link, $_SESSION['domain']);
 
 //sendgrind (emails)
 require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';

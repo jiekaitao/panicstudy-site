@@ -9,3 +9,6 @@ href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"
 
 IMG
 https://jiekaitao.github.io/assets/ps-img/front-page-logo.png
+
+POST
+if($_SERVER["REQUEST_METHOD"] == "POST"){ }

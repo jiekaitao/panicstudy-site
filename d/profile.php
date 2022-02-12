@@ -47,7 +47,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             $bio = trim($_POST['bio']);
 
             if (strlen($bio) > 500) {
-                $name = (substr($name, 0, 500));
+                $bio = (substr($bio, 0, 500));
                 //This is a different "trim". It should really be called "shortened"
                 $_SESSION['bioTrimmed'] = "true";
             }

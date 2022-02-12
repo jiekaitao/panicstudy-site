@@ -79,7 +79,27 @@ if($_SESSION["page"] == "main") {
   </div>
 </div>
 </div>
+<?php } ?>
 
+
+<?php if(null !== getClubStickyNote($link, $_SESSION['domain'])) { ?>
+<div style='position: relative; left: -50px; bottom: 350px;'>
+  <div class="content-card" style='position: absolute;'>
+      <div class="card-big-shadow">
+          <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
+              <div class="content">
+                  <h6 class="category">CLUB NOTE</h6>
+                  <hr>
+                  <h4 class="title" style="color: brown;">Sent from your clubs' admins.</h4>
+                  <hr>
+                  <p class="description" style='width: 180px'><?php echo htmlspecialchars(getClubStickyNote($link, $_SESSION['domain'])); ?></p>
+              </div>
+          </div> 
+      </div>
+  </div>
+  </div>
+</div>
+</div>
 <?php } ?>
 
 

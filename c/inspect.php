@@ -3,11 +3,12 @@
 session_start();
 $_SESSION['page'] = "Introspect";
 
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 // Check if the user is logged in, if not then redirect to login page.
 checkLI("login");
 
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 //Check if user is banned
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkBanned.php");

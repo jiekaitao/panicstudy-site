@@ -2,7 +2,7 @@
 function checkLI($arg1 = "null") {
 
 if (session_status() === PHP_SESSION_NONE) {
-        session_start();
+    session_start();
 }
 
 if($arg1 == "login") {
