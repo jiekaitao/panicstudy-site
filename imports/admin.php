@@ -13,6 +13,8 @@ if($_SESSION['status'] == "admin") {
             //If the club was finally updated to reflect level 1 verification
             //Send an email to all club members
 
+            mysqli_stmt_close($stmt);
+
             require $_SERVER["DOCUMENT_ROOT"].'/vendor/autoload.php';
 
                 // Should return intended list.

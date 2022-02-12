@@ -20,6 +20,7 @@ setNull('foundemail');
 setNull('pwdhash-expired');
 setNull('foundemail');
 setNull('passresetstatus');
+setNull('user_removed');
 setNull('contact');
 setNull('status');
 setNull('toast_login');
@@ -366,6 +367,8 @@ strong{font-weight:bold;}
 ::-ms-input-placeholder{color:#6a737d;}
 ::placeholder{color:#6a737d;}
 .bg-purple{background-color:#6f42c1!important;}
+.bg-lightgreen{background-color:#2cbe4e!important;}
+.bg-gray{background-color:#6a737d!important;}
 .bg-green{background-color:#2cbe4e!important;}
 .bg-orange{background-color:#f05e23!important;}
 .text-uppercase{text-transform:uppercase!important;}

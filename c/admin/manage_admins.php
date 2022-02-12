@@ -106,12 +106,13 @@ $club_id = getClubID($link, $_SESSION['domain']);
             <table id="myTable">
               <tr class="header">
                 <th style="width:40%;">Name</th>
-                <th style="width:40%;">E-Mail</th>
+                <th style="width:30%;">E-Mail</th>
+                <th style="width:10%;">Type</th>
                 <th style="width:10%;"></th>
               </tr>
 
               <?php
-                $sql = 'SELECT id, name, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
+                $sql = 'SELECT id, name, admin_type, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'" ORDER BY admin_type ASC';
 
                 $result=mysqli_query($link,$sql);
                 
@@ -119,6 +120,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                 
                 $idv = $row['id'];
                 $namev = $row['name'];
+                $type_admin = $row['admin_type'];
                 $emailv = $row['email'];
 
               ?>
@@ -127,31 +129,72 @@ $club_id = getClubID($link, $_SESSION['domain']);
               <tr>
                 <td><?php echo htmlspecialchars($namev) ?></td>
                 <td><?php echo htmlspecialchars($emailv) ?></td>
-                <td><center><a href='href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/rmv_admin?id=<?php echo htmlspecialchars($emailv); ?>"'><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a></td>
+                <td><?php echo htmlspecialchars($type_admin) ?></td>
+                <td>
+                  <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_admin?id=<?php echo htmlspecialchars($idv); ?>"><span style='height: 40px; width: 80px;<?php if(getAdminType($link, $idv) == "HEAD") { ?> opacity: 0.3;' <?php } else { ?>opacity: 1.0;'<?php } ?> class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
+                </td>
               </tr>
 
             <?php } ?>
             </table>
             <br>
-            <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/add_admin'><center><span style='height: 40px; width: 80px;' class="label bg-green text-uppercase"><span style='position: relative; top: 12px;'>ADD ( <i class="fa fa-plus"></i> )</span></center></a>
+            <div class="section full-height">
+            <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn"/>
+            <label for="modal-btn" style='width: 100.5%; background-color: #2cbe4e;'>ADD ( <i class="fa fa-plus"></i> )</label> 		
+            <div class="modal">		
+                <div class="modal-wrap">          	
+                <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn"/> 	
+                  <div style='position: relative; top: 25px'>
+                      <center><h3>Add a Helper Admin</center>
+                      <span style='position: relative; left: 20px;'>
+                        <br>
+                        <b>Helper administrators <u>must be:</u></b>
+                        <ul>
+                          <li>Registered with your club domain</li>
+                          <li>Enrolled in your school's club</li>
+                          <li>Verified</li>
+                        </ul>
+                      </span>
+                      <hr>
+                      <span style='position: relative; left: 20px;'>
+                        <b>Helper administrators <span style='color: blue'>will have access to:</span></b>
+                        <ul>
+                          <li>Checking club hours</li>
+                          <li>Adding and removing other helpers</li>
+                          <li>Removing club members</li>
+                        </ul>
+                      </span>
+                      <hr>
+                      <span style='position: relative; left: 20px;'>
+                        <b>Helper administrators <span style='color: red'>cannot do the following:</span></b>
+                        <ul>
+                          <li>Remove the first club administrator<br>
+                          (This can be done through contact)</li>
+                        </ul>
+                      </span>         		
+                      <hr>
+
+                      <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/add_admin">
+                        <center>
+                          <br>
+                          <label for="fname">New Helper Admin's School Email</label>
+                          <input type="email" id="email" name="email" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" example@<?php echo htmlspecialchars($_SESSION['domain']); ?>">
+                          <br>
+                          <br>
+                          <input type="submit" value="ADD ADMIN" style='height: 40px; width: 80px;' class="label bg-green text-uppercase">
+                        </center>
+                        </form>
+                      <a href="#"><center><label for="modal-btn"><span style='height: 40px; width: 80px;' class="label bg-gray text-uppercase"><span style="position: relative; top: 12px;">CANCEL</span></span></label><center></a>
+                      <hr>
+                    </div>
+                  </div>			          		
+            </div>      	
+        </div>
+
+
             <br>
             <hr>
 
-
-
-            <div class="section full-height">
-    <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn"/>
-    <label for="modal-btn">Open Modal</label> 		
-    <div class="modal">		
-        <div class="modal-wrap">          	
-        <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn"/> 	
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid minus voluptates, magni ipsa neque, architecto animi netur nemo laudantium!</p>	          		
-            <hr>
-            <center><label for="modal-btn">Click here to cancel</label><center>	
-            <hr>
-          </div>			          		
-    </div>      	
-</div>
 
 
 
@@ -232,5 +275,90 @@ $club_id = getClubID($link, $_SESSION['domain']);
 </script>
 
 
+
+<?php if ($_SESSION['user_removed'] == 'done') { $_SESSION['user_removed'] = "null"; 
+//origin: rmv_admin ?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'You have successfully removed the helper admin.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+<?php if($_SESSION['user_removed'] == "not user") { $_SESSION['user_removed'] = "null";
+//Origin: club.php
+?>
+<script>
+    $.toast({
+    text: "Error! The user requested is the HEAD administrator for your club and cannot be removed.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if($_SESSION['user_removed'] == "self") { $_SESSION['user_removed'] = "null";
+//Origin: club.php
+?>
+<script>
+    $.toast({
+    text: "Sorry! You can't remove yourself! Please contact us if you need help with this.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if($_SESSION['user_removed'] == "no perms; head admin") { $_SESSION['user_removed'] = "null";
+//Origin: club.php
+?>
+<script>
+    $.toast({
+    text: "Sorry! You can't remove the head administrator. Please contact us for assistance in this.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>

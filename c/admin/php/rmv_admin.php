@@ -1,0 +1,69 @@
+<?php session_start();
+
+//config inhereted
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+
+if($_SESSION['id'] == $_GET['id']) {
+    $_SESSION['user_removed'] = "self";
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+    exit();
+}
+
+if($_SESSION['status'] != "admin") {
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+}
+
+$idv = $_GET['id'];
+
+if($_SESSION['admin_type'] == "HEAD") {
+    //HEAD ADMIN PERMS
+    if((getAdminType($link, $idv) == ("HELPER")) && (getUserStatus($link, $idv))) {
+        //The user is in fact a removable (helper) admin
+        if(updateUserStatus($link, "member", $idv)) {
+            $_SESSION['user_removed'] = "done";
+            header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+        } else {
+            $_SESSION['php_err'] = "general";
+            header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+        }
+    } else {
+        //Requested user isn't admin
+        $_SESSION['user_removed'] = "not user";
+        header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+    }
+}
+
+if($_SESSION['admin_type'] == "HELPER") {
+    //HEAD ADMIN PERMS
+    if((getAdminType($link, $idv) == ("HELPER")) && (getUserStatus($link, $idv))) {
+        //The user is in fact a helper admin
+        if(updateUserStatus($link, "member", $idv)) {
+            $_SESSION['user_removed'] = "done";
+            header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+            exit();
+        } else {
+            $_SESSION['php_err'] = "general";
+            header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+            exit();
+        }
+    } elseif (getAdminType($link, $idv) == ("HEAD")) {
+        //Requested user isn't admin
+        $_SESSION['user_removed'] = "no perms; head admin";
+        header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+        exit();
+    } else {
+        //Requested user isn't admin
+        $_SESSION['user_removed'] = "not user";
+        header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
+        exit();
+    }
+}
+
+//config inhereted
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
