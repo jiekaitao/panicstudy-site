@@ -57,7 +57,8 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: #9bdc28;
+    /* THIS IS THE CIRCLE THING */
+    background: #0277c7;
     clip-path: circle(150px at 80% 20%);
     transition: 0.5s ease-in-out;
   }
@@ -67,14 +68,14 @@
   }
 
   .container .card:after{
-    content: 'Nike';
+    content: 'SAT';
     position: absolute;
     top: 30%;
     left: -20%;
     font-size: 12em;
     font-weight: 800;
     font-style: italic;
-    color: rgba(255,255,25,0.05)
+    color: rgba(255,255,255,0.05)
   }
 
   .container .card .imgBx{
@@ -97,7 +98,7 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) rotate(-25deg);
+    /*transform: translate(-50%, -50%) rotate(-25deg);*/
     width: 270px;
   }
 
@@ -172,7 +173,7 @@
   }
 
   .container .card .contentBx .size span:hover{
-    background: #9bdc28;
+    background: #ffff;
   }
 
   .container .card .contentBx .color span{
@@ -182,18 +183,6 @@
     border-radius: 50%;
     margin: 0 5px;
     cursor: pointer;
-  }
-
-  .container .card .contentBx .color span:nth-child(2){
-    background: #9bdc28;
-  }
-
-  .container .card .contentBx .color span:nth-child(3){
-    background: #03a9f4;
-  }
-
-  .container .card .contentBx .color span:nth-child(4){
-    background: #e91e63;
   }
 
   .container .card .contentBx a{
@@ -248,7 +237,7 @@
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
-          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2684&q=80" alt="Image" class="img-fluid img-shadow" alt="animated" />
+          <img src="https://jiekaitao.github.io/assets/ps-img/sep_page.jpeg" alt="Image" class="img-fluid img-shadow" alt="animated" />
         </a>
       </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
@@ -281,7 +270,7 @@
 <div class="container">
   <div class="card">
     <div class="imgBx">
-      <img src="https://assets.codepen.io/4164355/shoes.png">
+      <img src="https://jiekaitao.github.io/assets/ps-img/sep_sat.gif">
     </div>
     <div class="contentBx">
     <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
