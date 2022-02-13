@@ -82,7 +82,7 @@ if($_SESSION["page"] == "main") {
 <?php } ?>
 
 
-<?php if((null !== getClubStickyNote($link, $_SESSION['domain'])) && ($_SESSION['loggedin']) && checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) { ?>
+<?php if((getClubStickyNote($link, $_SESSION['domain']) != "") && ($_SESSION['loggedin']) && checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) { ?>
 <div style='position: relative; left: -50px; bottom: 350px;'>
   <div class="content-card" style='position: absolute;'>
       <div class="card-big-shadow">
@@ -544,9 +544,11 @@ window.onload = function() {
           <div class="col-md-8">
             <h2 class="text-white">Introducing the Student Educator Program</h2>
             <p class="mb-0 text-white lead">
-              Community-powered student tutors set to empower students in need.<hr style='color: white;'>
+              Community-involved student tutors set to empower students in need.<hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0;'>
               <ul>
-                <li style='color: white;'>ff</li>
+                <li style='color: white;'><b>SAT Tutoring</b> but without the $200/hour charge!</li>
+                <li style='color: white;'><b>Community Service Hours</b> available for peer tutors.</li>
+                <li style='color: white;'><b>Group Sessions</b> available for high-demand subjects.</li>
               </ul>
 
             </p>

@@ -428,7 +428,7 @@ function updateClubSpace($link, $bool, $club_id) {
     $sql = "UPDATE clubs SET club_space = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_bool, $param_clubid);
-    $bool = $param_bool;
+    $param_bool = $bool;
     $param_clubid = $club_id;
     if(mysqli_stmt_execute($stmt)){
         return true;

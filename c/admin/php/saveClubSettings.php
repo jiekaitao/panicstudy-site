@@ -18,6 +18,7 @@ if($_POST['enable_clubspace'] == "y") {
     $newBool = 0;
 }
 
+$oldBool = getClubSpaceBool($link, $_SESSION['domain']);
 if($newBool != getClubSpaceBool($link, $_SESSION['domain'])) {
 
     if(updateClubSpace($link, $newBool, getClubID($link, $_SESSION['domain']))) {

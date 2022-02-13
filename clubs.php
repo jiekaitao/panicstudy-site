@@ -101,7 +101,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
         <br>
         <ul>
             <li>Get your study club <b>connected</b> though this troubling time.</li>
-            <li>Engage your club in <b>a fun and competitive ranking system</b> by contributing and learning online. </li> <!-- Organize and grow your club's online presence by getting rewarded for supporting the community forums -->
+            <li>Engage your club in <b>a fun and competitive ranking system</b> by contributing and learning online. </li>
             <li>Get eligibility to the <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-educator-program" style='text-decoration: none;'><b>Student Educator Program</b></a> and earn community service hours online! Plus get
             the <span class="label bg-orange text-uppercase">EDU</span> tag to accompany your profile!</li>
             <li>Get the <strong class="State State--green State--small f6 text-capitalize v-align-middle" title="Student" style='opacity: 0.8;'>Student</strong> tag and <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-benefits" style='text-decoration: none;'><b>student benefits</b></a> to accompany your profiles.</li>
@@ -204,7 +204,7 @@ if($scenario == 0) {
                       </div>
                       <div style='opacity: 0.3;'>
                       <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
-                      <p class="mb-4">Head to this page and initiate your club. <!--b><i>(Level 1 Validation) ✘</b></i--> </p>
+                      <p class="mb-4">Head to this page and initiate your club.</p>
                       </div>
                       <div style='opacity: 0.18;'>
                       <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
@@ -281,7 +281,7 @@ if($scenario == 2) {
           <p class="mb-4">Have at least three of your schoolmates register with their school provided email.</p>
           <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
           <?php if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?><p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation) Done ✔</b></i> </p><?php } else { ?>
-          <p class="mb-4">Head to this page and initiate your club. <!--b><i>(Level 1 Validation) Pending ✘</b></i--> </p><?php } ?>
+          <p class="mb-4">Head to this page and initiate your club. </p><?php } ?>
           <hr>
           <div style='opacity: 0.5;'>
           <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
