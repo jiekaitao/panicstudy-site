@@ -166,6 +166,47 @@ $yearFounded = $date->format('Y');
             </table>
 
           </div>
+          <br>
+          <hr>
+          <br>
+
+          <b>Student Tutoring Leader Board</b>
+            <br>
+            <p>Who has the most hours in your club?</p>
+            <input type="text" style='width: 94.75%;' id="myInput" onkeyup="displayTable()" placeholder="Search for names..">
+
+            <div class="pane">
+            <table id="myTable">
+              <tr class="header">
+                <th style="width:50%;">Name</th>
+                <th style="width:50%;">Hours Tutored</th>
+              </tr>
+
+              <?php
+                $sql = 'SELECT name, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
+
+                $result=mysqli_query($link,$sql);
+                
+                while($row=mysqli_fetch_assoc($result)){
+                
+                $namev = $row['name'];
+                $total_hoursv = $row['total_hours'];
+
+              ?>
+
+
+              <tr>
+                <td><?php echo htmlspecialchars($namev) ?></td>
+                <td><?php echo htmlspecialchars($total_hoursv) ?></td>
+              </tr>
+
+            <?php } ?>
+
+            </table>
+            </div>
+            
+
+
             <br>
             <hr>
             <br>
@@ -212,7 +253,29 @@ $yearFounded = $date->format('Y');
 
 
 
+<script>
+function displayTable() {
+  // Declare variables 
+  var input, filter, table, tr, td, i, txtValue;
+  input = document.getElementById("myInput");
+  filter = input.value.toUpperCase();
+  table = document.getElementById("myTable");
+  tr = table.getElementsByTagName("tr");
 
+  // Loop through all table rows, and hide those who don't match the search query
+  for (i = 0; i < tr.length; i++) {
+    td = tr[i].getElementsByTagName("td")[0];
+    if (td) {
+      txtValue = td.textContent || td.innerText;
+      if (txtValue.toUpperCase().indexOf(filter) > -1) {
+        tr[i].style.display = "";
+      } else {
+        tr[i].style.display = "none";
+      }
+    } 
+  }
+}
+</script>
 
 
 <?php if($_SESSION['directFullerViewForOwnClub'] == "true") { 
@@ -231,7 +294,6 @@ $_SESSION['directFullerViewForOwnClub']="null";
     });
 </script>
 <?php } 
-
 
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); 
