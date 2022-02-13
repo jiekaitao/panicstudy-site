@@ -59,7 +59,7 @@
     height: 100%;
     /* THIS IS THE CIRCLE THING */
     /* College board hex: 0277c7 */
-    background: black;
+    background: white;
     clip-path: circle(150px at 80% 20%);
     transition: 0.5s ease-in-out;
   }
@@ -99,7 +99,7 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -65%);
     width: 270px;
   }
 
@@ -244,34 +244,48 @@
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Student Educator Program</h2>
             <p class="lead">Your school has the student educator program active.<br>
-            
-          <?php if ($_SESSION['loggedin']!=true) { ?>
-          <i>(Ex. example@<b>domain.com</b>)</i><?php } else { ?>
-
-          <i>(Ex. example@<b><?php echo htmlspecialchars($_SESSION['domain']); ?></b>)</i> <?php } ?>
-        </p>
-        <p>So what exactly are they used for? </p>
+        <p>Become a peer tutor to get community service hours signed by your school.</p>
         <br>
         <ul>
-            <li>Get your study club <b>connected</b> though this troubling time.</li>
-            <li>Engage your club in <b>a fun and competitive ranking system</b> by contributing and learning online. </li>
-            <li>Get eligibility to the <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-educator-program" style='text-decoration: none;'><b>Student Educator Program</b></a> and earn community service hours online! Plus get
-            the <span class="label bg-orange text-uppercase">EDU</span> tag to accompany your profile!</li>
-            <li>Get the <strong class="State State--green State--small f6 text-capitalize v-align-middle" title="Student" style='opacity: 0.8;'>Student</strong> tag and <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-benefits" style='text-decoration: none;'><b>student benefits</b></a> to accompany your profiles.</li>
+            <li>Work through hard <b>SAT Grammar/Math</b> (Calc | No Calc) problems with your tutor(s)!</li>
+            <li><b>Flexible scheduling</b> for both tutors and tutees. Use our on-site chatrooms to arrange a good time. </li>
+            <li>To ensure the session quality, we use a <b>matching algorithm</b> to balance tutors and tutees.</li>
+            <li>Everything is <b>FREE!</b></li>
       </ul>
       <br>
-      <b> Scroll down to find out more about your online study club.
+      <b> Hover over the cards for more options. </b>
+      <hr>
       </div>
     </div>
   </div>
-</section>
 
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
 
 <div class="container">
+<div class="row align-items-center">
+<div class="container" style='position: relative; bottom: 455px; left: -50px;'>
   <div class="card">
     <div class="imgBx">
-      <img src="https://jiekaitao.github.io/assets/ps-img/sep_sat.gif">
+      <img src="https://jiekaitao.github.io/assets/ps-img/sep_sat_less.gif" style='position: relative; bottom: 250px;'>
     </div>
     <div class="contentBx">
     <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
@@ -286,15 +300,72 @@
     </div>
   </div>
 </div>
+</div>
+
+<div style='position: absolute;'>
+<div class="container" style='position: relative; left: 410px; bottom: 907px; pointer-events: none; opacity: 0.7;' disabled>
+  <div class="card">
+    <div class="imgBx">
+      <img src='https://jiekaitao.github.io/assets/ps-img/sep_act.png'>
+    </div>
+    <div class="contentBx">
+    <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
+      <h2>ACT Tutoring</h2>
+      <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
+      <div class="size">
+        <h3>Section</h3>
+        <span style='width: 63px;'>Math</span>
+        <hr>
+        <span style='width: 85px;'>Grammar</span>
+        <hr>
+        <span style='width: 68px;'>Science</span>
+      </div>
+    </div>
+
+    <span style='position: relative; left: 15px; top: 8px;'><i style='color: white;'>Coming soon...</i></span>
+
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+<div style='position: absolute;'>
+<div class="container" style='position: relative; left: 850px; bottom: 907px; pointer-events: none; opacity: 0.7;' disabled>
+  <div class="card">
+    <div class="imgBx">
+      <img src='https://jiekaitao.github.io/assets/ps-img/sep_subject.png' style='scale: 0.6'>
+    </div>
+    <div class="contentBx">
+    <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
+      <h2>Subject Tutoring</h2>
+      <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
+      <div class="size">
+        <h3>Section</h3>
+        <span style='width: 63px;'>Math</span>
+        <hr>
+        <span style='width: 85px;'>Grammar</span>
+        <hr>
+        <span style='width: 68px;'>Science</span>
+      </div>
+    </div>
+
+    <span style='position: relative; left: 15px; top: 8px;'><i style='color: white;'>Coming soon...</i></span>
+
+  </div>
+</div>
+</div>
+</div>
+
+
 
 
 <br>
 <br>
 <br>
-</section>
-
-
-    </center>
 </section>
 
 <?php

@@ -260,6 +260,32 @@ $club_id = getClubID($link, $_SESSION['domain']);
                   </td>
               </tr>
 
+
+
+
+
+              <tr style='background-color: white;'>
+                  <td><b>Enable ACT Tutoring Sessions</b></td>
+                  <td>When it becomes available, we recommend that ACT tutoring 
+                    sessions be enabled with group sessions.
+                    The tutor/tutee is also expected to be higher for ACT tutoring.
+                  </td>
+                  
+                  <td>
+                    <center>
+                      <!-- Rounded switch -->
+                      <label class="switch" style='opacity: 0.3;'>
+                        <input type="checkbox" disabled>
+                        <span class="slider round" style='cursor: not-allowed;'></span>
+                      </label>
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+
+
+
               <tr style='background-color: white;'>
                   <td><b>Enable Subject Tutoring Sessions</b></td>
                   <td>We recommend that subject tutoring is coupled with one-on-one tutoring. 
