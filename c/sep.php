@@ -58,7 +58,8 @@
     width: 100%;
     height: 100%;
     /* THIS IS THE CIRCLE THING */
-    background: #0277c7;
+    /* College board hex: 0277c7 */
+    background: black;
     clip-path: circle(150px at 80% 20%);
     transition: 0.5s ease-in-out;
   }
@@ -98,7 +99,7 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    /*transform: translate(-50%, -50%) rotate(-25deg);*/
+    transform: translate(-50%, -50%);
     width: 270px;
   }
 
