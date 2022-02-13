@@ -16,6 +16,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 $club_id = getClubID($link, $_SESSION['domain']);
+$totalClubHours = getClubTotalHours($link, $club_id);
+$countSessions = getClubSessionsTaughtCount($link, $club_id);
 ?>
 
 
@@ -176,19 +178,13 @@ $club_id = getClubID($link, $_SESSION['domain']);
             <br>
             <table>
               <tr class="header">
-                <th style="width:40%;">Total Club Hours</th>
-                <!--th style="width:30%;">Total Tutoring Sessions</th>
-                <th style="width:30%;">Total Club Members Enrolled</th>
-                <th style="width:30%;">Total Tutors</th>
-                <th style="width:30%;">Total Tutees</th-->
+                <th style="width:50%;">Total Club Hours</th>
+                <th style="width:50%;">Total Tutoring Sessions</th>
               </tr>
 
               <tr>
-                <td><?php echo htmlspecialchars($_SESSION['club_hours_count']); ?></td>
-                <!--td>Germany</td>
-                <td>Germany</td>
-                <td>Germany</td>
-                <td>Germany</td-->
+                <td><?php echo htmlspecialchars($totalClubHours); ?></td>
+                <td><?php echo htmlspecialchars($countSessions); ?></td>
               </tr>
             </table>
 
@@ -206,11 +202,11 @@ $club_id = getClubID($link, $_SESSION['domain']);
       </div>
     </section>
 
-    <section class="site-section bg-light">
-      <div class="container">
-        <div class="row mb-5">
-          <div class="col-12 text-center" data-aos="fade">
-            <h2 class="section-title mb-3">Inquires sent from the <a href="contact">contact</a> form by administrators have extreme priority. Inquiries are answered within 48 business hours.</h2>
+<section class="site-section bg-light">
+<div class="container">
+<div class="row mb-5">
+<div class="col-12 text-center" data-aos="fade">
+<h2 class="section-title mb-3">Inquires sent from the <a href="contact">contact</a> form by administrators have extreme priority. Inquiries are answered within 48 business hours.</h2>
 </div>
 </div>
 </div>

@@ -32,7 +32,6 @@ $clubDomain = getClubDomain($link, $clubid);
 $clubState = getClubState($link, $clubid);
 $enrolledCount = getClubUserCount($link, $clubid);
 $clubtype = getClubType($link, $clubid);
-$clubstate = getClubState($link, $clubid);
 
 
 $created_at_unparsed = intval(getClubFoundingDate($link, $clubid));
@@ -140,30 +139,28 @@ $yearFounded = $date->format('Y');
           <div class="col-lg-12 ml-auto">
             <br>
             <br>
-            <b>Study Club Hours</b>
+            <b>Your Club's Information</b>
             <br>
-            <p>Listed below are the email-verified students enrolled in your study club. Click on names to find detailed information about their tutoring sessions.</p>
-            <input type="text" style='width: 94.75%;' id="myInput" onkeyup="displayTable()" placeholder="Search for names..">
-
+            <p>More customization coming soon.</p>
             <div class="pane">
             <table id="myTable">
               <tr class="header">
-                <th style="width:40%;">Name</th>
-                <th style="width:30%;">E-Mail</th>
-                <th style="width:20%;">Hours Tutored</th>
-                <th style="width:10%;">ID</th>
+                <th style="width:40%;">Club Type</th>
+                <th style="width:30%;">Club State</th>
+                <th style="width:20%;">Club ID</th>
+                <th style="width:10%;">Enrolled Count</th>
+                <th style="width:10%;">Year Founded</th>
               </tr>
 
 
 
 
-              <tr>
-                <td>
-                <button class="buttonlink" onclick="displayiframe(<?php echo htmlspecialchars($idv) ?>);"><?php echo htmlspecialchars($namev) ?></button>
-                </td>
-                <td><?php echo htmlspecialchars($emailv) ?></td>
-                <td><?php echo htmlspecialchars($total_hoursv) ?></td>
-                <td><?php echo htmlspecialchars($idv) ?></td>
+              <tr style='background-color: white;'>
+                <td><?php echo ucfirst(htmlspecialchars($clubtype)) ?></td>
+                <td><?php echo htmlspecialchars($clubState) ?></td>
+                <td><?php echo htmlspecialchars($clubid) ?></td>
+                <td><?php echo htmlspecialchars($enrolledCount) ?></td>
+                <td><?php echo htmlspecialchars($yearFounded) ?></td>
               </tr>
 
             </table>
@@ -172,25 +169,19 @@ $yearFounded = $date->format('Y');
             <br>
             <hr>
             <br>
-            <b>Total Club Statistics</b>
+            <b>Student Educator Program (SEP)</b>
             <br>
-            <p>Listed below all of the Student Educator Program statistics of your club. </p>
+            <p>Listed below all of the Student Educator Program statistics for your club. </p>
             <br>
             <table>
               <tr class="header">
-                <th style="width:40%;">Total Club Hours</th>
-                <!--th style="width:30%;">Total Tutoring Sessions</th>
-                <th style="width:30%;">Total Club Members Enrolled</th>
-                <th style="width:30%;">Total Tutors</th>
-                <th style="width:30%;">Total Tutees</th-->
+                <th style="width:50%;">Total Club Hours</th>
+                <th style="width:50%;">Total Tutoring Sessions</th>
               </tr>
 
               <tr>
-                <td><?php echo htmlspecialchars($_SESSION['club_hours_count']); ?></td>
-                <!--td>Germany</td>
-                <td>Germany</td>
-                <td>Germany</td>
-                <td>Germany</td-->
+                <td><?php echo htmlspecialchars($totalClubHours); ?></td>
+                <td><?php echo htmlspecialchars($countSessions); ?></td>
               </tr>
             </table>
         <br>
