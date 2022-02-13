@@ -18,6 +18,7 @@ setNull('email_err');
 setNull('NoticeNotEnrolled');
 setNull('not_enrolled');
 setNull('lastname');
+setNull('admin_disabled');
 setNull('clubs');
 setNull('php_err');
 setNull('club_err');

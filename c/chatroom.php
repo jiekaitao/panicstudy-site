@@ -19,7 +19,6 @@ bootNotEnrolled($link, $_SESSION['domain']);
 
 
 if(getClubSpaceBool($link, $_SESSION['domain'])==0) {
-	die(getClubSpaceBool($link, $_SESSION['domain']));
 	$_SESSION['admin_disabled'] = "yep :(";
 	header('Location: https://'.$_SERVER["HTTP_HOST"].'/portal');
 	exit();

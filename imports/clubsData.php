@@ -81,7 +81,45 @@ function getClubID($link, $domain) {
 }
 
 
+function getClubSessionsTaughtCount($link, $tutor_clubid) {
+    //This counts the number of sessions TAIGHT by a ENTIRE CLUB
+    $sql = "SELECT COUNT(*) FROM sessions WHERE tutor_clubid = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_clubid);
+    $param_clubid = $tutor_clubid;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $output);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $output;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
 
+
+function getClubTotalHours($link, $clubid) {
+    $club_hours_count = 0;
+
+    $domain = getClubDomain($link, $clubid);
+    //Get total hours from a club
+    $sql = 'SELECT total_hours FROM users WHERE status="member" AND domain = "'.$domain.'" ORDER BY total_hours DESC';
+
+    $result=mysqli_query($link,$sql);
+
+    while($row=mysqli_fetch_assoc($result)){
+
+        $total_hoursv = $row['total_hours'];
+        $club_hours_count = $club_hours_count + $total_hoursv;
+
+    }
+
+    return $club_hours_count;
+
+}
 
 
 function getClubStickyNote($link, $domain) {
@@ -121,6 +159,26 @@ function getClubName($link, $domainORclubid) {
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
     return $club_nameFunc;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
+
+function getClubDomain($link, $clubid) {
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "SELECT domain FROM clubs WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_clubid);
+    $param_clubid = $clubid;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $result;
     } else {
         //0 or more than 1 row, which is impossible
         return false;

@@ -184,9 +184,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                       <label for="bio">
                         <strong>Sticky Note Text</strong><br></label>
                         
-                        <textarea rows="5" cols="33" name="sticky_note" maxlength="500" placeholder="This will show up on the main page for your students. (Max length of 500 characters)">
-                          <?php echo htmlspecialchars(getClubStickyNote($link, $_SESSION['domain'])); ?>
-                        </textarea>
+                        <textarea rows="5" cols="33" name="sticky_note" maxlength="500" placeholder="This will show up on the main page for your students. (Max length of 500 characters)"><?php echo htmlspecialchars(getClubStickyNote($link, $_SESSION['domain'])); ?></textarea>
 
                     </center>
 

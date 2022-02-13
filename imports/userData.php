@@ -266,4 +266,22 @@ function updateAdminType($link, $newAdminType, $id) {
 }
 
 
+function getTutorSessionsCount($link, $tutor_id) {
+    //This counts the number of sessions taught by a ENTIRE CLUB
+    $sql = "SELECT COUNT(*) FROM sessions WHERE id_tutor = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_tutor_id);
+    $param_tutor_id = $tutor_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $output);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $output;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
 ?>

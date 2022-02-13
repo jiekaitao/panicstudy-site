@@ -58,6 +58,13 @@ if($clubdomain != "null") {
 }
 
 
+if(getClubLogo($link, $clubdomain) == 'f') { 
+  $clubImgSrc = 'https://panicstudy.com/images/school-png.png'; 
+} else { 
+  $clubImgSrc = getClubLogo($link, $clubdomain); 
+}
+
+
 ?>
 
 
@@ -98,7 +105,7 @@ if($clubdomain != "null") {
           <div class="col-lg-8 mb-4 mb-lg-0">
             <div class="d-flex align-items-center">
               <div class="border p-2 d-inline-block mr-3 rounded">
-                <img src="images/job_logo_5.jpg" alt="Image">
+                <img src="<?php echo htmlspecialchars($clubImgSrc); ?>" alt="Image">
               </div>
               <div>
                 <h2><?php echo htmlspecialchars($club_name); ?></h2>

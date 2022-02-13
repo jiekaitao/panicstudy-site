@@ -131,6 +131,7 @@ $.toast({
     loader: true,  // Whether to show loader or not. True by default
     loaderBg: '#9ec600',  // Background color of the toast loader
 });
+</script>
 <?php } ?>
 
 
@@ -622,6 +623,11 @@ $.toast({
         <a href="#"><span class="icon-twitter"></span></a>
         <a href="#"><span class="icon-instagram"></span></a>
         <a href="#"><span class="icon-linkedin"></span></a>
+        <div style='position: absolute;'>
+          <div style='position: relative; scale: 0.2; bottom: 250px;'>
+            <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/meme.php"); ?>
+          </div>
+        </div>
 
       </div>
     </div>

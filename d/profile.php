@@ -74,7 +74,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>WRPC Account Settings - <?php echo htmlspecialchars($_SESSION["username"]); ?></title>
+    <title>Panic Study Profile Dashboard - <?php echo htmlspecialchars($_SESSION["username"]); ?></title>
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css?h=b9803a1048f9c013df68af855ba2b8b8">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.0/css/all.css">
@@ -337,6 +337,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                     <div class="form-group">
 
                                     <div class="custom-control custom-switch">
+                                    <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/meme.php"); ?>
 
 
 
