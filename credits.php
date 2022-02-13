@@ -169,7 +169,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <td>https://codepen.io/team/nclud/pen/doGgLG</td>
         </tr>
         <tr>
+          <td>https://codepen.io/leenalavanya/pen/OogLRd</td>
+        </tr>
+        <tr>
           <td>https://www.bootdey.com/snippets/view/Note-cards</td>
+        </tr>
+        <tr>
+          <td>https://codepen.io/katywellington91/pen/PoGVzwZ</td>
         </tr>
         <tr>
           <td>https://unsplash.com/photos/gIVzDR6JRWc</td>
