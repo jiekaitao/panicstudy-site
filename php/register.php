@@ -271,7 +271,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
                 
 
                 $domain_name = substr(strrchr($email, "@"), 1);
-                echo "Domain name is :" . $domain_name;
                 if (checkdnsrr($domain_name, "MX")) {
                     $_SESSION['captcha-verified']=false;
                     // this is a valid email domain! 
