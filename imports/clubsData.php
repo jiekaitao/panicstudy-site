@@ -388,6 +388,53 @@ function getClubUserCount($link, $club_id) {
 
 }
 
+
+function getClubSATmathMinimum($link, $club_id) {
+
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "SELECT sep_sat_math_min FROM clubs WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_clubid);
+    $param_clubid = $club_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $output);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $output;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+
+}
+
+function getClubSATrandgMinimum($link, $club_id) {
+
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "SELECT sep_sat_randg_min FROM clubs WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_clubid);
+    $param_clubid = $club_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $output);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $output;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+
+}
+
+
+
+//UPDATE FUNCTIONS
+
 function updateClubStatus($link, $newStatus, $club_domain) {
 
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
@@ -406,8 +453,6 @@ function updateClubStatus($link, $newStatus, $club_domain) {
     mysqli_stmt_close($stmt);
 
 }
-
-
 
 function updateClubNote($link, $newNote, $club_id) {
     $sql = "UPDATE clubs SET sticky_note = ? WHERE club_id = ?";
@@ -438,6 +483,36 @@ function updateClubSpace($link, $bool, $club_id) {
     mysqli_stmt_close($stmt);
 }
 
+
+//Table has boolean value, which is actualy "tiny int"
+function updateSATmathMinimum($link, $newMinimum, $club_id) {
+    $sql = "UPDATE clubs SET sep_sat_math_min = ? WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "ii", $param_minumum, $param_clubid);
+    $param_minumum = $newMinimum;
+    $param_clubid = $club_id;
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+//Table has boolean value, which is actualy "tiny int"
+function updateSATrandgMinimum($link, $newMinimum, $club_id) {
+    $sql = "UPDATE clubs SET sep_sat_randg_min = ? WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "ii", $param_minumum, $param_clubid);
+    $param_minumum = $newMinimum;
+    $param_clubid = $club_id;
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
 
 
 ?>

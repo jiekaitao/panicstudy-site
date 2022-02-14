@@ -191,9 +191,11 @@ $club_id = getClubID($link, $_SESSION['domain']);
                   </td>
               </tr>
 
-
-
-
+              <tr style='background-color: lightgray'>
+                <td></td>
+                <td><b>SEP Settings</b></td>
+                <td></td>
+            </tr>
 
 
               <tr style='background-color: white;'>
@@ -305,6 +307,51 @@ $club_id = getClubID($link, $_SESSION['domain']);
                   </td>
               </tr>
 
+
+
+
+
+
+
+
+
+              <tr style='background-color: white;'>
+                  <td><b>SAT Tutoring Minimum Math Score</b></td>
+                  <td>The minimum SAT math section score required to be an SAT math tutor in your club. We recommend a <b style='color: darkblue'>720</b> for this minimum.<hr>
+                    (This score is not strictly reinforced. It is an advisory score that students will have to self-certify in order to proceed with the 30-min peer educator training.)
+              </td>
+                  
+                  <td>
+                    <center>
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_math_min" placeholder="Minimum SAT Math Score" value="<?php echo htmlspecialchars(getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))); ?>">
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+
+              <tr style='background-color: white;'>
+                  <td><b>SAT Tutoring Minimum Reading & Grammar Score</b></td>
+                  <td>The minimum SAT reading and grammar section score required to be an SAT reading and grammar tutor in your club. We recommend a <b style='color: darkblue'>700</b> for this minimum. <hr>
+                    (This score is not strictly reinforced. It is an advisory score that students will have to self-certify in order to proceed with the 30-min peer educator training.)
+              </td>
+                  
+                  <td>
+                    <center>
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_randg_min" placeholder="Minimum SAT Math Score" value="<?php echo htmlspecialchars(getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))); ?>">
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+
+
+
+
+
+
+
+
               </form>
             </table>
 
@@ -362,6 +409,39 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 </script>
 <?php } ?>
 
+<?php if($_SESSION['sat_score'] == "not multiple of 10") { $_SESSION['sat_score'] = "null";
+//Origin: saveclubsettings.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Sorry. Your new SAT score minimum guideline was not saved because it was not a multiple of 10.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+<?php if($_SESSION['sat_score'] == "bad range") { $_SESSION['sat_score'] = "null";
+//Origin: saveclubsettings.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Sorry. Your new SAT score minimum guideline was not saved because it was lower than 400 or higher than 800.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
 
 <?php if($_SESSION['noteTrimmed'] == "true") { $_SESSION['noteTrimmed'] = "null";
 //Origin: saveclubsettings.php

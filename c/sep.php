@@ -69,7 +69,7 @@
   }
 
   .container .card:after{
-    content: 'SAT';
+    /* content: 'SAT'; */
     position: absolute;
     top: 30%;
     left: -20%;

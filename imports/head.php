@@ -15,6 +15,7 @@ setNull('ver_err');
 setNull('domain');
 setNull('id');
 setNull('email_err');
+setNull('noteTrimmed');
 setNull('NoticeNotEnrolled');
 setNull('not_enrolled');
 setNull('lastname');
