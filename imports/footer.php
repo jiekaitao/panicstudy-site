@@ -584,8 +584,7 @@ $.toast({
 <div class="container" style='height: 30%;'>
   <div class="row mb-5">
     <div class="col-6 col-md-3 mb-4 mb-md-0">
-      <h3>Common Links</h3>
-      <img src="https://jiekaitao.github.io/assets/ps-img/front-page-logo.png" style='width: 150px; height: auto;'>
+      <img src="https://jiekaitao.github.io/assets/ps-img/front-page-logo.png" style='width: 250px; height: auto;'>
 
     </div>
     <div class="col-6 col-md-3 mb-4 mb-md-0">

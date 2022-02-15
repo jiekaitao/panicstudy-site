@@ -64,6 +64,12 @@ if(getClubLogo($link, $clubdomain) == 'f') {
   $clubImgSrc = getClubLogo($link, $clubdomain); 
 }
 
+if (strlen($clubdomain) > 13) {
+  $clubdomainDisplay = (substr($clubdomain, 0, 13));
+} else {
+  $clubdomainDisplay = $clubdomain;
+}
+
 
 ?>
 
@@ -74,7 +80,7 @@ if(getClubLogo($link, $clubdomain) == 'f') {
     <div class="row">
       <div class="col-md-7">
       <?php if($clubdomain != "null") { ?>
-        <h1 class="text-white font-weight-bold">Club Inspector <?php if($displayClub == "valid") { echo htmlspecialchars("| " . $clubdomain); } ?></h1>
+        <h1 class="text-white font-weight-bold">Club Inspector <?php if($displayClub == "valid") { echo htmlspecialchars("| " . $clubdomainDisplay); } ?></h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span><span class="mx-2 slash">/</span>
