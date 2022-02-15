@@ -53,7 +53,6 @@ $student_count = getClubUserCount($link, getClubID($link, $clubdomain));
 if($clubdomain != "null") {
   if(getClubName($link, $clubdomain) == false) {
     //User entered club through get or post does not exist
-    $displayClub = "invalid";
   }
 }
 
@@ -69,7 +68,6 @@ if (strlen($clubdomain) > 13) {
 } else {
   $clubdomainDisplay = $clubdomain;
 }
-
 
 ?>
 
@@ -111,7 +109,7 @@ if (strlen($clubdomain) > 13) {
           <div class="col-lg-8 mb-4 mb-lg-0">
             <div class="d-flex align-items-center">
               <div class="border p-2 d-inline-block mr-3 rounded">
-                <img src="<?php echo htmlspecialchars($clubImgSrc); ?>" alt="Image">
+                <img src="<?php echo htmlspecialchars($clubImgSrc); ?>" style='width: 250px; height: auto;' alt="Image">
               </div>
               <div>
                 <h2><?php echo htmlspecialchars($club_name); ?></h2>

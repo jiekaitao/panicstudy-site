@@ -748,7 +748,7 @@ a:hover { color:red; background:yellow; }
 }
       </style>
       </head>
-<div class="site-logo col-6"><h1 style='text-align: center; position: relative; margin-top: 100px; margin-bottom: -100px;'><a href="/index.php"><img src='./images/logo-white.png' style='height: 2em;'></img></a></span></h1></div>
+<div class="site-logo col-6"><h1 style='text-align: center; position: relative; margin-top: 100px; margin-bottom: -100px;'><a href="/index.php"><img src='./images/logo-black.png' style='height: 2em;'></img></a></span></h1></div>
 <div class="container">
     <div class="navigation">
         <ol>
