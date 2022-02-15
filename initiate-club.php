@@ -748,7 +748,7 @@ a:hover { color:red; background:yellow; }
 }
       </style>
       </head>
-<div class="site-logo col-6"><h1 style='text-align: center; position: relative; margin-top: 100px; margin-bottom: -100px;'><a href="/index.php"><img src='./images/logo-black.png' style='height: 2em;'></img></a></span></h1></div>
+<div class="site-logo col-6"><h1 style='text-align: center; position: relative; margin-top: 100px; margin-bottom: -100px;'><a href="/index.php"><img src='./images/logo-blacke.png' style='height: 2em;'></img></a></span></h1></div>
 <div class="container">
     <div class="navigation">
         <ol>
@@ -773,9 +773,9 @@ a:hover { color:red; background:yellow; }
             </li>
             </li>
             <li><p style="margin-top: 45px;font-size: 32pt;float:right">
-                <a href="#" onclick="document.getElementById('sign-form').submit()" style="color:white;text-decoration:none" id="signup">Let's do this! <i class="fas fa-rocket"></i></a></p></li>
+                <a href="#" onclick="document.getElementById('sign-form').submit()" style="color:white;text-decoration:none" id="signup">( Click ) Let's do this! <i class="fas fa-rocket"></i></a></p></li>
         </ol>
-        <div id="next-page" alt="Kiwi standing on oval"></div>
+        <!--div id="next-page" alt="Kiwi standing on oval"></div-->
         <div class="error-message"></div>
         
     </form>
