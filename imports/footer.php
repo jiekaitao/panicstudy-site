@@ -584,38 +584,31 @@ $.toast({
 <div class="container" style='height: 30%;'>
   <div class="row mb-5">
     <div class="col-6 col-md-3 mb-4 mb-md-0">
-      <h3>Search Trending</h3>
+      <h3>Common Links</h3>
+      <img src="https://jiekaitao.github.io/assets/ps-img/front-page-logo.png" style='width: 150px; height: auto;'>
+
+    </div>
+    <div class="col-6 col-md-3 mb-4 mb-md-0">
+      <h3>Common Links</h3>
       <ul class="list-unstyled">
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Main</a></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/signup">Sign Up</a></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login">Login</a></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/courses">Courses</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login">Login / Sign Up</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Portal</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/faq">FAQ</a></li>
       </ul>
     </div>
     <!--div class="col-6 col-md-3 mb-4 mb-md-0">
-      <h3>Company</h3>
+      <h3>Support</h3>
       <ul class="list-unstyled">
-        <li><a href="about">About Us</a></li>
-        <li><a href="team">Team</a></li>
-        <li><a href="terms">Terms</a></li>
-        <li><a href="https://github.com/rps-wrpc">WRPC</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Privacy / ToS</a></li>
       </ul>
     </div-->
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Support</h3>
       <ul class="list-unstyled">
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Inquiry</a></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/privacy">Privacy</a></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Terms of Service</a></li>
-      </ul>
-    </div>
-    <div class="col-6 col-md-3 mb-4 mb-md-0">
-      <h3>Contact Us</h3>
-      <ul class="list-unstyled">
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/credits">Team / Credits</a></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Assistance</a><br><br></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Privacy / ToS</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Contact</a><br><br></li>
       <p>support@panicstudy.com</p><br>
     </ul>
       <div class="footer-social">
