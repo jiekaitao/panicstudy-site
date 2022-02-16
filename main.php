@@ -81,6 +81,30 @@ if($_SESSION["page"] == "main") {
 </div>
 <?php } ?>
 
+<?php if(($_SESSION['status'] == "member") && (getClubID($link, $_SESSION['domain']) != false) && ($_SESSION['loggedin'] == true)) { 
+if(!checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
+?>
+
+<div style='position: relative; left: -50px; bottom: 350px;'>
+  <div class="content-card" style='position: absolute;'>
+      <div class="card-big-shadow">
+          <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
+              <div class="content">
+                  <h6 class="category">SUGGESTED ACTION</h6>
+                  <hr>
+                  <h4 class="title" style="color: brown;">Enroll</h4>
+                  <hr>
+                  <p class="description" style='width: 180px'>Hey! Check out your school's online study club <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo htmlspecialchars($_SESSION['domain']) ?>" style='color: blue'>HERE</a></u> and join it by simply clicking "enroll" to take advantage of club benefits!</p>
+              </div>
+          </div> 
+      </div>
+  </div>
+  </div>
+</div>
+</div>
+<?php } 
+}?>
+
 
 <?php if((getClubStickyNote($link, $_SESSION['domain']) != "") && ($_SESSION['loggedin']) && checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) { ?>
 <div style='position: relative; left: -50px; bottom: 350px;'>

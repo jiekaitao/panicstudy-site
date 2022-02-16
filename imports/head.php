@@ -13,6 +13,7 @@ if(isset($_SESSION['loggedin']) == false) {
 //sql_err is an exception as the $_SESSION variable itself is the error message.
 setNull('ver_err');
 setNull('domain');
+setNull('status_ads');
 setNull('id');
 setNull('email_err');
 setNull('noteTrimmed');

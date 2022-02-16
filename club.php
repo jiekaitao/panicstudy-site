@@ -63,8 +63,8 @@ if(getClubLogo($link, $clubdomain) == 'f') {
   $clubImgSrc = getClubLogo($link, $clubdomain); 
 }
 
-if (strlen($clubdomain) > 13) {
-  $clubdomainDisplay = (substr($clubdomain, 0, 13));
+if (strlen($clubdomain) > 26) {
+  $clubdomainDisplay = (substr($clubdomain, 0, 26));
 } else {
   $clubdomainDisplay = $clubdomain;
 }

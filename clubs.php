@@ -282,13 +282,12 @@ if($scenario == 2) {
           <p class="mb-0 font-weight-bold">Step 2 <i class="fas fa-rocket"> </i></p>
           <?php if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?><p class="mb-4">Head to this page and initiate your club. <b><i>(Level 1 Validation) Done ✔</b></i> </p><?php } else { ?>
           <p class="mb-4">Head to this page and initiate your club. </p><?php } ?>
-          <hr>
-          <div style='opacity: 0.5;'>
+          <?php if(checkAdminAccount($link, $_SESSION['domain'])) { ?><hr><div style='opacity: 0.5;'><?php }  else { ?><div style='opacity: 1;'><?php } ?>
           <p class="mb-0 font-weight-bold">Step 3 (Optional) <i class="fas fa-school"> </i></p>
           <p class="mb-0">Request official school validation to enroll in the Student-Educator program. (Level 1 Validation)</p>
           </div>
           <br>
-          <div style='opacity: 0.3;'>
+          <?php if(checkAdminAccount($link, $_SESSION['domain'])) { ?><hr><div style='opacity: 0.5;'><?php }  else { ?><div style='opacity: 0.3;'><?php } ?>
           <p class="mb-0 font-weight-bold">Step 4 (Optional) <i class="fas fa-school"></i> <i class="fas fa-heart"></i> <i class="fas fa-school"></i></p>
           <p class="mb-0">Request that your school participate in study pacts. <i>This feature is coming soon...</i> (Level 2 Validation)</p>
           </div>
