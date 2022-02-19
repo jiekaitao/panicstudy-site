@@ -19,6 +19,3 @@ fwrite($fp, $output);
 fclose($fp);
 
 ?>
-
-
-?>
