@@ -71,8 +71,8 @@ if (checkEnrollment($link, $_SESSION['id'], $_SESSION['clubidChat']) === false) 
 //if not, create one
 $templateFile5 = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/templateRoom.html');
 
-if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html')) {
-    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html','w+');
+if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.php')) {
+    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.php','w+');
     fwrite($handle, $templateFile5); 
     fclose($handle); 
 }
@@ -81,8 +81,8 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html')
 //if not, create one
 $templateFile6 = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/templateArchive.html');
 
-if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.html')) {
-    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.html','w+');
+if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.php')) {
+    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.php','w+');
     fwrite($handle, $templateFile6); 
     fclose($handle); 
 }
