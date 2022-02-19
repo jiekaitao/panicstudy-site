@@ -5,7 +5,11 @@ session_start();
 $text = $_POST['text'];
 $clubid = $_SESSION['clubidChat'];
 
-$commandSuccess = false;
+/*if (empty($text)) {
+
+    die("The user didn't send a message with content.");
+    exit();
+} */
 
 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.php', 'a');
 fwrite($fp, "testet :D");
