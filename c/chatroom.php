@@ -353,14 +353,23 @@ $(document).ready(function(){
 			cache: false,
 			success: function(html){		
 				$("#chatbox").html(html); //Insert chat log into the #chatbox div				
-				var newscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
-				if(newscrollHeight > oldscrollHeight){
-					$("#chatbox").animate({ scrollTop: newscrollHeight }, "normal"); //Autoscroll to bottom of div
-				}				
+          var newscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
+          if(newscrollHeight > oldscrollHeight){
+            //$("#chatbox").animate({ scrollTop: newscrollHeight }, "normal"); //Autoscroll to bottom of div
+            scrollDown();
+          }				
 		  	},
 		});
 	}
 	setInterval (loadLog, 300);	//Reload file every 300 ms
+
+
+  function scrollDown() {
+    var elem = document.getElementById('chatbox');
+    elem.scrollTop = elem.scrollHeight;
+  }
+
+
 	
 	//If user wants to end session
 	$("#exit").click(function(){
