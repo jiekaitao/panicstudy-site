@@ -188,6 +188,9 @@ $_SESSION['captcha-verified']=false;
                         mysqli_stmt_close($stmt);
                         
                         if($_SESSION['loginReqSource'] != "head") {
+                            
+                        //Reset email support counter
+                        $_SESSION['email_count'] = 0;
 
                         //reset password failures to 0
                         $sql = "UPDATE users SET failed_logins=? WHERE username = ? OR email = ? OR id = ?";

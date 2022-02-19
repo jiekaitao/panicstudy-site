@@ -117,9 +117,11 @@ input { font:12px arial; }
 #wrapperx {
 	margin:0 auto;
 	padding-bottom:25px;
-	background:#EBF4FB;
+	/*background:#EBF4FB;*/
 	width:1250px;
-	border:1px solid #ACD8F0; }
+	border:1px solid #ACD8F0;
+	border-radius: 15px;
+}
  
  
 #chatbox {
@@ -128,16 +130,118 @@ input { font:12px arial; }
 	margin-bottom:25px;
 	padding:15px;
 	background:#fff;
-	height:690px;
+	height:470px;
 	width:1000px;
 	border:1px solid #ACD8F0;
-	overflow:auto; }
+	overflow:auto; 
+	border-radius: 15px;
+}
  
 #usermsg {
 	width:395px;
-	border:1px solid #ACD8F0; }
+	border:1px solid #ACD8F0; 
+	border-radius: 15px;
+}
  
-#submitmsg { width: 60px; }
+#submitmsg {
+	width: 60px; 
+	border-radius: 15px;
+}
+
+
+
+
+
+.btn:link,
+.btn:visited {
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 15px 40px;
+  display: inline-block;
+  border-radius: 100px;
+  transition: all 0.2s;
+  position: absolute;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-white {
+  background-color: lightseagreen;
+  color: white;
+}
+
+.btn::after {
+  content: "";
+  display: inline-block;
+  height: 100%;
+  width: 100%;
+  border-radius: 100px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  transition: all 0.4s;
+}
+
+.btn-white::after {
+  background-color: #fff;
+}
+
+.btn:hover::after {
+  transform: scaleX(1.4) scaleY(1.6);
+  opacity: 0;
+}
+
+.btn-animated {
+  -webkit-animation: moveInBottom 1s ease-out;
+          animation: moveInBottom 1s ease-out;
+  -webkit-animation-fill-mode: backwards;
+          animation-fill-mode: backwards;
+}
+
+@-webkit-keyframes moveInBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes moveInBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  
 .error { color: #ff0000; }
  
@@ -197,7 +301,7 @@ input { font:12px arial; }
 
 <form name="message" action="">
 		<input name="usermsg" type="text" id="usermsg" size="63" />
-		<input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
+		<input name="submitmsg" type="submit"  id="submitmsg" class="btn btn-white btn-animated" value="Send" />
 	</form>
 
 </center>

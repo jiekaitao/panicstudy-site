@@ -47,25 +47,28 @@ if ($commandtest == "/") {
     
     
     function sendReportEmail($chat_logs) {
-        require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
-        $email = new \SendGrid\Mail\Mail();
-        $email->setFrom('no-reply@panicstudy.com', 'Panic Study');
-        $email->setSubject('New Panic Study Report from: ' . $_SESSION['username']);
+        if($_SESSION['email_count'] <= 5) {
+            $_SESSION['email_count']++;
+            require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
+            $email = new \SendGrid\Mail\Mail();
+            $email->setFrom('no-reply@panicstudy.com', 'Panic Study');
+            $email->setSubject('New Panic Study Report from: ' . $_SESSION['username']);
 
-        $email->addTo('jietao@rivieraschools.com', ""); 
-        $email->addContent(
-            "text/html", "
+            $email->addTo('jietao@rivieraschools.com', ""); 
+            $email->addContent(
+                "text/html", "
 
-                <h1>There is a new chat report incoming</h1>
-                <h2>Logs: " . $chat_logs . "</h2>
-            "
-            );
+                    <h1>There is a new chat report incoming</h1>
+                    <h2>Logs: " . $chat_logs . "</h2>
+                "
+                );
 
-        $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
-        try {
-            $response = $sendgrid->send($email);
-        } catch (Exception $e) {
-            echo 'Caught exception: ',  $e->getMessage(), "\n";
+            $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+            try {
+                $response = $sendgrid->send($email);
+            } catch (Exception $e) {
+                echo 'Caught exception: ',  $e->getMessage(), "\n";
+            }
         }
     }
     //report
@@ -155,7 +158,7 @@ if ($commandtest == "/") {
         // Check connection
         if ($conn->connect_error) {
             $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-            die('connection error');
+            printf('SQL connection error');
             exit();
         }
         
