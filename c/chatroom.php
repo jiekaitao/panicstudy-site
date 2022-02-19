@@ -381,7 +381,7 @@ $(document).ready(function(){
               }
           }
       }
-      xhr.open('GET', "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/ROOM_<?php echo $clubid; ?>");
+      xhr.open('GET', "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/ROOM_<?php echo $clubid; ?>.php");
       
       // Send the request
       xhr.send(); 
