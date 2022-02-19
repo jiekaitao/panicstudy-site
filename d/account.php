@@ -91,7 +91,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
         <nav class="navbar navbar-dark align-items-start sidebar sidebar-dark accordion bg-gradient-primary p-0">
             <div class="container-fluid d-flex flex-column p-0" style='position: relative; top: -110px;'>
                 <a class="navbar-brand d-flex justify-content-center align-items-center sidebar-brand m-0" href="#">
-                <div class="sidebar-brand-icon"><a src="https://github.com/rps-wrpc"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: -60px; max-width:35%; height: auto;'></img></a></div>
+                <div class="sidebar-brand-icon" style='opacity: 0;'><a src="https://github.com/rps-wrpc"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: -60px; max-width:35%; height: auto;'></img></a></div>
                     <div class="sidebar-brand-text mx-3"><span></span></div>
                 </a>
                 <hr class="sidebar-divider my-0">
@@ -134,7 +134,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
                             <li class="nav-item dropdown no-arrow" role="presentation">
                                 <div class="nav-item dropdown no-arrow"><a class="dropdown-toggle nav-link" data-toggle="dropdown" aria-expanded="false" href="#"><span class="d-none d-lg-inline mr-2 text-gray-600 small"><?php echo htmlspecialchars($_SESSION["email"]); ?></span><img class="border rounded-circle img-profile" src="./assets/img/white.jpg"></a>
                                     <div
-                                    class="dropdown-menu shadow dropdown-menu-right animated--grow-in" role="menu"><a class="dropdown-item" role="presentation" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/d/profile"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Profile</a><a class="dropdown-item" role="presentation" href="#"><i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Settings</a>
+                                    class="dropdown-menu shadow dropdown-menu-right animated--grow-in" role="menu"><a class="dropdown-item" role="presentation" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/d/profile"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Profile</a><a class="dropdown-item" role="presentation" href="#"><i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Dashboard</a>
                                             <div class="dropdown-divider"></div><a class="dropdown-item" role="presentation" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Home</a></div>
                     </div>
                     </li>
@@ -153,7 +153,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
                                         <div class="text-uppercase text-primary font-weight-bold text-xs mb-1"><span>username</span></div>
                                         <div class="text-dark font-weight-bold h5 mb-0"><span><?php echo htmlspecialchars($_SESSION["username"]); ?></span></div>
                                     </div>
-                                    <div class="col-auto"><i class="fas fa-user-ninja fa-2x text-gray-300"></i></div>
+                                    <div class="col-auto"><i class="fas fa-user fa-2x text-gray-300"></i></div>
                                 </div>
                             </div>
                         </div>
@@ -184,7 +184,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6 col-xl-3 mb-4">
+                    <div class="col-md-6 col-xl-3 mb-4" style='opacity: 0;'>
                         <div class="card shadow border-left-warning py-2">
                             <div class="card-body">
                                 <div class="row align-items-center no-gutters">

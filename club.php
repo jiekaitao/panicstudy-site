@@ -466,7 +466,7 @@ if (strlen($clubdomain) > 26) {
       <center>
       <input type="text" placeholder="Search Study Clubs by Domain – Ex: rivieraschools.com" style='width: 50%' class="form-control" name="club_domain" required>
       <br>
-      <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains">What is a domain?</a>
+      <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains" style='color: red;'>What is a domain?</a>
       <br>
       <?php 
       //g-recaptcha-front includes a button unless specified otherwise

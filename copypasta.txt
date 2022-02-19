@@ -15,3 +15,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){ }
 
 MEME
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/meme.php");
+
+STRING PARSING
+            //Trim only removes whitespace from both sides of string.
+            $newNote = trim($_POST['sticky_note']);
+
+            if (strlen($newNote) > 500) {
+                $newNote = (substr($newNote, 0, 500));
+                //This is a different "trim". It should really be called "shortened"
+                $_SESSION['noteTrimmed'] = "true";
+            }

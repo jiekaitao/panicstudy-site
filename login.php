@@ -535,7 +535,7 @@ footer a {
 				<a href="#" class="social"><b><i class="fab fa-cmdbook-in" style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a-->
 			</div>
 			<span>or use your account</span>
-			<input type="email" id="username" placeholder="Email/Username/ID" name="username" readonly="" onfocus="this.removeAttribute('readonly');"/>
+			<input type="email" id="username" placeholder="Email" name="username" readonly="" onfocus="this.removeAttribute('readonly');"/>
 			<input type="password" id="password" placeholder="Password" name="password" />
       <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/reset-password">Forgot your password?</a>
       <?php $_SESSION['return-url'] = $final_url; ?>

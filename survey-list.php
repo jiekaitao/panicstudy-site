@@ -42,7 +42,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <br>
                 We are a very small team of high school students
                 at Riviera Preparatory Schools. We have made some 
-                certainly inefficient decisions in the making of this thing.
+                incredibly inefficient decisions in the making of this site.
                 <br>
                 <br>
                 Because our model is significantly different than what we can find online,
