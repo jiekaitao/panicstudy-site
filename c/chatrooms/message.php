@@ -1,7 +1,6 @@
 <?
 session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
-//database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 
