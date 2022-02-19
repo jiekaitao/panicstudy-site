@@ -2,7 +2,7 @@
 
 
 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_1.php', 'a');
-fwrite($fp, "testtest");
+fwrite($fp, "wrhwrtherthertjhre");
 fclose($fp);
 
 ?>
