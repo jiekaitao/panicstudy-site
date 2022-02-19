@@ -155,9 +155,7 @@ if ($commandtest == "/") {
         // Check connection
         if ($conn->connect_error) {
             $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-            fwrite($fp, "<?php if (\$_SESSION['id'] == " .$pieces2[1]. ") {whoami();} ?>");
-            fclose($fp);
-            $commandSuccess = true;
+            die('connection error');
             exit();
         }
         
