@@ -1,9 +1,7 @@
 <?php
 session_start();
 
-$output = "";
-
-$output = $output . $_POST['text'];
+$output = $_POST['text'];
 
 
 
