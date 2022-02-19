@@ -3,7 +3,7 @@ session_start();
 
 
 
-$output = "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b> " . htmlspecialchars($_POST['text']) . "</b></span> <br> </div>";
+$output = "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b> " . htmlspecialchars($_SESSION['username'] . ": " . $_POST['text']) . "</b></span> <br> </div>";
 
 
 
