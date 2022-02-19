@@ -1,4 +1,6 @@
 <?php session_start();
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+
 if(getClubID($link, $_SESSION['domain'] != $clubid)) {die("attempted security breach?");} ?>
 
 
