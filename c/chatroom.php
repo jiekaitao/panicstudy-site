@@ -346,7 +346,7 @@ $(document).ready(function(){
 	
 
 	//Load the file containing the chat log
-/*	function loadLog(){		
+  function loadLog(){		
 
 
 		var oldscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
@@ -363,7 +363,7 @@ $(document).ready(function(){
 		  	},
 		});
 	}
-	setInterval (loadLog, 300);	//Reload file every 300 ms */
+	setInterval (loadLog, 300);	//Reload file every 300 ms 
   setInterval (reloadText, 300);	//Reload file every 300 ms
 
   function reloadText() {
