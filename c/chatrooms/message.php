@@ -15,12 +15,14 @@ if($_SESSION['status'] == "banned") {
     header('Location: '.$_SERVER['DOCUMENT_ROOT'].'/d/banned.php');
 }
 
-$text = $_POST['text'];
+//$text = $_POST['text'];
 
 
 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_1.php', 'a');
 fwrite($fp, "testtest");
 fclose($fp);
+
+die("stop");
 
 
 $clubid = $_SESSION['clubidChat'];

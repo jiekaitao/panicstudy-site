@@ -73,7 +73,6 @@ $templateFile5 = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/templ
 
 if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.php')) {
     $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.php','w+');
-    shell_exec('sudo chmod /var/www/html/c/chatrooms/ROOM_'.$clubid.'.php 777');
     fwrite($handle, $templateFile5); 
     fclose($handle); 
 }
@@ -84,7 +83,6 @@ $templateFile6 = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archi
 
 if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.php')) {
     $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.php','w+');
-    shell_exec('sudo chmod /var/www/html/c/chatrooms/archive/ROOM_'.$clubid.'.php 777');
     fwrite($handle, $templateFile6); 
     fclose($handle); 
 }
