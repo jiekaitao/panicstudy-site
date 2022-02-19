@@ -355,7 +355,12 @@ $(document).ready(function(){
 			cache: false,
 			success: function(php){		
 
-        // Instantiate an xhr object
+    
+    
+    
+    
+    
+    /*    // Instantiate an xhr object
         var xhr = new XMLHttpRequest();
         
         // What to do when response is ready  
@@ -373,7 +378,7 @@ $(document).ready(function(){
         xhr.open('GET', "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/ROOM_<?php echo $clubid; ?>");
         
         // Send the request
-        xhr.send();
+        xhr.send(); */
 
 
 				$("#chatbox").php(php); //Insert chat log into the #chatbox div				
