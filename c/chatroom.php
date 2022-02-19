@@ -347,12 +347,14 @@ $(document).ready(function(){
 
 	//Load the file containing the chat log
 	function loadLog(){		
+
+
 		var oldscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
 		$.ajax({
 			url: 'https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/ROOM_<?php echo htmlspecialchars($clubid); ?>.php',
 			cache: false,
 			success: function(php){		
-				$("#chatbox").php(php); //Insert chat log into the #chatbox div				
+				$("#chatbox").html(php); //Insert chat log into the #chatbox div				
           var newscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
           if(newscrollHeight > oldscrollHeight){
             //$("#chatbox").animate({ scrollTop: newscrollHeight }, "normal"); //Autoscroll to bottom of div
