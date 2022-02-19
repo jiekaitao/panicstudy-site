@@ -4,8 +4,8 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
-if(getClubID($link, $_SESSION['domain'] != $clubid)) {die("attempted security breach?");} 
-?>
+if(getClubID($link, $_SESSION['domain'] != $_SESSION['clubidChat'])) {die("attempted security breach?");} ?>
+
 
 <html>
 <div style='color: red;'>
