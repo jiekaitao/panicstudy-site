@@ -2,12 +2,11 @@
 session_start();
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
-$text = htmlspecialchars($_POST['text']);
+$text = $_POST['text'];
 $clubid = $_SESSION['clubidChat'];
 
 $commandSuccess = false;
 
-$text = htmlspecialchars($text);
 if (empty($text)) {
 
     die("The user didn't send a message with content.");
