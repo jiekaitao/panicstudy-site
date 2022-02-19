@@ -16,23 +16,24 @@ if($_SESSION['status'] == "banned") {
 }
 
 $text = $_POST['text'];
+
+
+$fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_1.php', 'a');
+fwrite($fp, "testtest");
+fclose($fp);
+
+
+
 $clubid = $_SESSION['clubidChat'];
 
-//$clubid = $_POST['clubid'];
 //$chatcolor is set in imports/login.php
 
 $commandSuccess = false;
 
 $text = htmlspecialchars($text);
 if (empty($text)) {
-    echo "Text was not posted correctly";
-    //die("Text was not posted correctly");
 
-    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_1.php', 'a');
-fwrite($fp, "Text was not posted correctly");
-fclose($fp);
-
-
+    die("The user didn't send a message with content.");
     exit();
 }
 
