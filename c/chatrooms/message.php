@@ -19,7 +19,7 @@ $text = $_POST['text'];
 
 
 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_1.php', 'a');
-fwrite($fp, $text);
+fwrite($fp, "test" . $text);
 fclose($fp);
 
 
