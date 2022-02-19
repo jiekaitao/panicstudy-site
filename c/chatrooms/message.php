@@ -4,6 +4,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
+
 // Check if the user is logged in, if not then redirect to login page.
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
@@ -16,6 +17,7 @@ if($_SESSION['status'] == "banned") {
 
 $text = $_POST['text'];
 $clubid = $_SESSION['clubidChat'];
+
 //$clubid = $_POST['clubid'];
 //$chatcolor is set in imports/login.php
 
@@ -24,7 +26,13 @@ $commandSuccess = false;
 $text = htmlspecialchars($text);
 if (empty($text)) {
     echo "Text was not posted correctly";
-    die("Text was not posted correctly");
+    //die("Text was not posted correctly");
+
+    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_1.php', 'a');
+fwrite($fp, "Text was not posted correctly");
+fclose($fp);
+
+
     exit();
 }
 
