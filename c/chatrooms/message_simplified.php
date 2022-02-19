@@ -15,7 +15,8 @@ if (empty($text)) {
 }
 
 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.php', 'a');
-fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | USING A NICKNAME'>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['chatName'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
+fwrite($fp, "testet :D");
+//fwrite($fp, "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " | USING A NICKNAME'>(" . date("g:i A") . ")<b style='color: " . $_SESSION['chatcolor'] . ";'> " . $_SESSION['chatName'] . "</b></span>: " . stripslashes(htmlspecialchars($text)) . "<br> </div>");
 fclose($fp);
 
 
