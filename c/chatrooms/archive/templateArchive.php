@@ -1,5 +1,5 @@
 <?php session_start();
-if($_SESSION['email'] != "jietao@rivieraschools.com") {header('Location: https://'.$_SERVER["HTTP_HOST"].'');} 
+if(getClubID($link, $_SESSION['domain'] != $clubid)) {die("attempted security breach?");} 
 ?>
 
 <html>
