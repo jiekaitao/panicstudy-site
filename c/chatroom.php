@@ -152,8 +152,8 @@ input { font:12px arial; }
 
 
 
-.btn:link,
-.btn:visited {
+.btn4:link,
+.btn4:visited {
   text-transform: uppercase;
   text-decoration: none;
   padding: 15px 40px;
@@ -163,22 +163,22 @@ input { font:12px arial; }
   position: absolute;
 }
 
-.btn:hover {
+.btn4:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
-.btn:active {
+.btn4:active {
   transform: translateY(-1px);
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
 }
 
-.btn-white {
+.btn-white4 {
   background-color: lightseagreen;
   color: white;
 }
 
-.btn::after {
+.btn4::after {
   content: "";
   display: inline-block;
   height: 100%;
@@ -191,16 +191,16 @@ input { font:12px arial; }
   transition: all 0.4s;
 }
 
-.btn-white::after {
+.btn-white4::after {
   background-color: #fff;
 }
 
-.btn:hover::after {
+.btn4:hover::after {
   transform: scaleX(1.4) scaleY(1.6);
   opacity: 0;
 }
 
-.btn-animated {
+.btn-animated4 {
   -webkit-animation: moveInBottom 1s ease-out;
           animation: moveInBottom 1s ease-out;
   -webkit-animation-fill-mode: backwards;
@@ -301,7 +301,7 @@ input { font:12px arial; }
 
 <form name="message" action="">
 		<input name="usermsg" type="text" id="usermsg" size="63" />
-		<input name="submitmsg" type="submit"  id="submitmsg" class="btn btn-white btn-animated" value="Send" />
+		<input name="submitmsg" type="submit"  id="submitmsg" class="btn4 btn-white4 btn-animated4" value="Send" />
 	</form>
 
 </center>
