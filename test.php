@@ -1,4 +1,8 @@
-<html>
+<?php
 
-<img src='https://macbook-pro.the-beach.net/php/clubImage?domain=rivieraschools.com'></img>
-</html>
+
+$fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_1', 'a');
+fwrite($fp, "testtest");
+fclose($fp);
+
+?>
