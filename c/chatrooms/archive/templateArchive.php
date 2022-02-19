@@ -1,4 +1,5 @@
-<?php if($_SESSION['email'] == "jietao@rivieraschools.com") { ?>
+<?php session_start();
+if($_SESSION['email'] == "jietao@rivieraschools.com") { ?>
 
 <html>
 <div style='color: red;'>
