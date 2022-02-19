@@ -354,54 +354,38 @@ $(document).ready(function(){
 			url: 'https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/ROOM_<?php echo htmlspecialchars($clubid); ?>.php',
 			cache: false,
 			success: function(php){		
-
-    
-    
-    
-    
-    
-    /*    // Instantiate an xhr object
-        var xhr = new XMLHttpRequest();
-        
-        // What to do when response is ready  
-        xhr.onreadystatechange = () => {
-            if(xhr.readyState === 4) {
-                if(xhr.status === 200) {
-                    document.getElementById("chatbox").innerHTML = 
-                    xhr.responseText;
-                } else {
-                    console.log('Error Code: ' + xhr.status);
-                    console.log('Error Message: ' + xhr.statusText);
-                }
-            }
-        }
-        xhr.open('GET', "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/ROOM_<?php echo $clubid; ?>");
-        
-        // Send the request
-        xhr.send(); */
-
-
 				$("#chatbox").php(php); //Insert chat log into the #chatbox div				
           var newscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
           if(newscrollHeight > oldscrollHeight){
             //$("#chatbox").animate({ scrollTop: newscrollHeight }, "normal"); //Autoscroll to bottom of div
-            scrollDown();
+            reloadText();
           }				
-
-
-
-
-
-
 		  	},
 		});
 	}
 	setInterval (loadLog, 300);	//Reload file every 300 ms
 
 
-  function scrollDown() {
-    var elem = document.getElementById('chatbox');
-    elem.scrollTop = elem.scrollHeight;
+  function reloadText() {
+      // Instantiate an xhr object
+      var xhr = new XMLHttpRequest();
+      
+      // What to do when response is ready  
+      xhr.onreadystatechange = () => {
+          if(xhr.readyState === 4) {
+              if(xhr.status === 200) {
+                  document.getElementById("chatbox").innerHTML = 
+                  xhr.responseText;
+              } else {
+                  console.log('Error Code: ' + xhr.status);
+                  console.log('Error Message: ' + xhr.statusText);
+              }
+          }
+      }
+      xhr.open('GET', "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/ROOM_<?php echo $clubid; ?>");
+      
+      // Send the request
+      xhr.send(); 
   }
 
 
