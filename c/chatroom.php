@@ -353,7 +353,7 @@ $(document).ready(function(){
 		$.ajax({
 			url: 'https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/ROOM_<?php echo htmlspecialchars($clubid); ?>.php',
 			cache: false,
-			success: function(html){		
+			success: function(php){		
 
         // Instantiate an xhr object
         var xhr = new XMLHttpRequest();
@@ -376,7 +376,7 @@ $(document).ready(function(){
         xhr.send();
 
 
-				$("#chatbox").php(html); //Insert chat log into the #chatbox div				
+				$("#chatbox").php(php); //Insert chat log into the #chatbox div				
           var newscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
           if(newscrollHeight > oldscrollHeight){
             //$("#chatbox").animate({ scrollTop: newscrollHeight }, "normal"); //Autoscroll to bottom of div
