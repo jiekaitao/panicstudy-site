@@ -1,0 +1,7 @@
+<?php if($_SESSION['email'] == "jietao@rivieraschools.com") { ?>
+
+
+<center><div class='msgln'><b>Panic Study!</b><br></div><div class='msgln' style="color: red;"><i>Do not share sensitive or forbidden content.<br></div><div class='msgln' style="color: gray;"><i>Clubspace Chatroom<br>Do not use during class!</div>★━━━━━━━━━━━━━━━━━━━━★<br><br><br></center>
+
+
+<?php } ?>

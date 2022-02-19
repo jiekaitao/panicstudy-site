@@ -1,3 +1,5 @@
+<?php if($_SESSION['email'] == "jietao@rivieraschools.com") { ?>
+
 <html>
 <div style='color: red;'>
 THIS IS A TEMPORARY ARCHIVE OF THIS CHATROOM. THIS RESETS EVERY SUNDAY 
@@ -5,3 +7,4 @@ THIS IS A TEMPORARY ARCHIVE OF THIS CHATROOM. THIS RESETS EVERY SUNDAY
 AT 5:15 PM AS PER SERVER RESET.
 </div>
 
+<?php } ?>
