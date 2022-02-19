@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-$output = $_POST['text'];
+$output = htmlspecialchars($_POST['text']);
 
 
 
