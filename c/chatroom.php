@@ -352,7 +352,7 @@ $(document).ready(function(){
 			url: 'https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/ROOM_<?php echo htmlspecialchars($clubid); ?>.php',
 			cache: false,
 			success: function(html){		
-				$("#chatbox").html(html); //Insert chat log into the #chatbox div				
+				$("#chatbox").php(html); //Insert chat log into the #chatbox div				
           var newscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
           if(newscrollHeight > oldscrollHeight){
             //$("#chatbox").animate({ scrollTop: newscrollHeight }, "normal"); //Autoscroll to bottom of div
