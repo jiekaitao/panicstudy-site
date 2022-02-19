@@ -1,8 +1,11 @@
 <?php
+session_start();
 
+$output = "werywertyhwerh";
 
-$fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_1.php', 'a');
-fwrite($fp, "testtest");
+//this is a comment
+$fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php', 'a');
+fwrite($fp, $output);
 fclose($fp);
 
 ?>
