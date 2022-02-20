@@ -367,6 +367,7 @@ $(document).ready(function(){
 
   function reloadText() {
       // Instantiate an xhr object
+      var oldscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
       var xhr = new XMLHttpRequest();
       
       // What to do when response is ready  
@@ -375,6 +376,17 @@ $(document).ready(function(){
               if(xhr.status === 200) {
                   document.getElementById("chatbox").innerHTML = 
                   xhr.responseText;
+
+
+
+                  var newscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
+                  if(newscrollHeight > oldscrollHeight){
+                    //$("#chatbox").animate({ scrollTop: newscrollHeight }, "normal"); //Autoscroll to bottom of div
+                  }				
+
+
+
+
               } else {
                   console.log('Error Code: ' + xhr.status);
                   console.log('Error Message: ' + xhr.statusText);
