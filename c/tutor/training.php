@@ -145,7 +145,9 @@ if(getTutorStatus($link, $uid) != "training") {
         <ul><b style='color: darkslategrey;'>ASF</b> is composed of three scientifically proven components to effective learning:
             <br>
             <br>
-            <li><b style='color: darkslategrey;'>A</b><b>ctive Participation</b> - <i>Constantly have your tutees participate actively!</i>
+            <li><b style='color: darkslategrey;'>A</b><b>ctive Participation</b> - <i>Constantly have your tutees participate actively! We suggest
+              displaying the test question on the screen through screen sharing and giving them some time to work through the problem.
+            </i>
             <li><b style='color: darkslategrey;'>S</b><b>paced Repitition</b> - <i>Combat the Ebbinghaus forgetting curve keeping track
                 by tracking past missed questions having your tutees redo the questions.</i>
             <li><b style='color: darkslategrey;'>F</b><b>eynman Technique</b> - <i>Have your tutees explain why they think their
@@ -168,7 +170,7 @@ if(getTutorStatus($link, $uid) != "training") {
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.2 - Brief Overview of the Tutoring Sessions</h2>
+            <h2 class="section-title mb-3">1.2 - Overview of the Tutoring Sessions</h2>
             <hr>
             <p class="lead">            
         As set by your study club's school admin, every tutoring session will last <b style='color: darkslategray;'><?php echo htmlspecialchars($session_length); ?></b> minutes.</p>
@@ -184,16 +186,18 @@ if(getTutorStatus($link, $uid) != "training") {
         <b style='color: red;'>Four to six</b> tutees will be assigned the two of you. These are email-verified students from your school.</p>
         <br>
         <ol><i><u>What will happen when you get matched with your session group?</u></i>
-            <li>You will <b>coordinate a good time</b> to meet up on <i>Zoom</i> (I know... It probably hurt seeing that word again.) with your group through our on-site group chat. 
+            <li>You and your group <b>coordinate a good time</b> to meet up on <i>Zoom</i> (I know... It probably hurt seeing that word again.) with your group through our on-site group chat. </li>
+            <li>Either you or the other <b>peer tutor</b> will create a Zoom meeting room and paste it into the "Zoom Info" box.</li>
             <li>You will review the <b>personalised study plans</b> of the 4-6 peer tutees matched to your group through our on-site
                 inspector. </li>
-            <li>You will prepare the previously missed test questions that are due for <b style='color: darkslategrey;'>spaced repitition</b>.</li>
+            <li>You will prepare the previously missed test questions that are due for <b style='color: darkslategrey;'>spaced repitition</b>. Make sure you review
+                them so you can explain them well!</li>
             <li>You will also need to review the <b>pre-determined questions</b> that the tutees requested to look at. 
                 This can be found in the personalized study plans.</li>
         </ol>
         <br>
         <ol><i><u>What will happen during the session?</u></i>
-            <li>You will <b>coordinate a good time</b> to meet up on <i>Zoom</i> (I know... It probably hurt seeing that word again.) with your group through our on-site group chat. 
+            <li>You and your tutor counterpart will first introduce yourselves and take role of the tutees attending.</li> 
             <li>You will review the <b>personalised study plans</b> of the 4-6 peer tutees matched to your group through our on-site
                 inspector. </li>
             <li>You will prepare the previously missed test questions that are due for <b style='color: darkslategrey;'>spaced repitition</b>.</li>
