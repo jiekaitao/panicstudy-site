@@ -130,7 +130,7 @@ input { font:12px arial; }
 	margin-bottom:25px;
 	padding:15px;
 	background:#fff;
-	height:970px;
+	height:670px;
 	width:1000px;
 	border:1px solid #ACD8F0;
 	overflow:auto; 
