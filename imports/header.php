@@ -421,9 +421,9 @@ if($headerMode == 2) {
                   <li><hr></li>
                     <li><b><i style='margin-left: 5px;'>The SEP is live!</i></b></li>
                     <li><hr></li>
-                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">About the SEP</a></li>
-                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/start">Get Free Tutoring</a></li>
+                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep"><b>About the SEP</b></a></li>
                     <li><hr></li>
+                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/start">Get Free Tutoring</a></li>
                     <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start">Become a Tutor</a></li>
                     <li><br></li>
                   </ul>
