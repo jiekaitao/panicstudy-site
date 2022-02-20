@@ -35,17 +35,14 @@ if (strlen($text) > 650) {
 
 if($text == "/clear") {
 
-    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.php', "a") or die("Unable to open file!");
+    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.php', "a");
     $txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.php');
     fwrite($handle, $txt); 
     fclose($handle); 
 
-
-    //do code
-    $filealloc = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.php', "w") or die("Unable to open file!");
     $txt = file_get_contents($_SERVER['DOCUMENT_ROOT']."/c/chatrooms/templateRoom.php");
-    fwrite($filealloc, $txt);
-    fclose($filealloc);
+    file_put_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php', $txt);
+
 
 
     $output = $_SESSION['username'] . " cleared the chat by typing /clear <hr>";
