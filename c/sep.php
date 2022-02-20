@@ -363,6 +363,37 @@
 
 
 
+
+
+<div style='position: absolute;'>
+<div class="container" style='position: relative; left: 325px; bottom: 325px; width: 1200px;'>
+  <div class="card" style='width: 850px;'>
+    <div class="imgBx">
+      <img src='https://jiekaitao.github.io/assets/ps-img/sep_subject.png' style='scale: 0.6'>
+    </div>
+    <div class="contentBx" style='background-color: #1e1e63;'>
+    <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
+      <h2>Become a Peer Student Educator</h2>
+      <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
+      <div class="size">
+        <h3>Section</h3>
+        <span style='width: 189px;'>Math</span>
+        <hr>
+        <span style='width: 415px;'>Grammar</span>
+        <hr>
+        <span style='width: 204px;'>Science</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<div>
+
+
+
+
+
+
 <br>
 <br>
 <br>

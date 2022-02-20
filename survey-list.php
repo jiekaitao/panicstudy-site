@@ -135,7 +135,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 
-<section class="py-5 bg-image overlay-primary fixed overlay" id="next-section" style="background-image: url('images/hero_1.jpg');">
+<!--section class="py-5 bg-image overlay-primary fixed overlay" id="next-section" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
         <div class="row mb-5 justify-content-center">
           <div class="col-md-7 text-center">
@@ -152,19 +152,19 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <span class="caption">Currently Active Teacher Surveyers</span>
           </div>
 
-          <!--div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
+          <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
             <div class="d-flex align-items-center justify-content-center mb-2">
               <strong class="number" data-number="54">0</strong>
             </div>
             <span class="caption">Jobs Posted</span>
-          </div-->
+          </div>
 
-          <!--div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
+          <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
             <div class="d-flex align-items-center justify-content-center mb-2">
               <strong class="number" data-number="120">0</strong>
             </div>
             <span class="caption">Jobs Filled</span>
-          </div-->
+            </div>
 
           <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
             <div class="d-flex align-items-center justify-content-center mb-2">
@@ -172,7 +172,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             </div>
             <span class="caption">Currently Active Student Surveyers</span>
           </div>
+
+
         </div>
       </div>
-    </section>
+    </section-->
 <?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>
