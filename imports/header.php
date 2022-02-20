@@ -28,6 +28,7 @@ function getHeaderMode() {
   $_SESSION['page']=='Student Educator Program' ||
   $_SESSION['page']=='Manage Admins' ||
   $_SESSION['page']=='Manage Club' ||
+  $_SESSION['page']=='SEP - Getting Started as a Tutor' ||
   $_SESSION['page']=='Check Hours Admin') { 
 
   //CLUBS HEADER MODE
@@ -146,6 +147,31 @@ function checkAdminMisc() {
   
   
 }
+
+
+
+function checkSEPmisc() {
+
+  /*
+
+  Dynamic Misc hyperlink, if on any of the following pages, this link will become bold
+
+  */
+
+  if (
+  
+  $_SESSION['page']=='Student Educator Program' || 
+  $_SESSION['page']=='SEP - Getting Started as a Tutor') { ?>
+  
+  <a href="#" class="active">SEP</a><?php } else { ?>
+  <a href="#">SEP</a><?php } 
+
+  
+  
+}
+
+
+
 
 
 
@@ -387,26 +413,37 @@ if($headerMode == 2) {
               checkSetActive("c/chatroom", "Club Space", "Club Space", false);
               checkSetActive("c/inspect", "Introspect", "Introspection", false); 
             }
-             checkSetActive("c/sep", "Student Educator Program", "SEP"); ?>
+            ?>
+            <li class="has-children">     
+            <?php checkSEPmisc(); ?>
+         
+                <ul class="dropdown">
+                  <li><hr></li>
+                    <li><b><i style='margin-left: 5px;'>The SEP is live!</i></b></li>
+                    <li><hr></li>
+                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">About the SEP</a></li>
+                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/start">Get Free Tutoring</a></li>
+                    <li><hr></li>
+                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start">Become a Tutor</a></li>
+                    <li><br></li>
+                  </ul>
+              </li>
+              
 
               <li class="has-children">
-              
               <?php
               if($_SESSION['status']=="admin") {
                 checkAdminMisc(); 
                 ?>
-              
-              
-              <ul class="dropdown">
-                 <li><hr></li>
-                  <li><b><i style='margin-left: 5px;'>Only admins can see this.</i></b></li>
+                <ul class="dropdown">
                   <li><hr></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/check_hours.php">Check Hours</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_admins.php">Manage Admins</a></li>
-                  <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings.php">Manage Club</a></li>
-                  <li><br></li>
-
-                </ul>
+                    <li><b><i style='margin-left: 5px;'>Only admins can see this.</i></b></li>
+                    <li><hr></li>
+                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/check_hours.php">Check Hours</a></li>
+                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_admins.php">Manage Admins</a></li>
+                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings.php">Manage Club</a></li>
+                    <li><br></li>
+                  </ul>
               </li>
 
               <?php } ?>
