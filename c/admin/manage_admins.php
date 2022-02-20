@@ -67,9 +67,9 @@ $club_id = getClubID($link, $_SESSION['domain']);
               <span class="text-white"><strong>Manage Admins</strong></span>
               
               <div style='position: absolute'>  
-                <img style='position: relative; right: -800px; bottom: 120px; width: 80%; height: auto' src="<?php echo htmlspecialchars(getClubLogo($link, $_SESSION['domain'])); ?>" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid rounded">
+                <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php echo htmlspecialchars(getClubLogo($link, $_SESSION['domain'])); ?>" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid rounded">
               </div>
-            
+              
             </div>
           </div>
         </div>
