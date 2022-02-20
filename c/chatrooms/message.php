@@ -35,9 +35,9 @@ if ($commandtest == "/") {
     
     
     
-    if (strlen($text) > 650)
+    if (strlen($text) > 650) {
         $text = substr($text, 0, 543) . '...';
-    
+    }
     
     
     
