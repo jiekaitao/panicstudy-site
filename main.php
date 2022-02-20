@@ -633,6 +633,36 @@ window.onload = function() {
     </section>
 
 
+
+    <section class="site-section">
+      <div class="container">
+
+
+
+        <div class="row mb-5">
+          <div class="col-md-6 col-lg-4 mb-5">
+            <a href="blog-single.html"><img src="images/sq_img_1.jpg" alt="Image" class="img-fluid rounded mb-4"></a>
+            <h3><a href="blog-single.html" class="text-black">7 Factors for Choosing Between Two Jobs</a></h3>
+            <div>April 15, 2019 <span class="mx-2">|</span> <a href="#">2 Comments</a></div>
+          </div>
+          <div class="col-md-6 col-lg-4 mb-5">
+            <a href="blog-single.html"><img src="images/sq_img_2.jpg" alt="Image" class="img-fluid rounded mb-4"></a>
+            <h3><a href="blog-single.html" class="text-black">How to Write a Creative Cover Letter</a></h3>
+            <div>April 15, 2019 <span class="mx-2">|</span> <a href="#">2 Comments</a></div>
+          </div>
+          <div class="col-md-6 col-lg-4 mb-6">
+            <a href="blog-single.html"><img src="images/sq_img_2.jpg" alt="Image" class="img-fluid rounded mb-4"></a>
+            <h3><a href="blog-single.html" class="text-black">How to Write a Creative Cover Letter</a></h3>
+            <div>April 15, 2019 <span class="mx-2">|</span> <a href="#">2 Comments</a></div>
+          </div>
+
+
+
+      </div>
+    </section>
+
+
+
     <!--section class="bg-light pt-5 testimony-full">
 
         <div class="owl-carousel single-carousel">
