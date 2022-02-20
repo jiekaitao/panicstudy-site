@@ -265,6 +265,22 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
 
 
+              <tr style='background-color: white;'>
+                  <td><b>Tutoring Session Length</b></td>
+                  <td>The session lengths for Zoom tutoring <b>in minutes</b>. We recommend <b style='color: darkorange'>45</b> minutes for this value.
+              </td>
+                  
+                  <td>
+                    <center>
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length" placeholder="Session Time Length" value="<?php echo htmlspecialchars(getSEPsessionLength($link, getClubID($link, $_SESSION['domain']))); ?>">
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+
+
+
 
               <tr style='background-color: white;'>
                   <td><b>Enable ACT Tutoring Sessions</b></td>
@@ -310,7 +326,11 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
 
 
-
+              <tr style='background-color: lightgray'>
+                <td></td>
+                <td><b>SAT Tutoring Settings</b></td>
+                <td></td>
+            </tr>
 
 
 
@@ -377,6 +397,39 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
 
 <script>
+
+count = 0;
+
+function getEventType(event) {
+  if(count == 0) {
+
+
+    $.toast({
+        heading: 'Reminder',
+        text: 'Please remember to save your settings using the "save" button at the top.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+
+
+
+
+
+
+  }
+  count++;
+}
+
+
+document.addEventListener('keypress', getEventType, false); // second
+
+
+
+
 // Enable navigation prompt
 window.onbeforeunload = function() {
     return true;

@@ -90,6 +90,19 @@ if(isset($_POST['sat_math_min'])) {
 
 
 
+if(isset($_POST['session_length'])) {
+
+    if(trim($_POST['session_length']) != getSEPsessionLength($link, getClubID($link, $_SESSION['domain']))) {
+
+            //Trim only removes whitespace from both sides of string.
+            $newLength = trim($_POST['session_length']);
+
+            if(updateSEPsessionLength($link, $newLength, $_SESSION['domain'])) {
+                $_SESSION['informationUpdated'] = "true";
+            }
+
+        }
+    } 
 
 
 
