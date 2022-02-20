@@ -138,18 +138,19 @@ if(getTutorStatus($link, $uid) != "training") {
             <hr>
             <p class="lead">            
         We give peer tutors some freedom as to how they tutor but we need to keep in mind of what works and what doesn't work.
-        <br>Student-educators like you are responsible for implementing the <b style='color: darkslategrey;'>ASF</b> acronym in your session plans.</p>
+        <br>Everything student-educators do revolves around the <b style='color: darkslategrey;'>ASF</b> acronym.</p>
         <p>
         <br>
         <hr>
         <ul><b style='color: darkslategrey;'>ASF</b> is composed of three scientifically proven components to effective learning:
             <br>
             <br>
-            <li><b style='color: darkslategrey;'>A</b><b>ctive Participation</b> - <i>Constantly have your tutees participate actively! We suggest
+            <li><b style='color: darkslategrey;'>A</b><b>ctive Participation</b> - <i>Have your tutees participate actively! We suggest
               displaying the test question on the screen through screen sharing and giving them some time to work through the problem.
             </i>
-            <li><b style='color: darkslategrey;'>S</b><b>paced Repitition</b> - <i>Combat the Ebbinghaus forgetting curve keeping track
-                by tracking past missed questions having your tutees redo the questions.</i>
+            <li><b style='color: darkslategrey;'>S</b><b>paced Repitition</b> - <i>Combat extinction of memory by applying the knowledge of
+                the Ebbinghaus forgetting curve. Using each tutee's personalized study plans, keep track of your tutee's past missed questions 
+                and have your tutees redo the questions.</i>
             <li><b style='color: darkslategrey;'>F</b><b>eynman Technique</b> - <i>Have your tutees explain why they think their
                 question is right or wrong. This will help them reinforce the material and help you identify gaps in their thinking process.</i>
             </i>
