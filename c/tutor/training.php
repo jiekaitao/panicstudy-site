@@ -12,8 +12,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 
 $step = getTrainingStep($link, $_SESSION['id']);
 
-
+$cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
+$session_length = getSEPsessionLength($link, $cid);
 
 if(getTutorStatus($link, $uid) != "training") {
     die("Error 552.12x - User has not initiated training or is already done with training.");
@@ -100,18 +101,151 @@ if(getTutorStatus($link, $uid) != "training") {
                 through active communiy involvement. 
                 <br>
                 <hr>
-                <i><b>You are what drives this endeavor, not us.</b></i>
+                <i><b>You are what drives this endeavor, not us. <i class="fa-solid fa-heart"></i></b></i>
                 <hr>
                 <br>
       </ul>
-      <br>
-      <b> Scroll down to find out more about your online study club.
+      <span> Now onto the training... This 30-minute training will consist of <b>6 parts</b>. You can <u>leave and continue at any time</u> by repeating the same
+          steps you took to get here. Your progress will be saved.</span>
       </div>
     </div>
   </div>
 </section>
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="site-section pt-0">
+<br>
+  <div class="container">
+    <div class="row align-items-center">
+          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+            <h2 class="section-title mb-3">1.1 - Introduction to Techniques Used</h2>
+            <hr>
+            <p class="lead">            
+        We give peer tutors some freedom as to how they tutor but we need to keep in mind of what works and what doesn't work.
+        <br>Student-educators like you are responsible for implementing the <b style='color: darkslategrey;'>ASF</b> acronym in your session plans.</p>
+        <p>
+        <br>
+        <hr>
+        <ul><b style='color: darkslategrey;'>ASF</b> is composed of three scientifically proven components to effective learning:
+            <br>
+            <br>
+            <li><b style='color: darkslategrey;'>A</b><b>ctive Participation</b> - <i>Constantly have your tutees participate actively!</i>
+            <li><b style='color: darkslategrey;'>S</b><b>paced Repitition</b> - <i>Combat the Ebbinghaus forgetting curve keeping track
+                by tracking past missed questions having your tutees redo the questions.</i>
+            <li><b style='color: darkslategrey;'>F</b><b>eynman Technique</b> - <i>Have your tutees explain why they think their
+                question is right or wrong. This will help them reinforce the material and help you identify gaps in their thinking process.</i>
+            </i>
+            </i>
+            <br>
+            <br>
+            <p style="font-size: 75%;">(You <b>won't</b> have to memorize the specifics of these for the multiple-choice quiz in the end!)</p>
+        </ul>
+        <hr>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="site-section pt-0">
+<br>
+  <div class="container">
+    <div class="row align-items-center">
+          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+            <h2 class="section-title mb-3">1.2 - Brief Overview of the Tutoring Sessions</h2>
+            <hr>
+            <p class="lead">            
+        As set by your study club's school admin, every tutoring session will last <b style='color: darkslategray;'><?php echo htmlspecialchars($session_length); ?></b> minutes.</p>
+        <p>
+        <br>
+        <span>After you <b>enlist</b> yourself on the available tutor index, you have to play the waiting game.</span>
+        <br>
+        <span><b>Our matching algorithm</b> will find the best partner tutor to tutor tutees. (More about this in <b>1.3</b>)</span>
+        <br>
+        <br>
+        <b style='color: red;'>You and another</b> peer tutor will be in the session. The two of you will be responsible for the respective SAT sub-section you each enlisted for. 
+        <br>
+        <b style='color: red;'>Four to six</b> tutees will be assigned the two of you. These are email-verified students from your school.</p>
+        <br>
+        <ol><i><u>What will happen when you get matched with your session group?</u></i>
+            <li>You will <b>coordinate a good time</b> to meet up on <i>Zoom</i> (I know... It probably hurt seeing that word again.) with your group through our on-site group chat. 
+            <li>You will review the <b>personalised study plans</b> of the 4-6 peer tutees matched to your group through our on-site
+                inspector. </li>
+            <li>You will prepare the previously missed test questions that are due for <b style='color: darkslategrey;'>spaced repitition</b>.</li>
+            <li>You will also need to review the <b>pre-determined questions</b> that the tutees requested to look at. 
+                This can be found in the personalized study plans.</li>
+        </ol>
+        <br>
+        <ol><i><u>What will happen during the session?</u></i>
+            <li>You will <b>coordinate a good time</b> to meet up on <i>Zoom</i> (I know... It probably hurt seeing that word again.) with your group through our on-site group chat. 
+            <li>You will review the <b>personalised study plans</b> of the 4-6 peer tutees matched to your group through our on-site
+                inspector. </li>
+            <li>You will prepare the previously missed test questions that are due for <b style='color: darkslategrey;'>spaced repitition</b>.</li>
+            <li>You will also need to review the <b>pre-determined questions</b> that the tutees requested to look at. 
+                This can be found in the personalized study plans.</li>
+        </ol>
+
+        <hr>
+        <ul>
+            <li><i><b>REMINDER:</b> Your study club's administrator has set the following minimums for tutors. Please make sure you meet these minimums and can effectively tutor your peers.</i>
+                <ul>   
+                    <li>SAT Math: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?></b></li>
+                    <li>SAT Reading / Grammar: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?></b></li>
+                </ul>
+            </li>
+        </ul>
+        <hr>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="site-section pt-0">
+<br>
+  <div class="container">
+    <div class="row align-items-center">
+          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+            <h2 class="section-title mb-3">1.3 - Who Exactly am I Tutoring?</h2>
+            <hr>
+            <p class="lead">The first step to getting your list of tutees is to enlist and wait.<br>
+            
+        <p>After you complete this training, you will be able to find a button to <b style='color: darkgreen'>Enlist</b>.</p>
+        <br>
+        <ul>
+            <li>You will be able to select the <b>topic</b> <u>( SAT / ACT / Subjects )</u> and the subtopics (Eg. Math, Grammar, or Physics)
+            <li><i><b>REMINDER:</b> Your study club's administrator has set the following minimums for tutors. Please make sure you meet these minimums and can effectively tutor your peers.</i>
+                <ul>   
+                    <li>SAT Math: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?></b></li>
+                    <li>SAT Reading / Grammar: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?></b></li>
+                </ul>
+            </li>
+      </ul>
+      <span>After you <b>enlist</b> yourself on the available tutor index, you have to play the waiting game.</span>
+      <br>
+      <span><b>Our matching algorithm</b> will find the best partner tutor to tutor tutees  </span>
+      </div>
+    </div>
+  </div>
+</section>
 
 
 

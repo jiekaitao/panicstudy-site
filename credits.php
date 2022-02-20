@@ -110,8 +110,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </tr>
       <tr>
           <td>Evan Gerson</td>
-          <td>22 Lifetime Commits w/ 1.76 Hours Coding</td>
-          <td>1 : 30</td>
+          <td>22 Lifetime Commits w/ 3 Hours Coding</td>
+          <td>1 : 22</td>
           <!--td><img src="https://jiekaitao.github.io/assets/ps-img/evan_work.png"></img></td-->
         </tr>
       <tr>

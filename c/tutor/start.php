@@ -46,8 +46,8 @@
         <h1 class="text-white font-weight-bold">Becoming an SEP Peer Tutor </h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
-        <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">Student Educator Program</a></span><span class="mx-2 slash">/</span>
-        <span class="text-white"><strong>Getting Started</strong></span>
+        <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">Student Educator Program (SEP)</a></span><span class="mx-2 slash">/</span>
+        <span class="text-white"><strong>Getting Started as a Peer Tutor</strong></span>
         </div>
       </div>
     </div>
