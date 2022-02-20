@@ -10,6 +10,8 @@ RewriteCond %{HTTPS} !=on
 # Redirect to https version
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+Header append X-FRAME-OPTIONS "SAMEORIGIN"
+
 # Put the rest of your rewrite rules here
 
 DirectoryIndex main.php
