@@ -10,7 +10,8 @@ if($_SERVER["REQUEST_METHOD"] != "POST"){
 }
 
 
-
+$domain = $_SESSION['domain'];
+$club_id = getClubID($link, $domain);
 
 if($_POST['enable_clubspace'] == "y") {
     $newBool = 1;
@@ -21,7 +22,7 @@ if($_POST['enable_clubspace'] == "y") {
 $oldBool = getClubSpaceBool($link, $_SESSION['domain']);
 if($newBool != getClubSpaceBool($link, $_SESSION['domain'])) {
 
-    if(updateClubSpace($link, $newBool, getClubID($link, $_SESSION['domain']))) {
+    if(updateClubSpace($link, $newBool, $club_id)) {
         $_SESSION['informationUpdated'] = "true";
     }
 
@@ -46,7 +47,7 @@ if(isset($_POST['sticky_note'])) {
                 $_SESSION['noteTrimmed'] = "true";
             }
 
-            if(updateClubNote($link, $newNote, getClubID($link, $_SESSION['domain']))) {
+            if(updateClubNote($link, $newNote, $club_id)) {
                 $_SESSION['informationUpdated'] = "true";
             }
 
@@ -61,7 +62,7 @@ if(isset($_POST['sticky_note'])) {
 
 if(isset($_POST['sat_math_min'])) {
 
-    if(trim($_POST['sat_math_min']) != getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))) {
+    if(trim($_POST['sat_math_min']) != getClubSATmathMinimum($link, $club_id)) {
 
             //Trim only removes whitespace from both sides of string.
             $newScore = trim($_POST['sat_math_min']);
@@ -74,7 +75,7 @@ if(isset($_POST['sat_math_min'])) {
                         $newScore = (substr($newScore, 0, 3));
                     }
 
-                    if(updateSATmathMinimum($link, $newScore, getClubID($link, $_SESSION['domain']))) {
+                    if(updateSATmathMinimum($link, $newScore, $club_id)) {
                         $_SESSION['informationUpdated'] = "true";
                     }
 
@@ -90,19 +91,41 @@ if(isset($_POST['sat_math_min'])) {
 
 
 
+
+
+
 if(isset($_POST['session_length'])) {
 
-    if(trim($_POST['session_length']) != getSEPsessionLength($link, getClubID($link, $_SESSION['domain']))) {
+    if(trim($_POST['session_length']) != getSEPsessionLength($link, $club_id)) {
 
-            //Trim only removes whitespace from both sides of string.
-            $newLength = trim($_POST['session_length']);
+        //Trim only removes whitespace from both sides of string.
+        $newLength = trim($_POST['session_length']);
 
-            if(updateSEPsessionLength($link, $newLength, $_SESSION['domain'])) {
-                $_SESSION['informationUpdated'] = "true";
-            }
-
+        if(updateSEPsessionLength($link, $newLength, $club_id)) {
+            $_SESSION['informationUpdated'] = "true";
         }
-    } 
+
+    }
+} 
+
+
+
+
+
+
+if(isset($_POST['time_multiplier'])) {
+
+    if(trim($_POST['time_multiplier']) != getSEPmultiplier($link, $club_id)) {
+
+        //Trim only removes whitespace from both sides of string.
+        $newMultiplier = trim($_POST['time_multiplier']);
+
+        if(updateSEPtimeMultiplier($link, $newMultiplier, $domain)) {
+            $_SESSION['informationUpdated'] = "true";
+        }
+
+    }
+} 
 
 
 
@@ -111,7 +134,7 @@ if(isset($_POST['session_length'])) {
 
 if(isset($_POST['sat_randg_min'])) {
 
-    if(trim($_POST['sat_randg_min']) != getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))) {
+    if(trim($_POST['sat_randg_min']) != getClubSATrandgMinimum($link, $club_id)) {
 
         //Trim only removes whitespace from both sides of string.
         $newScore = trim($_POST['sat_randg_min']);
@@ -123,7 +146,7 @@ if(isset($_POST['sat_randg_min'])) {
                         $newScore = (substr($newScore, 0, 3));
                     }
 
-                    if(updateSATrandgMinimum($link, $newScore, getClubID($link, $_SESSION['domain']))) {
+                    if(updateSATrandgMinimum($link, $newScore, $club_id)) {
                         $_SESSION['informationUpdated'] = "true";
                     }
 

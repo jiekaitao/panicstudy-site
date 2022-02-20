@@ -16,6 +16,7 @@ setNull('toast_survey');
 setNull('domain');
 setNull('status_ads');
 setNull('id');
+setNull('sat_score');
 setNull('email_err');
 setNull('noteTrimmed');
 setNull('NoticeNotEnrolled');

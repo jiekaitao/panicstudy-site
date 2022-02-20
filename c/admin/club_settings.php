@@ -263,25 +263,6 @@ $club_id = getClubID($link, $_SESSION['domain']);
               </tr>
 
 
-
-
-              <tr style='background-color: white;'>
-                  <td><b>Tutoring Session Length</b></td>
-                  <td>The session lengths for Zoom tutoring <b>in minutes</b>. We recommend <b style='color: darkorange'>45</b> minutes for this value.
-              </td>
-                  
-                  <td>
-                    <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length" placeholder="Session Time Length" value="<?php echo htmlspecialchars(getSEPsessionLength($link, getClubID($link, $_SESSION['domain']))); ?>">
-                      <br>
-                    </center>
-                  </td>
-              </tr>
-
-
-
-
-
               <tr style='background-color: white;'>
                   <td><b>Enable ACT Tutoring Sessions</b></td>
                   <td>When it becomes available, we recommend that ACT tutoring 
@@ -318,6 +299,48 @@ $club_id = getClubID($link, $_SESSION['domain']);
                         <input type="checkbox" disabled>
                         <span class="slider round" style='cursor: not-allowed;'></span>
                       </label>
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+
+
+
+              <tr style='background-color: white;'>
+                  <td><b>Tutoring Session Length</b></td>
+                  <td>The session lengths for Zoom tutoring <b>in minutes</b>. We recommend <b style='color: blueviolet'>45</b> minutes for this value.
+              </td>
+                  
+                  <td>
+                    <center>
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length" placeholder="Session Time Length" value="<?php echo htmlspecialchars(getSEPsessionLength($link, getClubID($link, $_SESSION['domain']))); ?>">
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+
+
+              <?php $timeOutput = (getSEPmultiplier($link, $club_id) * getSEPsessionLength($link, $club_id));
+                    $timeDifference = ($timeOutput - getSEPsessionLength($link, $club_id));?>
+              <tr style='background-color: white;'>
+                  <td><b>Community Service Time Multiplier</b></td>
+                  <td>The community service time reported for Zoom tutoring <b>as a decimal multiplier</b>. We <b>strongly</b> recommend a <b style='color: blueviolet'>1.4</b>x multiplier for this value because 
+                  tutors are <u>required</u> to plan the meeting, review the personalized study plans of each peer tutee, and summarize the progress
+                  of their tutees in the post-session survey.
+                  <hr>
+                  With your current multiplier, peer tutors are recieving <b style='color: black'><?php echo htmlspecialchars($timeOutput); ?></b> minutes of community service for every 
+                  <?php echo htmlspecialchars(getSEPsessionLength($link, $club_id)); ?>-minute session tutored.
+                  <br>
+                  <br>
+                  This means that the current time multiplier is adding <b style='color: black'><?php echo htmlspecialchars($timeDifference); ?></b> minutes of community service, which
+                  accounts for the estimated amount of time spent planning and reviewing for the tutoring sessions.
+              </td>
+                  
+                  <td>
+                    <center>
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="time_multiplier" placeholder="Time Multiplier" value="<?php echo htmlspecialchars(getSEPmultiplier($link, $club_id)); ?>">
                       <br>
                     </center>
                   </td>

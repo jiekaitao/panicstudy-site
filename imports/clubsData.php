@@ -435,6 +435,7 @@ function getClubSATmathMinimum($link, $club_id) {
 
 }
 
+
 function getClubSATrandgMinimum($link, $club_id) {
 
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
@@ -455,6 +456,29 @@ function getClubSATrandgMinimum($link, $club_id) {
     }
 
 }
+
+
+function getSEPmultiplier($link, $club_id) {
+
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "SELECT sep_time_multiplier FROM clubs WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_clubid);
+    $param_clubid = $club_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $output);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $output;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+
+}
+
 
 
 
@@ -481,10 +505,6 @@ function updateClubStatus($link, $newStatus, $club_domain) {
 
 
 
-
-
-//UPDATE FUNCTIONS
-
 function updateSEPsessionLength($link, $newLength, $club_domain) {
 
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
@@ -504,6 +524,25 @@ function updateSEPsessionLength($link, $newLength, $club_domain) {
 
 }
 
+
+function updateSEPtimeMultiplier($link, $newMultiplier, $club_domain) {
+
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "UPDATE clubs SET sep_time_multiplier = ? WHERE domain = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "ds", $param_multiplier, $param_domain);
+    $param_multiplier = $newMultiplier;
+    $param_domain = $club_domain;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+
+}
 
 
 
