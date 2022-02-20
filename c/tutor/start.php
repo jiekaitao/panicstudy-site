@@ -9,6 +9,7 @@
 
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
     $club_id = getClubID($link, $_SESSION['domain']);
 
     if((CheckEnrollment($link, $_SESSION['id'], $club_id) == false)) {
@@ -109,6 +110,7 @@
   </div>
 
 
+  <?php if(getTutorStatus($link, $_SESSION['id']) == false) { ?>
 <section class="site-section" id="next-section">
   <div class="container groove" style='bottom: 15px; border-radius: 45px;'>
     <div class="row" style='margin-top: 45px;'>
@@ -125,12 +127,12 @@
         <br>
         <br>
         <br>
-        <b style='color: purple;'>By clicking the button below, you am agreeing to the terms to the right.</b>
+        <b style='color: purple;'>By clicking the button below, you are agreeing to the terms to the right.</b>
       <br> 
       <br>
       <br>
     <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training_begin" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>I AGREE &#8594;</a>
-      <br>
+    <br>
 
 
 
@@ -168,6 +170,90 @@
   </div>
 </section>
 
+
+
+
+
+
+
+
+
+<?php } elseif(getTutorStatus($link, $_SESSION['id']) == "training") { ?>
+
+
+
+
+<section class="site-section" id="next-section">
+<div class="container groove" style='bottom: 15px; border-radius: 45px; color: purple;'>
+  <div class="row" style='margin-top: 45px;'>
+    <div class="col-lg-6 mb-5 mb-lg-0">
+    <br>
+    <center>
+    <h3>Training Status</h3>
+    <br>
+    <br>
+    <p>You are currently on step <b style="color: red;"><?php echo htmlspecialchars(getTrainingStep($link, $_SESSION['id'])); ?></b> / <b>6</b> of the training.
+      <br>
+      <br>
+      Reminder: You will get credit for training time <b>after</b> you tutor your first session.
+      <br>
+      <br>
+      <br>
+      <b style='color: darkblue;'>Click the button below to continue your training.</b>
+    <br> 
+    <br>
+    <br>
+  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: darkred;'>Continue Training &#8594;</a>
+  <br>
+  <br>
+  <i style='position: relative; top: 50px;'>Training Progress</i>
+
+  <?php
+      $ratio = (getTrainingStep($link, $_SESSION['id']) / 0.06);
+    ?>
+
+
+  <div class="progress-bar green stripes">
+      <span style="width: <?php echo htmlspecialchars($ratio); ?>%"></span>
+  </div>
+
+
+
+    </center>
+    </div>
+    <div class="col-lg-5 ml-auto">
+    <hr width="1" size="500">
+      <div class="p-4 mb-3 bg-white">
+        <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Training Steps <i class="fa-solid fa-bullseye"></i></h3>
+        <hr>
+        <br>
+        <p class="mb-0 font-weight-bold">Step 1</p>
+        <p class="mb-4">Agreement & The process of enlisting and waiting.</p>
+
+        <p class="mb-0 font-weight-bold">Step 2</p>
+        <p class="mb-4">The promise of secrecy and sensitivity/speech training. </p>
+
+        <p class="mb-0 font-weight-bold">Step 3</p>
+        <p class="mb-4">Training chatroom and organizing meetings.</p>
+
+        <p class="mb-0 font-weight-bold">Step 4</p>
+        <p class="mb-4">Effective vs ineffective methods of tutoring.</p>
+
+        <p class="mb-0 font-weight-bold">Step 5</p>
+        <p class="mb-4">Organizing personalized study plans for tutees.</p>
+
+        <p class="mb-0 font-weight-bold">Step 6</p>
+        <p class="mb-4">Post-session analysis.</p>
+
+        <br>
+        <br>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<?php } ?>
 
 <br>
 <br>
