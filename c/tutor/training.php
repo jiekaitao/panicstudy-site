@@ -701,6 +701,9 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <li><b style='color: darkslategrey;'>Waiting Room</b> - <span style='color: black;'>Enabled</span></li>
             <li><b style='color: darkslategrey;'>Video Options</b> - <span style='color: black;'>We <b>recommend</b> that you disable it at first
             and then enable it once everyone is in the meeting. We'll leave this up to you!</span></li>
+            <li><b style='color: darkslategrey;'>Record Meeting</b> - <span style='color: black;'>We advise you to <u>not</u> record your meetings but 
+            should you come across a tutee that has misbehaved before (as will be noted in his/her PSP), then, for reporting purposes, you may
+            record the meeting. Just make sure that you <u>verbally disclose</u> what you are doing. </li>
         </ul>
         <hr>
 
@@ -783,14 +786,11 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <h2 class="section-title mb-3">Secrecy is the Best Policy</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
-        <p>In this part, we will dive deeper into the <b>effective and ineffective</b> methods of tutoring</p>
+        <p>In our fourth part of the training, we need to discuss the importance of <b>sensitivity and secrecy</b>.</p>
         <br>
-      <span> Now onto the training... This 30-minute training will consist of <b>6 parts</b>. You can <u>leave and continue at any time</u> by repeating the same
-          steps you took to get here. Your progress will be saved.
-        <br>
+      <span> By becoming a peer tutor, you are sworn to secrecy. Your tutees entrust you with their academic needs and deficits. 
+        Remember, you are a <u>leader of your</u> school and community.
       <br>
-      Of the six parts to this training, this the longest. You don't have to heavily digest anything on this page as we will
-        expand on everything later on. We advise you to <b style='color: purple;'>just brief</b> yourself on it! </span>
       </div>
     </div>
   </div>
@@ -801,32 +801,20 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
 <br>
   <div class="container">
     <div class="row align-items-center">
-          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.1 - Introduction to Techniques Used</h2>
-            <hr>
-            <p class="lead">            
-        We give peer tutors some freedom as to how they tutor but we need to keep in mind of what works and what doesn't work.
-        <br>
-        Everything student-educators do revolves around the <b style='color: darkslategrey;'>ASF</b> acronym.
+        <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+          <h2 class="section-title mb-3">4.1 - Sensitivity</h2>
+          <hr>
+          <p class="lead">            
+          We don't expect there to be any issues, but here is our "just in case" statement:
         </p>
         <p>
         <hr>
-        <ul><b style='color: darkslategrey;'>ASF</b> is composed of three scientifically proven components to effective learning:
+        <ul><b style='color: darkslategrey;'>Sensitivity</b> is of <u>utmost</u> importance. <b>Please make sure you...</b>
             <br>
             <br>
-            <li><b style='color: darkslategrey;'>A</b><b>ctive Participation</b> - <i>Have your tutees participate actively! We suggest
-              displaying the test question on the screen through screen sharing and giving them some time to work through the problem.
-            </i>
-            <li><b style='color: darkslategrey;'>S</b><b>paced Repetition</b> - <i>Combat extinction of memory by applying the knowledge of
-                the Ebbinghaus forgetting curve. Using each tutee's personalized study plans, keep track of your tutee's past missed questions 
-                and have your tutees redo the questions.</i>
-            <li><b style='color: darkslategrey;'>F</b><b>eynman Technique</b> - <i>Have your tutees explain why they think their
-                question is right or wrong. This will help them reinforce the material and help you identify gaps in their thinking process.</i>
-            </i>
-            </i>
-            <br>
-            <br>
-            <p style="font-size: 75%;">(You <b>won't</b> have to memorize the specifics of these for the multiple-choice quiz in the end!)</p>
+            <li>don't <b>laugh</b> at your tutees for getting something wrong. (Not everyone has had the same learning opportunities)</li>
+            <li>don't <b>talk negatively</b> about your tutees, especially behind their back.</li>
+            <li>don't swear or make jokes about <b>sensitive or taboo topics</b>. (like suicide, depression, cancer, aneurisms, etc.)</li>
         </ul>
         <hr>
 
@@ -841,38 +829,21 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.3 - Who Exactly am I Tutoring?</h2>
+            <h2 class="section-title mb-3">4.2 - Like, um, effective speech?</h2>
             <hr>
-            <p class="lead">You are tutoring email-verified students from your school. If you school has opted-in to 
-              any <b>study pacts</b> (connections with other schools, orphanages, or other organizations), 
-              then you may be tutoring from a wider pool of tutees. <br>
+            <p class="lead">We all do it - use <b><u>filler words</u></b>. It is a side effect of thinking
+            and it serves to convey that we are not done talking but...<br>
 
-            <li><b>Important things</b> to note about the matching algorithm:
+            <li><b style='color: darkblue;'>Filler words</b> <u>should be avoided whenever possible.</u>
                 <ul>   
-                  <li>The algorithm will try to group tutees of <b>similar SAT/ACT scores</b>.</li>
-                  <li>The algorithm will present you an average <b>score difference </b> of your tutee group. </li>
-                  <li>The algorithm will try to group tutees with <b>similar study plans</b>. (That is, similar strengths and weaknesses of 
-                  various standardized test topics.)</li>
+                  <li>Filler words include <b>"like," "um," "but," "you know."</b></li>
+                  <li>It's ok to accidentally slip out a few fillers but try to keep them at a minimum.</li>
+                  <li>The use of filler words is associated with <b>incompetence</b> and it can quickly become <b>difficult
+                      to follow</b>, especially for non-native English speakers.</li>
+                      <li>Speak <b>LOUDLY</b> and with <b>CONFIDENCE</b>! (but don't scream...)</li>
                 </ul>
             </li>
       </ul>
-      <span>After you <b>enlist</b> yourself on the available tutor index, you have to play the waiting game.</span>
-      <br>
-      <span><b>Our matching algorithm</b> will find the best partner tutor to tutor tutees  </span>
-
-
-      <hr>
-        <ul>
-            <li><i><b>REMINDER:</b> Your study club's administrator has set the following minimums for tutors. Please make sure you meet these minimums and can effectively tutor your peers.</i>
-                <ul>   
-                    <li>SAT Math: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?></b></li>
-                    <li>SAT Reading / Grammar: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?></b></li>
-                </ul>
-            </li>
-        </ul>
-        <hr>
-
-
 
       </div>
     </div>
@@ -922,17 +893,14 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">We are a third there! Take a deep breath...</h2>
+            <h2 class="section-title mb-3">Personalised Study Plans? Sounds fancy.</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
-        <p>In this part, we will dive deeper into the <b>effective and ineffective</b> methods of tutoring</p>
+        <p>In this part, we will fully go into the <b>personalized study plans</b> you'll have to modify.</p>
         <br>
-      <span> Now onto the training... This 30-minute training will consist of <b>6 parts</b>. You can <u>leave and continue at any time</u> by repeating the same
-          steps you took to get here. Your progress will be saved.
+      <span>Keep in mind the <b style='color: darkblue;'>ASF</b> acronym, as this lays the foundation for all PSPs.
         <br>
       <br>
-      Of the six parts to this training, this the longest. You don't have to heavily digest anything on this page as we will
-        expand on everything later on. We advise you to <b style='color: purple;'>just brief</b> yourself on it! </span>
       </div>
     </div>
   </div>
@@ -944,33 +912,43 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.1 - Introduction to Techniques Used</h2>
+            <h2 class="section-title mb-3">5.1 - Let's Review Some Vocabulary</h2>
             <hr>
             <p class="lead">            
-        We give peer tutors some freedom as to how they tutor but we need to keep in mind of what works and what doesn't work.
-        <br>
-        Everything student-educators do revolves around the <b style='color: darkslategrey;'>ASF</b> acronym.
+        All of these terms were mentioned before but here is a nice list of the words.
         </p>
         <p>
         <hr>
-        <ul><b style='color: darkslategrey;'>ASF</b> is composed of three scientifically proven components to effective learning:
+        <ul>
             <br>
             <br>
-            <li><b style='color: darkslategrey;'>A</b><b>ctive Participation</b> - <i>Have your tutees participate actively! We suggest
-              displaying the test question on the screen through screen sharing and giving them some time to work through the problem.
-            </i>
-            <li><b style='color: darkslategrey;'>S</b><b>paced Repetition</b> - <i>Combat extinction of memory by applying the knowledge of
-                the Ebbinghaus forgetting curve. Using each tutee's personalized study plans, keep track of your tutee's past missed questions 
-                and have your tutees redo the questions.</i>
-            <li><b style='color: darkslategrey;'>F</b><b>eynman Technique</b> - <i>Have your tutees explain why they think their
-                question is right or wrong. This will help them reinforce the material and help you identify gaps in their thinking process.</i>
-            </i>
-            </i>
-            <br>
-            <br>
-            <p style="font-size: 75%;">(You <b>won't</b> have to memorize the specifics of these for the multiple-choice quiz in the end!)</p>
+            <li><b style='color: darkslategrey;'>Personalized Study Plan (PSP)</b> - Profiles of each individual tutee containing <b>past questions</b> 
+            that the tutee missed. They become accessible to you <b>as soon as</b> you get matched with your session's group. You lose access to them
+            <b>48 hours</b> after the tutoring session occured.</li>
+            <li><b style='color: darkslategrey;'>Due Dates</b> - These dates are found right beside every past question that the tutee missed.
+            We will <u>highlight the entire question</u> if it pertains to your tutoring session.
+            When the due date of a question is reached, the tutee will be asked to reattempt the question. The other tutees in the group session may
+            may have never seen the question before. This new question will <u> added to</u> their PSP.
+            <li><b style='color: darkslategrey;'>SAT Question {<b style='color: red;'>Test</b>.<b style='color: green;'>Section</b>.<b style='color: blue;'>Question #</b>}</b> - This is the formatting for referring to test questions
+            in text. 
+            <ul>
+              <li><b style='color: red;'>Test</b> - Refers to which of the 10 publicly available SAT practice tests.</li>
+              <li><b style='color: green;'>Section</b> - Refers to which of 4 test sections that are on every SAT practice test.
+                <ol>
+                  <li>Reading ( <b>Tutors do <u>not</u> tutor the reading section.</b> )</li>
+                  <li>Writing & Language (Grammar)</li>
+                  <li>Math (No Calculator)</li>
+                  <li>Math (Calculator)</li>
+                </ol>
+              </li>
+            </ul>
+
         </ul>
         <hr>
+      <details>
+          <summary>Why don't we tutor the Reading section?</summary>
+          <div><img style='width: 450px; height: auto;' src="https://jiekaitao.github.io/assets/ps-img/zoom_link.png" /></div>
+        </details>
 
       </div>
     </div>
