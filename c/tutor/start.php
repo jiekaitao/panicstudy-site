@@ -239,8 +239,14 @@
         <p class="mb-0 font-weight-bold">Step 4</p>
         <p class="mb-4">The promise of secrecy and sensitivity/speech training.</p>
 
+        <!-- Don't let your tutees <b style='color: red;'><u>zone out.</b></u>
+                  If they do, try to get into the mindset that lets you improve on it! Don't blame them immediately because there are
+                  is always room for improvements in focus-retention. <i>(More tips coming in step 4) -->
+
         <p class="mb-0 font-weight-bold">Step 5</p>
         <p class="mb-4">Organizing personalized study plans for tutees.</p>
+
+        <!-- Spaced repitition options include colors. Red, yellow, green -->
 
         <p class="mb-0 font-weight-bold">Step 6</p>
         <p class="mb-4">Post-session analysis.</p>
