@@ -231,13 +231,13 @@
         <p class="mb-4">Agreement and general overview of the program.</p>
 
         <p class="mb-0 font-weight-bold">Step 2</p>
-        <p class="mb-4">The promise of secrecy and sensitivity/speech training. </p>
+        <p class="mb-4">Effective vs ineffective methods of tutoring.</p>
 
         <p class="mb-0 font-weight-bold">Step 3</p>
         <p class="mb-4">Using the group chatroom to arrange meetings.</p>
 
         <p class="mb-0 font-weight-bold">Step 4</p>
-        <p class="mb-4">Effective vs ineffective methods of tutoring.</p>
+        <p class="mb-4">The promise of secrecy and sensitivity/speech training.</p>
 
         <p class="mb-0 font-weight-bold">Step 5</p>
         <p class="mb-4">Organizing personalized study plans for tutees.</p>

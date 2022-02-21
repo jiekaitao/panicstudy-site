@@ -17,6 +17,7 @@ setNull('domain');
 setNull('status_ads');
 setNull('id');
 setNull('sat_score');
+setNull('training_step_toast');
 setNull('email_err');
 setNull('noteTrimmed');
 setNull('NoticeNotEnrolled');
