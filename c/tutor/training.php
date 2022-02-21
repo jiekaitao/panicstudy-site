@@ -80,8 +80,30 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   /*Other styles*/
 }
 
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
+
+.pane {
+  display: inline-block;
+  overflow-y: scroll;
+  max-height: 600px;
+  width: 1170px;
+}
 </style>
-    
+
 
     <!-- HOME -->
     <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg');" id="home-section">
@@ -175,12 +197,96 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 </section>
 
 
+
+<?php $timeOutput = (getSEPmultiplier($link, $cid) * getSEPsessionLength($link, $cid));
+$timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
+
 <section class="site-section pt-0">
 <br>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.1 - Introduction to Techniques Used</h2>
+            <h2 class="section-title mb-3">1.1 - Community Service!</h2>
+            <hr>
+            <p class="lead">            
+        So, what is in it for me? (Besides becoming an absolute boss!)
+        <br>
+        Panic Study helps facilitate personalized study plans and the matching of tutors and tutees but <u>we don't</u> sign off on your hours!
+        <br>
+        <br>
+        Your study club has <b><u>club admins</b></u>, who are faculty from your school, that will sign off on your hours.
+        </p>
+        <p>
+        <hr>
+        <ul>About your <b>hours...</b>
+            <br>
+            <br>
+            <li>Each session you will tutor lasts <b style='color: black;'><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> minutes</b> for the <u>tutees</u>. </li>
+            <li><b>You</b>, on the other hand will be planning the questions, reviewing each tutee's <b>personalized study plans (PSPs)</b>, and
+                  filling out the <b>post-session progress surveys</b> for each tutee.</li>
+            <li>Your admins have set a <b style='color: darkblue;'><u>time multiplier</u></b> of <b style='color: darkblue;'><u><?php echo htmlspecialchars(getSEPmultiplier($link, $cid)); ?></u></b>
+            that adds on <b><?php echo htmlspecialchars($timeDifference); ?> minutes</b> of community service time to each session to account for the time
+            spent before and after the meetings.
+
+            <li><b style='color: darkslategrey;'>So all in all, you will recieve a total of <u><?php echo htmlspecialchars($timeOutput); ?> minutes</u> for each session tutored. </b>
+            </i>
+            </i>
+        </ul>
+        <hr>
+
+
+        <details>
+          <summary>Chart Spoiler [Your Club's Admins]</summary>
+          <div>
+
+
+          <div class="pane">
+            <table id="myTable">
+              <tr class="header">
+                <th style="width:40%;">Name</th>
+                <th style="width:30%;">E-Mail</th>
+              </tr>
+        <?php 
+            $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'"';
+
+            $result=mysqli_query($link,$sql);
+            
+            while($row=mysqli_fetch_assoc($result)){
+            
+            $namev = $row['name'];
+            $emailv = $row['email'];
+
+        ?>
+            <tr>
+                <td><b><?php echo htmlspecialchars($namev) ?></b></td>
+                <td><?php echo htmlspecialchars($emailv) ?></td>
+              </tr>
+
+            <?php } ?>
+
+            </table>
+        </div>
+
+
+          </div>
+        </details>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<section class="site-section pt-0">
+<br>
+  <div class="container">
+    <div class="row align-items-center">
+          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+            <h2 class="section-title mb-3">1.2 - Introduction to Techniques Used</h2>
             <hr>
             <p class="lead">            
         We give peer tutors some freedom as to how they tutor but we need to keep in mind of what works and what doesn't work.
@@ -211,7 +317,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.2 - Overview of the Tutoring Sessions</h2>
+            <h2 class="section-title mb-3">1.3 - Overview of the Tutoring Sessions</h2>
             <hr>
             <p class="lead">            
         As set by your study club's school admin, every tutoring session will last <b style='color: darkslategray;'><?php echo htmlspecialchars($session_length); ?></b> minutes.</p>
@@ -224,7 +330,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </ul>
         <span>After you <b>enlist</b> yourself on the available tutor index, you have to play the waiting game.</span>
         <br>
-        <span><b>Our matching algorithm</b> will find the best partner tutor to tutor tutees. (More about the algorithm in <b>1.3</b>)</span>
+        <span><b>Our matching algorithm</b> will find the best partner tutor to tutor tutees. (More about the algorithm in <b>1.4</b>)</span>
         <br>
         <br>
         <b style='color: red;'>You and another</b> peer tutor will be in the session. The two of you will be responsible for the respective SAT sub-section you each enlisted for. There will always
@@ -263,7 +369,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <br>
         <ol><i style='color: darkolivegreen;'><u>What happens after the tutoring session?</u></i>
             <li>You will have to fill out a <b>short post-session survey</b> for each tutee.</li>
-            <li>You also need to wrap up the personalized study plans of each tutee.</li>
+            <li>You also need to wrap up the personalized study plans of each tutee if you haven't finished them
+              during the meeting.</li>
         </ol>
 
       </div>
@@ -278,7 +385,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.3 - Who Exactly am I Tutoring?</h2>
+            <h2 class="section-title mb-3">1.4 - Who Exactly am I Tutoring?</h2>
             <hr>
             <p class="lead">You are tutoring email-verified students from your school. If you school has opted-in to 
               any <b>study pacts</b> (connections with other schools, orphanages, or other organizations), 
@@ -461,12 +568,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                       <li>If the tutee answered it on their first try and did not have any trouble then the "Good" option should be selected. 
                         This would push the due date for the question to be in <b>two tutoring sessions</b>. </li>
                       <li>If, two sessions later, the tutee answered it again on their first try and you select "Good," then the 
-                        question will be <b style='color: midnightblue;'>archived</b>.</li>
+                        question will be <b style='color: midnightblue;'>archived</b>. (<i>More information about these options will come in step 5.</i>)</li>
                         <li>Questions that are <b style='color: midnightblue;'>archived</b> will no longer be in the circulation of 
                       the repeating <b style='color: purple;'>past questions</b>. Tutees can revisit these questions in their PSPs and flag them for recirculation
                       if they want to.</li>
                       <li>This is called <b style='color: black;'>spaced repetition</b> and it helps to <u>drive</u> the information into your peers' heads.</li>
-                      <li><i>More information about these options will come in step 5.</i></li>
                     </ul>
                   </li>
 
@@ -544,38 +650,66 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 </section>
 
 
+
+
+
+
+
 <section class="site-section pt-0">
 <br>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">3.1 - Introduction to Techniques Used</h2>
+            <h2 class="section-title mb-3">3.1 - Using the Session Group Chat</h2>
             <hr>
             <p class="lead">            
-        We give peer tutors some freedom as to how they tutor but we need to keep in mind of what works and what doesn't work.
-        <br>
-        Everything student-educators do revolves around the <b style='color: darkslategrey;'>ASF</b> acronym.
+        When you get matched with a group, you will be notified via email to head back to the site. You'll find the <b>"Head to my Active Session"</b>
+        button in the portal. 
         </p>
-        <p>
         <hr>
-        <ul><b style='color: darkslategrey;'>ASF</b> is composed of three scientifically proven components to effective learning:
-            <br>
-            <br>
-            <li><b style='color: darkslategrey;'>A</b><b>ctive Participation</b> - <i>Have your tutees participate actively! We suggest
-              displaying the test question on the screen through screen sharing and giving them some time to work through the problem.
-            </i>
-            <li><b style='color: darkslategrey;'>S</b><b>paced Repetition</b> - <i>Combat extinction of memory by applying the knowledge of
-                the Ebbinghaus forgetting curve. Using each tutee's personalized study plans, keep track of your tutee's past missed questions 
-                and have your tutees redo the questions.</i>
-            <li><b style='color: darkslategrey;'>F</b><b>eynman Technique</b> - <i>Have your tutees explain why they think their
-                question is right or wrong. This will help them reinforce the material and help you identify gaps in their thinking process.</i>
-            </i>
-            </i>
-            <br>
-            <br>
-            <p style="font-size: 75%;">(You <b>won't</b> have to memorize the specifics of these for the multiple-choice quiz in the end!)</p>
+        <ol>
+            <li>First, <b>introduce yourselves!</b> Be sure to mention your grade and what school you are currently attending.</li>
+            <li>Then, get right into <b>business</b> - Ask the group when is a good time to meet up virtually.</li>
+            <li>If you are tutoring people from the same school, you will have <u>access to their school email addresses</u>.
+                If they are not responding in the session group chat, <b>write them an email</b>.</li>
+            <li>If you are tutoring people in a study pact, which are connections of tutoring services between schools, orphanages, or other locations, 
+              then we will give you an email address that fowards to them.</li>
+        </ol>
+        <hr>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="site-section pt-0">
+<br>
+  <div class="container">
+    <div class="row align-items-center">
+          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+            <h2 class="section-title mb-3">3.2 - Creating the Zoom Links</h2>
+            <hr>
+            <p class="lead">            
+        Please use the following formatting:
+        </p>
+        <hr>
+        <ul>
+            <li><b style='color: darkslategrey;'>Topic</b> - <span style='color: black;'>"PS Tutoring - {Last Name of Tutor 1}, {Last Name of Tutor 2}"</span></li>
+            <li><b style='color: darkslategrey;'>Meeting ID</b> - <span style='color: black;'>Generated (Don't use personal meeting ID)</span></li>
+            <li><b style='color: darkslategrey;'>Waiting Room</b> - <span style='color: black;'>Enabled</span></li>
+            <li><b style='color: darkslategrey;'>Video Options</b> - <span style='color: black;'>We <b>recommend</b> that you disable it at first
+            and then enable it once everyone is in the meeting. We'll leave this up to you!</span></li>
         </ul>
         <hr>
+
+        <details>
+          <summary>Image Spoiler [Zoom Config Example]</summary>
+          <div><img style='width: 450px; height: auto;' src="https://jiekaitao.github.io/assets/ps-img/zoom_config.png" /></div>
+        </details>
+
+
 
       </div>
     </div>
@@ -588,38 +722,22 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.3 - Who Exactly am I Tutoring?</h2>
+            <h2 class="section-title mb-3">3.3 - Copy Pasta</h2>
             <hr>
-            <p class="lead">You are tutoring email-verified students from your school. If you school has opted-in to 
-              any <b>study pacts</b> (connections with other schools, orphanages, or other organizations), 
-              then you may be tutoring from a wider pool of tutees. <br>
+            <p class="lead">Now copy and paste the <u>entirety</u> of the Zoom link into the <b>Zoom Meeting Link Box</b>, found
+            next to the <u>session group chat.</u> <br>
 
-            <li><b>Important things</b> to note about the matching algorithm:
-                <ul>   
-                  <li>The algorithm will try to group tutees of <b>similar SAT/ACT scores</b>.</li>
-                  <li>The algorithm will present you an average <b>score difference </b> of your tutee group. </li>
-                  <li>The algorithm will try to group tutees with <b>similar study plans</b>. (That is, similar strengths and weaknesses of 
-                  various standardized test topics.)</li>
-                </ul>
-            </li>
+            <li>This will notify everyone in your session that a Zoom link has been created.</li>
+            <li><b>Make sure you hit "save!</b>"</li>
+
+
       </ul>
-      <span>After you <b>enlist</b> yourself on the available tutor index, you have to play the waiting game.</span>
-      <br>
-      <span><b>Our matching algorithm</b> will find the best partner tutor to tutor tutees  </span>
-
 
       <hr>
-        <ul>
-            <li><i><b>REMINDER:</b> Your study club's administrator has set the following minimums for tutors. Please make sure you meet these minimums and can effectively tutor your peers.</i>
-                <ul>   
-                    <li>SAT Math: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?></b></li>
-                    <li>SAT Reading / Grammar: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?></b></li>
-                </ul>
-            </li>
-        </ul>
-        <hr>
-
-
+      <details>
+          <summary>Image Spoiler [Copying the zoom link]</summary>
+          <div><img style='width: 450px; height: auto;' src="https://jiekaitao.github.io/assets/ps-img/zoom_link.png" /></div>
+        </details>
 
       </div>
     </div>
@@ -662,7 +780,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">We are a third there! Take a deep breath...</h2>
+            <h2 class="section-title mb-3">Secrecy is the Best Policy</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
         <p>In this part, we will dive deeper into the <b>effective and ineffective</b> methods of tutoring</p>

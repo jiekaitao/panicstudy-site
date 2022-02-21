@@ -347,6 +347,28 @@ function checkAdminAccount($link, $domain) {
     }
 }
 
+
+function getAdminAccountID($link, $domain) {    
+    //ONLY INPUT IS DOMAIN
+    $sql = "SELECT id FROM users WHERE domain = ? AND status = 'admin' AND admin_type = 'HEAD'";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "s", $param_domain);
+    $param_domain = $domain;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) >= 1) {
+    mysqli_stmt_bind_result($stmt, $output);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $output;
+    } else {
+        //0 rows
+        return false;
+    }
+}
+
+
+
 function getClubVerifiedStep($link, $domainORclubid) {    
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT verified_step FROM clubs WHERE domain = ? OR club_id = ?";
