@@ -944,11 +944,23 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
                 </ol>
               </li>
               <li><b style='color: blue;'>Question #</b> - Simply enough, this is the particular question number.</li>
-              <li><b>Here's an example</b> - 3.4.6 refers to the third practice test, the fourth section (math w/ calculator), and the sixth question.</li>
+              <li><b>Here's an example</b> - 3.4.6 refers to the third practice test, the fourth section (math w/ calculator), and the sixth question. <b>(See spoiler)</b></li>
             </ul>
 
         </ul>
         <hr>
+
+        <details>
+          <summary>Image Spoiler [SAT Question Example 3.4.6]</summary>
+          <div>
+
+          <img src="https://jiekaitao.github.io/assets/ps-img/sep_sat_q_example.png" style='width: 400px; height: auto;'>
+
+          </div>
+        </details>
+
+        <br>
+
       <details>
           <summary>Why don't we tutor the Reading section?</summary>
           <div>
