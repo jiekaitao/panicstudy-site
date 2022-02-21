@@ -133,7 +133,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Welcome to the SEP Peer Tutor Training!</h2>
-            <p class="lead">You are currently on <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
         <p>We would like to start off with a personal thank you for your interest. </p>
         <br>
@@ -349,7 +349,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">We are a third there! Take a deep breath...</h2>
-            <p class="lead">You are currently on <b>Step <?php echo htmlspecialchars($step);?></b> / 6 of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
         <p>In this part, we will dive deeper into the <b>effective and ineffective</b> methods of tutoring</p>
       </div>
@@ -402,14 +402,18 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">2.1 - <u><b style='color: darkslategrey;'>A</b></u>ctive Participation</h2>
+            <h2 class="section-title mb-3">2.2 - <u><b style='color: darkslategrey;'>A</b></u>ctive Participation</h2>
             <hr>
             <p class="lead">It is imperitive that you <u>ensure active participation</u> in the tutees.<br>
 
-            <li>"<b>Wow... Thanks for the generic advice</b>," you might be thinking.
+            <li>"<b>Wow... Thanks for the generic advice. You can give me my Ph.D now.</b>" you might be thinking. <br>
+            We really want to drive the point home because this is a major factor in score improvement for your tutees.<br>
+            <br>
+            <br>
                 <ul>   
-                  <li>The algorithm will try to group tutees of <b>similar SAT/ACT scores</b>.</li>
-                  <li>The algorithm will present you an average <b>score difference </b> of your tutee group. </li>
+                  <li>As far as science can tell, <b>neural connections</b> are a big component to memory.</li>
+                  <li><b>Active participation</b> increases neural activity, which increases the likelihood for stronger neural
+                  connections to form.</li>
                   <li>The algorithm will try to group tutees with <b>similar study plans</b>. (That is, similar strengths and weaknesses of 
                   various standardized test topics.)</li>
                 </ul>
@@ -476,7 +480,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">We are a third there! Take a deep breath...</h2>
-            <p class="lead">You are currently on <b>Step <?php echo htmlspecialchars($step);?></b> / 6 of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
         <p>In this part, we will dive deeper into the <b>effective and ineffective</b> methods of tutoring</p>
         <br>
@@ -611,7 +615,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">We are a third there! Take a deep breath...</h2>
-            <p class="lead">You are currently on <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
         <p>In this part, we will dive deeper into the <b>effective and ineffective</b> methods of tutoring</p>
         <br>
@@ -753,7 +757,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">We are a third there! Take a deep breath...</h2>
-            <p class="lead">You are currently on <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
         <p>In this part, we will dive deeper into the <b>effective and ineffective</b> methods of tutoring</p>
         <br>
@@ -876,7 +880,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">We are a third there! Take a deep breath...</h2>
-            <p class="lead">You are currently on <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
         <p>In this part, we will dive deeper into the <b>effective and ineffective</b> methods of tutoring</p>
         <br>
