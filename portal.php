@@ -205,6 +205,59 @@ if ($_SESSION['status'] == "admin") {
 } ?>
 
 
+
+
+<?php
+if (true) {
+?>
+
+<!-- SEP Upcoming Tutor Session -->
+
+
+<h1 style='color: white;'> Upcoming SEP Session <i class="fa-solid fa-book"></i>
+<hr style="display: block; height: 1px;
+    border: 0; border-top: 1px solid #ccc;
+    margin: 1em 0; padding: 0;">
+3/3/2022<br>
+5:30 PM
+</h1>
+
+
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/admin/check_hours" style='opacity: 1; height: 50%;'>
+  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1536311820367-a38e1846ad14?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1935&q=80); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">Tutor / Tutee</p>
+    <h3 class="cardf__heading">Enter<span style='opacity: 0'>f</span>Session Group<span style='opacity: 0'>f</span>Chat </h3>
+  </div>
+</a>
+
+
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/admin/check_hours" style='opacity: 1; height: 50%;'>
+  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1536311820367-a38e1846ad14?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1935&q=80); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">Tutor / Tutee</p>
+    <h3 class="cardf__heading">View<span style='opacity: 0'>f</span>Session<span style='opacity: 0'>f</span> Information </h3>
+  </div>
+</a>
+
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/admin/club_settings" style='opacity: 1; height: 50%;'>
+  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1567360425618-1594206637d2?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1136&q=80); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">Tutor</p>
+    <h3 class="cardf__heading">Manage<span style='opacity: 0'>f</span>My Tutoring<span style='opacity: 0'>f</span>Session </h3>
+  </div>
+</a>
+
+
+<?php
+} ?>
+
+
+
+
+
+
+
 <a class="cardf" href="#" style='opacity: 0.3;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.95;"></div>
   <div class="cardf__content">

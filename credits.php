@@ -176,6 +176,12 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <td>https://unsplash.com/photos/gIVzDR6JRWc</td>
         </tr>
         <tr>
+          <td>https://unsplash.com/photos/QZ9cVpMUpZ4</td>
+        </tr>
+        <tr>
+          <td>https://unsplash.com/photos/ioJBsYQ-pPM</td>
+        </tr>
+        <tr>
           <td>https://www.frontendtrick.com/2021/08/amazing-modal-design-using-html-and-css_01066564384.html</td>
         </tr>
         <tr>

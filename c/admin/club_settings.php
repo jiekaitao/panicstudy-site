@@ -349,6 +349,22 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
 
 
+              <!--tr style='background-color: white;'>
+                  <td><b>Multiplier Incentive</b></td>
+                  <td>To incentivise tutors to continue tutoring and thus contribute more to the skill pool, a multiplier incentive can be used.
+              </td>
+                  
+                  <td>
+                    <center>
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="null" placeholder="Multiplier Incentive" value="n/a">
+                      <br>
+                    </center>
+                  </td>
+            </tr-->
+
+
+
+
               <tr style='background-color: lightgray'>
                 <td></td>
                 <td><b>SAT Tutoring Settings</b></td>

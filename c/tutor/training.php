@@ -340,7 +340,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
         <b style='color: red;'>Four to six</b> tutees will be matched to the two of you. These are email-verified students from your school.</p>
         <br>
         <ol><i style='color: darkolivegreen;'><u>What will happen when you get matched with your session group?</u></i>
-            <li>You and your group <b>coordinate a good time</b> to meet up on <b>Zoom</b> (I know... It probably hurt seeing that word again.) with your group through our on-site group chat. </li>
+            <li>You and your group <b>coordinate a good time</b> to meet up on <b>Zoom</b> (I know... It probably hurt seeing that word again.) with your group through our on-site <u>session group chat</u>. </li>
             <li>Either you or the other <b>peer tutor</b> will create a Zoom meeting room and paste it into the "Zoom Info" box.</li>
             <li>You will review the <b>personalised study plans</b> of the 4-6 peer tutees matched to your group through our on-site
                 inspector. </li>
@@ -932,7 +932,9 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <li><b style='color: darkslategrey;'>SAT Question {<b style='color: red;'>Test</b>.<b style='color: green;'>Section</b>.<b style='color: blue;'>Question #</b>}</b> - This is the formatting for referring to test questions
             in text. 
             <ul>
-              <li><b style='color: red;'>Test</b> - Refers to which of the 10 publicly available SAT practice tests.</li>
+              <li><b style='color: red;'>Test</b> - Refers to which of the 10 publicly available SAT practice tests. We will <u>only</u> be using these
+              tests for question pools but feel free to look up a particular question from another test (like a PSAT or QAS test) 
+              that your tutee requested.</li>
               <li><b style='color: green;'>Section</b> - Refers to which of 4 test sections that are on every SAT practice test.
                 <ol>
                   <li>Reading ( <b>Tutors do <u>not</u> tutor the reading section.</b> )</li>
@@ -941,13 +943,35 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
                   <li>Math (Calculator)</li>
                 </ol>
               </li>
+              <li><b style='color: blue;'>Question #</b> - Simply enough, this is the particular question number.</li>
+              <li><b>Here's an example</b> - 3.4.6 refers to the third practice test, the fourth section (math w/ calculator), and the sixth question.</li>
             </ul>
 
         </ul>
         <hr>
       <details>
           <summary>Why don't we tutor the Reading section?</summary>
-          <div><img style='width: 450px; height: auto;' src="https://jiekaitao.github.io/assets/ps-img/zoom_link.png" /></div>
+          <div>
+            <br>
+
+            <ul>After extensive research, we determined that the cost-benefit of tutoring the reading sections on standardized tests is too low to logically implement.
+              <li>Our fast-paced group-tutoring format focuses on building up question repertoires for tutees. Reading sections 
+                get in our way because some many require that tutees read the entire passage to answer questions. Because reading
+                speed varies person-to-person and we don't want tutees to feel pressured to speed-read, we have opted to remove
+                support for tutoring reading sections. </li>
+                <li>The reading section improves best with practice rather than step-by-step examples of problem solving.
+                    Even simply reading random passages such as from news articles will dramatically improve their reading.
+                    We recommend reminding your tutees this in lieu of tutoring for now. 
+                </li>
+              <li>Later on, we will start a <b>reading workshop</b>, which will focus on tutoring tutees on 
+              reading comprehension skills and tips. </li>
+              <li>This will most likely come out when we implement one-on-one tutoring or when we roll out our <b>end-game</b> tutoring
+                  program. (The end-game program will provide competitive one-on-one tutoring for socio-economically disadvantaged students who 
+                  already have a 1400+ and want to get to above a 1500.) </li>
+              </li>
+            </ul>
+
+          </div>
         </details>
 
       </div>
