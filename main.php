@@ -634,7 +634,7 @@ window.onload = function() {
             <div class="row justify-content-center">
               <div class="col-md-7">
                 <h2 class="section-title mb-2">What is <i>Panic Study</i>?</h2>
-                <p class="lead">Share study resources, exchange peer tutoring resources, and build direct community involvement with an ad-free experience! In short, Panic Study is an assist hub for students. Run by students! </p>
+                <p class="lead">Share study resources, exchange peer tutoring resources, and build direct community involvement with an ad-free experience! In short, Panic Study is an assist hub for students. Run by students.</p>
               </div>
             </div>
 
@@ -682,20 +682,22 @@ window.onload = function() {
 
         <div class="row mb-5">
           <div class="col-md-6 col-lg-4 mb-5">
-            <a href="blog-single.html"><img src="images/sq_img_1.jpg" alt="Image" class="img-fluid rounded mb-4"></a>
-            <h3><a href="blog-single.html" class="text-black">7 Factors for Choosing Between Two Jobs</a></h3>
-            <div>April 15, 2019 <span class="mx-2">|</span> <a href="#">2 Comments</a></div>
+            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep"><img src="https://jiekaitao.github.io/assets/ps-img/sep_page.jpeg" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
+            <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep" class="text-black">Student Educator Program</a></h3>
+            <div>Peer Tutoring <span class="mx-2">|</span> SAT, ACT, and Subjects</div>
           </div>
           <div class="col-md-6 col-lg-4 mb-5">
-            <a href="blog-single.html"><img src="images/sq_img_2.jpg" alt="Image" class="img-fluid rounded mb-4"></a>
-            <h3><a href="blog-single.html" class="text-black">How to Write a Creative Cover Letter</a></h3>
-            <div>April 15, 2019 <span class="mx-2">|</span> <a href="#">2 Comments</a></div>
+            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"><img src="https://jiekaitao.github.io/assets/ps-img/portal_demo.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
+            <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="text-black">Visit the Portal</a></h3>
+            <div>Portal <span class="mx-2">|</span> SEP, Clubs, and Management</div>
           </div>
-          <div class="col-md-6 col-lg-4 mb-6">
-            <a href="blog-single.html"><img src="images/sq_img_2.jpg" alt="Image" class="img-fluid rounded mb-4"></a>
-            <h3><a href="blog-single.html" class="text-black">How to Write a Creative Cover Letter</a></h3>
-            <div>April 15, 2019 <span class="mx-2">|</span> <a href="#">2 Comments</a></div>
-          </div>
+          <div style='position: absolute;'>
+            <div class="col-md-6 col-lg-4 mb-6" style='position: relative; left: 850px;'>
+              <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs"><img src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/clubs_info.gif" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
+              <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs" class="text-black">Clubs</a></h3>
+              <div>Clubs <span class="mx-2">|</span> Online Study Club</div>
+            </div>
+         </div>
 
 
 
