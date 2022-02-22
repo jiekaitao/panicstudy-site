@@ -244,7 +244,10 @@ if (true) {
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1567360425618-1594206637d2?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1136&q=80); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Tutor</p>
-    <h3 class="cardf__heading">Manage<span style='opacity: 0'>f</span>My Tutoring<span style='opacity: 0'>f</span>Session </h3>
+    <h3 class="cardf__heading">Manage<span style='opacity: 0'>f</span>My Tutoring<span style='opacity: 0'>f</span>Session
+    <hr style="position: relative; bottom: 8px; height: 1px;
+    border: 0; border-top: 1px solid #ccc;">
+    <object style='position: relative; bottom: 16px;'>Modify<span style='opacity: 0'>f</span>PSPs</h3></object>
   </div>
 </a>
 

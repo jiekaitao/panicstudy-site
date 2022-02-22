@@ -841,6 +841,8 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
                   <li>The use of filler words is associated with <b>incompetence</b> and it can quickly become <b>difficult
                       to follow</b>, especially for non-native English speakers.</li>
                       <li>Speak <b>LOUDLY</b> and with <b>CONFIDENCE</b>! (but don't scream...)</li>
+                      <li>Don't let your tutees <b style='color: red;'><u>zone out.</b></u>
+                  If they do, try to get into the mindset that lets you improve on it! Be assertive, my friend.</li>
                 </ul>
             </li>
       </ul>
@@ -923,12 +925,13 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <br>
             <br>
             <li><b style='color: darkslategrey;'>Personalized Study Plan (PSP)</b> - Profiles of each individual tutee containing <b>past questions</b> 
-            that the tutee missed. They become accessible to you <b>as soon as</b> you get matched with your session's group. You lose access to them
-            <b>48 hours</b> after the tutoring session occured.</li>
-            <li><b style='color: darkslategrey;'>Due Dates</b> - These dates are found right beside every past question that the tutee missed.
-            We will <u>highlight the entire question</u> if it pertains to your tutoring session.
-            When the due date of a question is reached, the tutee will be asked to reattempt the question. The other tutees in the group session may
-            may have never seen the question before. This new question will <u> added to</u> their PSP.
+            that the tutee missed. They become accessible to you <b>as soon as</b> you get matched with your session's group. <b style="color: green;">This will be located 
+            in the portal. </b>You lose access to them <b>12 hours</b> after the tutoring session occured.</li>
+            <li><b style='color: darkslategrey;'>Session Group Chat</b> - This will also be found in the portal when you get matched with your session's group.</li>
+            <li><b style='color: darkslategrey;'>Due Dates / Meeting's Question Pile</b> - These dates are found right beside every <b>past question</b> 
+            that your tutees missed.
+
+            We will <u>bring your tutees' past missed questions into the <b>meeting's question pile</b></u> if they timely-due for your tutoring session.
             <li><b style='color: darkslategrey;'>SAT Question {<b style='color: red;'>Test</b>.<b style='color: green;'>Section</b>.<b style='color: blue;'>Question #</b>}</b> - This is the formatting for referring to test questions
             in text. 
             <ul>
@@ -997,37 +1000,62 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.3 - Who Exactly am I Tutoring?</h2>
+            <h2 class="section-title mb-3">5.2 - Updating the Personalised Study Plans</h2>
             <hr>
-            <p class="lead">You are tutoring email-verified students from your school. If you school has opted-in to 
-              any <b>study pacts</b> (connections with other schools, orphanages, or other organizations), 
-              then you may be tutoring from a wider pool of tutees. <br>
+            <p class="lead">You will need to constantly update your tutees' personalised study plans during the tutoring session. <br>
 
-            <li><b>Important things</b> to note about the matching algorithm:
+            <li><b>Here's what to do:</b>
                 <ul>   
-                  <li>The algorithm will try to group tutees of <b>similar SAT/ACT scores</b>.</li>
-                  <li>The algorithm will present you an average <b>score difference </b> of your tutee group. </li>
+                  <li>Remember that you and your partner tutor will be alternating between screen-sharing test questions. <b>When you are not speaking, take the time to 
+                      update the PSPs of each tutee.</b></li>
+                  <li>Only the math tutor can modify the math portion of every PSP and only the grammar tutor can modify the grammar portion of 
+                      every PSP.
+                  </li>
+
+                  <li>
+                  <b style='color: blue;'>You should always have the "Manage my Tutoring Session | Modify PSPs" tab open during your session.</b>
+            
+            This is where you will find the question pool (a combined list of questions containing the questions that your tutees
+            previously missed and are due for repetition, some random questions, and the specific questions your tutees requested to review at.)
+            The questions will automatically be moved up
+            the list and to your attention during the session.
+            You will ask the group to attempt/reattempt the question during the session. 
+            Give them as much time as you think the group should take to solve the problem themselves.
+            Remember to ask the first person who got the question right to explain how s/he got to that result.
+          </li>
+            <li>  
+            Remember that your tutees will private chat you with their answers. 
+            You will rate whether they got the answer correct or not.
+
+            <ul>
+            <li>If a tutee got the question right <u>and</u> you picked on them to explain their answer <u>and</u> that tutee explained it <u>perfectly</u> using the Feynman Technique, mark it <b style='color: purple;'>purple</b>. (Archive question)</li>
+              <li>If they got the question perfectly right, mark it as a <b style='color: green;'>green</b>. (Review in three sessions.)
+                <ul>
+                  <li>
+                  Two consecutive greens across two sessions will archive the question for that tutee.
+                  </li>
+                </ul></li>
+              <li>If they almost got the question right (eg. did all the math to find the final position x<sub>f</sub> but forgot to subtract the initial position x<sub>i</sub> to find ∆x), mark it as a <b style='color: orange;'>yellow</b>. (Review in two session)</li>
+              <li>If they got the question completely wrong, mark it as a <b style='color: red;'>red</b>. (Review next session)</li>
+            </ul>
+
+            </li>
+            <li>
+            There will always be <b>30 math questions and 30 grammar questions</b> in the pool. Every tutee can ask to review
+            up to five math/grammar questions. These will be automatically added to the question pool and prioritized for you.
+
+            If you don't get through all of them,
+            don't worry. These questions will be postponed for their next tutoring session.</li>
+
                   <li>The algorithm will try to group tutees with <b>similar study plans</b>. (That is, similar strengths and weaknesses of 
                   various standardized test topics.)</li>
+
+
                 </ul>
             </li>
       </ul>
-      <span>After you <b>enlist</b> yourself on the available tutor index, you have to play the waiting game.</span>
-      <br>
-      <span><b>Our matching algorithm</b> will find the best partner tutor to tutor tutees  </span>
 
-
-      <hr>
-        <ul>
-            <li><i><b>REMINDER:</b> Your study club's administrator has set the following minimums for tutors. Please make sure you meet these minimums and can effectively tutor your peers.</i>
-                <ul>   
-                    <li>SAT Math: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?></b></li>
-                    <li>SAT Reading / Grammar: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?></b></li>
-                </ul>
-            </li>
-        </ul>
-        <hr>
-
+      <span><b><i>Phew!</i></b> Did you catch all that? That was certainly a lot.</span>
 
 
       </div>
