@@ -247,7 +247,7 @@
         <p class="mb-4">Organizing personalized study plans for tutees.</p>
 
         <p class="mb-0 font-weight-bold">Step 6</p>
-        <p class="mb-4">Post-session analysis & summary.</p>
+        <p class="mb-4">Post-session achievement surveys and summary.</p>
 
         <br>
         <br>

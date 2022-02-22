@@ -334,7 +334,8 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
         <br>
         <br>
         <b style='color: red;'>You and another</b> peer tutor will be in the session. The two of you will be responsible for the respective SAT sub-section you each enlisted for. There will always
-        be one math tutor and one grammar tutor.
+        be one math tutor and one grammar tutor. You will be assigned numbers. (Tutor 1 and Tutor 2. Tutor 1 will take role while Tutor 2
+        will read a short script.)
         <br>
         <br>
         <b style='color: red;'>Four to six</b> tutees will be matched to the two of you. These are email-verified students from your school.</p>
@@ -368,7 +369,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
         </ol>
         <br>
         <ol><i style='color: darkolivegreen;'><u>What happens after the tutoring session?</u></i>
-            <li>You will have to fill out a <b>short post-session survey</b> for each tutee.</li>
+            <li>You will have to fill out a <b>short post-session progress survey</b> for each tutee.</li>
             <li>You also need to wrap up the personalized study plans of each tutee if you haven't finished them
               during the meeting.</li>
         </ol>
@@ -852,6 +853,26 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   </div>
 </section>
 
+<section class="site-section pt-0">
+<br>
+  <div class="container">
+    <div class="row align-items-center">
+          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+            <h2 class="section-title mb-3">4.3 - Don't be discouraging!</h2>
+            <hr>
+            <p class="lead">When your tutees explain their answers to you, make sure you compliment where possible 
+              and don't sharply intonate discouraging words like "no" or "that's wrong." 
+              
+              Instead, try to ease into an explanation like "that's * so * close but..."</p>
+
+      </ul>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
 
 
 
@@ -928,6 +949,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             that the tutee missed. They become accessible to you <b>as soon as</b> you get matched with your session's group. <b style="color: green;">This will be located 
             in the portal. </b>You lose access to them <b>12 hours</b> after the tutoring session occured.</li>
             <li><b style='color: darkslategrey;'>Session Group Chat</b> - This will also be found in the portal when you get matched with your session's group.</li>
+            <li><b style='color: darkslategrey;'>Post-Session Progress Surveys</b> - A short questionnaire that you'll fill out for each tutee after the session.</li>
             <li><b style='color: darkslategrey;'>Due Dates / Meeting's Question Pile</b> - These dates are found right beside every <b>past question</b> 
             that your tutees missed.
 
@@ -1087,18 +1109,10 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">We are a third there! Take a deep breath...</h2>
+            <h2 class="section-title mb-3">Step 6!<br> It feels like Friday but when you have an SAT test tomorrow morning...</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
-        <p>In this part, we will dive deeper into the <b>effective and ineffective</b> methods of tutoring</p>
-        <br>
-      <span> Now onto the training... This 30-minute training will consist of <b>6 parts</b>. You can <u>leave and continue at any time</u> by repeating the same
-          steps you took to get here. Your progress will be saved.
-        <br>
-      <br>
-      Of the six parts to this training, this the longest. You don't have to heavily digest anything on this page as we will
-        expand on everything later on. We advise you to <b style='color: purple;'>just brief</b> yourself on it! </span>
-      </div>
+        <p>In this part, we will talk a bit more about the post-session progress surveys.</p>
     </div>
   </div>
 </section>
@@ -1109,32 +1123,14 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.1 - Introduction to Techniques Used</h2>
+            <h2 class="section-title mb-3">6.1 - Post-Session Progress Surveys</h2>
             <hr>
             <p class="lead">            
-        We give peer tutors some freedom as to how they tutor but we need to keep in mind of what works and what doesn't work.
-        <br>
-        Everything student-educators do revolves around the <b style='color: darkslategrey;'>ASF</b> acronym.
+        These surveys will be found in the same location as the PSPs. (In the portal)
         </p>
         <p>
-        <hr>
-        <ul><b style='color: darkslategrey;'>ASF</b> is composed of three scientifically proven components to effective learning:
-            <br>
-            <br>
-            <li><b style='color: darkslategrey;'>A</b><b>ctive Participation</b> - <i>Have your tutees participate actively! We suggest
-              displaying the test question on the screen through screen sharing and giving them some time to work through the problem.
-            </i>
-            <li><b style='color: darkslategrey;'>S</b><b>paced Repetition</b> - <i>Combat extinction of memory by applying the knowledge of
-                the Ebbinghaus forgetting curve. Using each tutee's personalized study plans, keep track of your tutee's past missed questions 
-                and have your tutees redo the questions.</i>
-            <li><b style='color: darkslategrey;'>F</b><b>eynman Technique</b> - <i>Have your tutees explain why they think their
-                question is right or wrong. This will help them reinforce the material and help you identify gaps in their thinking process.</i>
-            </i>
-            </i>
-            <br>
-            <br>
-            <p style="font-size: 75%;">(You <b>won't</b> have to memorize the specifics of these for the multiple-choice quiz in the end!)</p>
-        </ul>
+          Please answer them honestly. They contribute to a trust rating for each peer tutee.<br>
+          They are <u>required</u> for you to recieve your service hours for that session.
         <hr>
 
       </div>
@@ -1148,36 +1144,41 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.3 - Who Exactly am I Tutoring?</h2>
+            <h2 class="section-title mb-3">6.2 - REVIEW TIME</h2>
             <hr>
-            <p class="lead">You are tutoring email-verified students from your school. If you school has opted-in to 
-              any <b>study pacts</b> (connections with other schools, orphanages, or other organizations), 
-              then you may be tutoring from a wider pool of tutees. <br>
+            <p class="lead">Throughout this training, we looked at how <u>and</u> why peer tutors operate the way they do.
+            <hr>
 
-            <li><b>Important things</b> to note about the matching algorithm:
+            <li>Here is a summary of <u>everything</u>...
                 <ul>   
-                  <li>The algorithm will try to group tutees of <b>similar SAT/ACT scores</b>.</li>
-                  <li>The algorithm will present you an average <b>score difference </b> of your tutee group. </li>
-                  <li>The algorithm will try to group tutees with <b>similar study plans</b>. (That is, similar strengths and weaknesses of 
-                  various standardized test topics.)</li>
+                  <li><b>Community Service Hours</b> - You will recieve the session's time multiplied by your admin's time multiplier.</li>
+                  <li><b>General Meeting Details</b> - There will always be a math tutor and a grammar tutor alternating between sharing questions from their
+                  question pools. There will be 4-6 tutees (of similar SAT/ACT scores) in the Zoom room. Please be reliable! Double-check your schedules and only
+                  cancel when there is an emergency. We have to manually replace absent tutors in the programming code and this takes 
+                  a while!</li>
+                  <li><b>Tutoring</b> - You will need to do the following before, during, and after you tutor each session: 
+                    <ol>
+                      <li><b>Enlist</b> as an available tutor by clicking the "enlist" button in the Student Educator Page.</li>
+                      <li><b>Wait</b> for a match between you and a group. This group will always last for only one session. You will be notified via
+                      email when this occurs. </li>
+                      <li><b>Arrange the meeting</b> by contacting your group via the session group chat.</li>
+                      <li><b>Introduce yourselves</b> with your names, grade level, and school.</li>
+                      <li><b>Tutor 1</b> will take role by marking who is in the meeting.</li>
+                      <li><b>Tutor 2</b> will read the short script found next to the question pool in the meantime.</li>
+                      <li><b>When the tutoring starts</b>, you and your partner tutor will alternate between
+                      tutoring and updating your tutees' PSPs.</li>
+                      <li><b>When you are the active tutor</b>, share your screen containing the SAT/ACT question
+                             that is highlighted from the question pool. Give your tutees some time to answer the question.
+                             Your tutees will private chat you their answer. Pick someone who got the question right to explain
+                             his/her thought process. (Promoting active participation and the Feynman technique.)  </li>
+                      <li><b>When you are not the active tutor</b>, rate your tutee's ability to solve the previous question you administered.</li>
+                      <li><b>When the session ends</b>, fill out the post-session progress surveys for each tutee.</li>
+                    </ol>
+                  </li>
                 </ul>
             </li>
       </ul>
-      <span>After you <b>enlist</b> yourself on the available tutor index, you have to play the waiting game.</span>
-      <br>
-      <span><b>Our matching algorithm</b> will find the best partner tutor to tutor tutees  </span>
 
-
-      <hr>
-        <ul>
-            <li><i><b>REMINDER:</b> Your study club's administrator has set the following minimums for tutors. Please make sure you meet these minimums and can effectively tutor your peers.</i>
-                <ul>   
-                    <li>SAT Math: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?></b></li>
-                    <li>SAT Reading / Grammar: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?></b></li>
-                </ul>
-            </li>
-        </ul>
-        <hr>
 
 
 
