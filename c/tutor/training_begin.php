@@ -24,7 +24,7 @@ if(updateTutorStatus($link, "training", $uid)) {
 }
 
 //Step 1 - Agreement & The process of enlisting and waiting
-//Step 2 - Organizing personalized study plans (and how tutor 1 and 2 exchange tutoring / planning during the session)
+//Step 2 - Organizing personal study plans (and how tutor 1 and 2 exchange tutoring / planning during the session)
 //Step 3 - The swear into secrecy and sensitivity training (with tips for speech)
 //Step 4 - Training chatroom and organizing meetings (reviewing past questions that the tutees got wrong)
 //Step 5 - Try to dissect the questions to drive the point home. Make sure you brief over all the skills necessary to solve a particular problem.

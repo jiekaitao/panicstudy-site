@@ -294,7 +294,7 @@ if($headerMode == 1) {
                     <li><span style='opacity: 0'>f</span><b> Support Articles</b></li>
                     <li><hr></li>
                     <li><a href="verification">Email Verification</a></li>
-                    <li><a href="student-benefits">Student Benefits</a></li>
+                    <!--li><a href="student-benefits">Student Benefits</a></li-->
                     <li><a href="student-educator-program">Student Educator Program</a></li>
                     <li><a href="invite">Inviting Schoolmates</a></li>
                     <li><a href="about-domains">About Email Domains</a></li>

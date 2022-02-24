@@ -327,7 +327,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
               <tr style='background-color: white;'>
                   <td><b>Community Service Time Multiplier</b></td>
                   <td>The community service time reported for Zoom tutoring <b>as a decimal multiplier</b>. We <b>strongly</b> recommend a <b style='color: blueviolet'>1.4</b>x multiplier for this value because 
-                  tutors are <u>required</u> to plan the meeting, review the personalized study plans of each peer tutee, and summarize the progress
+                  tutors are <u>required</u> to plan the meeting, review the personal study plans of each peer tutee, and summarize the progress
                   of their tutees in the post-session survey.
                   <hr>
                   With your current multiplier, peer tutors are recieving <b style='color: black'><?php echo htmlspecialchars($timeOutput); ?></b> minutes of community service for every 

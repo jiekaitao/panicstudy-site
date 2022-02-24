@@ -58,6 +58,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <p><b>Code To Plan Ratio</b> is the estimated amount of coding programming divided by the estimated amount of time planning.<br><br>
             <b>Planning time</b> includes time spent in the mandatory 3-hour weekly planning meetings. <br><br>
+            <b>Lifetime Commits</b> do <u>not</u> include test commits or pull requests. These are true contributions to the code. <br><br>
             <b>Coding time</b> is a rough estimate based on commit quality and time spent. Time spent is a quantity that is self-reported through ClickUp. (The task management platform that we use.)</p>
             <br>
             <br>
@@ -81,13 +82,19 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </tr>
       <tr>
           <td>Andrew Tamayo</td>
-          <td>293 Lifetime Commits w/ 14+ Hours Coding</td>
+          <td>3 Lifetime Commits w/ 4+ Hours Coding</td>
           <td>1 : 3</td>
           <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
         </tr>
         <tr>
+        <td>Jessie Tao</td>
+        <td>2 Lifetime Commits w/ 1+ Hours Coding</td>
+        <td>-</td>
+        <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
+      </tr>
+        <tr>
           <td>Taran Ramu</td>
-          <td>7 Lifetime Commits w/ 3+ Hours Coding, and UI/UX Dev</td>
+          <td>1 Hour UI/UX Dev</td>
           <td>1 : 2</td>
           <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
         </tr>
@@ -104,32 +111,32 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </tr>
       <tr>
         <td>Santiago Lardiez</td>
-        <td>41 Lifetime Commits w/ 4 Hours Coding</td>
-        <td>1 : 1</td>
+        <td>1 Hour Coding</td>
+        <td>1 : 4</td>
         <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
       </tr>
       <tr>
           <td>Evan Gerson</td>
-          <td>22 Lifetime Commits w/ 3 Hours Coding</td>
-          <td>1 : 22</td>
+          <td>3 Hours Coding</td>
+          <td>1 : 5</td>
           <!--td><img src="https://jiekaitao.github.io/assets/ps-img/evan_work.png"></img></td-->
         </tr>
       <tr>
         <td>Sirikorn Unsri</td>
-        <td>22 Lifetime Commits w/ 3 Hours Coding</td>
+        <td>1 Lifetime Commit and 1 Hour Coding</td>
         <td>1 : 3</td>
         <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
       </tr>
       <tr>
         <td>Pedro De Castilho</td>
-        <td>1 Lifetime Commit w/ 1 Hour Coding & UI/UX Dev & Alpha Tester</td>
+        <td>1 Hour Coding & UI/UX Dev & Alpha Tester</td>
         <td>1 : 3</td>
         <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
       </tr>
       <tr>
         <td>Ryan Phinney</td>
-        <td>UI/UX Dev & Alpha Tester</td>
-        <td>1 : 12</td>
+        <td>1 Hour UI/UX Dev & Alpha Tester</td>
+        <td>-</td>
         <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
       </tr>
     </table>
@@ -177,6 +184,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>https://unsplash.com/photos/QZ9cVpMUpZ4</td>
+        </tr>
+        <tr>
+          <td>https://codepen.io/Harry_Teo/pen/YLyEoK</td>
         </tr>
         <tr>
           <td>https://unsplash.com/photos/ioJBsYQ-pPM</td>

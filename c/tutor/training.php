@@ -4,25 +4,39 @@ session_start();
 $_SESSION['page'] = "SEP - Tutor Training";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
-
-
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
-
 
 $cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
 $session_length = getSEPsessionLength($link, $cid);
 
-if(!isset($_SESSION['step_training'])) {
-  $_SESSION['step_training'] = getTrainingStep($link, $uid);
+if(getTutorStatus($link, $uid) != "training") {
+  $completedTraining = true;
+} else {
+  $completedTraining = false;
+}
+
+if(!$completedTraining) {
+  if(!isset($_SESSION['step_training'])) {
+    $_SESSION['step_training'] = getTrainingStep($link, $uid);
+  }
+} else {
+  if(!isset($_SESSION['step_training'])) {
+    $_SESSION['step_training'] = 1;
+  }
 }
 
 $const_step = getTrainingStep($link, $uid);
 
-if(getTutorStatus($link, $uid) != "training") {
-    die("Error 552.12x - User has not initiated training or is already done with training.");
+if($const_step == 7) {
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/test');
+  exit();
+}
+
+if(getTutorStatus($link, $uid) != ("training" || "standby" || "enlisted" || "tutoring")) {
+    die("Error 552.12x - User has not initiated training.");
 }
 
 
@@ -32,6 +46,7 @@ if(isset($_GET['step'])) {
     $_SESSION['step_training'] = $_SESSION['step_training'] + 1;
 
     if($_SESSION['step_training'] == 7) {
+      updateTrainingStep($link, $_SESSION['step_training'], $uid);
       unset($_SESSION['step_training']);
       header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/test');
       exit();
@@ -61,6 +76,7 @@ if(isset($_GET['step'])) {
 $step = $_SESSION['step_training'];
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+
 ?>
 
 
@@ -110,10 +126,12 @@ tr:nth-child(even) {
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">SEP Tutor Training </h1>
+            <h1 class="text-white font-weight-bold">SEP Tutor Training <?php if($completedTraining) {?> (Reviewing) <?php } ?></h1>
             <div class="custom-breadcrumbs">
             <span class="mx-2 slash">To return to the tutor start page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/tutor/start"><b><u>click here</u></b>.</a>
         
+
+            <?php if(!$completedTraining) { ?>
             <div style='position: absolute;'>
                 <div style='position: relative; left: 650px; bottom: 150px;'>
                     <?php
@@ -125,6 +143,7 @@ tr:nth-child(even) {
                     </div>
                 </div>
             </div>
+            <?php } ?>
 
 
 
@@ -211,7 +230,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <p class="lead">            
         So, what is in it for me? (Besides becoming an absolute boss!)
         <br>
-        Panic Study helps facilitate personalized study plans and the matching of tutors and tutees but <u>we don't</u> sign off on your hours!
+        Panic Study helps facilitate personal study plans and the matching of tutors and tutees but <u>we don't</u> sign off on your hours!
         <br>
         <br>
         Your study club has <b><u>club admins</b></u>, who are faculty from your school, that will sign off on your hours.
@@ -222,7 +241,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <br>
             <br>
             <li>Each session you will tutor lasts <b style='color: black;'><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> minutes</b> for the <u>tutees</u>. </li>
-            <li><b>You</b>, on the other hand will be planning the questions, reviewing each tutee's <b>personalized study plans (PSPs)</b>, and
+            <li><b>You</b>, on the other hand will be planning the questions, reviewing each tutee's <b>personal study plans (PSPs)</b>, and
                   filling out the <b>post-session progress surveys</b> for each tutee.</li>
             <li>Your admins have set a <b style='color: darkblue;'><u>time multiplier</u></b> of <b style='color: darkblue;'><u><?php echo htmlspecialchars(getSEPmultiplier($link, $cid)); ?></u></b>
             that adds on <b><?php echo htmlspecialchars($timeDifference); ?> minutes</b> of community service time to each session to account for the time
@@ -348,7 +367,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <li>You will prepare the previously missed test questions that are due for <b style='color: darkslategrey;'>spaced repetition</b>. Make sure you review
                 them so you can explain them well!</li>
             <li>You will also need to review the <b>pre-determined questions</b> that the tutees requested to look at. 
-                This can be found in the personalized study plans.</li>
+                This can be found in the personal study plans.</li>
         </ol>
         <br>
         <ol><i style='color: darkolivegreen;'><u>What will happen during the session?</u></i>
@@ -370,7 +389,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
         <br>
         <ol><i style='color: darkolivegreen;'><u>What happens after the tutoring session?</u></i>
             <li>You will have to fill out a <b>short post-session progress survey</b> for each tutee.</li>
-            <li>You also need to wrap up the personalized study plans of each tutee if you haven't finished them
+            <li>You also need to wrap up the personal study plans of each tutee if you haven't finished them
               during the meeting.</li>
         </ol>
 
@@ -919,7 +938,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <h2 class="section-title mb-3">Personalised Study Plans? Sounds fancy.</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
-        <p>In this part, we will fully go into the <b>personalized study plans</b> you'll have to modify.</p>
+        <p>In this part, we will fully go into the <b>personal study plans</b> you'll have to modify.</p>
         <br>
       <span>Keep in mind the <b style='color: darkblue;'>ASF</b> acronym, as this lays the foundation for all PSPs.
         <br>
@@ -945,7 +964,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
         <ul>
             <br>
             <br>
-            <li><b style='color: darkslategrey;'>Personalized Study Plan (PSP)</b> - Profiles of each individual tutee containing <b>past questions</b> 
+            <li><b style='color: darkslategrey;'>personal Study Plan (PSP)</b> - Profiles of each individual tutee containing <b>past questions</b> 
             that the tutee missed. They become accessible to you <b>as soon as</b> you get matched with your session's group. <b style="color: green;">This will be located 
             in the portal. </b>You lose access to them <b>12 hours</b> after the tutoring session occured.</li>
             <li><b style='color: darkslategrey;'>Session Group Chat</b> - This will also be found in the portal when you get matched with your session's group.</li>
@@ -1063,8 +1082,12 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
 
             </li>
             <li>
-            There will always be <b>30 math questions and 30 grammar questions</b> in the pool. Every tutee can ask to review
-            up to five math/grammar questions. These will be automatically added to the question pool and prioritized for you.
+            There will always be <b>30 math questions and 30 grammar questions</b> in the pool.
+            We will throw in filler questions that vary in difficulty.
+            Some questions we throw in are notoriously difficult for Panic Study users
+            but provide the most insight. <u>We will star these questions</u> so that you can review them before the meeting
+            and be able to explain them. (There is usually about 3 of these in the question pool)
+            Every tutee can ask to review up to five math/grammar questions. These will be automatically added to the question pool and prioritized for you.
 
             If you don't get through all of them,
             don't worry. These questions will be postponed for their next tutoring session.</li>
@@ -1077,7 +1100,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             </li>
       </ul>
 
-      <span><b><i>Phew!</i></b> Did you catch all that? That was certainly a lot.</span>
+      <span><b><i>Phew!</i></b> Did you catch all that? That was a lot.</span>
 
 
       </div>
@@ -1187,6 +1210,47 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   </div>
 </section>
 
+
+
+
+
+<section class="site-section pt-0">
+<br>
+  <div class="container">
+    <div class="row align-items-center">
+          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+            <h2 class="section-title mb-3">6.3 - About that quiz...</h2>
+            <hr>
+            <p class="lead">You are unstoppable! Keep the momentum going.
+            <hr>
+
+            <li>We want to ensure that this quiz is just rigorous enough to prevent unhelpful tutors.
+                Here is some information regarding the quiz:
+                <ul>   
+                  <li><b>Time Counter</b> - Because this technically an open-textbook quiz, there is a time counter.
+                  This time may be sent to your school's club administrator <b>if it is too <u>high</u></b>.</li>
+                  <li><b>Question Count</b> - There are only <b>9</b> MCQ questions.</li>
+                  <li><b>Passing Score</b> - To pass, you need to get 7 right.</li>
+                  <li><b>Lock Down</b> - The website will lock down for you during the test. You won't be able to access the 
+                      training or any other page of the site.</li>
+                  <li><b>After the Quiz</b> - You are always welcome to check back to the training for
+                  a refresher!</li>
+                </ul>
+            </li>
+            <li>When you are ready, hit the green button at the bottom right of this page! Good luck!</li>
+      </ul>
+
+
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
 <?php } ?>
 
 
@@ -1267,10 +1331,15 @@ if(($_SESSION['step_training'] == $const_step) && ($const_step != 6)) {$continue
       <button onclick="window.location.href = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training?step=up'" id="step-up-btn" disabled="disabled" class="step-up-btn btn btn-dark btn-md px-4 border-width-2"><i class="fa-solid fa-arrow-right"></i></button>
 
       
-      <?php } else { ?>
+      <?php } else { 
+        if(!$completedTraining) { ?>
+
+
       <div style="position: absolute;"><span style="position: relative; bottom: 35px;"><i>Finalizado!</i></span></div>
       <button onclick="window.location.href = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training?step=up'" id="step-up-btn" disabled="disabled" class="step-up-btn btn btn-dark btn-md px-4 border-width-2" style='background-color: darkgreen'>QUIZ</button>
-      <?php } ?>
+      
+      
+      <?php }} ?>
     
 
 

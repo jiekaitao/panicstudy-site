@@ -67,7 +67,7 @@
         </a>
       </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Student Educator Program</h2>
+            <h2 class="section-title mb-3">Student Educator Program (Getting Started as a Tutor)</h2>
             <p class="lead">Becoming a peer student-educator is an incredible opportunity to challenge yourself. <br>
         <p>But first - a few things...</p>
         <br>
@@ -92,7 +92,7 @@
 
             <br>
 
-          <li>Because this program involves planning <b>personalized study plans for student tutees</b>, you will need a good understanding of how to
+          <li>Because this program involves planning <b>personal study plans for student tutees</b>, you will need a good understanding of how to
              use certain <b>online services</b> like Google Drive, Google Sheets, and Zoom. </li>
 
              <br>
@@ -244,7 +244,7 @@
                   is always room for improvements in focus-retention. <i>(More tips coming in step 4)</i -->
 
         <p class="mb-0 font-weight-bold">Step 5</p>
-        <p class="mb-4">Organizing personalized study plans for tutees.</p>
+        <p class="mb-4">Organizing personal study plans for tutees.</p>
 
         <p class="mb-0 font-weight-bold">Step 6</p>
         <p class="mb-4">Post-session achievement surveys and summary.</p>
@@ -257,6 +257,76 @@
   </div>
 </div>
 </section>
+
+
+
+<?php } elseif(getTutorStatus($link, $_SESSION['id']) == "standby" || "enlisted" || "tutoring") { ?>
+
+  <section class="site-section" id="next-section">
+<div class="container groove" style='bottom: 15px; border-radius: 45px; color: purple;'>
+  <div class="row" style='margin-top: 45px;'>
+    <div class="col-lg-6 mb-5 mb-lg-0">
+    <br>
+    <center>
+    <h3>Training Status</h3>
+    <br>
+    <br>
+    <p>You are all done! Remember, you'll get 30 minutes of community service for having completed the training <u>after</u> you
+    tutor your first session. We suggest looking over training part 6.2 before you tutor your first session. 
+      <br>
+      <br>
+      <br>
+      <b style='color: darkblue;'>Thank you for completing the training. You're all set to enlist in the SEP page.</b>
+    <br> 
+    <br>
+    <br>
+  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: darkgreen;'>Back to SEP Page &#8594;</a>
+  <br>
+  <br>
+  <br>
+  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: blue;'>Review Training Material &#8594;</a>
+  <br>
+
+
+    </center>
+    </div>
+    <div class="col-lg-5 ml-auto">
+    <hr width="1" size="500">
+      <div class="p-4 mb-3 bg-white">
+        <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Training Steps <i class="fa-solid fa-bullseye"></i></h3>
+        <hr>
+        <br>
+        <p class="mb-0 font-weight-bold">Step 1</p>
+        <p class="mb-4">Agreement and general overview of the program.</p>
+
+        <p class="mb-0 font-weight-bold">Step 2</p>
+        <p class="mb-4">Effective vs ineffective methods of tutoring.</p>
+
+        <p class="mb-0 font-weight-bold">Step 3</p>
+        <p class="mb-4">Using the group chatroom to arrange meetings.</p>
+
+        <p class="mb-0 font-weight-bold">Step 4</p>
+        <p class="mb-4">The promise of secrecy and sensitivity/speech training.</p>
+
+        <!-- Don't let your tutees <b style='color: red;'><u>zone out.</b></u>
+                  If they do, try to get into the mindset that lets you improve on it! Don't blame them immediately because there are
+                  is always room for improvements in focus-retention. <i>(More tips coming in step 4)</i -->
+
+        <p class="mb-0 font-weight-bold">Step 5</p>
+        <p class="mb-4">Organizing personal study plans for tutees.</p>
+
+        <p class="mb-0 font-weight-bold">Step 6</p>
+        <p class="mb-4">Post-session achievement surveys and summary.</p>
+
+        <br>
+        <br>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
 <?php } ?>
 
 <br>

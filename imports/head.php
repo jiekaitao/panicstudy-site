@@ -2,6 +2,16 @@
 //HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
 // Include config file for refreshdata (inherited from imports/login.php)
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+
+if(($_SESSION['page'] != "SEP Test") && (checkLI())) {
+  include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+  $const_step = getTrainingStep($link, $_SESSION['id']);
+    if($const_step == 7) {
+        header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/test');
+        exit();
+    }
+}
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
 //Special version of setNull for $loggedin.
@@ -1158,12 +1168,14 @@ input:checked + .slider:before {
   </head>
   <body id="top">
 
-  <!--div id="overlayer"></div>
+  <?php if(isset($showLoader)) { ?>
+  <div id="overlayer"></div>
   <div class="loader">
     <div class="spinner-border text-primary" role="status">
       <span class="sr-only">Loading...</span>
     </div>
-  </div-->
+  </div>
+  <?php } ?>
     
 <!-- Toast Bars -->
 

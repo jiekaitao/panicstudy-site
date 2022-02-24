@@ -161,7 +161,7 @@ class Mail implements \JsonSerializable
      * @param string $emailType Object type name: To, Cc or Bcc
      * @param string $email Recipient email address
      * @param string|null $name Recipient name
-     * @param Substitution[]|array|null $substitutions Personalized
+     * @param Substitution[]|array|null $substitutions personal
      *                                                 substitutions
      * @param int|null $personalizationIndex Index into the array of existing
      *                                       Personalization objects
@@ -302,7 +302,7 @@ class Mail implements \JsonSerializable
      *
      * @param string|To $to Email address or To object
      * @param string $name Recipient name
-     * @param array|Substitution[] $substitutions Personalized substitutions
+     * @param array|Substitution[] $substitutions personal substitutions
      * @param int|null $personalizationIndex Index into the array of existing
      *                                       Personalization objects
      * @param Personalization|null $personalization A pre-created
@@ -358,7 +358,7 @@ class Mail implements \JsonSerializable
      *
      * @param string|Cc $cc Email address or Cc object
      * @param string $name Recipient name
-     * @param Substitution[]|array|null $substitutions Personalized
+     * @param Substitution[]|array|null $substitutions personal
      *                                                 substitutions
      * @param int|null $personalizationIndex Index into the array of existing
      *                                       Personalization objects
@@ -414,7 +414,7 @@ class Mail implements \JsonSerializable
      *
      * @param string|Bcc $bcc Email address or Bcc object
      * @param string $name Recipient name
-     * @param Substitution[]|array|null $substitutions Personalized
+     * @param Substitution[]|array|null $substitutions personal
      *                                                 substitutions
      * @param int|null $personalizationIndex Index into the array of existing
      *                                       Personalization objects

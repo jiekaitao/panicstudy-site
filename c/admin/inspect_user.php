@@ -1,5 +1,6 @@
 <?php session_start();
 
+$showLoader = true;
 $displayHeadFoot = false;
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");

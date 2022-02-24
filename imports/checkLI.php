@@ -13,9 +13,9 @@ if($arg1 == "login") {
     }
 } elseif ($arg1 == "null") {
     if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-        return true;
-    } else {
         return false;
+    } else {
+        return true;
     }
 }
 

@@ -10,8 +10,9 @@
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     $club_id = getClubID($link, $_SESSION['domain']);
+    $user_id = $_SESSION['id'];
 
-    if((CheckEnrollment($link, $_SESSION['id'], $club_id) == false)) {
+    if((CheckEnrollment($link, $user_id, $club_id) == false)) {
       $_SESSION['NoticeNotEnrolled'] = "true";
       header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
       //Be sure to include exit, otherwise the new session variables don't save
@@ -365,8 +366,12 @@
 </div>
 
 
-
-
+<?php
+$passedTutorQuiz = false;
+if(getTutorStatus($link, $user_id) == "standby") {
+  $passedTutorQuiz = true;
+}
+?>
 
 <div class="container" style='position: relative; left: 105px; bottom: 105px; width: 1200px;'>
   <div class="row align-items-center">
@@ -377,23 +382,70 @@
         </div>
         <div class="contentBx" style='background-color: #1e1e63;'>
         <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
+
+          <?php if(!$passedTutorQuiz) { ?>
           <h2>Become a Peer Student Educator</h2>
+          <?php } else { ?>
+          <h2>Enlist/Standby as a Peer Student Educator</h2>
+          <?php } ?>
+
           <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
           <div class="size">
+
+          <?php if($passedTutorQuiz) { ?>
             <h3>Type</h3>
 
-            <span style='width: 189px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">SAT</span>
+            <span style='width: 189px; background-color: tomato;'>SAT</span>
 
-            <hr>
+            <!--hr>
             <span style='width: 215px; opacity: 0.3;'>ACT</span>
             <hr>
             <span style='width: 204px; opacity: 0.3;'>SUBJECTS</span>
+            <hr-->
+            <span style='width: 204px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Review Training</span>
+            
+
+
+
+
+            <?php } else { ?>
+
+              <h3>Peer Tutor Training</h3>
+
+              <span style='width: 708px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Find Out More</span>
+
+            <?php } ?>
+
           </div>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 <br>

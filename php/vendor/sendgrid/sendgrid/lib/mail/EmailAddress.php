@@ -20,7 +20,7 @@ class EmailAddress implements \JsonSerializable
      * to be be applied to the text and html content of the email body
      */
     private $substitutions;
-    /** @var $subject Subject The personalized subject of the email */
+    /** @var $subject Subject The personal subject of the email */
     private $subject;
 
 	/**
@@ -32,7 +32,7 @@ class EmailAddress implements \JsonSerializable
 	 * @param array|null  $substitutions An array of key/value substitutions to
 	 *                                   be be applied to the text and html content
 	 *                                   of the email body
-	 * @param string|null $subject       The personalized subject of the email
+	 * @param string|null $subject       The personal subject of the email
 	 * @throws \SendGrid\Mail\TypeException
 	 */
     public function __construct(
@@ -170,7 +170,7 @@ class EmailAddress implements \JsonSerializable
     /**
      * Add a subject to a EmailAddress object
      *
-     * @param string $subject The personalized subject of the email
+     * @param string $subject The personal subject of the email
      *
      * @throws \SendGrid\Mail\TypeException
      */
