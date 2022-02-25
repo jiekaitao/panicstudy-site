@@ -135,7 +135,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </tr>
       <tr>
         <td>Ryan Phinney</td>
-        <td>1 Hour UI/UX Dev & Alpha Tester</td>
+        <td>2 Hour UI/UX Dev, Editor, & Alpha Tester</td>
         <td>-</td>
         <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
       </tr>

@@ -21,6 +21,10 @@ if(isset($_SESSION['loggedin']) == false) {
   
 //Most of these are toasts
 //sql_err is an exception as the $_SESSION variable itself is the error message.
+setNullBool('failResponse');
+setNullBool('avgTimeFail');
+setNullBool('passResponse');
+
 setNull('ver_err');
 setNull('toast_survey');
 setNull('domain');

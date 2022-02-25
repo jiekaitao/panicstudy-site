@@ -14,8 +14,8 @@ function setNull($sessionVar) {
 
 function setNullBool($boolean_sess_value) {
 
-    if(isset($_SESSION['loggedin']) == false) {
-        $_SESSION['loggedin'] = false;
+    if(isset($_SESSION[$boolean_sess_value]) == false) {
+        $_SESSION[$boolean_sess_value] = false;
       } 
     
         if(!isset($_SESSION[$boolean_sess_value])) {

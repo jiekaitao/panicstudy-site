@@ -368,7 +368,7 @@
 
 <?php
 $passedTutorQuiz = false;
-if(getTutorStatus($link, $user_id) == "standby") {
+if(getTutorStatus($link, $user_id) == "standby" || "enlisted" || "tutoring") {
   $passedTutorQuiz = true;
 }
 ?>
@@ -457,11 +457,8 @@ if(getTutorStatus($link, $user_id) == "standby") {
         <ul class="job-listings mb-5">
 
 
-
-
-
           <?php
-            $sql = 'SELECT user_id, time_enlisted FROM tutors WHERE status="enlisted" ORDER BY time_enlisted DESC';
+            $sql = 'SELECT user_id, time_enlisted, enlisted_as FROM tutors WHERE status="enlisted" ORDER BY time_enlisted DESC';
 
             $result=mysqli_query($link,$sql);
             
@@ -469,81 +466,67 @@ if(getTutorStatus($link, $user_id) == "standby") {
             
             $user_idv = $row['user_id'];
             $time_enlistedv = $row['time_enlisted'];
+            $enlisted_asv = $row['enlisted_as'];
+
+
+            if($enlisted_asv == "SAT.MATH") {
+              $enlisted_asv_translated = "SAT Math Tutor";
+              $enlisted_asv_color = "#1e1e63";
+            }
+
+            if($enlisted_asv == "SAT.GRAMMAR") {
+              $enlisted_asv_translated = "SAT Grammar Tutor";
+              $enlisted_asv_color = "#3a3a94";
+            }
             ?>
             <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
 
-            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4" style='padding: 8px;'>
               <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2><?php echo htmlspecialchars(getName($link, getUsername($link, $user_idv))); ?></h2>
-                <strong>Study Pacts: <?php echo htmlspecialchars($associations_temp); ?></strong>
+                <h2><u><?php echo htmlspecialchars(getName($link, getUsername($link, $user_idv))); ?></u></h2>
+                <strong style='color: #1e1e63;'>Date Enlisted: <?php echo htmlspecialchars(date('m/d/Y', $time_enlistedv)); ?></strong>
               </div>
-              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> <?php echo htmlspecialchars($club_school_temp); ?>
-              </div>
+
               <div class="job-listing-meta">
-                <?php if($status_temp!="unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span> <?php } else { ?>
-                <span class="badge badge-danger">VERIFIED ✖ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span><?php } ?>
+                <h5>Enlisted As:</h5>
+
+                <span class="badge badge-danger" style='background-color: <?php echo htmlspecialchars($enlisted_asv_color) ?>;'><?php echo htmlspecialchars($enlisted_asv_translated) ?></span>
+
               </div>
+
             </div>
 
           </li>
 
 
           <?php
-            // close the result. (I commented this out because it's causing an unecessary error)
-            //mysqli_free_result($result);
-            // Close statement
-            mysqli_stmt_close($stmt);
             
             }
-          }
           ?>
 
 
         </ul>
-
-        <div class="row pagination-wrap">
-          <div class="col-md-6 text-center text-md-left mb-4 mb-md-0">
-            <span>Showing 1-7 Of <?php echo htmlspecialchars($row_cnt); ?> Online Study Clubs</span>
-          </div>
-          <div class="col-md-6 text-center text-md-right">
-            <div class="custom-pagination ml-auto">
-              <!--a href="#" class="prev">Prev</a>
-              <div class="d-inline-block">
-              <a href="#" class="active">1</a>
-              <a href="#">2</a>
-              <a href="#">3</a>
-              <a href="#">4</a>
-              </div>
-              <a href="#" class="next">Next</a-->
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-
-
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
 </section>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
 <?php
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");

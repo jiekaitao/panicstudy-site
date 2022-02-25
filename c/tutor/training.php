@@ -851,7 +851,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">4.2 - Like, um, effective speech?</h2>
             <hr>
-            <p class="lead">We all do it - use <b><u>filler words</u></b>. It is a side effect of thinking
+            <p class="lead">We all use them - <b><u>filler words</u></b>. They are an unintentional side effect of thinking
             and it serves to convey that we are not done talking but...<br>
 
             <li><b style='color: darkblue;'>Filler words</b> <u>should be avoided whenever possible.</u>
