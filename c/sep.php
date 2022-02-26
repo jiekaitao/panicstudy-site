@@ -368,7 +368,7 @@
 
 <?php
 $passedTutorQuiz = false;
-if(getTutorStatus($link, $user_id) == "standby" || "enlisted" || "tutoring") {
+if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
   $passedTutorQuiz = true;
 }
 ?>
@@ -395,7 +395,11 @@ if(getTutorStatus($link, $user_id) == "standby" || "enlisted" || "tutoring") {
           <?php if($passedTutorQuiz) { ?>
             <h3>Type</h3>
 
+            <?php if(getTutorStatus($link, $_SESSION['id']) == "standby") { ?>
             <span style='width: 189px; background-color: tomato;'>SAT</span>
+            <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "enlisted") { ?>
+            <span style='width: 189px; background-color: lime;'>SAT</span>
+            <?php } ?>
 
             <!--hr>
             <span style='width: 215px; opacity: 0.3;'>ACT</span>
