@@ -26,6 +26,8 @@ setNullBool('avgTimeFail');
 setNullBool('passResponse');
 
 setNull('ver_err');
+setNull('sat_randg');
+setNull('sat_math');
 setNull('toast_survey');
 setNull('domain');
 setNull('status_ads');

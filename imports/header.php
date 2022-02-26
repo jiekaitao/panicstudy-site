@@ -29,6 +29,7 @@ function getHeaderMode() {
   $_SESSION['page']=='Manage Admins' ||
   $_SESSION['page']=='Manage Club' ||
   $_SESSION['page']=='SEP - Getting Started as a Tutor' ||
+  $_SESSION['page']=='SEP - SAT Tutees Sign Up' ||
   $_SESSION['page']=='Check Hours Admin') { 
 
   //CLUBS HEADER MODE

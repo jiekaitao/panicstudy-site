@@ -7,6 +7,7 @@ checkLI("login");
 
 if($_SERVER["REQUEST_METHOD"] != "POST"){
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+    exit();
 }
 
 
