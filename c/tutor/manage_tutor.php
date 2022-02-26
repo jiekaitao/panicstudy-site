@@ -1,5 +1,4 @@
 <?php 
-$step = 0;
 session_start();
 $_SESSION['page'] = "SEP - Tutor Enlistment";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
@@ -346,7 +345,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                         </span>
                       <?php } elseif(getTutorStatus($link, $uid) == "enlisted") { ?>
                         <span style='color: black;'>
-                          You are currently <u style='color: green;'>are</u> enlisted as a tutor. <br>
+                          You <u style='color: green;'>are</u> currently enlisted as a tutor. <br>
                           You will be matched for a group session.<br><br>
                           You have been enlisted since <?php echo htmlspecialchars(date('m/d/Y', getTutorTimeEnlisted($link, $uid))); ?>.
                         </span>

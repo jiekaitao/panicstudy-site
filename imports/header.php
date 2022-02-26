@@ -105,13 +105,11 @@ function checkMisc() {
   $_SESSION['page']=='about Domains' || 
   $_SESSION['page']=='faq' || 
   $_SESSION['page']=='reset Password' || 
-  $_SESSION['page']=='ambassador_overview' || 
   $_SESSION['page']=='check Hours' || 
   $_SESSION['page']=='about Club Types' ||
   $_SESSION['page']=='Search Club' || 
   $_SESSION['page']=='credits' ||
   $_SESSION['page']=='tuteeform' ||
-  $_SESSION['page']=='nhsform' ||
   $_SESSION['page']=='tutor Form' ||
   $_SESSION['page']=='survey List' ||
   $_SESSION['page']=='student Educator Program' ||

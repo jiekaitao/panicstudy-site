@@ -522,18 +522,9 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
         </ul>
 </section>
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
 
+<div style='position: relative; top: 250px;'>
 <?php
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 ?>
+</div>

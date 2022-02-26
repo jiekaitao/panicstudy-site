@@ -1,137 +1,503 @@
 <?php 
-    session_start();
+session_start();
+$_SESSION['page'] = "SEP - SAT Tutees Sign Up";
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+checkLI("login");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 
+$cid = getClubID($link, $_SESSION['domain']);
+$uid = $_SESSION['id'];
+$session_length = getSEPsessionLength($link, $cid);
 
-    //Allows for header redirects after data has been outputted
-    //ob_start();
-    //Not needed now b/c head is imported after redirects
+if(getTutorStatus($link, $uid) != ("standby" || "tutoring" || "enlisted")) {
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+    exit();
+}
 
-
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-    include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-    include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
-    $club_id = getClubID($link, $_SESSION['domain']);
-
-    if((CheckEnrollment($link, $_SESSION['id'], $club_id) == false)) {
-      $_SESSION['NoticeNotEnrolled'] = "true";
-      header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
-      //Be sure to include exit, otherwise the new session variables don't save
-      exit();
-    }
-
-
-    if(getClubStatus($link, $_SESSION['domain'])=="unverified" || 0) {
-      $_SESSION['NoticeNotEnrolled'] = "true";
-      header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
-      //Be sure to include exit, otherwise the new session variables don't save
-      exit();
-    }
-
-
-    $_SESSION['page'] = "SEP - SAT Tutees Sign Up";
-    include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-
-
-
+$displayHeadFoot = false;
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 ?>
 
-<!DOCTYPE html>
 
 
-<!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg');" id="home-section">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Becoming an SEP Peer Tutor </h1>
-        <div class="custom-breadcrumbs">
-        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
-        <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">Student Educator Program (SEP)</a></span><span class="mx-2 slash">/</span>
-        <span class="text-white"><strong>Getting Started as a Peer Tutor</strong></span>
+
+<!doctype html>
+<html lang="en">
+
+
+<style>
+    .btn {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    /*Other styles*/
+    }
+
+    table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+    }
+
+    td, th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+    }
+
+    tr:nth-child(even) {
+    background-color: #dddddd;
+    }
+
+    .pane {
+    display: inline-block;
+    overflow-y: scroll;
+    max-height: 600px;
+    width: 1170px;
+    }
+
+
+    select {
+
+  /* styling */
+  background-color: white;
+  border: thin solid black;
+  border-radius: 4px;
+  display: inline-block;
+  font: inherit;
+  line-height: 1.5em;
+  padding: 0.5em 3.5em 0.5em 1em;
+
+  /* reset */
+
+  margin: 0;      
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  }
+
+
+  /* arrows */
+
+  select.classic {
+  background-image:
+    linear-gradient(45deg, transparent 50%, green 50%),
+    linear-gradient(135deg, green 50%, transparent 50%),
+    linear-gradient(to right, lime, lime);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    100% 0;
+  background-size:
+    5px 5px,
+    5px 5px,
+    2.5em 2.5em;
+  background-repeat: no-repeat;
+  }
+
+  select.classic:focus {
+  background-image:
+    linear-gradient(45deg, white 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, white 50%),
+    linear-gradient(to right, gray, gray);
+  background-position:
+    calc(100% - 15px) 1em,
+    calc(100% - 20px) 1em,
+    100% 0;
+  background-size:
+    5px 5px,
+    5px 5px,
+    2.5em 2.5em;
+  background-repeat: no-repeat;
+  border-color: grey;
+  outline: 0;
+  }
+
+
+
+
+  select.round {
+  background-image:
+    linear-gradient(45deg, transparent 50%, gray 50%),
+    linear-gradient(135deg, gray 50%, transparent 50%),
+    radial-gradient(#ddd 70%, transparent 72%);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    calc(100% - .5em) .5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1.5em 1.5em;
+  background-repeat: no-repeat;
+  }
+
+  select.round:focus {
+  background-image:
+    linear-gradient(45deg, white 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, white 50%),
+    radial-gradient(gray 70%, transparent 72%);
+  background-position:
+    calc(100% - 15px) 1em,
+    calc(100% - 20px) 1em,
+    calc(100% - .5em) .5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1.5em 1.5em;
+  background-repeat: no-repeat;
+  border-color: green;
+  outline: 0;
+  }
+
+
+
+
+
+  select.minimal {
+  background-image:
+    linear-gradient(45deg, transparent 50%, gray 50%),
+    linear-gradient(135deg, gray 50%, transparent 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    calc(100% - 2.5em) 0.5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+  background-repeat: no-repeat;
+  }
+
+  select.minimal:focus {
+  background-image:
+    linear-gradient(45deg, green 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, green 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 15px) 1em,
+    calc(100% - 20px) 1em,
+    calc(100% - 2.5em) 0.5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+  background-repeat: no-repeat;
+  border-color: green;
+  outline: 0;
+  }
+
+
+  select:-moz-focusring {
+  color: transparent;
+  text-shadow: 0 0 0 #000;
+  }
+
+
+
+</style>
+
+
+    <!-- HOME -->
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg');" id="home-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7">
+            <h1 class="text-white font-weight-bold">SEP - SAT Tutor Enlistment</h1>
+            <div class="custom-breadcrumbs">
+            <span class="mx-2 slash">To return to the SEP information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep"><b><u>click here</u></b>.</a>
+            <?php if(getTutorStatus($link, $uid) == 'tutoring') { ?>
+            <br>
+            <span class="mx-2 slash" style='color: orange;'>You cannot modify your settings right now because you are reserved for a tutoring session.</span>
+            <?php } ?>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
+<br>
+<br>
+<br>
+
+
+<style>
+    #myInput {
+    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
+    background-position: 10px 12px; /* Position the search icon */
+    background-repeat: no-repeat; /* Do not repeat the icon image */
+    width: 100%; /* Full-width */
+    font-size: 16px; /* Increase font-size */
+    padding: 12px 20px 12px 40px; /* Add some padding */
+    border: 1px solid #ddd; /* Add a grey border */
+    margin-bottom: 12px; /* Add some space below the input */
+    }
+
+    #myTable {
+    border-collapse: collapse; /* Collapse borders */
+    width: 100%; /* Full-width */
+    border: 1px solid #ddd; /* Add a grey border */
+    font-size: 18px; /* Increase font-size */
+    }
+
+    #myTable th, #myTable td {
+    text-align: left; /* Left-align text */
+    padding: 12px; /* Add padding */
+    }
+
+    #myTable tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd; 
+    }
+
+    #myTable tr.header, #myTable tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+    }
+
+    table {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    td, th {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 8px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #dddddd;
+    }
+</style>
 </section>
-<section class="form" style="background-color: #ffffff;" id="form-section">
-<br>
-<br>
-<br>
+
+    <section class="site-section" id="accordion" style="position: relative; bottom: 100px; <?php if(getTutorStatus($link, $uid) == 'tutoring') { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?> ">
+      <div class="container">
+        
+        <div class="row accordion justify-content-center block__76208">
+          <div class="col-lg-12 ml-auto">
+            <b>SEP Tutor Enrollment</b>
+            <br>
+            <p>Please ensure that this information is updated on the regular! Remember, you will have to
+               enlist again after each tutoring session.
+               <hr>
+                <a href='https://blog.prepscholar.com/new-sat-conversion-chart-old-2400-to-new-1600' target='_blank'>2400 to 1600 Conversion Tool (Prepscholar)</a><br>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training" target="_blank">Review Peer Tutor Training</a>
+              </p>
+
+            <table id="myTable">
+              <tr class="header">
+                <th style="width:40%;">Setting</th>
+                <th style="width:40%;">Description</th>
+                <th style="width:20%;">Value</th>
+              </tr>
+
+            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/php/manage_tutor.php" method="post">
+            <!-- Special pencil button -->
+            <div style='position: absolute;'>
+            <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;">
+                <div>
+                    <div class="pencil"></div>
+                    <div class="folder">
+                        <div class="top">
+                            <svg viewBox="0 0 24 27">
+                                <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
+                            </svg>
+                        </div>
+                        <div class="paper"></div>
+                    </div>
+                </div>
+                Save Settings
+            </button>
+            </div>
+
+
+            <tr style='background-color: white;'>
+                  <td><b><u>Tutoring</u></u></b>
+
+                  <?php if(getTutorStatus($link, $uid) == "enlisted") { ?><b style='color: lime'>&#11044;</b> - Enlisted<br> <?php } ?>
+                  <?php if(getTutorStatus($link, $uid) == "standby") { ?><b style='color: tomato'>&#11044;</b> - On Standby<?php } ?>
+                  <?php if(getTutorStatus($link, $uid) == "tutoring") { ?><b style='color: violet'>&#11044;</b> - Tutoring<br><br><?php } ?>
+
+
+                  </td>
+                  <td>You can only enlist as one type of tutor at a time. Your priority in the matching 
+                      algorithm is proportional to the time you wait. <b>We'll send you an email when you
+                      get matched with a group. <hr>
+                      <?php if(getTutorStatus($link, $uid) == "standby") { ?>
+                        <span style='color: black;'>
+                          You are currently <u style='color: darkred;'>not</u> enlisted as a tutor. <br>
+                          You will not be matched for a group session.<br><br>
+                          <?php if(getTutorTimeEnlisted($link, $uid) == 0) { ?>
+                            You have never enlisted before.
+                          <?php }  else { ?> 
+                            You have been on standby since <?php echo htmlspecialchars(date('m/d/Y', getTutorTimeEnlisted($link, $uid))); ?>.
+                          <?php } ?>
+                        </span>
+                      <?php } elseif(getTutorStatus($link, $uid) == "enlisted") { ?>
+                        <span style='color: black;'>
+                          You <u style='color: green;'>are</u> currently enlisted as a tutor. <br>
+                          You will be matched for a group session.<br><br>
+                          You have been enlisted since <?php echo htmlspecialchars(date('m/d/Y', getTutorTimeEnlisted($link, $uid))); ?>.
+                        </span>
+                      <?php } ?>
+                        </b>
+              </td>
+                  
+                  <td>
+                    <center>
+                    <!--select class="classic">
+                      <option>CSS SELECT arrow (classic)</option>
+                      <option>No external background image</option>
+                      <option>No wrapper</option>
+                    </select>
+                    <br><br>
+                    <select class="round">
+                      <option>CSS SELECT arrow (round)</option>
+                      <option>No external background image</option>
+                      <option>No wrapper</option>
+                    </select>
+                    <br><br-->
+                    <select class="minimal" name="enlisted_as">
+                      <option value='NULL' <?php if (getTutorEnlistedAs($link, $uid) == "NULL") { ?>selected<?php } ?>><b>Standby</b></option>
+                      <option value='NULL'></option>
+                      <option value='SAT.MATH' <?php if (getTutorEnlistedAs($link, $uid) == "SAT.MATH") { ?>selected<?php } ?>>SAT - Math Tutor</option>
+                      <option value='SAT.GRAMMAR' <?php if (getTutorEnlistedAs($link, $uid) == "SAT.GRAMMAR") { ?>selected<?php } ?>>SAT - Reading + Grammar Tutor</option>
+                    </select>
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+              <tr style='background-color: lightgray'>
+                <td></td>
+                <td><b>Required Peer Tutor Information</b></td>
+                <td></td>
+            </tr>
+
+
+
+
+            <tr style='background-color: white;'>
+                  <td><b>SAT Tutoring Math Score <span style='color: red;'>*</span></b></td>
+                  <td>Please write your combined SAT math calculator and math no calculator sections score. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
+                      for the section that you will tutor. Please remember that your school's administrators may verify these scores on their end.
+                      <hr>
+                      <?php if(getTutorSATmathScore($link, $uid) >= getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))) { ?>
+                        <b style='color: green;'>You meet the SAT Math minimum to tutor SAT math at your school.</b>
+                      <?php }  else { ?>
+                        <b style='color: chocolate;'>You do not meet the SAT Math minimum to tutor SAT math at your school.</b>
+                      <?php } ?>
+              </td>
+                  
+                  <td>
+                    <center>
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_math_score" placeholder="SAT Math Score" value="<?php echo htmlspecialchars(getTutorSATmathScore($link, $uid)); ?>" required>
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+              <tr style='background-color: white;'>
+                  <td><b>SAT Tutoring Reading & Writing Score <span style='color: red;'>*</span></b></td>
+                  <td>Please write your combined SAT reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
+                      for the section that you will tutor. Please remember that your school's administrators may verify these scores on their end.
+                    <hr>
+                    <?php if(getTutorRandgScore($link, $uid) >= getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))) { ?>
+                      <b style='color: green;'>You meet the SAT Reading & Writing minimum to tutor SAT grammar at your school.</b>
+                    <?php }  else { ?>
+                      <b style='color: chocolate;'>You do not meet the SAT Reading & Writing minimum to tutor SAT grammar at your school.</b>
+                    <?php } ?>
+              </td>
+                  
+                  <td>
+                    <center>
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_randg_score" placeholder="SAT Reading & Grammar Score" value="<?php echo htmlspecialchars(getTutorRandgScore($link, $uid)); ?>" required>
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+              <tr style='background-color: white;'>
+                  <td><b>Phone Number <span style='color: red;'>*</span></b></td>
+                  <td>Your phone number will <u>only be accessible</u> to your school admin and Panic Study. It is only used in the event 
+                    that there are issues with the session group chat or email.
+              </td>
+                  
+                  <td>
+                    <center>
+                      <input type="tel" class="form-control" style='width: 80%;' name="phone_num" placeholder="Phone #" onkeydown="phoneNumberFormatter()" id="phone-number" value="<?php echo htmlspecialchars(getTutorPhoneNumber($link, $uid)); ?>" required>
+
+                    <script>
+                      function formatPhoneNumber(value) {
+                        if (!value) return value;
+                        const phoneNumber = value.replace(/[^\d]/g, '');
+                        const phoneNumberLength = phoneNumber.length;
+                        if (phoneNumberLength < 4) return phoneNumber;
+                        if (phoneNumberLength < 7) {
+                          return `(${phoneNumber.slice(0, 3)}) ${phoneNumber.slice(3)}`;
+                        }
+                        return `(${phoneNumber.slice(0, 3)}) ${phoneNumber.slice(
+                          3,
+                          6
+                        )}-${phoneNumber.slice(6, 9)}`;
+                      }
+
+                      function phoneNumberFormatter() {
+                        const inputField = document.getElementById('phone-number');
+                        const formattedInputValue = formatPhoneNumber(inputField.value);
+                        inputField.value = formattedInputValue;
+                      }
+                    </script>
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+
+
+
+
+
+
+
+
+              </form>
+            </table>
+
 
 <section class="site-section pt-0">
 <br>
   <div class="container">
     <div class="row align-items-center">
-      <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
-          <img src="https://jiekaitao.github.io/assets/ps-img/become_pse_page.png" alt="Image" class="img-fluid img-shadow" alt="animated" />
-        </a>
-      </div>
-          <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Student Educator Program (Getting Started as a Tutor)</h2>
-            <p class="lead">Becoming a peer student-educator is an incredible opportunity to challenge yourself. <br>
-        <p>But first - a few things...</p>
-        <br>
-        <ul>
-          <li>There is a score minimum for potential peer tutors. You will have to <u>self-certify</u> that you meet the score that 
-              concerns the SAT section you will be tutoring. <!-- Your conselor does/does not require approval -->
-          </li>
-          <br>
-          <li>Your study club's administrator has set the following minimums for peer tutors:
-            <ul>
-              <li><b>SAT Math Score</b> for SAT math tutors: <span style='color: blue;'><b><?php echo htmlspecialchars(getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))); ?></b></span></li>
-              <li><b>SAT Reading Score</b> for SAT grammar tutors: <span style='color: blue;'><b><?php echo htmlspecialchars(getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))); ?></b></span></li>
-            </ul>
-          </li>
-
-          <hr>
-
-          <li>A <b>30-minute Tutor Training Course</b> is <u>mandatory</u>. This brushes on
-              sensitivity, public speaking, and logistics training for the program.
-
-            <i>There will be a short multiple choice quiz at the end.</i></li>
-
-            <br>
-
-          <li>Because this program involves planning <b>personal study plans for student tutees</b>, you will need a good understanding of how to
-             use certain <b>online services</b> like Google Drive, Google Sheets, and Zoom. </li>
-
-             <br>
-
-          <li>Each tutoring session lasts <b><?php echo htmlspecialchars(getSEPsessionLength($link, getClubID($link, $_SESSION['domain']))); ?></b> minutes, as set by your school's admin. </li>
-
-          <br>
-
-      </ul>
-      <br>
-      <b> Scroll down below to get started. </b>
-      <hr>
-      </div>
-    </div>
-  </div>
-
-
-  <?php if(getTutorStatus($link, $_SESSION['id']) == false) { ?>
-<section class="site-section" id="next-section">
-  <div class="container groove" style='bottom: 15px; border-radius: 45px;'>
+    <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+    <div class="container groove" style='bottom: 15px; border-radius: 45px;'>
     <div class="row" style='margin-top: 45px;'>
       <div class="col-lg-6 mb-5 mb-lg-0">
       <br>
       <center>
-      <h3>Agreement</h3>
+      <h3>Enlisting</h3>
       <br>
       <br>
-      <p>Becoming a peer tutor will require that you take an online 30-minute video course with a MCQ test at the end. 
+      <p>You can enlist and standby as many times as you want. Please remember to standby when your 
+         time commitment situation has changed.
         <br>
         <br>
-        You will get credit for this time for the course <b>after</b> you tutor your first session.
+        Please review the agreements to the right carefully.
         <br>
         <br>
         <br>
-        <b style='color: purple;'>By clicking the button below, you are agreeing to the terms to the right.</b>
+        <b style='color: purple;'>By enlisting as a peer tutor, you are agreeing to the terms to the right.</b>
       <br> 
       <br>
       <br>
-    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training_begin" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: #5cb860;'>I AGREE &#8594;</a>
     <br>
 
 
@@ -146,7 +512,8 @@
           <hr>
           <br>
           <p class="mb-0 font-weight-bold">Agreement 1 <i class="fas fa-clock"> </i></p>
-          <p class="mb-4">I will commit to the 30-minute peer tutor training and the sessions I will tutor.</p>
+          <p class="mb-4">I will commit to the full <?php echo htmlspecialchars($session_length); ?> minute session and to the 
+          planning of the session.</p>
 
           <p class="mb-0 font-weight-bold">Agreement 2 <i class="fa-solid fa-pencil"></i></p>
           <p class="mb-4">I understand that my school will be signing off on my community service and that 
@@ -168,7 +535,6 @@
       </div>
     </div>
   </div>
-</section>
 
 
 
@@ -178,195 +544,166 @@
 
 
 
-<?php } elseif(getTutorStatus($link, $_SESSION['id']) == "training") { ?>
 
-
-
-
-<section class="site-section" id="next-section">
-<div class="container groove" style='bottom: 15px; border-radius: 45px; color: purple;'>
-  <div class="row" style='margin-top: 45px;'>
-    <div class="col-lg-6 mb-5 mb-lg-0">
-    <br>
-    <center>
-    <h3>Training Status</h3>
-    <br>
-    <br>
-    <p>You are currently on step <b style="color: red;"><?php echo htmlspecialchars(getTrainingStep($link, $_SESSION['id'])); ?></b> / <b>6</b> of the training.
-      <br>
-      <br>
-      Reminder: You will get credit for training time <b>after</b> you tutor your first session.
-      <br>
-      <br>
-      <br>
-      <b style='color: darkblue;'>Click the button below to continue your training.</b>
-    <br> 
-    <br>
-    <br>
-  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: darkred;'>Continue Training &#8594;</a>
-  <br>
-  <br>
-  <i style='position: relative; top: 50px;'>Training Progress</i>
-
-  <?php
-      $ratio = (getTrainingStep($link, $_SESSION['id']) / 0.06);
-    ?>
-
-
-  <div class="progress-bar green stripes">
-      <span style="width: <?php echo htmlspecialchars($ratio); ?>%"></span>
-  </div>
-
-
-
-    </center>
-    </div>
-    <div class="col-lg-5 ml-auto">
-    <hr width="1" size="500">
-      <div class="p-4 mb-3 bg-white">
-        <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Training Steps <i class="fa-solid fa-bullseye"></i></h3>
-        <hr>
-        <br>
-        <p class="mb-0 font-weight-bold">Step 1</p>
-        <p class="mb-4">Agreement and general overview of the program.</p>
-
-        <p class="mb-0 font-weight-bold">Step 2</p>
-        <p class="mb-4">Effective vs ineffective methods of tutoring.</p>
-
-        <p class="mb-0 font-weight-bold">Step 3</p>
-        <p class="mb-4">Using the group chatroom to arrange meetings.</p>
-
-        <p class="mb-0 font-weight-bold">Step 4</p>
-        <p class="mb-4">The promise of secrecy and sensitivity/speech training.</p>
-
-        <!-- Don't let your tutees <b style='color: red;'><u>zone out.</b></u>
-                  If they do, try to get into the mindset that lets you improve on it! Don't blame them immediately because there are
-                  is always room for improvements in focus-retention. <i>(More tips coming in step 4)</i -->
-
-        <p class="mb-0 font-weight-bold">Step 5</p>
-        <p class="mb-4">Organizing personal study plans for tutees.</p>
-
-        <p class="mb-0 font-weight-bold">Step 6</p>
-        <p class="mb-4">Post-session achievement surveys and summary.</p>
-
-        <br>
-        <br>
-        </div>
       </div>
     </div>
   </div>
-</div>
 </section>
 
 
-
-<?php } elseif(getTutorStatus($link, $_SESSION['id']) == "standby" || "enlisted" || "tutoring") { ?>
-
-  <section class="site-section" id="next-section">
-<div class="container groove" style='bottom: 15px; border-radius: 45px; color: purple;'>
-  <div class="row" style='margin-top: 45px;'>
-    <div class="col-lg-6 mb-5 mb-lg-0">
-    <br>
-    <center>
-    <h3>Training Status</h3>
-    <br>
-    <br>
-    <p>You are all done! Remember, you'll get 30 minutes of community service for having completed the training <u>after</u> you
-    tutor your first session. We suggest looking over training part 6.2 before you tutor your first session. 
-      <br>
-      <br>
-      <br>
-      <b style='color: darkblue;'>Thank you for completing the training. You're all set to enlist in the SEP page.</b>
-    <br> 
-    <br>
-    <br>
-  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: darkgreen;'>Back to SEP Page &#8594;</a>
-  <br>
-  <br>
-  <br>
-  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: blue;'>Review Training Material &#8594;</a>
-  <br>
+<br>
+<br>
 
 
-    </center>
-    </div>
-    <div class="col-lg-5 ml-auto">
-    <hr width="1" size="500">
-      <div class="p-4 mb-3 bg-white">
-        <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Training Steps <i class="fa-solid fa-bullseye"></i></h3>
-        <hr>
-        <br>
-        <p class="mb-0 font-weight-bold">Step 1</p>
-        <p class="mb-4">Agreement and general overview of the program.</p>
+<script>
 
-        <p class="mb-0 font-weight-bold">Step 2</p>
-        <p class="mb-4">Effective vs ineffective methods of tutoring.</p>
+count = 0;
 
-        <p class="mb-0 font-weight-bold">Step 3</p>
-        <p class="mb-4">Using the group chatroom to arrange meetings.</p>
+function getEventType(event) {
+  if(count == 0) {
 
-        <p class="mb-0 font-weight-bold">Step 4</p>
-        <p class="mb-4">The promise of secrecy and sensitivity/speech training.</p>
 
-        <!-- Don't let your tutees <b style='color: red;'><u>zone out.</b></u>
-                  If they do, try to get into the mindset that lets you improve on it! Don't blame them immediately because there are
-                  is always room for improvements in focus-retention. <i>(More tips coming in step 4)</i -->
+    $.toast({
+        heading: 'Reminder',
+        text: 'Please remember to save your settings using the "save" button at the top.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
 
-        <p class="mb-0 font-weight-bold">Step 5</p>
-        <p class="mb-4">Organizing personal study plans for tutees.</p>
 
-        <p class="mb-0 font-weight-bold">Step 6</p>
-        <p class="mb-4">Post-session achievement surveys and summary.</p>
 
-        <br>
-        <br>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-</section>
 
+
+
+  }
+  count++;
+}
+
+
+document.addEventListener('keypress', getEventType, false); // second
+
+
+
+
+// Enable navigation prompt
+window.onbeforeunload = function() {
+    return true;
+};
+// Remove navigation prompt
+window.onbeforeunload = null;
+</script>
+
+
+
+<?php if($_SESSION['sat_math'] == "not high enough") { $_SESSION['sat_math'] = "null";
+//Origin: php/manage_tutor.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: "Sorry. You do not meet your school's SAT math minimum of <?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?> to enlist as a math tutor.",
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
 <?php } ?>
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-
-
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-</section>
-
-<?php
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
+<?php if($_SESSION['sat_randg'] == "not high enough") { $_SESSION['sat_randg'] = "null";
+//Origin: php/manage_tutor.php
 ?>
-</html>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: "Sorry. You do not meet your school's SAT reading & writing minimum of <?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?> to enlist as a grammar tutor.",
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+
+
+<?php if($_SESSION['informationUpdated']=="true") { 
+$_SESSION['informationUpdated']="null";
+//Origin: php/manage_tutor.php
+?>
+<script>
+$.toast({
+text: "Information Updated", // Text that is to be shown in the toast
+heading: 'Success!', // Optional heading to be shown on the toast
+icon: 'success', // Type of toast icon
+showHideTransition: 'slide', // fade, slide or plain
+allowToastClose: true, // Boolean value true or false
+hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+textAlign: 'left',  // Text alignment i.e. left, right or center
+loader: true,  // Whether to show loader or not. True by default
+loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if($_SESSION['sat_score'] == "not multiple of 10") { $_SESSION['sat_score'] = "null";
+//Origin: php/manage_tutor.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Sorry. Your new SAT score minimum guideline was not saved because it was not a multiple of 10.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+<?php if($_SESSION['sat_score'] == "bad range") { $_SESSION['sat_score'] = "null";
+//Origin: php/manage_tutor.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Sorry. Your new SAT score minimum guideline was not saved because it was lower than 400 or higher than 800.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+<?php if($_SESSION['noteTrimmed'] == "true") { $_SESSION['noteTrimmed'] = "null";
+//Origin: php/manage_tutor.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Sorry. Your name exceeded the maximum allowed number of characters. It has been trimmed to sit nicely in our database.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+<?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>
