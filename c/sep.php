@@ -396,9 +396,9 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
             <h3>Type</h3>
 
             <?php if(getTutorStatus($link, $_SESSION['id']) == "standby") { ?>
-            <span style='width: 189px; background-color: tomato;'>SAT</span>
+              <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">SAT</span>
             <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "enlisted") { ?>
-            <span style='width: 189px; background-color: lime;'>SAT</span>
+              <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">SAT</span>
             <?php } ?>
 
             <!--hr>
@@ -423,6 +423,13 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
           </div>
         </div>
       </div>
+      <?php if($passedTutorQuiz) { ?>
+        <hr>
+          <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring   <br> 
+          <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
+          <i>Click on the subject to enlist / standby.</i>
+        <hr>
+          <?php } ?>
     </div>
   </div>
 </div>

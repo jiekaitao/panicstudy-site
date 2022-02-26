@@ -129,13 +129,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </tr>
       <tr>
         <td>Pedro De Castilho</td>
-        <td>1 Hour Coding & UI/UX Dev & Alpha Tester</td>
+        <td>1 Hour Coding, UI/UX Dev, Planning, Alpha Tester</td>
         <td>1 : 3</td>
         <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
       </tr>
       <tr>
         <td>Ryan Phinney</td>
-        <td>2 Hour UI/UX Dev, Editor, & Alpha Tester</td>
+        <td>2 Hour UI/UX Dev, Editor, Planning, Alpha Tester</td>
         <td>-</td>
         <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
       </tr>
@@ -181,6 +181,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>https://unsplash.com/photos/gIVzDR6JRWc</td>
+        </tr>
+        <tr>
+          <td>https://codepen.io/vkjgr/pen/VYMeXp</td>
         </tr>
         <tr>
           <td>https://unsplash.com/photos/QZ9cVpMUpZ4</td>
