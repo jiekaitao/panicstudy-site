@@ -1,9 +1,12 @@
 <!-- Google reCAPTCHA box -->
+<?php if(!isset($includeRecaptchaButton)) {$includeRecaptchaButton = true;} ?>
+
+
 <div class="g-recaptcha" data-sitekey="<?php echo htmlspecialchars(getenv('captcha_key')); ?>" data-callback="enableBtn"></div>
 <br>
 <br>
 
-<?php if(($includeRecaptchaButton != false) || !isset($includeRecaptchaButton)) { 
+<?php if($includeRecaptchaButton == true) { 
     //g-recaptcha-front includes a button unless specified otherwise
 ?>
 

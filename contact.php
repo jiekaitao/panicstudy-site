@@ -164,13 +164,11 @@ mysqli_stmt_close($stmt);
 
               <div class="row form-group">
                 <div class="col-md-12">
-<br>
-<br>
-<!-- Google reCAPTCHA box -->
-<div class="g-recaptcha" data-sitekey="<?php echo htmlspecialchars(getenv('captcha_key')); ?>" required></div>
-<br>
-<br>
-                  <input type="submit" name="submit" value="Send Message" class="btn btn-primary btn-md text-white">
+                <br>
+                <br>
+                <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); ?>
+                <br>
+                <br>
                 </div>
               </div>
 

@@ -147,6 +147,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <td>Taran Ramu</td>
           <td>Assistance in UI/UX Decisions</td>
         </tr>
+        <tr>
+          <td>Ellis Bywater</td>
+          <td>Assistance in UI/UX Decisions</td>
+        </tr>
       </table>
       <br>
       <br>
@@ -198,6 +202,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br>
       <br>
       <br>
+      <div class="gfm-embed" data-url="https://www.gofundme.com/f/panicstudy/widget/medium"></div><script defer src="https://www.gofundme.com/static/js/embed.js"></script>
       <br>
       <br>
       <br>
