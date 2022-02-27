@@ -12,6 +12,10 @@ $cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
 $session_length = getSEPsessionLength($link, $cid);
 
+if(!checkEnrollment($link, $uid, $cid)) {
+  die('Error 883.34x - Not enrolled in school study club.');
+}
+
 $logic = getTutorStatus($link, $uid);
 if(!(($logic == "standby") || ($logic == "enlisted") || ($logic == "tutoring"))) {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
@@ -29,10 +33,6 @@ if($tuteeStatus != "STANDBY") {
 
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-
-if(!checkEnrollment($link, $uid, $cid)) {
-  die('Error 883.34x - Not enrolled in school study club.' . checkEnrollment($link, $uid, $cid));
-}
 ?>
 
 

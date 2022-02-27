@@ -134,7 +134,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                   <td><b>Club Space</b></td>
                   <td>The club space is a chatroom that all account verified students in your club can partake in.
                     This is the bottom left option in the portal. It can be disabled. 
-                    <?php if($_SESSION['domain'] == "rivieraschools.com") { ?>
+                    <!--?php if($_SESSION['domain'] == "rivieraschools.com") { ?>
                       <br>
                       <hr>
                       <i>Special note that only Riv Prep can see:</i> <b style='color: blue;'><i>Riviera Schools</i></b> students are not able to access
@@ -144,7 +144,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                       break time and after school. The chat has a report system that saves chat logs.
 
                       
-                    <?php } ?>
+                    <.?php } ?-->
                   </td>
                   
 

@@ -13,14 +13,14 @@
 //                      Most functions here need a user_id and club_id to cross compare with.                   //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 function checkEnrollment($link, $user_id, $club_id) {
-    $sql = "SELECT role FROM in_clubs WHERE user_id = ? AND club_id = ?";
+    $sql = "SELECT assoc_time FROM in_clubs WHERE user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_user_id, $param_club_id);
     $param_user_id = $user_id;
     $param_club_id = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    mysqli_stmt_bind_result($stmt, $role);
+    mysqli_stmt_bind_result($stmt, $assoc_time);
     mysqli_stmt_fetch($stmt);
     if(mysqli_stmt_num_rows($stmt) == 1){       
         return true;
