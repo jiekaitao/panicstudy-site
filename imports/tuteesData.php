@@ -7,8 +7,8 @@
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
-function getTutorStatus($link, $user_id) {
-    $sql = "SELECT status FROM tutors WHERE user_id = ?";
+function getTuteeStatus($link, $user_id) {
+    $sql = "SELECT status FROM tutees WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_user_id);
     $param_user_id = $user_id;
@@ -25,8 +25,8 @@ function getTutorStatus($link, $user_id) {
 }
 
 
-function getTutorEnlistedAs($link, $user_id) {
-    $sql = "SELECT enlisted_as FROM tutors WHERE user_id = ?";
+function getTuteeSATmathScore($link, $user_id) {
+    $sql = "SELECT sat_math_score FROM tutees WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_user_id);
     $param_user_id = $user_id;
@@ -42,8 +42,8 @@ function getTutorEnlistedAs($link, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function getTutorSATmathScore($link, $user_id) {
-    $sql = "SELECT sat_math_score FROM tutors WHERE user_id = ?";
+function getTuteeRandgScore($link, $user_id) {
+    $sql = "SELECT sat_randg_score FROM tutees WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_user_id);
     $param_user_id = $user_id;
@@ -59,8 +59,8 @@ function getTutorSATmathScore($link, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function getTutorRandgScore($link, $user_id) {
-    $sql = "SELECT sat_randg_score FROM tutors WHERE user_id = ?";
+function getTuteeTimeEnlisted($link, $user_id) {
+    $sql = "SELECT time_enlisted FROM tutees WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_user_id);
     $param_user_id = $user_id;
@@ -76,42 +76,8 @@ function getTutorRandgScore($link, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function getTutorTimeEnlisted($link, $user_id) {
-    $sql = "SELECT time_enlisted FROM tutors WHERE user_id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "i", $param_user_id);
-    $param_user_id = $user_id;
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    mysqli_stmt_bind_result($stmt, $result);
-    mysqli_stmt_fetch($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){       
-        return $result;
-    } else if (mysqli_stmt_num_rows($stmt) == 0) {
-        return false;
-    }
-    mysqli_stmt_close($stmt);
-}
-
-function getTrainingStep($link, $user_id) {
-    $sql = "SELECT training_step FROM tutors WHERE user_id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "i", $param_user_id);
-    $param_user_id = $user_id;
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    mysqli_stmt_bind_result($stmt, $result);
-    mysqli_stmt_fetch($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){       
-        return $result;
-    } else if (mysqli_stmt_num_rows($stmt) == 0) {
-        return false;
-    }
-    mysqli_stmt_close($stmt);
-}
-
-function getTutorPhoneNumber($link, $user_id) {
-    $sql = "SELECT phone_num FROM tutors WHERE user_id = ?";
+function getTuteePhoneNumber($link, $user_id) {
+    $sql = "SELECT phone_num FROM tutees WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_user_id);
     $param_user_id = $user_id;
@@ -134,8 +100,8 @@ function getTutorPhoneNumber($link, $user_id) {
 
 
 
-function updateTutorEnlistedTime($link, $user_id) {
-    $sql = "UPDATE tutors SET time_enlisted = ? WHERE user_id = ?";
+function updateTuteeEnlistedTime($link, $user_id) {
+    $sql = "UPDATE tutees SET time_enlisted = ? WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "si", $param_time_enlisted, $param_user_id);
     $param_time_enlisted = time();
@@ -148,23 +114,9 @@ function updateTutorEnlistedTime($link, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function updateTutorEnlistedAs($link, $new_enlisted_as, $user_id) {
-    $sql = "UPDATE tutors SET enlisted_as = ? WHERE user_id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "si", $param_enlisted_as, $param_user_id);
-    $param_enlisted_as = $new_enlisted_as;
-    $param_user_id = $user_id;
-    if(mysqli_stmt_execute($stmt)){
-        return true;
-    } else {
-        return false;
-    }
-    mysqli_stmt_close($stmt);
-}
 
-
-function updateTutorPhoneNumber($link, $new_num, $user_id) {
-    $sql = "UPDATE tutors SET phone_num = ? WHERE user_id = ?";
+function updateTuteePhoneNumber($link, $new_num, $user_id) {
+    $sql = "UPDATE tutees SET phone_num = ? WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "si", $param_number, $param_user_id);
     $param_number = $new_num;
@@ -179,8 +131,8 @@ function updateTutorPhoneNumber($link, $new_num, $user_id) {
 
 
 
-function updateTutorRandgScore($link, $new_score, $user_id) {
-    $sql = "UPDATE tutors SET sat_randg_score = ? WHERE user_id = ?";
+function updateTuteeRandgScore($link, $new_score, $user_id) {
+    $sql = "UPDATE tutees SET sat_randg_score = ? WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_score, $param_user_id);
     $param_score = $new_score;
@@ -194,8 +146,8 @@ function updateTutorRandgScore($link, $new_score, $user_id) {
 }
 
 
-function updateTutorMathScore($link, $new_score, $user_id) {
-    $sql = "UPDATE tutors SET sat_math_score = ? WHERE user_id = ?";
+function updateTuteeMathScore($link, $new_score, $user_id) {
+    $sql = "UPDATE tutees SET sat_math_score = ? WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_score, $param_user_id);
     $param_score = $new_score;
@@ -208,22 +160,9 @@ function updateTutorMathScore($link, $new_score, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function updateTrainingStep($link, $new_training_step, $user_id) {
-    $sql = "UPDATE tutors SET training_step = ? WHERE user_id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "ii", $param_training_step, $param_user_id);
-    $param_training_step = $new_training_step;
-    $param_user_id = $user_id;
-    if(mysqli_stmt_execute($stmt)){
-        return true;
-    } else {
-        return false;
-    }
-    mysqli_stmt_close($stmt);
-}
 
-function updateTutorStatus($link, $new_status, $user_id) {
-    $sql = "UPDATE tutors SET status = ? WHERE user_id = ?";
+function updateTuteeStatus($link, $new_status, $user_id) {
+    $sql = "UPDATE tutees SET status = ? WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "si", $param_status, $param_user_id);
     $param_status = $new_status;
@@ -236,8 +175,20 @@ function updateTutorStatus($link, $new_status, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function addTutor($link, $uid) {
-    $sql = "INSERT INTO tutors (user_id) VALUES (?)";
+function addTutee($link, $uid) {
+    $sql = "INSERT INTO tutees (user_id, psp) VALUES (?, '
+        {
+            `PSP`: [
+                {
+                    `QUESTION`: `1.1.1`,
+                    `STATUS`: `G`,
+                    `TIME_ADDED`: `12345`,
+                    `SESSION_ADDED`: `1`,
+                    `UPDATED_BY`: `1`
+                }
+            ]
+        }'
+    )";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_user_id);
     $param_user_id = $uid;

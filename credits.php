@@ -195,15 +195,39 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <td>https://www.frontendtrick.com/2021/08/amazing-modal-design-using-html-and-css_01066564384.html</td>
         </tr>
         <tr>
-          <td><i>Please bear with us... We lost our source list and we are re-adding sources over time...</i></td>
+          <td><i>And more...</i></td>
         </tr>
       </table>
 
       <br>
       <br>
+      <hr>
+      <h1 style='color: darkblue;'>Looking for bug hunters, beta testers, and UI/UX designers!</h1>
       <br>
+      <p class='lead'>Please contact jietao@panicstudy.com for more info!</p>
+      <hr>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <hr>
+      <br>
+      <center>
+      <b><i>Support the project!</i></b><br><br>
       <div class="gfm-embed" data-url="https://www.gofundme.com/f/panicstudy/widget/medium"></div><script defer src="https://www.gofundme.com/static/js/embed.js"></script>
       <br>
+      <hr>
+      <br>
+      <b><i>Support my supply of adenosine inhibitors!</i></b><br>
+      <br>
+      <a href="https://www.buymeacoffee.com/jietao"><img src="https://img.buymeacoffee.com/button-api/?text=C8H10N4O2-ate me!&emoji=&slug=jietao&button_colour=FFDD00&font_colour=000000&font_family=Comic&outline_colour=000000&coffee_colour=ffffff" /></a>
+    </center>
+    <br>
+    <hr>
       <br>
       <br>
       <br>

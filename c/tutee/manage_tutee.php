@@ -15,9 +15,9 @@ if($_SERVER["REQUEST_METHOD"] != "POST"){
     exit();
 }
 
-if(getTutorStatus($link, $uid) != ("standby" || "enlisted" || "tutoring")) {
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
-    exit();
+if(getTuteeStatus($link, $uid) == false) {
+    //first time user of tutoring program
+    addTutee($link, $uid);
 }
 
 

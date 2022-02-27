@@ -371,7 +371,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                       <option value='NULL' <?php if (getTutorEnlistedAs($link, $uid) == "NULL") { ?>selected<?php } ?>><b>Standby</b></option>
                       <option value='NULL'></option>
                       <option value='SAT.MATH' <?php if (getTutorEnlistedAs($link, $uid) == "SAT.MATH") { ?>selected<?php } ?>>SAT - Math Tutor</option>
-                      <option value='SAT.GRAMMAR' <?php if (getTutorEnlistedAs($link, $uid) == "SAT.GRAMMAR") { ?>selected<?php } ?>>SAT - Reading + Grammar Tutor</option>
+                      <option value='SAT.GRAMMAR' <?php if (getTutorEnlistedAs($link, $uid) == "SAT.GRAMMAR") { ?>selected<?php } ?>>SAT - Grammar Tutor</option>
                     </select>
                       <br>
                     </center>

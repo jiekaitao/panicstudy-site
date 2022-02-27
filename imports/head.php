@@ -26,6 +26,7 @@ setNullBool('avgTimeFail');
 setNullBool('passResponse');
 
 setNull('ver_err');
+setNull('informationUpdated');
 setNull('sat_randg');
 setNull('loggedout_toast');
 setNull('sat_math');
