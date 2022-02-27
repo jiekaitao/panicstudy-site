@@ -167,13 +167,7 @@ $new_password_err = $confirm_password_err = "";
 
             }
         }
-
-        // Close statement
-        mysqli_stmt_close($stmt);
     }
-
-    // Close connection
-    mysqli_close($link);
 }
 
 
@@ -188,8 +182,8 @@ $new_password_err = $confirm_password_err = "";
 
 
 
-
-
+$displayHeadFoot = false;
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 
@@ -200,120 +194,82 @@ $new_password_err = $confirm_password_err = "";
 
 ?>
 
-<!DOCTYPE html>
-<html>
-  <?php //$_SESSION["specusername"] = $_SESSION["username"];?>
-  <head>
-    <meta charset="utf-8">
-    <meta name="propeller" content="0e936dc8a1f7f38682a37085c1dd8dcc">
-    <script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js">
-</script>
-<script src="https://contextual.media.net/dmedianet.js?cid=8CU1DO5JS" async="async"></script>
-    </script>
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <meta name="description" content="A simple answer to a constant question. When is the class bell going to ring?">
-    <!--This may be the devices problem!>
-<meta name="viewport" content="width=device-width, initial-scale=1"-->
-    <!-- <link rel="manifest" href="site.webmanifest"> -->
-    <!-- CSS here -->
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
-    <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/themify-icons.css">
-    <link rel="stylesheet" href="css/nice-select.css">
-    <link rel="stylesheet" href="css/flaticon.css">
-    <link rel="stylesheet" href="css/gijgo.css">
-    <link rel="stylesheet" href="css/animate.min.css">
-    <link rel="stylesheet" href="css/slick.css">
-    <link rel="stylesheet" href="css/slicknav.css">
-    <link rel="stylesheet" href="css/style.css">
-    <!-- <link rel="stylesheet" href="css/responsive.css"> -->
-    <link rel="icon" href="img/favicon.png" type="img/png">
-    <link rel="apple-touch-icon" sizes="57x57" href="img/favicons/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="img/favicons/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="img/favicons/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="img/favicons/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="img/favicons/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="img/favicons/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="img/favicons/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="img/favicons/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="img/favicons/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="img/favicons/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="img/favicons/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="img/favicons/favicon-16x16.png">
-    <link rel="manifest" href="/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-158778430-1">
-    </script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'UA-158778430-1');
-    </script>
-    <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
 
-    <script>
-    //send them back to the home page when they click on the icon
-    function return_to_main(){
-      window.location.href = "https://panicstudy.com/";
-    }
-    //send them back to the login page when they click on the X
-    function return_to_login(){
-      window.location.href = "https://panicstudy.com/login.php";
-    }
-    function rotate_icon(var deg){
-      var i;
-      for(i = 0; i < deg; i++){
-        this.transform.rotateZ(1);
-      }
-    }
-    function send_to_help(){
-      //this is a temporary link until we create a help page
-      window.location.href = "https://panicstudy.com/"
-    }
-    </script>
+<style>
+.center-component {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
 
-  </head>
+button.colins-submit {
+  background: transparent;
+  border: none;
+}
+button.colins-submit.is-active {
+  cursor: default;
+}
+button.colins-submit:focus {
+  outline: none;
+}
+button.colins-submit::-moz-focus-inner {
+  border: 0;
+}
+button.colins-submit svg text {
+  font-family: 'Montserrat', sans-serif;
+}
+button.colins-submit svg text.textNode {
+  fill: #1ecd97;
+}
+button.colins-submit svg text.checkNode {
+  fill-opacity: 0;
+}
+button.colins-submit svg rect.btn-shape.btn-bg {
+  stroke: #c8c8c8;
+  fill: white;
+}
+button.colins-submit svg rect.btn-shape.btn-color {
+  stroke: #1ecd97;
+  fill: white;
+  stroke-dasharray: 453;
+  stroke-dashoffset: 0;
+}
 
-  <?php include('header.php'); ?>
-<br>
-<br>
 
-<script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <meta charset="UTF-8">
-    <title>Reset Password</title>
-    <style type="text/css">
-        body{ font: 14px sans-serif; }
-        .wrapper{ width: 350px; padding: 20px; }
-    </style>
-</head>
-<center>
+
+</style>
+    <!-- HOME -->
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg');" id="home-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7">
+            <h1 class="text-white font-weight-bold">Panic Study - Reset Password</h1>
+            <div class="custom-breadcrumbs">
+            <span class="mx-2 slash">To return to the main page, </span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>"><b><u>click here</u></b>.</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+<section class="site-section pt-0">
+<br>
+<div class="container">
+<div class="row align-items-center">
+<div class="mr-auto order-md-1  mb-5 mb-lg-0">
 <br>
 <br>
-<br>
-<br>
-<br>
-<?php if ($form == 'True') {?>
+<?php if ($form == 'True') { ?>
 <body>
     <div class="wrapper">
 <br>
 <br>
 <br>
-<center>
   <img src='https://jiekaitao.github.io/assets/ps-img/logo-black.png'></img>
-</center>
 <br>
-        <h2>Reset Password<hr>
-            Panic Study<hr></h2>
         <a>Please fill out this form to reset your password</p>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
@@ -331,8 +287,49 @@ $new_password_err = $confirm_password_err = "";
               </div>
             </div>
             <div class="form-group">
-              <input type="submit" class="submit_button" style="border: groove; border-radius: 8px; padding: 5px; background-color: ##fefdfc;" value="Submit">
-              <a class="btn btn-link" href="settings.php">Cancel</a>
+            <div class="center-component">
+
+  <button class="colins-submit" style='position: relative; top: 270px; right: 500px;'>
+    <svg width="196" height="70" 
+         viewPort="0 0 196 70" version="1.1"
+         xmlns="http://www.w3.org/2000/svg">
+      
+      <rect class="btn-shape btn-bg"
+            x="3" y="3" 
+            width="190" height="64"
+            rx="32" ry="32" 
+            fill="#ffffff"
+            fill-opacity="1"
+            stroke="#ccc" stroke-width="4"
+            />	
+      <rect class="btn-shape btn-color"
+            x="3" y="3" 
+            width="190" height="64"
+            rx="32" ry="32" 
+            fill="#ffffff"
+            fill-opacity="0"
+            stroke="rgb(30,205,151)" stroke-width="4"
+            />
+      <text class="checkNode" x="96" y="40" 
+            font-family="Montserrat" 
+            font-size="22"
+            fill-opacity="1"
+            text-anchor="middle"
+            fill="rgb(255,255,255)" >
+        ✔
+      </text>
+      <text class="textNode" x="96" y="40" 
+            transform="scale(1)"
+            font-family="Montserrat" 
+            font-size="16"
+            fill-opacity="1"
+            text-anchor="middle"
+            fill="rgb(30,205,151)" >
+        Submit
+      </text>
+    </svg>
+  </button>
+</div>
             </div>
         </form>
     </div>
@@ -340,23 +337,149 @@ $new_password_err = $confirm_password_err = "";
 <?php } else { header("Location: passresetsend.php"); } ?>
 </center>
 
+</section>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<script>
+  $(function(){
+  
+  //Create variables we will be referencing in our tweens.
+  var white = 'rgb(255,255,255)';
+  var seafoam = 'rgb(30,205,151)';  
+  $buttonShapes = $('rect.btn-shape');
+  $buttonColorShape = $('rect.btn-shape.btn-color');
+  $buttonText = $('text.textNode');
+  $buttonCheck = $('text.checkNode');
+  
+  //These are the button attributes which we will be tweening
+  //This will be used with GSAP and the function below to tween
+  var buttonProps = {
+    buttonWidth : $buttonShapes.attr('width'),
+    buttonX : $buttonShapes.attr('x'),
+    buttonY : $buttonShapes.attr('y'),
+    textScale : 1,
+    textX : $buttonText.attr('x'),
+    textY : $buttonText.attr('y')
+  };
+  
+  //This is the update handler that lets us tween attributes
+  function onUpdateHandler(){
+    $buttonShapes.attr('width', buttonProps.buttonWidth);
+    $buttonShapes.attr('x', buttonProps.buttonX);
+    $buttonShapes.attr('y', buttonProps.buttonY);
+    $buttonText.attr('transform', "scale(" + buttonProps.textScale + ")");
+    $buttonText.attr('x', buttonProps.textX);
+    $buttonText.attr('y', buttonProps.textY);
+  }
+  
+  //Finally, create the timelines
+  var hover_tl = new TimelineMax({
+    tweens:[
+      TweenMax.to( $buttonText, .15, { fill:white } ),
+      TweenMax.to( $buttonShapes, .25, { fill: seafoam })
+    ]
+  });
+  hover_tl.stop();
+  
+  var tl = new TimelineMax({onComplete:bind_mouseenter});
+  //This is the initial transition, from [submit] to the circle
+  tl.append( new TimelineMax({
+    align:"start",
+    tweens:[
+      TweenMax.to( $buttonText, .15, { fillOpacity:0 } ),
+      TweenMax.to( buttonProps, .25, { buttonX: (190-64)/2, buttonWidth:64, onUpdate:onUpdateHandler } ),
+      TweenMax.to( $buttonShapes, .25, { fill: white })
+    ], 
+    onComplete:function(){ 
+      $buttonColorShape.css({
+        'strokeDasharray':202,
+        'strokeDashoffset':202
+      });
+    }
+  }) );
+  
+  //The loading dasharray offset animation… 
+  tl.append(TweenMax.to($buttonColorShape, 1.2, {
+    strokeDashoffset:0, 
+    ease:Quad.easeIn,
+    onComplete:function(){
+      //Reset these values to their defaults.
+      $buttonColorShape.css({
+        'strokeDasharray':453,
+        'strokeDashoffset':0
+      });
+    }
+  }));
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+  //The Finish - transition to check
+  tl.append(new TimelineMax({
+    align:"start",
+    tweens:[
+      TweenMax.to($buttonShapes, .3, {fill:seafoam}),
+      TweenMax.to( $buttonCheck, .15, { fillOpacity:1 } ),
+      TweenMax.to( buttonProps, .25, { buttonX: 3, buttonWidth:190, onUpdate:onUpdateHandler } )
+    ]
+  }));
+  
+  //The Reset - back to the beginning
+  //For demo only - probably you would want to remove this.
+  tl.append(TweenMax.to($buttonCheck, .1, {delay:1,fillOpacity:0}));
+
+  tl.append(new TimelineMax({
+    align:"start",
+    tweens:[
+      TweenMax.to($buttonShapes, .3, {fill:white}),
+      TweenMax.to($buttonText, .3, {fill:seafoam, fillOpacity:1})
+    ],
+    onComplete:function() {
+      $('.colins-submit').removeClass('is-active');
+    }
+  }));
+  tl.stop();
+  
+  //-- On Click, we launch into the cool transition
+  $('.colins-submit').on('click', function(e) {
+    //-- Add this class to indicate state
+    $(e.currentTarget).addClass('is-active');
+    tl.restart();
+    $('.colins-submit').off('mouseenter');
+    $('.colins-submit').off('mouseleave');
+  });
+  
+  bind_mouseenter();
+  
+  function bind_mouseenter() {
+    $('.colins-submit').on('mouseenter', function(e) {
+      hover_tl.restart();
+      $('.colins-submit').off('mouseenter');
+      bind_mouseleave();
+    });
+  }
+  function bind_mouseleave() {  
+    $('.colins-submit').on('mouseleave', function(e) {
+      hover_tl.reverse();
+      $('.colins-submit').off('mouseleave');
+      bind_mouseenter();      
+    });
+  }
+  
+});
+</script>
+<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); ?>
 </html>

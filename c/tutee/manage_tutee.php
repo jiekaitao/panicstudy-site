@@ -37,7 +37,7 @@ $randg_score = getTuteeRandgScore($link, $uid);
 
 
 if(!checkEnrollment($link, $uid, $cid)) {
-  die('Error 883.34x - Not enrolled in school study club.');
+  die('Error 883.34x - Not enrolled in school study club.' . var_export($res, true));
 }
 ?>
 

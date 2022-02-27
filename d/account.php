@@ -7,272 +7,189 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
 
 //Refresh data
+$_SESSION['page'] = 'Panic Study - Account Settings';
 $_SESSION['loginReqSource'] = "head";
 $username = $_SESSION['username'];
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
+$displayHeadFoot = false;
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+
+
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+    if(trim($_POST['name'] != "")) {
+      $posted_name = "";
+      //Trim only removes whitespace from both sides of string.
+      $posted_name =  trim($_POST['name']);
+  
+      if($posted_name != getName($link, $_SESSION['email'])) {
+  
+  
+              if(preg_match('/^[\p{L&} -]+$/u', $posted_name)) {
+  
+                      if (strlen($name) > 50) {
+                          $name = (substr($name, 0, 47));
+                          $_SESSION['nameTrimmed'] = "true";
+                      }
+  
+                      if(updateName($link, $posted_name, $_SESSION['email'])) {
+                          $_SESSION['informationUpdated'] = "true";
+                      }
+              } else {
+  
+                  $_SESSION['informationUpdated'] = "error";
+  
+              }
+  
+      }
+  }
+  
+  
+    if(isset($_POST['bio'])) {
+      if(trim($_POST['bio']) != getBio($link, $_SESSION['email'])) {
+  
+              //Trim only removes whitespace from both sides of string.
+              $bio = trim($_POST['bio']);
+  
+              if (strlen($bio) > 500) {
+                  $bio = (substr($bio, 0, 500));
+                  //This is a different "trim". It should really be called "shortened"
+                  $_SESSION['bioTrimmed'] = "true";
+              }
+  
+              if(updateBio($link, $bio, $_SESSION['email']) && $_SESSION['informationUpdated'] != "true") {
+                  $_SESSION['informationUpdated'] = "true";
+              }
+  
+          }
+      } 
+  }
+  
+  // Check if the user is logged in, if not then redirect to login page.
+  if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
+      header('location: https://'.$_SERVER["HTTP_HOST"].'');
+      exit;
+  }
+
 ?>
 
 
-<!DOCTYPE html>
-<html>
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Panic Study Account Dashboard - <?php echo htmlspecialchars($_SESSION["username"]); ?></title>
-    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css?h=b9803a1048f9c013df68af855ba2b8b8">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.0/css/all.css">
-
-    <script src="https://apis.google.com/js/platform.js" async defer></script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="shortcut icon" href="ftco-32x32.png">
-    <meta name="title" content="Panic Study - Manage Account">
-    <meta name="description" content="Sometimes studying last minute is mandatory. Efficient studying is available here when you need it!">
-    <meta name="keywords" content="Study, sparknotes, gradesaver, scene, scene one, scene two, homework help, homework, online study">
-    <meta name="robots" content="index, follow">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="language" content="English">
-    <meta name="author" content="WRPC">
-    <meta name="memes" content="yeet">
-
-    <script data-ad-client="ca-pub-9017404753831118" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-
-    <!-- favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
-    <link rel="manifest" href="images/site.webmanifest">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
-
-    <!-- Redirect if mobile -->
-
-
-
-    <script type="text/javascript" src="js/redirection-mobile.js"></script><script type="text/javascript">// <![CDATA[
-    SA.redirection_mobile ({
-    mobile_url : "panicstudy.com/mobile",
-    });
-    
-    </script>
-
-    <script type="text/javascript">
-    if ((navigator.userAgent.match(/iPhone/i)) || (navigator.userAgent.match(/iPod/i))) {
-    document.location("mobile.php");
-    }
-
-    if (screen.width <= 699) {
-    document.location = "https://panicstudy.com/mobile.php";
-    }
-    </script>
-
-
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-165859904-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-165859904-1');
-    </script>
-
-
-    
-    <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
-</head>
-
-<body id="page-top">
-    <div id="wrapper">
-        <nav class="navbar navbar-dark align-items-start sidebar sidebar-dark accordion bg-gradient-primary p-0">
-            <div class="container-fluid d-flex flex-column p-0" style='position: relative; top: -110px;'>
-                <a class="navbar-brand d-flex justify-content-center align-items-center sidebar-brand m-0" href="#">
-                <div class="sidebar-brand-icon" style='opacity: 0;'><a src="https://github.com/rps-wrpc"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: -60px; max-width:35%; height: auto;'></img></a></div>
-                    <div class="sidebar-brand-text mx-3"><span></span></div>
-                </a>
-                <hr class="sidebar-divider my-0">
-                <ul class="nav navbar-nav text-light" id="accordionSidebar">
-                    <li class="nav-item" role="presentation"><a class="nav-link active" href="account.php"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
-                    <li class="nav-item" role="presentation"><a class="nav-link" href="profile.php"><i class="fas fa-user"></i><span>Profile</span></a></li>
-                    <li class="nav-item" role="presentation"></li>
-                    <li class="nav-item" role="presentation"></li>
-                    <li class="nav-item" role="presentation"></li>
-                </ul>
-                <div class="text-center d-none d-md-inline"></div>
-            </div>
-        </nav>
-        <div class="d-flex flex-column" id="content-wrapper">
-            <div id="content">
-                <nav class="navbar navbar-light navbar-expand bg-white shadow mb-4 topbar static-top">
-                    <div class="container-fluid"><button class="btn btn-link d-md-none rounded-circle mr-3" id="sidebarToggleTop" type="button"><i class="fas fa-bars"></i></button>
-                        <form class="form-inline d-none d-sm-inline-block mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
-                            <div class="input-group">
-                                <div class="btn-toolbar">
-                                    <div class="btn-group" role="group"></div>
-                                    <div class="btn-group" role="group"></div>
-                                </div>
-                                <div class="input-group-append"></div>
-                            </div>
-                        </form>
-                        <ul class="nav navbar-nav flex-nowrap ml-auto">
-                            <li class="nav-item dropdown d-sm-none no-arrow"><a class="dropdown-toggle nav-link" data-toggle="dropdown" aria-expanded="false" href="#"><i class="fas fa-search"></i></a>
-                                <div class="dropdown-menu dropdown-menu-right p-3 animated--grow-in" role="menu" aria-labelledby="searchDropdown">
-                                    <form class="form-inline mr-auto navbar-search w-100">
-                                        <div class="input-group"><input class="bg-light form-control border-0 small" type="text" placeholder="Search for ...">
-                                            <div class="input-group-append"><button class="btn btn-primary py-0" type="button"><i class="fas fa-search"></i></button></div>
-                                        </div>
-                                    </form>
-                                </div>
-                            </li>
-
-
-                            <div class="d-none d-sm-block topbar-divider"></div>
-                            <li class="nav-item dropdown no-arrow" role="presentation">
-                                <div class="nav-item dropdown no-arrow"><a class="dropdown-toggle nav-link" data-toggle="dropdown" aria-expanded="false" href="#"><span class="d-none d-lg-inline mr-2 text-gray-600 small"><?php echo htmlspecialchars($_SESSION["email"]); ?></span><img class="border rounded-circle img-profile" src="./assets/img/white.jpg"></a>
-                                    <div
-                                    class="dropdown-menu shadow dropdown-menu-right animated--grow-in" role="menu"><a class="dropdown-item" role="presentation" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/d/profile"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Profile</a><a class="dropdown-item" role="presentation" href="#"><i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Dashboard</a>
-                                            <div class="dropdown-divider"></div><a class="dropdown-item" role="presentation" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>&nbsp;Home</a></div>
-                    </div>
-                    </li>
-                    </ul>
-            </div>
-            </nav>
-            <div class="container-fluid">
-                <div class="d-sm-flex justify-content-between align-items-center mb-4">
-                    <h3 class="text-dark mb-0">Dashboard</h3><a class="btn btn-primary btn-sm d-none d-sm-inline-block" role="button" href="https://<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>"><i class="fas fa-long-arrow-alt-left fa-sm text-white-50"></i>&nbsp; &nbsp;Back</a></div>
-                <div class="row">
-                    <div class="col-md-6 col-xl-3 mb-4">
-                        <div class="card shadow border-left-primary py-2">
-                            <div class="card-body">
-                                <div class="row align-items-center no-gutters">
-                                    <div class="col mr-2">
-                                        <div class="text-uppercase text-primary font-weight-bold text-xs mb-1"><span>username</span></div>
-                                        <div class="text-dark font-weight-bold h5 mb-0"><span><?php echo htmlspecialchars($_SESSION["username"]); ?></span></div>
-                                    </div>
-                                    <div class="col-auto"><i class="fas fa-user fa-2x text-gray-300"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-xl-3 mb-4">
-                        <div class="card shadow border-left-success py-2">
-                            <div class="card-body">
-                                <div class="row align-items-center no-gutters">
-                                    <div class="col mr-2">
-                                        <div class="text-uppercase text-success font-weight-bold text-xs mb-1"><span>Status</span></div>
-                                        <div class="text-dark font-weight-bold h5 mb-0"><span><?php echo ucfirst(htmlspecialchars($_SESSION["status"])); ?></span></div>
-                                    </div>
-                                    <div class="col-auto"><i class="fas fa-angle-double-up fa-2x text-gray-300"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-xl-3 mb-4">
-                        <div class="card shadow border-left-info py-2">
-                            <div class="card-body">
-                                <div class="row align-items-center no-gutters">
-                                    <div class="col mr-2">
-                                        <div class="text-uppercase text-info font-weight-bold text-xs mb-1"><span>Total Hours</span></div>
-                                            <div class="text-dark font-weight-bold h5 mb-0 mr-3"><span><?php echo htmlspecialchars($_SESSION["total_hours"]); ?></span></div>
-                                    </div>
-                                    <div class="col-auto"><i class="fas fa-business-time fa-2x text-gray-300"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-xl-3 mb-4" style='opacity: 0;'>
-                        <div class="card shadow border-left-warning py-2">
-                            <div class="card-body">
-                                <div class="row align-items-center no-gutters">
-                                    <div class="col mr-2">
-                                        <div class="text-uppercase text-warning font-weight-bold text-xs mb-1"><span>Unredeemed Hours</span></div>
-                                        <div class="text-dark font-weight-bold h5 mb-0"><span><?php echo htmlspecialchars($_SESSION["unredeemed_hours"]); ?></span></div>
-                                    </div>
-                                    <div class="col-auto"><i class="fas fa-clock fa-2x text-gray-300"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Start: Chart -->
-
-
-<?php if ($_SESSION['status'] != "unverified") { ?>
-                <div class="col-lg-6 mb-4">
-                    <div class="card shadow mb-4">
-                        <div class="card-body">
-                            <h4 class="small font-weight-bold">Account setup<span class="float-right">Complete!</span></h4><div class="progress mb-4">
-    <div class="progress-bar bg-success" aria-valuenow="" aria-valuemin="0" aria-valuemax="100" style="width: 100%;"><span class="sr-only">100%</span></div>
-</div></div>
-
-<?php } else { ?>
-<div class="col-lg-6 mb-4">
-                    <div class="card shadow mb-4">
-                        <div class="card-body">
-                            <h4 class="small font-weight-bold">Account setup<span class="float-right">Incomplete (Pending e-mail verification)</span></h4><div class="progress mb-4">
-    <div class="progress-bar bg-success" aria-valuenow="" aria-valuemin="0" aria-valuemax="100" style="width: 50%;"><span class="sr-only">50%</span></div>
-</div></div>
-<?php } ?>
-
-                    </div>
-                    <!--div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="text-primary font-weight-bold m-0">Access</h6>
-                        </div>
-                        <ul class="list-group list-group-flush">
-                            <li class="list-group-item">
-                                <div class="row align-items-center no-gutters">
-                                    <div class="col mr-2">
-                                        <h6 class="mb-0"><strong>Portal Access</strong></h6><span class="text-xs">Can you access the portal subjects?</span></div>
-                                    <div class="col-auto">
-                                        <div class="custom-control custom-checkbox"><input class="custom-control-input" type="checkbox" id="formCheck-1" checked disabled><label class="custom-control-label" for="formCheck-1"></label checked disabled></div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="list-group-item">
-                                <div class="row align-items-center no-gutters">
-                                    <div class="col mr-2">
-                                        <h6 class="mb-0"><strong>Accounts Administrator</strong></h6><span class="text-xs">Can you manage your study club's accounts?</span></div>
-                                    <div class="col-auto">
-<?php if($_SESSION['status'] == 'admin') {?> 
-
-<div class="custom-control custom-checkbox"><input class="custom-control-input" type="checkbox" id="formCheck-2" checked disabled><label class="custom-control-label" for="formCheck-2"></label checked disabled></div> 
-
-<?php } else { ?>
-
-
-<div class="custom-control custom-checkbox"><input class="custom-control-input" type="checkbox" id="formCheck-2" disabled><label class="custom-control-label" for="formCheck-2"></label disabled></div><?php }?>
-                                    
-                                    
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="list-group-item">
-                                <div class="row align-items-center no-gutters">
-                                    <div class="col mr-2">
-                                        <h6 class="mb-0"><strong>Student Educator Program</strong></h6><span class="text-xs">Are you enrolled in the student educator program?</span></div>
-                                    <div class="col-auto">
-                                        <div class="custom-control custom-checkbox"><input class="custom-control-input" type="checkbox" id="formCheck-3" checked disabled><label class="custom-control-label" for="formCheck-3" checked disabled></label></div>
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
-                    </div-->
-                </div>
-            </div>
-            <!-- End: Chart -->
+<!-- HOME -->
+<section class="section-hero overlay inner-page bg-image" style="background-color: black;" id="home-section">
+    <div class="container">
+    <div class="row">
+        <div class="col-md-7">
+        <h1 class="text-white font-weight-bold">Panic Study - Account Settings</h1>
+        <div class="custom-breadcrumbs">
+        <span class="mx-2 slash">To return to the main page, </span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/"><b><u>click here</u></b>.</a>
+        </div>
         </div>
     </div>
-    </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a></div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.js"></script>
-    <script src="assets/js/script.min.js?h=cda46db5f8853791105ff4715b7208f3"></script>
-</body>
+    </div>
+</section>
 
-</html>
+<center>
+<section class="site-section pt-0">
+<everything style='padding: 50px;'>
+
+<br>
+<br>
+<br>
+<br>
+<hr>
+
+<p class="lead">Panic Study General Account Settings</p>
+
+<hr>
+<form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post" style='width: 50%;'>
+<div class="form-group"><label for="emailf"><strong>Username&nbsp;</strong>🔒<br></label><input class="form-control" type="emailf" placeholder="<?php echo htmlspecialchars($_SESSION["username"]); ?>" name="emailf" disabled></div>
+<div class="form-group"><label for="emailf"><strong>Email Address&nbsp;</strong>🔒<br></label><input class="form-control" type="emailf" placeholder="<?php echo htmlspecialchars($_SESSION["email"]); ?>" name="emailf" disabled></div>
+<div class="form-group"><label for="name"><strong>Name</strong></label><input class="form-control" type="text" placeholder="Name" name="name" value="<?php echo htmlspecialchars(getName($link, $_SESSION["email"])); ?>"></input></div>
+<div class="form-group"><label for="bio"><strong>Bio</strong> (Only shown to verified members of your club)<br></label><textarea class="form-control" rows="4" name="bio" maxlength="500" placeholder="Type something to make your profile unique!!"><?php echo htmlspecialchars(getBio($link, $_SESSION['email'])); ?></textarea></div>
+<div class="form-group"><button class="btn btn-primary btn-sm" type="submit" style='width: 150px; height: auto;'>Save Settings</button></div>
+
+
+<hr>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</center>
+</everything>
+<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/meme.php"); ?>
+<?php if($_SESSION['informationUpdated']=="true") { 
+$_SESSION['informationUpdated']="null";
+?>
+<script>
+$.toast({
+text: "Information Updated", // Text that is to be shown in the toast
+heading: 'Success!', // Optional heading to be shown on the toast
+icon: 'success', // Type of toast icon
+showHideTransition: 'slide', // fade, slide or plain
+allowToastClose: true, // Boolean value true or false
+hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+textAlign: 'left',  // Text alignment i.e. left, right or center
+loader: true,  // Whether to show loader or not. True by default
+loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if($_SESSION['informationUpdated'] == "error") { $_SESSION['informationUpdated'] = "null";
+//Origin: self
+?>
+<script>
+    $.toast({
+    text: "Sorry! You cannot have numbers or symbols in your name.", // Text that is to be shown in the toast
+    heading: 'Error', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 10000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if($_SESSION['nameTrimmed'] == "true") { $_SESSION['nameTrimmed'] = "null";
+//Origin: self
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Sorry. Your name exceeded the maximum allowed number of characters. It has been trimmed to sit nicely in our database.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); ?>

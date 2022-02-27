@@ -65,7 +65,9 @@ setNull('foundClub');
 setNull('clubEnroll');
 setNull('primaryClubAlreadyEnrolled');
 setNull('clubs');
+setNull('SEP_status_conflict');
 setNull('justValidated1');
+
 if(!isset($displayHeadFoot)) {
   $displayHeadFoot = true;
 };

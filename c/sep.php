@@ -303,6 +303,8 @@
             <span style='width: 208px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;">Manage Settings</span>
           <?php } elseif(getTuteeStatus($link, $user_id) == "SAT.active") { ?>
             <span style='width: 208px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;">Manage Settings</span>
+          <?php } else { ?>
+            <span style='width: 208px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;">Manage Settings</span>
           <?php } ?>
           
         <!--span onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;" style='width: 208px;'>Math ( <i class="fa-solid fa-calculator"></i> / <i class="fa-solid fa-calculator" style='opacity: 0.2;'></i> ) & Grammar</span-->
@@ -501,6 +503,11 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
             if($enlisted_asv == "SAT.GRAMMAR") {
               $enlisted_asv_translated = "SAT Grammar Tutor";
               $enlisted_asv_color = "#3a3a94";
+            }
+
+            if($enlisted_asv == "NULL") {
+              $enlisted_asv_translated = "NULL (Please report this bug)";
+              $enlisted_asv_color = "red";
             }
             ?>
             <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">

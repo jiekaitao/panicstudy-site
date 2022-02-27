@@ -412,11 +412,6 @@ if ($row_cnt >= 3) {
   }
 
 }
-
-// Close statement
-mysqli_stmt_close($stmt);
-// Close connection
-mysqli_close($link);
 ?>
 
 
@@ -450,7 +445,7 @@ mysqli_close($link);
     <script src="https://kit.fontawesome.com/a80489d7eb.js" crossorigin="anonymous"></script>
 
 
-    <style>
+  <style>
     * {
         margin: 0;
         padding: 0;
@@ -464,9 +459,9 @@ mysqli_close($link);
       html {
         background: url(images/shutterstock_1056166487.jpg) no-repeat center center fixed; 
         -webkit-background-size: cover;
-  -moz-background-size: cover;
-  -o-background-size: cover;
-  background-size: cover;
+        -moz-background-size: cover;
+        -o-background-size: cover;
+        background-size: cover;
       }
       body {
         color: #2a6973;
@@ -661,13 +656,13 @@ mysqli_close($link);
       }
 
       a {
-  -o-transition:color .2s ease-out, background 2s ease-in;
-  -ms-transition:color .2s ease-out, background 2s ease-in;
-  -moz-transition:color .2s ease-out, background 2s ease-in;
-  -webkit-transition:color .2s ease-out, background 2s ease-in;
-  transition:color .2s ease-out, background 2s ease-in;
-  text-decoration: none;
-}
+      -o-transition:color .2s ease-out, background 2s ease-in;
+      -ms-transition:color .2s ease-out, background 2s ease-in;
+      -moz-transition:color .2s ease-out, background 2s ease-in;
+      -webkit-transition:color .2s ease-out, background 2s ease-in;
+      transition:color .2s ease-out, background 2s ease-in;
+      text-decoration: none;
+      }
 a:hover { color:red; background:yellow; }
 
 
@@ -749,7 +744,7 @@ a:hover { color:red; background:yellow; }
 }
       </style>
       </head>
-<div class="site-logo col-6"><h1 style='text-align: center; position: relative; margin-top: 100px; margin-bottom: -100px;'><a href="/index.php"><img src='./images/logo-blacke.png' style='height: 2em;'></img></a></span></h1></div>
+<div class="site-logo col-6"><h1 style='text-align: center; position: relative; margin-top: 100px; margin-bottom: -100px;'><a href="/index.php"><img src='https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/logo-black.png' style='height: 2em;'></img></a></span></h1></div>
 <div class="container">
     <div class="navigation">
         <ol>

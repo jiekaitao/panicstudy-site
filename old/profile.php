@@ -11,60 +11,6 @@ $_SESSION['loginReqSource'] = "head";
 $username = $_SESSION['username'];
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
-if($_SERVER["REQUEST_METHOD"] == "POST"){
-  if(trim($_POST['name'] != "")) {
-    $posted_name = "";
-    //Trim only removes whitespace from both sides of string.
-    $posted_name =  trim($_POST['name']);
-
-    if($posted_name != getName($link, $_SESSION['email'])) {
-
-
-            if(preg_match('/^[\p{L&} -]+$/u', $posted_name)) {
-
-                    if (strlen($name) > 50) {
-                        $name = (substr($name, 0, 47));
-                        $_SESSION['nameTrimmed'] = "true";
-                    }
-
-                    if(updateName($link, $posted_name, $_SESSION['email'])) {
-                        $_SESSION['informationUpdated'] = "true";
-                    }
-            } else {
-
-                $_SESSION['informationUpdated'] = "error";
-
-            }
-
-    }
-}
-
-
-  if(isset($_POST['bio'])) {
-    if(trim($_POST['bio']) != getBio($link, $_SESSION['email'])) {
-
-            //Trim only removes whitespace from both sides of string.
-            $bio = trim($_POST['bio']);
-
-            if (strlen($bio) > 500) {
-                $bio = (substr($bio, 0, 500));
-                //This is a different "trim". It should really be called "shortened"
-                $_SESSION['bioTrimmed'] = "true";
-            }
-
-            if(updateBio($link, $bio, $_SESSION['email']) && $_SESSION['informationUpdated'] != "true") {
-                $_SESSION['informationUpdated'] = "true";
-            }
-
-        }
-    } 
-}
-
-// Check if the user is logged in, if not then redirect to login page.
-if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-    header('location: https://'.$_SERVER["HTTP_HOST"].'');
-    exit;
-}
 
 ?>
 
@@ -333,11 +279,6 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                         <div class="row">
                             <div class="col-md-6">
                             <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
-                                    <div class="form-group"><label for="bio"><strong>Bio</strong> (Only shown to verified members of your club)<br></label><textarea class="form-control" rows="4" name="bio" maxlength="500" placeholder="Type something to make your profile unique!!"><?php echo htmlspecialchars(getBio($link, $_SESSION['email'])); ?></textarea></div>
-                                    <div class="form-group">
-
-                                    <div class="custom-control custom-switch">
-                                    <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/meme.php"); ?>
 
 
 
