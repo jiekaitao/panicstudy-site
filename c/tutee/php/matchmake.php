@@ -18,26 +18,62 @@ if(!checkEnrollment($link, $uid, $cid)) {
     die('Error 883.34x - Not enrolled in school study club.');
 }
 
-$stmt = "SELECT
-user_id, domain, tutors.status
-FROM tutors
-INNER JOIN users
-ON tutors.user_id = users.id
-WHERE domain = '".$domain."'
-AND tutors.status = 'enlisted'";
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+//                                                     GET MATH TUTOR
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$stmt = 'SELECT user_id, time_enlisted, enlisted_as FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE domain = "'.$domain.'" AND tutors.status="enlisted" AND tutors.enlisted_as="SAT.MATH" ORDER BY time_enlisted ASC';
 
-// Execute the query and store the result set
-$result = mysqli_query($link, $stmt);
+$math_tutors_rows = mysqli_query($link,$stmt);
+$row_cnt_tutors = mysqli_num_rows($math_tutors_rows);
 
-$row_cnt = mysqli_num_rows($result);
-$row = mysqli_fetch_row($result);
+//while($row=mysqli_fetch_assoc($tutors_rows)){
+//Fetch the first tutor that 
+$row = mysqli_fetch_assoc($tutors_rows);
+$user_id_math_tutor = $row['user_id'];
+//$time_enlistedv = $row['time_enlisted'];
+//$enlisted_asv = $row['enlisted_as'];
+
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+//                                                     GET GRAMMAR TUTOR
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$stmt = 'SELECT user_id, time_enlisted, enlisted_as FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE domain = "'.$domain.'" AND tutors.status="enlisted" AND tutors.enlisted_as="SAT.GRAMMAR" ORDER BY time_enlisted ASC';
+
+$grammar_tutors_rows = mysqli_query($link,$stmt);
+$row_cnt_tutors = mysqli_num_rows($grammar_tutors_rows);
+
+//while($row=mysqli_fetch_assoc($tutors_rows)){
+//Fetch the first tutor that 
+$row = mysqli_fetch_assoc($tutors_rows);
+$user_id_grammar_tutor = $row['user_id'];
+//$time_enlistedv = $row['time_enlisted'];
+//$enlisted_asv = $row['enlisted_as'];
 
 
 
-for($tutor_i = 1; $tutor_i <= $row_cnt; $tutor_i++) {
-    print($row[1] . " " . $row_cnt);
+
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+//                                                     TUTEES
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$stmt = 'SELECT user_id, time_enlisted FROM tutees INNER JOIN users ON tutees.user_id = users.id WHERE domain = "'.$domain.'" AND tutees.status="SAT.waiting" ORDER BY time_enlisted ASC';
+
+$tutors_rows=mysqli_query($link,$stmt);
+$row_cnt_tutors = mysqli_num_rows($tutors_rows);
+
+for($i = 0; $i <= 6; $i++) {
+$tutee=mysqli_fetch_assoc($tutors_rows)){
+$row = mysqli_fetch_assoc($tutors_rows);
+$user_idv = $row['user_id'];
+$enlisted_asv = $row['enlisted_as'];
+
+print('f' . $user_idv . $enlisted_asv);
+
 }
 
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+//                                                     FINALIZE
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
+$tuteeTutorRatio = (int)($row_cnt_tutors / $row_cnt_tutees);
+print('done '. $tuteeTutorRatio);
 
 

@@ -404,7 +404,7 @@ window.onload = function() {
                 <strong>Study Pacts: <?php echo htmlspecialchars($associations_temp) ?></strong>
               </div>
               <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> <?php echo htmlspecialchars($club_school_temp); ?>
+                <?php if($domain_temp == "panicstudy.com") {?><i class="fa-solid fa-globe"></i> <?php } else { ?><span class="icon-room"></span><?php } ?> <?php echo htmlspecialchars($club_school_temp); ?>
               </div>
               <div class="job-listing-meta">
                 <?php if($status_temp!="unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span> <?php } else { ?>

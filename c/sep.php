@@ -484,7 +484,7 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
 
 
           <?php
-            $sql = 'SELECT user_id, time_enlisted, enlisted_as FROM tutors WHERE status="enlisted" ORDER BY time_enlisted DESC';
+            $sql = 'SELECT user_id, time_enlisted, enlisted_as FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE domain = "'.$domain.'" AND tutors.status="enlisted" ORDER BY time_enlisted DESC';
 
             $result=mysqli_query($link,$sql);
             
