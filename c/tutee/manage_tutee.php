@@ -34,6 +34,11 @@ addTutee($link, $uid);
 
 $math_score = getTuteeSATmathScore($link, $uid);
 $randg_score = getTuteeRandgScore($link, $uid);
+
+
+if(!checkEnrollment($link, $uid, $cid)) {
+  die('Error 883.34x - Not enrolled in school study club.');
+}
 ?>
 
 

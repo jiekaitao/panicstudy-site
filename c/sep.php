@@ -9,6 +9,8 @@
 
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
     $club_id = getClubID($link, $_SESSION['domain']);
     $user_id = $_SESSION['id'];
 
@@ -295,7 +297,15 @@
       <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
       <div class="size">
         <h3>START</h3>
-        <span onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;" style='width: 208px;'>Math ( <i class="fa-solid fa-calculator"></i> / <i class="fa-solid fa-calculator" style='opacity: 0.2;'></i> ) & Grammar</span>
+        <?php if(getTuteeStatus($link, $user_id) == "STANDBY") { ?>
+              <span style='width: 208px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;">Manage Settings</span>
+          <?php } elseif(getTuteeStatus($link, $user_id) == "SAT.waiting") { ?>
+            <span style='width: 208px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;">Manage Settings</span>
+          <?php } elseif(getTuteeStatus($link, $user_id) == "SAT.active") { ?>
+            <span style='width: 208px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;">Manage Settings</span>
+          <?php } ?>
+          
+        <!--span onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;" style='width: 208px;'>Math ( <i class="fa-solid fa-calculator"></i> / <i class="fa-solid fa-calculator" style='opacity: 0.2;'></i> ) & Grammar</span-->
       </div>
     </div>
   </div>

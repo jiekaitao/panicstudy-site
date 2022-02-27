@@ -39,7 +39,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <br>
             <h5>The <b style='color: purple;'>endgame program</b> will provide selective one-on-one peer tutoring for socio-economically disadvantaged students who 
-                  already have a high SAT/ACT score and want to get to above a 1500 SAT score about a 32 ACT score.</h5>
+                  already have a high SAT/ACT score and want to get to above a 1500 SAT score or a 34 ACT score.</h5>
             <br>
             <h5>Because our supply of eligible peer tutors is low, an <u>application</u> into the program will be required.</h5>
             <br>

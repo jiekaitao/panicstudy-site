@@ -7,6 +7,12 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 checkLI("login");
 
+
+if(!checkEnrollment($link, $uid, $cid)) {
+    die('Error 883.34x - Not enrolled in school study club.');
+}
+
+
 $domain = $_SESSION['domain'];
 $uid = $_SESSION['id'];
 $cid = getClubID($link, $domain);

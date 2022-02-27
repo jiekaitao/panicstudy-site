@@ -29,6 +29,10 @@ if($tuteeStatus != "STANDBY") {
 
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+
+if(!checkEnrollment($link, $uid, $cid)) {
+  die('Error 883.34x - Not enrolled in school study club.');
+}
 ?>
 
 
