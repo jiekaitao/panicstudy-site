@@ -56,7 +56,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <h2 class="section-title mb-3">Our work</h2>
             <p class="lead">Thank you for checking out our team! These hours are NOT certified community service hours and should serve more as a guideline.</p>
             <br>
-            <p><b>Code To Plan Ratio</b> is the estimated amount of coding programming divided by the estimated amount of time planning.<br><br>
+            <!--p><b>Code To Plan Ratio</b> is the estimated amount of coding programming divided by the estimated amount of time planning.<br><br-->
             <b>Planning time</b> includes time spent in the mandatory 3-hour weekly planning meetings. <br><br>
             <b>Lifetime Commits</b> do <u>not</u> include test commits or pull requests. These are true contributions to the code. <br><br>
             <b>Coding time</b> is a rough estimate based on commit quality and time spent. Time spent is a quantity that is self-reported through ClickUp. (The task management platform that we use.)</p>
@@ -72,73 +72,50 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br>
       <br>
 
-      <h2>Back-End Team</h2>
+
+    <h2>Active Team Members</h2>
     <table>
       <tr>
         <th>Name</th>
-        <th>Contributions</th>
-        <th>Code To Plan Ratio</th>
-        <!--th>GitHub</th-->
+        <th>Position</th>
+        <th>Email</th>
       </tr>
       <tr>
-          <td>Andrew Tamayo</td>
-          <td>3 Lifetime Commits w/ 4+ Hours Coding</td>
-          <td>1 : 3</td>
-          <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
+          <td>Jie Kai Tao</td>
+          <td>Someone</td>
+          <td><span style='color: darkblue;'>jietao@panicstudy.com</span></td>
         </tr>
         <tr>
-        <td>Jessie Tao</td>
-        <td>2 Lifetime Commits w/ 1+ Hours Coding</td>
-        <td>-</td>
-        <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
-      </tr>
+          <td>Pedro De Castilho</td>
+          <td>(1+ Hours) UI/UX Dev, Planning, Alpha Tester</td>
+          <td><span style='color: darkblue;'>pedrodecastilho@panicstudy.com</span></td>
+        </tr>
         <tr>
-          <td>Taran Ramu</td>
-          <td>1 Hour UI/UX Dev</td>
-          <td>1 : 2</td>
-          <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
+          <td>Ryan Phinney</td>
+          <td>(2+ Hours) UI/UX Dev, Editor, Planning, Alpha Tester</td>
+          <td><span style='color: darkblue;'>ryanphinney@panicstudy.com</span></td>
         </tr>
     </table>
 
-      <br>
-      <h2>Front-End Team</h2>
+  <br>
+  <br>
+  <br>
+
+    <h2>Former Team Members</h2>
     <table>
       <tr>
         <th>Name</th>
         <th>Contributions</th>
-        <th>Code To Plan Ratio</th>
-        <!--th>GitHub</th-->
       </tr>
       <tr>
-        <td>Santiago Lardiez</td>
-        <td>1 Hour Coding</td>
-        <td>1 : 4</td>
-        <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
-      </tr>
-      <tr>
-          <td>Evan Gerson</td>
-          <td>1 Hour Coding</td>
-          <td>1 : 5</td>
-          <!--td><img src="https://jiekaitao.github.io/assets/ps-img/evan_work.png"></img></td-->
+          <td>Andrew Tamayo</td>
+          <td>3 Lifetime Commits and 4 Hours Back-End Development<hr>
+            <ul>
+              <li><i>Assisted in PHP debugging</i></li>
+              <li><i>Created first matching algorithm for matching learning styles</i></li>
+            </ul>
+          </td>
         </tr>
-      <tr>
-        <td>Sirikorn Unsri</td>
-        <td>1 Lifetime Commit and 1 Hour Coding</td>
-        <td>1 : 3</td>
-        <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
-      </tr>
-      <tr>
-        <td>Pedro De Castilho</td>
-        <td>1 Hour Coding, UI/UX Dev, Planning, Alpha Tester</td>
-        <td>1 : 3</td>
-        <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
-      </tr>
-      <tr>
-        <td>Ryan Phinney</td>
-        <td>2 Hour UI/UX Dev, Editor, Planning, Alpha Tester</td>
-        <td>-</td>
-        <!--td><img src="https://jiekaitao.github.io/assets/ps-img/andrew_work.png"></img></td-->
-      </tr>
     </table>
       <br>
       <br>
@@ -153,6 +130,22 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <tr>
           <td>Mr. Brett Bernstein</td>
           <td>Our wonderful computer science teacher that brought us to the world of Heroku, Github, and the IoT!</td>
+        </tr>
+        <tr>
+          <td>Santiago Lardiez</td>
+          <td>Assistance in UI/UX Decisions</td>
+        </tr>
+        <tr>
+          <td>Sirikorn Unsri</td>
+          <td>Assistance in UI/UX Decisions</td>
+        </tr>
+        <tr>
+          <td>Evan Gerson</td>
+          <td>Assistance in UI/UX Decisions</td>
+        </tr>
+        <tr>
+          <td>Taran Ramu</td>
+          <td>Assistance in UI/UX Decisions</td>
         </tr>
       </table>
       <br>
