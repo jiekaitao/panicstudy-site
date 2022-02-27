@@ -112,6 +112,7 @@ function checkMisc() {
   $_SESSION['page']=='tuteeform' ||
   $_SESSION['page']=='tutor Form' ||
   $_SESSION['page']=='survey List' ||
+  $_SESSION['page']=='endgame' ||
   $_SESSION['page']=='student Educator Program' ||
   $_SESSION['page']=='commands') { ?>
   
@@ -282,9 +283,8 @@ if($headerMode == 1) {
                 
                 
                 <ul class="dropdown">
-                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li>
+                    <?php if(!checkLI()) { ?><li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li><?php } ?>
                     <li><a href="portal">Portal</a></li>
-                    <li><a href="terms">Terms</a></li>
                     <li><a href="check-hours">Check Hours</a></li>
                     <li><a href="club">Inspect Club</a></li>
 
@@ -295,11 +295,11 @@ if($headerMode == 1) {
                     <li><a href="verification">Email Verification</a></li>
                     <!--li><a href="student-benefits">Student Benefits</a></li-->
                     <li><a href="student-educator-program">Student Educator Program</a></li>
+                    <li><a href="endgame">Endgame Program</a></li>
                     <li><a href="invite">Inviting Schoolmates</a></li>
                     <li><a href="about-domains">About Email Domains</a></li>
                     <li><a href="clubtypes">Club Types</a></li>
-                    <li><a href="faq">Frequently Asked Questions (FAQ)</a></li>
-                    <li><a href="credits">Credits</a></li>
+                    <!--li><a href="faq">Frequently Asked Questions (FAQ)</a></li-->
                     <li><a href="survey-list">Join Survey List</a></li>
 
                   </ul>

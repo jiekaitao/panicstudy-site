@@ -1,165 +1,706 @@
-<?php session_start();
-
+<?php 
+session_start();
+$_SESSION['page'] = "SEP - SAT Tutees Sign Up";
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+checkLI("login");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
-checkLI("login");
 
-$domain = $_SESSION['domain'];
+$cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
-$cid = getClubID($link, $domain);
+$session_length = getSEPsessionLength($link, $cid);
+$tutorStatus = getTutorStatus($link, $uid);
 
-if($_SERVER["REQUEST_METHOD"] != "POST"){
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'');
-    exit();
+if($tutorStatus == "tutoring") {
+  $_SESSION['SEP_status_conflict'] = "tutor_wannabe_tutee";
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+  exit();
 }
+
+if($tutorStatus == "enlisted") {
+  $_SESSION['SEP_status_conflict'] = "tutor_wannabe_tutee";
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+  exit();
+}
+
+$displayHeadFoot = false;
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 if(getTuteeStatus($link, $uid) == false) {
-    //first time user of tutoring program
-    addTutee($link, $uid);
+addTutee($link, $uid);
 }
 
-
-
-if(isset($_POST['phone_num'])) {
-
-    if(trim($_POST['phone_num']) != getTutorPhoneNumber($link, $uid)) {
-
-        //Trim only removes whitespace from both sides of string.
-        $newNum = trim($_POST['phone_num']);
-        if(($newNum < 10)) {
-
-                if (strlen($newNum) > 10) {
-                    $newNum = (substr($newNum, 0, 10));
-                }
-
-                if(updateTutorPhoneNumber($link, $newNum, $uid)) {
-                    $_SESSION['informationUpdated'] = "true";
-                }
-
-            }
-
-        }
-}
-
-
-if(isset($_POST['phone_num'])) {
-
-    if(trim($_POST['phone_num']) != getTutorPhoneNumber($link, $uid)) {
-
-        //Trim only removes whitespace from both sides of string.
-        $newNum = trim($_POST['phone_num']);
-        if(($newNum < 14)) {
-
-                if (strlen($newNum) > 14) {
-                    $newNum = (substr($newNum, 0, 14));
-                }
-
-                if(updateTutorPhoneNumber($link, $newNum, $uid)) {
-                    $_SESSION['informationUpdated'] = "true";
-                }
-
-            }
-
-        }
-}
-
-
-
-if(isset($_POST['sat_math_score'])) {
-
-    if(trim($_POST['sat_math_score']) != getTutorSATmathScore($link, $uid)) {
-
-        //Trim only removes whitespace from both sides of string.
-        $newScore = trim($_POST['sat_math_score']);
-        if(($newScore < 800) && ($newScore > 399)) {
-
-            if($newScore % 10 == 0) {
-
-                if (strlen($newScore) > 3) {
-                    $newScore = (substr($newScore, 0, 3));
-                }
-
-                if(updateTutorMathScore($link, $newScore, $uid)) {
-                    $_SESSION['informationUpdated'] = "true";
-                }
-
-                } else {
-                    $_SESSION['sat_score'] = "not multiple of 10";
-                }
-
-            } else {
-                $_SESSION['sat_score'] = "bad range";
-            }
-
-        }
-}
+$math_score = getTuteeSATmathScore($link, $uid);
+$randg_score = getTuteeRandgScore($link, $uid);
+?>
 
 
 
 
+<!doctype html>
+<html lang="en">
 
 
-if(isset($_POST['sat_randg_score'])) {
-
-    if(trim($_POST['sat_randg_score']) != getTutorRandgScore($link, $uid)) {
-
-        //Trim only removes whitespace from both sides of string.
-        $newScore = trim($_POST['sat_randg_score']);
-        if(($newScore < 800) && ($newScore > 399)) {
-
-            if($newScore % 10 == 0) {
-
-                if (strlen($newScore) > 3) {
-                    $newScore = (substr($newScore, 0, 3));
-                }
-
-                if(updateTutorRandgScore($link, $newScore, $uid)) {
-                    $_SESSION['informationUpdated'] = "true";
-                }
-
-                } else {
-                    $_SESSION['sat_score'] = "not multiple of 10";
-                }
-
-            } else {
-                $_SESSION['sat_score'] = "bad range";
-            }
-
-        }
-}
-
-if((getTutorSATmathScore($link, $uid) != "") && (getTutorRandgScore($link, $uid) != "") && (getTutorPhoneNumber($link, $uid) != "")) {
-    if($_POST['enlisted_as'] != getTutorEnlistedAs($link, $uid)) {
-        
-        $eas = $_POST['enlisted_as'];
-        
-        if($eas == "NULL") {
-            //Put tutor on standby
-            updateTutorEnlistedTime($link, $uid);
-            updateTutorEnlistedAs($link, "NULL", $uid);
-            updateTutorStatus($link, "standby", $uid);
-        } elseif($eas == "SAT.MATH") {
-            if(getTutorSATmathScore($link, $uid) >= getClubSATmathMinimum($link, $cid)) {
-                updateTutorEnlistedTime($link, $uid);
-                updateTutorEnlistedAs($link, "SAT.MATH", $uid);
-                updateTutorStatus($link, "enlisted", $uid);
-            } else {$_SESSION['sat_math'] = "not high enough";}
-        } elseif($eas == "SAT.GRAMMAR") {
-            if(getTutorRandgScore($link, $uid) >= getClubSATrandgMinimum($link, $cid)) {
-                updateTutorEnlistedTime($link, $uid);
-                updateTutorEnlistedAs($link, "SAT.GRAMMAR", $uid);
-                updateTutorStatus($link, "enlisted", $uid);
-            } else {$_SESSION['sat_randg'] = "not high enough";}
-        }
-
-        $_SESSION['informationUpdated'] = "true";
+<style>
+    .btn {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    /*Other styles*/
     }
-} else {
-    die("Error 693.3x - Missing necessary tutor information like phone #, math score, and grammar score.");
-    exit();
+
+    table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+    }
+
+    td, th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+    }
+
+    tr:nth-child(even) {
+    background-color: #dddddd;
+    }
+
+    .pane {
+    display: inline-block;
+    overflow-y: scroll;
+    max-height: 600px;
+    width: 1170px;
+    }
+
+
+    select {
+
+  /* styling */
+  background-color: white;
+  border: thin solid black;
+  border-radius: 4px;
+  display: inline-block;
+  font: inherit;
+  line-height: 1.5em;
+  padding: 0.5em 3.5em 0.5em 1em;
+
+  /* reset */
+
+  margin: 0;      
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  }
+
+
+  /* arrows */
+
+  select.classic {
+  background-image:
+    linear-gradient(45deg, transparent 50%, green 50%),
+    linear-gradient(135deg, green 50%, transparent 50%),
+    linear-gradient(to right, lime, lime);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    100% 0;
+  background-size:
+    5px 5px,
+    5px 5px,
+    2.5em 2.5em;
+  background-repeat: no-repeat;
+  }
+
+  select.classic:focus {
+  background-image:
+    linear-gradient(45deg, white 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, white 50%),
+    linear-gradient(to right, gray, gray);
+  background-position:
+    calc(100% - 15px) 1em,
+    calc(100% - 20px) 1em,
+    100% 0;
+  background-size:
+    5px 5px,
+    5px 5px,
+    2.5em 2.5em;
+  background-repeat: no-repeat;
+  border-color: grey;
+  outline: 0;
+  }
+
+
+
+
+  select.round {
+  background-image:
+    linear-gradient(45deg, transparent 50%, gray 50%),
+    linear-gradient(135deg, gray 50%, transparent 50%),
+    radial-gradient(#ddd 70%, transparent 72%);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    calc(100% - .5em) .5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1.5em 1.5em;
+  background-repeat: no-repeat;
+  }
+
+  select.round:focus {
+  background-image:
+    linear-gradient(45deg, white 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, white 50%),
+    radial-gradient(gray 70%, transparent 72%);
+  background-position:
+    calc(100% - 15px) 1em,
+    calc(100% - 20px) 1em,
+    calc(100% - .5em) .5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1.5em 1.5em;
+  background-repeat: no-repeat;
+  border-color: green;
+  outline: 0;
+  }
+
+
+
+
+
+  select.minimal {
+  background-image:
+    linear-gradient(45deg, transparent 50%, gray 50%),
+    linear-gradient(135deg, gray 50%, transparent 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    calc(100% - 2.5em) 0.5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+  background-repeat: no-repeat;
+  }
+
+  select.minimal:focus {
+  background-image:
+    linear-gradient(45deg, green 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, green 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 15px) 1em,
+    calc(100% - 20px) 1em,
+    calc(100% - 2.5em) 0.5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+  background-repeat: no-repeat;
+  border-color: green;
+  outline: 0;
+  }
+
+
+  select:-moz-focusring {
+  color: transparent;
+  text-shadow: 0 0 0 #000;
+  }
+
+
+
+</style>
+
+
+    <!-- HOME -->
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg');" id="home-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7">
+            <h1 class="text-white font-weight-bold">SEP - Peer SAT Tutoring</h1>
+            <div class="custom-breadcrumbs">
+            <span class="mx-2 slash">To return to the SEP information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep"><b><u>click here</u></b>.</a>
+            <?php 
+              $logic = getTuteeStatus($link, $uid);
+              if(($logic == ('SAT.active')) || ($logic == 'ACT.active')) { $disabled = true; ?>
+            <br>
+            <span class="mx-2 slash" style='color: orange;'>You cannot modify your settings right now because you have been matched with a tutoring group.</span>
+            <?php } ?>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<br>
+<br>
+<br>
+
+
+<style>
+    #myInput {
+    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
+    background-position: 10px 12px; /* Position the search icon */
+    background-repeat: no-repeat; /* Do not repeat the icon image */
+    width: 100%; /* Full-width */
+    font-size: 16px; /* Increase font-size */
+    padding: 12px 20px 12px 40px; /* Add some padding */
+    border: 1px solid #ddd; /* Add a grey border */
+    margin-bottom: 12px; /* Add some space below the input */
+    }
+
+    #myTable {
+    border-collapse: collapse; /* Collapse borders */
+    width: 100%; /* Full-width */
+    border: 1px solid #ddd; /* Add a grey border */
+    font-size: 18px; /* Increase font-size */
+    }
+
+    #myTable th, #myTable td {
+    text-align: left; /* Left-align text */
+    padding: 12px; /* Add padding */
+    }
+
+    #myTable tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd; 
+    }
+
+    #myTable tr.header, #myTable tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+    }
+
+    table {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    td, th {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 8px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #dddddd;
+    }
+</style>
+</section>
+
+
+<section class="site-section pt-0">
+<br>
+  <div class="container">
+    <div class="row align-items-center">
+          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+            <h2 class="section-title mb-3">Student Educator Program (SEP) - Sign up for SAT Tutoring</h2>
+            <p class="lead">
+              Your school offers free Zoom-based peer SAT tutoring. <br>
+              But there's a bit more <b>(good things)</b> to it that just that.
+              <br>
+              <br>
+              <b>So, what's special about it?</b>
+              <br>
+             </p>
+
+        <ul>
+            <li>All peer tutors are trained in effective tutoring methods. This is <b>highly structured</b> group tutoring.</li>
+            <li>Your tutors will build you a <b style='color:darkblue;'>Personal Study Plan (PSP)</b>, which contains a <b>database of questions you've missed in the past</b>. </li>
+            <li>These <b>PSPs</b> will automatically optimize themselves and <u>space out the repetition</u> of questions that you've had trouble with before. <i>This helps drive memory!</i></li>
+            <li>The sessions always contain one <span style='color:darkgreen;'>specialized & high-scoring</span> <b>Math SAT peer tutor</b> and one <span style='color:darkgreen;'>specialized & high-scoring</span> <b>Grammar SAT peer tutor</b>.</li>
+       </ul>
+      </div>
+    </div>
+    <details>
+  <summary>Chart Spoiler [Your Club's Admins]</summary>
+  <div>
+  <div class="pane">
+      <table id="myTable">
+        <tr class="header">
+          <th style="width:40%;">Name</th>
+          <th style="width:30%;">E-Mail</th>
+        </tr>
+
+
+  <?php 
+    $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'"';
+
+    $result=mysqli_query($link,$sql);
+    
+    while($row=mysqli_fetch_assoc($result)){
+    
+    $namev = $row['name'];
+    $emailv = $row['email'];
+
+  ?>
+
+
+        <tr>
+          <td><b><?php echo htmlspecialchars($namev) ?></b></td>
+          <td><?php echo htmlspecialchars($emailv) ?></td>
+        </tr>
+
+    <?php } ?>
+
+    </table>
+  </div>
+  </div>
+</details>
+<br>
+<details>
+  <summary>Text Spoiler [Who will see my SAT scores?] </summary>
+  <div style='color: red;'>The two peer tutors in your group session will see an <b>average SAT score</b> of all the tutees in the session. <br>Your study club's admins (usually your school's faculty) will be able to see your exact scores.</div>
+</details>
+  </div>
+</section>
+
+
+
+
+<section class="site-section" id="accordion" style="position: relative; bottom: 100px; <?php if($disabled) { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?> ">
+  <div class="container">
+    
+    <div class="row accordion justify-content-center block__76208">
+      <div class="col-lg-12 ml-auto">
+        <b>SEP Tutee Sign-up</b>
+        <br>
+        <p>Please ensure that this information is updated on the regular! Remember, you will have to
+            enlist again after each tutoring session.
+            <hr>
+            <a href='https://blog.prepscholar.com/new-sat-conversion-chart-old-2400-to-new-1600' target='_blank'>2400 to 1600 Conversion Tool (Prepscholar)</a><br>
+            <br>
+          </p>
+
+        <table id="myTable">
+          <tr class="header">
+            <th style="width:40%;">Setting</th>
+            <th style="width:40%;">Description</th>
+            <th style="width:20%;">Value</th>
+          </tr>
+
+        <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/manage_tutee.php" method="post">
+        <!-- Special pencil button -->
+        <div style='position: absolute;'>
+        <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;">
+            <div>
+                <div class="pencil"></div>
+                <div class="folder">
+                    <div class="top">
+                        <svg viewBox="0 0 24 27">
+                            <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
+                        </svg>
+                    </div>
+                    <div class="paper"></div>
+                </div>
+            </div>
+            Save Settings
+        </button>
+        </div>
+
+
+        <tr style='background-color: white;'>
+              <td><b><u>Sign Up as a Tutee</u></u></b>
+
+              <?php if(getTuteeStatus($link, $uid) == "SAT.waiting") { ?><b style='color: lime'>&#11044;</b> <br>Looking for Tutoring. Waiting for a match.<br> <?php } ?>
+              <?php if(getTuteeStatus($link, $uid) == "STANDBY") { ?><b style='color: tomato'>&#11044;</b> <br> Not Looking For Tutoring.<?php } ?>
+              <?php if(getTuteeStatus($link, $uid) == "SAT.active") { ?><b style='color: violet'>&#11044;</b> <br> In an active or upcoming tutoring session.<br><br><?php } ?>
+
+
+              </td>
+              <td>Sign up to be tutored for SAT. Your priority in the matching 
+                  algorithm is proportional to the time you wait. <b>We'll send you an email when you
+                  get matched with a group. <hr>
+                  <?php if(getTuteeStatus($link, $uid) == "STANDBY") { ?>
+                    <span style='color: black;'>
+                      You have indicated that you are currently <b><u style='color: darkred;'>not</u></b> looking for tutoring. <br><br>
+                      You will not be matched for a group session.<br><br>
+                      <?php if(getTuteeTimeEnlisted($link, $uid) != 0) { ?>
+                        You have been off the tutee list since <?php echo htmlspecialchars(date('m/d/Y', getTuteeTimeEnlisted($link, $uid))); ?>.
+                        <?php } ?> 
+                    </span>
+                  <?php } elseif(getTuteeStatus($link, $uid) == "SAT.waiting") { ?>
+                    <span style='color: black;'>
+                      You have indicated that you are currently <b><u style='color: green;'>are</u></b> looking for tutoring. <br><br>
+                      You will eventually be matched for a group session.<br><br>
+                      You have been on the pending tutor list since <?php echo htmlspecialchars(date('m/d/Y', getTuteeTimeEnlisted($link, $uid))); ?>.
+                    </span>
+                  <?php } elseif(getTuteeStatus($link, $uid) == "SAT.active") { ?>
+                    <span style='color: red;'>
+                      <b>You've been matched to a tutoring session. Please check the portal for more information.</b>
+                    </span>
+                  <?php } ?>
+                    </b>
+          </td>
+              
+              <td>
+                <center>
+                <!--select class="classic">
+                  <option>CSS SELECT arrow (classic)</option>
+                  <option>No external background image</option>
+                  <option>No wrapper</option>
+                </select>
+                <br><br>
+                <select class="round">
+                  <option>CSS SELECT arrow (round)</option>
+                  <option>No external background image</option>
+                  <option>No wrapper</option>
+                </select>
+                <br><br-->
+                <select class="minimal" name="tutee_status">
+                  <option value='STANDBY' <?php if (getTuteeStatus($link, $uid) == "STANDBY") { ?>selected<?php } ?>><b>I don't want tutoring at the moment.</b></option>
+                  <option value='STANDBY'></option>
+                  <option value='SAT.waiting' <?php if (getTuteeStatus($link, $uid) == ("SAT.waiting")) { ?>selected<?php } ?>>I'm looking for SAT tutoring.</option>
+                </select>
+                  <br>
+                </center>
+              </td>
+          </tr>
+
+          <tr style='background-color: lightgray'>
+            <td></td>
+            <td><b>Required Background Information</b></td>
+            <td></td>
+        </tr>
+
+
+
+
+        <tr style='background-color: white;'>
+              <td><b>SAT Math Score <span style='color: red;'>*</span></b></td>
+              <td>Please write your combined SAT math calculator and math no calculator sections score. <span style='color:darkblue;'>(Out of 800)</span> This will help us
+              match you into an optimal group session.
+              <?php if($math_score >= 700) { ?>
+                <hr>
+                <span style='color: blue;'>Your SAT math score is already very high. Consider checking out our <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/endgame' target='_blank'>endgame program</a>.</span>
+              <?php } ?>
+          </td>
+              
+              <td>
+                <center>
+                  <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_math_score" placeholder="SAT Math Score" value="<?php echo htmlspecialchars($math_score); ?>" required>
+                  <br>
+                </center>
+              </td>
+          </tr>
+
+          <tr style='background-color: white;'>
+              <td><b>SAT Tutoring Reading & Writing Score <span style='color: red;'>*</span></b></td>
+              <td>Please write your combined SAT reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> This will help us
+              match you into an optimal group session.
+              <?php if($randg_score >= 700) { ?>
+                <hr>
+                <span style='color: blue;'>Your SAT reading & writing score is already very high. Consider checking out our <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/endgame' target='_blank'>endgame program</a>.</span>
+              <?php } ?>
+          </td>
+              
+              <td>
+                <center>
+                  <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_randg_score" placeholder="SAT Reading & Grammar Score" value="<?php echo htmlspecialchars($randg_score); ?>" required>
+                  <br>
+                </center>
+              </td>
+          </tr>
+
+          <tr style='background-color: white;'>
+              <td><b>Phone Number <span style='color: red;'>*</span></b></td>
+              <td>Your phone number will <u>only be accessible</u> to your school admin and Panic Study. It is only used in the event 
+                that there are issues with the session group chat or email.
+          </td>
+              
+              <td>
+                <center>
+                  <input type="tel" class="form-control" style='width: 80%;' name="phone_num" placeholder="Phone #" onkeydown="phoneNumberFormatter()" id="phone-number" value="<?php echo htmlspecialchars(getTuteePhoneNumber($link, $uid)); ?>" required>
+
+                <script>
+                  function formatPhoneNumber(value) {
+                    if (!value) return value;
+                    const phoneNumber = value.replace(/[^\d]/g, '');
+                    const phoneNumberLength = phoneNumber.length;
+                    if (phoneNumberLength < 4) return phoneNumber;
+                    if (phoneNumberLength < 7) {
+                      return `(${phoneNumber.slice(0, 3)}) ${phoneNumber.slice(3)}`;
+                    }
+                    return `(${phoneNumber.slice(0, 3)}) ${phoneNumber.slice(
+                      3,
+                      6
+                    )}-${phoneNumber.slice(6, 9)}`;
+                  }
+
+                  function phoneNumberFormatter() {
+                    const inputField = document.getElementById('phone-number');
+                    const formattedInputValue = formatPhoneNumber(inputField.value);
+                    inputField.value = formattedInputValue;
+                  }
+                </script>
+                  <br>
+                </center>
+              </td>
+          </tr>
+          </form>
+        </table>
+<br>
+<br>
+<br>
+</section>
+
+<script>
+
+count = 0;
+
+function getEventType(event) {
+  if(count == 0) {
+
+
+    $.toast({
+        heading: 'Reminder',
+        text: 'Please remember to save your settings using the "save" button at the top.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+
+
+
+
+
+
+  }
+  count++;
 }
 
-header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/manage_tutor');
-exit();
+
+document.addEventListener('keypress', getEventType, false); // second
+
+
+
+
+// Enable navigation prompt
+window.onbeforeunload = function() {
+    return true;
+};
+// Remove navigation prompt
+window.onbeforeunload = null;
+</script>
+
+
+
+<?php if($_SESSION['sat_math'] == "not high enough") { $_SESSION['sat_math'] = "null";
+//Origin: php/manage_tutor.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: "Sorry. You do not meet your school's SAT math minimum of <?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?> to enlist as a math tutor.",
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+<?php if($_SESSION['sat_randg'] == "not high enough") { $_SESSION['sat_randg'] = "null";
+//Origin: php/manage_tutor.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: "Sorry. You do not meet your school's SAT reading & writing minimum of <?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?> to enlist as a grammar tutor.",
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+
+
+<?php if($_SESSION['informationUpdated']=="true") { 
+$_SESSION['informationUpdated']="null";
+//Origin: php/manage_tutor.php
+?>
+<script>
+$.toast({
+text: "Information Updated", // Text that is to be shown in the toast
+heading: 'Success!', // Optional heading to be shown on the toast
+icon: 'success', // Type of toast icon
+showHideTransition: 'slide', // fade, slide or plain
+allowToastClose: true, // Boolean value true or false
+hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+textAlign: 'left',  // Text alignment i.e. left, right or center
+loader: true,  // Whether to show loader or not. True by default
+loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
+<?php if($_SESSION['sat_score'] == "not multiple of 10") { $_SESSION['sat_score'] = "null";
+//Origin: php/manage_tutor.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Sorry. Your new SAT score minimum guideline was not saved because it was not a multiple of 10.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+<?php if($_SESSION['sat_score'] == "bad range") { $_SESSION['sat_score'] = "null";
+//Origin: php/manage_tutor.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Sorry. Your new SAT score minimum guideline was not saved because it was lower than 400 or higher than 800.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+<?php if($_SESSION['noteTrimmed'] == "true") { $_SESSION['noteTrimmed'] = "null";
+//Origin: php/manage_tutor.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Sorry. Your name exceeded the maximum allowed number of characters. It has been trimmed to sit nicely in our database.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+<?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>

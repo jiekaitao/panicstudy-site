@@ -295,7 +295,7 @@
       <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
       <div class="size">
         <h3>START</h3>
-        <span onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/sat_start`;" style='width: 208px;'>Math ( <i class="fa-solid fa-calculator"></i> / <i class="fa-solid fa-calculator" style='opacity: 0.2;'></i> ) & Grammar</span>
+        <span onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;" style='width: 208px;'>Math ( <i class="fa-solid fa-calculator"></i> / <i class="fa-solid fa-calculator" style='opacity: 0.2;'></i> ) & Grammar</span>
       </div>
     </div>
   </div>
@@ -393,14 +393,14 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
           <div class="size">
 
           <?php if($passedTutorQuiz) { ?>
-            <h3>Type</h3>
+            <h3>Tutor</h3>
 
             <?php if(getTutorStatus($link, $_SESSION['id']) == "standby") { ?>
-              <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">SAT</span>
+              <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
             <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "enlisted") { ?>
-              <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">SAT</span>
+              <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
             <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "tutoring") { ?>
-              <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">SAT</span>
+              <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
             <?php } ?>
 
             <!--hr>

@@ -4,6 +4,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 checkLI("login");
 
 $domain = $_SESSION['domain'];
@@ -15,33 +16,20 @@ if($_SERVER["REQUEST_METHOD"] != "POST"){
     exit();
 }
 
-if(getTutorStatus($link, $uid) != ("standby" || "enlisted" || "tutoring")) {
+$logic = getTutorStatus($link, $uid);
+if(!(($logic == "standby") || ($logic == "enlisted") || ($logic == "tutoring"))) {
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+    exit();
+}
+
+$tuteeStatus = getTuteeStatus($link, $uid);
+if($tuteeStatus != "STANDBY") {
+    $_SESSION['SEP_status_conflict'] = "tutee wannabe tutor";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
     exit();
 }
 
 
-
-if(isset($_POST['phone_num'])) {
-
-    if(trim($_POST['phone_num']) != getTutorPhoneNumber($link, $uid)) {
-
-        //Trim only removes whitespace from both sides of string.
-        $newNum = trim($_POST['phone_num']);
-        if(($newNum < 10)) {
-
-                if (strlen($newNum) > 10) {
-                    $newNum = (substr($newNum, 0, 10));
-                }
-
-                if(updateTutorPhoneNumber($link, $newNum, $uid)) {
-                    $_SESSION['informationUpdated'] = "true";
-                }
-
-            }
-
-        }
-}
 
 
 if(isset($_POST['phone_num'])) {

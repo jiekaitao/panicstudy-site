@@ -1022,8 +1022,8 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
               <li>Later on, we will start a <b>reading workshop</b>, which will focus on tutoring tutees on 
               reading comprehension skills and tips. </li>
               <li>This will most likely come out when we implement one-on-one tutoring or when we roll out our <b>end-game</b> tutoring
-                  program. (The end-game program will provide competitive one-on-one tutoring for socio-economically disadvantaged students who 
-                  already have a 1400+ and want to get to above a 1500.) </li>
+                  program. (The end-game program will provide competitive one-on-one standardized testing tutoring for socio-economically disadvantaged students who 
+                  already have a high ACT/SAT score and want to get to ultra-competitive scores.) </li>
               </li>
             </ul>
 

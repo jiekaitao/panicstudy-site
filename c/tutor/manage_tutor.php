@@ -6,12 +6,21 @@ checkLI("login");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 
 $cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
 $session_length = getSEPsessionLength($link, $cid);
 
-if(getTutorStatus($link, $uid) != ("standby" || "tutoring" || "enlisted")) {
+$logic = getTutorStatus($link, $uid);
+if(!(($logic == "standby") || ($logic == "enlisted") || ($logic == "tutoring"))) {
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+    exit();
+}
+
+$tuteeStatus = getTuteeStatus($link, $uid);
+if($tuteeStatus != "STANDBY") {
+    $_SESSION['SEP_status_conflict'] = "tutee wannabe tutor";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
     exit();
 }
