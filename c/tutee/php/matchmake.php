@@ -54,7 +54,11 @@ $user_id_grammar_tutor = $row['user_id'];
 $stmt = 'SELECT user_id, time_enlisted FROM tutees INNER JOIN users ON tutees.user_id = users.id WHERE domain = "'.$domain.'" AND tutees.status="SAT.waiting" ORDER BY time_enlisted ASC';
 
 $tutees_rows=mysqli_query($link,$stmt);
-$row_cnt_tutors = mysqli_num_rows($tutees_rows);
+$row_cnt_tutees = mysqli_num_rows($tutees_rows);
+
+//TUTOR/TUTEE RATIO
+//Optimal is 0.4 (two tutors for every 5 tutees)
+$tuteeTutorRatio = ($row_cnt_tutors / $row_cnt_tutees);
 
 $potentialTutees = array();
 $finalTutees = array();
@@ -80,21 +84,55 @@ for($i = 0; $i <= 8; $i++) {
 
 //SORT THE 8-OLDEST TUTEES BY SCORE, GET 4 LOWEST SCORING TUTEES
 asort($potentialTutees);
-$finalTutees = array_splice($potentialTutees, count($potentialTutees) - 4, 4);
+
+$finalTutees = $potentialTutees;
+if(count($potentialTutees) > 6) {
+
+    if($tuteeTutorRatio < 0.4) {
+        //Suboptimal ratio, there <5 tutees for every two tutors. Must adjust by increasing tutees per session to 6.
+        $subtractionValue = 7;
+    } elseif($tuteeTutorRatio == 0.4) {
+        //Optimal ratio, there 5 tutees for every two tutors. (5 tutees per room)
+        $subtractionValue = 6;
+    }
+    elseif(($tuteeTutorRatio < 0.4)  && ($tuteeTutorRatio <= 1)) {
+        //Suboptimal ratio, there >5 tutees for every two tutors. Must adjust by decreasing tutees per session to 4.
+        $subtractionValue = 5;
+    } elseif($tuteeTutorRatio > 1.0) {
+        //Suboptimal ratio, there are more tutors than tutees. This is an extrenuous circumstance that would allow 2 tutees for 2 tutors.
+        $subtractionValue = 3;
+    }
+
+    //count -7 for 6 tutees in a group.
+    //Vary from 4 to 6 tutees in a group depending on tutor/tutee ratio
+    $number_pops = count($finalTutees) - $subtractionValue;
+
+    for($i = 0; $i <= $number_pops; $i++) {
+        array_pop($finalTutees);
+    }
+}
+
+
+//$finalTutees = array_splice($potentialTutees, count($potentialTutees) - 4, 4);
 
 
 
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 //                                                     FINALIZE
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-//Optimal is 0.4
-$tuteeTutorRatio = (round($row_cnt_tutors / $row_cnt_tutees));
-print('done. Ratio:'. $tuteeTutorRatio . "<br>");
+print('done. Ratio: '. $tuteeTutorRatio . "<br>");
 
+print('Tutor Count: '. $row_cnt_tutors . "<br>");
+print('Tutee Count: '. $row_cnt_tutees . "<br>");
 
-print("Grammar Tutor: " . $user_id_grammar_tutor . "<br>");
-print("Math Tutor: " . $user_id_math_tutor . "<br>");
+print("Grammar Tutor User ID: " . $user_id_grammar_tutor . "<br>");
+print("Math Tutor User ID: " . $user_id_math_tutor . "<br>");
+print("<br>");
 print_r($potentialTutees);
+print("<br>");
+print_r($finalTutees);
+print("<br>");
+print("Longest a tutee has waited: " . (time() - $oldest_tutee_enlistment) . " seconds");
 
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 //                                           CONCEPTUALIZE AND ACTUALIZE
