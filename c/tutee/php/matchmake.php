@@ -1,6 +1,6 @@
 <?php
 //之前的猜测和之后的猜测将是壮观的
-//Speculation before and speculation after will always be spectacular.
+//Speculation before and speculation after will always be spectacular. - Jie Kai Tao
 session_start();
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
