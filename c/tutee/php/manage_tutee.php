@@ -64,7 +64,7 @@ if(isset($_POST['sat_math_score'])) {
 
         //Trim only removes whitespace from both sides of string.
         $newScore = trim($_POST['sat_math_score']);
-        if(($newScore < 800) && ($newScore > 399)) {
+        if(($newScore <= 800) && ($newScore >= 400)) {
 
             if($newScore % 10 == 0) {
 
@@ -98,7 +98,7 @@ if(isset($_POST['sat_randg_score'])) {
 
         //Trim only removes whitespace from both sides of string.
         $newScore = trim($_POST['sat_randg_score']);
-        if(($newScore < 800) && ($newScore > 399)) {
+        if(($newScore <= 800) && ($newScore >= 400)) {
 
             if($newScore % 10 == 0) {
 
@@ -138,8 +138,8 @@ if((getTuteeSATmathScore($link, $uid) != "") && (getTuteeRandgScore($link, $uid)
         $_SESSION['informationUpdated'] = "true";
     }
 } else {
-    die("Error 693.3x - Missing necessary tutee information like phone #, math score, and grammar score.");
-    exit();
+    //die("Error 693.3x - Missing necessary tutee information like phone #, math score, and grammar score.");
+    //exit();
 }
 
 header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutee/manage_tutee');

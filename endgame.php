@@ -43,6 +43,9 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <h5>Because our supply of eligible peer tutors is low, an <u>application</u> into the program will be required.</h5>
             <br>
+            <h5>Participants will be considered a part of the international <b>Panic Study Endgame Academy</b>.
+                They will recieve their own panicstudy.org email address.</h5>
+            <br>
             <h5>This program will be ready by <b>August 2022</b> and we are extremely excited for it!</h5>
           </div>
         </div>

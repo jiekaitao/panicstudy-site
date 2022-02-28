@@ -42,7 +42,7 @@ if(isset($_POST['phone_num'])) {
 
         //Trim only removes whitespace from both sides of string.
         $newNum = trim($_POST['phone_num']);
-        if(($newNum < 14)) {
+            if(($newNum < 14)) {
 
                 if (strlen($newNum) > 14) {
                     $newNum = (substr($newNum, 0, 14));
@@ -65,7 +65,7 @@ if(isset($_POST['sat_math_score'])) {
 
         //Trim only removes whitespace from both sides of string.
         $newScore = trim($_POST['sat_math_score']);
-        if(($newScore < 800) && ($newScore > 399)) {
+        if(($newScore <= 800) && ($newScore >= 400)) {
 
             if($newScore % 10 == 0) {
 
@@ -99,7 +99,7 @@ if(isset($_POST['sat_randg_score'])) {
 
         //Trim only removes whitespace from both sides of string.
         $newScore = trim($_POST['sat_randg_score']);
-        if(($newScore < 800) && ($newScore > 399)) {
+        if(($newScore <= 800) && ($newScore >= 400)) {
 
             if($newScore % 10 == 0) {
 
@@ -149,8 +149,9 @@ if((getTutorSATmathScore($link, $uid) != "") && (getTutorRandgScore($link, $uid)
         $_SESSION['informationUpdated'] = "true";
     }
 } else {
-    die("Error 693.3x - Missing necessary tutor information like phone #, math score, and grammar score.");
-    exit();
+    //Commented out b/c if user types bad SAT score for the first time, it doens't register.
+    //("Error 693.3x - Missing necessary tutor information like phone #, math score, and grammar score.");
+    //exit();
 }
 
 header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/manage_tutor');
