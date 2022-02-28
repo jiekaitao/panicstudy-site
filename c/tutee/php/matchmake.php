@@ -68,7 +68,13 @@ function getCompositeScore($link, $tutee_id) {
     return $score;
 }
 
-for($i = 0; $i <= 8; $i++) {
+if ($row_cnt_tutees < 8) {
+    $upper_limit = $row_cnt_tutees - 1;
+} else {
+    $upper_limit = 7;
+}
+
+for($i = 0; $i <= $upper_limit; $i++) {
     $row = mysqli_fetch_assoc($tutees_rows);
 
     if(!isset($oldest_tutee_enlistment)) {
@@ -81,7 +87,7 @@ for($i = 0; $i <= 8; $i++) {
         $potentialTutees[$row['user_id']] = $composite_score;
     }
 
-    if($i == 7) {
+    if($i == $upper_limit) {
         if(!isset($youngest_tutee_enlistment)) {
             $youngest_tutee_enlistment = $row['time_enlisted'];
             $youngest_tutee_id = $row['user_id'];
