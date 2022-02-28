@@ -73,6 +73,7 @@ for($i = 0; $i <= 8; $i++) {
 
     if(!isset($oldest_tutee_enlistment)) {
         $oldest_tutee_enlistment = $row['time_enlisted'];
+        $oldest_tutee_id = $row['user_id'];
     } 
 
     $composite_score = getCompositeScore($link, $row['user_id']);
@@ -80,7 +81,16 @@ for($i = 0; $i <= 8; $i++) {
         $potentialTutees[$row['user_id']] = $composite_score;
     }
 
+    if($i == 7) {
+        if(!isset($youngest_tutee_enlistment)) {
+            $youngest_tutee_enlistment = $row['time_enlisted'];
+            $youngest_tutee_id = $row['user_id'];
+        } 
+    }
+
 }
+
+
 
 //SORT THE 8-OLDEST TUTEES BY SCORE, GET 4 LOWEST SCORING TUTEES
 asort($potentialTutees);
@@ -132,7 +142,9 @@ print_r($potentialTutees);
 print("<br>");
 print_r($finalTutees);
 print("<br>");
-print("Longest a tutee has waited: " . (time() - $oldest_tutee_enlistment) . " seconds");
+print("Longest a tutee has waited: " . (time() - $oldest_tutee_enlistment) . " seconds. ID: ".$oldest_tutee_id." Timestamp: " . $oldest_tutee_enlistment);
+print("<br>");
+print("Shortest a tutee has waited: " . (time() - $youngest_tutee_enlistment) . " seconds. ID: ".$youngest_tutee_id." Timestamp: " . $youngest_tutee_enlistment);
 
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 //                                           CONCEPTUALIZE AND ACTUALIZE
@@ -140,6 +152,25 @@ print("Longest a tutee has waited: " . (time() - $oldest_tutee_enlistment) . " s
 
 if(time() - $oldest_tutee_enlistment >= 172800) {
     //A tutee has been waiting for two days.
+
+    if(!(in_array($oldest_tutee_id, $finalTutees))) {
+    //Remove the person with the shortest waiting time and add this tutee
+    unset($finalTutees[$youngest_tutee_id]);
+    $finalTutees[$oldest_tutee_id] = getCompositeScore($link, $oldest_tutee_id);
+    
+
+
+    print("<br>");
+    print("<br>");
+    print("POPPED TUTEE!");
+    print("<br>");
+    print("Adjusted list: ");
+    print_r($finalTutees);
+
+    }
+
+
+
 }
 
 
