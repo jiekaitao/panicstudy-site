@@ -15,8 +15,14 @@ $lastURLcomponent = $urlComponents[$urlSize];
 //ROOM_55
 $lastURLcomponentExploded = explode('_', $lastURLcomponent);
 
-$roomNumber = $lastURLcomponentExploded[1];
+//55.php
+$roomNumber = $lastURLcomponentExploded[2];
 
+//ROOM_55
+$lastURLcomponentExplodedAgain = explode('.', $roomNumber);
+
+//55.php
+$roomNumber = $lastURLcomponentExplodedAgain[0];
 
 if(getClubID($link, $_SESSION['domain']) != $roomNumber) {die("Error 88x.1 - Attempted security breach?");} ?>
 
