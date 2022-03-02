@@ -18,8 +18,6 @@ $uid = $_SESSION['id'];
 $cid = getClubID($link, $domain);
 $session_id = getLastSessionID($link, $uid);
 
-$_SESSION['session_id_SEP_chat'] = $session_id;
-
 $displayHeadFoot = false;
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 

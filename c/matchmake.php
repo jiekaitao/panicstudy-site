@@ -223,10 +223,10 @@ $finalTuteesJSON = json_encode($finalTutees);
 
 
         //Get the new session's ID WHERE the grammar tutor has been inserted LATEST
-        $sql = "SELECT session_id FROM sep_sessions WHERE id_tutor_grammar = ? ORDER BY time_enlisted DESC LIMIT 1;";
+        $sql = "SELECT session_id FROM sep_sessions WHERE id_tutor_grammar = ? ORDER BY time_stamp DESC LIMIT 1;";
         $stmt = mysqli_prepare($link, $sql);
-        mysqli_stmt_bind_param($stmt, "?", $pid_tutor_grammar);
-        $pid_tutor_grammar = $id_tutor_grammar;
+        mysqli_stmt_bind_param($stmt, "s", $puser_id_grammar_tutor);
+        $puser_id_grammar_tutor = $user_id_grammar_tutor;
         mysqli_stmt_execute($stmt);
         mysqli_stmt_store_result($stmt);
         mysqli_stmt_bind_result($stmt, $session_id);

@@ -27,6 +27,9 @@ function addSEPsession($link, $type, $id_tutor_math, $id_tutor_grammar, $id_tute
 
 function updateLastSessionID($link, $new_session_id, $user_id) {
 
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+
     if(getTuteeStatus($link, $user_id) == "SAT.active") {
         $sql = "UPDATE tutees SET last_sep_session_id = ? WHERE user_id = ?";
         $stmt = mysqli_prepare($link, $sql);
@@ -61,6 +64,9 @@ function updateLastSessionID($link, $new_session_id, $user_id) {
 
 
 function getLastSessionID($link, $user_id) {
+
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 
     if(getTuteeStatus($link, $user_id) == "SAT.active") {
         $sql = "SELECT last_sep_session_id FROM tutees WHERE user_id = ?";
