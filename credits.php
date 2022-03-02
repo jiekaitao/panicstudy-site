@@ -82,7 +82,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </tr>
       <tr>
           <td>Jie Kai Tao</td>
-          <td>Someone</td>
+          <td>Back-end Development</td>
           <td><span style='color: darkblue;'>jietao@panicstudy.com</span></td>
         </tr>
         <tr>
@@ -98,25 +98,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     </table>
 
   <br>
-  <br>
-  <br>
-
-    <h2>Former Team Members</h2>
-    <table>
-      <tr>
-        <th>Name</th>
-        <th>Contributions</th>
-      </tr>
-      <tr>
-          <td>Andrew Tamayo</td>
-          <td>3 Lifetime Commits and 4 Hours Back-End Development<hr>
-            <ul>
-              <li><i>Assisted in PHP debugging</i></li>
-              <li><i>Created first matching algorithm for matching learning styles</i></li>
-            </ul>
-          </td>
-        </tr>
-    </table>
       <br>
       <br>
       <br>
@@ -128,19 +109,23 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <th>Contributions</th>
         </tr>
         <tr>
-          <td>Mr. Brett Bernstein</td>
-          <td>Our wonderful computer science teacher that brought us to the world of Heroku, Github, and the IoT!</td>
-        </tr>
-        <tr>
-          <td>Santiago Lardiez</td>
-          <td>Assistance in UI/UX Decisions</td>
-        </tr>
-        <tr>
           <td>Sirikorn Unsri</td>
           <td>Assistance in UI/UX Decisions</td>
         </tr>
         <tr>
           <td>Evan Gerson</td>
+          <td>Assistance in UI/UX Decisions</td>
+        </tr>
+        <tr>
+          <th>Andrew Tamayo</th>
+          <th>Assistance in UI/UX Decisions and 4 Hours Back-End Development</th>
+        </tr>
+        <tr>
+          <td>Mr. Brett Bernstein</td>
+          <td>Our wonderful computer science teacher that brought us to the world of Heroku, Github, and the IoT!</td>
+        </tr>
+        <tr>
+          <td>Santiago Lardiez</td>
           <td>Assistance in UI/UX Decisions</td>
         </tr>
         <tr>

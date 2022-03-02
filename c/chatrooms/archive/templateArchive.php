@@ -11,5 +11,5 @@ if(getClubID($link, $_SESSION['domain'] != $_SESSION['clubidChat'])) {die("attem
 <div style='color: red;'>
 THIS IS A TEMPORARY ARCHIVE OF THIS CHATROOM. THIS RESETS EVERY SUNDAY 
 <br>
-AT 5:15 PM AS PER SERVER RESET.
+AT 12:00 PM WHEN THE SERVER RESETS.
 </div>

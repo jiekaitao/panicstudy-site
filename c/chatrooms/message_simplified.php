@@ -43,8 +43,6 @@ if($text == "/clear") {
     $txt = file_get_contents($_SERVER['DOCUMENT_ROOT']."/c/chatrooms/templateRoom.php");
     file_put_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php', $txt);
 
-
-
     $output = $_SESSION['username'] . " cleared the chat by typing /clear <hr>";
     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php', 'a');
     fwrite($fp, $output);

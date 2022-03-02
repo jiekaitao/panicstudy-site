@@ -8,7 +8,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/usersData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 checkLI("login");
 
 $domain = $_SESSION['domain'];
@@ -127,6 +127,7 @@ if(count($potentialTutees) > 6) {
     for($i = 0; $i <= $number_pops; $i++) {
         array_pop($finalTutees);
     }
+
 }
 
 
@@ -209,33 +210,84 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 $math_tutor_rating = "At the time of session creation, this tutor has reported an SAT math score of " . getTutorSATmathScore($link, $user_id_math_tutor) . ".";
 $grammar_tutor_rating = "At the time of session creation, this tutor has reported an SAT reading & writing score of " . getTutorRandgScore($link, $user_id_grammar_tutor) . ".";
 
-if(addSEPsession($link, "SAT", $user_id_math_tutor, $user_id_grammar_tutor, json_encode($finalTutees), time(), $math_tutor_rating, $grammar_tutor_rating)) {
-    //Send email notifying everyone
-    $emailList = array();
-    $emailList = $finalTutees;
-    //The 0s are scores and are only added for consistency.
-    //They do not mean anything and are not used. No need to include the tutors composite scores
-    $emailList[$user_id_grammar_tutor] = 0;
-    $emailList[$user_id_math_tutor] = 0;
-    require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
+$finalTuteesJSON = json_encode($finalTutees);
 
-    foreach($emailList as $recipient) {
-        $emailv = getEmail($link, $recipient);
+    if(addSEPsession($link, "SAT", $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating)) {
+        //Send email notifying everyone
+        $emailList = array();
+        $emailList = $finalTutees;
+        //The 0s are scores and are only added for consistency.
+        //They do not mean anything and are not used. No need to include the tutors composite scores
+        $emailList[$user_id_grammar_tutor] = 0;
+        $emailList[$user_id_math_tutor] = 0;
+
+
+        //Get the new session's ID WHERE the grammar tutor has been inserted LATEST
+        $sql = "SELECT session_id FROM sep_sessions WHERE id_tutor_grammar = ? ORDER BY time_enlisted DESC LIMIT 1;";
+        $stmt = mysqli_prepare($link, $sql);
+        mysqli_stmt_bind_param($stmt, "?", $pid_tutor_grammar);
+        $pid_tutor_grammar = $id_tutor_grammar;
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_store_result($stmt);
+        mysqli_stmt_bind_result($stmt, $session_id);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt); 
+
+
+
+        require_once $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
+
         
-        $email = new \SendGrid\Mail\Mail();
-        $email->setFrom("sep@panicstudy.com", "Panic Study");
-        $email->setSubject("SEP - SAT Tutoring Match Found");
-        $email->addTo($email, getName($link, $emailv));
 
-        $email->addContent("text/html", "Contents");
-        $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
-        try {
-            $response = $sendgrid->send($email);
+
+        $emailCount = 0;
+        //recipient is in user_id form
+
+        foreach($emailList as $recipient => $score) {
+
+            if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
+                //Please do not spam myself lmfao (Can range up to 8 emails, which is not good when relying on 100 emails/day.)
+
+                $emailv = getEmail($link, $recipient);
+                
+                $email = new \SendGrid\Mail\Mail();
+                $email->setFrom("sep@panicstudy.com", "Panic Study");
+                $email->setSubject("SEP - SAT Tutoring Match Found");
+                $email->addTo($emailv, getName($link, $emailv));
+
+                //Document root required .php extension, interesting...
+                $email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/newSEPsession.php");
+
+                $email->addContent("text/html", $email_contents);
+                $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+                try {
+                    $response = $sendgrid->send($email);
+                }
+                catch (Exception $e) {
+                    echo 'Caught exception: ', $e->getMessage(), "\n";
+                }
+
+                $emailCount++;
+
+            }
+
+            //change the statuses of every tutee and tutor
+            if(getTuteeStatus($link, $recipient) == "SAT.waiting") {
+                updateTuteeStatus($link, "SAT.active", $recipient);
+                updateLastSessionID($link, $session_id, $recipient);
+            }
+
+            if(getTutorStatus($link, $recipient) == "enlisted") {
+                updateTutorStatus($link, "tutoring", $recipient);
+                updateLastSessionID($link, $session_id, $recipient);
+            }
+
         }
-        catch (Exception $e) {
-            echo 'Caught exception: ', $e->getMessage(), "\n";
-        }
-    }
+
+        print("<br>");
+        print("Sent " . $emailCount . " emails");
+        print("<br>");
+    
 }
 
 

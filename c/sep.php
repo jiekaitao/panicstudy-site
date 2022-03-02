@@ -467,24 +467,30 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
 
 
 
-
-
-
-
 <section class="site-section">
       <div class="container">
 
-        <div class="row mb-5 justify-content-center">
+<details>
+  <summary>        
+
+    List Spoiler [Currently Enlisted/Active Tutors From Your Club]
+
+  </summary>
+  <div>
+
+
+
+        <!--div class="row mb-5 justify-content-center">
           <div class="col-md-7 text-center">
-            <h2 class="section-title mb-2">Currently Enlisted Tutors</h2>
+            <h2 class="section-title mb-2">Currently Enlisted/Active Tutors</h2>
           </div>
-        </div>
+        </div-->
 
         <ul class="job-listings mb-5">
 
 
           <?php
-            $sql = 'SELECT user_id, time_enlisted, enlisted_as FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE domain = "'.$domain.'" AND tutors.status="enlisted" ORDER BY time_enlisted DESC';
+            $sql = 'SELECT user_id, time_enlisted, enlisted_as FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE domain = "'.$domain.'" AND tutors.status="enlisted" OR tutors.status="tutoring" ORDER BY time_enlisted DESC';
 
             $result=mysqli_query($link,$sql);
             
@@ -493,6 +499,7 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
             $user_idv = $row['user_id'];
             $time_enlistedv = $row['time_enlisted'];
             $enlisted_asv = $row['enlisted_as'];
+            $statusv = getTutorStatus($link, $user_idv);
 
 
             if($enlisted_asv == "SAT.MATH") {
@@ -512,7 +519,7 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
             ?>
             <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
 
-            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4" style='padding: 8px;'>
+            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4" style='padding: 58px;'>
               <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
                 <h2><u><?php echo htmlspecialchars(getName($link, getUsername($link, $user_idv))); ?></u></h2>
                 <strong style='color: #1e1e63;'>Date Enlisted: <?php echo htmlspecialchars(date('m/d/Y', $time_enlistedv)); ?></strong>
@@ -522,7 +529,8 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
                 <h5>Enlisted As:</h5>
 
                 <span class="badge badge-danger" style='background-color: <?php echo htmlspecialchars($enlisted_asv_color) ?>;'><?php echo htmlspecialchars($enlisted_asv_translated) ?></span>
-
+                <br>
+                <span class="badge badge-danger" style='background-color: <?php if($statusv == "tutoring") { ?>gray<?php } else { ?>green<?php } ?>;'><?php if($statusv == "tutoring") { ?>Currently Tutoring<?php } else { ?> Available <?php } ?></span>
               </div>
 
             </div>
@@ -538,7 +546,8 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
 
         </ul>
 </section>
-
+</details>
+</div>
 
 <div style='position: relative; top: 250px;'>
 <?php
