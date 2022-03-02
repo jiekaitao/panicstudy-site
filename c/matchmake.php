@@ -8,6 +8,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/usersData.php");
 checkLI("login");
 
 $domain = $_SESSION['domain'];
@@ -216,7 +217,7 @@ if(addSEPsession($link, "SAT", $user_id_math_tutor, $user_id_grammar_tutor, json
     //They do not mean anything and are not used. No need to include the tutors composite scores
     $emailList[$user_id_grammar_tutor] = 0;
     $emailList[$user_id_math_tutor] = 0;
-    require $_SERVER['HTTP_ROOT'].'/vendor/autoload.php';
+    require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
     foreach($emailList as $recipient) {
         $emailv = getEmail($link, $recipient);
