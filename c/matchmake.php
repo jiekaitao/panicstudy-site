@@ -175,11 +175,67 @@ if(time() - $oldest_tutee_enlistment >= 172800) {
 
     }
 
-
-
 }
 
+$proceedWithTutoring = true;
 
+if(count($finalTutees) < 2) {
+    //Too few tutees. DO NOT continue with tutoring
+    $proceedWithTutoring = false;
+}
+
+if(count($finalTutees) > 6) {
+    //Too many tutees. DO NOT continue with tutoring
+    $proceedWithTutoring = false;
+}
+
+if(!isset($user_id_grammar_tutor)) {
+    //Grammar tutor is missing
+    $proceedWithTutoring = false;
+}
+
+if(!isset($user_id_math_tutor)) {
+    //Grammar tutor is missing
+    $proceedWithTutoring = false;
+}
+
+if(!$proceedWithTutoring) {
+    die("The parameters necessary to start a new session are not met.");
+}
+
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+//The rating will be concantonated
+$math_tutor_rating = "At the time of session creation, this tutor has reported an SAT math score of " . getTutorSATmathScore($link, $user_id_math_tutor) . ".";
+$grammar_tutor_rating = "At the time of session creation, this tutor has reported an SAT reading & writing score of " . getTutorRandgScore($link, $user_id_grammar_tutor) . ".";
+
+if(addSEPsession($link, "SAT", $user_id_math_tutor, $user_id_grammar_tutor, json_encode($finalTutees), time(), $math_tutor_rating, $grammar_tutor_rating)) {
+    //Send email notifying everyone
+    $emailList = array();
+    $emailList = $finalTutees;
+    //The 0s are scores and are only added for consistency.
+    //They do not mean anything and are not used. No need to include the tutors composite scores
+    $emailList[$user_id_grammar_tutor] = 0;
+    $emailList[$user_id_math_tutor] = 0;
+    require $_SERVER['HTTP_ROOT'].'/vendor/autoload.php';
+
+    foreach($emailList as $recipient) {
+        $emailv = getEmail($link, $recipient);
+        
+        $email = new \SendGrid\Mail\Mail();
+        $email->setFrom("sep@panicstudy.com", "Panic Study");
+        $email->setSubject("SEP - SAT Tutoring Match Found");
+        $email->addTo($email, getName($link, $emailv));
+
+        $email->addContent("text/html", "Contents");
+        $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+        try {
+            $response = $sendgrid->send($email);
+        }
+        catch (Exception $e) {
+            echo 'Caught exception: ', $e->getMessage(), "\n";
+        }
+    }
+}
 
 
 
