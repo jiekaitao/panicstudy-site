@@ -16,11 +16,16 @@ $lastURLcomponent = $urlComponents[$urlSize];
 //ROOM_55
 $lastURLcomponentExploded = explode('_', $lastURLcomponent);
 
-//55
+//55.php
 $roomNumber = $lastURLcomponentExploded[2];
-die("f" . $roomNumber);
 
-if(getLastSessionID($link, $_SESSION['domain']) != $roomNumber) {die("Error 88x.1 - Attempted security breach?");} ?>
+//ROOM_55
+$lastURLcomponentExplodedAgain = explode('.', $roomNumber);
+
+//55.php
+$roomNumber = $lastURLcomponentExplodedAgain[0];
+
+if(getLastSessionID($link, $_SESSION['id']) != $roomNumber) {die("Error 88x.1 - Attempted security breach?");} ?>
 
 
 <center><div class='msgln'><b>Tutoring Group Session Chatroom</b><br></div><div class='msgln' style="color: gray;">SEP Session ID: <b><?php echo htmlspecialchars(getLastSessionID($link, $_SESSION['id'])); ?></b></div><hr><br><br><br></center>
