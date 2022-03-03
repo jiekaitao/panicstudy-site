@@ -17,7 +17,8 @@ $lastURLcomponent = $urlComponents[$urlSize];
 $lastURLcomponentExploded = explode('_', $lastURLcomponent);
 
 //55.php
-$roomNumber = $lastURLcomponentExploded[2];
+$roomNumber = $lastURLcomponentExploded[1];
+
 
 //ROOM_55
 $lastURLcomponentExplodedAgain = explode('.', $roomNumber);
