@@ -227,7 +227,7 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$ses
 
 <div id="chatbox"><?php
     
-	if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$clubid.'.php') > 0){
+	if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php') > 0){
 		$handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php', "r");
 		$contents = fread($handle, filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php'));
 		fclose($handle);

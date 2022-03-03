@@ -1,11 +1,10 @@
 <?php
-session_start();
 
-$output = "werywertyhwerh";
+$_session_id = 394;
 
-//this is a comment
-$fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php', 'a');
-fwrite($fp, $output);
-fclose($fp);
+    $output = "TEST";
+    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$_session_id.'.php', 'a');
+    fwrite($fp, $output);
+    fclose($fp);
 
 ?>

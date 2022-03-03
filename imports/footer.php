@@ -4,7 +4,7 @@
 
 <script>
 
-setInterval(notifyInactivity, 3300000);
+//setInterval(notifyInactivity, 3300000);
 
 function notifyInactivity() {
   $.toast({

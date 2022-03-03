@@ -125,7 +125,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
     <?php if(checkLI()) { 
     //Logout after 60 minutes of inactivity?>
-    <meta http-equiv="refresh" content="3600;url='https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout?reason=inactivity'" />
+    <!--meta http-equiv="refresh" content="3600;url='https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout?reason=inactivity'" /-->
     <?php } ?>
     <script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead adsbygoogle.js?client=ca-pub-8825503060131060"
      crossorigin="anonymous"></script>

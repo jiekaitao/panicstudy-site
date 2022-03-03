@@ -1,8 +1,12 @@
 <?php
 session_start();
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+
 
 $text = $_POST['text'];
 
+$uid = $_SESSION['id'];
 $session_id = getLastSessionID($link, $uid);
 
     
