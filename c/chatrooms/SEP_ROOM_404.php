@@ -31,4 +31,4 @@ if(getLastSessionID($link, $_SESSION['id']) != $roomNumber) {die("Error 88x.1 - 
 <center><div class='msgln'><b>Tutoring Group Session Chatroom</b><br></div><div class='msgln' style="color: gray;">SEP Session ID: <b><?php echo htmlspecialchars(getLastSessionID($link, $_SESSION['id'])); ?></b></div><hr><br><br><br></center>
 
 
-(7:00 PM) jietao#7643 cleared the chat by typing /clear <hr>
+(7:00 PM) jietao#7643 cleared the chat by typing /clear <hr><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(3:25 PM)<b> jietao#7643: </b>test</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(3:25 PM)<b> jietao#7643: </b>thid s a test</b></span> <br> </div>
