@@ -25,6 +25,8 @@ setNullBool('failResponse');
 setNullBool('avgTimeFail');
 setNullBool('passResponse');
 
+
+setNull('directFullerViewForOwnClub');
 setNull('ver_err');
 setNull('informationUpdated');
 setNull('sat_randg');

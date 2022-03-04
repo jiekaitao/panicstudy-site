@@ -83,7 +83,7 @@ function getClubID($link, $domain) {
 
 function getClubSessionsTaughtCount($link, $tutor_clubid) {
     //This counts the number of sessions TAIGHT by a ENTIRE CLUB
-    $sql = "SELECT COUNT(*) FROM sep_sessions WHERE tutor_clubid = ?";
+    $sql = "SELECT COUNT(*) FROM sep_sessions WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_clubid);
     $param_clubid = $tutor_clubid;

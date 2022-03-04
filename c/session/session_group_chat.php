@@ -17,9 +17,7 @@ $domain = $_SESSION['domain'];
 $uid = $_SESSION['id'];
 $cid = getClubID($link, $domain);
 $session_id = getLastSessionID($link, $uid);
-
-$displayHeadFoot = false;
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+$_SESSION['SEP_session_id'] = $session_id;
 
 //check if active tutor or tutee
 if(!(getTutorStatus($link, $uid) == "tutoring" || getTuteeStatus($link, $uid) == "SAT.active")) {
@@ -27,6 +25,8 @@ if(!(getTutorStatus($link, $uid) == "tutoring" || getTuteeStatus($link, $uid) ==
   exit();
 }
 
+$displayHeadFoot = false;
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 //check if club chat room is created since last server reboot
 //if not, create one
@@ -36,6 +36,12 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.
     $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php','w+');
     fwrite($handle, $templateFile4); 
     fclose($handle); 
+
+
+    $output = "<div class='msgln'>Use /clear when the chat gets crowded. <br><br></div>";
+    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php', 'a');
+    fwrite($fp, $output);
+    fclose($fp);
 }
 
 //check if club chat archive is created since last server reboot
@@ -174,17 +180,6 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$ses
 
 
 
-
-
-
-
-
-
-
-
-
-
-
   
   .error { color: #ff0000; }
   
@@ -237,27 +232,8 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$ses
     
   ?>
 </div>
-  
-  <?php
-  //PHP CLIENT-SIDE COMMANDS
-  /*
-  function whoami() {
-    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.html', 'a');
-    fwrite($fp, "<div class='msgln'><br>First Name: <b> " .$_SESSION['name']."</b> | ID: ".$_SESSION['id']." | Membership: ".$_SESSION['status']." | Email: ".$_SESSION['email']." | Username: " .$_SESSION['chatName'].".<br> <br></div>");
-    fclose($fp);
-	}
-	*/
-
-  ?>
 
 
-<!--form name="message" action="">
-
-    <input name="usermsg" type="text" id="usermsg" size="63" />
-	<input name="clubid" type="hidden" value="<?php echo htmlspecialchars($session_id); ?>" id="clubid"/>
-    <input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
-
-</form-->
 
 <form name="message" action="">
 		<input name="usermsg" type="text" id="usermsg" size="63" />
@@ -267,27 +243,6 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$ses
 </center>
 
 <script>
-/*
-$(document).ready(function(){
-	//If user submits the form
-	$("#submitmsg").click(function(){	
-		var clientmsg = $("#usermsg").val();
-		var clubid = $("#clubid").val();
-		$.post('https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/message.php', {text: clientmsg, clubid: clubid});
-        $("#usermsg").attr("value", "");
-		$("#clubid").attr("value", "");
-		return false;
-	});
-
-	$("#submitmsg").click(
-
-    function(){
-        $("#usermsg").val('');
-		$("#clubid").val('');
-    }
-	
-	);
-*/
 
 // jQuery Document
 $(document).ready(function(){
@@ -305,24 +260,6 @@ $(document).ready(function(){
     });
 	
 
-	//Load the file containing the chat log
-  /*function loadLog(){		
-
-
-		var oldscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
-		$.ajax({
-			url: 'https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/ROOM_<?php echo htmlspecialchars($session_id); ?>.php',
-			cache: false,
-			success: function(php){		
-				$("#chatbox").html(php); //Insert chat log into the #chatbox div				
-          var newscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
-          if(newscrollHeight > oldscrollHeight){
-            //$("#chatbox").animate({ scrollTop: newscrollHeight }, "normal"); //Autoscroll to bottom of div
-          }				
-		  	},
-		});
-	} */
-	//setInterval (loadLog, 300);	//Reload file every 300 ms 
   setInterval (reloadText, 300);	//Reload file every 300 ms
 
   function reloadText() {

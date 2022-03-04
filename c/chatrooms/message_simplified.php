@@ -1,36 +1,14 @@
 <?php
 session_start();
 
+$text = "";
 $text = $_POST['text'];
+if($text == "") { die(); }
 
     
 if (strlen($text) > 650) {
     $text = substr($text, 0, 543) . '...';
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 if($text == "/clear") {
@@ -43,16 +21,15 @@ if($text == "/clear") {
     $txt = file_get_contents($_SERVER['DOCUMENT_ROOT']."/c/chatrooms/templateRoom.php");
     file_put_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php', $txt);
 
-    $output = $_SESSION['username'] . " cleared the chat by typing /clear <hr>";
+    $output = "(" . date("g:i A") . ") " . $_SESSION['username'] . " cleared the chat by typing /clear <hr>";
     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php', 'a');
     fwrite($fp, $output);
     fclose($fp);
 
-
 } else {
 
 
-$output = "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Membership: " . $_SESSION['status'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b> " . htmlspecialchars($_SESSION['username']) . ": </b>" . htmlspecialchars($text) . "</b></span> <br> </div>";
+$output = "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b> " . htmlspecialchars($_SESSION['username']) . ": </b>" . htmlspecialchars($text) . "</b></span> <br> </div>";
 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php', 'a');
 fwrite($fp, $output);
 fclose($fp);

@@ -1,14 +1,15 @@
 <?php
 //MAKE SURE THAT tutorsData and usersData are BOTH IMPORTED
-function addSEPsession($link, $type, $id_tutor_math, $id_tutor_grammar, $id_tutee, $time_stamp, $math_tutor_rating, $grammar_tutor_rating) {
+function addSEPsession($link, $type, $id_tutor_math, $id_tutor_grammar, $id_tutee, $time_stamp, $math_tutor_rating, $grammar_tutor_rating, $club_id) {
 
-    $sql = "INSERT INTO sep_sessions (type, id_tutor_math, id_tutor_grammar, id_tutee, time_stamp, math_tutor_rating, grammar_tutor_rating) VALUES (?, ?, ?, ?, ?, ?, ?)";
+    $sql = "INSERT INTO sep_sessions (type, id_tutor_math, id_tutor_grammar, id_tutee, time_stamp, math_tutor_rating, grammar_tutor_rating, club_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "siisiss", $ptype, $pid_tutor_math, $pid_tutor_grammar, $pid_tutee, $ptime_stamp, $pmath_tutor_rating, $pgrammar_tutor_rating);
+    mysqli_stmt_bind_param($stmt, "siisissi", $ptype, $pid_tutor_math, $pid_tutor_grammar, $pid_tutee, $ptime_stamp, $pmath_tutor_rating, $pgrammar_tutor_rating, $pclub_id);
     $ptype = $type;
     $pid_tutor_math = $id_tutor_math;
     $pid_tutor_grammar = $id_tutor_grammar;
     $pid_tutee = json_encode($id_tutee);
+    $pclub_id = $club_id;
     //Should be time()
     $ptime_stamp = $time_stamp;
     $pmath_tutor_rating = $math_tutor_rating;

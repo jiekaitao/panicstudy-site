@@ -143,7 +143,7 @@ $yearFounded = $date->format('Y');
             <br>
             <p>More customization coming soon.</p>
             <div class="pane">
-            <table id="myTable">
+            <table>
               <tr class="header">
                 <th style="width:40%;">Club Type</th>
                 <th style="width:30%;">Club State</th>

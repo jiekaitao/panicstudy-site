@@ -212,7 +212,7 @@ $grammar_tutor_rating = "At the time of session creation, this tutor has reporte
 
 $finalTuteesJSON = json_encode($finalTutees);
 
-    if(addSEPsession($link, "SAT", $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating)) {
+    if(addSEPsession($link, "SAT", $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating, $cid)) {
         //Send email notifying everyone
         $emailList = array();
         $emailList = $finalTutees;

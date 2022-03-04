@@ -1,0 +1,259 @@
+<?php session_start();
+$_SESSION['page'] = "SEP Session Info";
+
+//database config/password info
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+checkLI("login");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+//Check if user is actually in the primary club
+bootNotEnrolled($link, $_SESSION['domain']);
+
+$domain = $_SESSION['domain'];
+$uid = $_SESSION['id'];
+$cid = getClubID($link, $domain);
+$session_id = getLastSessionID($link, $uid);
+$_SESSION['SEP_session_id'] = $session_id;
+
+//check if active tutor or tutee
+if(!(getTutorStatus($link, $uid) == "tutoring" || getTuteeStatus($link, $uid) == "SAT.active")) {
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+    exit();
+}
+
+$displayHeadFoot = false;
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php"); ?>
+
+
+
+
+<style>
+
+    #myInput {
+    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
+    background-position: 10px 12px; /* Position the search icon */
+    background-repeat: no-repeat; /* Do not repeat the icon image */
+    width: 100%; /* Full-width */
+    font-size: 16px; /* Increase font-size */
+    padding: 12px 20px 12px 40px; /* Add some padding */
+    border: 1px solid #ddd; /* Add a grey border */
+    margin-bottom: 12px; /* Add some space below the input */
+    }
+
+    #myTable {
+    border-collapse: collapse; /* Collapse borders */
+    width: 100%; /* Full-width */
+    border: 1px solid #ddd; /* Add a grey border */
+    font-size: 18px; /* Increase font-size */
+    }
+
+    #myTable th, #myTable td {
+    text-align: left; /* Left-align text */
+    padding: 12px; /* Add padding */
+    }
+
+    #myTable tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd; 
+    }
+
+    #myTable tr.header, #myTable tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+    }
+
+
+
+
+
+    table {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    td, th {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 8px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #dddddd;
+    }
+
+    .pane {
+        display: inline-block;
+        overflow-y: scroll;
+        max-height: 600px;
+        width: 1170px;
+    }
+</style>
+
+<!-- HOME -->
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://images.unsplash.com/photo-1536311820367-a38e1846ad14?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1935&q=80');" id="home-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-7">
+        <h1 class="text-white font-weight-bold">SEP Session Information</h1>
+        <div class="custom-breadcrumbs">
+        <span class="mx-2 slash">To return to the portal,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="site-section" id="accordion">
+    <div class="container">
+    
+    <div class="row accordion justify-content-center block__76208">
+        <div class="col-lg-12 ml-auto">
+        <br>
+        <br>
+        <b>Your SEP Peer Tutoring Session's Information</b>
+        <br>
+        <div class="pane">
+        <table>
+            <tr class="header">
+            <th style="width:30%;">Math Tutor</th>
+            <th style="width:30%;">Grammar Tutor</th>
+            <th style="width:20%;">Session ID</th>
+        </tr>
+
+
+
+
+            <tr style='background-color: white;'>
+            <td>f</td>
+            <td>f</td>
+            <td>f</td>
+            </tr>
+
+        </table>
+
+        </div>
+        <br>
+        <hr>
+        <br>
+
+    <b>Student Educator Program (SEP)</b>
+    <br>
+    <p>Listed below all of the Student Educator Program statistics for your club. </p>
+    <br>
+    <table>
+        <tr class="header">
+        <th style="width:50%;">Total Club Hours</th>
+        <th style="width:50%;">Total Tutoring Sessions</th>
+        </tr>
+
+        <tr>
+        <td>f</td>
+        <td>f</td>
+        </tr>
+    </table>
+
+
+    <br>
+    <br>
+    <br>
+    <br>
+
+    <b>Information for Tutors</b>
+    <br>
+    <p>Listed below all of the Student Educator Program statistics for your club. </p>
+    <br>
+    <table>
+        <tr class="header">
+        <th style="width:50%;">Total Club Hours</th>
+        <th style="width:50%;">Total Tutoring Sessions</th>
+        </tr>
+
+        <tr>
+        <td>f</td>
+        <td>f</td>
+        </tr>
+    </table>
+
+    <br>
+    <br>
+    <hr>
+    <br>
+    <br>
+
+    <details>
+          <summary>Chart Spoiler [Your Club's Admins]</summary>
+          <div>
+
+
+          <div class="pane">
+            <table id="myTable">
+              <tr class="header">
+                <th style="width:40%;">Name</th>
+                <th style="width:30%;">E-Mail</th>
+              </tr>
+        <?php 
+            $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'"';
+
+            $result=mysqli_query($link,$sql);
+            
+            while($row=mysqli_fetch_assoc($result)){
+            
+            $namev = $row['name'];
+            $emailv = $row['email'];
+
+        ?>
+            <tr>
+                <td><b><?php echo htmlspecialchars($namev) ?></b></td>
+                <td><?php echo htmlspecialchars($emailv) ?></td>
+              </tr>
+
+            <?php } ?>
+
+            </table>
+        </div>
+
+
+          </div>
+        </details>
+
+
+
+    </div>
+    </div>
+    </div>
+</section>
+
+
+
+
+<script>
+function displayTable() {
+  // Declare variables 
+  var input, filter, table, tr, td, i, txtValue;
+  input = document.getElementById("myInput");
+  filter = input.value.toUpperCase();
+  table = document.getElementById("myTable");
+  tr = table.getElementsByTagName("tr");
+
+  // Loop through all table rows, and hide those who don't match the search query
+  for (i = 0; i < tr.length; i++) {
+    td = tr[i].getElementsByTagName("td")[0];
+    if (td) {
+      txtValue = td.textContent || td.innerText;
+      if (txtValue.toUpperCase().indexOf(filter) > -1) {
+        tr[i].style.display = "";
+      } else {
+        tr[i].style.display = "none";
+      }
+    } 
+  }
+}
+</script>
+
+<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); ?>
+
