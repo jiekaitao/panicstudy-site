@@ -376,7 +376,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
               <tr style='background-color: white;'>
                   <td><b>SAT Tutoring Minimum Math Score</b></td>
-                  <td>The minimum SAT math section score required to be an SAT math tutor in your club. We recommend a <b style='color: darkblue'>720</b> for this minimum.<hr>
+                  <td>The minimum SAT math section score required to be an SAT math tutor in your club. We recommend a <b style='color: darkblue'>750</b> for this minimum.<hr>
                     (This score is not strictly reinforced. It is an advisory score that students will have to self-certify in order to proceed with the 30-min peer educator training.)
               </td>
                   
@@ -391,7 +391,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
               <tr style='background-color: white;'>
                   <td><b>SAT Tutoring Minimum Reading & Writing Score</b></td>
-                  <td>The minimum SAT reading and writing section score required to be an SAT grammar tutor in your club. We recommend a <b style='color: darkblue'>700</b> for this minimum. <hr>
+                  <td>The minimum SAT reading and writing section score required to be an SAT grammar tutor in your club. We recommend a <b style='color: darkblue'>740</b> for this minimum. <hr>
                     (This score is not strictly reinforced. It is an advisory score that students will have to self-certify in order to proceed with the 30-min peer educator training.)
               </td>
                   
