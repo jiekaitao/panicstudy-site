@@ -180,6 +180,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <td>https://www.frontendtrick.com/2021/08/amazing-modal-design-using-html-and-css_01066564384.html</td>
         </tr>
         <tr>
+          <td>https://codepen.io/chriskevin/pen/kWjPVa</td>
+        </tr>
+
+        
+        <tr>
           <td><i>And more...</i></td>
         </tr>
       </table>

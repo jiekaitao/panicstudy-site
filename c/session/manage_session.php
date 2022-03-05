@@ -1,9 +1,6 @@
 <?php session_start();
 $_SESSION['page'] = "SEP Session Info";
 
-//If false, make "manage my tutoring session button" dance on portal
-$_SESSION['first_click'] = true;
-
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
@@ -81,7 +78,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
     <div id="iframe" style='display: none; position: relative; top: 100px;'>
     <h2>Session Editor</h2>
       <hr>
-        <iframe id="frame" width="90%" height="40%" frameBorder="0" src="" scrolling="no"></iframe>
+        <iframe id="frame" width="90%" height="60%" frameBorder="0" src="" scrolling="no"></iframe>
       <hr>
     </div>
     </center>
@@ -96,7 +93,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
         <br>
         <b>Manage Session</b>
         <br>
-        <p>Listed below are the email-verified students enrolled in your study club. Click on names to find detailed information about their tutoring sessions.</p>
+        <p>Listed below are the available settings for your session. Click on the hyperlinks to expand them in the session editor.</p>
 
 
         <table id="myTable">
@@ -104,12 +101,18 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
             <th style="width: 100%;">Session Setting</th>
           </tr>
 
+
+          <tr>
+            <td>
+              <button class="buttonlink" onclick="displayiframe('checklist');">See Checklist</button>
+            </td>
+          </tr>
+
           <tr>
             <td>
               <button class="buttonlink" onclick="displayiframe('session_time');">Manage Meeting Time</button>
             </td>
           </tr>
-
 
 
         </table>
@@ -177,7 +180,7 @@ function displayiframe(setting_page) {
 
       x.style.display = "block";
 
-    var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=" + setting_page;
+      var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/" + setting_page;
     document.getElementById('frame').src = link;
 
   }
@@ -185,5 +188,32 @@ function displayiframe(setting_page) {
 }
 </script>
 </footer>
+
+
+
+
+
+
+
+
+
+
+<?php if (!$_SESSION['first_click']) {
+//If false, make "manage my tutoring session button" dance on portal
+$_SESSION['first_click'] = true;
+?>
+<script>
+    $.toast({
+        heading: 'Reminder',
+        text: "If you haven't done so already, please make sure that you have communicated with your tutees and tutor counterpart. Set the agreed-upon time ASAP!",
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
 <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); ?>
 

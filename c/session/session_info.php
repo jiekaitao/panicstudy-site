@@ -153,13 +153,15 @@ $id_tutee_array = getTuteeIDarray($link, $sid);
     <br>
     <table>
         <tr class="header">
-        <th style="width:50%;">Session Length</th>
-        <th style="width:50%;">Tutee Count</th>
+        <th style="width:60%;">Session's Agreed-Upon Time</th>
+        <th style="width:20%;">Session Length</th>
+        <th style="width:20%;">Tutee Count</th>
         </tr>
 
-        <tr>
-        <td><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> Minutes</td>
-        <td><b style='color: blue;'><?php echo htmlspecialchars(sizeof($id_tutee_array)); ?></b></td>
+        <tr style='background-color: white;'>
+          <td><?php echo htmlspecialchars(date("F j, Y, g:i a", getAgreedTime($link, $sid))); ?></td>
+          <td><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> Minutes</td>
+          <td><b style='color: blue;'><?php echo htmlspecialchars(sizeof($id_tutee_array)); ?></b></td>
         </tr>
     </table>
 
@@ -227,7 +229,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid);
             $emailv = $row['email'];
 
         ?>
-            <tr>
+            <tr style='background-color:antiquewhite;'>
                 <td><b><?php echo htmlspecialchars($namev) ?></b></td>
                 <td><?php echo htmlspecialchars($emailv) ?></td>
               </tr>

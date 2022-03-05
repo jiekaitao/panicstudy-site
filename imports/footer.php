@@ -380,7 +380,7 @@ $.toast({
         loader: true,  // Whether to show loader or not. True by default
     })
 </script>
-  <?php } ?>
+<?php } ?>
 
 
 
@@ -900,7 +900,7 @@ function onSignIn(googleUser) {
   console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
 }
 
-
+/*
 if( typeof console === 'object' ) {
     console.log(
         '\n' +
@@ -916,6 +916,7 @@ if( typeof console === 'object' ) {
         'Have a great rest of your day!\n'
     );
 }
+*/
 </script>
 
 </body>

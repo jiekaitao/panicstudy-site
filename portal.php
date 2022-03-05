@@ -15,6 +15,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 
 $uid = $_SESSION['id'];
 $cid = getClubID($link, $_SESSION['domain']);
+$sid = getLastSessionID($link, $uid);
 
 ?>
 
@@ -322,11 +323,17 @@ if ((getTuteeStatus($link, $uid) == "SAT.active") || (getTutorStatus($link, $uid
 
 
 <h1 style='color: white;'> Upcoming SEP Session <i class="fa-solid fa-book"></i>
+
+
+<?php if(getAgreedTime($link, $sid) != "") { ?>
 <hr style="display: block; height: 1px;
     border: 0; border-top: 1px solid #ccc;
     margin: 1em 0; padding: 0;">
 3/3/2022<br>
 5:30 PM
+
+<?php } ?>
+
 </h1>
 
 

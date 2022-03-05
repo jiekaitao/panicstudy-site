@@ -67,6 +67,26 @@ function updateLastSessionID($link, $new_session_id, $user_id) {
 
 
 
+function updateSessionTime($link, $new_time, $session_id) {
+
+
+    $sql = "UPDATE sep_sessions SET agreed_time = ? WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "ii", $param_time, $param_session_id);
+    $param_session_id = $session_id;
+    $param_time = $new_time;
+    if(mysqli_stmt_execute($stmt)) {
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+
+
+}
+
+
+
 function getLastSessionID($link, $user_id) {
 
     if(getTuteeStatus($link, $user_id) == "SAT.active") {
@@ -122,6 +142,27 @@ function getSessionGrammarTutor($link, $session_id) {
     }
     mysqli_stmt_close($stmt);
 }
+
+
+
+function getSessionCreationTime($link, $session_id) {
+    $sql = "SELECT time_stamp FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $session_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){       
+        return $result;
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+
 
 
 function getSessionMathTutor($link, $session_id) {
@@ -204,7 +245,23 @@ function getSessionType($link, $session_id) {
     mysqli_stmt_close($stmt);
 }
 
-//function getAgreedTime($link, );
+function getAgreedTime($link, $session_id) {
+    $sql = "SELECT agreed_time FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $session_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){       
+        return $result;
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
 
 
 
