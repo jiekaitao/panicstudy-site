@@ -26,7 +26,12 @@ if(!(getTutorStatus($link, $uid) == "tutoring" || getTuteeStatus($link, $uid) ==
 }
 
 $displayHeadFoot = false;
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php"); ?>
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php"); 
+
+
+$id_tutee_array = getTuteeIDarray($link, $sid);
+
+?>
 
 
 
@@ -108,14 +113,16 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php"); ?>
   </div>
 </section>
 
+
 <section class="site-section" id="accordion">
     <div class="container">
-    
     <div class="row accordion justify-content-center block__76208">
         <div class="col-lg-12 ml-auto">
         <br>
         <br>
-        <b>Your SEP Peer Tutoring Session's Information</b>
+        <b>Your Session's Tutors</b>
+        <br>
+        <p>Please include the session ID contact us in your support requests. </p>
         <br>
 
         <table>
@@ -129,9 +136,9 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php"); ?>
 
 
             <tr style='background-color: white;'>
-            <td><?php echo htmlspecialchars(getName($link, getEmail($link, getSessionMathTutor($link, $sid)))); ?></td>
-            <td><?php echo htmlspecialchars(getName($link, getEmail($link, getSessionGrammarTutor($link, $sid)))); ?></td>
-            <td><?php echo htmlspecialchars($sid); ?></td>
+                <td><?php echo htmlspecialchars(getName($link, getEmail($link, getSessionMathTutor($link, $sid)))); ?></td>
+                <td><?php echo htmlspecialchars(getName($link, getEmail($link, getSessionGrammarTutor($link, $sid)))); ?></td>
+                <td><?php echo htmlspecialchars($sid); ?></td>
             </tr>
 
         </table>
@@ -141,42 +148,54 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php"); ?>
         <hr>
         <br>
 
-    <b>Student Educator Program (SEP)</b>
+    <b>Your Session's General Information</b>
     <br>
-    <p>Listed below all of the Student Educator Program statistics for your club. </p>
     <br>
     <table>
         <tr class="header">
-        <th style="width:50%;">Total Club Hours</th>
-        <th style="width:50%;">Total Tutoring Sessions</th>
+        <th style="width:50%;">Session Length</th>
+        <th style="width:50%;">Tutee Count</th>
         </tr>
 
         <tr>
-        <td>f</td>
-        <td>f</td>
+        <td><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> Minutes</td>
+        <td><b style='color: blue;'><?php echo htmlspecialchars(sizeof($id_tutee_array)); ?></b></td>
         </tr>
     </table>
 
     <?php if(getTutorStatus($link, $uid) == "tutoring") { ?>
         <br>
-        <br>
-        <br>
+        <hr>
         <br>
 
         <b>Information for Tutors</b>
         <br>
         <p style='color: red;'>Only you can see this because you are a tutor.</p>
-        <br>
         <table>
             <tr class="header">
-            <th style="width:100%;">Average SAT Score</th>
+            <th style="width:100%;">Average SAT Score Of Tutees</th>
             </tr>
 
-            <tr>
-            <td><?php echo htmlspecialchars(getAverageSATscore($link, $sid)); ?>
-        
-        </td>
+            <tr style='background-color: aliceblue;'>
+            <td><?php echo htmlspecialchars(getAverageSATscore($link, $sid)); ?></td>
             </tr>
+
+            <tr style='background-color: white;'>
+                <th style="width:100%;">Names of Tutees</th>
+            </tr>
+            <?php
+                while ($id_tutee_value = current($id_tutee_array)) {
+                $id_tutee_key = key($id_tutee_array);
+            ?>
+
+            <tr style='background-color: aliceblue;'>
+                <th style="width:100%;"><?php echo htmlspecialchars(getName($link, getUsername($link, $id_tutee_key))); ?></th>
+            </tr>
+            
+            <?php next($id_tutee_array);
+            } ?>
+
+
         </table>
 
         <br>
@@ -191,11 +210,11 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php"); ?>
           <div>
 
 
-          <div class="pane">
+
             <table id="myTable">
               <tr class="header">
-                <th style="width:40%;">Name</th>
-                <th style="width:30%;">E-Mail</th>
+                <th style="width:50%;">Name</th>
+                <th style="width:50%;">E-Mail</th>
               </tr>
         <?php 
             $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'"';
@@ -216,7 +235,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php"); ?>
             <?php } ?>
 
             </table>
-        </div>
+
 
 
           </div>

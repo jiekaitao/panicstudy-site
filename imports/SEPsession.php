@@ -169,6 +169,24 @@ function getAverageSATscore($link, $session_id) {
 }
 
 
+function getTuteeIDarray($link, $session_id) {
+    $sql = "SELECT id_tutee FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $session_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){
+        $string_array = json_decode($result, true);
+        $data_array = json_decode($string_array, true);
+
+        return $data_array;
+    
+    }
+}
+
 function getSessionType($link, $session_id) {
     $sql = "SELECT type FROM sep_sessions WHERE session_id = ?";
     $stmt = mysqli_prepare($link, $sql);

@@ -10,7 +10,7 @@ mysqli_stmt_execute($stmt);
 mysqli_stmt_store_result($stmt);
 mysqli_stmt_bind_result($stmt, $result);
 mysqli_stmt_fetch($stmt);
-if(mysqli_stmt_num_rows($stmt) == 1){}
+if(mysqli_stmt_num_rows($stmt) == 1){
     $string_array = json_decode($result, true);
     $data_array = json_decode($string_array, true);
     //print_r($data_array);

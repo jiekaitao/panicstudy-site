@@ -347,7 +347,7 @@ if ((getTuteeStatus($link, $uid) == "SAT.active") || (getTutorStatus($link, $uid
   </div>
 </a>
 
-<a class="cardf grid-container glow" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/manage_session" style='opacity: 1; height: 50%; <?php if(getTutorStatus($link, $uid) != "tutoring") { ?>opacity: 0; pointer-events: none; cursor: not-allowed;<?php } ?>;'>
+<a class="cardf grid-container <?php if(!$_SESSION['first_click']) { ?>glow<?php } ?>" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/manage_session" style='opacity: 1; height: 50%; <?php if(getTutorStatus($link, $uid) != "tutoring") { ?>opacity: 0; pointer-events: none; cursor: not-allowed;<?php } ?>;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1567360425618-1594206637d2?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1136&q=80); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Tutor</p>

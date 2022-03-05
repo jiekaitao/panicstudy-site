@@ -1,6 +1,8 @@
 <?php
 // Initialize the session
 session_start();
+//If false, make "manage my tutoring session button" dance on portal
+$_SESSION['first_click'] = false;
 
 
 // Check if the user is already logged in, if yes then redirect him to welcome page
