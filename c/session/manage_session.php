@@ -79,11 +79,9 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 
     <center>
     <div id="iframe" style='display: none; position: relative; top: 100px;'>
-    <h2>Inspect</h2>
+    <h2>Session Editor</h2>
       <hr>
         <iframe id="frame" width="90%" height="40%" frameBorder="0" src="" scrolling="no"></iframe>
-      <hr>
-      <i>Showing user profile for user belonging to ID <span id="userInspected"></span>.</i>
       <hr>
     </div>
     </center>
@@ -96,50 +94,26 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
       <div class="col-lg-12 ml-auto">
         <br>
         <br>
-        <b>Manage Sessioon Time</b>
+        <b>Manage Session</b>
         <br>
         <p>Listed below are the email-verified students enrolled in your study club. Click on names to find detailed information about their tutoring sessions.</p>
-        <input type="text" style='width: 94.75%;' id="myInput" onkeyup="displayTable()" placeholder="Search for names..">
 
-        <div class="pane">
+
         <table id="myTable">
           <tr class="header">
-            <th style="width:40%;">Name</th>
-            <th style="width:30%;">E-Mail</th>
-            <th style="width:20%;">Hours Tutored</th>
-            <th style="width:10%;">ID</th>
+            <th style="width: 100%;">Session Setting</th>
           </tr>
-
-          <?php
-            $sql = 'SELECT id, name, email, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
-
-            $result=mysqli_query($link,$sql);
-            
-            while($row=mysqli_fetch_assoc($result)){
-            
-            $namev = $row['name'];
-            $idv = $row['id'];
-            $emailv = $row['email'];
-            $total_hoursv = $row['total_hours'];
-            $_SESSION['club_hours_count'] = $_SESSION['club_hours_count'] + $total_hoursv;
-
-          ?>
-
 
           <tr>
             <td>
-              <button class="buttonlink" onclick="displayiframe(<?php echo htmlspecialchars($idv) ?>);"><?php echo htmlspecialchars($namev) ?></button>
+              <button class="buttonlink" onclick="displayiframe('session_time');">Manage Meeting Time</button>
             </td>
-            <td><?php echo htmlspecialchars($emailv) ?></td>
-            <td><?php echo htmlspecialchars($total_hoursv) ?></td>
-            <td><?php echo htmlspecialchars($idv) ?></td>
           </tr>
 
-        <?php } ?>
+
 
         </table>
 
-      </div>
 
         <br>
         <hr>
@@ -181,7 +155,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 <script>
 
 activated = 0;
-function displayiframe(id) {
+function displayiframe(setting_page) {
 
   if(activated == 0) {
 
@@ -194,9 +168,8 @@ function displayiframe(id) {
       //x.style.display = "none";
     }
 
-    var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=" + id;
+    var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/" + setting_page;
     document.getElementById('frame').src = link;
-    document.getElementById('userInspected').innerHTML = id;
 
   } else {
 
@@ -204,7 +177,7 @@ function displayiframe(id) {
 
       x.style.display = "block";
 
-    var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=" + id;
+    var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=" + setting_page;
     document.getElementById('frame').src = link;
 
   }
