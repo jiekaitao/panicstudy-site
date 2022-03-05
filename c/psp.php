@@ -239,7 +239,7 @@
     color: #319461;
   }
   .quiz-results__number--average-score:after {
-    content: "%";
+    /* content: "%"; */
     font-size: 0.9rem;
     position: absolute;
     top: 0.3rem;
@@ -349,15 +349,15 @@
               <ul class="quiz-results">
                   <li class="quiz-results__item quiz-results__item--views">
                       <span class="quiz-results__number quiz-results__number--views">938</span>
-                      <div class="quiz-results__label">Views</div>
+                      <div class="quiz-results__label">Pending Questions</div>
                   </li>
                   <li class="quiz-results__item quiz-results__item--finishes">
                       <span class="quiz-results__number quiz-results__number--finishes">856</span>
-                      <div class="quiz-results__label">Finishes</div>
+                      <div class="quiz-results__label">Archived Questinos</div>
                   </li>
                   <li class="quiz-results__item quiz-results__item--average-score">
                       <span class="quiz-results__number quiz-results__number--average-score">90</span>
-                      <div class="quiz-results__label">Average</div>
+                      <div class="quiz-results__label">Due Questions</div>
                   </li>
               </ul>
               
