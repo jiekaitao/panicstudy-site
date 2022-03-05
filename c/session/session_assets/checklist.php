@@ -10,6 +10,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 checkLI("login");
@@ -25,6 +26,16 @@ if(getTutorStatus($link, $uid) != "tutoring") {
 }
 
 $session_creation_time = getSessionCreationTime($link, $sid); 
+
+
+
+$step = 0;
+
+$agreedSessionTime = getAgreedTime($link, $sid);
+if($agreedSessionTime != "") {
+    //Agreed time has been set
+    $step = 1;
+}
 
 ?>
 
@@ -214,7 +225,7 @@ $session_creation_time = getSessionCreationTime($link, $sid);
     margin-right: 5px;
     }
 
-    a[href*=".pdf"]:before {
+    a[href*=".php"]:before {
     content: "\f0f6";
     display: inline-block;
     font-family: "FontAwesome";
@@ -226,40 +237,52 @@ $session_creation_time = getSessionCreationTime($link, $sid);
 
 <article class="page">
   <h1>Session Checklist</h1>
+  <br>
+  <h3>Please be sure you check out the dropdown list!</h3>
+  <br>
+  <hr>
   <ul class="timeline">
     <li class="timeline-milestone is-completed timeline-start">
       <div class="timeline-action">
-        <h2 class="title">Begin</h2>
-        <span class="date">Step 1</span>
+        <h2 class="title">Step 1</h2>
+        <span class="date">Initial Creation</span>
         <div class="content">
           Session had been created at <b><?php echo htmlspecialchars(date("F j, Y, g:i a", $session_creation_time)); ?></b>
         </div>
       </div>
     </li>
-    <li class="timeline-milestone is-current">
+    <li class="timeline-milestone <?php if($step < 1) { ?>is-current<?php } else { ?>is-completed <?php } ?>">
       <div class="timeline-action is-expandable expanded">
-        <h2 class="title">Initial planning</h2>
-        <span class="date">Second quarter 2013</span>
+        <h2 class="title">Step 2</h2>
+        <span class="date">Agreed Meeting Time
+        <hr>
+        <?php if($agreedSessionTime != "") { ?> The agreed time has been set to <b><?php echo htmlspecialchars(date("F j, Y, g:i a", $agreedSessionTime)); ?></b><?php } else { ?><b style='color: red;'>The meeting time has not been set yet.</b> <?php } ?>
+        <hr>
+        </span>
         <div class="content">
           <ul class="file-list">
-            <li><a href="example/video" class="video-link">Introduction video</a></li>
-            <li><a href="example.pdf">Project Plan, pdf 2,8 MB</a></li>
-            <li><a href="example.pdf">Requirements, pdf 5,3 MB</a></li>
-            <li><a href="example.pdf">Test Plan, pdf 7,6 MB</a></li>
+            <li>Arrange a <b>good time</b> with <u>all</u> of your tutees and your tutor counterpart via the session group chat. Then, click the "Manage Meeting Time" setting to open it in the session editor.</li>
           </ul>
         </div>
       </div>
     </li>
-    <li class="timeline-milestone is-future">
+    
+    <li class="timeline-milestone <?php if($step < 2) { ?>is-current<?php } else { ?>is-completed <?php } ?>">
       <div class="timeline-action is-expandable">
-        <h2 class="title">Start construction</h2>
-        <span class="date">Fourth quarter 2013</span>
+        <h2 class="title">Step 3</h2>
+        <span class="date">Tutor the Session</span>
         <div class="content">
-          
+            <ul class="file-list">
+                <!--li><a href="example/video" class="video-link">Introduction video</a></li-->
+                <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training.php" target="_blank">Review Training</a></li>
+                <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/script.php" target="_blank">(MUST READ FOR TUTEES) Introductory Tutor Script</a></li>
+                <li><a href="example.pdf">Test Plan, pdf 7,6 MB</a></li>
+            </ul>
         </div>
       </div>
     </li>
-    <li class="timeline-milestone is-future timeline-end">
+
+    <li class="timeline-milestone <?php if($step < 3) { ?>is-current<?php } else { ?>is-completed <?php } ?> timeline-end">
       <div class="timeline-action">
         <h2 class="title">Test and verify</h2>
         <span class="date">Second quarter 2014</span>
@@ -273,6 +296,7 @@ $session_creation_time = getSessionCreationTime($link, $sid);
 
 
 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
 <script>
 $(document).ready(function() {
   $timelineExpandableTitle = $('.timeline-action.is-expandable .title');
@@ -310,3 +334,10 @@ $(document).ready(function() {
   });
 });                  
 </script>
+
+
+<div style='display: none;'>
+    <?php
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
+    ?>
+</div>

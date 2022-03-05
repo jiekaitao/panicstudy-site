@@ -224,9 +224,18 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 $math_tutor_rating = "At the time of session creation, this tutor has reported an SAT math score of " . getTutorSATmathScore($link, $user_id_math_tutor) . ".";
 $grammar_tutor_rating = "At the time of session creation, this tutor has reported an SAT reading & writing score of " . getTutorRandgScore($link, $user_id_grammar_tutor) . ".";
 
+$rnum = rand(0, 1);
+
+if($rnum == 0) {
+    $tutor1 = $user_id_math_tutor;
+    $tutor2 = $user_id_grammar_tutor;
+} else {
+    $tutor1 = $user_id_grammar_tutor;
+    $tutor2 = $user_id_math_tutor;
+}
 
 
-    if(addSEPsession($link, "SAT", $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating, $cid)) {
+    if(addSEPsession($link, "SAT", $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating, $cid, $tutor1, $tutor2)) {
         //Send email notifying everyone
         $emailList = array();
         $emailList = $finalTutees;

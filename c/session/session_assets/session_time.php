@@ -138,7 +138,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                     <div class='col-md-6'>
                     <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="post" autocomplete="off">
                     <div class="form-group">
-                        <label class="control-label">Appointment Time</label>
+                        <label class="control-label">Agreed Session Time</label>
                         <div class='input-group date' id='datetimepicker1'>
                             <input type='text' name='time_str' class="form-control" />
                             <span class="input-group-addon">

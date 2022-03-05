@@ -325,14 +325,24 @@ if ((getTuteeStatus($link, $uid) == "SAT.active") || (getTutorStatus($link, $uid
 <h1 style='color: white;'> Upcoming SEP Session <i class="fa-solid fa-book"></i>
 
 
-<?php if(getAgreedTime($link, $sid) != "") { ?>
-<hr style="display: block; height: 1px;
-    border: 0; border-top: 1px solid #ccc;
-    margin: 1em 0; padding: 0;">
-3/3/2022<br>
-5:30 PM
+<?php if(getAgreedTime($link, $sid) != "") { 
+  
+  $formattedDate = date("F j, Y", getAgreedTime($link, $sid));
+  $formattedTime = date("g:i a", getAgreedTime($link, $sid));
+  
+?>
 
+<div style='position: relative; bottom: 18px;'>
+
+  <hr style="display: block; height: 1px;
+      border: 0; border-top: 1px solid #ccc;
+      margin: 1em 0; padding: 0; position: relative; top: 7px;">
+  <?php echo htmlspecialchars($formattedDate); ?><br>
+  <?php echo htmlspecialchars($formattedTime); ?>
+
+</div>
 <?php } ?>
+
 
 </h1>
 
@@ -375,25 +385,25 @@ if ((getTuteeStatus($link, $uid) == "SAT.active") || (getTutorStatus($link, $uid
 
 
 
-<a class="cardf" href="#" style='opacity: 0.3;'>
+<a class="cardf" href="#" style='opacity: 0.2;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.95;"></div>
   <div class="cardf__content">
     <p class="cardf__category">General Academics</p>
     <h3 class="cardf__heading">Forums</h3>
   </div>
 </a>
-<a class="cardf" href="#" style='opacity: 0.3;'>
+<a class="cardf" href="#" style='opacity: 0.2;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
   <div class="cardf__content">
     <p class="cardf__category">General Academics</p>
     <h3 class="cardf__heading">Study<span style='opacity: 0'>f</span>Guides</h3>
   </div>
 </a>
-<a class="cardf" href="#" style='opacity: 0.3;'>
+<a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/psp">
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1559721849-947ab8ad1ced?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
   <div class="cardf__content">
     <p class="cardf__category">General Academics</p>
-    <h3 class="cardf__heading">Panic<span style='opacity: 0'>f</span>Courses</h3>
+    <h3 class="cardf__heading">Personal<span style='opacity: 0'>f</span>Study Plan</h3>
   </div>
 </a>
 <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">
@@ -417,20 +427,19 @@ if ($scenario == 3) {
   //User is enrolled with school club
 ?>
 
+<a class="cardf grid-container" href="#" style='opacity: 0.95; height: 50%;'>
+  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">Clubs</p>
+    <h3 class="cardf__heading">Upgrade<span style='opacity: 0'>f</span>Club</h3>
+  </div>
+</a>
+
 <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom" style='opacity: 0.95; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Clubs</p>
     <h3 class="cardf__heading">Visit<span style='opacity: 0'>f</span>My Club<span style='opacity: 0'>f</span>Space</h3>
-  </div>
-</a>
-
-
-<a class="cardf grid-container" href="#" style='opacity: 0.5; height: 50%;'>
-  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
-  <div class="cardf__content">
-    <p class="cardf__category">Clubs</p>
-    <h3 class="cardf__heading">Upgrade<span style='opacity: 0'>f</span>Club</h3>
   </div>
 </a>
 
@@ -451,7 +460,6 @@ if ($scenario == 3) {
   </div>
 </a>
 
-
 <?php }
 
 
@@ -465,20 +473,19 @@ if ($scenario == 2) {
 ?>
 <!-- Clubs (Has but not enrolled) -->
 
+<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 0.5; height: 50%;'>
+  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">Clubs</p>
+    <h3 class="cardf__heading">Upgrade<span style='opacity: 0'>f</span>Club <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
+  </div>
+</a>
+
 <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 0.50; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Clubs</p>
     <h3 class="cardf__heading">Visit<span style='opacity: 0'>f</span>My Club<span style='opacity: 0'>f</span>Space <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
-  </div>
-</a>
-
-
-<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='opacity: 0.50; height: 50%;'>
-  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
-  <div class="cardf__content">
-    <p class="cardf__category">Clubs</p>
-    <h3 class="cardf__heading">Upgrade<span style='opacity: 0'>f</span>Club <i class="fas fa-user-plus" style='opacity: 0.85;'></i><span style='opacity: 0'>f</span>Enroll</i><span style='opacity: 0'>f</span><i style='color: #ff0526;'>*</i></h3>
   </div>
 </a>
 

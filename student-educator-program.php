@@ -1,9 +1,7 @@
 <?php 
     session_start();
-    $req1 = false;
-    $req2 = false;
-    //THE LOWERCASE IS THE INFO-ONLY STUDENT EDUCATOR SYSTEM
-    $_SESSION['page'] = "student Educator Program";
+    //THE LOWERCASE IS THE INFO-ONLY PSP PAGE
+    $_SESSION['page'] = "personal Study Plan";
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");

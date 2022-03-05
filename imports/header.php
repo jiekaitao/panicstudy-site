@@ -25,6 +25,7 @@ function getHeaderMode() {
   $_SESSION['page']=='portal' || 
   $_SESSION['page']=='Introspect' || 
   $_SESSION['page']=='Club Space' ||
+  $_SESSION['page']=='Personal Study Plan' ||
   $_SESSION['page']=='Student Educator Program' ||
   $_SESSION['page']=='Manage Admins' ||
   $_SESSION['page']=='Manage Club' ||
@@ -110,6 +111,7 @@ function checkMisc() {
   $_SESSION['page']=='Search Club' || 
   $_SESSION['page']=='credits' ||
   $_SESSION['page']=='tuteeform' ||
+  $_SESSION['page']=='personal Study Plan' ||
   $_SESSION['page']=='tutor Form' ||
   $_SESSION['page']=='survey List' ||
   $_SESSION['page']=='endgame' ||
@@ -291,7 +293,7 @@ if($headerMode == 1) {
                     <li><span style='opacity: 0'>f</span><b> Support Articles</b></li>
                     <li><hr></li>
                     <li><a href="verification">Email Verification</a></li>
-                    <!--li><a href="student-benefits">Student Benefits</a></li-->
+                    <li><a href="psp">Personal Study Plans</a></li>
                     <li><a href="student-educator-program">Student Educator Program</a></li>
                     <li><a href="endgame">Endgame Program</a></li>
                     <li><a href="invite">Inviting Schoolmates</a></li>
@@ -400,15 +402,15 @@ if($headerMode == 2) {
               if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $domain))) {
 
               checkSetActive("c/chatroom", "Club Space", "Club Space");
-              checkSetActive("c/inspect", "Introspect", "Introspection"); 
+              checkSetActive("c/psp", "Personal Study Plan", "PSP"); 
 
               } else {
                 checkSetActive("c/chatroom", "Club Space", "Club Space", false);
-                checkSetActive("c/inspect", "Introspect", "Introspection", false); 
+                checkSetActive("c/psp", "Personal Study Plan", "PSP"); 
               }
             } else {
               checkSetActive("c/chatroom", "Club Space", "Club Space", false);
-              checkSetActive("c/inspect", "Introspect", "Introspection", false); 
+              checkSetActive("c/psp", "Personal Study Plan", "PSP"); 
             }
             ?>
             <li class="has-children">     

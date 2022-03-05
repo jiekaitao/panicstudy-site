@@ -78,7 +78,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
     <div id="iframe" style='display: none; position: relative; top: 100px;'>
     <h2>Session Editor</h2>
       <hr>
-        <iframe id="frame" width="90%" height="60%" frameBorder="0" src="" scrolling="no"></iframe>
+        <iframe id="frame" width="90%" height="66%" frameBorder="0" src="" scrolling="no"></iframe>
       <hr>
     </div>
     </center>
@@ -91,7 +91,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
       <div class="col-lg-12 ml-auto">
         <br>
         <br>
-        <b>Manage Session</b>
+        <b>Session Settings</b>
         <br>
         <p>Listed below are the available settings for your session. Click on the hyperlinks to expand them in the session editor.</p>
 
@@ -122,22 +122,35 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
         <hr>
         <br>
 
-        <b>Total Club Statistics</b>
+        <b>Manage Sesssion</b>
         <br>
-        <p>Listed below all of the SEP statistics of your club. </p>
-        <br>
-        <table>
+
+
+        <table id="myTable">
           <tr class="header">
-            <th style="width:50%;">Total Club Hours</th>
-            <th style="width:50%;">Total Tutoring Sessions</th>
+            <th style="width: 100%;">Session Setting</th>
+          </tr>
+
+
+          <tr>
+            <td>
+              <button class="buttonlink" onclick="displayiframe('checklist');">See Checklist</button>
+            </td>
           </tr>
 
           <tr>
-            <td><?php echo htmlspecialchars($totalClubHours); ?></td>
-            <td><?php echo htmlspecialchars($countSessions); ?></td>
+            <td>
+              <button class="buttonlink" onclick="displayiframe('session_time');">Manage Meeting Time</button>
+            </td>
           </tr>
+
+
         </table>
 
+
+        <br>
+        <hr>
+        <br>
 
 
 

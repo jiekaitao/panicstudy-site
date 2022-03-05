@@ -6,11 +6,11 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 
 
 
-function addSEPsession($link, $type, $id_tutor_math, $id_tutor_grammar, $id_tutee, $time_stamp, $math_tutor_rating, $grammar_tutor_rating, $club_id) {
+function addSEPsession($link, $type, $id_tutor_math, $id_tutor_grammar, $id_tutee, $time_stamp, $math_tutor_rating, $grammar_tutor_rating, $club_id, $tutor1, $tutor2) {
 
-    $sql = "INSERT INTO sep_sessions (type, id_tutor_math, id_tutor_grammar, id_tutee, time_stamp, math_tutor_rating, grammar_tutor_rating, club_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    $sql = "INSERT INTO sep_sessions (type, id_tutor_math, id_tutor_grammar, id_tutee, time_stamp, math_tutor_rating, grammar_tutor_rating, club_id, tutor1, tutor2) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "siisissi", $ptype, $pid_tutor_math, $pid_tutor_grammar, $pid_tutee, $ptime_stamp, $pmath_tutor_rating, $pgrammar_tutor_rating, $pclub_id);
+    mysqli_stmt_bind_param($stmt, "siisissiii", $ptype, $pid_tutor_math, $pid_tutor_grammar, $pid_tutee, $ptime_stamp, $pmath_tutor_rating, $pgrammar_tutor_rating, $pclub_id, $ptutor1, $ptutor2);
     $ptype = $type;
     $pid_tutor_math = $id_tutor_math;
     $pid_tutor_grammar = $id_tutor_grammar;
@@ -20,6 +20,8 @@ function addSEPsession($link, $type, $id_tutor_math, $id_tutor_grammar, $id_tute
     $ptime_stamp = $time_stamp;
     $pmath_tutor_rating = $math_tutor_rating;
     $pgrammar_tutor_rating = $grammar_tutor_rating;
+    $ptutor1 = $tutor1;
+    $ptutor2 = $tutor2;
 
     
     if(mysqli_stmt_execute($stmt)){
@@ -161,6 +163,41 @@ function getSessionCreationTime($link, $session_id) {
     }
     mysqli_stmt_close($stmt);
 }
+
+function getTutor1($link, $session_id) {
+    $sql = "SELECT tutor1 FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $session_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){       
+        return $result;
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+function getTutor2($link, $session_id) {
+    $sql = "SELECT tutor2 FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $session_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){       
+        return $result;
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
 
 
 

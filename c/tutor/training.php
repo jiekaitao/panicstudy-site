@@ -353,8 +353,10 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
         <br>
         <br>
         <b style='color: red;'>You and another</b> peer tutor will be in the session. The two of you will be responsible for the respective SAT sub-section you each enlisted for. There will always
-        be one math tutor and one grammar tutor. You will be assigned numbers. (Tutor 1 and Tutor 2. Tutor 1 will take role while Tutor 2
-        will read a short script.)
+        be one math tutor and one grammar tutor. You will be randomly assigned numbers. 
+        
+        (Tutor 1 will take role while Tutor 2
+        will read a short script. This short script can be found in the checklist of the session manager.)
         <br>
         <br>
         <b style='color: red;'>Four to six</b> tutees will be matched to the two of you. These are email-verified students from your school.</p>
