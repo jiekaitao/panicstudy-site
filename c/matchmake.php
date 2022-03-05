@@ -201,6 +201,20 @@ if(!isset($user_id_math_tutor)) {
     $proceedWithTutoring = false;
 }
 
+print("<br>");
+print("<br>");
+print("<br>");
+print("<br>");
+print_r($finalTutees);
+print("<br>");
+$finalTuteesJSON = json_encode($finalTutees);
+print_r($finalTuteesJSON);
+print("<br>");
+print("<br>");
+print("<br>");
+print_r(json_decode($finalTuteesJSON, true));
+print("<br>");
+
 if(!$proceedWithTutoring) {
     die("The parameters necessary to start a new session are not met.");
 }
@@ -210,7 +224,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 $math_tutor_rating = "At the time of session creation, this tutor has reported an SAT math score of " . getTutorSATmathScore($link, $user_id_math_tutor) . ".";
 $grammar_tutor_rating = "At the time of session creation, this tutor has reported an SAT reading & writing score of " . getTutorRandgScore($link, $user_id_grammar_tutor) . ".";
 
-$finalTuteesJSON = json_encode($finalTutees);
+
 
     if(addSEPsession($link, "SAT", $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating, $cid)) {
         //Send email notifying everyone

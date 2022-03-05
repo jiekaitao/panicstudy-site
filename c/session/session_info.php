@@ -16,8 +16,8 @@ bootNotEnrolled($link, $_SESSION['domain']);
 $domain = $_SESSION['domain'];
 $uid = $_SESSION['id'];
 $cid = getClubID($link, $domain);
-$session_id = getLastSessionID($link, $uid);
-$_SESSION['SEP_session_id'] = $session_id;
+$sid = getLastSessionID($link, $uid);
+$_SESSION['SEP_session_id'] = $sid;
 
 //check if active tutor or tutee
 if(!(getTutorStatus($link, $uid) == "tutoring" || getTuteeStatus($link, $uid) == "SAT.active")) {
@@ -117,11 +117,11 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php"); ?>
         <br>
         <b>Your SEP Peer Tutoring Session's Information</b>
         <br>
-        <div class="pane">
+
         <table>
             <tr class="header">
-            <th style="width:30%;">Math Tutor</th>
-            <th style="width:30%;">Grammar Tutor</th>
+            <th style="width:40%;">Math Tutor</th>
+            <th style="width:40%;">Grammar Tutor</th>
             <th style="width:20%;">Session ID</th>
         </tr>
 
@@ -129,14 +129,14 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php"); ?>
 
 
             <tr style='background-color: white;'>
-            <td>f</td>
-            <td>f</td>
-            <td>f</td>
+            <td><?php echo htmlspecialchars(getName($link, getEmail($link, getSessionMathTutor($link, $sid)))); ?></td>
+            <td><?php echo htmlspecialchars(getName($link, getEmail($link, getSessionGrammarTutor($link, $sid)))); ?></td>
+            <td><?php echo htmlspecialchars($sid); ?></td>
             </tr>
 
         </table>
 
-        </div>
+
         <br>
         <hr>
         <br>
@@ -157,33 +157,34 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php"); ?>
         </tr>
     </table>
 
+    <?php if(getTutorStatus($link, $uid) == "tutoring") { ?>
+        <br>
+        <br>
+        <br>
+        <br>
 
-    <br>
-    <br>
-    <br>
-    <br>
+        <b>Information for Tutors</b>
+        <br>
+        <p style='color: red;'>Only you can see this because you are a tutor.</p>
+        <br>
+        <table>
+            <tr class="header">
+            <th style="width:100%;">Average SAT Score</th>
+            </tr>
 
-    <b>Information for Tutors</b>
-    <br>
-    <p>Listed below all of the Student Educator Program statistics for your club. </p>
-    <br>
-    <table>
-        <tr class="header">
-        <th style="width:50%;">Total Club Hours</th>
-        <th style="width:50%;">Total Tutoring Sessions</th>
-        </tr>
+            <tr>
+            <td><?php echo htmlspecialchars(getAverageSATscore($link, $sid)); ?>
+        
+        </td>
+            </tr>
+        </table>
 
-        <tr>
-        <td>f</td>
-        <td>f</td>
-        </tr>
-    </table>
-
-    <br>
-    <br>
-    <hr>
-    <br>
-    <br>
+        <br>
+        <br>
+        <hr>
+        <br>
+        <br>
+    <?php } ?>
 
     <details>
           <summary>Chart Spoiler [Your Club's Admins]</summary>
