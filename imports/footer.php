@@ -282,6 +282,22 @@ $.toast({
 </script>
   <?php } ?>
 
+  <?php if ($_SESSION['matchmake']) { unset($_SESSION['matchmake']);?>
+<script>
+    $.toast({
+        heading: 'Note',
+        text: `You have been successfully matched to a tutoring group. Please check your email for more details.`,
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 60000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+  <?php } ?>
+
+
 
 <?php if($_SESSION['passResponse']) { 
 unset($_SESSION['passResponse']);

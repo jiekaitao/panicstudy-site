@@ -629,5 +629,4 @@ function updateSATrandgMinimum($link, $newMinimum, $club_id) {
     mysqli_stmt_close($stmt);
 }
 
-
 ?>

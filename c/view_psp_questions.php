@@ -251,12 +251,14 @@ if($array["S"] == "G") {
 <br>
   <br>
 
-      <div style='position: relative; left: 60px;'>
+    <div style='position: relative; left: 60px;'>
+    <b>Color-Code Chart</b> If the question has reached it's review deadline, the it will be marked for review in the next peer tutoring session.
+    <br>
+    <br>
     <b style='color: red'>&#11044;</b> - Review ASAP (Within 2 days of last session)<br> 
     <b style='color: orange'>&#11044;</b> - Partial Comprehension (Within 4 days of last session)<br><br>
     <b style='color: green'>&#11044;</b> - Good Comprehension (Within 7 days of last session)<br><br>
     <b style='color: purple'>&#11044;</b> - Archive Question (Perfect Comprehension)<br><br>
-    <i>Click on the subject to enlist / standby.</i>
 </div>
     <br>
 

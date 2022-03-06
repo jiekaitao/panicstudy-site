@@ -5,6 +5,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake.php");
 checkLI("login");
 
 $domain = $_SESSION['domain'];
@@ -131,8 +132,11 @@ if((getTuteeSATmathScore($link, $uid) != "") && (getTuteeRandgScore($link, $uid)
                 updateTuteeEnlistedTime($link, $uid);
                 updateTuteeStatus($link, "STANDBY", $uid);
         } elseif($eas == "SAT.waiting") {
-                updateTuteeEnlistedTime($link, $uid);
-                updateTuteeStatus($link, "SAT.waiting", $uid);
+
+            updateTuteeEnlistedTime($link, $uid);
+            updateTuteeStatus($link, "SAT.waiting", $uid);
+
+            matchmake($link);
         }
 
         $_SESSION['informationUpdated'] = "true";

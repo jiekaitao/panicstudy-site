@@ -5,11 +5,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake.php");
 checkLI("login");
 
 $domain = $_SESSION['domain'];
 $uid = $_SESSION['id'];
 $cid = getClubID($link, $domain);
+
 
 if(!checkEnrollment($link, $uid, $cid)) {
     die('Error 883.34x - Not enrolled in school study club.');
@@ -137,12 +139,14 @@ if((getTutorSATmathScore($link, $uid) != "") && (getTutorRandgScore($link, $uid)
                 updateTutorEnlistedTime($link, $uid);
                 updateTutorEnlistedAs($link, "SAT.MATH", $uid);
                 updateTutorStatus($link, "enlisted", $uid);
+                matchmake($link);
             } else {$_SESSION['sat_math'] = "not high enough";}
         } elseif($eas == "SAT.GRAMMAR") {
             if(getTutorRandgScore($link, $uid) >= getClubSATrandgMinimum($link, $cid)) {
                 updateTutorEnlistedTime($link, $uid);
                 updateTutorEnlistedAs($link, "SAT.GRAMMAR", $uid);
                 updateTutorStatus($link, "enlisted", $uid);
+                matchmake($link);
             } else {$_SESSION['sat_randg'] = "not high enough";}
         }
 
