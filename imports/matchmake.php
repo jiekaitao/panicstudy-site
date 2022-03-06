@@ -34,6 +34,10 @@ function matchmake($link) {
     $row = mysqli_fetch_assoc($math_tutors_rows);
     $user_id_math_tutor = $row['user_id'];
 
+    if($user_id_math_tutor == "") {
+        return(null);
+    }
+
 
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
     //                                                     GET GRAMMAR TUTOR
@@ -47,7 +51,9 @@ function matchmake($link) {
     $row = mysqli_fetch_assoc($grammar_tutors_rows);
     $user_id_grammar_tutor = $row['user_id'];
 
-
+    if($user_id_grammar_tutor == "") {
+        return(null);
+    }
 
 
 
@@ -56,8 +62,12 @@ function matchmake($link) {
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
     $stmt = 'SELECT user_id, time_enlisted FROM tutees INNER JOIN users ON tutees.user_id = users.id WHERE domain = "'.$domain.'" AND tutees.status="SAT.waiting" ORDER BY time_enlisted ASC';
 
-    $tutees_rows=mysqli_query($link,$stmt);
+    $tutees_rows = mysqli_query($link,$stmt);
     $row_cnt_tutees = mysqli_num_rows($tutees_rows);
+
+    if($row_cnt_tutees < 2) {
+        return(null);
+    }
 
     //TUTOR/TUTEE RATIO
     //Optimal is 0.4 (two tutors for every 5 tutees)
@@ -219,7 +229,7 @@ function matchmake($link) {
 
     if(!$proceedWithTutoring) {
         //die("The parameters necessary to start a new session are not met.");
-        exit();
+        return(null);
     }
 
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");

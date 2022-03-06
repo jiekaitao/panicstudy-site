@@ -1,6 +1,36 @@
 <?php session_start();
 $_SESSION['page'] = "SEP Session Info";
 
+
+
+function linkify($value, $protocols = array('http', 'mail'), array $attributes = array())
+{
+    // Link attributes
+    $attr = '';
+    foreach ($attributes as $key => $val) {
+        $attr .= ' ' . $key . '="' . htmlentities($val) . '"';
+    }
+    
+    $links = array();
+    
+    // Extract existing links and tags
+    $value = preg_replace_callback('~(<a .*?>.*?</a>|<.*?>)~i', function ($match) use (&$links) { return '<' . array_push($links, $match[1]) . '>'; }, $value);
+    
+    // Extract text links for each protocol
+    foreach ((array)$protocols as $protocol) {
+        switch ($protocol) {
+            case 'http':
+            case 'https':   $value = preg_replace_callback('~(?:(https?)://([^\s<]+)|(www\.[^\s<]+?\.[^\s<]+))(?<![\.,:])~i', function ($match) use ($protocol, &$links, $attr) { if ($match[1]) $protocol = $match[1]; $link = $match[2] ?: $match[3]; return '<' . array_push($links, "<a $attr href=\"$protocol://$link\">$link</a>") . '>'; }, $value); break;
+            case 'mail':    $value = preg_replace_callback('~([^\s<]+?@[^\s<]+?\.[^\s<]+)(?<![\.,:])~', function ($match) use (&$links, $attr) { return '<' . array_push($links, "<a $attr href=\"mailto:{$match[1]}\">{$match[1]}</a>") . '>'; }, $value); break;
+            case 'twitter': $value = preg_replace_callback('~(?<!\w)[@#](\w++)~', function ($match) use (&$links, $attr) { return '<' . array_push($links, "<a $attr href=\"https://twitter.com/" . ($match[0][0] == '@' ? '' : 'search/%23') . $match[1]  . "\">{$match[0]}</a>") . '>'; }, $value); break;
+            default:        $value = preg_replace_callback('~' . preg_quote($protocol, '~') . '://([^\s<]+?)(?<![\.,:])~i', function ($match) use ($protocol, &$links, $attr) { return '<' . array_push($links, "<a $attr href=\"$protocol://{$match[1]}\">{$match[1]}</a>") . '>'; }, $value); break;
+        }
+    }
+    
+    // Insert all link
+    return preg_replace_callback('/<(\d+)>/', function ($match) use (&$links) { return $links[$match[1] - 1]; }, $value);
+}
+
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
@@ -30,7 +60,13 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 $id_tutee_array = getTuteeIDarray($link, $sid);
-$zoom_info = getZoomInfo($link, $sid);
+$zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
+
+
+
+
+
+
 ?>
 
 
@@ -123,8 +159,12 @@ $zoom_info = getZoomInfo($link, $sid);
 
         <br>
     <br>
+
+
+
+
         
-<div class="container groove" style='margin-top: 15px;'>
+<div class="container groove" style='margin-top: 15px; border-radius: 25px;'>
     <div class="row" style='margin-top: 45px;'>
     <div class="col-lg-6 mb-5 mb-lg-0">
     <br>
@@ -132,7 +172,7 @@ $zoom_info = getZoomInfo($link, $sid);
     <h3>Zoom Meeting Link</h3>
     <br>
     <br>
-    <p><?php if($zoom_info != "") { ?><?php echo htmlspecialchars($zoom_info); ?>
+    <p><?php if($zoom_info != "") { ?><?php echo nl2br($zoom_info); ?>
       <?php } else { ?><span style='color: red;'>Your peer tutors have not uploaded the Zoom meeting information yet.</span><?php } ?></p>
 
       <br>
@@ -293,6 +333,143 @@ $zoom_info = getZoomInfo($link, $sid);
           </div>
         </details>
 
+
+
+
+
+
+
+
+
+<?php if(true) { ?>
+
+        <details>
+          <summary>Form Spoiler [Ask your Tutors Specific SAT Questions]</summary>
+          <div>
+          <div class="container groove" style='margin-top: 15px; border-radius: 25px;'>
+          <section class="site-section" id="accordion" style='padding: 50px;'>
+      <div class="container">
+        
+        <div class="row accordion justify-content-center block__76208">
+          <div class="col-lg-12 ml-auto">
+            <b>Ask Your Tutors Specific Questions</b>
+            <br>
+            <p>Do you want your tutors to go over any specific SAT/ACT questions? You can ask up to five!</p>
+
+            <table id="myTable">
+              <tr class="header">
+                <th style="width:50%;">Description</th>
+                <th style="width:50%;">Question</th>
+              </tr>
+
+            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/save_specific_questions.php" method="post">
+            <!-- Special pencil button -->
+            <div style='position: absolute;'>
+            <button class="continue-application" type="submit" style="position: relative; left: 885px; bottom: 70px;">
+                <div>
+                    <div class="pencil"></div>
+                    <div class="folder">
+                        <div class="top">
+                            <svg viewBox="0 0 24 27">
+                                <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
+                            </svg>
+                        </div>
+                        <div class="paper"></div>
+                    </div>
+                </div>
+                Save Settings
+            </button>
+            </div>
+
+              <tr style='background-color: white;'>
+                  <td><b style='color: red;'>NOTE</b> Please follow the following question format: <br><br>
+                    <ul>
+                    <li><b style='color: darkslategrey;'>SAT Question {<b style='color: red;'>Test</b>.<b style='color: green;'>Section</b>.<b style='color: blue;'>Question #</b>}</b>
+                    <ul>
+                      <li><b style='color: red;'>Test</b> - Refers to which of the <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/sat_practice_tests'>10 publicly available SAT practice tests.</a> We will <u>only</u> be using these
+                      tests for question pools but feel free to verbally ask for a particular question from another test (like a PSAT or QAS test).</li>
+                      <li><b style='color: green;'>Section</b> - Refers to which of 4 test sections that are on every SAT practice test.
+                        <ol>
+                          <li>Reading ( <b>Tutors do <u>not</u> tutor the reading section.</b> )</li>
+                          <li>Writing & Language (Grammar)</li>
+                          <li>Math (No Calculator)</li>
+                          <li>Math (Calculator)</li>
+                        </ol>
+                      </li>
+                      <li><b style='color: blue;'>Question #</b> - Simply enough, this is the particular question number.</li>
+                    </ul>
+                  </td>
+                  
+
+                  <td>
+                    <div class="custom-control custom-checkbox">
+
+
+                    <br>
+                    <hr>
+
+                    <?php for($n = 1; $n < 6; $n++) { ?>
+
+
+                    <b>Question <?php echo htmlspecialchars($n); ?></b><br>
+                    <select name="q<?php echo htmlspecialchars($n); ?>-1">
+                      <option value="null"> </option>
+                      <?php for($i = 1; $i < 11; $i++) { ?>
+                      <option value="<?php echo htmlspecialchars($i); ?>"><?php echo htmlspecialchars($i); ?></option>
+                      <?php } ?>
+                    </select>
+                    .
+
+                    <select name="q<?php echo htmlspecialchars($n); ?>-2">
+                      <option value="null"> </option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                    </select>
+                    .
+
+                    <select name="q<?php echo htmlspecialchars($n); ?>-3">
+                      <option value="null"> </option>
+                      <?php for($i = 1; $i < 59; $i++) { ?>
+                      <option value="<?php echo htmlspecialchars($i); ?>"><?php echo htmlspecialchars($i); ?></option>
+                      <?php } ?>
+                    </select>
+
+
+                    <br>
+                    <br>
+                    <hr>
+                    <br>
+                    <br>
+
+                    <?php } ?>
+
+
+                  </td>
+              </tr>
+
+
+
+              </form>
+            </table>
+
+          </div>
+
+          <br>
+        </div>
+
+        
+      </div>
+    </div>
+  </section>
+
+
+
+    </div>
+  </details>
+  </div>
+
+  <?php } ?>
 
 
     </div>

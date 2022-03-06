@@ -136,7 +136,7 @@ function resizeIframe(obj) {
         <hr>
 
         <?php 
-        if((getAgreedTime($link, $sid) - time()) >= 43200) {
+        if((getAgreedTime($link, $sid) - time()) >= 86400) {
           $early = true;
 
         } else {
@@ -154,7 +154,7 @@ function resizeIframe(obj) {
         <b style='color: black;'><span style='color: red;'>It's a bit early to modify your tutees' PSPs.</span>
         <br>
         <br>
-        This setting will be open to you 12 hours before the session's meeting time.
+        This setting will be open to you 24 hours before the session's meeting time.
 
         </b>
         <?php } ?>
@@ -173,7 +173,7 @@ function resizeIframe(obj) {
 
           <tr>
             <td>
-              <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/session_assets/psp_manager" target="_blank" style='color: darkblue;'>Open PSP Manager / Question Pool<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i>
+              <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/psp_manager" target="_blank" style='color: darkblue;'>Open PSP Manager / Question Pool<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i>
             </td>
           </tr>
 

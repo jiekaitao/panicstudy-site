@@ -978,7 +978,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <li><b style='color: darkslategrey;'>SAT Question {<b style='color: red;'>Test</b>.<b style='color: green;'>Section</b>.<b style='color: blue;'>Question #</b>}</b> - This is the formatting for referring to test questions
             in text. 
             <ul>
-              <li><b style='color: red;'>Test</b> - Refers to which of the 10 publicly available SAT practice tests. We will <u>only</u> be using these
+              <li><b style='color: red;'>Test</b> - Refers to which of the <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/sat_practice_tests'>10 publicly available SAT practice tests</a>. We will <u>only</u> be using these
               tests for question pools but feel free to look up a particular question from another test (like a PSAT or QAS test) 
               that your tutee requested.</li>
               <li><b style='color: green;'>Section</b> - Refers to which of 4 test sections that are on every SAT practice test.

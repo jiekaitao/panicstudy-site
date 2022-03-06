@@ -104,6 +104,7 @@ function checkMisc() {
   $_SESSION['page']=='verification' || 
   $_SESSION['page']=='inviting' || 
   $_SESSION['page']=='about Domains' || 
+  $_SESSION['page']=='SAT Practice Tests' ||
   $_SESSION['page']=='faq' || 
   $_SESSION['page']=='reset Password' || 
   $_SESSION['page']=='check Hours' || 
@@ -320,6 +321,7 @@ if($headerMode == 1) {
                     <li><a href="invite">Inviting Schoolmates</a></li>
                     <li><a href="about-domains">About Email Domains</a></li>
                     <li><a href="clubtypes">Club Types</a></li>
+                    <li><a href="sat_practice_tests">SAT Practice Tests</a></li>
                     <!--li><a href="faq">Frequently Asked Questions (FAQ)</a></li-->
                     <li><a href="survey-list">Join Survey List</a></li>
 

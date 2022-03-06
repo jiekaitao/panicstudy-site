@@ -1,5 +1,77 @@
 <?php
 
+function getQuestionPool($link, $sid) {
+    $sql = "SELECT question_pool FROM question_pools WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_sid);
+    $param_sid = $sid;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){
+        $array_data = json_decode($result, true);
+
+        return($array_data);
+    
+    }
+}
+
+
+
+function formQuestionPool($link, $id_tutee_array) {
+
+
+
+
+    //Find duplicate questions, prioritize them.
+    $duplicateQuestions = array();
+
+        foreach($id_tutee_array as $tutee_id => $tutee_score) {
+
+            $due_questionsv = getPSPdueQuestions($link, $tutee_id);
+
+            foreach($due_questionsv as $array) {
+
+                    //This is a duplicate (suppress warnings of not dupplicate)
+                    @$duplicateQuestions[$array["Q"]]++;
+
+            }
+
+            next($id_tutee_array);
+        } 
+
+    arsort($duplicateQuestions);
+    
+    //removes all instances of questions with one instance
+    if (($key = array_search(1, $duplicateQuestions)) !== false) {
+        unset($duplicateQuestions[$key]);
+    }
+    
+
+    return $duplicateQuestions;
+
+
+
+}
+
+
+
+function updateQuestionPool($link, $new_question_pool, $session_id) {
+    $sql = "UPDATE question_pools SET question_pool = ? WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "si", $param_pool, $param_sid);
+    $param_pool = $new_question_pool;
+    $param_sid = $session_id;
+    if(mysqli_stmt_execute($stmt)){
+        //return true;
+    } else {
+        //return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+
 
 
 function getPSP($link, $uid) {

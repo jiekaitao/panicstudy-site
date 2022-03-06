@@ -143,7 +143,7 @@ Passcode: watermelon
 
                             "
 
-                            ></textarea>
+                            ><?php echo htmlspecialchars(getZoomInfo($link, $sid)); ?></textarea>
                             </span>
                         </div>
                     </div>
