@@ -30,7 +30,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 $id_tutee_array = getTuteeIDarray($link, $sid);
-
+$zoom_info = getZoomInfo($link, $sid);
 ?>
 
 
@@ -118,6 +118,55 @@ $id_tutee_array = getTuteeIDarray($link, $sid);
     <div class="container">
     <div class="row accordion justify-content-center block__76208">
         <div class="col-lg-12 ml-auto">
+
+
+
+        <br>
+    <br>
+        
+<div class="container groove" style='margin-top: 15px;'>
+    <div class="row" style='margin-top: 45px;'>
+    <div class="col-lg-6 mb-5 mb-lg-0">
+    <br>
+    <center>
+    <h3>Zoom Meeting Link</h3>
+    <br>
+    <br>
+    <p><?php if($zoom_info != "") { ?><?php echo htmlspecialchars($zoom_info); ?>
+      <?php } else { ?><span style='color: red;'>Your peer tutors have not uploaded the Zoom meeting information yet.</span><?php } ?></p>
+
+      <br>
+      <br>
+      <br>
+      <br>
+    </center>
+    </div>
+    <div class="col-lg-5 ml-auto">
+    <hr width="1" size="500">
+        <div class="p-4 mb-3 bg-white">
+        <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>What to do if you haven't got your Zoom meeting link yet?</b></h3>
+        <hr>
+        <br>
+        <ol>
+        <li>Please wait up to 24 hours since the session creation for your tutors to upload the Zoom meeting link.</li>
+          <br>
+          <li>Contact everyone in your session through the session group chat.</li>
+          <br>
+          <li>If that doesn't work, then email us at support@panicstudy.com</li>
+        </ol>
+        <br>
+        <br>
+        </div>
+        </div>
+    </div>
+    </div>
+</div>
+</div>
+
+
+
+
+
         <br>
         <br>
         <b>Your Session's Tutors</b>
@@ -165,6 +214,8 @@ $id_tutee_array = getTuteeIDarray($link, $sid);
         </tr>
     </table>
 
+
+
     <?php if(getTutorStatus($link, $uid) == "tutoring") { ?>
         <br>
         <hr>
@@ -199,7 +250,6 @@ $id_tutee_array = getTuteeIDarray($link, $sid);
 
 
         </table>
-
         <br>
         <br>
         <hr>

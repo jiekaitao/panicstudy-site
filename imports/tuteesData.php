@@ -199,17 +199,7 @@ function getTuteeLastSessionID($link, $user_id) {
 
 
 function addTutee($link, $uid) {
-    $sql = "INSERT INTO tutees (user_id, psp) VALUES (?, '{
-    `PSP`: [
-        {
-            `QUESTION`: `1.1.1`,
-            `STATUS`: `G`,
-            `TIME_ADDED`: `12345`,
-            `SESSION_ADDED`: `1`,
-            `UPDATED_BY`: `1`
-        }
-    ]
-}')";
+    $sql = "INSERT INTO tutees (user_id, psp) VALUES (?, '')";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_user_id);
     $param_user_id = $uid;

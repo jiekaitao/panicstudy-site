@@ -1,5 +1,5 @@
 PHP
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 Header
 header('Location: https://'.$_SERVER["HTTP_HOST"].'');

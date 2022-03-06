@@ -4,6 +4,7 @@
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
     $cid = getClubID($link, $_SESSION['domain']);
     $uid = $_SESSION['id'];
@@ -23,12 +24,17 @@
       exit();
     }
 
+  $psp_all_questions = getPSP($link, $uid);
+  $psp_due_questions = getPSPdueQuestions($link, $uid);
 
-    $_SESSION['page'] = "Personal Study Plan";
-    include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+  $psp_total_math_questions = array_merge(getPSPQuestionsBySection(3, $psp_all_questions), getPSPQuestionsBySection(4, $psp_all_questions));
+  $psp_due_math_questions = array_merge(getPSPQuestionsBySection(3, $psp_due_questions), getPSPQuestionsBySection(4, $psp_due_questions));
 
+  $psp_total_grammar_questions = getPSPQuestionsBySection(2, $psp_all_questions);
+  $psp_due_grammar_questions = getPSPQuestionsBySection(2, $psp_due_questions);
 
-
+  $_SESSION['page'] = "Personal Study Plan";
+  include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 ?>
 
 <!DOCTYPE html>
@@ -175,9 +181,10 @@
     left: 0;
   }
 
-  .dash-list--focus-one {
-    /*background: #bcd4ce;*/
-  }
+  /*.dash-list--focus-one {
+    background: #bcd4ce;
+  }*/
+
   .dash-list--focus-one .dash-item {
     opacity: 0.675;
   }
@@ -279,8 +286,6 @@
 
 </style>
 
-
-
 <!-- HOME -->
 <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg');" id="home-section">
   <div class="container">
@@ -300,30 +305,31 @@
     </div>
   </div>
 </section>
-<section class="form" style="background-color: #ffffff;" id="form-section">
-<br>
-<br>
-<br>
+
+
+
+<center>
+<div id="iframe" style='display: none; position: relative; top: 100px;'>
+<h2>Question Viewer</h2>
+  <hr>
+    <iframe id="frame" width="70%" height="46%" frameBorder="0" src=""></iframe>
+  <hr>
+</div>
+</center>
 
 <section class="site-section pt-0">
 <br>
-  <div class="container">
-    <div class="row align-items-center">
-          <div class="mr-auto order-md-1 mb-5 mb-lg-0">
+<br>
+<br>
+<br>
 
-            <h2 class="section-title mb-3">My Personal Study Plan (PSP)</h2>
-        <br>
-        <ul>
-            <li>information</li>
-      </ul>
-      <br>
-      <b> Click the dropdown menus for more information. </b>
-      <hr>
-      <br>
-      <br>
-      <br>
-      <br>
+<u><center><b style='color: darkblue;'>Remember,</b> you can view your questions by clicking on the numbers.</center></u>
 
+<br>
+<br>
+
+
+<center>
 
 <!-- symbol defs-->
 <svg style="position: absolute; width: 0; height: 0;" width="0" height="0" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -335,11 +341,11 @@
   </defs>
 </svg>
 
-<ul class="dash-list" style='width: 180%;'>
+<ul class="dash-list" style='width: 60%;'>
 
       <li id="dash-item--2" class="dash-item dash-item--published">
           <div class="dash-item__header">
-              <h3 class="dash-item__title"><a href="#">SAT Math</a></h3>
+              <h3 class="dash-item__title"><a href="#">SAT Math (Calculator + No Calculator)</a></h3>
               <ul id="dash-item__nav--2" class="dash-item__nav">
                   <li class="dash-item__nav__item"><a href="#">Results</a></li><li class="dash-item__nav__item"><a href="#">Settings</a></li><li class="dash-item__nav__item"><a href="#">Embed</a></li><li class="dash-item__nav__item dash-item__nav__item--delete"><a href="#">Delete</a></li>
               </ul>
@@ -348,18 +354,26 @@
               
               <ul class="quiz-results">
                   <li class="quiz-results__item quiz-results__item--views">
-                      <span class="quiz-results__number quiz-results__number--views">938</span>
-                      <div class="quiz-results__label">Pending Questions</div>
+                      <span class="quiz-results__number quiz-results__number--views"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('all_math');"><?php echo htmlspecialchars(sizeof($psp_total_math_questions)); ?></button></span>
+                      <div class="quiz-results__label">Total Questions</div>
                   </li>
                   <li class="quiz-results__item quiz-results__item--finishes">
-                      <span class="quiz-results__number quiz-results__number--finishes">856</span>
-                      <div class="quiz-results__label">Archived Questinos</div>
+                      <span class="quiz-results__number quiz-results__number--finishes"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('checklist');"><?php echo htmlspecialchars(sizeof(getPSPQuestionsByColor("P", $psp_total_math_questions))); ?></button></span>
+                      <div class="quiz-results__label">Archived Questions</div>
                   </li>
                   <li class="quiz-results__item quiz-results__item--average-score">
-                      <span class="quiz-results__number quiz-results__number--average-score">90</span>
+                      <span class="quiz-results__number quiz-results__number--average-score"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('checklist');"><?php echo htmlspecialchars(sizeof($psp_due_math_questions)); ?></button></span>
                       <div class="quiz-results__label">Due Questions</div>
                   </li>
               </ul>
+
+              <?php if(sizeof($psp_due_math_questions) >= 15) { ?>
+              <br>
+              <hr>
+              <br>
+              <span style='color: darkblue;'>You have a lot of math questions due for review! We strongly recommend that you enlist for 
+              another peer tutoring session so the info stays fresh.</span>
+              <?php } ?>
               
               
           </div>
@@ -377,20 +391,29 @@
           </div>
           <div class="dash-item__content">
               
-              <ul class="quiz-results">
+            <ul class="quiz-results">
                   <li class="quiz-results__item quiz-results__item--views">
-                      <span class="quiz-results__number quiz-results__number--views">938</span>
-                      <div class="quiz-results__label">Views</div>
+                      <span class="quiz-results__number quiz-results__number--views"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('checklist');"><?php echo htmlspecialchars(sizeof($psp_total_grammar_questions)); ?></button></span>
+                      <div class="quiz-results__label">Total Questions</div>
                   </li>
                   <li class="quiz-results__item quiz-results__item--finishes">
-                      <span class="quiz-results__number quiz-results__number--finishes">856</span>
-                      <div class="quiz-results__label">Finishes</div>
+                      <span class="quiz-results__number quiz-results__number--finishes"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('checklist');"><?php echo htmlspecialchars(sizeof(getPSPQuestionsByColor("P", $psp_total_grammar_questions))); ?></button></span>
+                      <div class="quiz-results__label">Archived Questions</div>
                   </li>
                   <li class="quiz-results__item quiz-results__item--average-score">
-                      <span class="quiz-results__number quiz-results__number--average-score">90</span>
-                      <div class="quiz-results__label">Average</div>
+                      <span class="quiz-results__number quiz-results__number--average-score"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('checklist');"><?php echo htmlspecialchars(sizeof($psp_due_grammar_questions)); ?></button></span>
+                      <div class="quiz-results__label">Due Questions</div>
                   </li>
               </ul>
+
+
+              <?php if(sizeof($psp_due_grammar_questions) >= 15) { ?>
+              <br>
+              <hr>
+              <br>
+              <span style='color: darkblue;'>You have a lot of grammar questions due for review! We strongly recommend that you enlist for 
+              another peer tutoring session so the info stays fresh.</span>
+              <?php } ?>
               
               
           </div>
@@ -400,7 +423,7 @@
       <br>
       <br>
 
-      <li id="dash-item--2" class="dash-item dash-item--published">
+      <!--li id="dash-item--2" class="dash-item dash-item--published">
           <div class="dash-item__header">
               <h3 class="dash-item__title"><a href="#">SAT Reading</a></h3>
               <ul id="dash-item__nav--2" class="dash-item__nav">
@@ -426,13 +449,41 @@
               
               
           </div>
-      </li>
-
+      </li-->
+              </center>
 
       
         </div>
     </li>
 </ul>
+
+<br>
+<br>
+<br>
+<br>
+<div class="container">
+<div class="row align-items-center">
+<div class="mr-auto order-md-1 mb-5 mb-lg-0">
+<h2 class="section-title mb-3">My Personal Study Plan (PSP)</h2>
+      <br>
+      <ul>
+          <li>You PSPs contain all of the past SAT questions you have encountered.</li>
+          <li>All of these questions have an individual expiration timer on them.</li>
+          <li>When they expire, your peer tutors will re-expose you to it in your upcoming tutoring sessions.</li>
+          <li>Questions that you have missed have a shorter expiration timer.</li>
+          <li>Questions that you keep getting right will have an increasingly longer expiration timer.</li>
+      </ul>
+      <br>
+      This is called <b>spaced repetition</b> and it combats the natural tendency for humans to 
+      forget skills and information. 
+      <br>
+      <br>
+      The idea is to build up a repertoire 
+      of SAT questions that you won't forget. Please make make sure that you consistently sign up for
+      sessions so we can keep the questions fresh in your mind.
+      <br>
+      <hr>
+
 
 
 </div>
@@ -442,10 +493,110 @@
 
 
 <br>
+
+<!--section class="site-section" id="next-section" style='position: relative; top: -250px;'>
+  <div class="container groove" style='margin-top: 15px;'>
+      <div class="row" style='margin-top: 45px;'>
+      <div class="col-lg-6 mb-5 mb-lg-0">
+      <br>
+      <center>
+      <h3>Endgame Progress
+
+      <?php if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?>
+          <span style='color: green;'>✔</span>
+      <?php } else { ?>
+          <span style='color: red;'>✘</span>
+      <?php } ?>
+      </h3>
+      <br>
+      <br>
+      <p>In order for participation in the <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-educator-program">Student Educator Program</a>, 
+          your club needs to be checked for improper descriptions and your school needs to create an administrator account
+          for your club. <br><br><br>
+          <?php if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?>
+          Your club <b style='color: green'>already has</b> level 1 validation, which means the requirements to the right have been completed. <br>
+      <?php } else { ?>
+      Your club <b style='color: red'>does not</b> have level 1 validation. The requirement listed on the right need to be completed. They do not have be completed in any particular order.<br>
+      </p>
+      <?php } ?> </p>
+      </center>
+      </div>
+      <div class="col-lg-5 ml-auto">
+      <hr width="1" size="500">
+          <div class="p-4 mb-3 bg-white">
+          <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Steps to <b>Lvl. 1 Validation</b></h3>
+          <hr>
+          <br>
+
+          <p class="mb-0 font-weight-bold">Requirement 1 <i class="fa fa-id-card-o"> </i></p>
+          <?php if(getClubVerifiedStep($link, $_SESSION['domain']) == "1") { ?>
+          <p class="mb-4">Wait for Panic Study to verify your club's information. (This can take up to 48 business hrs.) <b><i>Pending ✘</b></i></p>
+          <?php } elseif(getClubVerifiedStep($link, $_SESSION['domain']) == "2") { ?>
+          <p class="mb-4">Panic Study has verified your club's information. <b><i>Done ✔</b></i></p><?php } ?>
+
+          <p class="mb-0 font-weight-bold">Requirement 2 <i class="fa fa-bank"> </i></p>
+          <?php if(checkAdminAccount($link, $_SESSION['domain']) == false) { ?>
+          <p class="mb-4">Have your school's administration sign up for an administrator account for your club. More information can be found <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-educator-program'>HERE</a> <b><i>Pending ✘</b></i></p>
+          <?php } else { ?>
+          <p class="mb-4">Your school's administration has signed up for an administrator account. <b><i>Done ✔</b></i></p>
+          <?php } ?>
+          <br>
+          <br>
+          </div>
+          </div>
+      </div>
+      </div>
+  </div>
+  </section>
+<br-->
+
+
+
+
+
+
+
+
+
+
+
+<br>
 <br>
 
 
-<div style='position: relative; top: 250px;'>
+<script>
+
+activated = 0;
+function displayiframe(psp_question_type) {
+
+  if(activated == 0) {
+
+    var x = document.getElementById("iframe");
+
+    if (x.style.display === "none") {
+      x.style.display = "block";
+      activated = 1;
+    } else {
+      //x.style.display = "none";
+    }
+
+    var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/view_psp_questions?type=" + psp_question_type;
+    document.getElementById('frame').src = link;
+
+  } else {
+
+    var x = document.getElementById("iframe");
+
+      x.style.display = "block";
+
+      var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/view_psp_questions?type=" + psp_question_type;
+    document.getElementById('frame').src = link;
+
+  }
+  
+}
+</script>
+
 <?php
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 ?>
@@ -507,4 +658,3 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
       
   });
 </script>
-</div>

@@ -37,6 +37,12 @@ if($agreedSessionTime != "") {
     $step = 1;
 }
 
+$zoom_info = getZoomInfo($link, $sid);
+if($zoom_info != "") {
+    //Agreed time has been set
+    $step = 2;
+}
+
 ?>
 
 <script src="https://kit.fontawesome.com/9b09cc88f7.js" crossorigin="anonymous"></script>
@@ -251,6 +257,7 @@ if($agreedSessionTime != "") {
         </div>
       </div>
     </li>
+
     <li class="timeline-milestone <?php if($step < 1) { ?>is-current<?php } else { ?>is-completed <?php } ?>">
       <div class="timeline-action is-expandable expanded">
         <h2 class="title">Step 2</h2>
@@ -266,26 +273,43 @@ if($agreedSessionTime != "") {
         </div>
       </div>
     </li>
-    
+
+
     <li class="timeline-milestone <?php if($step < 2) { ?>is-current<?php } else { ?>is-completed <?php } ?>">
-      <div class="timeline-action is-expandable">
+      <div class="timeline-action is-expandable expanded">
         <h2 class="title">Step 3</h2>
+        <span class="date">Upload Zoom Meeting Information
+        <hr>
+        <?php if($zoom_info != "") { ?>The Zoom information has been uploaded.</b><?php } else { ?><b style='color: red;'>The Zoom link has not been uploaded yet.</b> <?php } ?>
+        <hr>
+        </span>
+        <div class="content">
+          <ul class="file-list">
+            <li>Either you or your tutor counterpart must create a Zoom meeting and upload the join link.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+    
+    <li class="timeline-milestone <?php if($step < 3) { ?>is-current<?php } else { ?>is-completed <?php } ?>">
+      <div class="timeline-action is-expandable">
+        <h2 class="title">Step 4</h2>
         <span class="date">Tutor the Session</span>
         <div class="content">
             <ul class="file-list">
                 <!--li><a href="example/video" class="video-link">Introduction video</a></li-->
                 <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training.php" target="_blank">Review Training</a></li>
-                <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/script.php" target="_blank">(MUST READ FOR TUTEES) Introductory Tutor Script</a></li>
-                <li><a href="example.pdf">Test Plan, pdf 7,6 MB</a></li>
+                <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/script.php" target="_blank">Introductory Script</a></li>
             </ul>
         </div>
       </div>
     </li>
 
-    <li class="timeline-milestone <?php if($step < 3) { ?>is-current<?php } else { ?>is-completed <?php } ?> timeline-end">
+    <li class="timeline-milestone <?php if($step < 4) { ?>is-current<?php } else { ?>is-completed <?php } ?> timeline-end">
       <div class="timeline-action">
-        <h2 class="title">Test and verify</h2>
-        <span class="date">Second quarter 2014</span>
+        <h2 class="title">Step 5</h2>
+        <span class="date">Post-Session Progress Surveys</span>
         <div class="content">
           
         </div>

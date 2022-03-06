@@ -108,9 +108,17 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
             </td>
           </tr>
 
+
           <tr>
             <td>
-              <button class="buttonlink" onclick="displayiframe('session_time');">Manage Meeting Time</button>
+              <button class="buttonlink" onclick="displayiframe('zoom_info');">Modify Zoom Info</button>
+            </td>
+          </tr>
+
+
+          <tr>
+            <td>
+              <button class="buttonlink" onclick="displayiframe('session_time');">Modify Meeting Time</button>
             </td>
           </tr>
 
