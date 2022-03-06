@@ -20,23 +20,92 @@ $sid = getLastSessionID($link, $uid);
 
 $type = $_GET['type'];
 
-if($type = "all_math") {
+if($type == "all_math") {
     $finalarray = array();
     $type_t = "All Stored Math Questions";
 
     $psp = getPSP($link, $uid);
     $finalarray = array_merge(getPSPQuestionsBySection(3, $psp), getPSPQuestionsBySection(4, $psp));
     
+}
+
+if($type == "archived_math") {
+    $finalarray = array();
+    $type_t = "Archived Math Questions";
+
+    $psp = getPSP($link, $uid);
+    $relayarray = array_merge(getPSPQuestionsBySection(3, $psp), getPSPQuestionsBySection(4, $psp));
+    $finalarray = getPSPQuestionsByColor("P", $relayarray);
+}
+
+if($type == "due_math") {
+    $finalarray = array();
+    $type_t = "Due Math Questions";
+
+    $pspDue = getPSPdueQuestions($link, $uid);
+    $finalarray = array_merge(getPSPQuestionsBySection(3, $pspDue), getPSPQuestionsBySection(4, $pspDue));
+
+}
+
+
+
+
+
+
+if($type == "all_grammar") {
+    $finalarray = array();
+    $type_t = "All Stored Grammar Questions";
+
+    $psp = getPSP($link, $uid);
+    $finalarray = getPSPQuestionsBySection(2, $psp);
     
 }
+
+if($type == "archived_grammar") {
+    $finalarray = array();
+    $type_t = "Archived Grammar Questions";
+
+    $psp = getPSP($link, $uid);
+    $relayarray = getPSPQuestionsBySection(2, $psp);
+    $finalarray = getPSPQuestionsByColor("P", $relayarray);
+}
+
+if($type == "due_grammar") {
+    $finalarray = array();
+    $type_t = "Due Grammar Questions";
+
+    $pspDue = getPSPdueQuestions($link, $uid);
+    $finalarray = getPSPQuestionsBySection(2, $pspDue);
+
+}
+
+
+
+
 
 
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
+if(sizeof($finalarray) == 0) { ?>
 
+<center>
+<h2>
+<br>
+<br>
+<br>
+<br>
+<br>
+<b style='color: darkblue;'>You do not have any <?php echo htmlspecialchars($type_t); ?> questions.</b>
+</h2>
+<center>
+<?php 
+} else {
 
 ?>
+
+
+
 
 
 
@@ -155,11 +224,7 @@ if($array["S"] == "G") {
       <h2><u>Question # <?php echo htmlspecialchars($array['Q']); ?></u></h2>
       <strong style='color: #1e1e63;'>Last Modified <?php echo htmlspecialchars(date('m/d/Y', $array["LT"])); ?></strong><br>
 
-      <span style='color: black;'>Comprehension Status <span style='color: <?php echo htmlspecialchars($color); ?>'>
-      <?php echo htmlspecialchars($status_t); ?></span>
-    </span><br>
-
-      <span style='color: black;'>Due Date <?php 
+      <span style='color: #1e1e63;'>Due Date <?php 
       if($due_date != 0) {
       echo htmlspecialchars(date('m/d/Y', $due_date)); 
       } else {
@@ -178,15 +243,24 @@ if($array["S"] == "G") {
     </div>
 
   </div>
-
 </li>
-
-
 <?php
   }
 ?>
 
+<br>
+  <br>
 
+      <div style='align-text: left; position: relative; left: 60px;'>
+    <b style='color: red'>&#11044;</b> - Review ASAP (Within 2 days of last session)<br> 
+    <b style='color: orange'>&#11044;</b> - Partial Comprehension (Within 4 days of last session)<br><br>
+    <b style='color: green'>&#11044;</b> - Good Comprehension (Within 7 days of last session)<br><br>
+    <b style='color: purple'>&#11044;</b> - Archive Question (Perfect Comprehension)<br><br>
+    <i>Click on the subject to enlist / standby.</i>
+</div>
+    <br>
+
+  <br>
 </ul>
 
 
@@ -226,8 +300,14 @@ if($array["S"] == "G") {
 
 
 
-<div style='display: none; opacity: 0;'>
+
 <?php
+}
+?>
+
+<div style='display: none; opacity: 0;'>
+
+<?php 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 ?>
 </div>

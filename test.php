@@ -19,8 +19,8 @@ $psp = array(
    ),
 
    array(
-      "Q" => "1.2.2",
-      "S" => "R",
+      "Q" => "1.2.7",
+      "S" => "Y",
       "LT" => time()-9999999,
       "SA" => "2",
       "UB" => "2814"
@@ -30,7 +30,7 @@ $psp = array(
 
 array_push($psp, array(
    "Q" => "1.3.2",
-   "S" => "R",
+   "S" => "G",
    "LT" => time()-9999999,
    "SA" => "2",
    "UB" => "2814"
@@ -38,7 +38,7 @@ array_push($psp, array(
 
 array_push($psp, array(
    "Q" => "1.4.2",
-   "S" => "R",
+   "S" => "G",
    "LT" => time()-9999999,
    "SA" => "2",
    "UB" => "2814"
@@ -46,7 +46,7 @@ array_push($psp, array(
 
 array_push($psp, array(
    "Q" => "1.4.2",
-   "S" => "R",
+   "S" => "P",
    "LT" => time()-9999999,
    "SA" => "2",
    "UB" => "2814"

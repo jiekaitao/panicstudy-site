@@ -111,7 +111,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
 
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
-  <script src="https://apis.google.com/js/platform.js" async defer></script>
+  <!--script src="https://apis.google.com/js/platform.js" async defer></script-->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="shortcut icon" href="ftco-32x32.png">
@@ -121,8 +121,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta name="robots" content="index, follow">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="language" content="English">
-    <meta name="author" content="WRPC">
-    <meta name="memes" content="yeet">
 
 
     <?php if(checkLI()) { 
@@ -163,7 +161,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     </script-->
 
 
-        <!-- Notify Unsupported Mobile Device -->
+  <!-- Notify Unsupported Mobile Device -->
 <script language="Javascript">
   window.onload=function(){
     var mobile = (/iphone|ipad|ipod|android|blackberry|mini|windows\sce|palm/i.test(navigator.userAgent.toLowerCase()));
@@ -188,7 +186,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 
     
-    <meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com">
+    <!--meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com"-->
 
     
 
@@ -202,7 +200,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
         <!-- Navbar jQuery Workaround -->
     <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
-    <style>
+<style>
 
  .disabled {
   cursor: not-allowed;
