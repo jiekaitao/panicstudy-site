@@ -1,12 +1,16 @@
 <?php 
     session_start();
-    $req1 = false;
-    $req2 = false;
-    //THE LOWERCASE IS THE INFO-ONLY STUDENT EDUCATOR SYSTEM
+    //THE LOWERCASE IS THE INFO-ONLY PSP
     $_SESSION['page'] = 'personal Study Plan';
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+
+    if(checkLI()) {
+      $cid = getClubID($link, $_SESSION['domain']);
+      $uid = $_SESSION['id'];
+    }
 
 ?>
 
@@ -37,63 +41,38 @@
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
-              <img src="https://jiekaitao.github.io/assets/ps-img/student_educator_program.png" alt="Image" class="img-fluid img-shadow">
+              <img src="https://jiekaitao.github.io/assets/ps-img/psp_example.png" alt="Image" class="img-fluid img-shadow">
             </a>
           </div>
-          <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">What is the student educator program?</h2>
-            <p class="lead">This <b>peer education</b> program makes free one-on-one or group tutoring possible! At the moment, we only support same-school tutoring.</p>
+          <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0" style='text-align: left;'>
+            <h2 class="section-title mb-3">What are Personal Study Plans (PSPs)?</h2>
+            <p class="lead">PSPs are personalized question archives containing questions that you've missed in the past.</p>
             <br>
-            <i>Steps to getting into this program:</i><br>
+            <i>What's so cool about them?</i><br>
+            <br>
+            <br>
+            <h5>PSPs automagically (with help from peer tutors) employ several methods of <b>effective studying</b>.</h5>
+            <br>
+            <h5>The questions stored in PSPs have due dates on them. When they expire, your peer tutors will
+                go over them with you. The due dates <b>increase exponentially</b> to space out the repetition. This helps fight against
+                the Ebbinghaus forgetting curve!
+            </h5>
+            <br>
+            <h5>Questions are flagged by color to remember comprehension. We factor these colors in the due date calculations!
+            </h5>
+            <br>
+            <h5>In <b style='color: blue;'>group tutoring sessions</b>, the questions found in every tutee's PSPs are mashed together to create a 
+                <b style='color: black;'>question pool</b> for tutors to go through and review. Tutors will mark comprehension for each tutee based off their 
+                answer responses.
+            </h5>
+            <br>
             <br>
 
-              <?php if(null !== getClubFoundingDate($link, $_SESSION['domain'])) { ?>
-
-                <b>Step 1:</b> Join your school's study club 
-                <?php if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) { 
-                  $req1 = true;?>
-                  <i class="fas fa-check"></i>
-                  <?php } else { ?>
-                  <i class="fa-solid fa-xmark"></i>
-                <?php } ?>
-                <br><br>
-
-            <?php } else { ?>
-
-              <b>Step 1:</b> Create your school's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-clubs.php">online study club!</a><br><br>
-
+            <?php if(checkEnrollment($link, $uid, $cid)) { ?>
+            <h5>This is the general information page. <b style='color: red;'>You can access your PSP in the portal.</b>
+            </h5>
             <?php } ?>
 
-            <b>Step 2:</b> Get your school's administration in on the scoop! Send them a nice email asking them to register for an administrator account. If you'd like, you can use <b><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/reg_admin"> our article</a></b> containing all the information your school needs to properly implement our programs. 
-            <?php 
-            if($_SESSION['loggedin']) {
-              if(checkAdminAccount($link, $_SESSION['domain'])) {
-                if($req1) {
-                  $req2 = true;
-                } ?>
-              <i class="fas fa-check"></i>
-              <?php } else { ?>
-              <i class="fa-solid fa-xmark"></i>
-            <?php }
-              } else { ?>
-              <i class="fa-solid fa-xmark"></i>
-            <?php } ?>
-
-              <br>
-              <br>
-
-            <span style="opacity: 0.2;"><b>Coming Soon:</b> Form a study pact so your school can exchange tutoring services with other schools, orphanages, or anywhere that needs your skills and abilities. If you save an impoverished family $30 in tutoring fees, you effectively save that family a day’s food budget<b><i>.</b></i></span>
-
-            </p>
-            <br>
-            <?php
-            if($req1 && $req2) { ?>
-              <br>
-              <h4 style='color: darkgreen'>Your club has been level 1 verified, which means it has fulfilled all of the requirements for participating in the student educator program! To get started, <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"> head to the portal</a> and check out the Student Educator Program. (SEP)</h4>
-              <br>
-            <?php } ?>
-            <br>
-            <p>If you need any more clarification or for us to step in and answer inquires for your school, please do not hesitate to <a href='contact'>contact.</a>
             <br>
           </div>
         </div>

@@ -142,7 +142,7 @@ $yearFounded = $date->format('Y');
             <b>Your Club's Information</b>
             <br>
             <p>More customization coming soon.</p>
-            <div class="pane">
+
             <table>
               <tr class="header">
                 <th style="width:40%;">Club Type</th>
@@ -165,7 +165,7 @@ $yearFounded = $date->format('Y');
 
             </table>
 
-          </div>
+
           <br>
           <hr>
           <br>
@@ -175,7 +175,7 @@ $yearFounded = $date->format('Y');
             <p>Who has the most hours in your club?</p>
             <input type="text" style='width: 94.75%;' id="myInput" onkeyup="displayTable()" placeholder="Search for names..">
 
-            <div class="pane">
+
             <table id="myTable">
               <tr class="header">
                 <th style="width:50%;">Name</th>
@@ -203,7 +203,7 @@ $yearFounded = $date->format('Y');
             <?php } ?>
 
             </table>
-            </div>
+
             
 
 

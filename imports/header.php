@@ -129,36 +129,10 @@ function checkMisc() {
 
 
 
-function checkAdminMisc() {
+function checkSEPmisc() { ?>
 
-  /*
-
-  Dynamic Misc hyperlink, if on any of the following pages, this link will become bold
-
-  */
-
-  if (
-    
-  $_SESSION['page']=='Check Hours Admin' || 
-  $_SESSION['page']=='Manage Admins' || 
-  $_SESSION['page']=='Manage Club') { ?>
-  
-  <a href="#" class="active">Admin</a><?php } else { ?>
-  <a href="#">Admin</a><?php } 
-
-  
-  
-}
-
-
-
-function checkSEPmisc() {
-
-  /*
-
-  Dynamic Misc hyperlink, if on any of the following pages, this link will become bold
-
-  */
+  <li class="has-children">   
+  <?php
 
   if (
   
@@ -166,34 +140,81 @@ function checkSEPmisc() {
   $_SESSION['page']=='SEP - Getting Started as a Tutor') { ?>
   
   <a href="#" class="active">SEP</a><?php } else { ?>
-  <a href="#">SEP</a><?php } 
+  <a href="#">SEP</a><?php } ?>
+
+
+  <ul class="dropdown">
+      <li><hr></li>
+        <li><b><i style='margin-left: 5px;'>The SEP is live!</i></b></li>
+        <li><hr></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">About the SEP</a></li>
+        <li><hr></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/start">Get Free Tutoring</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start">Become a Tutor</a></li>
+        <li><br></li>
+      </ul>
+  </li>
+
+
 
   
   
-}
+<?php } 
 
 
+function checkClubMisc() { ?>
 
 
-function checkAdmin() {
-
-  /*
-
-  Dynamic Misc hyperlink, if on any of the following pages, this link will become bold
-
-  */
-
+  <li class="has-children">   
+  <?php
   if (
-    
+  
+  $_SESSION['page']=='Introspect' || 
+  $_SESSION['page']=='clubspace') { ?>
+  
+  <a href="#" class="active">Club</a><?php } else { ?>
+  <a href="#">Club</a><?php } ?>
+
+
+  <ul class="dropdown">
+      <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/inspect">Inspect My Club</a></li>
+      <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/clubspace">Visit My Club Space</a></li>
+    </ul>
+</li>
+
+
+
+<?php }
+
+
+
+
+function checkAdminMisc() { ?>
+
+
+  <li class="has-children">   
+  <?php
+  if (
+
   $_SESSION['page']=='login' || 
   $_SESSION['page']=='captcha' || 
   $_SESSION['page']=='terms') { ?>
   
-  <a href="#" class="active">Misc.</a><?php } else { ?>
-  <a href="#">Misc.</a><?php } 
+  <a href="#" class="active">Admin</a><?php } else { ?>
+  <a href="#">Admin</a><?php } ?>
 
-  
-  
+  <ul class="dropdown">
+    <li><hr></li>
+      <li><b><i style='margin-left: 5px;'>Only admins can see this.</i></b></li>
+      <li><hr></li>
+      <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/check_hours.php">Check Hours</a></li>
+      <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_admins.php">Manage Admins</a></li>
+      <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings.php">Manage Club</a></li>
+      <li><br></li>
+    </ul>
+</li>
+
+<?php
 }
 
 
@@ -401,51 +422,28 @@ if($headerMode == 2) {
             if($_SESSION['loggedin']==true) {
               if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $domain))) {
 
-              checkSetActive("c/chatroom", "Club Space", "Club Space");
+
               checkSetActive("c/psp", "Personal Study Plan", "PSP"); 
 
               } else {
-                checkSetActive("c/chatroom", "Club Space", "Club Space", false);
+
                 checkSetActive("c/psp", "Personal Study Plan", "PSP"); 
               }
             } else {
-              checkSetActive("c/chatroom", "Club Space", "Club Space", false);
               checkSetActive("c/psp", "Personal Study Plan", "PSP"); 
             }
+            
+   
+            checkSEPmisc();
+
+            checkClubmisc(); 
+
+
+            if($_SESSION['status']=="admin") {
+              checkAdminMisc(); 
+            } 
+
             ?>
-            <li class="has-children">     
-            <?php checkSEPmisc(); ?>
-         
-                <ul class="dropdown">
-                  <li><hr></li>
-                    <li><b><i style='margin-left: 5px;'>The SEP is live!</i></b></li>
-                    <li><hr></li>
-                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">About the SEP</a></li>
-                    <li><hr></li>
-                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/start">Get Free Tutoring</a></li>
-                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start">Become a Tutor</a></li>
-                    <li><br></li>
-                  </ul>
-              </li>
-              
-
-              <li class="has-children">
-              <?php
-              if($_SESSION['status']=="admin") {
-                checkAdminMisc(); 
-                ?>
-                <ul class="dropdown">
-                  <li><hr></li>
-                    <li><b><i style='margin-left: 5px;'>Only admins can see this.</i></b></li>
-                    <li><hr></li>
-                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/check_hours.php">Check Hours</a></li>
-                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_admins.php">Manage Admins</a></li>
-                    <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings.php">Manage Club</a></li>
-                    <li><br></li>
-                  </ul>
-              </li>
-
-              <?php } ?>
               
               <?php if($_SESSION['loggedin']==true) { ?>
               <div style='position: relative; right: 20px;'>

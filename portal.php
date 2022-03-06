@@ -385,14 +385,14 @@ if ((getTuteeStatus($link, $uid) == "SAT.active") || (getTutorStatus($link, $uid
 
 
 
-<a class="cardf" href="#" style='opacity: 0.2;'>
+<a class="cardf" href="#" style='opacity: 0.1;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.95;"></div>
   <div class="cardf__content">
     <p class="cardf__category">General Academics</p>
     <h3 class="cardf__heading">Forums</h3>
   </div>
 </a>
-<a class="cardf" href="#" style='opacity: 0.2;'>
+<a class="cardf" href="#" style='opacity: 0.1;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557187666-4fd70cf76254?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
   <div class="cardf__content">
     <p class="cardf__category">General Academics</p>

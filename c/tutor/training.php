@@ -1072,6 +1072,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
 
             <ul>
             <li>If a tutee got the question right <u>and</u> you picked on them to explain their answer <u>and</u> that tutee explained it <u>perfectly</u> using the Feynman Technique, mark it <b style='color: purple;'>purple</b>. (Archive question)</li>
+            <li>If a tutee got the question right on their first try and they have never seen the question before, mark it <b style='color: purple;'>purple</b>.</li>
               <li>If they got the question perfectly right, mark it as a <b style='color: green;'>green</b>. (Review in three sessions.)
                 <ul>
                   <li>

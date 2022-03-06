@@ -78,7 +78,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
     <div id="iframe" style='display: none; position: relative; top: 100px;'>
     <h2>Session Editor</h2>
       <hr>
-        <iframe id="frame" width="90%" height="66%" frameBorder="0" src="" scrolling="no"></iframe>
+        <iframe id="frame" width="90%" height="78%" frameBorder="0" src="" scrolling="no" style="-moz-transform-scale:(1.2);"></iframe>
       <hr>
     </div>
     </center>
@@ -128,11 +128,34 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 
         <br>
         <hr>
+
+        <?php 
+        
+        if((getAgreedTime($link, $sid) - time()) >= 43200) {
+          $early = true;
+
+        } else {
+          $early = false;
+        }
+        
+        if($early) { 
+          
+          ?>
         <br>
+        <b style='color: black;'><span style='color: red;'>It's a bit early to modify your tutees' PSPs.</span>
+        <br>
+        <br>
+        This setting will be open to you 12 hours before the session's meeting time.
+
+        </b>
+        <?php } ?>
+        <br>
+        <br>
+
+        <div style="<?php if(!$early) { ?>opacity: 1<?php } else { ?>opacity: 0.38; pointer-events: none;"<?php } ?>>
 
         <b>Manage Sesssion</b>
         <br>
-
 
         <table id="myTable">
           <tr class="header">
@@ -142,20 +165,14 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 
           <tr>
             <td>
-              <button class="buttonlink" onclick="displayiframe('checklist');">See Checklist</button>
-            </td>
-          </tr>
-
-          <tr>
-            <td>
-              <button class="buttonlink" onclick="displayiframe('session_time');">Manage Meeting Time</button>
+              <button class="buttonlink" onclick="displayiframe('checklist');">Open PSP Manager / Question Pool</button>
             </td>
           </tr>
 
 
         </table>
 
-
+        </div>
         <br>
         <hr>
         <br>
