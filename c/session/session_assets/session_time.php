@@ -26,8 +26,12 @@ if(getTutorStatus($link, $uid) != "tutoring") {
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){ 
     $str = $_POST['time_str'];
+    
+    $date = new DateTime($str, new DateTimeZone($timezone));
+    $timestamp = $date->format('U');
 
-    if ((($timestamp = strtotime($str)) === false) || ($timestamp <= (time()-86400) || (($timestamp - time()) >= 604800))) {
+    //if ((($timestamp = strtotime($str)) === false) || ($timestamp <= (time()-86400) || (($timestamp - time()) >= 604800))) {
+    if (($timestamp <= (time()-86400) || (($timestamp - time()) >= 604800))) {
         //Bad string, time in the past, or time greater than 7 days
         $displayBadMessage = true;
     } else {
@@ -138,7 +142,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                     <div class='col-md-6'>
                     <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="post" autocomplete="off">
                     <div class="form-group">
-                        <label class="control-label">Agreed Session Time</label>
+                        <label class="control-label">Agreed Session Time (New York Time Zone)</label>
                         <div class='input-group date' id='datetimepicker1'>
                             <input type='text' name='time_str' class="form-control" />
                             <span class="input-group-addon">

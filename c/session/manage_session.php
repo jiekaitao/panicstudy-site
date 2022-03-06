@@ -30,7 +30,13 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 
 
+<script>
 
+function resizeIframe(obj) {
+    obj.style.height = obj.contentWindow.document.documentElement.scrollHeight + 'px';
+  }
+
+</script>
 <!-- HOME -->
 <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://images.unsplash.com/photo-1567360425618-1594206637d2?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1136&q=80');" id="home-section">
   <div class="container">
@@ -78,7 +84,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
     <div id="iframe" style='display: none; position: relative; top: 100px;'>
     <h2>Session Editor</h2>
       <hr>
-        <iframe id="frame" width="90%" height="78%" frameBorder="0" src="" scrolling="no" style="-moz-transform-scale:(1.2);"></iframe>
+        <iframe id="frame" width="90%" height="78%" frameBorder="0" src="" scrolling="no" onload="resizeIframe(this)"></iframe>
       <hr>
     </div>
     </center>
@@ -130,12 +136,15 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
         <hr>
 
         <?php 
-        
         if((getAgreedTime($link, $sid) - time()) >= 43200) {
           $early = true;
 
         } else {
           $early = false;
+        }
+
+        if(getAgreedTime($link, $sid) == "") {
+          $early = true;
         }
         
         if($early) { 
@@ -152,20 +161,19 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
         <br>
         <br>
 
-        <div style="<?php if(!$early) { ?>opacity: 1<?php } else { ?>opacity: 0.38; pointer-events: none;"<?php } ?>>
+        <div style="<?php if(!$early) { ?>opacity: 1;<?php } else { ?>opacity: 0.38; pointer-events: none;<?php } ?>">
 
-        <b>Manage Sesssion</b>
         <br>
 
         <table id="myTable">
           <tr class="header">
-            <th style="width: 100%;">Session Setting</th>
+            <th style="width: 100%;">Meeting's Question Pool</th>
           </tr>
 
 
           <tr>
             <td>
-              <button class="buttonlink" onclick="displayiframe('checklist');">Open PSP Manager / Question Pool</button>
+              <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/session_assets/psp_manager" target="_blank" style='color: darkblue;'>Open PSP Manager / Question Pool<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i>
             </td>
           </tr>
 

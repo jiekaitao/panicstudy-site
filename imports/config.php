@@ -1,5 +1,9 @@
 <?php
 
+date_default_timezone_set('America/New_York');
+$timezone = 'America/New_York';
+
+
 /* Database credentials. Assuming you are running MySQL
 server with default setting (user 'root' with no password) */
 

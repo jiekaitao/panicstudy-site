@@ -1,4 +1,5 @@
 <?php
+
 //HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
 // Include config file for refreshdata (inherited from imports/login.php)
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -24,6 +25,7 @@ if(isset($_SESSION['loggedin']) == false) {
 setNullBool('failResponse');
 setNullBool('avgTimeFail');
 setNullBool('passResponse');
+setNullBool('matchmake');
 
 
 setNull('directFullerViewForOwnClub');
