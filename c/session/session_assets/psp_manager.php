@@ -33,13 +33,20 @@ $id_tutee_array = getTuteeIDarray($link, $sid);
 if(($question_pool = getQuestionPool($link, $sid)) == "") {
 
   $question_pool = formQuestionPool($link, $id_tutee_array);
-  //updateQuestionPool($link, $question_pool, $sid);
+  updateQuestionPool($link, json_encode($question_pool), $sid);
 
 }
 
-die(print_r($question_pool));
 
-
+/*
+print_r($question_pool);
+print("<br>");
+print("<br>");
+print_r(getMathQuestionsFromPool($question_pool));
+print("<br>");
+print("<br>");
+print_r(getGrammarQuestionsFromPool($question_pool));
+*/
 
 ?>
 
@@ -52,13 +59,13 @@ function resizeIframe(obj) {
 
 </script>
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://images.unsplash.com/photo-1567360425618-1594206637d2?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1136&q=80');" id="home-section">
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2048&q=80');" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">SEP Manage Session</h1>
+        <h1 class="text-white font-weight-bold">PSP Manager / Question Pool</h1>
         <div class="custom-breadcrumbs">
-        <span class="mx-2 slash">To return to the portal,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
+        <span class="mx-2 slash">To return to the session manager,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
         </div>
       </div>
     </div>
@@ -68,31 +75,32 @@ function resizeIframe(obj) {
 
 
 <style>
-        table {
-          font-family: arial, sans-serif;
-          border-collapse: collapse;
-          width: 100%;
-        }
+    table {
+      font-family: arial, sans-serif;
+      border-collapse: collapse;
+      width: 100%;
+    }
 
-        td, th {
-          border: 1px solid #dddddd;
-          text-align: left;
-          padding: 8px;
-        }
+    td, th {
+      border: 1px solid #dddddd;
+      text-align: left;
+      padding: 8px;
+    }
 
-        tr:nth-child(even) {
-          background-color: #dddddd;
-        }
+    tr:nth-child(even) {
+      background-color: #dddddd;
+    }
 
-        .pane {
-          display: inline-block;
-          overflow-y: scroll;
-          max-height: 600px;
-          width: 1170px;
-        }
-        
-      </style>
-    </section>
+    .row {
+      display: flex;
+    }
+
+    .column {
+      flex: 50%;
+    }
+    
+  </style>
+</section>
 
     <center>
     <div id="iframe" style='display: none; position: relative; top: 100px;'>
@@ -102,115 +110,62 @@ function resizeIframe(obj) {
       <hr>
     </div>
     </center>
+
+    <br>
+    <br>
+    <br>
+
+
     
-
-<section class="site-section" id="accordion">
-  <div class="container">
-    
-    <div class="row accordion justify-content-center block__76208">
-      <div class="col-lg-12 ml-auto">
-        <br>
-        <br>
-        <b>Session Settings</b>
-        <br>
-        <p>Listed below are the available settings for your session. Click on the hyperlinks to expand them in the session editor.</p>
+    <div class="row">
 
 
-        <table id="myTable">
-          <tr class="header">
-            <th style="width: 100%;">Session Setting</th>
-          </tr>
-
-
-          <tr>
-            <td>
-              <button class="buttonlink" onclick="displayiframe('checklist');">See Checklist</button>
-            </td>
-          </tr>
-
-
-          <tr>
-            <td>
-              <button class="buttonlink" onclick="displayiframe('zoom_info');">Modify Zoom Info</button>
-            </td>
-          </tr>
-
-
-          <tr>
-            <td>
-              <button class="buttonlink" onclick="displayiframe('session_time');">Modify Meeting Time</button>
-            </td>
-          </tr>
-
-
-        </table>
-
-
-        <br>
-        <hr>
-
-        <?php 
-        if((getAgreedTime($link, $sid) - time()) >= 43200) {
-          $early = true;
-
-        } else {
-          $early = false;
-        }
-
-        if(getAgreedTime($link, $sid) == "") {
-          $early = true;
-        }
+      <div class="column">
+        <div style='margin-left: 50px;'>
         
-        if($early) { 
-          
-          ?>
-        <br>
-        <b style='color: black;'><span style='color: red;'>It's a bit early to modify your tutees' PSPs.</span>
-        <br>
-        <br>
-        This setting will be open to you 12 hours before the session's meeting time.
-
-        </b>
-        <?php } ?>
-        <br>
-        <br>
-
-        <div style="<?php if(!$early) { ?>opacity: 1;<?php } else { ?>opacity: 0.38; pointer-events: none;<?php } ?>">
-
-        <br>
-
-        <table id="myTable">
-          <tr class="header">
-            <th style="width: 100%;">Meeting's Question Pool</th>
-          </tr>
-
-
-          <tr>
-            <td>
-              <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/session_assets/psp_manager" target="_blank" style='color: darkblue;'>Open PSP Manager / Question Pool<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i>
-            </td>
-          </tr>
-
-
-        </table>
-
-        </div>
-        <br>
-        <hr>
-        <br>
-
-
-
-
-
-
-
-      </div>
-
+        
+        <?php echo htmlspecialchars(print_r($question_pool)); ?>
       
+        
+        </div>
+        </div>
+
+
+
+
+
+
+        <div class="column">
+
+          <h3>Showing upcoming 
+            <select name="cars" id="cars">
+              <option value="all">All</option>
+              <option value="volvo">Math</option>
+              <option value="saab">Grammar</option>
+            </select>Questions</h3>
+
+
+            <div id="question_pool_box" style='text-align: right; margin-right: 400px;'></div>
+
+
     </div>
-  </div>
-</section>
+
+
+
+
+
+
+    </div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
 
 
 
@@ -246,6 +201,15 @@ function displayiframe(setting_page) {
   }
   
 }
+
+
+$("document").ready(function(){
+  refresh_box();
+  function refresh_box() {
+    $("#question_pool_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box");
+  }
+  setInterval(refresh_box, 6000);
+});
 </script>
 </footer>
 

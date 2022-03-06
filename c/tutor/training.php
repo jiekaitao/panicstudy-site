@@ -1085,7 +1085,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
 
             </li>
             <li>
-            There will always be <b>30 math questions and 30 grammar questions</b> in the pool.
+            There will always be <b>~25 math questions and ~25 grammar questions</b> in the pool.
             We will throw in filler questions that vary in difficulty.
             Some questions we throw in are notoriously difficult for Panic Study users
             but provide the most insight. <u>We will star these questions</u> so that you can review them before the meeting

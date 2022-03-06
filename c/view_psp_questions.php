@@ -179,22 +179,22 @@ if(sizeof($finalarray) == 0) { ?>
 
 <section class="site-section pt-0">
 <br>
-  <div class="container">
-    <div class="row align-items-center">
-          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <!--h2 class="section-title mb-3">Viewing <?php echo htmlspecialchars($type_t); ?></h2>
+<div class="container">
+<div class="row align-items-center">
+<div class="mr-auto order-md-1  mb-5 mb-lg-0">
+<!--h2 class="section-title mb-3">Viewing <?php echo htmlspecialchars($type_t); ?></h2>
 
-        <hr-->
+<hr-->
 
-        <div class="container">
-        <div class="panel panel-primary">
-            <div class="panel-heading"><?php echo htmlspecialchars($type_t); ?></div>
-            <div class="panel-body">
-                <div class="row">
-                    <div class='col-md-6'>
+<div class="container">
+<div class="panel panel-primary">
+<div class="panel-heading"><?php echo htmlspecialchars($type_t); ?></div>
+<div class="panel-body">
+<div class="row">
+<div class='col-md-6'>
 
-                    <div class="form-group">
-                    <ul class="job-listings mb-5" style='width: 207%;'>
+<div class="form-group">
+<ul class="job-listings mb-5" style='width: 207%;'>
 
 
 

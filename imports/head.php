@@ -412,6 +412,9 @@ strong{font-weight:bold;}
 ::placeholder{color:#6a737d;}
 .bg-purple{background-color:#6f42c1!important;}
 .bg-lightgreen{background-color:#2cbe4e!important;}
+.bg-mathcolor{background-color:#1e1e63!important;}
+.bg-grammarcolor{background-color:#3a3a94!important;}
+
 .bg-gray{background-color:#6a737d!important;}
 .bg-green{background-color:#2cbe4e!important;}
 .bg-orange{background-color:#f05e23!important;}

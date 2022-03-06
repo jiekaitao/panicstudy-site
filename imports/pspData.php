@@ -30,8 +30,8 @@ function formQuestionPool($link, $id_tutee_array) {
 
             foreach($due_questionsv as $array) {
 
-                    //This is a duplicate (suppress warnings of not dupplicate)
-                    @$duplicateQuestions[$array["Q"]]++;
+                    //Add one instance of this thingy (suppress warnings of not dupplicate)
+                    @array_push($duplicateQuestions, $array["Q"]);
 
             }
 
@@ -50,14 +50,16 @@ function formQuestionPool($link, $id_tutee_array) {
     //Add saqs to beginning of list
     foreach($id_tutee_array as $id_tutee => $score) {
         $saqv = getPSPsaqs($link, $id_tutee);
-        foreach($saqv as $saq) {
+        if($saqv != "") {
+            foreach($saqv as $saq) {
             array_unshift($question_pool, $saq);
+        }
         }
     }
 
-    //Add 15 random math questions and 15 random grammar questions
+    //Add 30 random math questions and 30 random grammar questions
     
-    for($p = 0; $p < 16; $p++) {
+    for($p = 0; $p < 31; $p++) {
         $m_test = rand(1,10);
         $m_section = rand(3,4);
 
@@ -81,34 +83,91 @@ function formQuestionPool($link, $id_tutee_array) {
 
 
 
-    //Remove all questions after 30 index
+    //Remove all questions after 50 index
     $arr_len = sizeof($question_pool);
-    if($arr_len > 30) {
-        for($k = 31; $k < $arr_len; $k++) {
+    if($arr_len > 50) {
+        for($k = 51; $k < $arr_len; $k++) {
             unset($question_pool[$k]);
         }
     }
 
-    return $question_pool;
+
+
+
+    //Find (BAD) duplicate questions, REMOVE THEM. WE DON'T WANT THESE DUPLICATED QUESTIONS
+
+    //THIS ONLY UNIQUES KEYS
+    //array_unique($question_pool);
+
+    //BE SURE TO USE ARRAY VALUES CONSTANTLY, IT RE-INDEXES ARRAYS
+    $final_question_pool = array_values(array_map("unserialize", array_unique(array_map("serialize", $question_pool))));
+    return $final_question_pool;
 
 
 
 }
 
+function getMathQuestionsFromPool($question_pool) {
 
+    $return_array = array();
+    foreach($question_pool as $question) {
+        $text = explode(".", $question);
+
+        if(($text[1] == "3") || ($text[1] == "4")) {
+            array_push($return_array, $question);
+        }
+    }
+    return $return_array;
+}
+
+
+function getSectionFromQuestion($question) {
+
+    $text = explode(".", $question);
+
+    return $text[1];
+}
+
+function getGrammarQuestionsFromPool($question_pool) {
+
+    $return_array = array();
+    foreach($question_pool as $question) {
+        $text = explode(".", $question);
+        if($text[1] == "2") {
+            array_push($return_array, $question);
+        }
+    }
+    return $return_array;
+}
 
 function updateQuestionPool($link, $new_question_pool, $session_id) {
-    $sql = "UPDATE question_pools SET question_pool = ? WHERE session_id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "si", $param_pool, $param_sid);
-    $param_pool = $new_question_pool;
-    $param_sid = $session_id;
-    if(mysqli_stmt_execute($stmt)){
-        //return true;
+
+    if(getQuestionPool($link, $session_id) == "") {
+        //no question pool, so add instead of update
+        $sql = "INSERT INTO question_pools (session_id, question_pool) VALUES (?, ?)";
+        $stmt = mysqli_prepare($link, $sql);
+        mysqli_stmt_bind_param($stmt, "is", $param_session_id, $param_question_pool);
+        $param_session_id = $session_id;
+        $param_question_pool = $new_question_pool;
+        if(mysqli_stmt_execute($stmt)){
+            return true;
+        } else {
+            return false;
+        }
+        mysqli_stmt_close($stmt);
     } else {
-        //return false;
+        $sql = "UPDATE question_pools SET question_pool = ? WHERE session_id = ?";
+        $stmt = mysqli_prepare($link, $sql);
+        mysqli_stmt_bind_param($stmt, "si", $param_pool, $param_sid);
+        $param_pool = $new_question_pool;
+        $param_sid = $session_id;
+        if(mysqli_stmt_execute($stmt)){
+            return true;
+        } else {
+            return false;
+        }
+        mysqli_stmt_close($stmt);
     }
-    mysqli_stmt_close($stmt);
 }
 
 
@@ -330,37 +389,39 @@ function getPSPdueQuestions($link, $uid) {
         $psp = json_decode($result, true);
         $return_array = array();
 
-        foreach($psp as $array) {
-            $lastTime = $array['LT'];
-            $color = $array['S'];
+        if($psp != "") {
+            foreach($psp as $array) {
+                $lastTime = $array['LT'];
+                $color = $array['S'];
 
-            if($color == "P") {
-                //Archived question
-                //Do not append to return array
-            }
-
-
-            if($color == "R") {
-                //Red Question. Review if has been 48 hours
-                //Append the question and its associated info
-                if((time() - $lastTime) >= 172800) {
-                    array_push($return_array, $array);
+                if($color == "P") {
+                    //Archived question
+                    //Do not append to return array
                 }
-            }
 
-            if($color == "Y") {
-                //Yellow Question. Review if has been 96 hours (4 days)
-                //Append the question and its associated info
-                if((time() - $lastTime) >= 345600) {
-                    array_push($return_array, $array);
+
+                if($color == "R") {
+                    //Red Question. Review if has been 48 hours
+                    //Append the question and its associated info
+                    if((time() - $lastTime) >= 172800) {
+                        array_push($return_array, $array);
+                    }
                 }
-            }
 
-            if($color == "G") {
-                //Green Question. Review if has been 168 hours (7 days)
-                //Append the question and its associated info
-                if((time() - $lastTime) >= 604800) {
-                    array_push($return_array, $array);
+                if($color == "Y") {
+                    //Yellow Question. Review if has been 96 hours (4 days)
+                    //Append the question and its associated info
+                    if((time() - $lastTime) >= 345600) {
+                        array_push($return_array, $array);
+                    }
+                }
+
+                if($color == "G") {
+                    //Green Question. Review if has been 168 hours (7 days)
+                    //Append the question and its associated info
+                    if((time() - $lastTime) >= 604800) {
+                        array_push($return_array, $array);
+                    }
                 }
             }
         }
