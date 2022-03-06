@@ -30,8 +30,12 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 $id_tutee_array = getTuteeIDarray($link, $sid);
 
+if(($question_pool = getQuestionPool($link, $sid)) == "") {
 
-$question_pool = formQuestionPool($link, $id_tutee_array);
+  $question_pool = formQuestionPool($link, $id_tutee_array);
+  //updateQuestionPool($link, $question_pool, $sid);
+
+}
 
 die(print_r($question_pool));
 

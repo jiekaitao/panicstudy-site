@@ -20,6 +20,14 @@ $sid = getLastSessionID($link, $uid);
 
 $type = $_GET['type'];
 
+if($type == "saqs") {
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/view_saqs');
+}
+
+if($type == "edit_saqs") {
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/edit_saqs');
+}
+
 if($type == "all_math") {
     $finalarray = array();
     $type_t = "All Stored Math Questions";

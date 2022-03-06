@@ -33,6 +33,10 @@
   $psp_total_grammar_questions = getPSPQuestionsBySection(2, $psp_all_questions);
   $psp_due_grammar_questions = getPSPQuestionsBySection(2, $psp_due_questions);
 
+  if(($saq = getPSPsaqs($link, $uid) ) == null) {
+    $saq = array();
+  }
+
   $_SESSION['page'] = "Personal Study Plan";
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 ?>
@@ -346,9 +350,9 @@
       <li id="dash-item--2" class="dash-item dash-item--published">
           <div class="dash-item__header">
               <h3 class="dash-item__title"><a href="#">SAT Math (Calculator + No Calculator)</a></h3>
-              <ul id="dash-item__nav--2" class="dash-item__nav">
+              <!--ul id="dash-item__nav--2" class="dash-item__nav">
                   <li class="dash-item__nav__item"><a href="#">Results</a></li><li class="dash-item__nav__item"><a href="#">Settings</a></li><li class="dash-item__nav__item"><a href="#">Embed</a></li><li class="dash-item__nav__item dash-item__nav__item--delete"><a href="#">Delete</a></li>
-              </ul>
+              </ul-->
           </div>
           <div class="dash-item__content">
               
@@ -379,15 +383,15 @@
           </div>
       </li>
 
-            <br>
-            <br>
+      <br>
+      <br>
 
       <li id="dash-item--2" class="dash-item dash-item--published">
           <div class="dash-item__header">
               <h3 class="dash-item__title"><a href="#">SAT Grammar</a></h3>
-              <ul id="dash-item__nav--2" class="dash-item__nav">
+              <!--ul id="dash-item__nav--2" class="dash-item__nav">
                   <li class="dash-item__nav__item"><a href="#">Results</a></li><li class="dash-item__nav__item"><a href="#">Settings</a></li><li class="dash-item__nav__item"><a href="#">Embed</a></li><li class="dash-item__nav__item dash-item__nav__item--delete"><a href="#">Delete</a></li>
-              </ul>
+              </ul-->
           </div>
           <div class="dash-item__content">
               
@@ -423,33 +427,33 @@
       <br>
       <br>
 
-      <!--li id="dash-item--2" class="dash-item dash-item--published">
+      <li id="dash-item--2" class="dash-item dash-item--published">
           <div class="dash-item__header">
-              <h3 class="dash-item__title"><a href="#">SAT Reading</a></h3>
-              <ul id="dash-item__nav--2" class="dash-item__nav">
-                  <li class="dash-item__nav__item"><a href="#">Results</a></li><li class="dash-item__nav__item"><a href="#">Settings</a></li><li class="dash-item__nav__item"><a href="#">Embed</a></li><li class="dash-item__nav__item dash-item__nav__item--delete"><a href="#">Delete</a></li>
-              </ul>
+              <h3 class="dash-item__title"><a href="#">Pending Specifically Asked Questions (SAQs)</a></h3>
+              <hr>
+              <span style='color: darkblue;'>You can add up to five SAQs. 
+              These questions are prioritized sessions and your tutors will 
+              start off tutoring session by going over them with you.<br>
+            
+              After you work through them, they get moved into the categories at the top.</span>
+              <br>
+              <br>
           </div>
           <div class="dash-item__content">
               
-              <ul class="quiz-results">
+            <ul class="quiz-results">
                   <li class="quiz-results__item quiz-results__item--views">
-                      <span class="quiz-results__number quiz-results__number--views">938</span>
-                      <div class="quiz-results__label">Views</div>
+                      <span class="quiz-results__number quiz-results__number--views"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('saqs');"><span id="saq-num"></span> / 5</button></span>
+                      <div class="quiz-results__label">Questions Added</div>
                   </li>
                   <li class="quiz-results__item quiz-results__item--finishes">
-                      <span class="quiz-results__number quiz-results__number--finishes">856</span>
-                      <div class="quiz-results__label">Finishes</div>
-                  </li>
-                  <li class="quiz-results__item quiz-results__item--average-score">
-                      <span class="quiz-results__number quiz-results__number--average-score">90</span>
-                      <div class="quiz-results__label">Average</div>
+                      <span class="quiz-results__number quiz-results__number--finishes"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('edit_saqs');"><b>Modify Questions</b></button></span>
                   </li>
               </ul>
               
               
           </div>
-      </li-->
+      </li>
               </center>
 
       
@@ -565,6 +569,16 @@
 
 
 <script>
+
+
+
+
+$("document").ready(function(){
+  function refresh_box() {
+    $("#saq-num").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-saq-number");
+  }
+  setInterval(refresh_box, 3000);
+})
 
 activated = 0;
 function displayiframe(psp_question_type) {

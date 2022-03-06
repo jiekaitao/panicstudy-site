@@ -298,7 +298,6 @@ $.toast({
   <?php } ?>
 
 
-
 <?php if($_SESSION['passResponse']) { 
 unset($_SESSION['passResponse']);
 ?>

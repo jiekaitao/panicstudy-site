@@ -21,9 +21,6 @@ function getQuestionPool($link, $sid) {
 
 function formQuestionPool($link, $id_tutee_array) {
 
-
-
-
     //Find duplicate questions, prioritize them.
     $duplicateQuestions = array();
 
@@ -47,9 +44,52 @@ function formQuestionPool($link, $id_tutee_array) {
     if (($key = array_search(1, $duplicateQuestions)) !== false) {
         unset($duplicateQuestions[$key]);
     }
-    
 
-    return $duplicateQuestions;
+    $question_pool = $duplicateQuestions;
+
+    //Add saqs to beginning of list
+    foreach($id_tutee_array as $id_tutee => $score) {
+        $saqv = getPSPsaqs($link, $id_tutee);
+        foreach($saqv as $saq) {
+            array_unshift($question_pool, $saq);
+        }
+    }
+
+    //Add 15 random math questions and 15 random grammar questions
+    
+    for($p = 0; $p < 16; $p++) {
+        $m_test = rand(1,10);
+        $m_section = rand(3,4);
+
+        if($m_section == 3) {
+            $m_question = rand(1,20);
+        } elseif($m_section == 4) {
+            $m_question = rand(1,38);
+        }
+
+        $question_str_m = $m_test . "." . $m_section . "." . $m_question;
+        array_push($question_pool, $question_str_m);
+
+
+        $g_test = rand(1,10);
+        $g_question = rand(1,44);
+
+        $question_str_g = $g_test . ".2." . $g_question;
+        array_push($question_pool, $question_str_g);
+    }
+
+
+
+
+    //Remove all questions after 30 index
+    $arr_len = sizeof($question_pool);
+    if($arr_len > 30) {
+        for($k = 31; $k < $arr_len; $k++) {
+            unset($question_pool[$k]);
+        }
+    }
+
+    return $question_pool;
 
 
 
@@ -98,9 +138,9 @@ function updatePSP($link, $psp_json, $uid) {
     $param_psp = $psp_json;
     $param_user_id = $uid;
     if(mysqli_stmt_execute($stmt)){
-        //return true;
+        return true;
     } else {
-        //return false;
+        return false;
     }
     mysqli_stmt_close($stmt);
 }
@@ -109,6 +149,37 @@ function updatePSP($link, $psp_json, $uid) {
 
 
 
+
+function getPSPsaqs($link, $uid) {
+    $sql = "SELECT psp_saq FROM tutees WHERE user_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $uid;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){
+        $array_data = json_decode($result, true);
+            
+        return $array_data;
+    
+    }
+}
+
+function updatePSPsaqs($link, $new_saqs_json, $uid) {
+    $sql = "UPDATE tutees SET psp_saq = ? WHERE user_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "si", $param_saqs, $param_user_id);
+    $param_saqs = $new_saqs_json;
+    $param_user_id = $uid;
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
 
 
 
