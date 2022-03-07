@@ -134,7 +134,7 @@ function resizeIframe(obj) {
 
 
 
-      <div class="column" style='position: relative; right: 450px;'>
+      <div class="column" style='position: relative; right: 250px;'>
         <div style='margin-left: 50px;'>
         
         <h3>PSP Editor</h3>
@@ -155,9 +155,9 @@ function resizeIframe(obj) {
 
 
 
-        <div class="column" style='position: relative; left: 350px;'>
+        <div class="column" style='position: relative; left: 250px;'>
 
-          <h3>Showing all upcoming questions</h3>
+          <h3>Upcoming Questions</h3>
           <hr>
             <br>
             <br>
@@ -228,17 +228,18 @@ $("document").ready(function(){
   function refresh_box() {
     $("#question_pool_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box");
   }
-  setInterval(refresh_box, 6000);
+  setInterval(refresh_box, 15000);
 });
 
 
 $("document").ready(function(){
   refresh_box_2();
-  function refresh_box_2() {
-    $("#modify_tutee_psp_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/modify-tutee-psp");
-  }
-  setInterval(refresh_box_2, 6000);
 });
+
+function refresh_box_2() {
+    $("#modify_tutee_psp_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/modify-tutee-psp");
+}
+
 </script>
 </footer>
 

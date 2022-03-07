@@ -1088,8 +1088,8 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             There will always be <b>~25 math questions and ~25 grammar questions</b> in the pool.
             We will throw in filler questions that vary in difficulty.
             Some questions we throw in are notoriously difficult for Panic Study users
-            but provide the most insight. <u>We will star these questions</u> so that you can review them before the meeting
-            and be able to explain them. (There is usually about 3 of these in the question pool)
+            but provide the most insight. As you may know, the SAT math section goes from easy to medium to hard questions.
+            We suggest that you <u>take a look at the math questions with high numbers</u> so you can explain them effectively. 
             Every tutee can ask to review up to five math/grammar questions. These will be automatically added to the question pool and prioritized for you.
 
             If you don't get through all of them,

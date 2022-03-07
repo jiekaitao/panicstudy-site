@@ -39,7 +39,7 @@ $question_pool_ordered = array_filter($question_pool_ordered);
 
 
 
-for($i = 0; $i < 10; $i++) { 
+for($i = 0; $i < 5; $i++) { 
 
 if($i == 0) {
     $n = 0.0000001;
@@ -55,7 +55,7 @@ if(getSectionFromQuestion($questionv) == "2") {
 }
 ?>
 
-<?php if($i == 0) { ?>
+<?php if($i == 0) { $_SESSION['SEP_current'] = $questionv; ?>
 
     <b style='color: darkblue; position: relative; right: 250px;'>Current Question:</b>
 
