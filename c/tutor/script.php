@@ -144,7 +144,8 @@ $grammarTutor = getName($link, getEmail($link, getSessionGrammarTutor($link, $si
                 <li>We will then tie up the answer's explanation. We ask that you take active notes on our explanations!</li>
                 <li>These things are done because they are statistically proven to be the most effective methods of studying for
                     academic subjects such as the SAT.</li>
-                <li><?php echo htmlspecialchars($otherTutor); ?> will now share his screen and begin with a <?php echo htmlspecialchars($otherTutorSubject); ?> subject. Take it away, <?php echo htmlspecialchars($otherTutor); ?>!</li>
+                <!--li><?php echo htmlspecialchars($otherTutor); ?> will now share his screen and begin with a <?php echo htmlspecialchars($otherTutorSubject); ?> subject. Take it away, <?php echo htmlspecialchars($otherTutor); ?>!</li-->
+                <li>Now that we got that out of the way, let's begin!</li>
                 
             </li>
             </ol>

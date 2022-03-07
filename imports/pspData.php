@@ -66,7 +66,16 @@ function formQuestionPool($link, $id_tutee_array) {
         if($m_section == 3) {
             $m_question = rand(1,20);
         } elseif($m_section == 4) {
-            $m_question = rand(1,38);
+            //Questions 1-38 but 
+            $choose_grid_or_write = rand(1,2);
+
+            if($choose_grid_or_write == 1) { 
+                //Grid (omit the first 6 questions because they are too easy)
+                $m_question = rand(7,30);
+            } else {
+                //write-in
+                $m_question = rand(31,38);
+            }
         }
 
         $question_str_m = $m_test . "." . $m_section . "." . $m_question;
@@ -433,11 +442,26 @@ function getPSPdueQuestions($link, $uid) {
 
 
 function getPSPQuestionsBySection($section_number, $questions_array) {
-
+    //ACCEPTS ONLY FULL PSP ARRAYS
     $return_array = array();
 
     foreach($questions_array as $array) {
         $pieces = explode(".", $array["Q"]);
+        if(($pieces[1] == strval($section_number))) {
+            array_push($return_array, $array);
+        }
+    }
+
+    return $return_array;
+
+}
+
+function getPSPQuestionsBySectionQuestionsOnly($section_number, $questions_array) {
+    //ACCEPTS ONLY ARRAYS WITH JUST QUESTION NUMBER
+    $return_array = array();
+
+    foreach($questions_array as $array) {
+        $pieces = explode(".", $array);
         if(($pieces[1] == strval($section_number))) {
             array_push($return_array, $array);
         }

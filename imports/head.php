@@ -414,6 +414,7 @@ strong{font-weight:bold;}
 .bg-lightgreen{background-color:#2cbe4e!important;}
 .bg-mathcolor{background-color:#1e1e63!important;}
 .bg-grammarcolor{background-color:#3a3a94!important;}
+.bg-grammarpspcolor{background-color:darkgoldenrod!important;}
 
 .bg-gray{background-color:#6a737d!important;}
 .bg-green{background-color:#2cbe4e!important;}

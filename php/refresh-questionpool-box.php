@@ -12,10 +12,34 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 $uid = $_SESSION['id'];
 $sid = getLastSessionID($link, $uid);
 
+if(getTutorStatus($link, $uid) != "tutoring") {
+    die("Error 34451.23x - Not actively tutoring");
+}
+
+
 //echo sizeof(getPSPsaqs($link, $_SESSION['id']));
 $question_pool = getQuestionPool($link, $sid);
 
-for($i = 0; $i < 8; $i++) { 
+$question_pool_ordered = array();
+
+$math_pool = array_merge(getPSPQuestionsBySectionQuestionsOnly("3", $question_pool), getPSPQuestionsBySectionQuestionsOnly("4", $question_pool));
+$grammar_pool = getPSPQuestionsBySectionQuestionsOnly("2", $question_pool);
+
+$ordered_pool_len = sizeof($math_pool) + sizeof($grammar_pool);
+
+for($l = 0; $l <= $ordered_pool_len; $l++) {
+
+    @array_push($question_pool_ordered, $math_pool[$l]);
+    @array_push($question_pool_ordered, $grammar_pool[$l]);
+
+}
+
+//Use when showing all questions
+$question_pool_ordered = array_filter($question_pool_ordered);
+
+
+
+for($i = 0; $i < 10; $i++) { 
 
 if($i == 0) {
     $n = 0.0000001;
@@ -23,15 +47,29 @@ if($i == 0) {
     $n = $i;
 }
 
-$questionv = $question_pool[$i];
+$questionv = $question_pool_ordered[$i];
 if(getSectionFromQuestion($questionv) == "2") {
-    $color_class = "bg-grammarcolor";
+    $color_class = "bg-grammarpspcolor";
 } elseif ((getSectionFromQuestion($questionv) == "3") || (getSectionFromQuestion($questionv) == "4")) {
     $color_class = "bg-mathcolor";
 }
 ?>
 
-<span class="label <?php echo htmlspecialchars($color_class); ?> text-uppercase" style='opacity: 0.<?php echo htmlspecialchars(100-($n*10)); ?>'><?php echo htmlspecialchars($questionv); ?></span>
+<?php if($i == 0) { ?>
+
+    <b style='color: darkblue; position: relative; right: 250px;'>Current Question:</b>
+
+<?php } elseif($i == 1) { ?>
+
+    <b style='color: darkblue; position: relative; right: 260px;'>Coming up next:</b>
+
+<?php } ?>
+
+<span class="label <?php echo htmlspecialchars($color_class); ?> text-uppercase" style='opacity: 0.<?php echo htmlspecialchars(100-($n*10)); ?>; transform: scale(2.0);'><?php echo htmlspecialchars($questionv); ?></span>
+
+<br>
+<hr>
+<br>
 
 <?php } ?>
 

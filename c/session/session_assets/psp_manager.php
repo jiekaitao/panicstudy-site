@@ -19,6 +19,14 @@ $uid = $_SESSION['id'];
 $cid = getClubID($link, $domain);
 $sid = getLastSessionID($link, $uid);
 
+if(getTutorEnlistedAs($link, $uid) == "SAT.MATH") {
+  $tutor_subject = "Math";
+}
+
+if(getTutorEnlistedAs($link, $uid) == "SAT.GRAMMAR") {
+  $tutor_subject = "Grammar";
+}
+
 //check if active tutor or tutee
 if(!(getTutorStatus($link, $uid) == "tutoring" || getTuteeStatus($link, $uid) == "SAT.active")) {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
@@ -117,35 +125,43 @@ function resizeIframe(obj) {
 
 
     
+    <div class="container">
     <div class="row">
 
 
-      <div class="column">
+
+
+
+
+
+      <div class="column" style='position: relative; right: 450px;'>
         <div style='margin-left: 50px;'>
         
-        
-        <?php echo htmlspecialchars(print_r($question_pool)); ?>
+        <h3>PSP Editor</h3>
+        <br>
+        <h5>You are edting the math <?php echo htmlspecialchars($tutor_subject); ?> portion of your tutees' PSPs.</h5>
+        <hr>
+        <br>
+        <br>
+        <div id="modify_tutee_psp_box" style='text-align: right; margin-right: 5px;'></div>
+
       
         
         </div>
-        </div>
+      </div>
 
 
 
 
 
 
-        <div class="column">
+        <div class="column" style='position: relative; left: 350px;'>
 
-          <h3>Showing upcoming 
-            <select name="cars" id="cars">
-              <option value="all">All</option>
-              <option value="volvo">Math</option>
-              <option value="saab">Grammar</option>
-            </select>Questions</h3>
-
-
-            <div id="question_pool_box" style='text-align: right; margin-right: 400px;'></div>
+          <h3>Showing all upcoming questions</h3>
+          <hr>
+            <br>
+            <br>
+            <div id="question_pool_box" style='text-align: right; margin-right: 5px;'></div>
 
 
     </div>
@@ -156,8 +172,43 @@ function resizeIframe(obj) {
 
 
     </div>
+    </div>
+    </div>
     <br>
     <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    Debug:
+    <hr>
+    <?php echo htmlspecialchars(print_r($question_pool)); ?>
     <br>
     <br>
     <br>
@@ -172,43 +223,21 @@ function resizeIframe(obj) {
 <footer>
 <script>
 
-activated = 0;
-function displayiframe(setting_page) {
-
-  if(activated == 0) {
-
-    var x = document.getElementById("iframe");
-
-    if (x.style.display === "none") {
-      x.style.display = "block";
-      activated = 1;
-    } else {
-      //x.style.display = "none";
-    }
-
-    var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/" + setting_page;
-    document.getElementById('frame').src = link;
-
-  } else {
-
-    var x = document.getElementById("iframe");
-
-      x.style.display = "block";
-
-      var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/" + setting_page;
-    document.getElementById('frame').src = link;
-
-  }
-  
-}
-
-
 $("document").ready(function(){
   refresh_box();
   function refresh_box() {
     $("#question_pool_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box");
   }
   setInterval(refresh_box, 6000);
+});
+
+
+$("document").ready(function(){
+  refresh_box_2();
+  function refresh_box_2() {
+    $("#modify_tutee_psp_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/modify-tutee-psp");
+  }
+  setInterval(refresh_box_2, 6000);
 });
 </script>
 </footer>
