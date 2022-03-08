@@ -5,9 +5,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
-$displayHeadFoot= false;
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-
 
 $uid = $_SESSION['id'];
 $sid = getLastSessionID($link, $uid);
@@ -35,49 +32,19 @@ for($l = 0; $l <= $ordered_pool_len; $l++) {
 }
 
 //Use when showing all questions
-$question_pool_ordered = array_filter($question_pool_ordered);
+$question_pool_ordered = array_values(array_filter($question_pool_ordered));
 
 
 
-for($i = 0; $i < 5; $i++) { 
+for($i = 0; $i < 4; $i++) { 
 
-if($i == 0) {
-    $n = 0.0000001;
-} else {
-    $n = $i;
+    $questionv = $question_pool_ordered[$i];
+
+    if($i == 0) { $_SESSION['SEP_current'] = $questionv; }
+
+    echo ($questionv . ";");
+
+
 }
 
-$questionv = $question_pool_ordered[$i];
-if(getSectionFromQuestion($questionv) == "2") {
-    $color_class = "bg-grammarpspcolor";
-} elseif ((getSectionFromQuestion($questionv) == "3") || (getSectionFromQuestion($questionv) == "4")) {
-    $color_class = "bg-mathcolor";
-}
-?>
-
-<?php if($i == 0) { $_SESSION['SEP_current'] = $questionv; ?>
-
-    <b style='color: darkblue; position: relative; right: 250px;'>Current Question:</b>
-
-<?php } elseif($i == 1) { ?>
-
-    <b style='color: darkblue; position: relative; right: 260px;'>Coming up next:</b>
-
-<?php } ?>
-
-<span class="label <?php echo htmlspecialchars($color_class); ?> text-uppercase" style='opacity: 0.<?php echo htmlspecialchars(100-($n*10)); ?>; transform: scale(2.0);'><?php echo htmlspecialchars($questionv); ?></span>
-
-<br>
-<hr>
-<br>
-
-<?php } ?>
-
-
-
-
-<div style='display: none; opacity: 0;'>
-<?php 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
-?>
-</div>
+exit();

@@ -895,8 +895,6 @@ $.toast({
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/custom.js"></script>
 
 <script src="https://apis.google.com/js/platform.js" async defer></script>
-<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1yEtxqlhKbDmYHOhlWvou-fi1DBnMy4w&libraries=places"></script>
-
 
 <script>
 

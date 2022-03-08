@@ -9,6 +9,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
+$showLoader = true;
 checkLI("login");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 //Check if user is actually in the primary club
@@ -154,7 +155,6 @@ function resizeIframe(obj) {
 
 
 
-
         <div class="column" style='position: relative; left: 250px;'>
 
           <h3>Upcoming Questions</h3>
@@ -162,6 +162,26 @@ function resizeIframe(obj) {
             <br>
             <br>
             <div id="question_pool_box" style='text-align: right; margin-right: 5px;'></div>
+
+
+            <b style='color: darkblue; position: relative; right: 250px;'>Current Question:</b>
+
+            <span class="label text-uppercase" style='transform: scale(2.0);' id="question1"></span>
+
+
+            <br>
+            <hr>
+            <br>
+
+            <b style='color: darkblue; position: relative; right: 260px;'>Coming up next:</b>
+
+            <span class="label text-uppercase" style='transform: scale(2.0);' id="question2"></span>
+
+            <br>
+            <hr>
+            <br>
+
+            <span class="label text-uppercase" style='transform: scale(2.0);' id="question3"></span>
 
 
     </div>
@@ -228,13 +248,56 @@ function resizeIframe(obj) {
   //Putting it on the other page causes visual glitches every time it reloads 
   //Maybe make it so that the questions only appear for the user's respective subjetc.
 
+  //Make the left column an iframe or just reload the entire page
+
 $("document").ready(function(){
   refresh_box();
+});
+
+
+function loadXMLDoc(theURL)
+    {
+        if (window.XMLHttpRequest)
+        {// code for IE7+, Firefox, Chrome, Opera, Safari, SeaMonkey
+            xmlhttp=new XMLHttpRequest();
+        }
+        else
+        {// code for IE6, IE5
+            xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+        }
+        xmlhttp.onreadystatechange=function()
+        {
+            if (xmlhttp.readyState==4 && xmlhttp.status==200)
+            {
+                //alert(xmlhttp.responseText);
+                return http.responseText;
+            }
+        }
+        xmlhttp.open("GET", theURL, false);
+        xmlhttp.send();
+    }
+
+
+
   function refresh_box() {
-    $("#question_pool_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box");
+
+    //$("#question_pool_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box");
+    
+    questions = loadXMLDoc("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box");
+
+
+
+    //alert(questions);
+    question_single = questions.split(';');
+
+    $(question1).text(question_single[0]);
+    $(question2).text(question_single[1]);
+    $(question3).text(question_single[2]);
+
+
   }
   setInterval(refresh_box, 15000);
-});
+
 
 
 $("document").ready(function(){

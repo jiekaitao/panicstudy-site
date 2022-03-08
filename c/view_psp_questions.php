@@ -267,7 +267,7 @@ if($array["S"] == "G") {
     <b style='color: orange'>&#11044;</b> - Partial Comprehension (Within 4 days of last session)<br><br>
     <b style='color: green'>&#11044;</b> - Good Comprehension (Within 7 days of last session)<br><br>
     <b style='color: purple'>&#11044;</b> - Archive Question (Perfect Comprehension)<br><br>
-</div>
+    </div>
     <br>
 
   <br>

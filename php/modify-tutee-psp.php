@@ -151,7 +151,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 var count = 0;
 var countMax = <?php echo htmlspecialchars(sizeof($tutee_array)); ?>;
 function updatePSP(tutee, color) {
-    document.getElementById("updatePSP-"+tutee+"").innerHTML = "Successfully updated.";
+    document.getElementById("updatePSP-"+tutee+"").innerHTML = "Successfully Marked "+color+"";
     count++;
 }
 
@@ -164,21 +164,23 @@ setInterval(checkCountMax, 700);
 
 
 function continueFcn() {
-    if (count == countMax) {
+        if (count == countMax) {
 
-        jQuery.ajax({
-        type: 'POST',
-        data:$(this).serialize(),
-        dataType: 'html',
-        url: 'myPHP.php',
-        success: function (d) {//begin success
+            jQuery.ajax({
+            type: 'POST',
+            data:$(this).serialize(),
+            dataType: 'html',
+            url: '"https://<?php echo $_SERVER['HTTP_HOST']; ?>/modify-tutee-psp-action.php',
+            success: function (d) {//begin success
 
-            //add the pending message to a div on the page
-            $("#result").html(d);
+                //add the pending message to a div on the page
+                $("#result").html(d);
 
-        }//end success
-        });
-        
+            }//end success
+            });
+            
+    }
+
 }
 </script>
 

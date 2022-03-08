@@ -987,7 +987,6 @@ a:hover { color:red; background:yellow; }
 
 
       <footer>
-      <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1yEtxqlhKbDmYHOhlWvou-fi1DBnMy4w&libraries=places"></script>
 
 
 

@@ -129,8 +129,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     //Logout after 60 minutes of inactivity?>
     <!--meta http-equiv="refresh" content="3600;url='https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout?reason=inactivity'" /-->
     <?php } ?>
-    <script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead adsbygoogle.js?client=ca-pub-8825503060131060"
-     crossorigin="anonymous"></script>
+    <!--script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead adsbygoogle.js?client=ca-pub-8825503060131060"
+     crossorigin="anonymous"></script-->
 
     <!-- favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/apple-touch-icon.png">
@@ -414,7 +414,7 @@ strong{font-weight:bold;}
 .bg-lightgreen{background-color:#2cbe4e!important;}
 .bg-mathcolor{background-color:#1e1e63!important;}
 .bg-grammarcolor{background-color:#3a3a94!important;}
-.bg-grammarpspcolor{background-color:darkgoldenrod!important;}
+.bg-grammarpspcolor{background-color:#275efe!important;}
 
 .bg-gray{background-color:#6a737d!important;}
 .bg-green{background-color:#2cbe4e!important;}
