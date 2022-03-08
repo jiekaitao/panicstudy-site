@@ -223,6 +223,11 @@ function resizeIframe(obj) {
 <footer>
 <script>
 
+  //Instead of refreshing the entire page, try to refresh only a specific number inside of a div 
+  //the css should be on this page, not on the other page.
+  //Putting it on the other page causes visual glitches every time it reloads 
+  //Maybe make it so that the questions only appear for the user's respective subjetc.
+
 $("document").ready(function(){
   refresh_box();
   function refresh_box() {
