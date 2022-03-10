@@ -107,7 +107,7 @@ if(getSectionFromQuestion($questionv) == "2") {
     ?>
 
 
-        <div class="border" style='color: black;'>
+        <div class="border" style='color: black;' id='updatePSP-<?php echo htmlspecialchars($tutee); ?>-div'>
             
             <br>
             <div style='position: relative; left: 40px;'>Tutee #<b><?php echo $c; ?> </b><span style='text-align: left; margin: 25px; position: relative; right: 350px;'><b><?php echo htmlspecialchars(getName($link, getEmail($link, $tutee))); ?></b></span></div>
@@ -152,6 +152,7 @@ var count = 0;
 var countMax = <?php echo htmlspecialchars(sizeof($tutee_array)); ?>;
 function updatePSP(tutee, color) {
     document.getElementById("updatePSP-"+tutee+"").innerHTML = "Successfully Marked "+color+"";
+    document.getElementById("updatePSP-"+tutee+"-div").style.display = "none";
     count++;
 }
 

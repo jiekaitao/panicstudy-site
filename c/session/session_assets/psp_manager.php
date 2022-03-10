@@ -135,7 +135,7 @@ function resizeIframe(obj) {
 
 
 
-      <div class="column" style='position: relative; right: 250px;'>
+      <div class="column" style='position: relative; right: 140px;'>
         <div style='margin-left: 50px;'>
         
         <h3>PSP Editor</h3>
@@ -152,37 +152,46 @@ function resizeIframe(obj) {
       </div>
 
 
+        <?php if(getTutorEnlistedAs($link, $uid) == "SAT.MATH") {
+          $bg_color = "bg-mathcolor";
+        } else {
+          $bg_color = "bg-grammarpspcolor";
+        }
+        ?>
 
-
-
-        <div class="column" style='position: relative; left: 250px;'>
+        <div class="column" style='position: relative; left: 170px;'>
 
           <h3>Upcoming Questions</h3>
+          <br>
           <hr>
-            <br>
-            <br>
+          If you'd like to see all of the questions in order, <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/show-all-questions" target='_blank'>click here.</a>
+          <hr>
+          <br>
+          <br>
+          <br>
+          <center>
             <div id="question_pool_box" style='text-align: right; margin-right: 5px;'></div>
 
 
-            <b style='color: darkblue; position: relative; right: 250px;'>Current Question:</b>
+            <b style='color: darkblue; position: relative; right: 170px;'>Current Question:</b>
 
-            <span class="label text-uppercase" style='transform: scale(2.0);' id="question1"></span>
+            <span class="label <?php echo $bg_color; ?> text-uppercase" style='transform: scale(2.0); position: abolute;' id="question1"></span>
 
-
-            <br>
-            <hr>
-            <br>
-
-            <b style='color: darkblue; position: relative; right: 260px;'>Coming up next:</b>
-
-            <span class="label text-uppercase" style='transform: scale(2.0);' id="question2"></span>
 
             <br>
             <hr>
             <br>
 
-            <span class="label text-uppercase" style='transform: scale(2.0);' id="question3"></span>
+            <b style='color: darkblue; position: relative; right: 180px;'>Coming up next:</b>
 
+            <span class="label <?php echo $bg_color; ?> text-uppercase" style='transform: scale(2.0); opacity: 0.6; position: abolute;' id="question2"></span>
+
+            <br>
+            <hr>
+            <br>
+
+            <span class="label <?php echo $bg_color; ?> text-uppercase" style='transform: scale(2.0); opacity: 0.4; position: relative; left: 62px;' id="question3"></span>
+      </center>
 
     </div>
 
@@ -250,10 +259,13 @@ function resizeIframe(obj) {
 
   //Make the left column an iframe or just reload the entire page
 
+  //Count to 6 tutees counts even when just changing colors
+
 $("document").ready(function(){
   refresh_box();
 });
 
+let q_contents = "";
 
 function loadXMLDoc(theURL)
     {
@@ -269,8 +281,9 @@ function loadXMLDoc(theURL)
         {
             if (xmlhttp.readyState==4 && xmlhttp.status==200)
             {
-                //alert(xmlhttp.responseText);
-                return http.responseText;
+              //alert(xmlhttp.responseText);
+              q_contents = String(xmlhttp.responseText);
+              //return http.responseText;
             }
         }
         xmlhttp.open("GET", theURL, false);
@@ -283,25 +296,25 @@ function loadXMLDoc(theURL)
 
     //$("#question_pool_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box");
     
-    questions = loadXMLDoc("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box");
+    loadXMLDoc("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box");
+    //alert(q_contents);
 
-
-
-    //alert(questions);
-    question_single = questions.split(';');
+    question_single = q_contents.split(';');
 
     $(question1).text(question_single[0]);
     $(question2).text(question_single[1]);
     $(question3).text(question_single[2]);
 
 
+
   }
-  setInterval(refresh_box, 15000);
+  //setInterval(refresh_box, 15000);
 
 
 
 $("document").ready(function(){
   refresh_box_2();
+  refresh_box();
 });
 
 function refresh_box_2() {

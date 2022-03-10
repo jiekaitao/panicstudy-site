@@ -13,32 +13,22 @@ if(getTutorStatus($link, $uid) != "tutoring") {
     die("Error 34451.23x - Not actively tutoring");
 }
 
+$tutorType = getTutorEnlistedAs($link, $uid);
 
 //echo sizeof(getPSPsaqs($link, $_SESSION['id']));
 $question_pool = getQuestionPool($link, $sid);
 
-$question_pool_ordered = array();
-
-$math_pool = array_merge(getPSPQuestionsBySectionQuestionsOnly("3", $question_pool), getPSPQuestionsBySectionQuestionsOnly("4", $question_pool));
-$grammar_pool = getPSPQuestionsBySectionQuestionsOnly("2", $question_pool);
-
-$ordered_pool_len = sizeof($math_pool) + sizeof($grammar_pool);
-
-for($l = 0; $l <= $ordered_pool_len; $l++) {
-
-    @array_push($question_pool_ordered, $math_pool[$l]);
-    @array_push($question_pool_ordered, $grammar_pool[$l]);
-
+if($tutorType == "SAT.MATH") { 
+    $final_pool = array_values(array_filter(array_merge(getPSPQuestionsBySectionQuestionsOnly("3", $question_pool), getPSPQuestionsBySectionQuestionsOnly("4", $question_pool))));
 }
 
-//Use when showing all questions
-$question_pool_ordered = array_values(array_filter($question_pool_ordered));
-
-
+if($tutorType == "SAT.GRAMMAR") { 
+    $final_pool = array_values(array_filter(getPSPQuestionsBySectionQuestionsOnly("2", $question_pool)));
+}
 
 for($i = 0; $i < 4; $i++) { 
 
-    $questionv = $question_pool_ordered[$i];
+    $questionv = $final_pool[$i];
 
     if($i == 0) { $_SESSION['SEP_current'] = $questionv; }
 

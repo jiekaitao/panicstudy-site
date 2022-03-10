@@ -64,7 +64,7 @@ function formQuestionPool($link, $id_tutee_array) {
         $m_section = rand(3,4);
 
         if($m_section == 3) {
-            $m_question = rand(1,20);
+            $m_question = rand(8,20);
         } elseif($m_section == 4) {
             //Questions 1-38 but 
             $choose_grid_or_write = rand(1,2);

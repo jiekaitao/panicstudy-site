@@ -150,7 +150,7 @@ function checkSEPmisc() { ?>
         <li><hr></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">About the SEP</a></li>
         <li><hr></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/start">Get Free Tutoring</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee">Get Free Tutoring</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start">Become a Tutor</a></li>
         <li><br></li>
       </ul>
