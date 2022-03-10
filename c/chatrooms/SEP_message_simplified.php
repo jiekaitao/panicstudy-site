@@ -7,6 +7,8 @@ if($text == "") { die(); }
 
 $uid = $_SESSION['id'];
 $session_id = $_SESSION['SEP_session_id'];
+
+$username = $_SESSION['username_chatroom'];
     
 if (strlen($text) > 650) {
     $text = substr($text, 0, 543) . '...';
@@ -42,5 +44,8 @@ if($text == "/clear") {
     fclose($fp);
 
 }
+
+
+exit();
 
 ?>

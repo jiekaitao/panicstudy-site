@@ -3,8 +3,6 @@
 session_start();
 $_SESSION['page'] = "Club Space";
 
-$_SESSION['username_chatroom'] = $_SESSION['username'];
-
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 

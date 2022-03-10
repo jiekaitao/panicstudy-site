@@ -9,6 +9,7 @@ if (strlen($text) > 650) {
     $text = substr($text, 0, 543) . '...';
 }
 
+$username = $_SESSION['username_chatroom'];
 
 if($text == "/clear") {
 
@@ -32,10 +33,12 @@ if($text == "/clear") {
 } else {
 
 
-$output = "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b> " . htmlspecialchars($_SESSION['username']) . ": </b>" . htmlspecialchars($text) . "</b></span> <br> </div>";
+$output = "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . " | Email: " . $_SESSION['email'] . " '>(" . date("g:i A") . ")<b> " . htmlspecialchars($username) . ": </b>" . htmlspecialchars($text) . "</b></span> <br> </div>";
 $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php', 'a');
 fwrite($fp, $output);
 fclose($fp);
 
 }
+
+exit();
 ?>

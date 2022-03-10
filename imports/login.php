@@ -190,6 +190,8 @@ $_SESSION['captcha-verified']=false;
                         mysqli_stmt_close($stmt);
                         
                         if($_SESSION['loginReqSource'] != "head") {
+
+                        $_SESSION['username_chatroom'] = $_SESSION['username'];
                             
                         //Reset email support counter
                         $_SESSION['email_count'] = 0;
