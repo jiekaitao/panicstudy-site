@@ -4,7 +4,6 @@ session_start();
 $text = "";
 $text = $_POST['text'];
 if($text == "") { die(); }
-
     
 if (strlen($text) > 650) {
     $text = substr($text, 0, 543) . '...';
@@ -21,11 +20,15 @@ if($text == "/clear") {
     $txt = file_get_contents($_SERVER['DOCUMENT_ROOT']."/c/chatrooms/templateRoom.php");
     file_put_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php', $txt);
 
-    $output = "(" . date("g:i A") . ") " . $_SESSION['username'] . " cleared the chat by typing /clear <hr>";
+    $output = "(" . date("g:i A") . ") " . $username . " cleared the chat by typing /clear <hr>";
     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php', 'a');
     fwrite($fp, $output);
     fclose($fp);
 
+} elseif($text == "/nick") {
+    
+    $_SESSION['username_chatroom'] = "jietao#3375";
+    
 } else {
 
 

@@ -1,6 +1,8 @@
 <?php session_start();
 $_SESSION['page'] = "Session Group Chat";
 
+$_SESSION['username_chatroom'] = $_SESSION['username'];
+
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");

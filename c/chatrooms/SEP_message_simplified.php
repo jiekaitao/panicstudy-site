@@ -7,7 +7,6 @@ if($text == "") { die(); }
 
 $uid = $_SESSION['id'];
 $session_id = $_SESSION['SEP_session_id'];
-$username = $_SESSION['username'];
     
 if (strlen($text) > 650) {
     $text = substr($text, 0, 543) . '...';
@@ -32,7 +31,7 @@ if($text == "/clear") {
 
 } elseif($text == "/nick") {
     
-    $username = "jietao#3375";
+    $_SESSION['username_chatroom'] = "jietao#3375";
     
 } else {
 
