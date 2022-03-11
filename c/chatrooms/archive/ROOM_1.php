@@ -1,0 +1,36 @@
+<?php session_start();
+
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+
+
+$protocol = ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
+
+//https://DOMAIN/c/chatrooms/SEP_ROOM_333.php'
+$url = $protocol . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+$urlComponents = $headers = explode('/', $url);
+$urlSize = sizeof($urlComponents) - 1;
+
+$lastURLcomponent = $urlComponents[$urlSize];
+
+//ROOM_55
+$lastURLcomponentExploded = explode('_', $lastURLcomponent);
+
+//55.php
+$roomNumber = $lastURLcomponentExploded[1];
+
+
+//ROOM_55
+$lastURLcomponentExplodedAgain = explode('.', $roomNumber);
+
+//55.php
+$roomNumber = $lastURLcomponentExplodedAgain[0];
+
+if(getClubID($link, $_SESSION['domain']) != $roomNumber) {die("Error 88x.1 - Attempted security breach?");} ?>
+
+<html>
+<div style='color: red;'>
+THIS IS A TEMPORARY ARCHIVE OF THIS CHATROOM. THIS RESETS EVERY SUNDAY 
+<br>
+AT 12:00 PM WHEN THE SERVER RESETS.
+</div>
