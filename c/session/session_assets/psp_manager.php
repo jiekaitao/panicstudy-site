@@ -291,6 +291,29 @@ function loadXMLDoc(theURL)
     }
 
 
+    let current_question = "";
+    function getCurrentQuestion()
+    {
+        if (window.XMLHttpRequest)
+        {// code for IE7+, Firefox, Chrome, Opera, Safari, SeaMonkey
+            xmlhttp=new XMLHttpRequest();
+        }
+        else
+        {// code for IE6, IE5
+            xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+        }
+        xmlhttp.onreadystatechange=function()
+        {
+            if (xmlhttp.readyState==4 && xmlhttp.status==200)
+            {
+              //alert(xmlhttp.responseText);
+              current_question = String(xmlhttp.responseText);
+              //return http.responseText;
+            }
+        }
+        xmlhttp.open("GET", "https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box", false);
+        xmlhttp.send();
+    }
 
   function refresh_box() {
 
@@ -308,7 +331,19 @@ function loadXMLDoc(theURL)
 
 
   }
-  //setInterval(refresh_box, 15000);
+  setInterval(refresh_box, 5000);
+
+function refresh_box_2() {
+  $("#modify_tutee_psp_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/modify-tutee-psp");
+}
+
+setInterval(getCurrentQuestion, 5000);
+alert(current_question);
+
+
+
+
+
 
 
 
@@ -317,9 +352,6 @@ $("document").ready(function(){
   refresh_box();
 });
 
-function refresh_box_2() {
-    $("#modify_tutee_psp_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/modify-tutee-psp");
-}
 
 </script>
 </footer>

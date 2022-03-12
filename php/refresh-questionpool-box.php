@@ -30,7 +30,15 @@ for($i = 0; $i < 4; $i++) {
 
     $questionv = $final_pool[$i];
 
-    if($i == 0) { $_SESSION['SEP_current'] = $questionv; }
+    if($i == 0) { 
+        
+        if(($tutorType == "SAT.MATH") && ((getSectionFromQuestion($questionv) == 3) || (getSectionFromQuestion($questionv) == 4))) {
+            $_SESSION['SEP_current'] = $questionv;    
+        } else {
+            $_SESSION['SEP_current'] = false;
+        }
+    
+    }
 
     echo ($questionv . ";");
 

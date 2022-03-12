@@ -103,11 +103,12 @@ if(getSectionFromQuestion($questionv) == "2") {
     <?php 
     $c = 0;
     foreach($tutee_array as $tutee => $score) { 
-        $c++ 
+        $c++;
+        $namev = getName($link, getEmail($link, $tutee));
     ?>
 
-
-        <div class="border" style='color: black;' id='updatePSP-<?php echo htmlspecialchars($tutee); ?>-div'>
+        <center><div style='color: blue; margin-right: 250px;' id="updatePSP-<?php echo htmlspecialchars($tutee); ?>"></div>
+        <div class="border" style='color: black;' id='updatePSP-<?php echo htmlspecialchars($tutee); ?>-div'></div>
             
             <br>
             <div style='position: relative; left: 40px;'>Tutee #<b><?php echo $c; ?> </b><span style='text-align: left; margin: 25px; position: relative; right: 350px;'><b><?php echo htmlspecialchars(getName($link, getEmail($link, $tutee))); ?></b></span></div>
@@ -115,15 +116,15 @@ if(getSectionFromQuestion($questionv) == "2") {
             <br>
 
             <div style='position: relative; right: 60px;' id="updatePSPButtons-<?php echo htmlspecialchars($tutee); ?>">
-                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'red')" class="sr-red-bg"><span style='opacity: 0;'>f</span>Wrong<span style='opacity: 0;'>f</span></button>
-                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'yellow')" class="sr-yellow-bg"><span style='opacity: 0;'>fff</span>Fair<span style='opacity: 0;'>fff</span></button>
-                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'green')" class="sr-green-bg"><span style='opacity: 0;'>fff</span>Good<span style='opacity: 0;'>fff</span></button>
-                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'purple')" class="sr-purple-bg"><span style='opacity: 0;'>ff</span>Perfect<span style='opacity: 0;'>ff</span></button>
+                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'red', {QUESTION}, '<?php echo htmlspecialchars($namev); ?>')" class="sr-red-bg"><span style='opacity: 0;'>f</span>Wrong<span style='opacity: 0;'>f</span></button>
+                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'yellow', '<?php echo htmlspecialchars($namev); ?>')" class="sr-yellow-bg"><span style='opacity: 0;'>fff</span>Fair<span style='opacity: 0;'>fff</span></button>
+                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'green', '<?php echo htmlspecialchars($namev); ?>')" class="sr-green-bg"><span style='opacity: 0;'>fff</span>Good<span style='opacity: 0;'>fff</span></button>
+                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'purple', '<?php echo htmlspecialchars($namev); ?>')" class="sr-purple-bg"><span style='opacity: 0;'>ff</span>Perfect<span style='opacity: 0;'>ff</span></button>
             </div>
 
             <br>
             <hr>
-            <div style='color: blue; margin-right: 250px;' id="updatePSP-<?php echo htmlspecialchars($tutee); ?>"></div>
+            <!--div style='color: blue; margin-right: 250px;' id="updatePSP-<?php echo htmlspecialchars($tutee); ?>"></div-->
 
             <br>
 
@@ -148,11 +149,22 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 
 <script type="text/javascript">
 
+let arr = [];
+function insert(id, question, color) {
+    arr.push({
+        tutor_id: id,
+        question: question,
+        color: color
+    });        
+}
+
 var count = 0;
 var countMax = <?php echo htmlspecialchars(sizeof($tutee_array)); ?>;
-function updatePSP(tutee, color) {
-    document.getElementById("updatePSP-"+tutee+"").innerHTML = "Successfully Marked "+color+"";
-    document.getElementById("updatePSP-"+tutee+"-div").style.display = "none";
+function updatePSP(tutee, color, question, name) {
+    document.getElementById("updatePSP-"+tutee+"").innerHTML = "Successfully Marked "+color+" for "+name+".";
+    document.getElementById("updatePSP-"+tutee+"-div").style.opacity = "0";
+
+    insert(tutee, question, color);
     count++;
 }
 
@@ -169,9 +181,9 @@ function continueFcn() {
 
             jQuery.ajax({
             type: 'POST',
-            data:$(this).serialize(),
+            data:$(arr).serialize(),
             dataType: 'html',
-            url: '"https://<?php echo $_SERVER['HTTP_HOST']; ?>/modify-tutee-psp-action.php',
+            url: 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/modify-tutee-psp-action.php',
             success: function (d) {//begin success
 
                 //add the pending message to a div on the page
