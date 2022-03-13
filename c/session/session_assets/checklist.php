@@ -306,7 +306,7 @@ if($zoom_info != "") {
       </div>
     </li>
 
-    <li class="timeline-milestone <?php if($step < 4) { ?>is-current<?php } else { ?>is-completed <?php } ?> timeline-end">
+    <!--li class="timeline-milestone <?php if($step < 4) { ?>is-current<?php } else { ?>is-completed <?php } ?> timeline-end">
       <div class="timeline-action">
         <h2 class="title">Step 5</h2>
         <span class="date">Post-Session Progress Surveys</span>
@@ -314,7 +314,7 @@ if($zoom_info != "") {
           
         </div>
       </div>
-    </li>
+    </li-->
   </ul>
 </article>
 

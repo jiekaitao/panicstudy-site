@@ -240,12 +240,11 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
         <ul>About your <b>hours...</b>
             <br>
             <br>
-            <li>Each session you will tutor lasts <b style='color: black;'><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> minutes</b> for the <u>tutees</u>. </li>
-            <li><b>You</b>, on the other hand will be planning the questions, reviewing each tutee's <b>personal study plans (PSPs)</b>, and
-                  filling out the <b>post-session progress surveys</b> for each tutee.</li>
+            <li>Each tutoring session lasts <b style='color: black;'><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> minutes</b> for the <u>tutees</u>. </li>
+            <li><b>You</b>, on the other hand will be reviewing each tutee's <b>personal study plans (PSPs)</b> and the hard questions found in the question pool.</li>
             <li>Your admins have set a <b style='color: darkblue;'><u>time multiplier</u></b> of <b style='color: darkblue;'><u><?php echo htmlspecialchars(getSEPmultiplier($link, $cid)); ?></u></b>
             that adds on <b><?php echo htmlspecialchars($timeDifference); ?> minutes</b> of community service time to each session to account for the time
-            spent before and after the meetings.
+            spent before the meetings.
 
             <li><b style='color: darkslategrey;'>So all in all, you will recieve a total of <u><?php echo htmlspecialchars($timeOutput); ?> minutes</u> for each session tutored. </b>
             </i>
@@ -970,7 +969,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             that the tutee missed. They become accessible to you <b>as soon as</b> you get matched with your session's group. <b style="color: green;">This will be located 
             in the portal. </b>You lose access to them <b>12 hours</b> after the tutoring session occured.</li>
             <li><b style='color: darkslategrey;'>Session Group Chat</b> - This will also be found in the portal when you get matched with your session's group.</li>
-            <li><b style='color: darkslategrey;'>Post-Session Progress Surveys</b> - A short questionnaire that you'll fill out for each tutee after the session.</li>
+            <!--li><b style='color: darkslategrey;'>Post-Session Progress Surveys</b> - A short questionnaire that you'll fill out for each tutee after the session.</li-->
             <li><b style='color: darkslategrey;'>Due Dates / Meeting's Question Pile</b> - These dates are found right beside every <b>past question</b> 
             that your tutees missed.
 
@@ -1138,13 +1137,13 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <h2 class="section-title mb-3">Step 6!<br> It feels like Friday but when you have an SAT test tomorrow morning...</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
-        <p>In this part, we will talk a bit more about the post-session progress surveys.</p>
+        <p>In this part, we will <!--talk a bit more about the post-session progress surveys.--> review for the quiz.</p>
     </div>
   </div>
 </section>
 
 
-<section class="site-section pt-0">
+<!--section class="site-section pt-0">
 <br>
   <div class="container">
     <div class="row align-items-center">
@@ -1162,7 +1161,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
       </div>
     </div>
   </div>
-</section>
+</section-->
 
 
 <section class="site-section pt-0">
@@ -1170,7 +1169,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">6.2 - REVIEW TIME</h2>
+            <h2 class="section-title mb-3">6.1 - REVIEW TIME</h2>
             <hr>
             <p class="lead">Throughout this training, we looked at how <u>and</u> why peer tutors operate the way they do.
             <hr>
@@ -1198,7 +1197,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
                              Your tutees will private chat you their answer. Pick someone who got the question right to explain
                              his/her thought process. (Promoting active participation and the Feynman technique.)  </li>
                       <li><b>When you are not the active tutor</b>, rate your tutee's ability to solve the previous question you administered.</li>
-                      <li><b>When the session ends</b>, fill out the post-session progress surveys for each tutee.</li>
+                      <!--li><b>When the session ends</b>, fill out the post-session progress surveys for each tutee.</li-->
                     </ol>
                   </li>
                 </ul>
@@ -1222,7 +1221,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">6.3 - About that quiz...</h2>
+            <h2 class="section-title mb-3">6.2 - About that quiz...</h2>
             <hr>
             <p class="lead">You are unstoppable! Keep the momentum going.
             <hr>
