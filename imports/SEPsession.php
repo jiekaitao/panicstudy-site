@@ -91,6 +91,26 @@ function updateSessionTime($link, $new_time, $session_id) {
 }
 
 
+function updateHoursAwarded($link, $new_hours, $session_id) {
+
+
+    $sql = "UPDATE sep_sessions SET hours_awarded = ? WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "di", $param_new_hours, $param_session_id);
+    $param_session_id = $session_id;
+    $param_new_hours = $new_hours;
+    if(mysqli_stmt_execute($stmt)) {
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+
+
+}
+
+
+
 
 function updateZoomInfo($link, $new_zoom_info, $session_id) {
 
@@ -241,6 +261,24 @@ function getTutor2($link, $session_id) {
     mysqli_stmt_close($stmt);
 }
 
+
+
+function getHoursAwarded($link, $session_id) {
+    $sql = "SELECT hours_awarded FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $session_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){       
+        return $result;
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
 
 
 
@@ -438,10 +476,13 @@ function endSEPsession($link, $session_id) {
         $new_totalHours = $totalHours + $newHours;
         $new_unredeemedHours = $unredeemedHours + $newHours;
 
+        updateHoursAwarded($link, $newHours, $sid);
+
         updateTotalHours($link, $new_totalHours, $tutor);
         updateUnredeemedHours($link, $new_unredeemedHours, $tutor);
 
         updateSEPsessionStatus($link, "completed", $sid);
+
 
         }
 

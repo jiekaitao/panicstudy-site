@@ -29,6 +29,10 @@ $uidv = $_GET['id'];
 <head>
     <style>
         body {border-style: dashed;}
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
 
         #myInput {
             background-image: url('/css/searchicon.png'); /* Add a search icon to input */
@@ -84,7 +88,57 @@ $uidv = $_GET['id'];
 
 
 
+    .buttonv {
+        position: relative;
+        padding: 8px 16px;
+        background: black;
+        border: none;
+        outline: none;
+        border-radius: 2px;
+        cursor: pointer;
+    }
 
+    .buttonv:active {
+        background: #007a63;
+    }
+
+    .buttonv_text {
+        transition: all 0.2s;
+    }
+
+    .invisible {
+        opacity: 0;
+    }
+
+
+
+    .button--loading::after {
+        content: "";
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        border: 4px solid transparent;
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: button-loading-spinner 1s ease infinite;
+    }
+
+
+
+    @keyframes button-loading-spinner {
+        from {
+            transform: rotate(0turn);
+        }
+
+        to {
+            transform: rotate(1turn);
+        }
+    }
 
 
     </style>
@@ -110,8 +164,22 @@ $uidv = $_GET['id'];
 
     <h5 style='color: black;'>Name</h5> <?php echo htmlspecialchars($name); ?><hr style='position: relative; right: 50px;'>
     <h5 style='color: black;'>Total Hours</h5> <?php echo htmlspecialchars($total_hours); ?><hr style='position: relative; right: 50px;'>
-    <h5 style='color: black;'>Unredeemed Hours</h5> <b><?php echo htmlspecialchars($unredeemed_hours); ?></b><hr style='position: relative; right: 50px;'>
+
+
+
+    <h5 style='color: black;'>Unredeemed Hours</h5> <b><?php echo htmlspecialchars($unredeemed_hours); ?></b>
+    <br>
+    <button type="button" onclick="markRedeemed()" class="buttonv" id="continueBtn" style='display: none; position: relative; left: 400px;'>
+    <span class="buttonv_text" style='color: white;'>Mark as Redeemed</span>
+    </button>
     
+    
+    <hr style='position: relative; right: 50px;'>
+    
+
+    <?php 
+    if(!isset($_GET['open'])) { ?>
+
     <?php if(getAgreedTime($link, $last_session) == null) { ?>
     <br>
     <i><?php echo htmlspecialchars($name); ?></i> has never tutored in the Student Educator Program (SEP).
@@ -127,6 +195,7 @@ $uidv = $_GET['id'];
         <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
             <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
             <br>
+            <h5>Session ID: <?php echo htmlspecialchars($last_session); ?></h5>
             <h2>Agreed Upon Time: <?php 
             $formattedDate = date("F j, Y", getAgreedTime($link, $last_session));
             echo htmlspecialchars($formattedDate); ?></h2>
@@ -142,10 +211,13 @@ $uidv = $_GET['id'];
             </div>
             <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
             </div>
-            <div class="job-listing-meta" style='position: relative; right: 50px; top: 15px;'>
+            <div class="job-listing-meta" style='position: relative; right: 50px; top: 35px;'>
             <?php if(getSEPsessionStatus($link, $last_session) == "completed") { ?>
                 
                 <span class="badge badge-success">COMPLETED ✓</span> 
+                <br>
+                <br>
+                <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(getHoursAwarded($link, $last_session)); ?> hrs.</b></span> 
                 
                 <?php } elseif(getSEPsessionStatus($link, $last_session) == "active") { ?>
 
@@ -159,16 +231,109 @@ $uidv = $_GET['id'];
     </ul>
     <?php } ?>
 
-    
-    <?php 
-    
-    
-    if(!isset($_GET['open'])) { ?>
+
+
         <br>
         <a target="_blank" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=<?php echo htmlspecialchars($_GET['id']); ?>&open=blank">View All Tutoring Sessions (Full Screen) <i class="fa fa-arrow-right-from-line"></i></a>
         <br>
         <br>
     <?php } else { ?>
+
+    <br>
+    Viewing ALL Tutoring Sessions<br><br>
+
+    <?php if(getAgreedTime($link, $last_session) == null) { ?>
+    <br>
+    <i><?php echo htmlspecialchars($name); ?></i> has never tutored in the Student Educator Program (SEP).
+    <br>
+    <br>
+    <?php } else { ?>
+
+        <ul class="job-listings" style='width: 80%;'>
+        <?php
+            $sql = 'SELECT session_id FROM sep_sessions WHERE id_tutor_math="'.(int)$_SESSION['id'].'" OR id_tutor_grammar="'.(int)$_SESSION['id'].'" ORDER BY agreed_time DESC';
+
+            $result=mysqli_query($link,$sql);
+            
+            while($row=mysqli_fetch_assoc($result)){
+            
+
+            $sidvv = $row['session_id'];
+            ?>
+
+                <li class="job-listing align-items-center">
+
+                    <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+                        <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+                        <br>
+                        <h2>Agreed Upon Time: <?php 
+                        $formattedDate = date("F j, Y", getAgreedTime($link, $last_session));
+                        echo htmlspecialchars($formattedDate); ?></h2>
+                        <u><strong style='color: darkcyan;'>Tutees</strong></u> <?php 
+                        $tutee_list = getTuteeIDarray($link, $last_session);
+                        print('<br>');
+                        foreach($tutee_list as $tutee => $score) { 
+                            $namev = getName($link, getUsername($link, $tutee));
+                            print("- " . htmlspecialchars($namev));
+                            print('<br>');
+                        } ?>
+                        </strong>
+                        </div>
+                        <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+                        </div>
+                        <div class="job-listing-meta" style='position: relative; right: 50px; top: 15px;'>
+                        <?php if(getSEPsessionStatus($link, $last_session) == "completed") { ?>
+                            
+                            <span class="badge badge-success">COMPLETED ✓</span> 
+                            
+                            <?php } elseif(getSEPsessionStatus($link, $last_session) == "active") { ?>
+
+                            <span class="badge badge-info">IN PROGRESS</span>
+
+                        <?php } ?>
+                        </div>
+                    </div>
+                    <br>
+                </li>
+
+
+
+
+
+
+
+
+
+        <?php } ?>
+        </ul>
+    <?php } ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         <br>
         <br>
         <br>
@@ -182,6 +347,62 @@ $uidv = $_GET['id'];
 
     </div>
 </body>
+
+
+
+<script>
+
+
+const theButton = document.querySelector(".buttonv");
+const theButtonText = document.querySelector(".buttonv_text");
+
+theButton.addEventListener("click", () => {
+
+    $.toast({
+        heading: 'Saving...',
+        text: 'This may take a few...',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: false, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: false,  // Whether to show loader or not. True by default
+    })
+
+
+    theButton.classList.add("button--loading");
+    theButtonText.classList.add("invisible");
+
+    $('#continueBtn').removeAttr('id');
+
+    
+});
+
+
+
+function markRedeemed(user_id) {
+
+        jQuery.ajax({
+        type: 'POST',
+        data: {user_id:user_id},
+        url: 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/admin/php/redeem_hours.php',
+        success: function (d) {//begin success
+
+            //add the pending message to a div on the page
+            //$("#result").html(d);
+
+            const open = urlParams.get('open')
+
+
+            window.location.replace("https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id="+user_id+"&open="+open+"");
+        
+
+        }//end success
+        });
+
+}
+
+</script>
 
 
 <div style='display: none;'>
