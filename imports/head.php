@@ -1,17 +1,41 @@
 <?php
-
+$uid = $_SESSION['id'];
 //HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
 // Include config file for refreshdata (inherited from imports/login.php)
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 
 if(($_SESSION['page'] != "SEP Test") && (checkLI())) {
+
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+  include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+  include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+  include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+
+
+  $sid = getLastSessionID($link, $uid);
+  $cid = getClubID($link, $_SESSION['domain']);
+
   $const_step = getTrainingStep($link, $_SESSION['id']);
     if($const_step == 7) {
         header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/test');
         exit();
     }
+
+  if(
+
+    (getTutorStatus($link, $uid) == "tutoring") || 
+    (getTuteeStatus($link, $uid) == "SAT.active")
+    
+    ) {
+      $agreed_time = getAgreedTime($link, $sid);
+      $session_length = getSEPsessionLength($link, $cid);
+
+      if((time() - $agreed_time) >= (($session_length)*(60)+900) && (getQuestionPool($link, $sid) != null)) {
+        endSEPsession($link, $sid);
+      }
+    }
+
 }
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
@@ -188,6 +212,14 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     </script>
 
 
+    <script>
+
+    function resizeIframe(obj) {
+        obj.style.height = obj.contentWindow.document.documentElement.scrollHeight + 'px';
+      }
+
+    </script>
+
     
     <!--meta name="google-signin-client_id" content="109703774609-p30n15sk19d0dqc4sshfpccprq2fm1up.apps.googleusercontent.com"-->
 
@@ -203,6 +235,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
         <!-- Navbar jQuery Workaround -->
     <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
+
 <style>
 
  .disabled {

@@ -26,7 +26,6 @@ $question_pool = getQuestionPool($link, $sid);
 $tutee_array = getTuteeIDarray($link, $sid);
 
 
-
 $questionv = $question_pool[0];
 $tutoring_this_question = false;
 if(getSectionFromQuestion($questionv) == "2") {
@@ -44,59 +43,57 @@ if(getSectionFromQuestion($questionv) == "2") {
 ?>
 
 <style>
-
-
-.buttonv {
-    position: relative;
-    padding: 8px 16px;
-    background: black;
-    border: none;
-    outline: none;
-    border-radius: 2px;
-    cursor: pointer;
-}
-
-.buttonv:active {
-    background: #007a63;
-}
-
-.buttonv_text {
-    transition: all 0.2s;
-}
-
-.invisible {
-    opacity: 0;
-}
-
-
-
-.button--loading::after {
-    content: "";
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    margin: auto;
-    border: 4px solid transparent;
-    border-top-color: #ffffff;
-    border-radius: 50%;
-    animation: button-loading-spinner 1s ease infinite;
-}
-
-
-
-@keyframes button-loading-spinner {
-    from {
-        transform: rotate(0turn);
+    .buttonv {
+        position: relative;
+        padding: 8px 16px;
+        background: black;
+        border: none;
+        outline: none;
+        border-radius: 2px;
+        cursor: pointer;
     }
 
-    to {
-        transform: rotate(1turn);
+    .buttonv:active {
+        background: #007a63;
     }
-}
+
+    .buttonv_text {
+        transition: all 0.2s;
+    }
+
+    .invisible {
+        opacity: 0;
+    }
+
+
+
+    .button--loading::after {
+        content: "";
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        border: 4px solid transparent;
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: button-loading-spinner 1s ease infinite;
+    }
+
+
+
+    @keyframes button-loading-spinner {
+        from {
+            transform: rotate(0turn);
+        }
+
+        to {
+            transform: rotate(1turn);
+        }
+    }
 
 
 
@@ -144,9 +141,33 @@ if(getSectionFromQuestion($questionv) == "2") {
 
 
 
+<?php if($question_pool[0] == null) { 
+//Done with all questions! ?>
+
+<div style='text-align: left;border-style: dashed; border-radius: 25px;'>
+
+<span style='position: relative; left: 25px;'>
+<br>
+<b>You've gone through all the questions!</b>
+</span>
+<hr>
+<span style='position: relative; left: 25px;'>
+With the remaining time available, please ask your tutees if they would
+like to go over any material!
+<br>
+<br>
+</span>
+
+</div>
 
 
-<?php if($tutoring_this_question) { ?>
+<?php } 
+
+
+
+
+
+if($tutoring_this_question) { ?>
 
     <br>
 
@@ -209,6 +230,9 @@ The other tutor is tutoring this question.
 We suggest that you open up the next question for your section.
 <br>
 <br>
+<i>This box refreshes constantly.</i>
+<br>
+<br>
 </span>
 
 </div>
@@ -216,7 +240,7 @@ We suggest that you open up the next question for your section.
 <script>
 setInterval(function() {
         window.location.reload();
-    }, 3000); 
+    }, 6000); 
 </script>
 
 
@@ -312,9 +336,12 @@ theButton.addEventListener("click", () => {
     })
 
 
-
     theButton.classList.add("button--loading");
     theButtonText.classList.add("invisible");
+
+    $('#continueBtn').removeAttr('id');
+
+    
 });
 
 

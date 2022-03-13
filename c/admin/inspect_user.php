@@ -5,6 +5,9 @@ $displayHeadFoot = false;
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 
 //Three checks: For admin, for enrollment, and for shared clubID
 if($_SESSION['status'] != "admin") {
@@ -18,6 +21,8 @@ if(!checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']
 if(getClubID($link, $_SESSION['domain']) != getClubID($link, getDomain($link, $_GET['id']))) {
     die("Error 1532x51 – User attempted to inspect does not share the same club as inspector.");
 }
+
+$uidv = $_GET['id'];
 
 ?>
 
@@ -96,22 +101,73 @@ if(getClubID($link, $_SESSION['domain']) != getClubID($link, getDomain($link, $_
 
 
     <?php
-        $email = getEmail($link, $_GET['id']);
-        $name = getName($link, getUsername($link, $_GET['id']));
+        $total_hours = getTotalHours($link, $uidv);
+        $unredeemed_hours = getUnredeemedHours($link, $uidv);
+        $name = getName($link, getUsername($link, $uidv));
+
+        $last_session = getLastSessionID($link, $uidv, true);
     ?>
 
-    <h3>Name</h3> <?php echo htmlspecialchars($name); ?><hr>
-    <h3>Email</h3> <?php echo htmlspecialchars($email); ?><hr>
+    <h5 style='color: black;'>Name</h5> <?php echo htmlspecialchars($name); ?><hr style='position: relative; right: 50px;'>
+    <h5 style='color: black;'>Total Hours</h5> <?php echo htmlspecialchars($total_hours); ?><hr style='position: relative; right: 50px;'>
+    <h5 style='color: black;'>Unredeemed Hours</h5> <b><?php echo htmlspecialchars($unredeemed_hours); ?></b><hr style='position: relative; right: 50px;'>
     
-    (tutoring sessions) <br><br>
+    <?php if(getAgreedTime($link, $last_session) == null) { ?>
+    <br>
+    <i><?php echo htmlspecialchars($name); ?></i> has never tutored in the Student Educator Program (SEP).
+    <br>
+    <br>
+    <?php } else { ?>
+    <br>
+    Last Tutoring Session<br><br>
+
+    <ul class="job-listings" style='width: 80%;'>
+    <li class="job-listing align-items-center">
+
+        <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+            <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+            <br>
+            <h2>Agreed Upon Time: <?php 
+            $formattedDate = date("F j, Y", getAgreedTime($link, $last_session));
+            echo htmlspecialchars($formattedDate); ?></h2>
+            <u><strong style='color: darkcyan;'>Tutees</strong></u> <?php 
+            $tutee_list = getTuteeIDarray($link, $last_session);
+            print('<br>');
+            foreach($tutee_list as $tutee => $score) { 
+                $namev = getName($link, getUsername($link, $tutee));
+                print("- " . htmlspecialchars($namev));
+                print('<br>');
+            } ?>
+            </strong>
+            </div>
+            <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+            </div>
+            <div class="job-listing-meta" style='position: relative; right: 50px; top: 15px;'>
+            <?php if(getSEPsessionStatus($link, $last_session) == "completed") { ?>
+                
+                <span class="badge badge-success">COMPLETED ✓</span> 
+                
+                <?php } elseif(getSEPsessionStatus($link, $last_session) == "active") { ?>
+
+                <span class="badge badge-info">IN PROGRESS</span>
+
+            <?php } ?>
+            </div>
+        </div>
+        <br>
+    </li>
+    </ul>
+    <?php } ?>
+
     
     <?php 
     
     
     if(!isset($_GET['open'])) { ?>
-
-        <a target="_blank" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=<?php echo htmlspecialchars($_GET['id']); ?>&open=blank">View full screen <i class="fa fa-arrow-right-from-line"></i></a>
-    
+        <br>
+        <a target="_blank" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=<?php echo htmlspecialchars($_GET['id']); ?>&open=blank">View All Tutoring Sessions (Full Screen) <i class="fa fa-arrow-right-from-line"></i></a>
+        <br>
+        <br>
     <?php } else { ?>
         <br>
         <br>

@@ -404,7 +404,7 @@ $.toast({
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'You are not enrolled to a club with level one validation, so we redirected you to the information page.',
+        text: 'You are not <?php if(!checkLI()) { ?>logged in or<?php } ?> enrolled in a club with level one validation, so we redirected you to the information page. <?php if(!checkLI()) { ?>(You might be enrolled in a club already, please log in if you are.)<?php } ?>',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false

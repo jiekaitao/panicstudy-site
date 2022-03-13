@@ -288,7 +288,7 @@ function matchmake($link) {
                     
                     $email = new \SendGrid\Mail\Mail();
                     $email->setFrom("sep@panicstudy.com", "Panic Study");
-                    $email->setSubject("SEP - SAT Tutoring Match Found");
+                    $email->setSubject("SAT Tutoring Match Found");
                     $email->addTo($emailv, getName($link, $emailv));
 
                     //Document root required .php extension, interesting...

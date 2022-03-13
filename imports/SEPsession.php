@@ -32,6 +32,9 @@ function addSEPsession($link, $type, $id_tutor_math, $id_tutor_grammar, $id_tute
     mysqli_stmt_close($stmt);
 
 }
+  
+  
+
 
 
 function updateLastSessionID($link, $new_session_id, $user_id) {
@@ -109,7 +112,27 @@ function updateZoomInfo($link, $new_zoom_info, $session_id) {
 
 
 
-function getLastSessionID($link, $user_id) {
+function updateSEPsessionStatus($link, $new_status, $session_id) {
+
+
+    $sql = "UPDATE sep_sessions SET status = ? WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "si", $param_status, $param_session_id);
+    $param_status = $new_status;
+    $param_session_id = $session_id;
+    if(mysqli_stmt_execute($stmt)) {
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+
+
+}
+
+
+
+function getLastSessionID($link, $user_id, $override = false) {
 
     if(getTuteeStatus($link, $user_id) == "SAT.active") {
         $sql = "SELECT last_sep_session_id FROM tutees WHERE user_id = ?";
@@ -128,7 +151,7 @@ function getLastSessionID($link, $user_id) {
         mysqli_stmt_close($stmt);
     }
 
-    if(getTutorStatus($link, $user_id) == "tutoring") {
+    if((getTutorStatus($link, $user_id) == "tutoring") || $override) {
         $sql = "SELECT last_sep_session_id FROM tutors WHERE user_id = ?";
         $stmt = mysqli_prepare($link, $sql);
         mysqli_stmt_bind_param($stmt, "i", $param_user_id);
@@ -336,12 +359,126 @@ function getZoomInfo($link, $session_id) {
     mysqli_stmt_close($stmt);
 }
 
+function getSEPsessionStatus($link, $session_id) {
+    $sql = "SELECT status FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $session_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){       
+        return $result;
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
 
 
 
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function endSEPsession($link, $session_id) {
+
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+    
+    $sid = $session_id;
+    $cid = getClubID($link, $_SESSION['domain']);
+
+        $tutee_list = getTuteeIDarray($link, $sid);
+        $tutor_list = array();
+
+        array_push($tutor_list, getTutor1($link, $sid));
+        array_push($tutor_list, getTutor2($link, $sid));
+        
+        foreach($tutee_list as $tutee => $score) {
+        updateTuteeStatus($link, "STANDBY", $tutee);
+        }
+
+        foreach($tutor_list as $tutor) {
+        updateTutorStatus($link, "standby", $tutor);
+        updateTutorEnlistedAs($link, "NULL", $tutor);
+
+        $totalHours = getTotalHours($link, $tutor);
+        $unredeemedHours = getUnredeemedHours($link, $tutor);
+
+        $newHours = getSEPsessionLength($link, $cid)*(getSEPmultiplier($link, $cid));
+        $new_totalHours = $totalHours + $newHours;
+        $new_unredeemedHours = $unredeemedHours + $newHours;
+
+        updateTotalHours($link, $new_totalHours, $tutor);
+        updateUnredeemedHours($link, $new_unredeemedHours, $tutor);
+
+        updateSEPsessionStatus($link, "completed", $sid);
+
+        }
+
+        $everyone = array_merge($tutee_list, $tutor_list);
+        include_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
+
+
+        if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
+        foreach($everyone as $person) {
+
+            //Document root required .php extension, interesting...
+            $email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/finishSEPsession.php");
+
+            $emailv = getEmail($link, $person);
+            
+            $email = new \SendGrid\Mail\Mail();
+            $email->setFrom("sep@panicstudy.com", "Panic Study");
+            $email->setSubject("SAT Tutoring Session Finished");
+            $email->addTo($emailv, getName($link, $emailv));
+
+
+            $email->addContent("text/html", $email_contents);
+            $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+            try {
+                $response = $sendgrid->send($email);
+            }
+            catch (Exception $e) {
+                echo 'Caught exception: ', $e->getMessage(), "\n";
+            }
+
+        }
+
+    }
+
+
+
+}
 
 
 ?>

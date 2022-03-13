@@ -178,19 +178,7 @@ foreach($arr as $input_arr) {
             }
         }
         
-
-
-        //Save PSP & remove last question
-        array_shift($question_pool);
-        updateQuestionPool($link, json_encode($question_pool), $sid);
-        updatePSPsaqs($link, json_encode($pspsaqsv), $tid);
-        updatePSP($link, json_encode($pspv), $tid);
-
-    
-
-
-
-        echo "<br>";
+        /*echo "<br>";
         echo "<br>";
         echo "User ID: $tid";
         echo "<br>";
@@ -204,8 +192,16 @@ foreach($arr as $input_arr) {
         echo "New:";
         echo "<br>";
         print_r($pspv);
-        echo "<hr>";
+        echo "<hr>";*/
+        
+
+    //Save PSP & remove last question
+    updatePSPsaqs($link, json_encode($pspsaqsv), $tid);
+    updatePSP($link, json_encode($pspv), $tid);
 }
+
+array_shift($question_pool);
+updateQuestionPool($link, json_encode($question_pool), $sid);
 
 
 

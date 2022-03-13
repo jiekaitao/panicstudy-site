@@ -1,6 +1,6 @@
 <?php
 
-function sendEmail($sentFromAddress, $sentFromName, $username, $email, $name, $subject) {
+function sendEmail($sentFromAddress, $sentFromName, $email, $name, $subject) {
 
     $domain_name = substr(strrchr($email, "@"), 1);
     if (checkdnsrr($domain_name, "MX")) {

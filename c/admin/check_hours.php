@@ -108,7 +108,7 @@ $countSessions = getClubSessionsTaughtCount($link, $club_id);
     <div id="iframe" style='display: none; position: relative; top: 100px;'>
     <h2>Inspect</h2>
       <hr>
-      <iframe id="frame" width="800" height="400" frameBorder="0" src="" scrolling="no"></iframe>
+      <iframe id="frame" width="1000" height="600" frameBorder="0" src="" scrolling="no" onload="resizeIframe(this)"></iframe>
       <hr>
       <i>Showing user profile for user belonging to ID <span id="userInspected"></span>.</i>
       <hr>
