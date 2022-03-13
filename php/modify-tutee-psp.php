@@ -194,10 +194,10 @@ if($tutoring_this_question) { ?>
             <br>
 
             <div id="updatePSPButtons-<?php echo htmlspecialchars($tutee); ?>">
-                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'red', '<?php echo $_SESSION['SEP_current']; ?>', '<?php echo htmlspecialchars($namev); ?>')" class="sr-red-bg"><span style='opacity: 0;'>f</span>Wrong<span style='opacity: 0;'>f</span></button>
-                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'yellow', '<?php echo $_SESSION['SEP_current']; ?>', '<?php echo htmlspecialchars($namev); ?>')" class="sr-yellow-bg"><span style='opacity: 0;'>fff</span>Fair<span style='opacity: 0;'>fff</span></button>
-                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'green', '<?php echo $_SESSION['SEP_current']; ?>', '<?php echo htmlspecialchars($namev); ?>')" class="sr-green-bg"><span style='opacity: 0;'>fff</span>Good<span style='opacity: 0;'>fff</span></button>
-                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'purple', '<?php echo $_SESSION['SEP_current']; ?>', '<?php echo htmlspecialchars($namev); ?>')" class="sr-purple-bg"><span style='opacity: 0;'>ff</span>Perfect<span style='opacity: 0;'>ff</span></button>
+                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'red', '<?php echo $_SESSION['SEP_current']; ?>', '<?php echo htmlspecialchars($namev); ?>')" class="sr-red-bg" style='border: none;'><span style='opacity: 0;'>f</span>Wrong<span style='opacity: 0;'>f</span></button>
+                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'yellow', '<?php echo $_SESSION['SEP_current']; ?>', '<?php echo htmlspecialchars($namev); ?>')" class="sr-yellow-bg" style='border: none;'><span style='opacity: 0;'>fff</span>Fair<span style='opacity: 0;'>fff</span></button>
+                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'green', '<?php echo $_SESSION['SEP_current']; ?>', '<?php echo htmlspecialchars($namev); ?>')" class="sr-green-bg" style='border: none;'><span style='opacity: 0;'>fff</span>Good<span style='opacity: 0;'>fff</span></button>
+                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'purple', '<?php echo $_SESSION['SEP_current']; ?>', '<?php echo htmlspecialchars($namev); ?>')" class="sr-purple-bg" style='border: none;'><span style='opacity: 0;'>ff</span>Perfect<span style='opacity: 0;'>ff</span></button>
             </div>
 
             <br>
