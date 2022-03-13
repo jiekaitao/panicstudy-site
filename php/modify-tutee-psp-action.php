@@ -65,16 +65,6 @@ if(getTutorEnlistedAs($link, $uid) == "SAT.GRAMMAR") {
     }
 }
 
-
-$arr_json = '
-[{"tutee_id":"2824","question":"2.3.5","color":"green"},
-{"tutee_id":"2844","question":"2.3.5","color":"green"},
-{"tutee_id":"2834","question":"2.3.5","color":"green"},
-{"tutee_id":"2814","question":"2.3.5","color":"green"},
-{"tutee_id":"2854","question":"2.3.5","color":"green"},
-{"tutee_id":"2864","question":"2.3.5","color":"green"}]'
-;
-
 $arr = json_decode($arr_json, true);
 
 if(sizeof($arr) != sizeof($tutee_list)) {
