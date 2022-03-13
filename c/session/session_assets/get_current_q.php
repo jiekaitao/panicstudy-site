@@ -2,6 +2,4 @@
 
 echo ($_SESSION['SEP_current']);
 
-
-
 ?>

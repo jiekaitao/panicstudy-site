@@ -100,9 +100,6 @@ function formQuestionPool($link, $id_tutee_array) {
         }
     }
 
-
-
-
     //Find (BAD) duplicate questions, REMOVE THEM. WE DON'T WANT THESE DUPLICATED QUESTIONS
 
     //THIS ONLY UNIQUES KEYS
@@ -110,7 +107,24 @@ function formQuestionPool($link, $id_tutee_array) {
 
     //BE SURE TO USE ARRAY VALUES CONSTANTLY, IT RE-INDEXES ARRAYS
     $final_question_pool = array_values(array_map("unserialize", array_unique(array_map("serialize", $question_pool))));
-    return $final_question_pool;
+    
+    
+    
+    $question_pool_ordered = array();
+
+    $math_pool = array_merge(getPSPQuestionsBySectionQuestionsOnly("3", $final_question_pool), getPSPQuestionsBySectionQuestionsOnly("4", $final_question_pool));
+    $grammar_pool = getPSPQuestionsBySectionQuestionsOnly("2", $final_question_pool);
+
+    $ordered_pool_len = sizeof($math_pool) + sizeof($grammar_pool);
+
+    for($l = 0; $l <= $ordered_pool_len; $l++) {
+
+        if($math_pool[$l] != null) { @array_push($question_pool_ordered, $math_pool[$l]); }
+        if($grammar_pool[$l] != null) { @array_push($question_pool_ordered, $grammar_pool[$l]); }
+
+    }
+    
+    return array_values(array_map("unserialize", array_unique(array_map("serialize", $question_pool_ordered))));
 
 
 

@@ -111,15 +111,6 @@ function resizeIframe(obj) {
   </style>
 </section>
 
-    <center>
-    <div id="iframe" style='display: none; position: relative; top: 100px;'>
-    <h2>Session Editor</h2>
-      <hr>
-        <iframe id="frame" width="90%" height="78%" frameBorder="0" src="" scrolling="no" onload="resizeIframe(this)"></iframe>
-      <hr>
-    </div>
-    </center>
-
     <br>
     <br>
     <br>
@@ -140,7 +131,7 @@ function resizeIframe(obj) {
         
         <h3>PSP Editor</h3>
         <br>
-        <h5>You are edting the math <?php echo htmlspecialchars($tutor_subject); ?> portion of your tutees' PSPs.</h5>
+        <h5>You are edting the <?php echo htmlspecialchars($tutor_subject); ?> portion of your tutees' PSPs.</h5>
         <hr>
         <br>
         <br>
@@ -152,52 +143,36 @@ function resizeIframe(obj) {
       </div>
 
 
-        <?php if(getTutorEnlistedAs($link, $uid) == "SAT.MATH") {
-          $bg_color = "bg-mathcolor";
-        } else {
-          $bg_color = "bg-grammarpspcolor";
-        }
-        ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         <div class="column" style='position: relative; left: 170px;'>
-
-          <h3>Upcoming Questions</h3>
-          <br>
-          <hr>
-          If you'd like to see all of the questions in order, <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/show-all-questions" target='_blank'>click here.</a>
-          <hr>
-          <br>
-          <br>
-          <br>
           <center>
-            <div id="question_pool_box" style='text-align: right; margin-right: 5px;'></div>
-
-
-            <b style='color: darkblue; position: relative; right: 170px;'>Current Question:</b>
-
-            <span class="label <?php echo $bg_color; ?> text-uppercase" style='transform: scale(2.0); position: abolute;' id="question1"></span>
-
-
-            <br>
+          <div id="iframe">
+          <h2>Question Pool</h2>
             <hr>
-            <br>
-
-            <b style='color: darkblue; position: relative; right: 180px;'>Coming up next:</b>
-
-            <span class="label <?php echo $bg_color; ?> text-uppercase" style='transform: scale(2.0); opacity: 0.6; position: abolute;' id="question2"></span>
-
-            <br>
+              <iframe id="frame" width="90%" height="900px" frameBorder="0" src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/get_current_q_section" scrolling="no" onload="resizeIframe(this)"></iframe>
             <hr>
-            <br>
-
-            <span class="label <?php echo $bg_color; ?> text-uppercase" style='transform: scale(2.0); opacity: 0.4; position: relative; left: 62px;' id="question3"></span>
-      </center>
-
-    </div>
-
-
-
-
+          </div>
+          </center>
+        </div>
 
 
     </div>
@@ -291,66 +266,14 @@ function loadXMLDoc(theURL)
     }
 
 
-    let current_question = "";
-    function getCurrentQuestion()
-    {
-        if (window.XMLHttpRequest)
-        {// code for IE7+, Firefox, Chrome, Opera, Safari, SeaMonkey
-            xmlhttp=new XMLHttpRequest();
-        }
-        else
-        {// code for IE6, IE5
-            xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
-        }
-        xmlhttp.onreadystatechange=function()
-        {
-            if (xmlhttp.readyState==4 && xmlhttp.status==200)
-            {
-              //alert(xmlhttp.responseText);
-              current_question = String(xmlhttp.responseText);
-              //return http.responseText;
-            }
-        }
-        xmlhttp.open("GET", "https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box", false);
-        xmlhttp.send();
-    }
-
-  function refresh_box() {
-
-    //$("#question_pool_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box");
-    
-    loadXMLDoc("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/refresh-questionpool-box");
-    //alert(q_contents);
-
-    question_single = q_contents.split(';');
-
-    $(question1).text(question_single[0]);
-    $(question2).text(question_single[1]);
-    $(question3).text(question_single[2]);
 
 
-
-  }
-  setInterval(refresh_box, 5000);
-
-function refresh_box_2() {
+function refresh_box() {
   $("#modify_tutee_psp_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/modify-tutee-psp");
 }
-
-setInterval(getCurrentQuestion, 5000);
-alert(current_question);
+setInterval(getCurrentQuestionOverall, 5000);
 
 
-
-
-
-
-
-
-$("document").ready(function(){
-  refresh_box_2();
-  refresh_box();
-});
 
 
 </script>

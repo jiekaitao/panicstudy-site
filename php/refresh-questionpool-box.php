@@ -30,15 +30,17 @@ for($i = 0; $i < 4; $i++) {
 
     $questionv = $final_pool[$i];
 
-    if($i == 0) { 
+
         
-        if(($tutorType == "SAT.MATH") && ((getSectionFromQuestion($questionv) == 3) || (getSectionFromQuestion($questionv) == 4))) {
-            $_SESSION['SEP_current'] = $questionv;    
-        } else {
-            $_SESSION['SEP_current'] = false;
-        }
-    
+    if(($tutorType == "SAT.MATH") && ((getSectionFromQuestion($questionv) == 3) || (getSectionFromQuestion($questionv) == 4))) {
+        $_SESSION['SEP_current'] = $final_pool[0];    
+    } elseif(($tutorType == "SAT.GRAMMAR") && ((getSectionFromQuestion($questionv) == 2))) {
+        $_SESSION['SEP_current'] = $final_pool[0];
+    } else {
+        $_SESSION['SEP_current'] = false;
     }
+    
+    
 
     echo ($questionv . ";");
 
