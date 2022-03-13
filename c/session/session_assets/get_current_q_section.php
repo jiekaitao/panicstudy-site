@@ -37,8 +37,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/get_current_q_overall">View the Current Question</a><br>
 
     <br>
+    <hr>
     <h5 style='color: green;'>This page updates automatically</h5>
-
     <hr>
     <br>
     <br>
@@ -58,16 +58,15 @@ $bg_color = "bg-grammarpspcolor";
 
 
 <center>
-<b style='color: darkblue; position: relative; right: 120px;'>Your Current Question:</b>
+<b style='color: darkblue; position: relative; right: 140px;'>Your Next Question:</b>
 
-<span class="label <?php echo $bg_color; ?> text-uppercase" style='transform: scale(2.0); position: abolute;' id="question1"></span>
-
+<div style="position: abolute;">
+<span class="label <?php echo $bg_color; ?> text-uppercase" style='transform: scale(2.0); position: relative; left: 87px;' id="question1"></span>
+</div>
 
 <br>
 <hr>
 <br>
-
-<b style='color: darkblue; position: relative; right: 130px;'>Your Next Question:</b>
 
 
 <div style="position: abolute;">

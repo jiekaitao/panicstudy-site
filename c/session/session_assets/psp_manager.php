@@ -124,8 +124,6 @@ function resizeIframe(obj) {
 
 
 
-
-
       <div class="column" style='position: relative; right: 140px;'>
         <div style='margin-left: 50px;'>
         
@@ -135,7 +133,9 @@ function resizeIframe(obj) {
         <hr>
         <br>
         <br>
-        <div id="modify_tutee_psp_box" style='text-align: right; margin-right: 5px;'></div>
+        <!--div id="modify_tutee_psp_box" style='text-align: right; margin-right: 5px;'></div-->
+          <iframe id="frame" width="100%" height="900px" frameBorder="0" src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/modify-tutee-psp" scrolling="no" onload="resizeIframe(this)"></iframe>
+        <hr>
 
       
         
@@ -236,42 +236,14 @@ function resizeIframe(obj) {
 
   //Count to 6 tutees counts even when just changing colors
 
-$("document").ready(function(){
+/*$("document").ready(function(){
   refresh_box();
 });
 
-let q_contents = "";
-
-function loadXMLDoc(theURL)
-    {
-        if (window.XMLHttpRequest)
-        {// code for IE7+, Firefox, Chrome, Opera, Safari, SeaMonkey
-            xmlhttp=new XMLHttpRequest();
-        }
-        else
-        {// code for IE6, IE5
-            xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
-        }
-        xmlhttp.onreadystatechange=function()
-        {
-            if (xmlhttp.readyState==4 && xmlhttp.status==200)
-            {
-              //alert(xmlhttp.responseText);
-              q_contents = String(xmlhttp.responseText);
-              //return http.responseText;
-            }
-        }
-        xmlhttp.open("GET", theURL, false);
-        xmlhttp.send();
-    }
-
-
-
-
 function refresh_box() {
   $("#modify_tutee_psp_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/modify-tutee-psp");
-}
-setInterval(getCurrentQuestionOverall, 5000);
+}*/
+
 
 
 

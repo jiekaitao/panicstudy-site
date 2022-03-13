@@ -33,6 +33,7 @@ setNull('ver_err');
 setNull('informationUpdated');
 setNull('sat_randg');
 setNull('loggedout_toast');
+setNull('posted_psp_update');
 setNull('sat_math');
 setNull('toast_survey');
 setNull('domain');

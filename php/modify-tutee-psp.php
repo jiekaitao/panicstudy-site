@@ -1,11 +1,16 @@
 <?php session_start();
 
+if(isset($_GET['p'])) {
+    $_SESSION['posted_psp_update'] = "true";
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/php/modify-tutee-psp');
+}
+
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
-$displayHeadFoot= false;
+$displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
@@ -18,29 +23,11 @@ if(getTutorStatus($link, $uid) != "tutoring") {
 
 //echo sizeof(getPSPsaqs($link, $_SESSION['id']));
 $question_pool = getQuestionPool($link, $sid);
-
-$question_pool_ordered = array();
-
-$math_pool = array_merge(getPSPQuestionsBySectionQuestionsOnly("3", $question_pool), getPSPQuestionsBySectionQuestionsOnly("4", $question_pool));
-$grammar_pool = getPSPQuestionsBySectionQuestionsOnly("2", $question_pool);
-
-$ordered_pool_len = sizeof($math_pool) + sizeof($grammar_pool);
-
-for($l = 0; $l <= $ordered_pool_len; $l++) {
-
-    @array_push($question_pool_ordered, $math_pool[$l]);
-    @array_push($question_pool_ordered, $grammar_pool[$l]);
-
-}
-
-//Use when showing all questions
-$question_pool_ordered = array_filter($question_pool_ordered);
-
 $tutee_array = getTuteeIDarray($link, $sid);
 
 
 
-$questionv = $_SESSION['SEP_current'];
+$questionv = $question_pool[0];
 $tutoring_this_question = false;
 if(getSectionFromQuestion($questionv) == "2") {
     //grammar question
@@ -57,6 +44,65 @@ if(getSectionFromQuestion($questionv) == "2") {
 ?>
 
 <style>
+
+
+.buttonv {
+    position: relative;
+    padding: 8px 16px;
+    background: black;
+    border: none;
+    outline: none;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.buttonv:active {
+    background: #007a63;
+}
+
+.buttonv_text {
+    transition: all 0.2s;
+}
+
+.invisible {
+    opacity: 0;
+}
+
+
+
+.button--loading::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    border: 4px solid transparent;
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: button-loading-spinner 1s ease infinite;
+}
+
+
+
+@keyframes button-loading-spinner {
+    from {
+        transform: rotate(0turn);
+    }
+
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+
+
+
+
+
     .border {
         border-style: dotted;
         border-radius: 25px;
@@ -92,6 +138,8 @@ if(getSectionFromQuestion($questionv) == "2") {
         color: white;
         border-radius: 15px;
     }
+
+
 </style>
 
 
@@ -101,7 +149,13 @@ if(getSectionFromQuestion($questionv) == "2") {
 <?php if($tutoring_this_question) { ?>
 
     <br>
-    <button type="button" onclick="continueFcn()" class="continue-btn-black-bg" id="continueBtn" style='display: none; position: relative; left: 280px;'>Next Question</button>
+
+    <button type="button" onclick="continueFcn()" class="buttonv" id="continueBtn" style='display: none; position: relative; left: 400px;'>
+    <span class="buttonv_text" style='color: white;'>Save Changes</span>
+    </button>
+    
+    
+    
     <br>
     <?php 
     $c = 0;
@@ -142,8 +196,29 @@ if(getSectionFromQuestion($questionv) == "2") {
 
 <?php } else { ?>
 
-You are not tutoring this question.<br>
+<div style='text-align: left;border-style: dashed; border-radius: 25px;'>
+
+<span style='position: relative; left: 25px;'>
+<br>
+<b>You are not tutoring this question.</b>
+</span>
+<hr>
+<span style='position: relative; left: 25px;'>
 The other tutor is tutoring this question.
+<br>
+We suggest that you open up the next question for your section.
+<br>
+<br>
+</span>
+
+</div>
+
+<script>
+setInterval(function() {
+        window.location.reload();
+    }, 3000); 
+</script>
+
 
 <?php } ?>
 
@@ -160,7 +235,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
 let arr = [];
 function insert(id, question, color) {
     arr.push({
-        tutor_id: id,
+        tutee_id: id,
         question: question,
         color: color
     });        
@@ -173,14 +248,14 @@ function updatePSP(tutee, color, question, name) {
 
 
     $.toast({
-    text: "Successfully Marked "+color+" for "+name+". ( Q: "+question+" )", // Text that is to be shown in the toast
+    text: "Successfully Marked "+color+" for "+name+".", // Text that is to be shown in the toast
     heading: 'Success', // Optional heading to be shown on the toast
     icon: 'success', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    allowToastClose: false, // Boolean value true or false
+    hideAfter: 3000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 1, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'top-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
     textAlign: 'left',  // Text alignment i.e. left, right or center
     loader: true,  // Whether to show loader or not. True by default
     loaderBg: '#9ec600',  // Background color of the toast loader
@@ -202,13 +277,14 @@ function continueFcn() {
 
             jQuery.ajax({
             type: 'POST',
-            data:$(arr).serialize(),
-            dataType: 'html',
+            data: {arr:arr},
             url: 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/modify-tutee-psp-action.php',
             success: function (d) {//begin success
 
                 //add the pending message to a div on the page
-                $("#result").html(d);
+                //$("#result").html(d);
+
+                window.location.replace("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/modify-tutee-psp?p=t");
 
             }//end success
             });
@@ -216,8 +292,56 @@ function continueFcn() {
     }
 
 }
+
+
+
+const theButton = document.querySelector(".buttonv");
+const theButtonText = document.querySelector(".buttonv_text");
+
+theButton.addEventListener("click", () => {
+
+    $.toast({
+        heading: 'Saving...',
+        text: 'This may take a few...',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: false, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: false,  // Whether to show loader or not. True by default
+    })
+
+
+
+    theButton.classList.add("button--loading");
+    theButtonText.classList.add("invisible");
+});
+
+
+
+
 </script>
 
 
+<?php if($_SESSION['posted_psp_update']=="true") {
+$_SESSION['posted_psp_update']="null";
+//Origin: php/register.php
+?>
+<script>
+$.toast({
+    text: "Successfully updated PSPs.", // Text that is to be shown in the toast
+    heading: 'Success', // Optional heading to be shown on the toast
+    icon: 'success', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: false, // Boolean value true or false
+    hideAfter: 3000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 1, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'top-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
 
+<?php } ?>
 
