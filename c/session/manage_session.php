@@ -147,7 +147,8 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
         <b style='color: black;'><span style='color: red;'>It's a bit early to modify your tutees' PSPs.</span>
         <br>
         <br>
-        This setting will be open to you 24 hours before the session's meeting time.
+        This setting will be open to you 24 hours before the session's meeting time.<br>
+        <i>If you just updated your session's agreed time, please refresh this page.</i>
 
         </b>
         <?php } ?>
