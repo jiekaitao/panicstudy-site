@@ -11,6 +11,7 @@ if(($_SESSION['page'] != "SEP Test") && (checkLI())) {
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+  include_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
 
 
   $sid = getLastSessionID($link, $uid);
