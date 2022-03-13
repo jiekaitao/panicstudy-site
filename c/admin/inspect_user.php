@@ -1,5 +1,11 @@
 <?php session_start();
 
+if(isset($_GET['open'])) {
+    $open = $_GET['open'];
+} else {
+    $open = "n";
+}
+
 $showLoader = true;
 $displayHeadFoot = false;
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
@@ -28,9 +34,8 @@ $uidv = $_GET['id'];
 
 <head>
     <style>
-        body {border-style: dashed;}
-        html, body {
-            max-width: 100%;
+        body {
+            border-style: dashed;
             overflow-x: hidden;
         }
 
@@ -141,14 +146,124 @@ $uidv = $_GET['id'];
     }
 
 
+
+
+    @media print {
+    #printPageOmit {
+        display: none;
+    }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.j-button.print-button {
+  width: 100px;
+  height: 100px;
+}
+span.print-icon, span.print-icon::before, span.print-icon::after, button.print-button:hover .print-icon::after {
+  border: solid 4px #333;
+}
+span.print-icon::after {
+  border-width: 2px;
+}
+
+button.print-button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  
+  border: none;
+  background: transparent;
+}
+
+span.print-icon, span.print-icon::before, span.print-icon::after, button.print-button:hover .print-icon::after {
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+span.print-icon {
+  position: relative;
+  display: inline-block;  
+  padding: 0;
+  margin-top: 20%;
+
+  width: 60%;
+  height: 35%;
+  background: #fff;
+  border-radius: 20% 20% 0 0;
+}
+
+span.print-icon::before {
+  content: " ";
+  position: absolute;
+  bottom: 100%;
+  left: 12%;
+  right: 12%;
+  height: 110%;
+
+  transition: height .2s .15s;
+}
+
+span.print-icon::after {
+  content: " ";
+  position: absolute;
+  top: 55%;
+  left: 12%;
+  right: 12%;
+  height: 0%;
+  background: #fff;
+  background-repeat: no-repeat;
+  background-size: 70% 90%;
+  background-position: center;
+  background-image: linear-gradient(
+    to top,
+    #fff 0, #fff 14%,
+    #333 14%, #333 28%,
+    #fff 28%, #fff 42%,
+    #333 42%, #333 56%,
+    #fff 56%, #fff 70%,
+    #333 70%, #333 84%,
+    #fff 84%, #fff 100%
+  );
+
+  transition: height .2s, border-width 0s .2s, width 0s .2s;
+}
+
+.j-button.print-button:hover {
+  cursor: pointer;
+}
+
+.j-button.print-button:hover .print-icon::before {
+  height:0px;
+  transition: height .2s;
+}
+.j-button.print-button:hover .print-icon::after {
+  height:120%;
+  transition: height .2s .15s, border-width 0s .16s;
+}
+
+
+
     </style>
 </head>
 
 <body>
     <div style='position: relative; top: 25px; left: 50px;'>
 
-    <?php if(isset($_GET['open'])) { ?>
-    <center><img src='https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/logo-black.png' style='width: 380px; height: auto;'></img></center>
+    <?php if($open=="blank") { ?>
+    <center><img src='https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/logo-black.png' style='width: 380px; height: auto; position: relative; right: 50px;'></img></center>
     <br>
     <br>
     <?php } ?>
@@ -163,22 +278,22 @@ $uidv = $_GET['id'];
     ?>
 
     <h5 style='color: black;'>Name</h5> <?php echo htmlspecialchars($name); ?><hr style='position: relative; right: 50px;'>
-    <h5 style='color: black;'>Total Hours</h5> <?php echo htmlspecialchars($total_hours); ?><hr style='position: relative; right: 50px;'>
-
-
-
-    <h5 style='color: black;'>Unredeemed Hours</h5> <b><?php echo htmlspecialchars($unredeemed_hours); ?></b>
+    <h5 style='color: black;'>Unredeemed Hours</h5> <b><?php echo htmlspecialchars($unredeemed_hours); ?></b><hr style='position: relative; right: 50px;'>
+    <h5 style='color: black;'>Total Hours</h5> <?php echo htmlspecialchars($total_hours); ?>
     <br>
-    <button type="button" onclick="markRedeemed()" class="buttonv" id="continueBtn" style='display: none; position: relative; left: 400px;'>
-    <span class="buttonv_text" style='color: white;'>Mark as Redeemed</span>
+    
+    <div style='position: absolute; right:0;'>
+    <button type="button" onclick="markRedeemed(<?php echo htmlspecialchars($uidv); ?>)" class="buttonv" id="markRedeemedButton" style='<?php if(getUnredeemedHours($link, $uidv)==0 && false) { ?> display: none; <?php } ?> position: relative; right: 90px; bottom: 144px;'>
+    <span class="buttonv_text" id="printPageOmit" style='color: white;'>Mark All as Signed/Redeemed</span>
     </button>
+    </div>
     
     
     <hr style='position: relative; right: 50px;'>
     
 
     <?php 
-    if(!isset($_GET['open'])) { ?>
+    if($open != "blank") { ?>
 
     <?php if(getAgreedTime($link, $last_session) == null) { ?>
     <br>
@@ -218,10 +333,6 @@ $uidv = $_GET['id'];
                 <br>
                 <br>
                 <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(getHoursAwarded($link, $last_session)); ?> hrs.</b></span> 
-
-                <button type="button" onclick="continueFcn()" class="buttonv" id="continueBtn" style='display: none; position: relative; left: 400px;'>
-                    <span class="buttonv_text" style='color: white;'>Save Changes</span>
-                </button>
                 
                 <?php } elseif(getSEPsessionStatus($link, $last_session) == "active") { ?>
 
@@ -258,51 +369,56 @@ $uidv = $_GET['id'];
             $sql = 'SELECT session_id FROM sep_sessions WHERE id_tutor_math="'.(int)$_SESSION['id'].'" OR id_tutor_grammar="'.(int)$_SESSION['id'].'" ORDER BY agreed_time DESC';
 
             $result=mysqli_query($link,$sql);
+            $num_rows = mysqli_num_rows($result);
             
+            $i = 0;
             while($row=mysqli_fetch_assoc($result)){
-            
+            $i++;
 
             $sidvv = $row['session_id'];
             ?>
 
-                <li class="job-listing align-items-center">
 
-                    <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-                        <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                        <br>
-                        <h2>Agreed Upon Time: <?php 
-                        $formattedDate = date("F j, Y", getAgreedTime($link, $last_session));
-                        echo htmlspecialchars($formattedDate); ?></h2>
-                        <u><strong style='color: darkcyan;'>Tutees</strong></u> <?php 
-                        $tutee_list = getTuteeIDarray($link, $last_session);
-                        print('<br>');
-                        foreach($tutee_list as $tutee => $score) { 
-                            $namev = getName($link, getUsername($link, $tutee));
-                            print("- " . htmlspecialchars($namev));
-                            print('<br>');
-                        } ?>
-                        </strong>
-                        </div>
-                        <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                        </div>
-                        <div class="job-listing-meta" style='position: relative; right: 50px; top: 15px;'>
-                        <?php if(getSEPsessionStatus($link, $last_session) == "completed") { ?>
-                            
-                            <span class="badge badge-success">COMPLETED ✓</span> 
-                            
-                            <?php } elseif(getSEPsessionStatus($link, $last_session) == "active") { ?>
+            <li class="job-listing align-items-center">
 
-                            <span class="badge badge-info">IN PROGRESS</span>
-
-                        <?php } ?>
-                        </div>
-                    </div>
+                <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+                    <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
                     <br>
-                </li>
+                    <h5>Session ID: <?php echo htmlspecialchars($sidvv); ?></h5>
+                    <h2>Agreed Upon Date: <?php 
+                    $formattedDate = date("F j, Y", getAgreedTime($link, $sidvv));
+                    echo htmlspecialchars($formattedDate); ?></h2>
+                    <u><strong style='color: darkcyan;'>Tutees</strong></u> <?php 
+                    $tutee_list = getTuteeIDarray($link, $sidvv);
+                    print('<br>');
+                    foreach($tutee_list as $tutee => $score) { 
+                        $namev = getName($link, getUsername($link, $tutee));
+                        print("- " . htmlspecialchars($namev));
+                        print('<br>');
+                    } ?>
+                    </strong>
+                    </div>
+                    <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+                    </div>
+                    <div class="job-listing-meta" style='position: relative; right: 50px; top: 35px;'>
+                    <?php if(getSEPsessionStatus($link, $sidvv) == "completed") { ?>
+                        
+                        <span class="badge badge-success">COMPLETED ✓</span> 
+                        <br>
+                        <br>
+                        <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(getHoursAwarded($link, $last_session)); ?> hrs.</b></span> 
+                        
+                        <?php } elseif(getSEPsessionStatus($link, $sidvv) == "active") { ?>
 
+                        <span class="badge badge-info">IN PROGRESS</span>
 
-
-
+                    <?php } ?>
+                    </div>
+                </div>
+                <br>
+                <i style='position: relative; left: 25px;'>Tutoring Session <?php echo htmlspecialchars($i); ?> / <?php echo htmlspecialchars($num_rows); ?></i>
+                <br>
+            </li>
 
 
 
@@ -337,12 +453,13 @@ $uidv = $_GET['id'];
 
 
 
+        <br>
+        <br>
+        <br>
+        <br>
+        <i id="printPageOmit" style='position: relative; bottom: 50px;'>This link is <b>not</b> shareable. Only you, <?php echo htmlspecialchars($_SESSION['name']) ?>, can see this as a logged-in administrative user.</i>
+        <button id='printPageOmit' onclick="window.print();return false;" class="print-button j-button" style='position: relative; bottom: 25px; transform:scale(0.75);'><span class="print-icon"></span></button>
 
-        <br>
-        <br>
-        <br>
-        <hr>
-        <i>This link is <b>not</b> shareable. Only you, <?php echo htmlspecialchars($_SESSION['name']) ?>, can see this as a logged-in administrative user.</i>
     <?php } ?>
 
 
@@ -355,8 +472,6 @@ $uidv = $_GET['id'];
 
 
 <script>
-
-
 const theButton = document.querySelector(".buttonv");
 const theButtonText = document.querySelector(".buttonv_text");
 
@@ -365,11 +480,21 @@ theButton.addEventListener("click", () => {
     theButton.classList.add("button--loading");
     theButtonText.classList.add("invisible");
 
-    $('#continueBtn').removeAttr('id');
+    $('#markRedeemedButton').removeAttr('id');
 
     
 });
 
+function getQueryVariable(variable)
+{
+       var query = window.location.search.substring(1);
+       var vars = query.split("&");
+       for (var i=0;i<vars.length;i++) {
+               var pair = vars[i].split("=");
+               if(pair[0] == variable){return pair[1];}
+       }
+       return(false);
+}
 
 
 function markRedeemed(user_id) {
@@ -377,14 +502,13 @@ function markRedeemed(user_id) {
         jQuery.ajax({
         type: 'POST',
         data: {user_id:user_id},
-        url: 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/admin/php/redeem_hours.php',
+        url: 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/redeem_hours.php',
         success: function (d) {//begin success
 
             //add the pending message to a div on the page
             //$("#result").html(d);
 
-            const open = urlParams.get('open')
-
+            const open = getQueryVariable("open");
 
             window.location.replace("https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id="+user_id+"&open="+open+"");
         
@@ -396,6 +520,42 @@ function markRedeemed(user_id) {
 
 </script>
 
+
+
+<?php if($_SESSION['redeemed_hours_id_undo_success']=="true") { 
+$_SESSION['redeemed_hours_id_undo_success']="null";
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'You are not <?php if(!checkLI()) { ?>logged in or<?php } ?> enrolled in a club with level one validation, so we redirected you to the information page. <?php if(!checkLI()) { ?>(You might be enrolled in a club already, please log in if you are.)<?php } ?>',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+  <?php } ?>
+
+<?php if ($_SESSION['redeemed_hours'] == "success") { $_SESSION['redeemed_hours'] = null; ?>
+<script>
+$.toast({
+    text: "Successfully marked all hours for <?php echo htmlspecialchars($_SESSION['redeemed_hours_id']); ?> as redeemed/signed. If you would like to undo this action, <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/unredeem_hours'>click here", // Text that is to be shown in the toast
+    heading: 'Success', // Optional heading to be shown on the toast
+    icon: 'success', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
 
 <div style='display: none;'>
     <?php

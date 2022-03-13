@@ -60,6 +60,8 @@ setNull('loggedout_toast');
 setNull('posted_psp_update');
 setNull('sat_math');
 setNull('toast_survey');
+setNull('redeemed_hours_id_undo_success');
+setNull('redeemed_hours');
 setNull('domain');
 setNull('status_ads');
 setNull('id');
