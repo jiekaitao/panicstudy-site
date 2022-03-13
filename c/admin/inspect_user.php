@@ -218,6 +218,10 @@ $uidv = $_GET['id'];
                 <br>
                 <br>
                 <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(getHoursAwarded($link, $last_session)); ?> hrs.</b></span> 
+
+                <button type="button" onclick="continueFcn()" class="buttonv" id="continueBtn" style='display: none; position: relative; left: 400px;'>
+                    <span class="buttonv_text" style='color: white;'>Save Changes</span>
+                </button>
                 
                 <?php } elseif(getSEPsessionStatus($link, $last_session) == "active") { ?>
 
@@ -357,18 +361,6 @@ const theButton = document.querySelector(".buttonv");
 const theButtonText = document.querySelector(".buttonv_text");
 
 theButton.addEventListener("click", () => {
-
-    $.toast({
-        heading: 'Saving...',
-        text: 'This may take a few...',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: false, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: false,  // Whether to show loader or not. True by default
-    })
-
 
     theButton.classList.add("button--loading");
     theButtonText.classList.add("invisible");
