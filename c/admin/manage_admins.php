@@ -106,7 +106,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
             <ul>
               <li>The <b>head</b> administrator cannot be removed. Please contact us if this permission set needs to be transferred. </li>
               <li>Adding or removing <b>helper</b> administrators do <b><i>not</b></i> send emails. These people will not be notified.</li>
-              <li>Club administrators <b><i>cannot</b></i> participate in the student educator program.</li>
+              <li>Club administrators <b><i>can still</b></i> participate in the student educator program.</li>
               <li>New helper administrators <i>must</i> be registered, email-verified, and enrolled in your school's study club. </li>
             </ul></p>
 
