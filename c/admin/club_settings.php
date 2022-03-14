@@ -174,7 +174,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
               <tr style='background-color: white;'>
                   <td><b>Club Bulletin Sticky Note</b></td>
-                  <td>Give your students a note that appears on the <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">front page</a> in the form of a sticky note.
+                  <td>Give your students a note that appears on the <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>" target="_blank">front page</a> in the form of a sticky note.
                   </td>
                   
 
