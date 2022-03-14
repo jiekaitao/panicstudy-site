@@ -63,7 +63,12 @@ if (isset($_GET['verhash'])) {
                         $param_newstatus = 'member';
                         mysqli_stmt_execute($stmt);
                         $_SESSION['verified'] = "justdid";
-                        header('location: https://'.$_SERVER["HTTP_HOST"].'');
+
+                        if(getClubID($link, getDomain($link, $userid)) != false) {
+                            header('location: https://'.$_SERVER["HTTP_HOST"].'/c/enroll?enroll_state=true');
+                        } else {
+                            header('location: https://'.$_SERVER["HTTP_HOST"].'');
+                        }
                         exit();
 
                     } elseif ($status == 'unverified.student.educator') {
