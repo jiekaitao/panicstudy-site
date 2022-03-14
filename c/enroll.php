@@ -184,10 +184,7 @@ your study club's administrators, who are typically from your school's administr
 <br><br>
 
 
-
-
-
-<button name="buttonField" value="submit">Yes</button>
+<button name="buttonField" value="submit">Yes, I agree. Enroll me</button>
 
 
 <hr>

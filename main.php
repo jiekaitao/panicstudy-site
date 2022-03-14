@@ -30,7 +30,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 
 </div>
 <?php
-//if(rand(1,2)==1) {
 if($_SESSION["page"] == "main") {
 ?>
 <div class="fade-in" style='animation-delay: 1.5s;'>
@@ -38,22 +37,11 @@ if($_SESSION["page"] == "main") {
   <span
      class="txt-rotate"
      data-period="4000"
-     data-rotate=  '["Structured SAT Peer Tutoring.", "Trusted School Resources.", "Community Service Hours for Student Educators 🤯"]'>
+     data-rotate=  '["Structured SAT Peer Tutoring.", "Trusted School Resources.", "Community Service Hours for Peer Tutors."]'>
   </span>
 </h1>
 </div>
 
-<?php } else { ?>
-
-
-  <h1 style='font-size: 2.4rem'>
-  <span
-     class="txt-rotate"
-     data-period="5000"
-     data-rotate='[ "Online community service opportunities for student educators. 🤯", "Get community service hours online, WOW" ]'>
-  </span>
-</h1>
-<hr class="style18">
 <?php } ?>
 <br>
 

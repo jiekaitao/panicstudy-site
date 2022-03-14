@@ -1,7 +1,10 @@
 <?php
 //OD5
 
-
+if(isset($_SESSION['login_override'])) {
+    $username = $_SESSION['email'];
+    $suppress_toasts = true;
+}
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
 //Most of these are toasts
@@ -212,7 +215,9 @@ $_SESSION['captcha-verified']=false;
                         mysqli_stmt_close($stmt);
 
                         // Redirect user to home
-                        $_SESSION['toast_login'] = "true";
+                        if(!isset($suppress_toasts)) {
+                            $_SESSION['toast_login'] = "true";
+                        }
                         
                         $returnURL = $_SESSION['return-url'];
 

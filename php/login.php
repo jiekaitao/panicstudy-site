@@ -4,7 +4,6 @@ session_start();
 //If false, make "manage my tutoring session button" dance on portal
 $_SESSION['first_click'] = false;
 
-
 // Check if the user is already logged in, if yes then redirect him to welcome page
 
 if(isset($_SESSION['username'])&&$_SESSION['loggedin']==true){
@@ -36,13 +35,6 @@ unsetNulledVars('name_err');
 unsetNulledVars('username_err');
 
 
-
-if($_SESSION['captcha-verified'] != true) {
-$_SESSION['password-stored'] = $_POST["password"];
-$_SESSION['username-stored'] = $_POST["username"];
-}
-
-
 require_once './vendor/autoload.php';
 
 use EmailChecker\EmailChecker;
@@ -50,12 +42,24 @@ use EmailChecker\EmailChecker;
 // Include config file
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
+
+if(isset($_SESSION['login_override'])) {    
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
+exit();
+}
+
+if($_SESSION['captcha-verified'] != true) {
+    $_SESSION['password-stored'] = $_POST["password"];
+    $_SESSION['username-stored'] = $_POST["username"];
+}
+    
+
 // Define variables and initialize with empty values
 $username = $password = "";
 $username_err = $password_err = "";
 
 // Processing form data when form is submitted
-if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
+if(($_SERVER["REQUEST_METHOD"] == "POST") || ($_SESSION['captcha-verified']==true)){
 
 //Loopback prevention. If the v2 captcha is not verified, then go through the g-recaptcha-response for v3
 if($_SESSION['captcha-verified']!=true) {
