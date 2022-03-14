@@ -842,7 +842,7 @@ $.toast({
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Main</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login">Login / Sign Up</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Portal</a></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/faq">FAQ</a></li>
+        <!--li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/faq">FAQ</a></li-->
       </ul>
     </div>
     <!--div class="col-6 col-md-3 mb-4 mb-md-0">
