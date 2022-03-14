@@ -179,7 +179,7 @@ function checkClubMisc() { ?>
 
   <ul class="dropdown">
       <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/inspect">Inspect My Club</a></li>
-      <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/clubspace">Visit My Club Space</a></li>
+      <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom">Visit My Club Space</a></li>
     </ul>
 </li>
 
