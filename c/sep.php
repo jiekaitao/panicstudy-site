@@ -530,6 +530,7 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
 
                 <span class="badge badge-danger" style='background-color: <?php echo htmlspecialchars($enlisted_asv_color) ?>;'><?php echo htmlspecialchars($enlisted_asv_translated) ?></span>
                 <br>
+                <br>
                 <span class="badge badge-danger" style='background-color: <?php if($statusv == "tutoring") { ?>gray<?php } else { ?>green<?php } ?>;'><?php if($statusv == "tutoring") { ?>Currently Tutoring<?php } else { ?> Available <?php } ?></span>
               </div>
 
