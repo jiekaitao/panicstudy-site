@@ -2,8 +2,10 @@
 
 if(isset($_GET['open'])) {
     $open = $_GET['open'];
+    $_SESSION['open_state'] = $open;
 } else {
     $open = "n";
+    $_SESSION['open_state'] = $open;
 }
 
 $showLoader = true;
@@ -29,6 +31,7 @@ if(getClubID($link, $_SESSION['domain']) != getClubID($link, getDomain($link, $_
 }
 
 $uidv = $_GET['id'];
+
 
 ?>
 
@@ -168,91 +171,91 @@ $uidv = $_GET['id'];
 
 
 
-.j-button.print-button {
-  width: 100px;
-  height: 100px;
-}
-span.print-icon, span.print-icon::before, span.print-icon::after, button.print-button:hover .print-icon::after {
-  border: solid 4px #333;
-}
-span.print-icon::after {
-  border-width: 2px;
-}
+    .j-button.print-button {
+    width: 100px;
+    height: 100px;
+    }
+    span.print-icon, span.print-icon::before, span.print-icon::after, button.print-button:hover .print-icon::after {
+    border: solid 4px #333;
+    }
+    span.print-icon::after {
+    border-width: 2px;
+    }
 
-button.print-button {
-  position: relative;
-  padding: 0;
-  border: 0;
-  
-  border: none;
-  background: transparent;
-}
+    button.print-button {
+    position: relative;
+    padding: 0;
+    border: 0;
+    
+    border: none;
+    background: transparent;
+    }
 
-span.print-icon, span.print-icon::before, span.print-icon::after, button.print-button:hover .print-icon::after {
-  box-sizing: border-box;
-  background-color: #fff;
-}
+    span.print-icon, span.print-icon::before, span.print-icon::after, button.print-button:hover .print-icon::after {
+    box-sizing: border-box;
+    background-color: #fff;
+    }
 
-span.print-icon {
-  position: relative;
-  display: inline-block;  
-  padding: 0;
-  margin-top: 20%;
+    span.print-icon {
+    position: relative;
+    display: inline-block;  
+    padding: 0;
+    margin-top: 20%;
 
-  width: 60%;
-  height: 35%;
-  background: #fff;
-  border-radius: 20% 20% 0 0;
-}
+    width: 60%;
+    height: 35%;
+    background: #fff;
+    border-radius: 20% 20% 0 0;
+    }
 
-span.print-icon::before {
-  content: " ";
-  position: absolute;
-  bottom: 100%;
-  left: 12%;
-  right: 12%;
-  height: 110%;
+    span.print-icon::before {
+    content: " ";
+    position: absolute;
+    bottom: 100%;
+    left: 12%;
+    right: 12%;
+    height: 110%;
 
-  transition: height .2s .15s;
-}
+    transition: height .2s .15s;
+    }
 
-span.print-icon::after {
-  content: " ";
-  position: absolute;
-  top: 55%;
-  left: 12%;
-  right: 12%;
-  height: 0%;
-  background: #fff;
-  background-repeat: no-repeat;
-  background-size: 70% 90%;
-  background-position: center;
-  background-image: linear-gradient(
-    to top,
-    #fff 0, #fff 14%,
-    #333 14%, #333 28%,
-    #fff 28%, #fff 42%,
-    #333 42%, #333 56%,
-    #fff 56%, #fff 70%,
-    #333 70%, #333 84%,
-    #fff 84%, #fff 100%
-  );
+    span.print-icon::after {
+    content: " ";
+    position: absolute;
+    top: 55%;
+    left: 12%;
+    right: 12%;
+    height: 0%;
+    background: #fff;
+    background-repeat: no-repeat;
+    background-size: 70% 90%;
+    background-position: center;
+    background-image: linear-gradient(
+        to top,
+        #fff 0, #fff 14%,
+        #333 14%, #333 28%,
+        #fff 28%, #fff 42%,
+        #333 42%, #333 56%,
+        #fff 56%, #fff 70%,
+        #333 70%, #333 84%,
+        #fff 84%, #fff 100%
+    );
 
-  transition: height .2s, border-width 0s .2s, width 0s .2s;
-}
+    transition: height .2s, border-width 0s .2s, width 0s .2s;
+    }
 
-.j-button.print-button:hover {
-  cursor: pointer;
-}
+    .j-button.print-button:hover {
+    cursor: pointer;
+    }
 
-.j-button.print-button:hover .print-icon::before {
-  height:0px;
-  transition: height .2s;
-}
-.j-button.print-button:hover .print-icon::after {
-  height:120%;
-  transition: height .2s .15s, border-width 0s .16s;
-}
+    .j-button.print-button:hover .print-icon::before {
+    height:0px;
+    transition: height .2s;
+    }
+    .j-button.print-button:hover .print-icon::after {
+    height:120%;
+    transition: height .2s .15s, border-width 0s .16s;
+    }
 
 
 
@@ -278,12 +281,12 @@ span.print-icon::after {
     ?>
 
     <h5 style='color: black;'>Name</h5> <?php echo htmlspecialchars($name); ?><hr style='position: relative; right: 50px;'>
-    <h5 style='color: black;'>Unredeemed Hours</h5> <b><?php echo htmlspecialchars($unredeemed_hours); ?></b><hr style='position: relative; right: 50px;'>
-    <h5 style='color: black;'>Total Hours</h5> <?php echo htmlspecialchars($total_hours); ?>
+    <h5 style='color: black;'>Unredeemed Hours</h5> <b><?php echo htmlspecialchars(round(($unredeemed_hours / 60), 2)); ?></b><hr style='position: relative; right: 50px;'>
+    <h5 style='color: black;'>Total Hours</h5> <?php echo htmlspecialchars(round(($total_hours / 60), 2)); ?>
     <br>
     
     <div style='position: absolute; right:0;'>
-    <button type="button" onclick="markRedeemed(<?php echo htmlspecialchars($uidv); ?>)" class="buttonv" id="markRedeemedButton" style='<?php if(getUnredeemedHours($link, $uidv)==0 && false) { ?> display: none; <?php } ?> position: relative; right: 90px; bottom: 144px;'>
+    <button type="button" onclick="markRedeemed(<?php echo htmlspecialchars($uidv); ?>)" class="buttonv" id="markRedeemedButton" style='<?php if(getUnredeemedHours($link, $uidv)==0) { ?> display: none; <?php } ?> position: relative; right: 90px; bottom: 144px;'>
     <span class="buttonv_text" id="printPageOmit" style='color: white;'>Mark All as Signed/Redeemed</span>
     </button>
     </div>
@@ -332,7 +335,7 @@ span.print-icon::after {
                 <span class="badge badge-success">COMPLETED ✓</span> 
                 <br>
                 <br>
-                <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(getHoursAwarded($link, $last_session)); ?> hrs.</b></span> 
+                <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(round((getHoursAwarded($link, $last_session)/60), 2)); ?> hrs.</b></span> 
                 
                 <?php } elseif(getSEPsessionStatus($link, $last_session) == "active") { ?>
 
@@ -406,7 +409,7 @@ span.print-icon::after {
                         <span class="badge badge-success">COMPLETED ✓</span> 
                         <br>
                         <br>
-                        <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(getHoursAwarded($link, $last_session)); ?> hrs.</b></span> 
+                        <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(getHoursAwarded($link, $last_session)/60); ?> hrs.</b></span> 
                         
                         <?php } elseif(getSEPsessionStatus($link, $sidvv) == "active") { ?>
 
@@ -528,7 +531,7 @@ $_SESSION['redeemed_hours_id_undo_success']="null";
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'You are not <?php if(!checkLI()) { ?>logged in or<?php } ?> enrolled in a club with level one validation, so we redirected you to the information page. <?php if(!checkLI()) { ?>(You might be enrolled in a club already, please log in if you are.)<?php } ?>',
+        text: 'Successfully unmarked the hours for <?php echo htmlspecialchars(getName($link, getEmail($link, $_SESSION['redeemed_hours_id']))); ?>.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -542,7 +545,7 @@ $_SESSION['redeemed_hours_id_undo_success']="null";
 <?php if ($_SESSION['redeemed_hours'] == "success") { $_SESSION['redeemed_hours'] = null; ?>
 <script>
 $.toast({
-    text: "Successfully marked all hours for <?php echo htmlspecialchars($_SESSION['redeemed_hours_id']); ?> as redeemed/signed. If you would like to undo this action, <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/unredeem_hours'>click here", // Text that is to be shown in the toast
+    text: "Successfully marked all hours for <?php echo htmlspecialchars(getName($link, getEmail($link, $_SESSION['redeemed_hours_id']))); ?> as redeemed/signed. If you would like to undo this action, <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/unredeem_hours'>click here", // Text that is to be shown in the toast
     heading: 'Success', // Optional heading to be shown on the toast
     icon: 'success', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain

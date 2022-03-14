@@ -1,6 +1,6 @@
 <?php session_start();
 
-$uidv = $_GET['user_id'];
+$uidv = $_POST['user_id'];
 
 $showLoader = true;
 $displayHeadFoot = false;
@@ -11,6 +11,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+
 
 //Three checks: For admin, for enrollment, and for shared clubID
 if($_SESSION['status'] != "admin") {
@@ -25,6 +26,7 @@ if(getClubID($link, $_SESSION['domain']) != getClubID($link, getDomain($link, $u
     die("Error 1532x51 – User attempted to inspect does not share the same club as inspector.");
 }
 
+updateBio($link, "testgwer", "jietao@rivieraschools.com");
 if(getUnredeemedHours($link, $uidv) != 0) {
     $_SESSION['backup_hours'] = getUnredeemedHours($link, $uidv);
     $_SESSION['redeemed_hours'] = "success";

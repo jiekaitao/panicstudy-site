@@ -4,7 +4,6 @@ $uidv = $_SESSION['redeemed_hours_id'];
 
 $showLoader = true;
 $displayHeadFoot = false;
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
@@ -25,9 +24,9 @@ if(getClubID($link, $_SESSION['domain']) != getClubID($link, getDomain($link, $u
     die("Error 1532x51 – User attempted to inspect does not share the same club as inspector.");
 }
 
-updateUnredeemedHours($link, $_SESSION['redeemed_hours_id'], $_SESSION['redeemed_hours_id']);
+updateUnredeemedHours($link, $_SESSION['backup_hours'], $_SESSION['redeemed_hours_id']);
 
 $_SESSION['redeemed_hours_id_undo_success'] = "true";
 
-header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/inspect_user');
+header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/inspect_user?id='.$_SESSION['redeemed_hours_id'].'&open='.$_SESSION['open_state'].'');
 exit();
