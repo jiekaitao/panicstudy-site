@@ -27,6 +27,9 @@ $tutee_questions = array();
 $duplicate_questions = array();
 
 $psp = getPSP($link, $uid);
+if(($psp == null) || (sizeof($psp) == 0)) {
+    $override = true;
+}
 
 for($i = 1; $i < 6; $i++) {
 
@@ -47,16 +50,22 @@ for($i = 1; $i < 6; $i++) {
     if(isset($test) && isset($section) && isset($question)) {
         $tutee_question = $test.".".$section.".".$question;
 
+        if(!isset($override)) {     
         foreach($psp as $array) {
-            if($tutee_question == $array['Q']) {
-                array_push($duplicate_questions, $tutee_question);
-            } else {
-                if(!in_array($tutee_question, $tutee_questions)) {
-                    array_push($tutee_questions, $tutee_question);
-                } else {
+                if($tutee_question == $array['Q']) {
                     array_push($duplicate_questions, $tutee_question);
+                } else {
+                    if(!in_array($tutee_question, $tutee_questions)) {
+                        array_push($tutee_questions, $tutee_question);
+                    } else {
+                        array_push($duplicate_questions, $tutee_question);
+                    }
                 }
+                
             }
+
+        } else {
+            array_push($tutee_questions, $tutee_question);
         }
         
 

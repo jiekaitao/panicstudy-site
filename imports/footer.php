@@ -365,7 +365,7 @@ $_SESSION['clubEnroll']="null";
 ?>
 <script>
 $.toast({
-    text: "Successfully enrolled in primary club!", // Text that is to be shown in the toast
+    text: "Successfully enrolled in your school's club.", // Text that is to be shown in the toast
     heading: 'Success', // Optional heading to be shown on the toast
     icon: 'success', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain

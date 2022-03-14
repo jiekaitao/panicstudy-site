@@ -13,6 +13,8 @@ exit();
 if (isset($_GET['verhash'])) {
 
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     
     // Define variables and initialize with empty values
     $username     = $password = "";
