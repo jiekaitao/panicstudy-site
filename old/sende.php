@@ -21,7 +21,7 @@
     }</style>
     <body>
         <div style='border-radius: 35px; background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab); background-size: 400% 400%; animation: gradient 9s ease infinite; padding-top: 20px; padding-bottom: 30px;'>
-            <center> <img src='https://github.com/rps-Panic Study/assets/img/logo/logo.png' style='width: 12em;'></img> </center> <br>
+            <center> <img src='https://jiekaitao.github.io/assets/img/logo/logo.png' style='width: 12em;'></img> </center> <br>
             <div style='width: 90%; margin-left: auto; margin-right: auto; background-color: #fff; padding: 10px 15px; border-radius: 35px;'>
                  <br>
                  test
@@ -37,8 +37,8 @@
                     <p><small>COPYRIGHT © 2020. ALL RIGHTS RESERVED. Panic Study</small></p>
                                         
                     <small>
-                        <a href='https://github.com/rps-Panic Study/terms' class='m-2' style='text-decoration:none'>TERMS | </a>
-                        <a href='https://github.com/rps-Panic Study/privacy' class='m-2' style='text-decoration:none'>PRIVACY</a>
+                        <a href='https://jiekaitao.github.io/terms' class='m-2' style='text-decoration:none'>TERMS | </a>
+                        <a href='https://jiekaitao.github.io/privacy' class='m-2' style='text-decoration:none'>PRIVACY</a>
                     </small>
                 </footer>
             </center>

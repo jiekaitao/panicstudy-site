@@ -46,7 +46,7 @@ session_destroy();
             <div class="row">
                 <div class="col-md-12">
                     <nav class="navbar navbar-dark navbar-expand-lg">
-                        <a class="navbar-brand" href="index.html"><img src="https://github.com/rps-Panic Study/assets/img/logo/logo.png" class="img-fluid" alt="logo"></a> <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
+                        <a class="navbar-brand" href="index.html"><img src="https://jiekaitao.github.io/assets/img/logo/logo.png" class="img-fluid" alt="logo"></a> <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
                         <div class="collapse navbar-collapse" id="navbar">
                             <ul class="navbar-nav ml-auto">
                                 <li class="nav-item"> <a class="nav-link active" href="#home">TOP <span class="sr-only">(current)</span></a> </li>
@@ -176,7 +176,7 @@ session_destroy();
                     <div class="row">
                         <div class="col-md-12">
                             <nav class="navbar navbar-dark navbar-expand-lg">
-                                <a class="navbar-brand" href="index.html"><img src="https://github.com/rps-Panic Study/assets/img/logo/logo.png" class="img-fluid" alt="logo"></a> <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
+                                <a class="navbar-brand" href="index.html"><img src="https://jiekaitao.github.io/assets/img/logo/logo.png" class="img-fluid" alt="logo"></a> <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
                                 <div class="collapse navbar-collapse" id="navbar">
                                     <ul class="navbar-nav ml-auto">
                                         <li class="nav-item"> <a class="nav-link active" href="#home">TOP <span class="sr-only">(current)</span></a> </li>
@@ -531,7 +531,7 @@ session_destroy();
                         <!--div class="list-group-item"></div-->
                     </ul>
                     <div class="card-body">
-                        <a href="https://github.com/rps-Panic Study/adblock?intention=supporter" class="btn btn-primary btn-lg btn-block" target="blank">Help me get this</a>
+                        <a href="https://jiekaitao.github.io/adblock?intention=supporter" class="btn btn-primary btn-lg btn-block" target="blank">Help me get this</a>
                     </div>
                 </div>
                 <div class="card pricing">
@@ -551,7 +551,7 @@ session_destroy();
                         </div>
                     </ul>
                     <div class="card-body">
-                        <a href="https://github.com/rps-Panic Study/r/anks?intention=pro" class="btn btn-primary btn-lg btn-block" target="_blank">Help me get this</a>
+                        <a href="https://jiekaitao.github.io/r/anks?intention=pro" class="btn btn-primary btn-lg btn-block" target="_blank">Help me get this</a>
                     </div>
                 </div>
             </div>
@@ -650,8 +650,8 @@ session_destroy();
         <p class="mb-2"><small>COPYRIGHT © 2020. ALL RIGHTS RESERVED. Panic Study</small></p>
                             
         <small>
-            <a href="https://github.com/rps-Panic Study/terms" class="m-2">TERMS</a>
-            <a href="https://github.com/rps-Panic Study/privacy" class="m-2">PRIVACY</a>
+            <a href="https://jiekaitao.github.io/terms" class="m-2">TERMS</a>
+            <a href="https://jiekaitao.github.io/privacy" class="m-2">PRIVACY</a>
         </small>
     </footer>
 

@@ -14,7 +14,7 @@ $email->addContent(
     "text/plain", "fff"
 );
 $email->addContent(
-    "text/html", "<html> <body> <div style='background-color: #f1f1f1; padding-top: 20px; padding-bottom: 30px;'> <center> <img src='https://github.com/rps-Panic Study/assets/img/logo/logo.png' style='width: 12em;'></img> </center> <br> <div style='width: 90%; margin-left: auto; margin-right: auto; background-color: #fff; padding: 10px 15px;'> <p style='font-size: 16px; font-family:'Times New Roman, Times, serif'>Test</p> </div> </body> </html>    "
+    "text/html", "<html> <body> <div style='background-color: #f1f1f1; padding-top: 20px; padding-bottom: 30px;'> <center> <img src='https://jiekaitao.github.io/assets/img/logo/logo.png' style='width: 12em;'></img> </center> <br> <div style='width: 90%; margin-left: auto; margin-right: auto; background-color: #fff; padding: 10px 15px;'> <p style='font-size: 16px; font-family:'Times New Roman, Times, serif'>Test</p> </div> </body> </html>    "
 );
 $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
 try {
