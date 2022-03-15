@@ -251,7 +251,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
           <td><?php 
 
           if(($agreed_time = getAgreedTime($link, $sid)) == null) { 
-          echo "<span><span style='color: red;'>n/a</span> (Not set yet)</span>";
+          echo "<span><span style='color: black;'>n/a</span> (Not set yet)</span>";
            } else {
           echo htmlspecialchars(date("F j, Y, g:i a", $agreed_time)); 
           }
