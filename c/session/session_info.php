@@ -297,12 +297,14 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
 
 
         </table>
-        <br>
-        <br>
-        <hr>
-        <br>
-        <br>
+
     <?php } ?>
+
+    <br>
+    <br>
+    <hr>
+    <br>
+    <br>
 
     <details>
           <summary>Chart Spoiler [Your Club's Admins]</summary>
