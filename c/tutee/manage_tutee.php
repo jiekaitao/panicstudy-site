@@ -37,7 +37,11 @@ $randg_score = getTuteeRandgScore($link, $uid);
 
 
 if(!checkEnrollment($link, $uid, $cid)) {
-  die('Error 883.34x - Not enrolled in school study club.');
+  //die('Error 883.34x - Not enrolled in school study club.');
+  $_SESSION['NoticeNotEnrolled'] = "true";
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
+  //Be sure to include exit, otherwise the new session variables don't save
+  exit();
 }
 ?>
 

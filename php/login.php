@@ -93,8 +93,6 @@ if($_SESSION['captcha-verified']!=true) {
 
         $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         $recaptcha = json_decode($recaptcha);
-        
-        die(var_dump($recaptcha));
 
         // Take action based on the score returned: (This is the background recaptcha)
         // So the score varies from 0.0 to 1.0 with 0.0 being most like a bot.
@@ -109,7 +107,8 @@ if($_SESSION['captcha-verified']!=true) {
         } else {
             // Not verified - send user to v2 recaptcha (the one with the box) to be sure that the user is not a bot
             $_SESSION['captcha_req'] = true;
-            if(($_SERVER['HTTP_HOST'] == "127.0.0.1") || (true)) {
+            if(($_SERVER['HTTP_HOST'] == "127.0.0.1")) {
+                //localhost override
                 $_SESSION['captcha_req'] = true;
                 $_SESSION['captcha-verified']=true;
                 $_SESSION['captcha-req-type'] = "login";
