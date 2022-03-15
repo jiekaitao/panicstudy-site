@@ -436,7 +436,7 @@ $uidv = $_GET['id'];
         <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
             <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
             <br>
-            <h5>Tutor Online Training</h5>
+            <h5><b>Initial Tutor Online Training + Quiz</b></h5>
             </div>
             <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
             </div>
@@ -446,7 +446,9 @@ $uidv = $_GET['id'];
                 <br>
                 <br>
                 <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b>0.5 hrs.</b></span> 
-                
+                <br>
+                <br>
+                <br>
             </div>
         </div>
         <br>

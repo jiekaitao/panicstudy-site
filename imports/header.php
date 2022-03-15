@@ -197,9 +197,9 @@ function checkAdminMisc() { ?>
   <?php
   if (
 
-  $_SESSION['page']=='login' || 
-  $_SESSION['page']=='captcha' || 
-  $_SESSION['page']=='terms') { ?>
+  $_SESSION['page']=='Check Hours Admin' || 
+  $_SESSION['page']=='Manage Admins' || 
+  $_SESSION['page']=='Manage Club') { ?>
   
   <a href="#" class="active">Admin</a><?php } else { ?>
   <a href="#">Admin</a><?php } ?>
