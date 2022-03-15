@@ -927,7 +927,7 @@ $_SESSION['firsttime_msg']="n";
 <script>
 $.toast({
   heading: 'Information',
-  text: 'Welcome to Panic Study! The site is still on the way out of "beta testing" so bug reporting to support@panicstudy.com is extremely appreciated. Thank you.',
+  text: 'Bug reporting to support@panicstudy.com is extremely appreciated. Thank you.',
   icon: 'info',
   showHideTransition: 'fade', // fade, slide or plain
   allowToastClose: true, // Boolean value true or false
@@ -941,7 +941,7 @@ $.toast({
 
 <script>
 $.toast({
-    text: "Attention fellow bulldogs. Please make sure you sign up with your <u><b>rivieraschools.com</b></u> email so you can be included in the school's online study club!", // Text that is to be shown in the toast
+    text: "Bulldogs: Please make sure you sign up with your <u><b>rivieraschools.com</b></u> email.", // Text that is to be shown in the toast
     heading: 'PLEASE NOTE', // Optional heading to be shown on the toast
     icon: 'info', // Type of toast icon
     showHideTransition: 'fade', // fade, slide or plain
