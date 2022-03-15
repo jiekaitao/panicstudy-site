@@ -198,7 +198,7 @@ function matchmake($link) {
 
 
     //TEMPORARY BETA TESTING LINE
-    if(($$tuteeTutorRatio != 0.4)) {
+    if(($tuteeTutorRatio != 0.4)) {
         $proceedWithTutoring = false;
     }
 
