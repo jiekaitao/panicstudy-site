@@ -217,6 +217,13 @@ $.toast({
         textAlign: 'left',  // Text alignment i.e. left, right or center
         loader: true,  // Whether to show loader or not. True by default
     })
+
+
+
+// Unset all of the session variables
+$_SESSION = array();
+// Destroy the session.
+session_destroy();
 </script>
 <?php } ?>
 
