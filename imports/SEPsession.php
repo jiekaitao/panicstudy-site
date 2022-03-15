@@ -476,13 +476,23 @@ function endSEPsession($link, $session_id) {
         $new_totalHours = $totalHours + $newHours;
         $new_unredeemedHours = $unredeemedHours + $newHours;
 
+        $sql = 'SELECT session_id FROM sep_sessions WHERE id_tutor_math="'.(int)$tutor.'" OR id_tutor_grammar="'.(int)$tutor.'" ORDER BY agreed_time DESC';
+
+        $result=mysqli_query($link,$sql);
+        $num_rows = mysqli_num_rows($result);
+
+        if($num_rows == 0) {
+            //This was the tutor's first session.
+            $new_unredeemedHours = $new_unredeemedHours + 30;
+            $new_totalHours = $new_totalHours + 30;
+        }
+
         updateHoursAwarded($link, $newHours, $sid);
 
         updateTotalHours($link, $new_totalHours, $tutor);
         updateUnredeemedHours($link, $new_unredeemedHours, $tutor);
 
         updateSEPsessionStatus($link, "completed", $sid);
-
 
         }
 

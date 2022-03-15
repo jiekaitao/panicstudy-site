@@ -427,7 +427,34 @@ $uidv = $_GET['id'];
 
 
 
-        <?php } ?>
+        <?php } 
+        
+        if(($num_rows !=0) && ($total_hours > 0)) { ?>
+
+        <li class="job-listing align-items-center">
+
+        <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+            <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+            <br>
+            <h5>Tutor Online Training</h5>
+            </div>
+            <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+            </div>
+            <div class="job-listing-meta" style='position: relative; right: 50px; top: 35px;'>
+                
+                <span class="badge badge-success">COMPLETED ✓</span> 
+                <br>
+                <br>
+                <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b>0.5 hrs.</b></span> 
+                
+            </div>
+        </div>
+        <br>
+        </li>
+
+        <?php } ?> 
+
+        
         </ul>
     <?php } ?>
 
