@@ -87,14 +87,14 @@ if($_SESSION['captcha-verified']!=true) {
 
         // Build POST request:
         $recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
-        $recaptcha_secret = getenv('captcha_key');
+        $recaptcha_secret = getenv('captcha_key_challenge_v3');
         
         $recaptcha_response = $_POST['g-recaptcha-response'];
 
         $recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
         $recaptcha = json_decode($recaptcha);
         
-        //die(var_dump($recaptcha));
+        die(var_dump($recaptcha));
 
         // Take action based on the score returned: (This is the background recaptcha)
         // So the score varies from 0.0 to 1.0 with 0.0 being most like a bot.

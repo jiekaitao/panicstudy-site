@@ -9,7 +9,7 @@ if($_SESSION["loggedin"] == true){
   exit;
 }
 
-function checkCode() {
+/*function checkCode() {
   $signup_code = $_GET['code'];
 
   if($signup_code == "OIHFOIWUH") {
@@ -21,7 +21,7 @@ function checkCode() {
 
 if(isset($_GET['code'])) {
   $_SESSION['codeSignup'] = checkCode();
-}
+}*/
 
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
@@ -41,8 +41,8 @@ $url = $_GET['location'];
 $final_url = "https://" . $_SERVER["HTTP_HOST"] . $url;
 
 //V3 recaptcha
-define('SITE_KEY', getenv('captcha_key'));
-define('SECRET_KEY', getenv('captcha_key_challenge'));
+define('SITE_KEY', getenv('captcha_key_v3'));
+define('SECRET_KEY', getenv('captcha_key_challenge_v3'));
 
 $_SESSION['captcha-verified'] = false;
 ?>
@@ -567,8 +567,6 @@ footer a {
 			<div class="overlay-panel overlay-right">
 				<h1>Hello, There!</h1>
 				<p>If you need to a new account, click here to register.</p>
-
-        <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response-signup" />
 
 				<button class="ghost" id="signUp" onclick="grecaptcha.execute()">Sign Up</button>
 			</div>

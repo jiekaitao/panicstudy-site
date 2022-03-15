@@ -1,7 +1,7 @@
 <?php
 // Validate reCAPTCHA box 
 if(isset($_POST['g-recaptcha-response']) && !empty($_POST['g-recaptcha-response'])){ 
-    // Google reCAPTCHA API secret key 
+    // Google reCAPTCHA API secret key v2
     $secretKey = getenv('captcha_key_challenge'); 
         
     // Verify the reCAPTCHA response 
