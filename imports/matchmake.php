@@ -3,6 +3,7 @@
 //Speculation before and speculation after will always be spectacular.
 session_start();
 
+
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
@@ -39,6 +40,7 @@ function matchmake($link) {
     }
 
 
+
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
     //                                                     GET GRAMMAR TUTOR
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
@@ -54,7 +56,6 @@ function matchmake($link) {
     if($user_id_grammar_tutor == "") {
         return(null);
     }
-
 
 
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
@@ -111,7 +112,6 @@ function matchmake($link) {
     }
 
 
-
     //SORT THE 8-OLDEST TUTEES BY SCORE, GET 4 LOWEST SCORING TUTEES
     asort($potentialTutees);
 
@@ -143,7 +143,6 @@ function matchmake($link) {
 
     }
 
-
     //$finalTutees = array_splice($potentialTutees, count($potentialTutees) - 4, 4);
 
 
@@ -174,19 +173,17 @@ function matchmake($link) {
     if(time() - $oldest_tutee_enlistment >= 172800) {
         //A tutee has been waiting for two days.
 
-        if(!(in_array($oldest_tutee_id, $finalTutees))) {
+        if(!array_key_exists($oldest_tutee_id, $finalTutees)) {
         //Remove the person with the shortest waiting time and add this tutee
         unset($finalTutees[$youngest_tutee_id]);
         $finalTutees[$oldest_tutee_id] = getCompositeScore($link, $oldest_tutee_id);
-        
-
 
         /*print("<br>");
         print("<br>");
         print("POPPED TUTEE!");
         print("<br>");
-        print("Adjusted list: ");*/
-        print_r($finalTutees);
+        print("Adjusted list: ");
+        print_r($finalTutees); */
 
         }
 
@@ -381,3 +378,4 @@ $row = mysqli_fetch_assoc($tutors_rows);
 $user_idv = $row['user_id'];
 $enlisted_asv = $row['enlisted_as'];
 }*/
+matchmake($link);
