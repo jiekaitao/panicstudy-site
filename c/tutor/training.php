@@ -43,7 +43,13 @@ if(getTutorStatus($link, $uid) != ("training" || "standby" || "enlisted" || "tut
 if(isset($_GET['step'])) {
 
   if($_GET['step'] == "up") {
-    $_SESSION['step_training'] = $_SESSION['step_training'] + 1;
+
+
+    if(($_SESSION['step_training'] == 6) && (getTutorStatus($link, $uid) != "training")) {
+    
+    } else {
+      $_SESSION['step_training'] = $_SESSION['step_training'] + 1;
+    }
 
     if($_SESSION['step_training'] == 7) {
       updateTrainingStep($link, $_SESSION['step_training'], $uid);
@@ -1359,7 +1365,7 @@ if(($_SESSION['step_training'] == $const_step) && ($const_step != 6)) {$continue
 <script>
 
 <?php if($continueDelay) { ?>
-setTimeout(enableBtn, 1000)
+setTimeout(enableBtn, 30000)
 //recaptcha enable captchaProtectedBtn
   function enableBtn(){
    document.getElementById("step-up-btn").disabled = false;

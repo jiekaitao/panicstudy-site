@@ -34,7 +34,11 @@ $session_length = getSEPsessionLength($link, $cid);
 $const_step = getTrainingStep($link, $uid);
 
 if(getTutorStatus($link, $uid) != "training") {
-    die("Error 552.12x - User has not initiated training or is already done with training.");
+    //die("Error 552.12x - User has not initiated training or is already done with training.");
+
+    $_SESSION['step_training'] = 0;
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/training');
+    exit();
 }
 
 if($const_step != 7) {
