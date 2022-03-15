@@ -977,7 +977,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <li><b style='color: darkslategrey;'>SAT Question {<b style='color: red;'>Test</b>.<b style='color: green;'>Section</b>.<b style='color: blue;'>Question #</b>}</b> - This is the formatting for referring to test questions
             in text. 
             <ul>
-              <li><b style='color: red;'>Test</b> - Refers to which of the <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/sat_practice_tests'>10 publicly available SAT practice tests</a>. We will <u>only</u> be using these
+              <li><b style='color: red;'>Test</b> - Refers to which of the <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/sat_practice_tests' target="_blank">10 publicly available SAT practice tests</a>. We will <u>only</u> be using these
               tests for question pools but feel free to look up a particular question from another test (like a PSAT or QAS test) 
               that your tutee requested.</li>
               <li><b style='color: green;'>Section</b> - Refers to which of 4 test sections that are on every SAT practice test.
@@ -1070,12 +1070,14 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             You will rate whether they got the answer correct or not.
 
             <ul>
-            <li>If a tutee got the question right <u>and</u> you picked on them to explain their answer <u>and</u> that tutee explained it <u>perfectly</u> using the Feynman Technique, mark it <b style='color: purple;'>purple</b>. (Archive question)</li>
-            <li>If a tutee got the question right on their first try and they have never seen the question before, mark it <b style='color: purple;'>purple</b>.</li>
-              <li>If they got the question perfectly right, mark it as a <b style='color: green;'>green</b>. (Review in three sessions.)
+            <!--li>If a tutee got the question right <u>and</u> you picked on them to explain their answer <u>and</u> that tutee explained it <u>perfectly</u> using the Feynman Technique, mark it <b style='color: purple;'>purple</b>. (Archive question)</li-->
+              <li>If they got the question right, mark it as a <b style='color: green;'>green</b>. (Review in three sessions.)
                 <ul>
                   <li>
-                  Two consecutive greens across two sessions will archive the question for that tutee.
+                  Two consecutive greens across two sessions will archive the question for that tutee. (The system will do this for you)
+                  </li>
+                  <li>
+                  If the tutee has never seen this question before and they got it right, the system will automatically archive it for them.
                   </li>
                 </ul></li>
               <li>If they almost got the question right (eg. did all the math to find the final position x<sub>f</sub> but forgot to subtract the initial position x<sub>i</sub> to find ∆x), mark it as a <b style='color: orange;'>yellow</b>. (Review in two session)</li>
@@ -1089,7 +1091,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             Some questions we throw in are notoriously difficult for Panic Study users
             but provide the most insight. As you may know, the SAT math section goes from easy to medium to hard questions.
             We suggest that you <u>take a look at the math questions with high numbers</u> so you can explain them effectively. 
-            Every tutee can ask to review up to five math/grammar questions. These will be automatically added to the question pool and prioritized for you.
+            Every tutee can ask to specifically review up to five math/grammar questions. These will be automatically added to the question pool and prioritized for you.
 
             If you don't get through all of them,
             don't worry. These questions will be postponed for their next tutoring session.</li>
@@ -1188,7 +1190,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
                       email when this occurs. </li>
                       <li><b>Arrange the meeting</b> by contacting your group via the session group chat.</li>
                       <li><b>Introduce yourselves</b> with your names, grade level, and school.</li>
-                      <li><b>Tutor 1</b> will take role by marking who is in the meeting.</li>
+                      <li><b>Tutor 1</b> will take role by marking who is in the meeting. (Beta Testing: Please ignore this for now)</li>
                       <li><b>Tutor 2</b> will read the short script found next to the question pool in the meantime.</li>
                       <li><b>When the tutoring starts</b>, you and your partner tutor will alternate between
                       tutoring and updating your tutees' PSPs.</li>

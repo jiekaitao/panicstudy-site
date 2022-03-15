@@ -30,7 +30,7 @@ if(($_SESSION['page'] != "SEP Test") && (checkLI())) {
   $cid = getClubID($link, $_SESSION['domain']);
 
   $const_step = getTrainingStep($link, $_SESSION['id']);
-    if($const_step == 7) {
+    if(($const_step == 7) && (getTutorStatus($link, $_SESSION['id'] == "training"))) {
         header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/test');
         exit();
     }
