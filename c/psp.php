@@ -431,8 +431,8 @@
           <div class="dash-item__header">
               <h3 class="dash-item__title"><a href="#">Pending Specifically Asked Questions (SAQs)</a></h3>
               <hr>
-              <span style='color: darkblue;'>You can add up to five SAQs. 
-              These questions are prioritized sessions and your tutors will 
+              <span style='color: darkblue;'>You can add up to five SAQs.
+              These questions are prioritized during sessions and your tutors will <br>
               start off tutoring session by going over them with you.<br>
             
               After you work through them, they get moved into the categories at the top.</span>
