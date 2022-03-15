@@ -25,9 +25,6 @@ if($tutorStatus == "enlisted") {
   exit();
 }
 
-$displayHeadFoot = false;
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-
 if(getTuteeStatus($link, $uid) == false) {
 addTutee($link, $uid);
 }
@@ -43,6 +40,9 @@ if(!checkEnrollment($link, $uid, $cid)) {
   //Be sure to include exit, otherwise the new session variables don't save
   exit();
 }
+
+$displayHeadFoot = false;
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 ?>
 
 
