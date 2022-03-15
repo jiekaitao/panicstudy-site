@@ -209,7 +209,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br>
       <hr>
       <br>
-      <center>
+      <!--center>
       <b><i>Support the project!</i></b><br><br>
       <div class="gfm-embed" data-url="https://www.gofundme.com/f/panicstudy/widget/medium"></div><script defer src="https://www.gofundme.com/static/js/embed.js"></script>
       <br>
@@ -218,7 +218,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <b><i>Support my supply of adenosine inhibitors!</i></b><br>
       <br>
       <a href="https://www.buymeacoffee.com/jietao"><img src="https://img.buymeacoffee.com/button-api/?text=C8H10N4O2-ate me!&emoji=&slug=jietao&button_colour=FFDD00&font_colour=000000&font_family=Comic&outline_colour=000000&coffee_colour=ffffff" /></a>
-    </center>
+    </center-->
     <br>
     <hr>
       <br>
