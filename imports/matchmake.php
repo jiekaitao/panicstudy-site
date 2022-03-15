@@ -194,10 +194,18 @@ function matchmake($link) {
 
     $proceedWithTutoring = true;
 
+
+
+
     //TEMPORARY BETA TESTING LINE
-    if($$tuteeTutorRatio != 0.4) {
+    if(($$tuteeTutorRatio != 0.4) && (false)) {
         $proceedWithTutoring = false;
     }
+
+
+
+
+
 
     if(count($finalTutees) < 2) {
         //Too few tutees. DO NOT continue with tutoring
