@@ -66,7 +66,7 @@ $_SESSION['captcha-verified'] = false;
     <meta name="robots" content="index, follow">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="language" content="English">
-    <meta name="author" content="WRPC">
+    <meta name="author" content="Panic Study">
     <meta name="memes" content="yeet">
 <script src="js/jquery.min.js"></script>
 <script src="js/jquery.toast.js"></script>
@@ -80,28 +80,6 @@ $_SESSION['captcha-verified'] = false;
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
 <link rel="manifest" href="images/site.webmanifest">
-
-<!-- Redirect if mobile -->
-
-
-
-<script type="text/javascript" src="js/redirection-mobile.js"></script><script type="text/javascript">// <![CDATA[
-SA.redirection_mobile ({
-mobile_url : "panicstudy.com/mobile",
-});
-
-</script>
-
-<script type="text/javascript">
-if ((navigator.userAgent.match(/iPhone/i)) || (navigator.userAgent.match(/iPod/i))) {
-document.location("mobile.php");
-}
-
-if (screen.width <= 699) {
-document.location = "mobile.php";
-}
-</script>
-
 
 
 <!-- Global site tag (gtag.js) - Google Analytics -->

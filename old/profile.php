@@ -36,7 +36,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta name="robots" content="index, follow">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="language" content="English">
-    <meta name="author" content="WRPC">
+    <meta name="author" content="Panic Study">
     <meta name="memes" content="yeet">
 
     <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
@@ -97,7 +97,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
         <nav class="navbar navbar-dark align-items-start sidebar sidebar-dark accordion bg-gradient-primary p-0">
             <div class="container-fluid d-flex flex-column p-0" style='position: relative; top: -110px;'>
                 <a class="navbar-brand d-flex justify-content-center align-items-center sidebar-brand m-0" href="#">
-                    <div class="sidebar-brand-icon" style='opacity: 0;'><a src="https://github.com/rps-wrpc"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: -60px; max-width:35%; height: auto;'></img></a></div>
+                    <div class="sidebar-brand-icon" style='opacity: 0;'><a src="https://github.com/rps-Panic Study"><img src='./images/logo_OAuth.png' style='position: relative; top: -16px; right: -60px; max-width:35%; height: auto;'></img></a></div>
                     <div class="sidebar-brand-text mx-3"><span></span></div>
                 </a>
                 <hr class="sidebar-divider my-0">
@@ -160,7 +160,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
                                 <h6 class="text-primary font-weight-bold m-0">Projects Contributions</h6>
                             </div>
                             <div class="card-body">
-                                <h4 class="small font-weight-bold">WRPC SQL Back-end<span class="float-right">0%</span></h4>
+                                <h4 class="small font-weight-bold">Panic Study SQL Back-end<span class="float-right">0%</span></h4>
                                 <div class="progress progress-sm mb-3">
                                     <div class="progress-bar bg-danger" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"><span class="sr-only">0%</span></div>
                                 </div>
@@ -176,7 +176,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
                                 <div class="progress progress-sm mb-3">
                                     <div class="progress-bar bg-info" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"><span class="sr-only">0%</span></div>
                                 </div>
-                                <h4 class="small font-weight-bold">Total WRPC Contribution (Any project)<span class="float-right">0%</span></h4>
+                                <h4 class="small font-weight-bold">Total Panic Study Contribution (Any project)<span class="float-right">0%</span></h4>
                                 <div class="progress progress-sm mb-3">
                                     <div class="progress-bar bg-success" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"><span class="sr-only">0%</span></div>
                                 </div>

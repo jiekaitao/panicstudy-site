@@ -62,9 +62,9 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <p>and full liability in the event that a misdemeanor is taken in offense by your school’s administrators.</p>
 <br>
 <h1>Advertising</h1>
-<h2>WRPC's Endeavors</h2>
+<h2>Panic Study's Endeavors</h2>
 <p>As of 5/27/2020, this website costs $15 a month to run. In order to alleviate the costs of running this web app,
-WRPC installed ads. If we supersede this goal of $15, any remaining funds go to a targeted charitable organization.  As of 5/26/2020 the targeted fundraiser is the CDC<br>
+Panic Study installed ads. If we supersede this goal of $15, any remaining funds go to a targeted charitable organization.  As of 5/26/2020 the targeted fundraiser is the CDC<br>
   foundation. More information can be found <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/fundraiser">here.</a><br><br>
 <h2>Ranks</h2>
 <p>For the purposes of these Terms and Conditions:</p>

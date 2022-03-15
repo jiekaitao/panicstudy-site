@@ -23,7 +23,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>WRPC Account Settings - <?php echo htmlspecialchars($_SESSION["username"]); ?></title>
+    <title>Panic Study Account Settings - <?php echo htmlspecialchars($_SESSION["username"]); ?></title>
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css?h=b9803a1048f9c013df68af855ba2b8b8">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.0/css/all.css">
@@ -34,7 +34,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
         <nav class="navbar navbar-dark align-items-start sidebar sidebar-dark accordion bg-gradient-primary p-0">
             <div class="container-fluid d-flex flex-column p-0" style='position: relative; top: -110px;'>
                 <a class="navbar-brand d-flex justify-content-center align-items-center sidebar-brand m-0" href="#">
-                    <div class="sidebar-brand-icon"><a src="https://github.com/rps-wrpc"><img src='./images/logo_OAuth.png' style='position: absolute; margin-top: 16px; margin-right: 10px;'></img></a></div>
+                    <div class="sidebar-brand-icon"><a src="https://github.com/rps-Panic Study"><img src='./images/logo_OAuth.png' style='position: absolute; margin-top: 16px; margin-right: 10px;'></img></a></div>
                     <div class="sidebar-brand-text mx-3"><span></span></div>
                 </a>
                 <hr class="sidebar-divider my-0">
@@ -76,7 +76,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                     <div class="dropdown-menu dropdown-menu-right dropdown-list dropdown-menu-right animated--grow-in"
                                         role="menu">
                                         <h6 class="dropdown-header">alerts center</h6>
-                                        <a class="d-flex align-items-center dropdown-item" href="https://github.com/rps-wrpc/wanted" target="_blank">
+                                        <a class="d-flex align-items-center dropdown-item" href="https://github.com/rps-Panic Study/wanted" target="_blank">
                                             <div class="mr-3">
                                                 <div class="bg-primary icon-circle"><i class="fas fa-file-alt text-white"></i></div>
                                             </div>
@@ -173,7 +173,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                 <h6 class="text-primary font-weight-bold m-0">Projects Contributions</h6>
                             </div>
                             <div class="card-body">
-                                <h4 class="small font-weight-bold">WRPC SQL Back-end<span class="float-right">0%</span></h4>
+                                <h4 class="small font-weight-bold">Panic Study SQL Back-end<span class="float-right">0%</span></h4>
                                 <div class="progress progress-sm mb-3">
                                     <div class="progress-bar bg-danger" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"><span class="sr-only">0%</span></div>
                                 </div>
@@ -189,7 +189,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                 <div class="progress progress-sm mb-3">
                                     <div class="progress-bar bg-info" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"><span class="sr-only">0%</span></div>
                                 </div>
-                                <h4 class="small font-weight-bold">Total WRPC Contribution (Any project)<span class="float-right">0%</span></h4>
+                                <h4 class="small font-weight-bold">Total Panic Study Contribution (Any project)<span class="float-right">0%</span></h4>
                                 <div class="progress progress-sm mb-3">
                                     <div class="progress-bar bg-success" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"><span class="sr-only">0%</span></div>
                                 </div>
@@ -289,7 +289,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                                     <div class="form-group"><label for="bio"><strong>Bio</strong><br></label><textarea class="form-control" rows="4" name="bio" maxlength="500" placeholder="<?php echo htmlspecialchars($_SESSION["bio"]); ?>"></textarea></div>
                                     <div class="form-group">
                                     <!--if empty, assume False-->
-                                        <div class="custom-control custom-switch"><input class="custom-control-input" type="checkbox" id="formCheck-1" name="private" value="private"><label class="custom-control-label" for="formCheck-1"><strong>Show only to WRPC members</strong></label></div>
+                                        <div class="custom-control custom-switch"><input class="custom-control-input" type="checkbox" id="formCheck-1" name="private" value="private"><label class="custom-control-label" for="formCheck-1"><strong>Show only to Panic Study members</strong></label></div>
                                     </div>
                                     <div class="form-group"><button class="btn btn-primary btn-sm" type="submit">Save Settings</button></div>
                                 </form>
@@ -326,7 +326,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     </div>
     <footer class="bg-white sticky-footer">
         <div class="container my-auto">
-            <div class="text-center my-auto copyright"><span>Copyright © WRPC 2020</span></div>
+            <div class="text-center my-auto copyright"><span>Copyright © Panic Study 2020</span></div>
         </div>
     </footer>
     </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a></div>
