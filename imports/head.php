@@ -1,4 +1,16 @@
 <?php
+
+
+if (!isset($_COOKIE['firsttime']))
+{ 
+  
+setcookie("firsttime", "y", (time() + (10 * 365 * 24 * 60 * 60))); 
+$_SESSION['firsttime_msg'] = "y";
+
+}
+
+
+
 $uid = $_SESSION['id'];
 //HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
 // Include config file for refreshdata (inherited from imports/login.php)
@@ -112,15 +124,6 @@ if($_SESSION['status'] == "admin") {require_once($_SERVER['DOCUMENT_ROOT']."/imp
 
   <head>
   <?php 
-  
-   //DEVELOPER LOCK 
-
-
-   /*
-  if($_SESSION['webpass']!=getenv('DEV_PASS')) {
-    header("Location: locked.php");
-  }
-  */
 
 
   
@@ -135,6 +138,7 @@ $_SESSION['loginReqSource'] = "head";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 }
+
 ?>
 
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>

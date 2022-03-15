@@ -914,5 +914,50 @@ $.toast({
 });
 </script>
 <?php } ?> 
+
+
+
+
+
+
+
+<?php if($_SESSION['firsttime_msg']=="y") { 
+$_SESSION['firsttime_msg']="n";
+?>
+<script>
+$.toast({
+  heading: 'Information',
+  text: 'Welcome to Panic Study! The site is still on the way out of "beta testing" so bug reporting to support@panicstudy.com is extremely appreciated. Thank you.',
+  icon: 'info',
+  showHideTransition: 'fade', // fade, slide or plain
+  allowToastClose: true, // Boolean value true or false
+  hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+  textAlign: 'left',  // Text alignment i.e. left, right or center
+  loader: true,  // Whether to show loader or not. True by default
+}) 
+</script>
+
+
+
+<script>
+$.toast({
+    text: "Attention Riviera Bulldogs. Please make sure you sign up with your <u><b>rivieraschools.com</b></u> email so you can be included in the school's online study club!", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?>
+
 </footer>
 </html>
