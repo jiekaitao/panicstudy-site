@@ -433,8 +433,7 @@
               <hr>
               <span style='color: darkblue;'>You can add up to five SAQs.
               These questions are prioritized during sessions and your tutors will <br>
-              <br>
-              start off tutoring session by going over them with you.<br>
+              start off tutoring session by going over them with you.<br><br>
             
               After you work through them, they get moved into the categories at the top.</span>
               <br>
