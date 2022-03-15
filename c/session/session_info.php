@@ -248,7 +248,14 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
         </tr>
 
         <tr style='background-color: white;'>
-          <td><?php echo htmlspecialchars(date("F j, Y, g:i a", getAgreedTime($link, $sid))); ?></td>
+          <td><?php 
+
+          if(($agreed_time = getAgreedTime($link, $sid)) == null) { ?>
+            <p style='color: red;'>Not set yet</p>
+          <?php } else {
+          echo htmlspecialchars(date("F j, Y, g:i a", $agreed_time)); 
+          }
+          ?></td>
           <td><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> Minutes</td>
           <td><b style='color: blue;'><?php echo htmlspecialchars(sizeof($id_tutee_array)); ?></b></td>
         </tr>

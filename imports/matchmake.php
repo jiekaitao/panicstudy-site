@@ -87,6 +87,7 @@ function matchmake($link) {
         $upper_limit = 7;
     }
 
+
     for($i = 0; $i <= $upper_limit; $i++) {
         $row = mysqli_fetch_assoc($tutees_rows);
 
@@ -193,6 +194,11 @@ function matchmake($link) {
 
     $proceedWithTutoring = true;
 
+    //TEMPORARY BETA TESTING LINE
+    if($$tuteeTutorRatio != 0.4) {
+        $proceedWithTutoring = false;
+    }
+
     if(count($finalTutees) < 2) {
         //Too few tutees. DO NOT continue with tutoring
         $proceedWithTutoring = false;
@@ -200,7 +206,9 @@ function matchmake($link) {
 
     if(count($finalTutees) > 6) {
         //Too many tutees. DO NOT continue with tutoring
+        //This shouldn't happen
         $proceedWithTutoring = false;
+        die("Error 988x.45 - Please report this bug to support@panicstudy.com");
     }
 
     if(!isset($user_id_grammar_tutor)) {
@@ -212,6 +220,19 @@ function matchmake($link) {
         //Grammar tutor is missing
         $proceedWithTutoring = false;
     }
+
+    /*
+    $total_unix_timestamps = 0;
+    foreach($finalTutees as $tutee) {
+        $total_unix_timestamps = $total_unix_timestamps + getTuteeTimeEnlisted($link, $tutee);
+    }
+    $avg_tutee_waittime = $total_unix_timestamps / sizeof($finalTutees);
+
+    if($avg_tutee_waittime < 43200) {
+        //The average amount of time that everyone has waited is less than 12 hours.
+        //To prevent the algorithm from being too trigger happy, this is here.
+        $proceedWithTutoring = false;
+    }*/
 
     //print("<br>");
     //print("<br>");

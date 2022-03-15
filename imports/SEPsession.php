@@ -497,8 +497,7 @@ function endSEPsession($link, $session_id) {
         }
 
         $everyone = array_merge($tutee_list, $tutor_list);
-        include_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
-
+        require_once $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
         if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
         foreach($everyone as $person) {

@@ -28,7 +28,7 @@ if($text == "/clear") {
 
 } elseif($text == "/nick") {
     
-    $_SESSION['username_chatroom'] = "jietao#3375";
+    $_SESSION['username_chatroom'] = "test#3375";
     
 } else {
 
