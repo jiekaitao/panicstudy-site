@@ -316,7 +316,7 @@
 <div id="iframe" style='display: none; position: relative; top: 100px;'>
 <h2>Question Viewer</h2>
   <hr>
-    <iframe id="frame" width="70%" height="46%" frameBorder="0" src=""></iframe>
+    <iframe id="frame" width="90%" height="66%" frameBorder="0" src=""></iframe>
   <hr>
 </div>
 </center>
