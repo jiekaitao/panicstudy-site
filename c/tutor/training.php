@@ -970,7 +970,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
         <ul>
             <br>
             <br>
-            <li><b style='color: darkslategrey;'>personal Study Plan (PSP)</b> - Profiles of each individual tutee containing <b>past questions</b> 
+            <li><b style='color: darkslategrey;'>Personal Study Plan (PSP)</b> - Profiles of each individual tutee containing <b>past questions</b> 
             that the tutee missed. They become accessible to you <b>as soon as</b> you get matched with your session's group. <b style="color: green;">This will be located 
             in the portal. </b>You lose access to them <b>12 hours</b> after the tutoring session occured.</li>
             <li><b style='color: darkslategrey;'>Session Group Chat</b> - This will also be found in the portal when you get matched with your session's group.</li>
