@@ -29,10 +29,10 @@ function getHeaderMode() {
   $_SESSION['page']=='Student Educator Program' ||
   $_SESSION['page']=='Manage Admins' ||
   $_SESSION['page']=='Manage Club' ||
-  $_SESSION['page']=='SEP - Getting Started as a Tutor' ||
-  $_SESSION['page']=='SEP - SAT Tutees Sign Up' ||
+  $_SESSION['page']=='SAT/ACT Tutoring' ||
+  $_SESSION['page']=='Subject Tutoring' ||
+  $_SESSION['page']=='Getting Started as an SAT/ACT Tutor' ||
   $_SESSION['page']=='Check Hours Admin') { 
-
   //CLUBS HEADER MODE
   return 2;
 
@@ -137,18 +137,18 @@ function checkSEPmisc() { ?>
 
   if (
   
-  $_SESSION['page']=='Student Educator Program' || 
-  $_SESSION['page']=='SEP - Getting Started as a Tutor') { ?>
+  $_SESSION['page']=='SAT/ACT Tutoring' || 
+  $_SESSION['page']=='Getting Started as an SAT/ACT Tutor') { ?>
   
-  <a href="#" class="active">SEP</a><?php } else { ?>
-  <a href="#">SEP</a><?php } ?>
+  <a href="#" class="active">SAT / ACT</a><?php } else { ?>
+  <a href="#">SAT / ACT</a><?php } ?>
 
 
   <ul class="dropdown">
       <li><hr></li>
-        <li><b><i style='margin-left: 5px;'>The SEP is live!</i></b></li>
+        <li><b><i style='margin-left: 5px;'>SAT Tutoring is Live!</i></b></li>
         <li><hr></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">About the SEP</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">Find Out More</a></li>
         <li><hr></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee">Get Free Tutoring</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start">Become a Tutor</a></li>
@@ -156,11 +156,39 @@ function checkSEPmisc() { ?>
       </ul>
   </li>
 
-
-
-  
-  
 <?php } 
+
+
+
+
+function checkSubjectTutoringMisc() { ?>
+
+  <li class="has-children">   
+  <?php
+
+  if (
+  
+  $_SESSION['page']=='Subject Tutoring' || 
+  $_SESSION['page']=='f') { ?>
+  
+  <a href="#" class="active">Subject</a><?php } else { ?>
+  <a href="#">Subject</a><?php } ?>
+
+
+  <ul class="dropdown">
+      <li><hr></li>
+        <li><b><i style='margin-left: 5px;'>Subject Tutoring is Live!</i></b></li>
+        <li><hr></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subjects">Find Out More</a></li>
+        <li><hr></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subjects">Get Free Tutoring</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start_subjects">Become a Tutor</a></li>
+        <li><br></li>
+      </ul>
+  </li>
+
+<?php } 
+
 
 
 function checkClubMisc() { ?>
@@ -435,8 +463,9 @@ if($headerMode == 2) {
               checkSetActive("c/psp", "Personal Study Plan", "PSP"); 
             }
             
-   
             checkSEPmisc();
+
+            checkSubjectTutoringMisc();
 
             checkClubmisc(); 
 

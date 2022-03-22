@@ -28,7 +28,7 @@
     }
 
 
-    $_SESSION['page'] = "SEP - Getting Started as a Tutor";
+    $_SESSION['page'] = "Getting Started as an SAT/ACT Tutor";
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 

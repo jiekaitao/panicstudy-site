@@ -30,7 +30,7 @@
     }
 
 
-    $_SESSION['page'] = "Student Educator Program";
+    $_SESSION['page'] = "SAT/ACT Tutoring";
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
@@ -223,10 +223,10 @@
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Student Educator Program</h1>
+        <h1 class="text-white font-weight-bold">SAT / ACT Peer Tutoring</h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
-          <span class="text-white"><strong>Student Educator Program (SEP)</strong></span>
+          <span class="text-white"><strong>SAT / ACT Peer Tutoring (Student Educator Program)</strong></span>
         </div>
       </div>
     </div>
@@ -246,7 +246,7 @@
         </a>
       </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Student Educator Program</h2>
+            <h2 class="section-title mb-3">Student Educator Program <br>(SAT / ACT)</h2>
             <p class="lead">Your school has the student educator program active.<br>
         <p>Become a peer tutor to get community service hours signed by your school.</p>
         <br>
@@ -254,7 +254,7 @@
             <li>Work through hard <b>SAT Grammar/Math</b> (Calc | No Calc) problems with your tutor(s)!</li>
             <li><b>Flexible scheduling</b> for both tutors and tutees. Use our on-site chatrooms to arrange a good time. </li>
             <li>To ensure the session quality, we use a <b>matching algorithm</b> to balance tutors and tutees.</li>
-            <li>Everything is <b>FREE!</b></li>
+            <li>Add on and address questions in your <b>personal study plan</b>!</li>
       </ul>
       <br>
       <b> Hover over the cards for more options. </b>
@@ -286,10 +286,10 @@
 
 <div class="container">
 <div class="row align-items-center">
-<div class="container" style='position: relative; bottom: 455px; left: -50px;'>
-  <div class="card">
+<div class="container" style='position: relative; bottom: 455px; right: 30px;'>
+  <div class="card" style='width: 550px;'>
     <div class="imgBx">
-      <img src="https://jiekaitao.github.io/assets/ps-img/sep_sat_less.gif" style='position: relative; bottom: 250px;'>
+      <img src="https://jiekaitao.github.io/assets/ps-img/sep_sat_less.gif" style='position: relative; bottom: 250px; left: 305px;'>
     </div>
     <div class="contentBx">
     <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
@@ -315,8 +315,8 @@
 </div>
 
 <div style='position: absolute;'>
-<div class="container" style='position: relative; left: 410px; bottom: 907px; pointer-events: none; opacity: 0.7;' disabled>
-  <div class="card">
+<div class="container" style='position: relative; left: 560px; bottom: 907px; pointer-events: none; opacity: 0.7;' disabled>
+  <div class="card" style='width: 550px;'>
     <div class="imgBx">
       <img src='https://jiekaitao.github.io/assets/ps-img/sep_act.png'>
     </div>
@@ -337,41 +337,6 @@
     <span style='position: relative; left: 15px; top: 8px;'><i style='color: white;'>Coming soon...</i></span>
 
   </div>
-</div>
-</div>
-
-
-
-
-
-<div class="container">
-<div class="row align-items-center">
-<div style='position: absolute;'>
-<div class="container" style='position: relative; left: 850px; bottom: 679px; pointer-events: none; opacity: 0.7;' disabled>
-  <div class="card">
-    <div class="imgBx">
-      <img src='https://jiekaitao.github.io/assets/ps-img/sep_subject.png' style='scale: 0.6'>
-    </div>
-    <div class="contentBx">
-    <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
-      <h2>Subject Tutoring</h2>
-      <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
-      <div class="size">
-        <h3>Section</h3>
-        <span style='width: 63px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/sat_start?subject=math`;">Math</span>
-        <hr>
-        <span style='width: 85px;' >Grammar</span>
-        <hr>
-        <span style='width: 68px;'>Science</span>
-      </div>
-    </div>
-
-    <span style='position: relative; left: 15px; top: 8px;'><i style='color: white;'>Coming soon...</i></span>
-
-  </div>
-</div>
-</div>
-</div>
 </div>
 </div>
 
@@ -396,9 +361,9 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
         <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
 
           <?php if(!$passedTutorQuiz) { ?>
-          <h2>Become a Peer Student Educator</h2>
+          <h2>Become an SAT/ACT Tutor</h2>
           <?php } else { ?>
-          <h2>Enlist/Standby as a Peer Student Educator</h2>
+          <h2>Enlist/Standby as an SAT/ACT Tutor</h2>
           <?php } ?>
 
           <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>

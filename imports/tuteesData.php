@@ -6,7 +6,6 @@
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
-
 function getTuteeStatus($link, $user_id) {
     $sql = "SELECT status FROM tutees WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -209,6 +208,21 @@ function addTutee($link, $uid) {
         return false;
     }
     mysqli_stmt_close($stmt);
+}
+
+
+function checkEnlistedORActive($link, $user_id) {
+    if(
+    (getTuteeStatus($link, $user_id) == "SAT.waiting") || 
+    (getTuteeStatus($link, $user_id) == "SUBJECT.waiting") 
+    ) {
+        return "waiting";
+    } elseif (
+        (getTuteeStatus($link, $user_id) == "SAT.active") || 
+        (getTuteeStatus($link, $user_id) == "SUBJECT.active")
+    ) {
+        return "active";
+    }
 }
 
 
