@@ -251,4 +251,51 @@ function addTutor($link, $uid) {
 }
 
 
+
+
+
+
+
+
+function checkEnlistedORActiveTutors($link, $user_id) {
+    //Number code
+    //Any positive int is an active tutor
+    //0 - Not enlisted
+    //1 - Enlisted for SAT
+    //2 - Enlisted for ACT
+    //3 - Enlisted for subject tutoring
+
+    //99 - active tutor
+    
+    $tutorStatus = getTutorStatus($link, $user_id);
+
+    if($tutorStatus == "standby") {
+        return 0;
+    }
+
+    if($tutorStatus == "enlisted") {
+        if(
+            ($tutorStatus == "SAT.MATH") || 
+            ($tutorStatus == "SAT.GRAMMAR") 
+        ) {
+            return 1;
+        } elseif (
+            ($tutorStatus == "ACT.MATH") || 
+            ($tutorStatus == "ACT.GRAMMAR") 
+        ) {
+            return 2;
+        } elseif (
+            ($tutorStatus == "SUBJECT")
+        ) {
+            return 3;
+        }
+    }
+
+
+
+    if($tutorStatus == "tutoring") {
+        return 99;
+    }
+}
+
 ?>

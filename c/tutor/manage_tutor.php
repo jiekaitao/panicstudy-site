@@ -337,16 +337,20 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <tr style='background-color: white;'>
                   <td><b><u>Tutoring</u></u></b>
 
-                  <?php if(getTutorStatus($link, $uid) == "enlisted") { ?><b style='color: lime'>&#11044;</b> - Enlisted<br> <?php } ?>
-                  <?php if(getTutorStatus($link, $uid) == "standby") { ?><b style='color: tomato'>&#11044;</b> - On Standby<?php } ?>
-                  <?php if(getTutorStatus($link, $uid) == "tutoring") { ?><b style='color: violet'>&#11044;</b> - Tutoring<br><br><?php } ?>
+                  <?php
+                  $tutorStatus = getTutorStatus($link, $uid) == "enlisted";
+                  
+                  
+                  if($tutorStatus == "enlisted") { ?><b style='color: lime'>&#11044;</b> - Enlisted<br> <?php } ?>
+                  <?php if($tutorStatus == "standby") { ?><b style='color: tomato'>&#11044;</b> - On Standby<?php } ?>
+                  <?php if($tutorStatus == "tutoring") { ?><b style='color: violet'>&#11044;</b> - Tutoring<br><br><?php } ?>
 
 
                   </td>
                   <td>You can only enlist as one type of tutor at a time. Your priority in the matching 
                       algorithm is proportional to the time you wait. <b>We'll send you an email when you
                       get matched with a group. <hr>
-                      <?php if(getTutorStatus($link, $uid) == "standby") { ?>
+                      <?php if($tutorStatus == "standby") { ?>
                         <span style='color: black;'>
                           You are currently <u style='color: darkred;'>not</u> enlisted as a tutor. <br>
                           You will not be matched for a group session.<br><br>

@@ -80,7 +80,7 @@
               <br>
               <br>
 
-            <span style="opacity: 0.2;"><b>Coming Soon:</b> Form a study pact so your school can exchange tutoring services with other schools, orphanages, or anywhere that needs your skills and abilities. If you save an impoverished family $30 in tutoring fees, you effectively save that family a day’s food budget<b><i>.</b></i></span>
+            <span style="opacity: 0.2;"><b>Coming Soon:</b> Form a study pact so your school can exchange tutoring services with other schools, foster homes, or anywhere that needs your skills and abilities. If you save an impoverished family $30 in tutoring fees, you effectively save that family a day’s food budget<b><i>.</b></i></span>
 
             </p>
             <br>

@@ -211,18 +211,32 @@ function addTutee($link, $uid) {
 }
 
 
-function checkEnlistedORActive($link, $user_id) {
-    if(
-    (getTuteeStatus($link, $user_id) == "SAT.waiting") || 
-    (getTuteeStatus($link, $user_id) == "SUBJECT.waiting") 
+function checkEnlistedORActiveTutees($link, $user_id) {
+    //Number code
+    //0 - not enlisted for tutoring
+    //1 - waiting for a tutoring session
+    //2 - actively in a tutoring session
+
+    $tuteeStatus = getTuteeStatus($link, $user_id);
+    if (
+        ($tuteeStatus == "STANDBY")
     ) {
-        return "waiting";
+        return 0;
+    } elseif(
+    ($tuteeStatus == "SAT.waiting") || 
+    ($tuteeStatus == "ACT.waiting") || 
+    ($tuteeStatus == "SUBJECT.waiting") 
+    ) {
+        return 1;
     } elseif (
-        (getTuteeStatus($link, $user_id) == "SAT.active") || 
-        (getTuteeStatus($link, $user_id) == "SUBJECT.active")
+        ($tuteeStatus == "SAT.active") || 
+        ($tuteeStatus == "ACT.active") || 
+        ($tuteeStatus == "SUBJECT.active")
     ) {
-        return "active";
+        return 2;
     }
+
+    return 0;
 }
 
 

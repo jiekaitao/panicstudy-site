@@ -414,7 +414,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <h2 class="section-title mb-3">1.4 - Who Exactly am I Tutoring?</h2>
             <hr>
             <p class="lead">You are tutoring email-verified students from your school. If you school has opted-in to 
-              any <b>study pacts</b> (connections with other schools, orphanages, or other organizations), 
+              any <b>study pacts</b> (connections with other schools, foster homes, or other organizations), 
               then you may be tutoring from a wider pool of tutees. <br>
 
             <li><b>Important things</b> to note about the matching algorithm:
@@ -698,7 +698,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <li>Then, get right into <b>business</b> - Ask the group when is a good time to meet up virtually.</li>
             <li>If you are tutoring people from the same school, you will have <u>access to their school email addresses</u>.
                 If they are not responding in the session group chat, <b>write them an email</b>.</li>
-            <li>If you are tutoring people in a study pact, which are connections of tutoring services between schools, orphanages, or other locations, 
+            <li>If you are tutoring people in a study pact, which are connections of tutoring services between schools, foster homes, or other locations, 
               then we will give you an email address that fowards to them.</li>
         </ol>
         <hr>
