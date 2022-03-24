@@ -232,7 +232,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row mb-5">
           <div class="col-12 text-center" data-aos="fade">
-            <h2 class="section-title mb-3">Thank you to all who supported and contributed to this project! <i class="fas fa-heart"></i></h2>
+            <h2 class="section-title mb-3">Dedicated to the inspiring Ms. Davis, who linked everything from sentence clauses to people. <i class="fas fa-heart"></i></h2>
      </div>
     </div>
    </div>
