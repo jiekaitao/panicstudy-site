@@ -114,7 +114,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>Evan Gerson</td>
-          <td>Assistance in UI/UX Decisions and 3 Notable Hours of Front-End Development</td>
+          <td>Assistance in UI/UX Decisions</td>
         </tr>
         <tr>
           <td>Mr. Brett Bernstein</td>
@@ -130,7 +130,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>Andrew Tamayo</td>
-          <td>Assistance in UI/UX Decisions and 4 Notable Hours of Hours Back-End Development</td>
+          <td>Assistance in UI/UX Decisions</td>
         </tr>
         <tr>
           <td>Ellis Bywater</td>

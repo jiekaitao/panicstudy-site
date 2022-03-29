@@ -138,7 +138,8 @@ $countSessions = getClubSessionsTaughtCount($link, $club_id);
               </tr>
 
               <?php
-                $sql = 'SELECT id, name, email, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
+                //$sql = 'SELECT id, name, email, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
+                $sql = 'SELECT id, name, email, total_hours FROM users WHERE domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
 
                 $result=mysqli_query($link,$sql);
                 
