@@ -23,7 +23,7 @@ if(!(($logic == "standby") || ($logic == "enlisted") || ($logic == "tutoring")))
 }
 
 $tuteeStatus = getTuteeStatus($link, $uid);
-if($tuteeStatus != "STANDBY") {
+if(($tuteeStatus != "STANDBY") || ($tuteeStatus == null)) {
     $_SESSION['SEP_status_conflict'] = "tutee wannabe tutor";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
     exit();
