@@ -23,7 +23,6 @@ if(!(($logic == "standby") || ($logic == "enlisted") || ($logic == "tutoring")))
 }
 
 $tuteeStatus = getTuteeStatus($link, $uid);
-die(print_r($tutees));
 if($tuteeStatus != "STANDBY") {
   if($tuteeStatus != false) {
     $_SESSION['SEP_status_conflict'] = "tutee wannabe tutor";
