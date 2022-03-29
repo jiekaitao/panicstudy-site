@@ -94,6 +94,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 <style>
 
+body {
+  overflow-x: hidden;
+}
+
 .btn {
   content: "";
   position: absolute;
