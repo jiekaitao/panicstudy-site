@@ -20,9 +20,11 @@ if($tutorStatus == "tutoring") {
 }
 
 if(($tutorStatus == "enlisted") || ($tuteeStatus == null)) {
-  $_SESSION['SEP_status_conflict'] = "tutor_wannabe_tutee";
-  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
-  exit();
+  if($tutorStatus != null) {
+    $_SESSION['SEP_status_conflict'] = "tutor_wannabe_tutee";
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+    exit();
+  }
 }
 
 if(getTuteeStatus($link, $uid) == false) {
