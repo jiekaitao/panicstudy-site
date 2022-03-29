@@ -19,8 +19,8 @@ if($tutorStatus == "tutoring") {
   exit();
 }
 
-if(($tutorStatus == "enlisted") || ($tuteeStatus == null)) {
-  if($tutorStatus != null) {
+if($tutorStatus == "enlisted") {
+  if($tutorStatus != false) {
     $_SESSION['SEP_status_conflict'] = "tutor_wannabe_tutee";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
     exit();
