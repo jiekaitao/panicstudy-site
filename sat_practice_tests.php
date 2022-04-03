@@ -45,15 +45,15 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
                 
                 <?php if($i == 2) { ?>
 
-                    <li><a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-sat-practice-test-2.pdf'>Practice Test <?php echo htmlspecialchars($i); ?></a> <span style='font-size: 12px;'>(HubSpot)</span> || <a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-scoring-sat-practice-test-2.pdf'>Scoring Guide</li>
+                    <li><a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-sat-practice-test-2.pdf' target="_blank">Practice Test <?php echo htmlspecialchars($i); ?></a> <span style='font-size: 12px;'>(HubSpot)</span> || <a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-scoring-sat-practice-test-2.pdf' target="_blank">Scoring Guide</li>
                     <br>
                 <?php } elseif($i == 4) { ?>
 
-                    <li><a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-sat-practice-test-4.pdf'>Practice Test <?php echo htmlspecialchars($i); ?></a> <span style='font-size: 12px;'>(HubSpot)</span> || <a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-scoring-sat-practice-test-4.pdf'>Scoring Guide</li>
+                    <li><a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-sat-practice-test-4.pdf' target="_blank">Practice Test <?php echo htmlspecialchars($i); ?></a> <span style='font-size: 12px;'>(HubSpot)</span> || <a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-scoring-sat-practice-test-4.pdf'  target="_blank">Scoring Guide</li>
                     <br>
                 <?php } else { ?>
                     
-                    <li><a href='https://satsuite.collegeboard.org/media/pdf/sat-practice-test-<?php echo htmlspecialchars($i); ?>.pdf'>Practice Test <?php echo htmlspecialchars($i); ?></a> <span style='font-size: 12px;'>(CollegeBoard)</span> || <a href='https://satsuite.collegeboard.org/media/pdf/scoring-sat-practice-test-<?php echo htmlspecialchars($i); ?>.pdf'>Scoring Guide</li>
+                    <li><a href='https://satsuite.collegeboard.org/media/pdf/sat-practice-test-<?php echo htmlspecialchars($i); ?>.pdf' target="_blank">Practice Test <?php echo htmlspecialchars($i); ?></a> <span style='font-size: 12px;'>(CollegeBoard)</span> || <a href='https://satsuite.collegeboard.org/media/pdf/scoring-sat-practice-test-<?php echo htmlspecialchars($i); ?>.pdf' target="_blank">Scoring Guide</li>
                     <br>
                 
                 <?php } ?>

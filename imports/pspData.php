@@ -40,13 +40,87 @@ function formQuestionPool($link, $id_tutee_array) {
 
     arsort($duplicateQuestions);
     
-    //removes all instances of questions with one instance
+    //removes all questions with one instance
     if (($key = array_search(1, $duplicateQuestions)) !== false) {
         unset($duplicateQuestions[$key]);
     }
 
     $question_pool = $duplicateQuestions;
+    $question_pool_MATH = array();
+    $question_pool_GRAMMAR = array();
 
+
+    //Add 30 random math questions and 30 random grammar questions
+    $rand_factor = rand(1,4);
+
+        if($rand_factor == 1) {
+            //cluster tests (1-3)
+            $x_test_lower_bound = 1;
+        } elseif ($rand_factor == 2) {
+            //cluster tests (3-5)
+            $x_test_lower_bound = 3;
+        } elseif ($rand_factor == 3) {
+            //cluster tests (5-7)
+            $x_test_lower_bound = 5;
+        } elseif ($rand_factor == 4) {
+            //cluster tests (7-10)
+            $x_test_lower_bound = 7;
+        }
+        
+
+        if($x_test_lower_bound != 7) {$upper_bound_factor = 2;} else {$upper_bound_factor = 3;}
+        $upper_bound = $x_test_lower_bound + $upper_bound_factor;
+
+        for($x_test = $x_test_lower_bound; $x_test <= $upper_bound; $x_test++) {
+
+            for($xm = 1; $xm < 6; $xm++) {
+                $m_section = rand(3,4);
+
+                if($m_section == 3) {
+                    $m_question = rand(8,20);
+                } elseif($m_section == 4) {
+                    //Questions 1-38 but 
+                    $choose_grid_or_write = rand(1,2);
+
+                    if($choose_grid_or_write == 1) { 
+                        //Grid (omit the first 6 questions because they are too easy)
+                        //Later on, put in a "difficulty" factor that increases the minimum question # depending on SAT group score
+                        $m_question = rand(7,30);
+                    } else {
+                        //write-in
+                        $m_question = rand(31,38);
+                    }
+                }
+
+                $question_str_m = $x_test . "." . $m_section . "." . $m_question;
+                array_push($question_pool_MATH, $question_str_m);
+            }
+
+            for($xg = 1; $xg < 6; $xg++) {
+                $g_question = rand(1,44);
+
+                $question_str_g = $x_test . ".2." . $g_question;
+                array_push($question_pool_GRAMMAR, $question_str_g);
+            }
+        }
+        
+
+
+    $combined_random_questions = array_merge($question_pool_GRAMMAR, $question_pool_MATH);
+    $upper_lim = sizeof($combined_random_questions);
+    for($h = 0; $h < $upper_lim; $h++) {
+        if($question_pool_GRAMMAR[$h] != null) {
+            array_push($question_pool, $question_pool_GRAMMAR[$h]);
+        }
+        if($question_pool_MATH[$h] != null) {
+            array_push($question_pool, $question_pool_MATH[$h]);
+        }
+    }
+
+
+
+    //first prioritize SAQs
+    //then test with the most questions in them
     //Add saqs to beginning of list
     foreach($id_tutee_array as $id_tutee => $score) {
         $saqv = getPSPsaqs($link, $id_tutee);
@@ -56,39 +130,6 @@ function formQuestionPool($link, $id_tutee_array) {
         }
         }
     }
-
-    //Add 30 random math questions and 30 random grammar questions
-    
-    for($p = 0; $p < 31; $p++) {
-        $m_test = rand(1,10);
-        $m_section = rand(3,4);
-
-        if($m_section == 3) {
-            $m_question = rand(8,20);
-        } elseif($m_section == 4) {
-            //Questions 1-38 but 
-            $choose_grid_or_write = rand(1,2);
-
-            if($choose_grid_or_write == 1) { 
-                //Grid (omit the first 6 questions because they are too easy)
-                $m_question = rand(7,30);
-            } else {
-                //write-in
-                $m_question = rand(31,38);
-            }
-        }
-
-        $question_str_m = $m_test . "." . $m_section . "." . $m_question;
-        array_push($question_pool, $question_str_m);
-
-
-        $g_test = rand(1,10);
-        $g_question = rand(1,44);
-
-        $question_str_g = $g_test . ".2." . $g_question;
-        array_push($question_pool, $question_str_g);
-    }
-
 
 
 
@@ -143,6 +184,13 @@ function getMathQuestionsFromPool($question_pool) {
     return $return_array;
 }
 
+
+function getTestfromQuestion($question) {
+
+    $text = explode(".", $question);
+
+    return $text[0];
+}
 
 function getSectionFromQuestion($question) {
 

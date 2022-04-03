@@ -134,11 +134,10 @@ $grammarTutor = getName($link, getEmail($link, getSessionGrammarTutor($link, $si
                     PSPs.
                 </li>
                 <hr>
-                <li>We're about to begin. 
-                    <?php echo htmlspecialchars($otherTutor); ?> and I will take turns sharing our screens
+                <li><?php echo htmlspecialchars($otherTutor); ?> and I will take turns sharing our screens
                 containing a math or grammar question.</li>
-                <li>We will give you about two minutes per question for you to actively attempt the question.</li>
-                <li>When you have a question, please wait for us to finish explaining the question's answer.</li>
+                <li>We will give you about two minutes per question for you to actively work through it.</li>
+                <li>If you need help on the question, please wait for us to finish explaining the question's answer. Then, feel free to unmute and ask for clarification.</li>
                 <li>We ask that you private message us your answers - no matter what you get - so that we can adjust your Personal Study Plans.</li>
                 <li>We may ask some of you to explain how you got to your answers so you can think in the perspective of the teacher.</li>
                 <li>We will then tie up the answer's explanation. We ask that you take active notes on our explanations!</li>

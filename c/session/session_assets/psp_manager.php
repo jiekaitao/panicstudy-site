@@ -68,7 +68,7 @@ print_r(getGrammarQuestionsFromPool($question_pool));
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">PSP Manager / Question Pool</h1>
         <div class="custom-breadcrumbs">
-        <span class="mx-2 slash">To return to the session manager,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
+        <span class="mx-2 slash">To return to the session manager,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session"><b><u>click here</u></b>.</a>
         </div>
       </div>
     </div>
@@ -161,6 +161,7 @@ print_r(getGrammarQuestionsFromPool($question_pool));
           <center>
           <div id="iframe">
           <h2>Question Pool</h2>
+          <span>Looking for the SAT practice tests? <a target="blank_" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/sat_practice_tests">Click here</a>.</span>
             <hr>
               <iframe id="frame" width="90%" height="900px" frameBorder="0" src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/get_current_q_section" scrolling="no" onload="resizeIframe(this)"></iframe>
             <hr>
@@ -250,7 +251,26 @@ function refresh_box() {
 
 
 
+<?php if(gettutor2($link, $sid) == $uid) { ?>
 
+<script>
+  $.toast({
+  text: "<b>YOU ARE TUTOR #2</b> Please remember to read the <a target='blank_' href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/script'> script (click here).", // Text that is to be shown in the toast
+  heading: 'Note', // Optional heading to be shown on the toast
+  icon: 'error', // Type of toast icon
+  showHideTransition: 'slide', // fade, slide or plain
+  allowToastClose: true, // Boolean value true or false
+  hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+  stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+  position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+  textAlign: 'left',  // Text alignment i.e. left, right or center
+  loader: true,  // Whether to show loader or not. True by default
+  loaderBg: '#9ec600',  // Background color of the toast loader
+});
+
+</script>
+
+<?php } ?>
 
 
 
