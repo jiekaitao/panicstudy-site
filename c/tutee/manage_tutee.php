@@ -421,16 +421,20 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <tr style='background-color: white;'>
               <td><b><u>Sign Up as a Tutee</u></u></b>
 
-              <?php if(getTuteeStatus($link, $uid) == "SAT.waiting") { ?><b style='color: lime'>&#11044;</b> <br>Looking for Tutoring. Waiting for a match.<br> <?php } ?>
-              <?php if(getTuteeStatus($link, $uid) == "STANDBY") { ?><b style='color: tomato'>&#11044;</b> <br> Not Looking For Tutoring.<?php } ?>
-              <?php if(getTuteeStatus($link, $uid) == "SAT.active") { ?><b style='color: violet'>&#11044;</b> <br> In an active or upcoming tutoring session.<br><br><?php } ?>
+              <?php 
+              
+              $tuteeStatus = getTuteeStatus($link, $uid);
+              
+              if($tuteeStatus == "SAT.waiting") { ?><b style='color: lime'>&#11044;</b> <br>Looking for Tutoring. Waiting for a match.<br> <?php } ?>
+              <?php if($tuteeStatus == "STANDBY") { ?><b style='color: tomato'>&#11044;</b> <br> Not Looking For Tutoring.<?php } ?>
+              <?php if($tuteeStatus == "SAT.active") { ?><b style='color: violet'>&#11044;</b> <br> In an active or upcoming tutoring session.<br><br><?php } ?>
 
 
               </td>
               <td>Sign up to be tutored for SAT. Your priority in the matching 
                   algorithm is proportional to the time you wait. <b>We'll send you an email when you
                   get matched with a group. <hr>
-                  <?php if(getTuteeStatus($link, $uid) == "STANDBY") { ?>
+                  <?php if($tuteeStatus == "STANDBY") { ?>
                     <span style='color: black;'>
                       You have indicated that you are currently <b><u style='color: darkred;'>not</u></b> looking for tutoring. <br><br>
                       You will not be matched for a group session.<br><br>
@@ -438,13 +442,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                         You have been off the tutee list since <?php echo htmlspecialchars(date('m/d/Y', getTuteeTimeEnlisted($link, $uid))); ?>.
                         <?php } ?> 
                     </span>
-                  <?php } elseif(getTuteeStatus($link, $uid) == "SAT.waiting") { ?>
+                  <?php } elseif($tuteeStatus == "SAT.waiting") { ?>
                     <span style='color: black;'>
                       You have indicated that you are currently <b><u style='color: green;'>are</u></b> looking for tutoring. <br><br>
                       You will eventually be matched for a group session.<br><br>
                       You have been on the pending tutor list since <?php echo htmlspecialchars(date('m/d/Y', getTuteeTimeEnlisted($link, $uid))); ?>.
                     </span>
-                  <?php } elseif(getTuteeStatus($link, $uid) == "SAT.active") { ?>
+                  <?php } elseif($tuteeStatus== "SAT.active") { ?>
                     <span style='color: red;'>
                       <b>You've been matched to a tutoring session. Please check the portal for more information.</b>
                     </span>
@@ -467,9 +471,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 </select>
                 <br><br-->
                 <select class="minimal" name="tutee_status">
-                  <option value='STANDBY' <?php if (getTuteeStatus($link, $uid) == "STANDBY") { ?>selected<?php } ?>><b>I don't want tutoring at the moment.</b></option>
+                  <option value='STANDBY' <?php if ($tuteeStatus == "STANDBY") { ?>selected<?php } ?>><b>I don't want tutoring at the moment.</b></option>
                   <option value='STANDBY'></option>
-                  <option value='SAT.waiting' <?php if (getTuteeStatus($link, $uid) == ("SAT.waiting")) { ?>selected<?php } ?>>I'm looking for SAT tutoring.</option>
+                  <option value='SAT.waiting' <?php if ($tuteeStatus == ("SAT.waiting")) { ?>selected<?php } ?>>I'm looking for SAT tutoring.</option>
                 </select>
                   <br>
                 </center>

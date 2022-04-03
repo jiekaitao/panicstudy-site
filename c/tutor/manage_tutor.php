@@ -340,7 +340,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                   <td><b><u>Tutoring</u></u></b>
 
                   <?php
-                  $tutorStatus = getTutorStatus($link, $uid) == "enlisted";
+                  $tutorStatus = getTutorStatus($link, $uid);
                   
                   
                   if($tutorStatus == "enlisted") { ?><b style='color: lime'>&#11044;</b> - Enlisted<br> <?php } ?>
