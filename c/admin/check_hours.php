@@ -149,7 +149,7 @@ $countSessions = getClubSessionsTaughtCount($link, $club_id);
                 $idv = $row['id'];
                 $emailv = $row['email'];
                 $total_hoursv = round($row['total_hours']/60, 2);
-                $_SESSION['club_hours_count'] = $_SESSION['club_hours_count'] + $total_hoursv;
+                $_SESSION['club_hours_count'] = $_SESSION['club_hours_count'] + $row['total_hours'];
 
               ?>
 
@@ -184,7 +184,7 @@ $countSessions = getClubSessionsTaughtCount($link, $club_id);
               </tr>
 
               <tr>
-                <td><?php echo htmlspecialchars($totalClubHours); ?></td>
+                <td><?php echo htmlspecialchars(round($totalClubHours/60, 2)); ?></td>
                 <td><?php echo htmlspecialchars($countSessions); ?></td>
               </tr>
             </table>

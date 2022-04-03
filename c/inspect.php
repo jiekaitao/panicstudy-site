@@ -229,7 +229,7 @@ $yearFounded = $date->format('Y');
               </tr>
 
               <tr>
-                <td><?php echo htmlspecialchars($totalClubHours); ?></td>
+                <td><?php echo htmlspecialchars(round($totalClubHours/60, 2)); ?></td>
                 <td><?php echo htmlspecialchars($countSessions); ?></td>
               </tr>
             </table>
