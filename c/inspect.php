@@ -172,7 +172,7 @@ $yearFounded = $date->format('Y');
 
           <b>Student Tutoring Leader Board</b>
             <br>
-            <p>Who has the most hours in your club?</p>
+            <p>Who has the most hours in your club? <?php if($_SESSION['status'] == "admin") { ?><i>You are currently logged in as an admin for your club so you can see the hours of other admins.</i><?php } ?></p>
             <input type="text" style='width: 94.75%;' id="myInput" onkeyup="displayTable()" placeholder="Search for names..">
 
 
@@ -183,7 +183,13 @@ $yearFounded = $date->format('Y');
               </tr>
 
               <?php
-                $sql = 'SELECT name, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
+
+                if($_SESSION['status'] != "admin") {
+                  $sql = 'SELECT name, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
+                } else {
+                  $sql = 'SELECT name, total_hours FROM users WHERE domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
+                }
+
 
                 $result=mysqli_query($link,$sql);
                 
@@ -191,13 +197,15 @@ $yearFounded = $date->format('Y');
                 
                 $namev = $row['name'];
                 $total_hoursv = $row['total_hours'];
+                
+                
 
               ?>
 
 
               <tr>
                 <td><?php echo htmlspecialchars($namev) ?></td>
-                <td><?php echo htmlspecialchars($total_hoursv) ?></td>
+                <td><?php echo htmlspecialchars(round($total_hoursv/60, 2)); ?></td>
               </tr>
 
             <?php } ?>

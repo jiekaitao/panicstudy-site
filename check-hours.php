@@ -37,8 +37,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <br>
 <center>
 <?php if(isset($_SESSION['hours_temp_var'])) { ?>
-  
-  <h3>User <?php echo htmlspecialchars($_SESSION['username_temp_var_external']);?> has <?php echo htmlspecialchars($_SESSION['hours_temp_var']);?> hours. </h3>
+  <h3>User <?php echo htmlspecialchars($_SESSION['username_temp_var_external']);?> has <?php echo htmlspecialchars(round($_SESSION['hours_temp_var']/60, 2));?> hours. </h3>
 
 <?php
 }

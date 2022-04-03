@@ -607,6 +607,20 @@ function displayiframe(psp_question_type) {
     document.getElementById('frame').src = link;
 
   }
+
+
+  document.getElementById('frame').scrollIntoView();
+
+  $.toast({
+      heading: 'Note',
+      text: `Loading... Please allow up to 7 seconds.`,
+      icon: 'info',
+      showHideTransition: 'fade', // fade, slide or plain
+      allowToastClose: true, // Boolean value true or false
+      hideAfter: 5000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+      textAlign: 'left',  // Text alignment i.e. left, right or center
+      loader: true,  // Whether to show loader or not. True by default
+  })
   
 }
 </script>
