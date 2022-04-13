@@ -109,8 +109,12 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <th>Contributions</th>
         </tr>
         <tr>
+          <td>Mr. Brett Bernstein</td>
+          <td>Our wonderful computer science teacher that brought us to the world of Heroku, Github, and the IoT!</td>
+        </tr>
+        <tr>
           <td>Andrew Tamayo</td>
-          <td>Assistance in UI/UX Decisions</td>
+          <td>Development in Back-End. Assistance in UI/UX Decisions</td>
         </tr>
         <tr>
           <td>Sirikorn Unsri</td>
@@ -119,10 +123,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <tr>
           <td>Evan Gerson</td>
           <td>Assistance in UI/UX Decisions</td>
-        </tr>
-        <tr>
-          <td>Mr. Brett Bernstein</td>
-          <td>Our wonderful computer science teacher that brought us to the world of Heroku, Github, and the IoT!</td>
         </tr>
         <tr>
           <td>Santiago Lardiez</td>
