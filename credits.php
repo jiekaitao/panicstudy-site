@@ -109,6 +109,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <th>Contributions</th>
         </tr>
         <tr>
+          <td>Andrew Tamayo</td>
+          <td>Assistance in UI/UX Decisions</td>
+        </tr>
+        <tr>
           <td>Sirikorn Unsri</td>
           <td>Assistance in UI/UX Decisions</td>
         </tr>
@@ -128,10 +132,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <td>Taran Ramu</td>
           <td>Assistance in UI/UX Decisions</td>
         </tr>
-        <tr>
-          <td>Andrew Tamayo</td>
-          <td>Assistance in UI/UX Decisions</td>
-        </tr>
+
         <tr>
           <td>Ellis Bywater</td>
           <td>Assistance in UI/UX Decisions</td>
