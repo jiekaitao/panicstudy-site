@@ -121,10 +121,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <td>Assistance in UI/UX Decisions</td>
         </tr>
         <tr>
-          <td>Evan Gerson</td>
-          <td>Assistance in UI/UX Decisions</td>
-        </tr>
-        <tr>
           <td>Santiago Lardiez</td>
           <td>Assistance in UI/UX Decisions</td>
         </tr>
