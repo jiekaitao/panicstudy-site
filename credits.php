@@ -81,7 +81,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </tr>
         <tr>
           <td>Pedro De Castilho</td>
-          <td>UI/UX Dev, Planning, Alpha Tester</td>
+          <td>(Prospective)</td>
           <td>1 Hour</td>
           <td><span style='color: darkblue;'>pedrodecastilho@panicstudy.com</span></td>
         </tr>
