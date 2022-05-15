@@ -147,7 +147,7 @@ function checkSEPmisc() { ?>
 
   <ul class="dropdown">
       <li><hr></li>
-        <li><b><i style='margin-left: 5px;'>SAT Tutoring is Live!</i></b></li>
+        <li><b><i style='margin-left: 5px;'>SAT&reg; Tutoring is Live!</i></b></li>
         <li><hr></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">Find Out More</a></li>
         <li><hr></li>
@@ -352,7 +352,7 @@ if($headerMode == 1) {
                     <li><a href="clubtypes">Club Types</a></li>
                     <li><a href="sat_practice_tests">SAT Practice Tests</a></li>
                     <!--li><a href="faq">Frequently Asked Questions (FAQ)</a></li-->
-                    <li><a href="survey-list">Join Survey List</a></li>
+                    <!--li><a href="survey-list">Join Survey List</a></li-->
 
                   </ul>
                 </li>

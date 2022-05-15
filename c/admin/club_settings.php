@@ -23,7 +23,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
 <style>
 #myInput {
   background-image: url('/css/searchicon.png'); /* Add a search icon to input */
-  background-position: 10px 12px; /* Position the search icon */
+  background-position: 10px 12px; /* Position the search icon */ 
   background-repeat: no-repeat; /* Do not repeat the icon image */
   width: 100%; /* Full-width */
   font-size: 16px; /* Increase font-size */
@@ -343,47 +343,6 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
 
 
-              <tr style='background-color: lightgray'>
-                <td></td>
-                <td><b>SAT Tutoring Settings</b></td>
-                <td></td>
-            </tr>
-
-
-
-
-              <tr style='background-color: white;'>
-                  <td><b>SAT Tutoring Minimum Math Score</b></td>
-                  <td>The minimum SAT&reg; math section score required to be an SAT&reg; math tutor in your club. We recommend a <b style='color: darkblue'>750</b> for this minimum.<hr>
-                    (This score is not strictly reinforced. It is an advisory score that students will have to self-certify in order to proceed with the 30-min peer educator training.)
-              </td>
-                  
-                  <td>
-                    <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_math_min" placeholder="Minimum SAT&reg; Math Score" value="<?php echo htmlspecialchars(getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))); ?>">
-                      <br>
-                    </center>
-                  </td>
-              </tr>
-
-
-              <tr style='background-color: white;'>
-                  <td><b>SAT Tutoring Minimum Reading & Writing Score</b></td>
-                  <td>The minimum SAT&reg; reading and writing section score required to be an SAT&reg; grammar tutor in your club. We recommend a <b style='color: darkblue'>740</b> for this minimum. <hr>
-                    (This score is not strictly reinforced. It is an advisory score that students will have to self-certify in order to proceed with the 30-min peer educator training.)
-              </td>
-                  
-                  <td>
-                    <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_randg_min" placeholder="Minimum SAT&reg; Reading and Grammar Score" value="<?php echo htmlspecialchars(getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))); ?>">
-                      <br>
-                    </center>
-                  </td>
-              </tr>
-
-
-
-
 
 
 
@@ -504,39 +463,7 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 
 
 
-<?php if($_SESSION['sat_score'] == "not multiple of 10") { $_SESSION['sat_score'] = "null";
-//Origin: saveclubsettings.php
-?>
-<script>
-    $.toast({
-        heading: 'Notice',
-        text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was not a multiple of 10.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-</script>
-<?php } ?>
 
-<?php if($_SESSION['sat_score'] == "bad range") { $_SESSION['sat_score'] = "null";
-//Origin: saveclubsettings.php
-?>
-<script>
-    $.toast({
-        heading: 'Notice',
-        text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was lower than 400 or higher than 800.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-</script>
-<?php } ?>
 
 <?php if($_SESSION['noteTrimmed'] == "true") { $_SESSION['noteTrimmed'] = "null";
 //Origin: saveclubsettings.php
@@ -544,7 +471,7 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'Sorry. Your name exceeded the maximum allowed number of characters. It has been trimmed to sit nicely in our database.',
+        text: 'Sorry. Your note exceeded the maximum allowed number of characters. It has been trimmed to sit nicely in our database.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false

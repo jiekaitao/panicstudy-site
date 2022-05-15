@@ -508,7 +508,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           </tr>
 
           <tr style='background-color: white;'>
-              <td><b>SAT Tutoring Reading & Writing Score <span style='color: red;'>*</span></b></td>
+              <td><b>SAT&reg; Tutoring Reading & Writing Score <span style='color: red;'>*</span></b></td>
               <td>Please write your combined SAT&reg; reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> This will help us
               match you into an optimal group session.
               <?php if($randg_score >= 700) { ?>

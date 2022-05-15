@@ -18,6 +18,15 @@ $club_id = getClubID($link, $domain);
 
 
 
+
+
+
+
+
+
+
+
+
 if($_POST['enable_clubspace'] == "y") {
     $newBool = 1;
 } else {
@@ -32,6 +41,7 @@ if($newBool != $oldBool) {
     }
 
 }
+
 
 
 
@@ -79,54 +89,54 @@ if(isset($_POST['sticky_note'])) {
 
     if(trim($_POST['sticky_note']) != getClubStickyNote($link, $_SESSION['domain'])) {
 
+        //Trim only removes whitespace from both sides of string.
+        $newNote = trim($_POST['sticky_note']);
+
+        if (strlen($newNote) > 500) {
+            $newNote = (substr($newNote, 0, 500));
+            //This is a different "trim". It should really be called "shortened"
+            $_SESSION['noteTrimmed'] = "true";
+        }
+
+        if(updateClubNote($link, $newNote, $club_id)) {
+            $_SESSION['informationUpdated'] = "true";
+        }
+
+    }
+} 
+
+
+
+    if(isset($_POST['session_length'])) {
+
+        if(trim($_POST['session_length']) != getSEPsessionLength($link, $club_id)) {
+    
             //Trim only removes whitespace from both sides of string.
-            $newNote = trim($_POST['sticky_note']);
-
-            if (strlen($newNote) > 500) {
-                $newNote = (substr($newNote, 0, 500));
-                //This is a different "trim". It should really be called "shortened"
-                $_SESSION['noteTrimmed'] = "true";
-            }
-
-            if(updateClubNote($link, $newNote, $club_id)) {
+            $newLength = trim($_POST['session_length']);
+    
+            if(updateSEPsessionLength($link, $newLength, $club_id)) {
                 $_SESSION['informationUpdated'] = "true";
             }
-
+    
         }
     } 
-
-
-
-
-
-
-
-if(isset($_POST['sat_math_min'])) {
-
-    if(trim($_POST['sat_math_min']) != getClubSATmathMinimum($link, $club_id)) {
-
+    
+    
+    
+    
+    
+    
+    if(isset($_POST['time_multiplier'])) {
+    
+        if(trim($_POST['time_multiplier']) != getSEPmultiplier($link, $club_id)) {
+    
             //Trim only removes whitespace from both sides of string.
-            $newScore = trim($_POST['sat_math_min']);
-
-            if(($newScore <= 800) && ($newScore >= 400)) {
-
-                if($newScore % 10 == 0) {
-
-                    if (strlen($newScore) > 3) {
-                        $newScore = (substr($newScore, 0, 3));
-                    }
-
-                    if(updateSATmathMinimum($link, $newScore, $club_id)) {
-                        $_SESSION['informationUpdated'] = "true";
-                    }
-
-                } else {
-                    $_SESSION['sat_score'] = "not multiple of 10";
-                }
-
-            } else {
-                $_SESSION['sat_score'] = "bad range";
+            $newMultiplier = trim($_POST['time_multiplier']);
+    
+            if(updateSEPtimeMultiplier($link, $newMultiplier, $domain)) {
+                $_SESSION['informationUpdated'] = "true";
             }
+    
         }
     } 
 
@@ -135,72 +145,12 @@ if(isset($_POST['sat_math_min'])) {
 
 
 
-if(isset($_POST['session_length'])) {
-
-    if(trim($_POST['session_length']) != getSEPsessionLength($link, $club_id)) {
-
-        //Trim only removes whitespace from both sides of string.
-        $newLength = trim($_POST['session_length']);
-
-        if(updateSEPsessionLength($link, $newLength, $club_id)) {
-            $_SESSION['informationUpdated'] = "true";
-        }
-
-    }
-} 
 
 
 
 
 
 
-if(isset($_POST['time_multiplier'])) {
-
-    if(trim($_POST['time_multiplier']) != getSEPmultiplier($link, $club_id)) {
-
-        //Trim only removes whitespace from both sides of string.
-        $newMultiplier = trim($_POST['time_multiplier']);
-
-        if(updateSEPtimeMultiplier($link, $newMultiplier, $domain)) {
-            $_SESSION['informationUpdated'] = "true";
-        }
-
-    }
-} 
-
-
-
-
-
-
-if(isset($_POST['sat_randg_min'])) {
-
-    if(trim($_POST['sat_randg_min']) != getClubSATrandgMinimum($link, $club_id)) {
-
-        //Trim only removes whitespace from both sides of string.
-        $newScore = trim($_POST['sat_randg_min']);
-        if(($newScore <= 800) && ($newScore >= 400)) {
-
-            if($newScore % 10 == 0) {
-
-                    if (strlen($newScore) > 3) {
-                        $newScore = (substr($newScore, 0, 3));
-                    }
-
-                    if(updateSATrandgMinimum($link, $newScore, $club_id)) {
-                        $_SESSION['informationUpdated'] = "true";
-                    }
-
-                } else {
-                    $_SESSION['sat_score'] = "not multiple of 10";
-                }
-
-            } else {
-                $_SESSION['sat_score'] = "bad range";
-            }
-
-        }
-    }
 
     
 

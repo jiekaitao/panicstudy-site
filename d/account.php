@@ -7,7 +7,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
 
 //Refresh data
-$_SESSION['page'] = 'Panic Study - Account Settings';
+$_SESSION['page'] = 'Account Settings';
 $_SESSION['loginReqSource'] = "head";
 $username = $_SESSION['username'];
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
