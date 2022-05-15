@@ -867,6 +867,7 @@ $.toast({
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/version_history">Version History</a><br><br></li>
       <p>support@panicstudy.com</p><br>
     </ul>
+
       <div class="footer-social">
         <!--a href="#"><span class="icon-facebook"></span></a>
         <a href="#"><span class="icon-twitter"></span></a>
@@ -877,19 +878,20 @@ $.toast({
 
       </div>
     </div>
-  </div>
 
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-<span>
-
-SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, Panic Study.<br>
-PSAT/NMSQT® is a registered trademark of the College Board and the National Merit Scholarship Corporation, which are not affiliated with, and do not endorse, this [product/site]. 
-
+<br>
+<br>
+<br>
+<br>
+<span style='color: aliceblue;'>
+SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, Panic Study.<br><br>
+PSAT/NMSQT® is a registered trademark of the College Board and the National Merit Scholarship Corporation, which are not affiliated with, and do not endorse, Panic Study.
 </span>
+
+
+
+
+  </div>
 
 
   <script>
