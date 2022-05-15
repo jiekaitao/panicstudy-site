@@ -881,11 +881,11 @@ $.toast({
 
 <br>
 <br>
-<br>
-<br>
-<span style='color: aliceblue;'>
-SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, Panic Study.<br><br>
-PSAT/NMSQT® is a registered trademark of the College Board and the National Merit Scholarship Corporation, which are not affiliated with, and do not endorse, Panic Study.
+
+<span style='color:gainsboro;'>
+SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.<br><br>
+PSAT/NMSQT® is a registered trademark of the College Board and the National Merit Scholarship Corporation, which are not affiliated with, and do not endorse, this site.
+ACT® is a trademark owned by ACT, which is not affiliated with, and does not endorse, this site.
 </span>
 
 

@@ -353,14 +353,14 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
                     
         <p>After you complete this training, you will be able to find a button to <b style='color: darkgreen'>Enlist</b>.</p>
         <ul>
-            <li>You will be able to select the <b>topic</b> <u>( SAT / ACT / Subjects )</u> and the subtopics (Eg. Math, Grammar, or Physics)
+            <li>You will be able to select the <b>topic</b> <u>( SAT&reg; / ACT&reg; / Subjects )</u> and the subtopics (Eg. Math, Grammar, or Physics)
         </ul>
         <span>After you <b>enlist</b> yourself on the available tutor index, you have to play the waiting game.</span>
         <br>
         <span><b>Our matching algorithm</b> will find the best partner tutor to tutor tutees. (More about the algorithm in <b>1.4</b>)</span>
         <br>
         <br>
-        <b style='color: red;'>You and another</b> peer tutor will be in the session. The two of you will be responsible for the respective SAT sub-section you each enlisted for. There will always
+        <b style='color: red;'>You and another</b> peer tutor will be in the session. The two of you will be responsible for the respective SAT&reg; sub-section you each enlisted for. There will always
         be one math tutor and one grammar tutor. You will be randomly assigned numbers. 
         
         (Tutor 1 will take role while Tutor 2
@@ -558,7 +558,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
                   <li><b>Active participation</b> increases neural activity, which increases the likelihood for stronger neural
                   connections to form.</li>
                   <li><b>Active participation</b> also increases focus.</i></li>
-                  <li>Better neural connections = better SAT scores, no?</li>
+                  <li>Better neural connections = better SAT&reg; scores, no?</li>
                 </ul>
             </li>
             <hr>
@@ -986,10 +986,10 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <li><b style='color: darkslategrey;'>SAT Question {<b style='color: red;'>Test</b>.<b style='color: green;'>Section</b>.<b style='color: blue;'>Question #</b>}</b> - This is the formatting for referring to test questions
             in text. 
             <ul>
-              <li><b style='color: red;'>Test</b> - Refers to which of the <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/sat_practice_tests' target="_blank">10 publicly available SAT practice tests</a>. We will <u>only</u> be using these
+              <li><b style='color: red;'>Test</b> - Refers to which of the <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/sat_practice_tests' target="_blank">10 publicly available SAT&reg; practice tests</a>. We will <u>only</u> be using these
               tests for question pools but feel free to look up a particular question from another test (like a PSAT or QAS test) 
               that your tutee requested.</li>
-              <li><b style='color: green;'>Section</b> - Refers to which of 4 test sections that are on every SAT practice test.
+              <li><b style='color: green;'>Section</b> - Refers to which of 4 test sections that are on every SAT&reg; practice test.
                 <ol>
                   <li>Reading ( <b>Tutors do <u>not</u> tutor the reading section.</b> )</li>
                   <li>Writing & Language (Grammar)</li>
@@ -1098,7 +1098,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             There will always be <b>~25 math questions and ~25 grammar questions</b> in the pool.
             We will throw in filler questions that vary in difficulty.
             Some questions we throw in are notoriously difficult for Panic Study users
-            but provide the most insight. As you may know, the SAT math section goes from easy to medium to hard questions.
+            but provide the most insight. As you may know, the SAT&reg; math section goes from easy to medium to hard questions.
             We suggest that you <u>take a look at the math questions with high numbers</u> so you can explain them effectively. 
             Every tutee can ask to specifically review up to five math/grammar questions. These will be automatically added to the question pool and prioritized for you.
 
@@ -1145,7 +1145,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Step 6!<br> It feels like Friday but when you have an SAT test tomorrow morning...</h2>
+            <h2 class="section-title mb-3">Step 6!<br> It feels like Friday but when you have an SAT&reg; test tomorrow morning...</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
         <p>In this part, we will <!--talk a bit more about the post-session progress surveys.--> review for the quiz.</p>

@@ -73,13 +73,13 @@
         <br>
         <ul>
           <li>There is a score minimum for potential peer tutors. You will have to <u>self-certify</u> that you meet the score that 
-              concerns the SAT section you will be tutoring. <!-- Your conselor does/does not require approval -->
+              concerns the SAT&reg; section you will be tutoring. <!-- Your conselor does/does not require approval -->
           </li>
           <br>
           <li>Your study club's administrator has set the following minimums for peer tutors:
             <ul>
-              <li><b>SAT Math Score</b> for SAT math tutors: <span style='color: blue;'><b><?php echo htmlspecialchars(getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))); ?></b></span></li>
-              <li><b>SAT Reading Score</b> for SAT grammar tutors: <span style='color: blue;'><b><?php echo htmlspecialchars(getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))); ?></b></span></li>
+              <li><b>SAT Math Score</b> for SAT&reg; math tutors: <span style='color: blue;'><b><?php echo htmlspecialchars(getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))); ?></b></span></li>
+              <li><b>SAT Reading Score</b> for SAT&reg; grammar tutors: <span style='color: blue;'><b><?php echo htmlspecialchars(getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))); ?></b></span></li>
             </ul>
           </li>
 
@@ -158,7 +158,7 @@
           </p>
 
           <p class="mb-0 font-weight-bold">Agreement 4 <i class="fa-solid fa-square-poll-vertical"></i></p>
-          <p class="mb-4">I self-certify my own SAT scores and understand that my school may confirm my 
+          <p class="mb-4">I self-certify my own SAT&reg; scores and understand that my school may confirm my 
                           eligibility later on.</p>
 
           <br>

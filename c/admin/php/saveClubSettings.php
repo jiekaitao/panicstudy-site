@@ -54,7 +54,7 @@ if($newBool != $oldBool) {
     if(updateSEPsatBool($link, $newBool, $club_id)) {
         $_SESSION['informationUpdated'] = "true";
 
-        //If changed to disable SAT tutoring, check for any active sessions.
+        //If changed to disable SAT&reg; tutoring, check for any active sessions.
         //Let the admin know that any active sessions will not be closed.
 
         //For now, just give a blue warning

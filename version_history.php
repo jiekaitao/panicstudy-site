@@ -61,7 +61,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <tr>
           <td>1.0b</td>
           <td>"Public Beta"</td>
-          <td>Added Group SAT Tutoring</td>
+          <td>Added Group SAT&reg; Tutoring</td>
         </tr>
     </table>
 

@@ -273,7 +273,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
         <p style='color: red;'>Only you can see this because you are a tutor.</p>
         <table>
             <tr class="header">
-            <th style="width:100%;">Average SAT Score Of Tutees</th>
+            <th style="width:100%;">Average SAT&reg; Score Of Tutees</th>
             </tr>
 
             <tr style='background-color: aliceblue;'>

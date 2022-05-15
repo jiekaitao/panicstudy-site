@@ -38,7 +38,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">SAT Practice Tests</h2>
-            <p class="lead">Here are College Board's 10 SAT Practice Tests<br>
+            <p class="lead">Here are College Board's 10 SAT&reg; Practice Tests<br>
             
             <ul>
             <?php for($i = 1; $i < 11; $i++) { ?>

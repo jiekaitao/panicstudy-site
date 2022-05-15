@@ -223,10 +223,10 @@
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">SAT / ACT Peer Tutoring</h1>
+        <h1 class="text-white font-weight-bold">SAT / ACT&reg; Peer Tutoring</h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
-          <span class="text-white"><strong>SAT / ACT Peer Tutoring (Student Educator Program)</strong></span>
+          <span class="text-white"><strong>SAT / ACT&reg; Peer Tutoring (Student Educator Program)</strong></span>
         </div>
       </div>
     </div>

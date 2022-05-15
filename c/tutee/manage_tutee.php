@@ -1,6 +1,6 @@
 <?php 
 session_start();
-$_SESSION['page'] = "SEP - SAT Tutees Sign Up";
+$_SESSION['page'] = "SEP - SAT&reg; Tutees Sign Up";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -236,7 +236,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">SEP - Peer SAT Tutoring</h1>
+            <h1 class="text-white font-weight-bold">SEP - Peer SAT&reg; Tutoring</h1>
             <div class="custom-breadcrumbs">
             <span class="mx-2 slash">To return to the SEP information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep"><b><u>click here</u></b>.</a>
             <?php 
@@ -313,9 +313,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Student Educator Program (SEP) - Sign up for SAT Tutoring</h2>
+            <h2 class="section-title mb-3">Student Educator Program (SEP) - Sign up for SAT&reg; Tutoring</h2>
             <p class="lead">
-              Your school offers free Zoom-based peer SAT tutoring. <br>
+              Your school offers free Zoom-based peer SAT&reg; tutoring. <br>
               But there's a bit more <b>(good things)</b> to it that just that.
               <br>
               <br>
@@ -327,7 +327,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <li>All peer tutors are trained in effective tutoring methods. This is <b>highly structured</b> group tutoring.</li>
             <li>Your tutors will build you a <b style='color:darkblue;'>Personal Study Plan (PSP)</b>, which contains a <b>database of questions you've missed in the past</b>. </li>
             <li>These <b>PSPs</b> will automatically optimize themselves and <u>space out the repetition</u> of questions that you've had trouble with before. <i>This helps drive memory!</i></li>
-            <li>The sessions always contain one <span style='color:darkgreen;'>specialized & high-scoring</span> <b>Math SAT peer tutor</b> and one <span style='color:darkgreen;'>specialized & high-scoring</span> <b>Grammar SAT peer tutor</b>.</li>
+            <li>The sessions always contain one <span style='color:darkgreen;'>specialized & high-scoring</span> <b>Math SAT&reg; peer tutor</b> and one <span style='color:darkgreen;'>specialized & high-scoring</span> <b>Grammar SAT&reg; peer tutor</b>.</li>
        </ul>
       </div>
     </div>
@@ -368,8 +368,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 </details>
 <br>
 <details>
-  <summary>Text Spoiler [Who will see my SAT scores?] </summary>
-  <div style='color: red;'>The two peer tutors in your group session will see an <b>average SAT score</b> of all the tutees in the session. <br>Your study club's admins (usually your school's faculty) will be able to see your exact scores.</div>
+  <summary>Text Spoiler [Who will see my SAT&reg; scores?] </summary>
+  <div style='color: red;'>The two peer tutors in your group session will see an <b>average SAT&reg; score</b> of all the tutees in the session. <br>Your study club's admins (usually your school's faculty) will be able to see your exact scores.</div>
 </details>
   </div>
 </section>
@@ -473,7 +473,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <select class="minimal" name="tutee_status">
                   <option value='STANDBY' <?php if ($tuteeStatus == "STANDBY") { ?>selected<?php } ?>><b>I don't want tutoring at the moment.</b></option>
                   <option value='STANDBY'></option>
-                  <option value='SAT.waiting' <?php if ($tuteeStatus == ("SAT.waiting")) { ?>selected<?php } ?>>I'm looking for SAT tutoring.</option>
+                  <option value='SAT.waiting' <?php if ($tuteeStatus == ("SAT.waiting")) { ?>selected<?php } ?>>I'm looking for SAT&reg; tutoring.</option>
                 </select>
                   <br>
                 </center>
@@ -491,11 +491,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
         <tr style='background-color: white;'>
               <td><b>SAT Math Score <span style='color: red;'>*</span></b></td>
-              <td>Please write your combined SAT math calculator and math no calculator sections score. <span style='color:darkblue;'>(Out of 800)</span> This will help us
+              <td>Please write your combined SAT&reg; math calculator and math no calculator sections score. <span style='color:darkblue;'>(Out of 800)</span> This will help us
               match you into an optimal group session.
               <?php if($math_score >= 700) { ?>
                 <hr>
-                <span style='color: blue;'>Your SAT math score is already very high. Consider checking out our <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/endgame' target='_blank'>endgame program</a>.</span>
+                <span style='color: blue;'>Your SAT&reg; math score is already very high. Consider checking out our <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/endgame' target='_blank'>endgame program</a>.</span>
               <?php } ?>
           </td>
               
@@ -509,11 +509,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
           <tr style='background-color: white;'>
               <td><b>SAT Tutoring Reading & Writing Score <span style='color: red;'>*</span></b></td>
-              <td>Please write your combined SAT reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> This will help us
+              <td>Please write your combined SAT&reg; reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> This will help us
               match you into an optimal group session.
               <?php if($randg_score >= 700) { ?>
                 <hr>
-                <span style='color: blue;'>Your SAT reading & writing score is already very high. Consider checking out our <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/endgame' target='_blank'>endgame program</a>.</span>
+                <span style='color: blue;'>Your SAT&reg; reading & writing score is already very high. Consider checking out our <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/endgame' target='_blank'>endgame program</a>.</span>
               <?php } ?>
           </td>
               
@@ -617,7 +617,7 @@ window.onbeforeunload = null;
 <script>
     $.toast({
         heading: 'Notice',
-        text: "Sorry. You do not meet your school's SAT math minimum of <?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?> to enlist as a math tutor.",
+        text: "Sorry. You do not meet your school's SAT&reg; math minimum of <?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?> to enlist as a math tutor.",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -634,7 +634,7 @@ window.onbeforeunload = null;
 <script>
     $.toast({
         heading: 'Notice',
-        text: "Sorry. You do not meet your school's SAT reading & writing minimum of <?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?> to enlist as a grammar tutor.",
+        text: "Sorry. You do not meet your school's SAT&reg; reading & writing minimum of <?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?> to enlist as a grammar tutor.",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -674,7 +674,7 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'Sorry. Your new SAT score minimum guideline was not saved because it was not a multiple of 10.',
+        text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was not a multiple of 10.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -691,7 +691,7 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'Sorry. Your new SAT score minimum guideline was not saved because it was lower than 400 or higher than 800.',
+        text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was lower than 400 or higher than 800.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false

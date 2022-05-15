@@ -161,7 +161,7 @@ print_r(getGrammarQuestionsFromPool($question_pool));
           <center>
           <div id="iframe">
           <h2>Question Pool</h2>
-          <span>Looking for the SAT practice tests? <a target="blank_" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/sat_practice_tests">Click here</a>.</span>
+          <span>Looking for the SAT&reg; practice tests? <a target="blank_" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/sat_practice_tests">Click here</a>.</span>
             <hr>
               <iframe id="frame" width="90%" height="900px" frameBorder="0" src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/get_current_q_section" scrolling="no" onload="resizeIframe(this)"></iframe>
             <hr>

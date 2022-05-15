@@ -198,7 +198,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
             </tr>
 
               <tr style='background-color: white;'>
-                  <td><b>Enable Group SAT Tutoring Sessions</b></td>
+                  <td><b>Enable Group SAT&reg; Tutoring Sessions</b></td>
                   <td>
                     Groups of 4-6 tutees are matched with one math tutor and one grammar tutor.
                     Every question the group goes over is automatically logged in every tutee's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/psp" target="_blank">personal study plan</a>
@@ -234,7 +234,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
 
               <tr style='background-color: white;'>
-                  <td><b>Enable Group ACT Tutoring Sessions</b></td>
+                  <td><b>Enable Group ACT&reg; Tutoring Sessions</b></td>
                   <td>Groups of 4-6 tutees are matched with one math tutor and one grammar tutor.
                     Every question the group goes over is automatically logged in every tutee's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/psp" target="_blank">personal study plan</a>
                     
@@ -354,13 +354,13 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
               <tr style='background-color: white;'>
                   <td><b>SAT Tutoring Minimum Math Score</b></td>
-                  <td>The minimum SAT math section score required to be an SAT math tutor in your club. We recommend a <b style='color: darkblue'>750</b> for this minimum.<hr>
+                  <td>The minimum SAT&reg; math section score required to be an SAT&reg; math tutor in your club. We recommend a <b style='color: darkblue'>750</b> for this minimum.<hr>
                     (This score is not strictly reinforced. It is an advisory score that students will have to self-certify in order to proceed with the 30-min peer educator training.)
               </td>
                   
                   <td>
                     <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_math_min" placeholder="Minimum SAT Math Score" value="<?php echo htmlspecialchars(getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))); ?>">
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_math_min" placeholder="Minimum SAT&reg; Math Score" value="<?php echo htmlspecialchars(getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))); ?>">
                       <br>
                     </center>
                   </td>
@@ -369,13 +369,13 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
               <tr style='background-color: white;'>
                   <td><b>SAT Tutoring Minimum Reading & Writing Score</b></td>
-                  <td>The minimum SAT reading and writing section score required to be an SAT grammar tutor in your club. We recommend a <b style='color: darkblue'>740</b> for this minimum. <hr>
+                  <td>The minimum SAT&reg; reading and writing section score required to be an SAT&reg; grammar tutor in your club. We recommend a <b style='color: darkblue'>740</b> for this minimum. <hr>
                     (This score is not strictly reinforced. It is an advisory score that students will have to self-certify in order to proceed with the 30-min peer educator training.)
               </td>
                   
                   <td>
                     <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_randg_min" placeholder="Minimum SAT Reading and Grammar Score" value="<?php echo htmlspecialchars(getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))); ?>">
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_randg_min" placeholder="Minimum SAT&reg; Reading and Grammar Score" value="<?php echo htmlspecialchars(getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))); ?>">
                       <br>
                     </center>
                   </td>
@@ -489,7 +489,7 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'Disabling SAT tutoring will NOT close currently active tutoring sessions or schedueld tutoring sessions.',
+        text: 'Disabling SAT&reg; tutoring will NOT close currently active tutoring sessions or schedueld tutoring sessions.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -510,7 +510,7 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'Sorry. Your new SAT score minimum guideline was not saved because it was not a multiple of 10.',
+        text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was not a multiple of 10.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -527,7 +527,7 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'Sorry. Your new SAT score minimum guideline was not saved because it was lower than 400 or higher than 800.',
+        text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was lower than 400 or higher than 800.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false

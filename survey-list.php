@@ -58,7 +58,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <i>Some questions we may ask include:</i>
                 <hr>
                 <ul>
-                    <li>What do you think is an optimal SAT score minimum for SAT tutors?</li>
+                    <li>What do you think is an optimal SAT&reg; score minimum for SAT&reg; tutors?</li>
                     <li>What do you think of our user interface so far? </li>
                     <li>What should we clear up on getting started with the website? How confusing is our clubs system?</li>
                 </ul>

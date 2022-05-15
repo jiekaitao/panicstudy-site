@@ -84,7 +84,7 @@ function formQuestionPool($link, $id_tutee_array) {
 
                     if($choose_grid_or_write == 1) { 
                         //Grid (omit the first 6 questions because they are too easy)
-                        //Later on, put in a "difficulty" factor that increases the minimum question # depending on SAT group score
+                        //Later on, put in a "difficulty" factor that increases the minimum question # depending on SAT&reg; group score
                         $m_question = rand(7,30);
                     } else {
                         //write-in

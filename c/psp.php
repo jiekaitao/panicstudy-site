@@ -471,7 +471,7 @@
 <h2 class="section-title mb-3">My Personal Study Plan (PSP)</h2>
       <br>
       <ul>
-          <li>You PSPs contain all of the past SAT questions you have encountered.</li>
+          <li>You PSPs contain all of the past SAT&reg; questions you have encountered.</li>
           <li>All of these questions have an individual expiration timer on them.</li>
           <li>When they expire, your peer tutors will re-expose you to it in your upcoming tutoring sessions.</li>
           <li>Questions that you have missed have a shorter expiration timer.</li>
@@ -483,7 +483,7 @@
       <br>
       <br>
       The idea is to build up a repertoire 
-      of SAT questions that you won't forget. Please make make sure that you consistently sign up for
+      of SAT&reg; questions that you won't forget. Please make make sure that you consistently sign up for
       sessions so we can keep the questions fresh in your mind.
       <br>
       <hr>

@@ -153,7 +153,7 @@ if((getTutorSATmathScore($link, $uid) != "") && (getTutorRandgScore($link, $uid)
         $_SESSION['informationUpdated'] = "true";
     }
 } else {
-    //Commented out b/c if user types bad SAT score for the first time, it doens't register.
+    //Commented out b/c if user types bad SAT&reg; score for the first time, it doens't register.
     //("Error 693.3x - Missing necessary tutor information like phone #, math score, and grammar score.");
     //exit();
 }

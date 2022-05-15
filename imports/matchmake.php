@@ -260,8 +260,8 @@ function matchmake($link) {
 
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
     //The rating will be concantonated
-    $math_tutor_rating = "At the time of session creation, this tutor has reported an SAT math score of " . getTutorSATmathScore($link, $user_id_math_tutor) . ".";
-    $grammar_tutor_rating = "At the time of session creation, this tutor has reported an SAT reading & writing score of " . getTutorRandgScore($link, $user_id_grammar_tutor) . ".";
+    $math_tutor_rating = "At the time of session creation, this tutor has reported an SAT&reg; math score of " . getTutorSATmathScore($link, $user_id_math_tutor) . ".";
+    $grammar_tutor_rating = "At the time of session creation, this tutor has reported an SAT&reg; reading & writing score of " . getTutorRandgScore($link, $user_id_grammar_tutor) . ".";
 
     $rnum = rand(0, 1);
 

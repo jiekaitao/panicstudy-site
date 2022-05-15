@@ -37,7 +37,7 @@ if($_SESSION["page"] == "main") {
   <span
      class="txt-rotate"
      data-period="4000"
-     data-rotate=  '["Structured SAT Peer Tutoring.", "Trusted School Resources.", "Community Service Hours for Peer Tutors."]'>
+     data-rotate=  '["Structured SAT&reg; Peer Tutoring.", "Trusted School Resources.", "Community Service Hours for Peer Tutors."]'>
   </span>
 </h1>
 </div>

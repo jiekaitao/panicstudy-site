@@ -226,7 +226,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">SEP - SAT Tutor Enlistment</h1>
+            <h1 class="text-white font-weight-bold">SEP - SAT&reg; Tutor Enlistment</h1>
             <div class="custom-breadcrumbs">
             <span class="mx-2 slash">To return to the SEP information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep"><b><u>click here</u></b>.</a>
             <?php if(getTutorStatus($link, $uid) == 'tutoring') { ?>
@@ -408,13 +408,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
             <tr style='background-color: white;'>
                   <td><b>SAT Tutoring Math Score <span style='color: red;'>*</span></b></td>
-                  <td>Please write your combined SAT math calculator and math no calculator sections score. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
+                  <td>Please write your combined SAT&reg; math calculator and math no calculator sections score. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
                       for the section that you will tutor. Please remember that your school's administrators may verify these scores on their end.
                       <hr>
                       <?php if(getTutorSATmathScore($link, $uid) >= getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))) { ?>
-                        <b style='color: green;'>You meet the SAT Math minimum to tutor SAT math at your school.</b>
+                        <b style='color: green;'>You meet the SAT&reg; Math minimum to tutor SAT&reg; math at your school.</b>
                       <?php }  else { ?>
-                        <b style='color: chocolate;'>You do not meet the SAT Math minimum to tutor SAT math at your school.</b>
+                        <b style='color: chocolate;'>You do not meet the SAT&reg; Math minimum to tutor SAT&reg; math at your school.</b>
                       <?php } ?>
               </td>
                   
@@ -428,13 +428,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
               <tr style='background-color: white;'>
                   <td><b>SAT Tutoring Reading & Writing Score <span style='color: red;'>*</span></b></td>
-                  <td>Please write your combined SAT reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
+                  <td>Please write your combined SAT&reg; reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
                       for the section that you will tutor. Please remember that your school's administrators may verify these scores on their end.
                     <hr>
                     <?php if(getTutorRandgScore($link, $uid) >= getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))) { ?>
-                      <b style='color: green;'>You meet the SAT Reading & Writing minimum to tutor SAT grammar at your school.</b>
+                      <b style='color: green;'>You meet the SAT&reg; Reading & Writing minimum to tutor SAT&reg; grammar at your school.</b>
                     <?php }  else { ?>
-                      <b style='color: chocolate;'>You do not meet the SAT Reading & Writing minimum to tutor SAT grammar at your school.</b>
+                      <b style='color: chocolate;'>You do not meet the SAT&reg; Reading & Writing minimum to tutor SAT&reg; grammar at your school.</b>
                     <?php } ?>
               </td>
                   
@@ -546,7 +546,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           </p>
 
           <p class="mb-0 font-weight-bold">Agreement 4 <i class="fa-solid fa-square-poll-vertical"></i></p>
-          <p class="mb-4">I self-certify my own SAT scores and understand that my school may confirm my 
+          <p class="mb-4">I self-certify my own SAT&reg; scores and understand that my school may confirm my 
                           eligibility later on.</p>
 
           <br>
@@ -626,7 +626,7 @@ window.onbeforeunload = null;
 <script>
     $.toast({
         heading: 'Notice',
-        text: "Sorry. You do not meet your school's SAT math minimum of <?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?> to enlist as a math tutor.",
+        text: "Sorry. You do not meet your school's SAT&reg; math minimum of <?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?> to enlist as a math tutor.",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -643,7 +643,7 @@ window.onbeforeunload = null;
 <script>
     $.toast({
         heading: 'Notice',
-        text: "Sorry. You do not meet your school's SAT reading & writing minimum of <?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?> to enlist as a grammar tutor.",
+        text: "Sorry. You do not meet your school's SAT&reg; reading & writing minimum of <?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?> to enlist as a grammar tutor.",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -683,7 +683,7 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'Sorry. Your new SAT score minimum guideline was not saved because it was not a multiple of 10.',
+        text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was not a multiple of 10.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -700,7 +700,7 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'Sorry. Your new SAT score minimum guideline was not saved because it was lower than 400 or higher than 800.',
+        text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was lower than 400 or higher than 800.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false

@@ -106,25 +106,25 @@ $grammarTutor = getName($link, getEmail($link, getSessionGrammarTutor($link, $si
 
         <h3 style="line-height: 2.2">
             <ol>
-                <li>Welcome to our group SAT tutoring session!</li>
+                <li>Welcome to our group SAT&reg; tutoring session!</li>
                 <li>This fast-paced session will last <b style='color: blue;'><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> minutes.</b></li>
                 <li>My name is <b><?php echo htmlspecialchars(getName($link, $_SESSION['email'])); ?></b>, and I will be your 
                 <?php if($whoami = "math") { $otherTutor = $mathTutor; $otherTutorSubject = "math";?>
                     
-                    SAT math tutor for this session and my tutor counterpart here, 
+                    SAT&reg; math tutor for this session and my tutor counterpart here, 
                     <b><?php echo htmlspecialchars($grammarTutor); ?></b> will be 
-                    your SAT grammar tutor for this session.
+                    your SAT&reg; grammar tutor for this session.
 
 
                 <?php } else { $otherTutor = $grammarTutor; $otherTutorSubject = "grammar";?>
 
-                    SAT grammar tutor for this session and my tutor counterpart here, 
+                    SAT&reg; grammar tutor for this session and my tutor counterpart here, 
                     <b><?php echo htmlspecialchars($mathTutor); ?></b> will be 
-                    your SAT math tutor for this session.
+                    your SAT&reg; math tutor for this session.
                 
                 <?php } ?> 
                 </li>
-                <li>We will be going over SAT questions that some of you specifically asked for as well as
+                <li>We will be going over SAT&reg; questions that some of you specifically asked for as well as
                 questions that the collective bunch of you have missed in the past. 
                 <li>Panic Study automatically tells us which questions to go over. These questions are stored in your
                 Personal Study Plans, which you can access through the portal.</li>
