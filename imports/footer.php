@@ -879,6 +879,19 @@ $.toast({
     </div>
   </div>
 
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+<span>
+
+SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, Panic Study.<br>
+PSAT/NMSQT® is a registered trademark of the College Board and the National Merit Scholarship Corporation, which are not affiliated with, and do not endorse, this [product/site]. 
+
+</span>
+
+
   <script>
   function snackbar() {
   var bar = document.getElementById("snackbar");
