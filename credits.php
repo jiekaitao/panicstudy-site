@@ -56,10 +56,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <h2 class="section-title mb-3">Our work</h2>
             <p class="lead">Thank you for checking out our team! These hours are NOT certified community service hours and should serve more as a guideline.</p>
             <br>
-            <!--p><b>Code To Plan Ratio</b> is the estimated amount of coding programming divided by the estimated amount of time planning.<br><br-->
-            <b>Planning time</b> includes time spent in the mandatory 3-hour weekly planning meetings. <br><br>
-            <b>Lifetime Commits</b> do <u>not</u> include test commits or pull requests. These are true contributions to the code. <br><br>
-            <b>Coding time</b> is a rough estimate based on commit quality and time spent. Time spent is a quantity that is self-reported through ClickUp. (The task management platform that we use.)</p>
+            <b>All team members</b> are involved in the logistics of Panic Study's tutoring programs.<br><br>
+            <b>Time Committed</b> describes the estimated amount of time spent on the project. All developers listed have dedicated a minimum of 6 weeks of involvement.<br><br>
             <br>
             <br>
             <p>If you need any more clarification, please do not hesitate to <a href='contact'>contact.</a>
@@ -78,21 +76,19 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <tr>
         <th>Name</th>
         <th>Position</th>
+        <th>Time Committed</th>
         <th>Email</th>
       </tr>
-      <tr>
-          <td>Jie Kai Tao</td>
-          <td>Back-end Development</td>
-          <td><span style='color: darkblue;'>jietao@panicstudy.com</span></td>
-        </tr>
         <tr>
           <td>Pedro De Castilho</td>
-          <td>(1+ Hours) UI/UX Dev, Planning, Alpha Tester</td>
+          <td>UI/UX Dev, Planning, Alpha Tester</td>
+          <td>1 Hour</td>
           <td><span style='color: darkblue;'>pedrodecastilho@panicstudy.com</span></td>
         </tr>
         <tr>
           <td>Ryan Phinney</td>
-          <td>(2+ Hours) UI/UX Dev, Editor, Planning, Alpha Tester</td>
+          <td>User Experience Surveyor, Planning, Alpha Tester</td>
+          <td>2+ Hours</td>
           <td><span style='color: darkblue;'>ryanphinney@panicstudy.com</span></td>
         </tr>
     </table>
@@ -114,24 +110,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </tr>
         <tr>
           <td>Andrew Tamayo</td>
-          <td>Development in Back-End. Assistance in UI/UX Decisions</td>
-        </tr>
-        <tr>
-          <td>Sirikorn Unsri</td>
-          <td>Assistance in UI/UX Decisions</td>
-        </tr>
-        <tr>
-          <td>Santiago Lardiez</td>
-          <td>Assistance in UI/UX Decisions</td>
-        </tr>
-        <tr>
-          <td>Taran Ramu</td>
-          <td>Assistance in UI/UX Decisions</td>
-        </tr>
-
-        <tr>
-          <td>Ellis Bywater</td>
-          <td>Assistance in UI/UX Decisions</td>
+          <td>Development in Back-End. Assistance in UI/UX Decisions.</td>
         </tr>
       </table>
       <br>
