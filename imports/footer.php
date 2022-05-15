@@ -869,30 +869,32 @@ $.toast({
     </ul>
 
       <div class="footer-social">
-        <!--a href="#"><span class="icon-facebook"></span></a>
-        <a href="#"><span class="icon-twitter"></span></a>
-        <a href="#"><span class="icon-instagram"></span></a>
-        <a href="#"><span class="icon-linkedin"></span></a-->
+        <!--a href="#"><span class="icon-facebook"></span></a-->
+        <!--a href="#"><span class="icon-twitter"></span></a-->
+        <!--a href="#"><span class="icon-instagram"></span></a-->
+        <!--a href="#"><span class="icon-linkedin"></span></a-->
         <div style='position: absolute;'>
         </div>
-
       </div>
+
     </div>
 
-<br>
-<br>
+    </div>
+  </div>
 
-<span style='color:gainsboro;'>
+  <center>
+    <span style='color:gainsboro;'>
 SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.<br><br>
 PSAT/NMSQT® is a registered trademark of the College Board and the National Merit Scholarship Corporation, which are not affiliated with, and do not endorse, this website.<br><br>
 AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.<br><br>
 ACT® is a trademark owned by ACT, which is not affiliated with, and does not endorse, this website.
 </span>
+</center>
 
 
 
 
-  </div>
+
 
 
   <script>

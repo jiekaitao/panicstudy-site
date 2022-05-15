@@ -81,19 +81,35 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </tr>
         <tr>
           <td>Pedro De Castilho</td>
-          <td>(Prospective)</td>
+          <td>User Experience Surveyor, Digital Media Creator </td>
           <td>1 Hour</td>
           <td><span style='color: darkblue;'>pedrodecastilho@panicstudy.com</span></td>
         </tr>
         <tr>
           <td>Ryan Phinney</td>
-          <td>User Experience Surveyor, Planning, Alpha Tester</td>
+          <td>User Experience Surveyor, Digital Media Creator</td>
           <td>2+ Hours</td>
           <td><span style='color: darkblue;'>ryanphinney@panicstudy.com</span></td>
         </tr>
     </table>
 
-  <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <h2>Former Team Members:</h2>
+
+      <table>
+      <tr>
+          <th>Name</th>
+          <th>Contributions</th>
+        </tr>
+        <tr>
+          <td>Andrew Tamayo</td>
+          <td>Development in Back-End. Assistance in UI/UX Decisions.</td>
+        </tr>
+      </table>
+      <br>
       <br>
       <br>
       <br>
@@ -107,10 +123,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <tr>
           <td>Mr. Brett Bernstein</td>
           <td>Our wonderful computer science teacher that brought us to the world of Heroku, Github, and the IoT!</td>
-        </tr>
-        <tr>
-          <td>Andrew Tamayo</td>
-          <td>Development in Back-End. Assistance in UI/UX Decisions.</td>
         </tr>
       </table>
       <br>
@@ -188,7 +200,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
     </section>
-
     <section class="site-section bg-light">
       <div class="container">
         <div class="row mb-5">
