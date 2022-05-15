@@ -180,7 +180,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                         <b>Helper administrators <span style='color: red'>cannot do the following:</span></b>
                         <ul>
                           <li>Remove the first "head" club administrator<br>
-                          (This can be done through contact)</li>
+                          (Please email jietao@panicstudy.com for this.)</li>
                         </ul>
                       </span>         		
                       <hr>

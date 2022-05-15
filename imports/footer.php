@@ -864,6 +864,7 @@ $.toast({
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/credits">Team / Credits</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Privacy / ToS</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Contact</a><br><br></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/version_history">Version History</a><br><br></li>
       <p>support@panicstudy.com</p><br>
     </ul>
       <div class="footer-social">

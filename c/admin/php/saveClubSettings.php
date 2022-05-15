@@ -3,6 +3,7 @@
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
 
 if($_SERVER["REQUEST_METHOD"] != "POST"){
@@ -14,6 +15,9 @@ if($_SERVER["REQUEST_METHOD"] != "POST"){
 $domain = $_SESSION['domain'];
 $club_id = getClubID($link, $domain);
 
+
+
+
 if($_POST['enable_clubspace'] == "y") {
     $newBool = 1;
 } else {
@@ -21,13 +25,49 @@ if($_POST['enable_clubspace'] == "y") {
 }
 
 $oldBool = getClubSpaceBool($link, $_SESSION['domain']);
-if($newBool != getClubSpaceBool($link, $_SESSION['domain'])) {
+if($newBool != $oldBool) {
 
     if(updateClubSpace($link, $newBool, $club_id)) {
         $_SESSION['informationUpdated'] = "true";
     }
 
 }
+
+
+
+
+
+
+
+
+
+
+if($_POST['enable_SAT'] == "y") {
+    $newBool = 1;
+} else {
+    $newBool = 0;
+}
+
+$oldBool = getSEPsatBool($link, $_SESSION['domain']);
+if($newBool != $oldBool) {
+
+    if(updateSEPsatBool($link, $newBool, $club_id)) {
+        $_SESSION['informationUpdated'] = "true";
+
+        //If changed to disable SAT tutoring, check for any active sessions.
+        //Let the admin know that any active sessions will not be closed.
+
+        //For now, just give a blue warning
+        if($newBool == 0) {
+            $_SESSION['closingSAT'] = "true";
+        }
+    }
+
+}
+
+
+
+
 
 
 

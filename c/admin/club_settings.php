@@ -197,77 +197,50 @@ $club_id = getClubID($link, $_SESSION['domain']);
                 <td></td>
             </tr>
 
-
               <tr style='background-color: white;'>
-                  <td><b>Enable Group Tutoring Sessions</b></td>
-                  <td>Group tutoring sessions consist of up to three student tutors in a meeting with up to 5 students.
+                  <td><b>Enable Group SAT Tutoring Sessions</b></td>
+                  <td>
+                    Groups of 4-6 tutees are matched with one math tutor and one grammar tutor.
+                    Every question the group goes over is automatically logged in every tutee's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/psp" target="_blank">personal study plan</a>
+
+                  </td>
+                  
+                  <td>
+                    <br>
+                    <center>
+                      <!-- Rounded switch -->
+
+                      <label class="switch">
+                        <?php if(getSEPsatBool($link, $_SESSION['domain'])) { ?>
+                        <input type="checkbox" name="enable_SAT" value="y" checked>
+                        <?php } else { ?>
+                        <input type="checkbox" name="enable_SAT" value="y">
+                        <?php } ?>
+                        <span class="slider round"></span>
+                      </label>
+
+
+
+
                     <br>
                     <hr>
-                    We have yet to implement one-on-one tutoring. 
-                    We will increase efforts as we determined to provide the option.
-                    This is currently enabled by default while we determine the "supply" and "demand" of tutors and tutees.
-                    <br>
-                  </td>
-                  
-                  <td>
-                    <center>
-                      <!-- Rounded switch -->
-                      <label class="switch" style='opacity: 0.3;'>
-                        <input type="checkbox" checked disabled>
-                        <span class="slider round" style='cursor: not-allowed;'></span>
-                      </label>
-                      <br>
-                    </center>
-                  </td>
-              </tr>
-
-              <tr style='background-color: white;'>
-                  <td><b>Enable One-On-One Tutoring Sessions</b></td>
-                  <td>One student of a higher grade or understanding of the material can tutor a student
-                    that needs help.
-                    <br>
+                      <u><a style='background-color: lightyellow;' href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/sat_tutoring" target="_blank">SAT Settings / Admin Guide</a></u>
                     <hr>
-                    This is being worked on. It is expected to be completed by April 2022. We will adjust our priorities
-                    if the "demand and supply" of tutors and tutees allows for it.
-                    <br>
-                  </td>
-                  
-                  <td>
-                    <center>
-                      <!-- Rounded switch -->
-                      <label class="switch" style='opacity: 0.3;'>
-                        <input type="checkbox" disabled>
-                        <span class="slider round" style='cursor: not-allowed;'></span>
-                      </label>
-                      <br>
-                    </center>
-                  </td>
-              </tr>
 
-              <tr style='background-color: white;'>
-                  <td><b>Enable SAT Tutoring Sessions</b></td>
-                  <td>We recommend that SAT tutoring sessions be enabled with group sessions.
-                      The tutor/tutee is expected to be higher for SAT tutoring. 
-                  </td>
-                  
-                  <td>
-                    <center>
-                      <!-- Rounded switch -->
-                      <label class="switch" style='opacity: 0.3;'>
-                        <input type="checkbox" checked disabled>
-                        <span class="slider round" style='cursor: not-allowed;'></span>
-                      </label>
-                      <br>
+
                     </center>
                   </td>
               </tr>
 
 
               <tr style='background-color: white;'>
-                  <td><b>Enable ACT Tutoring Sessions</b></td>
-                  <td>When it becomes available, we recommend that ACT tutoring 
-                    sessions be enabled with group sessions.
-                    The tutor/tutee is also expected to be higher for ACT tutoring.
+                  <td><b>Enable Group ACT Tutoring Sessions</b></td>
+                  <td>Groups of 4-6 tutees are matched with one math tutor and one grammar tutor.
+                    Every question the group goes over is automatically logged in every tutee's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/psp" target="_blank">personal study plan</a>
+                    
+                  <br>
+                  <br>
+                  <span style="color: red;">(Currently unavailable)</span>
                   </td>
                   
                   <td>
@@ -287,9 +260,11 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
               <tr style='background-color: white;'>
                   <td><b>Enable Subject Tutoring Sessions</b></td>
-                  <td>We recommend that subject tutoring is coupled with one-on-one tutoring. 
-                      The range of topics can stretch the tutor/tutee ratio thin and group sessions
-                      are difficult to implement properly.
+                  <td>One-on-one tutoring sessions for specific school subjects.
+                    
+                  <br>
+                  <br>
+                  <span style="color: red;">(Currently unavailable)</span>
               </td>
                   
                   <td>
@@ -503,6 +478,31 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 });
 </script>
 <?php } ?>
+
+
+
+
+
+<?php if($_SESSION['closingSAT'] == "true") { $_SESSION['closingSAT'] = "null";
+//Origin: saveclubsettings.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Disabling SAT tutoring will NOT close currently active tutoring sessions or schedueld tutoring sessions.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+
+
+
 
 <?php if($_SESSION['sat_score'] == "not multiple of 10") { $_SESSION['sat_score'] = "null";
 //Origin: saveclubsettings.php
