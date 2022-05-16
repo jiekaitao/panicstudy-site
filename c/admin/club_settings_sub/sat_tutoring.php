@@ -115,14 +115,11 @@ $club_id = getClubID($link, $_SESSION['domain']);
 <br>
 <br>
 <br>
-<section class="site-section" id="accordion" style="position: relative; bottom: 100px; <?php if($disabled) { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?> ">
+
+
+<!--section class="site-section" id="accordion" style="position: relative; bottom: 100px; opacity: 0.3; pointer-events: none; cursor: not-allowed;">
   <div class="container">
-
-
-            <h2 class="section-title mb-3">The Endgame Program</h2>
             <p class="lead">Panic Study offers SAT&reg; peer tutoring but next up on our bucket list is the Endgame program! </p>
-            <br>
-            <h4>So, what is it?</h4>
             <br>
             <br>
             <h5>The <b style='color: purple;'>endgame program</b> will provide selective one-on-one peer tutoring for socio-economically disadvantaged students who 
@@ -137,11 +134,12 @@ $club_id = getClubID($link, $_SESSION['domain']);
         <br>
         <hr>
       </div>
-    </section>
+    </section-->
 
 
 
-
+    <br>
+<br>
 <section class="site-section" id="accordion" style='position: relative; bottom: 200px;'>
       <div class="container">
         
