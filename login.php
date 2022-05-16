@@ -485,16 +485,11 @@ footer a {
 				<a href="#" class="social"><i class="fab fa-google-plus-g"><img src='./images/google.png' style='width: 20px'></img></i></a>
 				<a href="#" class="social"><b><i style='position: relative; margin-right: 3px; text-decoration: none;'>>_</i></b></a-->
 			</div>
-			<span>or use your email for registration</span>
+			<span>or use your <u style="color: darkred;">school</u> email for registration</span>
       <input type="text" placeholder="First & Last Name" name="name" />
-			<input type="email" placeholder="Email" name="email" readonly="" onfocus="this.removeAttribute('readonly');"/>
+			<input type="email" placeholder="School Email" name="email" readonly="" onfocus="this.removeAttribute('readonly');"/>
 			<input type="password" id="password" placeholder="Password (min 6 chars)" name="password" minlength="6"/>
-
       <button>Sign Up</button>
-
-
-
-
 
 
       <input type="hidden" name="recaptcha_response" id="recaptchaResponse">

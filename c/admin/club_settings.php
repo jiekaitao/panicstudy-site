@@ -224,7 +224,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
                     <br>
                     <hr>
-                      <u><a style='background-color: lightyellow;' href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/sat_tutoring" target="_blank">SAT Settings / Admin Guide</a></u>
+                      <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/sat_tutoring" target="_blank">SAT Settings / Admin Guide <invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
                     <hr>
 
 
