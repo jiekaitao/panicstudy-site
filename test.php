@@ -1,26 +1,34 @@
-<?php session_start();
+<?php if($loggedin) { ?>
 
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+<?php if(getSEPsatBool($link, $cid) == true) { ?>
+  <a class="cardf" href="#">
+  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1460518451285-97b6aa326961?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80); opacity: 0.95;"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">General Academics</p>
+    <h3 class="cardf__heading">Subject<span style='opacity: 0'>f</span> Tutoring</h3>
+  </div>
+</a>
+<?php } else { ?> 
 
-$DB_SERVER = getenv('DB_HOST');
-$DB_USERNAME = getenv('DB_USER');
-$DB_PASSWORD = getenv('DB_PASSWORD');
-$DB_NAME = getenv('DB_NAME');
-
-$link = mysqli_connect($DB_SERVER, $DB_USERNAME, $DB_PASSWORD, $DB_NAME);
-
-
-
-  include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
-  include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
-  include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-  include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
-
-
-
-   endSEPsession($link, 444);
+<a class="cardf" href="#" style='opacity: 0.3; pointer-events: none;'>
+  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1460518451285-97b6aa326961?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80); opacity: 0.95;"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">General Academics</p>
+    <h3 class="cardf__heading">Subject<span style='opacity: 0'>f</span> Tutoring <span style='color: red;'>(Disabled)</span></h3>
+  </div>
+</a>
 
 
-
-
+<?php } 
+} else {
 ?>
+
+<a class="cardf" href="#">
+  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1460518451285-97b6aa326961?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80); opacity: 0.95;"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">General Academics</p>
+    <h3 class="cardf__heading">Subject<span style='opacity: 0'>f</span> Tutoring</h3>
+  </div>
+</a>
+
+<?php } ?>

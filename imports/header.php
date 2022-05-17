@@ -164,7 +164,7 @@ function checkSEPmisc() { ?>
 
 function checkSubjectTutoringMisc() { ?>
 
-  <li class="has-children" style='opacity: 0.5; pointer-events: none;'>
+  <li class="has-children">
   <?php
 
   if (

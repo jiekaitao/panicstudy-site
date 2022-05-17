@@ -16,6 +16,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 $uid = $_SESSION['id'];
 $cid = getClubID($link, $_SESSION['domain']);
 $sid = getLastSessionID($link, $uid);
+$loggedin = checkLI();
 
 ?>
 
@@ -451,12 +452,12 @@ if ((getTuteeStatus($link, $uid) == "SAT.waiting") || (getTutorStatus($link, $ui
     <h3 class="cardf__heading">Forums</h3>
   </div>
 </a>
-<a class="cardf" href="#" style='opacity: 0.1; pointer-events: none;'>
-  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1460518451285-97b6aa326961?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80); opacity: 0.95;"></div>
-  <div class="cardf__content">
-    <p class="cardf__category">General Academics</p>
-    <h3 class="cardf__heading">Subject<span style='opacity: 0'>f</span> Tutoring</h3>
-  </div>
+<a class="cardf" href="#">
+    <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1460518451285-97b6aa326961?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80); opacity: 0.95;"></div>
+    <div class="cardf__content">
+      <p class="cardf__category">General Academics</p>
+      <h3 class="cardf__heading">Subject<span style='opacity: 0'>f</span> Tutoring</h3>
+    </div>
 </a>
 <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/psp">
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1559721849-947ab8ad1ced?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
@@ -502,7 +503,7 @@ if ($scenario == 3) {
   </div>
 </a>
 
-
+<?php if(getClubSpaceBool($link, $cid) == true) { ?>
 <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom" style='opacity: 0.95; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
@@ -510,6 +511,18 @@ if ($scenario == 3) {
     <h3 class="cardf__heading">Visit<span style='opacity: 0'>f</span>My Club<span style='opacity: 0'>f</span>Space</h3>
   </div>
 </a>
+<?php } else { ?> 
+
+  <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom" style='opacity: 0.3; height: 50%; pointer-events: none;'>
+  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">Clubs</p>
+    <h3 class="cardf__heading">Visit<span style='opacity: 0'>f</span>My Club<span style='opacity: 0'>f</span>Space <span style='color: red;'>(Disabled)</span></h3>
+  </div>
+</a>
+
+<?php } ?>
+
 
 <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/inspect" style='opacity: 0.95; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
