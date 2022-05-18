@@ -78,6 +78,31 @@ if($newBool != $oldBool) {
 
 
 
+if($_POST['enable_subject'] == "y") {
+    $newBool = 1;
+} else {
+    $newBool = 0;
+}
+
+$oldBool = getSEPsubjectBool($link, $_SESSION['domain']);
+if($newBool != $oldBool) {
+
+    if(updateSEPsubjectBool($link, $newBool, $club_id)) {
+        $_SESSION['informationUpdated'] = "true";
+
+        //If changed to disable SAT&reg; tutoring, check for any active sessions.
+        //Let the admin know that any active sessions will not be closed.
+
+        //For now, just give a blue warning
+        if($newBool == 0) {
+            $_SESSION['closingSubject'] = "true";
+        }
+    }
+
+}
+
+
+
 
 
 

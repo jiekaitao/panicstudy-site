@@ -224,7 +224,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
                     <br>
                     <hr>
-                      <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/sat_tutoring" target="_blank">SAT Settings / Admin Guide <invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
+                      <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/sat_tutoring" target="_blank">SAT Tutoring Settings<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
                     <hr>
 
 
@@ -261,20 +261,32 @@ $club_id = getClubID($link, $_SESSION['domain']);
               <tr style='background-color: white;'>
                   <td><b>Enable Subject Tutoring Sessions</b></td>
                   <td>One-on-one tutoring sessions for specific school subjects.
-                    
-                  <br>
-                  <br>
-                  <span style="color: red;">(Currently unavailable)</span>
+
               </td>
                   
                   <td>
+                  <br>
                     <center>
                       <!-- Rounded switch -->
-                      <label class="switch" style='opacity: 0.3;'>
-                        <input type="checkbox" disabled>
-                        <span class="slider round" style='cursor: not-allowed;'></span>
+
+                      <label class="switch">
+                        <?php if(getSEPsubjectBool($link, $_SESSION['domain'])) { ?>
+                        <input type="checkbox" name="enable_subject" value="y" checked>
+                        <?php } else { ?>
+                        <input type="checkbox" name="enable_subject" value="y">
+                        <?php } ?>
+                        <span class="slider round"></span>
                       </label>
-                      <br>
+
+
+
+
+                    <br>
+                    <hr>
+                      <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/subject_tutoring" target="_blank">Subject Tutoring Settings<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
+                    <hr>
+
+
                     </center>
                   </td>
               </tr>
@@ -448,7 +460,7 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'Disabling SAT&reg; tutoring did NOT close currently active tutoring sessions or scheduled tutoring sessions. But it has de-enlisted all prospective tutees and tutors.',
+        text: 'Disabling SAT&reg; tutoring did NOT close currently active tutoring sessions or scheduled tutoring sessions. But it has set all awaiting tutees and tutors on standby.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -458,6 +470,28 @@ loaderBg: '#9ec600',  // Background color of the toast loader
     })
 </script>
 <?php } ?>
+
+
+
+<?php if($_SESSION['closingSubject'] == "true") { $_SESSION['closingSubject'] = "null";
+//Origin: saveclubsettings.php
+?>
+<script>
+    $.toast({
+        heading: 'Notice',
+        text: 'Disabling subject tutoring did NOT close currently active tutoring sessions or scheduled tutoring sessions. But it has set all awaiting tutees and tutors on standby.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+</script>
+<?php } ?>
+
+
+
 
 
 

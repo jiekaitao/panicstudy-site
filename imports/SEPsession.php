@@ -449,7 +449,9 @@ function deEnlist($link, $cid, $type) {
             $uid = $row['user_id'];
             if(getClubID($link, getDomain($link, $uid)) == $cid) {
                 updateTuteeStatus($link, "STANDBY", $uid);
+                updateTuteeEnlistedTime($link, $uid);
             }
+
         }
 
         //
@@ -464,6 +466,7 @@ function deEnlist($link, $cid, $type) {
             if(getClubID($link, getDomain($link, $uid)) == $cid) {
                 updateTutorStatus($link, "standby", $uid);
                 updateTutorEnlistedAs($link, "NULL", $uid);
+                updateTutorEnlistedTime($link, $uid);
             }
         }
 
@@ -474,7 +477,7 @@ function deEnlist($link, $cid, $type) {
 
 
     if($type == "subject") {
-        
+
     }
 
 

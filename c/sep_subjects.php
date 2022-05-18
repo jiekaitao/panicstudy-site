@@ -331,7 +331,7 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
         <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
 
           <?php if(!$passedTutorQuiz) { ?>
-          <h2>Become an SAT/ACT Tutor</h2>
+          <h2>Become a subject tutor</h2>
           <?php } else { ?>
           <h2>Enlist/Standby as an SAT/ACT Tutor</h2>
           <?php } ?>

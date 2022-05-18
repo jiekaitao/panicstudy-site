@@ -348,6 +348,26 @@ function getSEPsatBool($link, $domainORclubid) {
 }
 
 
+function getSEPsubjectBool($link, $domainORclubid) { 
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "SELECT sep_subject FROM clubs WHERE domain = ? OR club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "si", $param_domain, $param_clubid);
+    $param_domain = $domainORclubid;
+    $param_clubid = $domainORclubid;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $output);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $output;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
 
 function checkAdminAccount($link, $domain) {    
     //ONLY INPUT IS DOMAIN
@@ -645,7 +665,7 @@ function updateSEPsatBool($link, $bool, $club_id) {
 
 
 //Table has boolean value, which is actualy "tiny int"
-function updateSEPsatSubjects($link, $bool, $club_id) {
+function updateSEPsubjectBool($link, $bool, $club_id) {
     $sql = "UPDATE clubs SET sep_subject = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_bool, $param_clubid);
@@ -654,7 +674,7 @@ function updateSEPsatSubjects($link, $bool, $club_id) {
 
     //If SEP SAT is disabled, remove anyone who is enlisted as SAT tutor and de-enlist them (tutors and tutees)
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
-    deEnlist($link, $club_id, "SAT");
+    deEnlist($link, $club_id, "subjects");
 
     if(mysqli_stmt_execute($stmt)){
         return true;
