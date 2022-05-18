@@ -70,7 +70,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
     <div class="container">
     <div class="row">
         <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">SAT&reg; Settings</h1>
+        <h1 class="text-white font-weight-bold">SAT&reg; Tutoring Settings</h1>
         <div class="custom-breadcrumbs">
         <span class="mx-2 slash">This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
         </div>

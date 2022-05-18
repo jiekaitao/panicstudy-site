@@ -313,19 +313,19 @@ $club_id = getClubID($link, $_SESSION['domain']);
                     $timeDifference = ($timeOutput - getSEPsessionLength($link, $club_id));?>
               <tr style='background-color: white;'>
                   <td><b>Community Service Time Multiplier</b></td>
-                  <td>The community service time reported for SAT/ACT Zoom tutoring <b>as a decimal multiplier</b>. We <b>strongly</b> recommend a <b style='color: blueviolet'>1.4</b>x multiplier for this value because 
-                  tutors are <u>required</u> to plan the meeting, review the personal study plans of each peer tutee, and summarize the progress
-                  of their tutees in the post-session survey.
+                  <td>Multiply the amount of time awarded per peer tutoring session <b>with a decimal multiplier</b>. We <b>strongly</b> recommend a <b style='color: blueviolet'>1.4</b>x multiplier for this value because 
+                  tutors are <u>required</u> to plan the meeting and pre-emptively review the personal study plans or classwork/homework of each peer tutee.<!--, and summarize the progress
+                  of their tutees in the post-session survey.-->
                   <hr>
                   With your current multiplier, peer tutors are recieving <b style='color: black'><?php echo htmlspecialchars($timeOutput); ?></b> minutes of community service for every 
                   <?php echo htmlspecialchars(getSEPsessionLength($link, $club_id)); ?>-minute session tutored.
                   <br>
                   <br>
                   This means that the current time multiplier is adding <b style='color: black'><?php echo htmlspecialchars($timeDifference); ?></b> minutes of community service, which
-                  accounts for the estimated amount of time spent planning and reviewing for the tutoring sessions.
+                  accounts for the estimated amount of time spent planning, reviewing, and communicating for the tutoring sessions.
                   <br>
                   <br>
-                  <b>This does not apply to subject tutoring.</b>
+                  <!--b>This does not apply to subject tutoring.</b-->
               </td>
                   
                   <td>

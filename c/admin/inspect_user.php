@@ -429,7 +429,7 @@ $uidv = $_GET['id'];
 
         <?php } 
         
-        if(($num_rows !=0) && ($total_hours > 0)) { ?>
+        if(($num_rows !=0) && ($total_hours > 0) && (getTutorStatus($link, $uidv) != "training")) { ?>
 
         <li class="job-listing align-items-center">
 

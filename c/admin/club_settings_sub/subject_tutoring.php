@@ -11,7 +11,7 @@ if($_SESSION['status'] != "admin") {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
 }
 
-$_SESSION['page'] = 'SAT Settings';
+$_SESSION['page'] = 'Subject Tutoring Settings';
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -66,11 +66,11 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-color:darkslategrey;" id="home-section">
+<section class="section-hero overlay inner-page bg-image" style="background-color: darkblue;" id="home-section">
     <div class="container">
     <div class="row">
         <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">SAT&reg; Settings</h1>
+        <h1 class="text-white font-weight-bold">Subject Tutoring Settings</h1>
         <div class="custom-breadcrumbs">
         <span class="mx-2 slash">This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
         </div>
@@ -145,7 +145,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
         
         <div class="row accordion justify-content-center block__76208">
           <div class="col-lg-12 ml-auto">
-            <b>Managing Group SAT&reg; Sessions</b>
+            <b>Managing one-on-one Subject Tutoring Sessions</b>
             <br>
             <p>Panic Study is still in a developmental phase. Please let us know what settings you think should be added! We are learning as we go. </p>
 
@@ -178,14 +178,13 @@ $club_id = getClubID($link, $_SESSION['domain']);
             </div>
 
               <tr style='background-color: white;'>
-                  <td><b>SAT&reg; Tutoring Minimum Math Score</b></td>
-                  <td>The minimum SAT&reg; math section score required to be an SAT&reg; math tutor in your club. We recommend a <b style='color: darkblue'>750</b> for this minimum.<hr>
-                    (This score is not strictly reinforced. It is an advisory score that students will have to self-certify in order to proceed with the 30-min peer educator training.)
+                  <td><b>Authorized Student Tutors</b></td>
+                  <td>As the club admin, you need to authorize who in your study club can <u>subject</u> tutor.
               </td>
                   
                   <td>
                     <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_math_min" placeholder="Minimum SAT&reg; Math Score" value="<?php echo htmlspecialchars(getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))); ?>">
+                        <i style='font-size: 75%;'>(As of now, all study club members can tutor. We will be adding this feature soon.)</i>
                       <br>
                     </center>
                   </td>
@@ -193,14 +192,13 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
 
               <tr style='background-color: white;'>
-                  <td><b>SAT&reg; Tutoring Minimum Reading & Writing Score</b></td>
-                  <td>The minimum SAT&reg; reading and writing section score required to be an SAT&reg; grammar tutor in your club. We recommend a <b style='color: darkblue'>740</b> for this minimum. <hr>
-                    (This score is not strictly reinforced. It is an advisory score that students will have to self-certify in order to proceed with the 30-min peer educator training.)
+                  <td><b>Require Document Sharing</b></td>
+                  <td>Have your tutees share specific classwork/homework documents with your tutors. Tutors can use the document to teach and pre-emptively refreshen themselves on the tutoring topic.
               </td>
                   
                   <td>
                     <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_randg_min" placeholder="Minimum SAT&reg; Reading and Grammar Score" value="<?php echo htmlspecialchars(getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))); ?>">
+                    <i style='font-size: 75%;'>(As of now, document sharing is required.)</i>
                       <br>
                     </center>
                   </td>
@@ -307,39 +305,7 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 
 
 
-<?php if($_SESSION['sat_score'] == "not multiple of 10") { $_SESSION['sat_score'] = "null";
-//Origin: saveclubsettings.php
-?>
-<script>
-    $.toast({
-        heading: 'Notice',
-        text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was not a multiple of 10.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-</script>
-<?php } ?>
 
-<?php if($_SESSION['sat_score'] == "bad range") { $_SESSION['sat_score'] = "null";
-//Origin: saveclubsettings.php
-?>
-<script>
-    $.toast({
-        heading: 'Notice',
-        text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was lower than 400 or higher than 800.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-</script>
-<?php } ?>
 
 
 
