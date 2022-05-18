@@ -632,7 +632,7 @@ function updateSEPsatBool($link, $bool, $club_id) {
 
     //If SEP SAT is disabled, remove anyone who is enlisted and de-enlist them (tutors and tutees)
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
-    deEnlist($link, $club_id);
+    deEnlist($link, $club_id, "SAT");
 
     if(mysqli_stmt_execute($stmt)){
         return true;
@@ -644,7 +644,25 @@ function updateSEPsatBool($link, $bool, $club_id) {
 
 
 
+//Table has boolean value, which is actualy "tiny int"
+function updateSEPsatSubjects($link, $bool, $club_id) {
+    $sql = "UPDATE clubs SET sep_subject = ? WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "ii", $param_bool, $param_clubid);
+    $param_bool = $bool;
+    $param_clubid = $club_id;
 
+    //If SEP SAT is disabled, remove anyone who is enlisted as SAT tutor and de-enlist them (tutors and tutees)
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+    deEnlist($link, $club_id, "SAT");
+
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
 
 
 

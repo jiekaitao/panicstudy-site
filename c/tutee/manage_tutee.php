@@ -1,6 +1,6 @@
 <?php 
 session_start();
-$_SESSION['page'] = "SEP - SAT&reg; Tutees Sign Up";
+$_SESSION['page'] = "SEP - SAT Tutees Sign Up";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -42,6 +42,13 @@ if(!checkEnrollment($link, $uid, $cid)) {
   //Be sure to include exit, otherwise the new session variables don't save
   exit();
 }
+
+
+if(!getSEPsatBool($link, $cid)) {
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+  exit();
+}
+
 
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");

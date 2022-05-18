@@ -34,6 +34,10 @@ if($tutorStatus == "enlisted") {
     exit();
 }
 
+if(!getSEPsatBool($link, $cid)) {
+    die("Error 993x.34 - Sorry. Your club admin has disabled SAT tutoring.");
+}
+
 
 
 if(isset($_POST['phone_num'])) {

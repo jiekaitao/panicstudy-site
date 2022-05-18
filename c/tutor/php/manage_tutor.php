@@ -35,6 +35,9 @@ if($tuteeStatus != "STANDBY") {
     exit();
 }
 
+if(!getSEPsatBool($link, $cid)) {
+    die("Error 993x.34 - Sorry. Your club admin has disabled SAT tutoring.");
+}
 
 
 

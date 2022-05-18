@@ -31,7 +31,10 @@ if($tuteeStatus != "STANDBY") {
   }
 }
 
-
+if(!getSEPsatBool($link, $cid)) {
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+  exit();
+}
 
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
