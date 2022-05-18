@@ -264,6 +264,54 @@
   </div>
 
 
+
+<?php if(!getSEPsatBool($link, $cid)) { ?>
+
+<center>
+
+<hr>
+<h3 style='color: red;'><b>Important! </b><span style='color:#1e1e63;'> Your school has <u>temporarily disabled</u> SAT tutoring. Please contact your admins for more information.</span></h3>
+<br>
+<details>
+  <summary>Chart Spoiler [Your Club's Admins]</summary>
+  <div>
+
+<table id="myTable">
+<tr class="header">
+<th style="width:50%;">Name</th>
+<th style="width:50%;">E-Mail</th>
+</tr>
+<?php 
+    $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'"';
+
+    $result=mysqli_query($link,$sql);
+    
+    while($row=mysqli_fetch_assoc($result)){
+    
+    $namev = $row['name'];
+    $emailv = $row['email'];
+
+?>
+    <tr style='background-color:antiquewhite;'>
+        <td><b><?php echo htmlspecialchars($namev) ?></b></td>
+        <td><?php echo htmlspecialchars($emailv) ?></td>
+      </tr>
+
+    <?php } ?>
+
+    </table>
+
+
+
+  </div>
+</details>
+
+
+<hr>
+</center>
+
+<?php } ?>
+
 <br>
 <br>
 <br>
@@ -297,6 +345,12 @@
       <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
       <div class="size">
         <h3>START</h3>
+
+
+        <div
+            <?php if(!getSEPsatBool($link, $cid)) { ?>
+              style='pointer-events: none; opacity: 0.3'
+            <?php } ?>>
         <?php if(getTuteeStatus($link, $user_id) == "STANDBY") { ?>
               <span style='width: 208px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;">Manage Settings</span>
           <?php } elseif(getTuteeStatus($link, $user_id) == "SAT.waiting") { ?>
@@ -306,6 +360,7 @@
           <?php } else { ?>
             <span style='width: 208px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;">Manage Settings</span>
           <?php } ?>
+          </div>
           
         <!--span onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;" style='width: 208px;'>Math ( <i class="fa-solid fa-calculator"></i> / <i class="fa-solid fa-calculator" style='opacity: 0.2;'></i> ) & Grammar</span-->
       </div>
