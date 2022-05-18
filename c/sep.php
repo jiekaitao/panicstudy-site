@@ -372,13 +372,19 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
           <?php if($passedTutorQuiz) { ?>
             <h3>Tutor</h3>
 
-            <?php if(getTutorStatus($link, $_SESSION['id']) == "standby") { ?>
-              <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
-            <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "enlisted") { ?>
-              <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
-            <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "tutoring") { ?>
-              <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
-            <?php } ?>
+            <div
+            <?php if(!getSEPsatBool($link, $cid)) { ?>
+              style='pointer-events: none; opacity: 0.3'
+            <?php } ?>>
+
+              <?php if(getTutorStatus($link, $_SESSION['id']) == "standby") { ?>
+                <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
+              <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "enlisted") { ?>
+                <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
+              <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "tutoring") { ?>
+                <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
+              <?php } ?>
+            </div>
 
             <!--hr>
             <span style='width: 215px; opacity: 0.3;'>ACT</span>

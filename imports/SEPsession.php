@@ -433,7 +433,40 @@ function getSEPsessionStatus($link, $session_id) {
 
 
 
+function deEnlist($link, $cid) {
+    //Remove anyone who is enlisted for a tutoring session
+    //Select all session IDs where "active"
+    //ENSURE SECURE $cid INJECTION
 
+    $sql = 'SELECT user_id FROM tutees WHERE status = "SAT.waiting"';
+
+    $result = mysqli_query($link, $sql);
+    
+    while($row = mysqli_fetch_assoc($result)){
+
+        $uid = $row['user_id'];
+        if(getClubID($link, getDomain($link, $uid)) == $cid) {
+            updateTuteeStatus($link, "STANDBY", $uid);
+        }
+    }
+
+    //
+
+    $sql = 'SELECT user_id FROM tutors WHERE status = "enlisted"';
+
+    $result = mysqli_query($link, $sql);
+    
+    while($row = mysqli_fetch_assoc($result)){
+        
+        $uid = $row['user_id'];
+        if(getClubID($link, getDomain($link, $uid)) == $cid) {
+            updateTutorStatus($link, "standby", $uid);
+            updateTutorEnlistedAs($link, "NULL", $uid);
+        }
+    }
+
+
+}
 
 
 

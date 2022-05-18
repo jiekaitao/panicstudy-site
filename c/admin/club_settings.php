@@ -448,7 +448,7 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'Disabling SAT&reg; tutoring will NOT close currently active tutoring sessions or schedueld tutoring sessions.',
+        text: 'Disabling SAT&reg; tutoring did NOT close currently active tutoring sessions or scheduled tutoring sessions. But it has de-enlisted all prospective tutees and tutors.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
