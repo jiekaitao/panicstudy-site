@@ -880,8 +880,10 @@ $.toast({
     </div>
 
     </div>
-    <hr>
+
   </div>
+
+  <hr>
 
   <center>
 <span style='color:gainsboro;'>
