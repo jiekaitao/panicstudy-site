@@ -1,31 +1,34 @@
 <?php 
-    session_start();
+$tutorAuthorized = false;
+$setting_bypass = false;
 
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-    include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-    include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
-    include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
-    $club_id = getClubID($link, $_SESSION['domain']);
-    $user_id = $_SESSION['id'];
+session_start();
 
-    if((CheckEnrollment($link, $user_id, $club_id) == false)) {
-      $_SESSION['NoticeNotEnrolled'] = "true";
-      header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
-      //Be sure to include exit, otherwise the new session variables don't save
-      exit();
-    }
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+$cid = getClubID($link, $_SESSION['domain']);
+$user_id = $_SESSION['id'];
 
-
-    if(getClubStatus($link, $_SESSION['domain'])=="unverified" || 0) {
-      $_SESSION['NoticeNotEnrolled'] = "true";
-      header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
-      //Be sure to include exit, otherwise the new session variables don't save
-      exit();
-    }
+if((CheckEnrollment($link, $user_id, $cid) == false)) {
+  $_SESSION['NoticeNotEnrolled'] = "true";
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
+  //Be sure to include exit, otherwise the new session variables don't save
+  exit();
+}
 
 
-    $_SESSION['page'] = "Subject Tutoring";
-    include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+if(getClubStatus($link, $_SESSION['domain'])=="unverified" || 0) {
+  $_SESSION['NoticeNotEnrolled'] = "true";
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
+  //Be sure to include exit, otherwise the new session variables don't save
+  exit();
+}
+
+
+$_SESSION['page'] = "Subject Tutoring";
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 
@@ -241,7 +244,12 @@
       </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Student Educator Program <br>(Subject Tutoring)</h2>
-            <p class="lead">Your school has the student educator program active for NHS students.<br>
+            <?php if(getSEPsubjectBool($link, $cid)) { ?>
+                <p class="lead">Your school has subject tutoring enabled.<br>
+              <?php } else { ?>
+                <p class="lead">Your school has disabled subject tutoring.<br>
+              <?php } ?>
+
         <p>Become a peer tutor to get community service hours signed by your school.</p>
         <br>
         <ul>
@@ -256,7 +264,56 @@
     </div>
   </div>
 
+<br>
+<br>
 
+
+<?php if(!getSEPsubjectBool($link, $cid)) { ?>
+
+<center>
+
+<hr>
+<h3 style='color: red;'><b>Important! </b><span style='color:#1e1e63;'> Your school has <u>temporarily disabled</u> subject tutoring. Please contact your admins for more information.</span></h3>
+<br>
+<details>
+  <summary>Chart Spoiler [Your Club's Admins]</summary>
+  <div>
+
+<table id="myTable">
+<tr class="header">
+<th style="width:50%;">Name</th>
+<th style="width:50%;">E-Mail</th>
+</tr>
+<?php 
+    $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "'.getDomain($link, $_SESSION['id']).'"';
+
+    $result=mysqli_query($link,$sql);
+    
+    while($row=mysqli_fetch_assoc($result)){
+    
+    $namev = $row['name'];
+    $emailv = $row['email'];
+
+?>
+    <tr style='background-color:antiquewhite;'>
+        <td><b><?php echo htmlspecialchars($namev) ?></b></td>
+        <td><?php echo htmlspecialchars($emailv) ?></td>
+      </tr>
+
+    <?php } ?>
+
+    </table>
+
+
+
+  </div>
+</details>
+
+
+<hr>
+</center>
+
+<?php } ?>
 <br>
 <br>
 <br>
@@ -302,7 +359,6 @@
           <?php } ?>
       </div>
     </div>
-
   </div>
 </div>
 </div>
@@ -310,15 +366,6 @@
 </div>
 </div>
 
-<br>
-<br>
-<br>
-<?php
-$passedTutorQuiz = false;
-if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
-  $passedTutorQuiz = true;
-}
-?>
 
 <div class="container" style='position: relative; left: 105px; top: 150px; width: 1200px;'>
   <div class="row align-items-center">
@@ -330,40 +377,33 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
         <div class="contentBx" style='background-color: #1e1e63;'>
         <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
 
-          <?php if(!$passedTutorQuiz) { ?>
-          <h2>Become a subject tutor</h2>
+          <?php 
+
+          if(($tutorAuthorized) || ($setting_bypass)) { ?>
+          <h2>Enlist/Standby as a Subject Tutor</h2>
           <?php } else { ?>
-          <h2>Enlist/Standby as an SAT/ACT Tutor</h2>
+            <h2>Become a Subject Tutor</h2>
           <?php } ?>
 
           <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
           <div class="size">
 
-          <?php if($passedTutorQuiz) { ?>
+          <?php if($tutorAuthorized || $setting_bypass) { ?>
             <h3>Tutor</h3>
 
             <?php if(getTutorStatus($link, $_SESSION['id']) == "standby") { ?>
-              <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
+              <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
             <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "enlisted") { ?>
-              <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
+              <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
             <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "tutoring") { ?>
-              <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
+              <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
             <?php } ?>
 
-            <!--hr>
-            <span style='width: 215px; opacity: 0.3;'>ACT</span>
-            <hr>
-            <span style='width: 204px; opacity: 0.3;'>SUBJECTS</span>
-            <hr-->
-            <span style='width: 204px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Review Training</span>
-            
-
-
-
+            <!--span style='width: 204px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Review Training</span-->
 
             <?php } else { ?>
 
-              <h3>Peer Tutor Training</h3>
+              <h3>Peer Tutor Permissions</h3>
 
               <span style='width: 708px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Find Out More</span>
 
@@ -372,7 +412,7 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
           </div>
         </div>
       </div>
-      <?php if($passedTutorQuiz) { ?>
+      <?php if($tutorAuthorized) { ?>
         <hr>
           <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring<br> 
           <b style='color: tomato'>&#11044;</b> - On Standby<br><br>

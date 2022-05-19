@@ -47,7 +47,7 @@
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
         <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">Student Educator Program (SEP)</a></span><span class="mx-2 slash">/</span>
-        <span class="text-white"><strong>Getting Started as a Peer Tutor</strong></span>
+        <span class="text-white"><strong>Getting Started as an SAT/ACT Peer Tutor</strong></span>
         </div>
       </div>
     </div>
@@ -68,7 +68,7 @@
       </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Student Educator Program (Getting Started as a Tutor)</h2>
-            <p class="lead">Becoming a peer student-educator is an incredible opportunity to challenge yourself. <br>
+            <p class="lead">Becoming a peer SAT/ACT tutor is an incredible opportunity to challenge yourself. <br>
         <p>But first - a few things...</p>
         <br>
         <ul>

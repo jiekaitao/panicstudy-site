@@ -11,10 +11,11 @@
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
-    $club_id = getClubID($link, $_SESSION['domain']);
+    $cid = getClubID($link, $_SESSION['domain']);
+
     $user_id = $_SESSION['id'];
 
-    if((CheckEnrollment($link, $user_id, $club_id) == false)) {
+    if((CheckEnrollment($link, $user_id, $cid) == false)) {
       $_SESSION['NoticeNotEnrolled'] = "true";
       header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
       //Be sure to include exit, otherwise the new session variables don't save
@@ -282,7 +283,7 @@
 <th style="width:50%;">E-Mail</th>
 </tr>
 <?php 
-    $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'"';
+    $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "'.getDomain($link, $_SESSION['id']).'"';
 
     $result=mysqli_query($link,$sql);
     
