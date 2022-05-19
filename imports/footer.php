@@ -880,11 +880,12 @@ $.toast({
     </div>
 
     </div>
+    <hr>
   </div>
 
   <center>
 <span style='color:gainsboro;'>
-<hr>
+
 <br>
 SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.<br><br>
 PSAT/NMSQT® is a registered trademark of the College Board and the National Merit Scholarship Corporation, which are not affiliated with, and do not endorse, this website.<br><br>
