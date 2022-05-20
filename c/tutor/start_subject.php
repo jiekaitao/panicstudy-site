@@ -80,7 +80,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <?php if($setting_bypass) { ?>
             <li>You're school allows anyone to be a tutor.</li>
         <?php } else { ?>
-            <li>You're school requires that tutors be <b>school-authorized</b> in order to tutor.</li>
+            <li>You're school requires that tutors be <b><a >school-authorized</a></b> in order to tutor.</li>
         <?php } ?>
         
         <br>
