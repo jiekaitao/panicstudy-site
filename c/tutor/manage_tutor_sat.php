@@ -1,6 +1,6 @@
 <?php 
 session_start();
-$_SESSION['page'] = "SEP - Tutor Enlistment";
+$_SESSION['page'] = "SAT Tutor Enlistment";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -229,7 +229,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">SEP - SAT&reg; Tutor Enlistment</h1>
+            <h1 class="text-white font-weight-bold">SAT&reg; Tutor Enlistment</h1>
             <div class="custom-breadcrumbs">
             <span class="mx-2 slash">To return to the SEP information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep"><b><u>click here</u></b>.</a>
             <?php if(getTutorStatus($link, $uid) == 'tutoring') { ?>
@@ -319,10 +319,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <th style="width:20%;">Value</th>
               </tr>
 
-            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/php/manage_tutor.php" method="post">
+            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/php/manage_tutor_sat.php" method="post">
             <!-- Special pencil button -->
             <div style='position: absolute;'>
-            <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;">
+            <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
                 <div>
                     <div class="pencil"></div>
                     <div class="folder">
@@ -585,6 +585,12 @@ count = 0;
 
 function getEventType(event) {
   if(count == 0) {
+
+
+    // Enable navigation prompt
+    window.onbeforeunload = function() {
+        return true;
+    };
 
 
     $.toast({

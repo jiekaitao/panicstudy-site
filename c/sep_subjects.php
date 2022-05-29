@@ -357,13 +357,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
         <?php if(getTuteeStatus($link, $user_id) == "STANDBY") { ?>
-              <span style='width: 208px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_subjects`;">Manage Settings</span>
+              <span style='width: 208px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
           <?php } elseif(getTuteeStatus($link, $user_id) == "SUBJECT.waiting") { ?>
-            <span style='width: 208px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_subjects`;">Manage Settings</span>
+            <span style='width: 208px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
           <?php } elseif(getTuteeStatus($link, $user_id) == "SUBJECT.active") { ?>
-            <span style='width: 208px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_subjects`;">Manage Settings</span>
+            <span style='width: 208px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
           <?php } else { ?>
-            <span style='width: 208px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_subjects`;">Manage Settings</span>
+            <span style='width: 208px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
           <?php } ?>
 
 
@@ -426,7 +426,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
             <!--span style='width: 204px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Review Training</span-->
 
-            <?php } else { ?>
+            <?php } else { 
+              //Neither club bypass (admin disabled tutor whitelisting) nor tutor has access is true ?>
 
               <h3>Peer Tutor Permissions</h3>
 

@@ -353,17 +353,17 @@
               style='pointer-events: none; opacity: 0.3'
             <?php } ?>>
         <?php if(getTuteeStatus($link, $user_id) == "STANDBY") { ?>
-              <span style='width: 208px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;">Manage Settings</span>
+              <span style='width: 208px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_sat`;">Manage Settings</span>
           <?php } elseif(getTuteeStatus($link, $user_id) == "SAT.waiting") { ?>
-            <span style='width: 208px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;">Manage Settings</span>
+            <span style='width: 208px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_sat`;">Manage Settings</span>
           <?php } elseif(getTuteeStatus($link, $user_id) == "SAT.active") { ?>
-            <span style='width: 208px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;">Manage Settings</span>
+            <span style='width: 208px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_sat`;">Manage Settings</span>
           <?php } else { ?>
-            <span style='width: 208px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;">Manage Settings</span>
+            <span style='width: 208px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_sat`;">Manage Settings</span>
           <?php } ?>
           </div>
           
-        <!--span onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee`;" style='width: 208px;'>Math ( <i class="fa-solid fa-calculator"></i> / <i class="fa-solid fa-calculator" style='opacity: 0.2;'></i> ) & Grammar</span-->
+        <!--span onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_sat`;" style='width: 208px;'>Math ( <i class="fa-solid fa-calculator"></i> / <i class="fa-solid fa-calculator" style='opacity: 0.2;'></i> ) & Grammar</span-->
       </div>
     </div>
   </div>
@@ -434,11 +434,11 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
             <?php } ?>>
 
               <?php if(getTutorStatus($link, $_SESSION['id']) == "standby") { ?>
-                <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
+                <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_sat`;">Manage Settings</span>
               <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "enlisted") { ?>
-                <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
+                <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_sat`;">Manage Settings</span>
               <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "tutoring") { ?>
-                <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor`;">Manage Settings</span>
+                <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_sat`;">Manage Settings</span>
               <?php } ?>
             </div>
 

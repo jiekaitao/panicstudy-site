@@ -259,7 +259,7 @@ function addTutor($link, $uid) {
 
 function checkEnlistedORActiveTutors($link, $user_id) {
     //Number code
-    //Any positive int is an active tutor
+    //Any positive int is an enlisted tutor
     //0 - Not enlisted
     //1 - Enlisted for SAT
     //2 - Enlisted for ACT

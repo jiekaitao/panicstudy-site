@@ -114,7 +114,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
             <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveClubSettings" method="post">
             <!-- Special pencil button -->
             <div style='position: absolute;'>
-            <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;">
+            <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
                 <div>
                     <div class="pencil"></div>
                     <div class="folder">
@@ -391,6 +391,10 @@ count = 0;
 function getEventType(event) {
   if(count == 0) {
 
+    // Enable navigation prompt
+    window.onbeforeunload = function() {
+        return true;
+    };
 
     $.toast({
         heading: 'Reminder',

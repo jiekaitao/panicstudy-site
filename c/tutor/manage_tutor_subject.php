@@ -1,6 +1,6 @@
 <?php 
 session_start();
-$_SESSION['page'] = "SEP - Tutor Enlistment";
+$_SESSION['page'] = "Subject Tutor Enlistment";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -229,9 +229,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">SEP - Subject&reg; Tutor Enlistment</h1>
+            <h1 class="text-white font-weight-bold">Subject Tutor Enlistment</h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">To return to the SEP information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep"><b><u>click here</u></b>.</a>
+            <span class="mx-2 slash">To return to the subject tutoring information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep_subjects"><b><u>click here</u></b>.</a>
             <?php if(getTutorStatus($link, $uid) == 'tutoring') { ?>
             <br>
             <span class="mx-2 slash" style='color: orange;'>You cannot modify your settings right now because you are reserved for a tutoring session.</span>
@@ -307,9 +307,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <p>Please ensure that this information is updated on the regular! Remember, you will have to
                enlist again after each tutoring session.
-               <hr>
-                <a href='https://blog.prepscholar.com/new-sat-conversion-chart-old-2400-to-new-1600' target='_blank'>2400 to 1600 Conversion Tool (Prepscholar)</a><br>
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training" target="_blank">Review Peer Tutor Training</a>
               </p>
 
             <table id="myTable">
@@ -319,10 +316,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <th style="width:20%;">Value</th>
               </tr>
 
-            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/php/manage_tutor.php" method="post">
+            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/php/manage_tutor_sat.php" method="post">
             <!-- Special pencil button -->
             <div style='position: absolute;'>
-            <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;">
+            <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
                 <div>
                     <div class="pencil"></div>
                     <div class="folder">
@@ -580,12 +577,18 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 <script>
-
 count = 0;
 
 function getEventType(event) {
+
+
   if(count == 0) {
 
+
+  // Enable navigation prompt
+  window.onbeforeunload = function() {
+      return true;
+  };
 
     $.toast({
         heading: 'Reminder',

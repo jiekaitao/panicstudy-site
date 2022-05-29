@@ -716,4 +716,31 @@ function updateSATrandgMinimum($link, $newMinimum, $club_id) {
     mysqli_stmt_close($stmt);
 }
 
+
+
+function getSEP_subjects_list($link, $club_id) {
+    $sql = "SELECT sep_subjects_list FROM clubs WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_cid);
+    $param_cid = $club_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if($result == null) {
+        //If the subjects list is null, then the club has ALL subjects available for tutors to select.
+        
+    } else {
+
+        if(mysqli_stmt_num_rows($stmt) == 1){
+
+            $array_data = json_decode($result, true);
+            return($array_data);
+        
+        }
+
+    }
+}
+
+
 ?>

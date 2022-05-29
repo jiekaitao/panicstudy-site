@@ -151,7 +151,7 @@ function checkSEPmisc() { ?>
         <li><hr></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">Find Out More</a></li>
         <li><hr></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee">Get Free Tutoring</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_sat">Get Free Tutoring</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start">Become a Tutor</a></li>
         <li><br></li>
       </ul>
@@ -182,7 +182,7 @@ function checkSubjectTutoringMisc() { ?>
         <li><hr></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subjects">Find Out More</a></li>
         <li><hr></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subjects">Get Free Tutoring</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_sat_subjects">Get Free Tutoring</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start_subjects">Become a Tutor</a></li>
         <li><br></li>
       </ul>
