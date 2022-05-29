@@ -452,7 +452,7 @@ if ((getTuteeStatus($link, $uid) == "SAT.waiting") || (getTutorStatus($link, $ui
     <h3 class="cardf__heading">Forums</h3>
   </div>
 </a>
-<a class="cardf" href="#">
+<a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subjects">
     <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1460518451285-97b6aa326961?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80); opacity: 0.95;"></div>
     <div class="cardf__content">
       <p class="cardf__category">General Academics</p>

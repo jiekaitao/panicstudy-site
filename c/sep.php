@@ -464,14 +464,20 @@ if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
           </div>
         </div>
       </div>
+
+
+
       <?php if($passedTutorQuiz) { ?>
         <hr>
           <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring<br> 
           <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
           <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
-          <i>Click on the subject to enlist / standby.</i>
+          <i>Hover over the card that pertains to you. Click on "Manage Settings" to enlist / standby.</i>
         <hr>
           <?php } ?>
+
+
+
     </div>
   </div>
 </div>

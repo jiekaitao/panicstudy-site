@@ -1,5 +1,5 @@
 <?php 
-$tutorAuthorized = false;
+$tutorAuthorized = true;
 $setting_bypass = false;
 
 session_start();
@@ -276,8 +276,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <h3 style='color: red;'><b>Important! </b><span style='color:#1e1e63;'> Your school has <u>temporarily disabled</u> subject tutoring. Please contact your admins for more information.</span></h3>
 <br>
 <details>
-  <summary>Chart Spoiler [Your Club's Admins]</summary>
-  <div>
+<summary>Chart Spoiler [Your Club's Admins]</summary>
+<div>
 
 <table id="myTable">
 <tr class="header">
@@ -305,7 +305,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     </table>
 
 
-
   </div>
 </details>
 
@@ -313,6 +312,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <hr>
 </center>
 
+<br>
+<br>
 <?php } ?>
 <br>
 <br>
@@ -344,10 +345,17 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     </div>
     <div class="contentBx">
     <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
-      <h2>Subject Tutoring</h2>
+      <h2>Get Subject Tutoring</h2>
       <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
       <div class="size">
         <h3>Start</h3>
+
+        <div
+            <?php if(!getSEPsubjectBool($link, $cid)) { ?>
+              style='pointer-events: none; opacity: 0.3'
+            <?php } ?>>
+
+
         <?php if(getTuteeStatus($link, $user_id) == "STANDBY") { ?>
               <span style='width: 208px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_subjects`;">Manage Settings</span>
           <?php } elseif(getTuteeStatus($link, $user_id) == "SUBJECT.waiting") { ?>
@@ -357,6 +365,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <?php } else { ?>
             <span style='width: 208px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_subjects`;">Manage Settings</span>
           <?php } ?>
+
+
+          </div>
       </div>
     </div>
   </div>
@@ -365,6 +376,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 </div>
 </div>
 </div>
+
+<br>
+<br>
+<br>
 
 
 <div class="container" style='position: relative; left: 105px; top: 150px; width: 1200px;'>
@@ -391,6 +406,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <?php if($tutorAuthorized || $setting_bypass) { ?>
             <h3>Tutor</h3>
 
+
+
+            <div
+            <?php if(!getSEPsubjectBool($link, $cid)) { ?>
+              style='pointer-events: none; opacity: 0.3'
+            <?php } ?>>
+
             <?php if(getTutorStatus($link, $_SESSION['id']) == "standby") { ?>
               <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
             <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "enlisted") { ?>
@@ -398,6 +420,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "tutoring") { ?>
               <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
             <?php } ?>
+
+            </div>
+
 
             <!--span style='width: 204px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Review Training</span-->
 
@@ -412,14 +437,17 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           </div>
         </div>
       </div>
-      <?php if($tutorAuthorized) { ?>
-        <hr>
-          <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring<br> 
-          <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
-          <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
-          <i>Click on the subject to enlist / standby.</i>
-        <hr>
-          <?php } ?>
+            
+      <?php if($tutorAuthorized || $setting_bypass) { ?>
+          <hr>
+            <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring<br> 
+            <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
+            <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
+            <i>Hover over the card that pertains to you. Click on "Manage Settings" to enlist / standby.</i>
+          <hr>
+        <?php } ?>
+
+
     </div>
   </div>
 </div>

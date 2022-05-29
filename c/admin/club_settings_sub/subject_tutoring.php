@@ -205,6 +205,21 @@ $club_id = getClubID($link, $_SESSION['domain']);
               </tr>
 
 
+              <tr style='background-color: white;'>
+                  <td><b>Change Subjects List</b></td>
+                  <td>This is the list of subjects that tutors can tutor in your school.
+              </td>
+                  
+                  <td>
+                    <center>
+                    <i style='font-size: 75%;'>(As of now, you cannot change the subject list. We will add more customizability soon. This is our first priority!)</i>
+                      <br>
+                    </center>
+                  </td>
+              </tr>
+
+
+
 
 
 
