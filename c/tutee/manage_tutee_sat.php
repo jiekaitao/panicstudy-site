@@ -15,14 +15,14 @@ $tutorStatus = getTutorStatus($link, $uid);
 
 if($tutorStatus == "tutoring") {
   $_SESSION['SEP_status_conflict'] = "tutor_wannabe_tutee";
-  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
   exit();
 }
 
 if($tutorStatus == "enlisted") {
   if($tutorStatus != false) {
     $_SESSION['SEP_status_conflict'] = "tutor_wannabe_tutee";
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
     exit();
   }
 }
@@ -45,7 +45,7 @@ if(!checkEnrollment($link, $uid, $cid)) {
 
 
 if(!getSEPsatBool($link, $cid)) {
-  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
   exit();
 }
 
@@ -243,7 +243,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">SAT&reg; Tutee Sign Up</h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">To return to the SAT tutoring information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep"><b><u>click here</u></b>.</a>
+            <span class="mx-2 slash">To return to the SAT tutoring information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep_sat"><b><u>click here</u></b>.</a>
             <?php 
               /* $logic = getTuteeStatus($link, $uid);
               $logic == ('SAT.active')) || ($logic == 'ACT.active' */
@@ -388,7 +388,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     
     <div class="row accordion justify-content-center block__76208">
       <div class="col-lg-12 ml-auto">
-        <b>SEP Tutee Sign-up</b>
+        <b>SAT Tutee Sign-up</b>
         <br>
         <p>Please ensure that this information is updated on the regular! Remember, you will have to
             enlist again after each tutoring session.

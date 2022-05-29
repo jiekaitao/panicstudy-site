@@ -670,8 +670,8 @@ window.onload = function() {
 
         <div class="row mb-5">
           <div class="col-md-6 col-lg-4 mb-5">
-            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep"><img src="https://jiekaitao.github.io/assets/ps-img/sep_page.jpeg" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
-            <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep" class="text-black">Student Educator Program</a></h3>
+            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat"><img src="https://jiekaitao.github.io/assets/ps-img/sep_page.jpeg" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
+            <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat" class="text-black">Student Educator Program</a></h3>
             <div>Peer Tutoring <span class="mx-2">|</span> SAT, ACT, and Subjects</div>
           </div>
           <div class="col-md-6 col-lg-4 mb-5">

@@ -2,42 +2,90 @@
 session_start();
 $_SESSION['page'] = "Subject Tutor Enlistment";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
-checkLI("login");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+checkLI("login");
 
+$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/sep_subject";
+
+$tutor_code = checkEnlistedORActiveTutors($link, $uid);
+$tutee_code = checkEnlistedORActiveTutees($link, $uid);
 $cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
 $session_length = getSEPsessionLength($link, $cid);
 
-if(!checkEnrollment($link, $uid, $cid)) {
-  die('Error 883.34x - Not enrolled in school study club.');
+if(!checkEnrollment($link, $uid, $cid) || true) {
+  $_SESSION['red_general'] = "Sorry, you cannot visit this page because you are not enrolled in your school's study club. Please visit https://panicstudy.com/c/enroll";
+  header('Location: '.$return_location.'');
+  exit();
 }
 
+//If subject tutoring is disabled, then boot the user back to the info page
+if(!getSEPsubjectBool($link, $cid)) {
+  header('Location: '.$return_location.'');
+  exit();
+}
+
+////////////////////////////////////////////////////////////////// START TUTORING/TUTEE CONFLICT CHECK
+
+if($tutee_code != 0) {
+  //Either enlisted as tutee or currently active tutee (across any tutoring type), cannot be on this page
+  $_SESSION['SEP_status_conflict'] = "tutee wannabe tutor";
+  header('Location: '.$return_location.'');
+  exit();
+}
+
+if($tutor_code == 1) {
+  //Enlisted for SAT, cannot be on this page
+  $_SESSION['red_general'] = "Sorry, you can't enlist to tutor subjects when you are enlisted to tutor SAT. Please de-list yourself in the SAT settings by setting yourself on \"standby\".";
+  header('Location: '.$return_location.'');
+  exit();
+}
+
+if($tutor_code == 2) {
+  //Enlisted for ACT, cannot be on this page
+  $_SESSION['red_general'] = "Sorry, you can't enlist to tutor subjects when you are enlisted to tutor ACT. Please de-list yourself in the ACT settings by setting yourself on \"standby\".";
+  header('Location: '.$return_location.'');
+  exit();
+}
+
+if($tutor_code == 3) {
+  /*Enlisted for subject, can be on this page
+  
+  header('Location: '.$return_location.'');
+  exit();
+  */
+}
+
+
+
+//If the user's tutor status is neither on standby, enlisted, or tutoring, then they may be training or banned. They should not be on this page.
 $logic = getTutorStatus($link, $uid);
 if(!(($logic == "standby") || ($logic == "enlisted") || ($logic == "tutoring"))) {
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
-    exit();
+  header('Location: '.$return_location.'');
+  exit();
 }
+////////////////////////////////////////////////////////////////// END TUTORING/TUTEE CONFLICT CHECK
 
+$displayHeadFoot = false;
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+
+
+
+
+
+/*
 $tuteeStatus = getTuteeStatus($link, $uid);
 if($tuteeStatus != "STANDBY") {
   if($tuteeStatus != false) {
     $_SESSION['SEP_status_conflict'] = "tutee wannabe tutor";
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
     exit();
   }
 }
-
-if(!getSEPsatBool($link, $cid)) {
-  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
-  exit();
-}
-
-$displayHeadFoot = false;
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+*/
 ?>
 
 
@@ -231,8 +279,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Subject Tutor Enlistment</h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">To return to the subject tutoring information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep_subjects"><b><u>click here</u></b>.</a>
-            <?php if(getTutorStatus($link, $uid) == 'tutoring') { ?>
+            <span class="mx-2 slash">To return to the subject tutoring information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep_sat_subjects"><b><u>click here</u></b>.</a>
+            <?php if(checkEnlistedORActiveTutors($link, $uid) == '99') { ?>
             <br>
             <span class="mx-2 slash" style='color: orange;'>You cannot modify your settings right now because you are reserved for a tutoring session.</span>
             <?php } ?>
@@ -303,7 +351,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         
         <div class="row accordion justify-content-center block__76208">
           <div class="col-lg-12 ml-auto">
-            <b>SEP Tutor Enrollment</b>
+            <b>Subject Tutor Enlistment</b>
             <br>
             <p>Please ensure that this information is updated on the regular! Remember, you will have to
                enlist again after each tutoring session.
@@ -399,7 +447,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
               <tr style='background-color: lightgray'>
                 <td></td>
-                <td><b>Required Peer Tutor Information</b></td>
+                <td><b>Required <u>Tutor Profile</u> Information</b></td>
                 <td></td>
             </tr>
 

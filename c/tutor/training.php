@@ -1,7 +1,7 @@
 <?php 
 $step = 0;
 session_start();
-$_SESSION['page'] = "SEP - Tutor Training";
+$_SESSION['page'] = "SAT/ACT Tutor Training";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -136,7 +136,7 @@ tr:nth-child(even) {
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">SEP Tutor Training <?php if($completedTraining) {?> (Reviewing) <?php } ?></h1>
+            <h1 class="text-white font-weight-bold">SAT/ACT Tutor Training <?php if($completedTraining) {?> (Reviewing) <?php } ?></h1>
             <div class="custom-breadcrumbs">
             <span class="mx-2 slash">To return to the tutor start page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/tutor/start"><b><u>click here</u></b>.</a>
         
@@ -199,7 +199,7 @@ tr:nth-child(even) {
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Welcome to the SEP Peer Tutor Training!</h2>
+            <h2 class="section-title mb-3">Welcome to the SAT/ACT Peer Tutor Training!</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
         <p>We would like to start off with a personal thank you for your interest. </p>

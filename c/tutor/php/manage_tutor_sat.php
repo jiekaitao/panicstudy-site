@@ -24,14 +24,14 @@ if($_SERVER["REQUEST_METHOD"] != "POST"){
 
 $logic = getTutorStatus($link, $uid);
 if(!(($logic == "standby") || ($logic == "enlisted") || ($logic == "tutoring"))) {
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
     exit();
 }
 
 $tuteeStatus = getTuteeStatus($link, $uid);
 if($tuteeStatus != "STANDBY") {
     $_SESSION['SEP_status_conflict'] = "tutee wannabe tutor";
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
     exit();
 }
 

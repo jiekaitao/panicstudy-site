@@ -2,6 +2,124 @@
 
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
+
+
+
+<?php if(isset($_SESSION['green_general'])) { 
+?>
+<script>
+$.toast({
+    text: "<?php echo htmlspecialchars($_SESSION['post_output']); ?>", // Text that is to be shown in the toast
+    heading: 'Success', // Optional heading to be shown on the toast
+    icon: 'success', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php   
+unset($_SESSION['green_general']);
+} ?>
+
+
+
+
+
+<?php if(isset($_SESSION['red_general'])) { 
+?>
+<script>
+    $.toast({
+    text: "<?php echo htmlspecialchars($_SESSION['red_general']); ?>", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php   
+unset($_SESSION['red_general']);
+} ?>
+
+
+
+
+<?php if(isset($_SESSION['blue_general'])) { 
+?>
+<script>
+    $.toast({
+    heading: 'Note', // Optional heading to be shown on the toast
+    text: "<?php echo htmlspecialchars($_SESSION['blue_general']); ?>", // Text that is to be shown in the toast
+    icon: 'info',
+    showHideTransition: 'fade', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+});
+</script>
+<?php   
+unset($_SESSION['blue_general']);
+} ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <script>
 
 //setInterval(notifyInactivity, 3300000);

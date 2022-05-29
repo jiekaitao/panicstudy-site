@@ -30,7 +30,7 @@ $tutorStatus = getTutorStatus($link, $uid);
 
 if($tutorStatus == "enlisted") {
     $_SESSION['SEP_status_conflict'] = "tutor_wannabe_tutee";
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
     exit();
 }
 

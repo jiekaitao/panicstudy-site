@@ -50,7 +50,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <h1 class="text-white font-weight-bold">Becoming a Subject Tutor </h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
-        <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep">Student Educator Program (SEP)</a></span><span class="mx-2 slash">/</span>
+        <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">Student Educator Program (SEP)</a></span><span class="mx-2 slash">/</span>
         <span class="text-white"><strong>Getting Started as a Subject Peer Tutor</strong></span>
         </div>
       </div>
@@ -288,7 +288,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <br> 
     <br>
     <br>
-  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: darkgreen;'>Back to SEP Page &#8594;</a>
+  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat" class="btn btn-dark btn-md px-4 border-width-2" style='background-color: darkgreen;'>Back to SEP Page &#8594;</a>
   <br>
   <br>
   <br>

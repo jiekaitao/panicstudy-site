@@ -18,7 +18,7 @@ if(!checkEnrollment($link, $uid, $cid)) {
 
 $logic = getTutorStatus($link, $uid);
 if(!(($logic == "standby") || ($logic == "enlisted") || ($logic == "tutoring"))) {
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
     exit();
 }
 
@@ -26,13 +26,13 @@ $tuteeStatus = getTuteeStatus($link, $uid);
 if($tuteeStatus != "STANDBY") {
   if($tuteeStatus != false) {
     $_SESSION['SEP_status_conflict'] = "tutee wannabe tutor";
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
     exit();
   }
 }
 
 if(!getSEPsatBool($link, $cid)) {
-  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
   exit();
 }
 
@@ -231,7 +231,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">SAT&reg; Tutor Enlistment</h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">To return to the SEP information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep"><b><u>click here</u></b>.</a>
+            <span class="mx-2 slash">To return to the SEP information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep_sat"><b><u>click here</u></b>.</a>
             <?php if(getTutorStatus($link, $uid) == 'tutoring') { ?>
             <br>
             <span class="mx-2 slash" style='color: orange;'>You cannot modify your settings right now because you are reserved for a tutoring session.</span>
@@ -303,7 +303,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         
         <div class="row accordion justify-content-center block__76208">
           <div class="col-lg-12 ml-auto">
-            <b>SEP Tutor Enrollment</b>
+            <b>SAT Tutor Enlistment</b>
             <br>
             <p>Please ensure that this information is updated on the regular! Remember, you will have to
                enlist again after each tutoring session.

@@ -46,7 +46,7 @@ if($correct < 7) {
 updateTrainingStep($link, 8, $uid);
 updateTutorStatus($link, "standby", $uid);
 $_SESSION['passResponse'] = true;
-header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep');
+header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
 exit();
 
 
