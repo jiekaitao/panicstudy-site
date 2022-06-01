@@ -33,7 +33,7 @@ $session_length = getSEPsessionLength($link, $cid);
 
 $const_step = getTrainingStep($link, $uid);
 
-if(getTutorStatus($link, $uid) != "training") {
+if(getTutorTrainingStatus($link, $uid) != 1) {
     die("Error 552.12x - User has not initiated training or is already done with training. (You are currently on the test page)");
 
     $_SESSION['step_training'] = 0;

@@ -20,7 +20,7 @@ if($_GET['sessionkey'] != $_SESSION['sessionkey']) {
     exit();
 }
 
-if(getTutorStatus($link, $uid) != "training") {
+if(getTutorTrainingStatus($link, $uid) != 1) {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
     exit();
 }
@@ -44,7 +44,7 @@ if($correct < 7) {
 
 //Everything passed
 updateTrainingStep($link, 8, $uid);
-updateTutorStatus($link, "standby", $uid);
+updateTutorTrainingStatus($link, 2, $uid);
 $_SESSION['passResponse'] = true;
 header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
 exit();

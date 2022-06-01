@@ -7,15 +7,16 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 
 $uid = $_SESSION['id'];
 if(getTrainingStep($link, $uid) != false) {die('Error 383.1x - User already has elevated training step.');}
-if(getTutorStatus($link, $uid) != false) {die('Error 384.1x - User already has initiated tutor status.');}
+if(getTutorTrainingStatus($link, $uid) != 1) {die('Error 384.1x - User already has initiated SAT/ACT tutor training. (On step 1)');}
 
 //The user is eligible to become a tutor
-
-if(!addTutor($link, $uid)) {
-    die("Error 385.1x - Failed to add user to db.");
+if(getTutorStatus($link, $uid) == false) {
+    //Tutor has already been added to the table by another SEP tutoring program such as subject tutoring
+    if(!addTutor($link, $uid)) {
+        die("Error 385.1x - Failed to add user to db.");
+    }
 }
-
-if(updateTutorStatus($link, "training", $uid)) {
+if(updateTutorTrainingStatus($link, 1, $uid)) {
     //Successful update
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/training.php');
     exit();

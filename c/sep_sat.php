@@ -401,7 +401,7 @@
 <br>
 <?php
 $passedTutorQuiz = false;
-if(getTutorStatus($link, $user_id) == ("standby" || "enlisted" || "tutoring")) {
+if(getTutorTrainingStatus($link, $user_id) == 2) {
   $passedTutorQuiz = true;
 }
 ?>

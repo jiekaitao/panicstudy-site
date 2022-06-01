@@ -12,9 +12,10 @@ $cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
 $session_length = getSEPsessionLength($link, $cid);
 
-if(getTutorStatus($link, $uid) != "training") {
+$l = getTutorTrainingStatus($link, $uid);
+if($l == 2) {
   $completedTraining = true;
-} else {
+} elseif($l == 1) {
   $completedTraining = false;
 }
 
@@ -35,8 +36,8 @@ if($const_step == 7) {
   exit();
 }
 
-if(getTutorStatus($link, $uid) != ("training" || "standby" || "enlisted" || "tutoring")) {
-    die("Error 552.12x - User has not initiated training.");
+if(!(getTutorTrainingStatus($link, $uid) > 0)) {
+    die("Error 552.12x - User has not initiated training. (Tutor training status code is NOT > 0)");
 }
 
 
@@ -45,7 +46,7 @@ if(isset($_GET['step'])) {
   if($_GET['step'] == "up") {
 
 
-    if(($_SESSION['step_training'] == 6) && (getTutorStatus($link, $uid) != "training")) {
+    if(($_SESSION['step_training'] == 6) && (getTutorTrainingStatus($link, $uid) != 1)) {
     
     } else {
       $_SESSION['step_training'] = $_SESSION['step_training'] + 1;
@@ -1199,7 +1200,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
                       email when this occurs. </li>
                       <li><b>Arrange the meeting</b> by contacting your group via the session group chat.</li>
                       <li><b>Introduce yourselves</b> with your names, grade level, and school.</li>
-                      <li><b>Tutor 1</b> will take role by marking who is in the meeting. (Beta Testing: Please ignore this for now)</li>
+                      <!--li><b>Tutor 1</b> will take role by marking who is in the meeting.</li-->
                       <li><b>Tutor 2</b> will read the short script found next to the question pool in the meantime.</li>
                       <li><b>When the tutoring starts</b>, you and your partner tutor will alternate between
                       tutoring and updating your tutees' PSPs.</li>
