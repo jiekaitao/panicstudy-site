@@ -378,7 +378,7 @@ unset($_SESSION['passResponse']);
 ?>
 <script>
 $.toast({
-    text: "Congrats! You've passed the Peer Student Educator quiz and you can now peer tutor. You are currently on standby. Remember to enlist as an active tutor on the SEP page.", // Text that is to be shown in the toast
+    text: "Congrats! You've passed the Peer Student Educator SAT/ACT quiz and you can now peer tutor SAT and ACT. You are currently on standby. Remember to enlist as an active SAT/ACT tutor on the <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_sat'>tutor enlistment page.", // Text that is to be shown in the toast
     heading: 'Success', // Optional heading to be shown on the toast
     icon: 'success', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain

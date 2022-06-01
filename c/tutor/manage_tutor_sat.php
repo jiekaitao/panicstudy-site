@@ -68,7 +68,7 @@ if(!(($logic == "standby") || ($logic == "enlisted"))) {
 }
 ////////////////////////////////////////////////////////////////// END TUTORING/TUTEE CONFLICT CHECK
 
-if(getTutorTrainingStatus($link, $uid) != 3) {
+if(getTutorTrainingStatus($link, $uid) != 2) {
   $_SESSION['red_general'] = "Sorry, you can't tutor SAT yet because you didn't complete the mandatory SAT/ACT tutor training.";
   header('Location: '.$return_location.'');
   exit();
