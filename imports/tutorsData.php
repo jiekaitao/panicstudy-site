@@ -301,24 +301,25 @@ function checkEnlistedORActiveTutors($link, $user_id) {
     //99 - active tutor
     
     $tutorStatus = getTutorStatus($link, $user_id);
-
+    $enlisted_as = getTutorEnlistedAs($link, $user_id);
+    
     if($tutorStatus == "standby") {
         return 0;
     }
 
     if($tutorStatus == "enlisted") {
         if(
-            ($tutorStatus == "SAT.MATH") || 
-            ($tutorStatus == "SAT.GRAMMAR") 
+            ($enlisted_as == "SAT.MATH") || 
+            ($enlisted_as == "SAT.GRAMMAR") 
         ) {
             return 1;
         } elseif (
-            ($tutorStatus == "ACT.MATH") || 
-            ($tutorStatus == "ACT.GRAMMAR") 
+            ($enlisted_as == "ACT.MATH") || 
+            ($enlisted_as == "ACT.GRAMMAR") 
         ) {
             return 2;
         } elseif (
-            ($tutorStatus == "SUBJECT")
+            ($enlisted_as == "SUBJECT")
         ) {
             return 3;
         }
@@ -329,6 +330,7 @@ function checkEnlistedORActiveTutors($link, $user_id) {
     if($tutorStatus == "tutoring") {
         return 99;
     }
+
 }
 
 ?>

@@ -1,4 +1,5 @@
 <?php 
+$blocksettings = false;
 session_start();
 $_SESSION['page'] = "SAT Tutee Sign Up";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
@@ -8,24 +9,31 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 
+$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/sep_sat";
+
 $cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
 $session_length = getSEPsessionLength($link, $cid);
-$tutorStatus = getTutorStatus($link, $uid);
+$tutor_code = checkEnlistedORActiveTutors($link, $uid);
+$tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
-if($tutorStatus == "tutoring") {
-  $_SESSION['SEP_status_conflict'] = "tutor_wannabe_tutee";
-  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
+if(!checkEnrollment($link, $uid, $cid)) {
+  $_SESSION['red_general'] = "Sorry, you cannot visit this page because you are not enrolled in your school's study club. Please visit https://panicstudy.com/c/enroll";
+  header('Location: '.$return_location.'');
   exit();
 }
 
-if($tutorStatus == "enlisted") {
-  if($tutorStatus != false) {
-    $_SESSION['SEP_status_conflict'] = "tutor_wannabe_tutee";
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
-    exit();
-  }
+//If subject tutoring is disabled, then boot the user back to the info page
+if(!getSEPsatBool($link, $cid)) {
+  header('Location: '.$return_location.'');
+  exit();
 }
+
+$displayHeadFoot = false;
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+
+
+
 
 if(getTuteeStatus($link, $uid) == false) {
 addTutee($link, $uid);
@@ -33,22 +41,6 @@ addTutee($link, $uid);
 
 $math_score = getTuteeSATmathScore($link, $uid);
 $randg_score = getTuteeRandgScore($link, $uid);
-
-
-if(!checkEnrollment($link, $uid, $cid)) {
-  //die('Error 883.34x - Not enrolled in school study club.');
-  $_SESSION['NoticeNotEnrolled'] = "true";
-  header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
-  //Be sure to include exit, otherwise the new session variables don't save
-  exit();
-}
-
-
-if(!getSEPsatBool($link, $cid)) {
-  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
-  exit();
-}
-
 
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
@@ -243,14 +235,65 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">SAT&reg; Tutee Sign Up</h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">To return to the SAT tutoring information page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep_sat"><b><u>click here</u></b>.</a>
-            <?php 
-              /* $logic = getTuteeStatus($link, $uid);
-              $logic == ('SAT.active')) || ($logic == 'ACT.active' */
-              if(checkEnlistedORActiveTutees($link, $uid) == 2) { $disabled = true; ?>
-            <br>
-            <span class="mx-2 slash" style='color: orange;'>You cannot modify your settings right now because you have been matched with a tutoring group.</span>
-            <?php } ?>
+            <span class="slash">To return to the SAT tutoring information page, </span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep_sat"><b><u>click here</u></b>.</a>
+            
+
+
+              <?php $settings_type = "SAT tutee"; ?>
+
+              <?php if($tutor_code == 99) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutor.</span>
+              <?php } ?>
+
+              <?php if($tutee_code == 99) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutee.</span>
+              <?php } ?>
+
+              <?php if($tutor_code == 1) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as an SAT tutor.</span>
+              <?php } ?>
+
+              <?php if($tutor_code == 2) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as an ACT tutor.</span>
+              <?php } ?>
+
+              <?php if($tutor_code == 3) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as a subject tutor.</span>
+              <?php } ?>
+
+              <?php /////////////////////////////////// ?>
+
+              <?php /* if($tutee_code == 1) { $blocksettings = true; ?>
+              <br>
+              <span class="mx-2 slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get SAT tutoring.</span>
+              <?php } */?>
+
+              <?php if($tutee_code == 2) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get ACT tutoring.</span>
+              <?php } ?>
+
+              <?php if($tutee_code == 3) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get subject tutoring.</span>
+              <?php } ?>
+
+
+
+
+
+
+
+
+          
+
+
+
             </div>
           </div>
         </div>
@@ -383,7 +426,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 
-<section class="site-section" id="accordion" style="position: relative; bottom: 100px; <?php if($disabled) { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?> ">
+<section class="site-section" id="accordion" style="position: relative; bottom: 100px; <?php if($blocksettings) { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?> ">
   <div class="container">
     
     <div class="row accordion justify-content-center block__76208">
@@ -575,41 +618,36 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 <script>
 
-count = 0;
+<?php if(!$blocksettings) { ?>
+  count = 0;
 
-function getEventType(event) {
-  if(count == 0) {
+  function getEventType(event) {
+    if(count == 0) {
 
-    // Enable navigation prompt
-    window.onbeforeunload = function() {
-        return true;
-    };
+      // Enable navigation prompt
+      window.onbeforeunload = function() {
+          return true;
+      };
 
+      $.toast({
+          heading: 'Reminder',
+          text: 'Please remember to save your settings using the "save" button at the top.',
+          icon: 'info',
+          showHideTransition: 'fade', // fade, slide or plain
+          allowToastClose: true, // Boolean value true or false
+          hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+          textAlign: 'left',  // Text alignment i.e. left, right or center
+          loader: true,  // Whether to show loader or not. True by default
+      })
 
-    $.toast({
-        heading: 'Reminder',
-        text: 'Please remember to save your settings using the "save" button at the top.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-
-
-
-
-
-
+    }
+    count++;
   }
-  count++;
-}
 
 
-document.addEventListener('keypress', getEventType, false); // second
+  document.addEventListener('keypress', getEventType, false); // second
 
-
+<?php } ?>
 
 
 // Enable navigation prompt

@@ -213,27 +213,24 @@ function addTutee($link, $uid) {
 
 function checkEnlistedORActiveTutees($link, $user_id) {
     //Number code
+    //Any positive number is an waiting/active tutee that CANNOT be a tutor.
     //0 - not enlisted for tutoring
-    //1 - waiting for a tutoring session
-    //2 - actively in a tutoring session
+    //1 - waiting for an SAT tutoring session
+    //2 - waiting for an ACT tutoring session
+    //3 - waiting for a subject tutoring session
+    //99 - actively in a tutoring session
 
     $tuteeStatus = getTuteeStatus($link, $user_id);
-    if (
-        ($tuteeStatus == "STANDBY")
-    ) {
+    if ( ($tuteeStatus == "STANDBY") ) {
         return 0;
-    } elseif(
-    ($tuteeStatus == "SAT.waiting") || 
-    ($tuteeStatus == "ACT.waiting") || 
-    ($tuteeStatus == "SUBJECT.waiting") 
-    ) {
+    } elseif( ($tuteeStatus == "SAT.waiting") ) {
         return 1;
-    } elseif (
-        ($tuteeStatus == "SAT.active") || 
-        ($tuteeStatus == "ACT.active") || 
-        ($tuteeStatus == "SUBJECT.active")
-    ) {
+    } elseif( ($tuteeStatus == "ACT.waiting") ) {
         return 2;
+    } elseif(($tuteeStatus == "SUBJECT.waiting")) {
+        return 3;
+    } elseif ( ($tuteeStatus == "SAT.active") || ($tuteeStatus == "ACT.active") || ($tuteeStatus == "SUBJECT.active") ) {
+        return 99;
     }
 
     return 0;

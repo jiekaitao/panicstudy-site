@@ -1,4 +1,5 @@
 <?php 
+$blocksettings = false;
 session_start();
 $_SESSION['page'] = "Subject Tutor Enlistment";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
@@ -27,47 +28,6 @@ if(!getSEPsubjectBool($link, $cid)) {
   header('Location: '.$return_location.'');
   exit();
 }
-
-////////////////////////////////////////////////////////////////// START TUTORING/TUTEE CONFLICT CHECK
-
-if($tutee_code != 0) {
-  //Either enlisted as tutee or currently active tutee (across any tutoring type), cannot be on this page
-  $_SESSION['red_general'] = "Sorry, you can't sign up to tutor when you are signed up to get tutoring in either SAT/ACT/Subject tutoring. Please consider setting yourself on \"standby.\"";
-  header('Location: '.$return_location.'');
-  exit();
-}
-
-if($tutor_code == 1) {
-  //Enlisted for SAT, cannot be on this page
-  $_SESSION['red_general'] = "Sorry, you can't enlist to tutor subjects when you are enlisted to tutor SAT. Please de-list yourself in the SAT settings by setting yourself on \"standby.\"";
-  header('Location: '.$return_location.'');
-  exit();
-}
-
-if($tutor_code == 2) {
-  //Enlisted for ACT, cannot be on this page
-  $_SESSION['red_general'] = "Sorry, you can't enlist to tutor subjects when you are enlisted to tutor ACT. Please de-list yourself in the ACT settings by setting yourself on \"standby.\"";
-  header('Location: '.$return_location.'');
-  exit();
-}
-
-if($tutor_code == 3) {
-  /*Enlisted for subject, can be on this page
-  
-  header('Location: '.$return_location.'');
-  exit();
-  */
-}
-
-
-
-//If the user's tutor status is neither on standby, enlisted, or tutoring, then they may be training or banned. They should not be on this page.
-$logic = getTutorStatus($link, $uid);
-if(!(($logic == "standby") || ($logic == "enlisted") || ($logic == "tutoring"))) {
-  header('Location: '.$return_location.'');
-  exit();
-}
-////////////////////////////////////////////////////////////////// END TUTORING/TUTEE CONFLICT CHECK
 
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
@@ -266,11 +226,53 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Subject Tutor Enlistment</h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">To return to the subject tutoring information page,</span><a href="<?php echo htmlspecialchars($return_location); ?>"><b><u>click here</u></b>.</a>
-            <?php if(checkEnlistedORActiveTutors($link, $uid) == '99') { ?>
+            <span class="slash">To return to the subject tutoring information page, </span><a href="<?php echo htmlspecialchars($return_location); ?>"><b><u>click here</u></b>.</a>
+
+            <?php $settings_type = "subject tutoring"; ?>
+
+            <?php if($tutor_code == 99) { $blocksettings = true; ?>
             <br>
-            <span class="mx-2 slash" style='color: orange;'>You cannot modify your settings right now because you are reserved for a tutoring session.</span>
+            <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutor.</span>
             <?php } ?>
+
+            <?php if($tutee_code == 99) { $blocksettings = true; ?>
+            <br>
+            <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutee.</span>
+            <?php } ?>
+
+            <?php if($tutor_code == 1) { $blocksettings = true; ?>
+            <br>
+            <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as an SAT tutor.</span>
+            <?php } ?>
+
+            <?php if($tutor_code == 2) { $blocksettings = true; ?>
+            <br>
+            <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as an ACT tutor.</span>
+            <?php } ?>
+
+            <?php /* if($tutor_code == 3) { $blocksettings = true; ?>
+            <br>
+            <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as a subject tutor.</span>
+            <?php } */?>
+
+            <?php /////////////////////////////////// ?>
+
+            <?php if($tutee_code == 1) { $blocksettings = true; ?>
+            <br>
+            <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get SAT tutoring.</span>
+            <?php } ?>
+
+            <?php if($tutee_code == 2) { $blocksettings = true; ?>
+            <br>
+            <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get ACT tutoring.</span>
+            <?php } ?>
+
+            <?php if($tutee_code == 3) { $blocksettings = true; ?>
+            <br>
+            <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get subject tutoring.</span>
+            <?php } ?>
+
+
             </div>
           </div>
         </div>
@@ -333,7 +335,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 </style>
 </section>
 
-    <section class="site-section" id="accordion" style="position: relative; bottom: 100px; <?php if(getTutorStatus($link, $uid) == 'tutoring') { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?> ">
+    <section class="site-section" id="accordion" style="position: relative; bottom: 100px; <?php if($blocksettings) { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?> ">
       <div class="container">
         
         <div class="row accordion justify-content-center block__76208">
@@ -351,7 +353,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <th style="width:20%;">Value</th>
               </tr>
 
-            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/php/manage_tutor_sat.php" method="post">
+            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/php/manage_tutor_subject.php" method="post">
             <!-- Special pencil button -->
             <div style='position: absolute;'>
             <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
@@ -384,7 +386,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
                   </td>
-                  <td>You can only enlist as one type of tutor at a time. Your priority in the matching 
+                  <td>You can only enlist as one type of tutor (SAT/ACT/Subject) at a time. Your priority in the matching 
                       algorithm is proportional to the time you wait. <b>We'll send you an email when you
                       get matched with a group. <hr>
                       <?php if($tutorStatus == "standby") { ?>
@@ -610,45 +612,37 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <br>
 <br>
 
-
 <script>
-count = 0;
+<?php if(!$blocksettings) { ?>
+  count = 0;
 
-function getEventType(event) {
+  function getEventType(event) {
+    if(count == 0) {
 
+      // Enable navigation prompt
+      window.onbeforeunload = function() {
+          return true;
+      };
 
-  if(count == 0) {
+      $.toast({
+          heading: 'Reminder',
+          text: 'Please remember to save your settings using the "save" button at the top.',
+          icon: 'info',
+          showHideTransition: 'fade', // fade, slide or plain
+          allowToastClose: true, // Boolean value true or false
+          hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+          textAlign: 'left',  // Text alignment i.e. left, right or center
+          loader: true,  // Whether to show loader or not. True by default
+      })
 
-
-  // Enable navigation prompt
-  window.onbeforeunload = function() {
-      return true;
-  };
-
-    $.toast({
-        heading: 'Reminder',
-        text: 'Please remember to save your settings using the "save" button at the top.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-
-
-
-
-
-
+    }
+    count++;
   }
-  count++;
-}
 
 
-document.addEventListener('keypress', getEventType, false); // second
+  document.addEventListener('keypress', getEventType, false); // second
 
-
+<?php } ?>
 
 
 // Enable navigation prompt
