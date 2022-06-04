@@ -72,6 +72,8 @@ setNull('sat_randg');
 setNull('loggedout_toast');
 setNull('posted_psp_update');
 setNull('sat_math');
+setNull('closingSAT');
+setNull('closingSubject');
 setNull('toast_survey');
 setNull('redeemed_hours_id_undo_success');
 setNull('redeemed_hours');

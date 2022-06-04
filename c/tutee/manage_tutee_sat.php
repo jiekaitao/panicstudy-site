@@ -380,6 +380,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
        </ul>
       </div>
     </div>
+      <hr>
+        <b><span style='color: red;'>&#8595 Scroll down to sign up for SAT tutoring.</span></b>
+      <hr>
     <details>
   <summary>Chart Spoiler [Your Club's Admins]</summary>
   <div>
