@@ -379,33 +379,38 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                   <?php
                   $tutorStatus = getTutorStatus($link, $uid);
                   
-                  
-                  if($tutorStatus == "enlisted") { ?><b style='color: lime'>&#11044;</b> - Enlisted<br> <?php } ?>
-                  <?php if($tutorStatus == "standby") { ?><b style='color: tomato'>&#11044;</b> - On Standby<?php } ?>
-                  <?php if($tutorStatus == "tutoring") { ?><b style='color: violet'>&#11044;</b> - Tutoring<br><br><?php } ?>
-
+                  if((!$blocksettings)) { 
+                    if($tutorStatus == "enlisted") { ?><b style='color: lime'>&#11044;</b> - Enlisted<br> <?php } ?>
+                    <?php if($tutorStatus == "standby") { ?><b style='color: tomato'>&#11044;</b> - On Standby<?php } ?>
+                    <?php if($tutorStatus == "tutoring") { ?><b style='color: violet'>&#11044;</b> - Tutoring<br><br><?php } ?>
+                  <?php } else { ?>
+                    <b style='color: black'>&#11044;</b> - <span style='font-size: medium;'>Enlisted as another tutor type or as a tutee</span><br><br>
+                  <?php } ?>
 
                   </td>
                   <td>You can only enlist as one type of tutor (SAT/ACT/Subject) at a time. Your priority in the matching 
                       algorithm is proportional to the time you wait. <b>We'll send you an email when you
                       get matched with a group. <hr>
-                      <?php if($tutorStatus == "standby") { ?>
+
+                      <?php if(($tutorStatus == "standby") && !$blocksettings) { ?>
                         <span style='color: black;'>
                           You are currently <u style='color: darkred;'>not</u> enlisted as a tutor. <br>
-                          You will not be matched for a group session.<br><br>
+                          You will not be matched for a subject tutoring session.<br><br>
                           <?php if(getTutorTimeEnlisted($link, $uid) == 0) { ?>
                             You have never enlisted before.
                           <?php }  else { ?> 
                             You have been on standby since <?php echo htmlspecialchars(date('m/d/Y', getTutorTimeEnlisted($link, $uid))); ?>.
                           <?php } ?>
                         </span>
-                      <?php } elseif(getTutorStatus($link, $uid) == "enlisted") { ?>
+                      <?php } elseif((getTutorStatus($link, $uid) == "enlisted") && !$blocksettings) { ?>
                         <span style='color: black;'>
                           You <u style='color: green;'>are</u> currently enlisted as a tutor. <br>
                           You will be matched for a group session.<br><br>
                           You have been enlisted since <?php echo htmlspecialchars(date('m/d/Y', getTutorTimeEnlisted($link, $uid))); ?>.
                         </span>
                       <?php } ?>
+
+
                         </b>
               </td>
                   
@@ -426,8 +431,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                     <select class="minimal" name="enlisted_as">
                       <option value='NULL' <?php if (getTutorEnlistedAs($link, $uid) == "NULL") { ?>selected<?php } ?>><b>Standby</b></option>
                       <option value='NULL'></option>
-                      <option value='SAT.MATH' <?php if (getTutorEnlistedAs($link, $uid) == "SAT.MATH") { ?>selected<?php } ?>>SAT - Math Tutor</option>
-                      <option value='SAT.GRAMMAR' <?php if (getTutorEnlistedAs($link, $uid) == "SAT.GRAMMAR") { ?>selected<?php } ?>>SAT - Grammar Tutor</option>
+                      <option value='SUBJECT' <?php if (getTutorEnlistedAs($link, $uid) == "SAT.MATH") { ?>selected<?php } ?>>Subject Tutor</option>
                     </select>
                       <br>
                     </center>
@@ -444,15 +448,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
             <tr style='background-color: white;'>
-                  <td><b>SAT&reg; Tutoring Math Score <span style='color: red;'>*</span></b></td>
-                  <td>Please write your combined SAT&reg; math calculator and math no calculator sections score. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
-                      for the section that you will tutor. Please remember that your school's administrators may verify these scores on their end.
-                      <hr>
-                      <?php if(getTutorSATmathScore($link, $uid) >= getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))) { ?>
-                        <b style='color: green;'>You meet the SAT&reg; Math minimum to tutor SAT&reg; math at your school.</b>
-                      <?php }  else { ?>
-                        <b style='color: chocolate;'>You do not meet the SAT&reg; Math minimum to tutor SAT&reg; math at your school.</b>
-                      <?php } ?>
+                  <td><b>Tutorable Courses <span style='color: red;'>*</span></b></td>
+                  <td>Please check the courses that you can tutor. The checklist to the right consists of courses that your school has enabled.
               </td>
                   
                   <td>
@@ -467,12 +464,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                   <td><b>SAT&reg; Tutoring Reading & Writing Score <span style='color: red;'>*</span></b></td>
                   <td>Please write your combined SAT&reg; reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
                       for the section that you will tutor. Please remember that your school's administrators may verify these scores on their end.
-                    <hr>
-                    <?php if(getTutorRandgScore($link, $uid) >= getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))) { ?>
-                      <b style='color: green;'>You meet the SAT&reg; Reading & Writing minimum to tutor SAT&reg; grammar at your school.</b>
-                    <?php }  else { ?>
-                      <b style='color: chocolate;'>You do not meet the SAT&reg; Reading & Writing minimum to tutor SAT&reg; grammar at your school.</b>
-                    <?php } ?>
               </td>
                   
                   <td>

@@ -476,17 +476,19 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <?php 
               
               $tuteeStatus = getTuteeStatus($link, $uid);
-              
-              if($tuteeStatus == "SAT.waiting") { ?><b style='color: lime'>&#11044;</b> <br>Looking for Tutoring. Waiting for a match.<br> <?php } ?>
-              <?php if($tuteeStatus == "STANDBY") { ?><b style='color: tomato'>&#11044;</b> <br> Not Looking For Tutoring.<?php } ?>
-              <?php if($tuteeStatus == "SAT.active") { ?><b style='color: violet'>&#11044;</b> <br> In an active or upcoming tutoring session.<br><br><?php } ?>
-
+              if((!$blocksettings)) { 
+                if($tuteeStatus == "SAT.waiting") { ?><b style='color: lime'>&#11044;</b> <br>Looking for Tutoring. Waiting for a match.<br> <?php } ?>
+                <?php if($tuteeStatus == "STANDBY") { ?><b style='color: tomato'>&#11044;</b> <br> Not Looking For Tutoring.<?php } ?>
+                <?php if($tuteeStatus == "SAT.active") { ?><b style='color: violet'>&#11044;</b> <br> In an active or upcoming tutoring session.<br><br><?php } ?>
+              <?php } else { ?>
+                <b style='color: black'>&#11044;</b> - <span style='font-size: medium;'>Enlisted as another tutor type or as a tutee</span><br><br>
+              <?php } ?>
 
               </td>
               <td>Sign up to be tutored for SAT. Your priority in the matching 
                   algorithm is proportional to the time you wait. <b>We'll send you an email when you
                   get matched with a group. <hr>
-                  <?php if($tuteeStatus == "STANDBY") { ?>
+                  <?php if(($tuteeStatus == "STANDBY") && !$blocksettings) { ?>
                     <span style='color: black;'>
                       You have indicated that you are currently <b><u style='color: darkred;'>not</u></b> looking for tutoring. <br><br>
                       You will not be matched for a group session.<br><br>
@@ -494,13 +496,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                         You have been off the tutee list since <?php echo htmlspecialchars(date('m/d/Y', getTuteeTimeEnlisted($link, $uid))); ?>.
                         <?php } ?> 
                     </span>
-                  <?php } elseif($tuteeStatus == "SAT.waiting") { ?>
+                  <?php } elseif(($tuteeStatus == "SAT.waiting") && !$blocksettings) { ?>
                     <span style='color: black;'>
                       You have indicated that you are currently <b><u style='color: green;'>are</u></b> looking for tutoring. <br><br>
                       You will eventually be matched for a group session.<br><br>
                       You have been on the pending tutor list since <?php echo htmlspecialchars(date('m/d/Y', getTuteeTimeEnlisted($link, $uid))); ?>.
                     </span>
-                  <?php } elseif($tuteeStatus== "SAT.active") { ?>
+                    <?php } elseif(($tuteeStatus == "SAT.active") && !$blocksettings) { ?>
                     <span style='color: red;'>
                       <b>You've been matched to a tutoring session. Please check the portal for more information.</b>
                     </span>
