@@ -12,7 +12,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 checkLI("login");
 
-function matchmake($link) {
+function matchmake_sat($link) {
 
     $domain = $_SESSION['domain'];
     $cid = getClubID($link, $domain);
@@ -382,4 +382,4 @@ $enlisted_asv = $row['enlisted_as'];
 
 
 
-//matchmake($link);
+//matchmake_sat($link);

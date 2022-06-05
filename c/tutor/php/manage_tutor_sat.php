@@ -5,7 +5,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake_sat.php");
 checkLI("login");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutor/manage_tutor_sat";
@@ -24,7 +24,7 @@ if($tutee_code > 0) {
     header("Location: " . $return_location);
 }
 
-if($tutor_code != 1) {
+if(($tutor_code != 1) && ($tutor_code > 0)) {
     //Currently not WAITING for an SAT tutoring session as a tutor. Shouldn't be on this page.
     header("Location: " . $return_location);
 } 
@@ -158,14 +158,14 @@ if((getTutorSATmathScore($link, $uid) != "") && (getTutorRandgScore($link, $uid)
                 updateTutorEnlistedTime($link, $uid);
                 updateTutorEnlistedAs($link, "SAT.MATH", $uid);
                 updateTutorStatus($link, "enlisted", $uid);
-                matchmake($link);
+                matchmake_sat($link);
             } else {$_SESSION['sat_math'] = "not high enough";}
         } elseif($eas == "SAT.GRAMMAR") {
             if(getTutorRandgScore($link, $uid) >= getClubSATrandgMinimum($link, $cid)) {
                 updateTutorEnlistedTime($link, $uid);
                 updateTutorEnlistedAs($link, "SAT.GRAMMAR", $uid);
                 updateTutorStatus($link, "enlisted", $uid);
-                matchmake($link);
+                matchmake_sat($link);
             } else {$_SESSION['sat_randg'] = "not high enough";}
         }
 

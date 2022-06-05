@@ -321,7 +321,19 @@ function addTutor($link, $uid) {
 }
 
 
-
+function updateTutorProfile($link, $tp_json, $uid) {
+    $sql = "UPDATE tutors SET tutor_profile = ? WHERE user_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "si", $param_tp_json, $param_user_id);
+    $param_tp_json = $tp_json;
+    $param_user_id = $uid;
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
 
 
 
@@ -359,8 +371,6 @@ function checkEnlistedORActiveTutors($link, $user_id) {
             return 3;
         }
     }
-
-
 
     if($tutorStatus == "tutoring") {
         return 99;

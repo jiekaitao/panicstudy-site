@@ -4,7 +4,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake_sat.php");
 checkLI("login");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutor/manage_tutor_sat";
@@ -22,8 +22,8 @@ if($tutor_code > 0) {
     header("Location: " . $return_location);
 }
 
-if($tutee_code != 1) {
-    //Currently not WAITING for an SAT tutoring session as a tutee. Shouldn't be on this page.
+if(($tutee_code != 1) && ($tutee_code > 0)) {
+    //Currently not WAITING for an SAT tutoring session as a tutee BUT enlisted as a tutee. Shouldn't be on this page.
     header("Location: " . $return_location);
 } 
 
@@ -164,7 +164,7 @@ if((getTuteeSATmathScore($link, $uid) != "") && (getTuteeRandgScore($link, $uid)
             updateTuteeEnlistedTime($link, $uid);
             updateTuteeStatus($link, "SAT.waiting", $uid);
 
-            matchmake($link);
+            matchmake_sat($link);
         }
 
         $_SESSION['informationUpdated'] = "true";

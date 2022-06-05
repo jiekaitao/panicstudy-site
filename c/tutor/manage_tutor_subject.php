@@ -472,7 +472,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                     <select class="minimal" name="enlisted_as">
                       <option value='NULL' <?php if (getTutorEnlistedAs($link, $uid) == "NULL") { ?>selected<?php } ?>><b>Standby</b></option>
                       <option value='NULL'></option>
-                      <option value='SUBJECT' <?php if (getTutorEnlistedAs($link, $uid) == "SAT.MATH") { ?>selected<?php } ?>>Subject Tutor</option>
+                      <option value='SUBJECT' <?php if (getTutorEnlistedAs($link, $uid) == "SUBJECT") { ?>selected<?php } ?>>Subject Tutor</option>
                     </select>
                       <br>
                     </center>
@@ -565,7 +565,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <b>Recommended</b> Good understanding of Algebra I.
                 </td>
                 <td>
-                <select class="minimal" name="enlisted_as">
+                <select class="minimal" name="0">
                       <option value='0.2' <?php if ($tp[0] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
                       <option value='0.1' <?php if ($tp[0] == "1") { ?>selected<?php } ?>>Yes - Confident</option>
                       <option value='0.0' <?php if ($tp[0] == "0") { ?>selected<?php } ?>>No</option>
@@ -580,7 +580,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <td>Algebra I (CP / H)</td> 
                 <td><b>Recommended</b> Good understanding of Algebra II</td>
                 <td>
-                <select class="minimal" name="enlisted_as">
+                <select class="minimal" name="1">
                       <option value='1.2' <?php if ($tp[1] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
                       <option value='1.1' <?php if ($tp[2] == "1") { ?>selected<?php } ?>>Yes - Confident</option>
                       <option value='1.0' <?php if ($tp[1] == "0") { ?>selected<?php } ?>>No</option>
@@ -595,7 +595,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <td>Algebra II (CP / H)</td> 
                 <td><b>Recommended</b> Good understanding of Algebra II and Trigonometry</td>
                 <td>
-                <select class="minimal" name="enlisted_as">
+                <select class="minimal" name="2">
                       <option value='2.2' <?php if ($tp[2] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
                       <option value='2.1' <?php if ($tp[2] == "1") { ?>selected<?php } ?>>Yes - Confident</option>
                       <option value='2.0' <?php if ($tp[2] == "0") { ?>selected<?php } ?>>No</option>

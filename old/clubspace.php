@@ -1,4 +1,5 @@
 <?php
+/*
 session_start();
 
 $_SESSION['page'] = 'clubspace';
@@ -314,4 +315,4 @@ function getClassesForClub($link, $club_id) {
 <?php
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); 
 ?>
-
+*/

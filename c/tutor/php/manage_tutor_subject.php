@@ -5,7 +5,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake_sat.php");
 checkLI("login");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutor/manage_tutor_subject";
@@ -25,8 +25,8 @@ if($tutee_code > 0) {
     header("Location: " . $return_location);
 }
 
-if($tutor_code != 3) {
-    //Currently not WAITING for an subject tutoring session as a tutor. Shouldn't be on this page.
+if(($tutor_code != 3) && ($tutor_code > 0)) {
+    //Currently not WAITING for an subject tutoring session as a tutor BUT enlisted as a tutor. Shouldn't be on this page.
     header("Location: " . $return_location);
 } 
 
@@ -70,72 +70,29 @@ if(isset($_POST['phone_num'])) {
         }
 }
 
+//New Tutor Profile
+$arr_tp = array();
 
+//Subjects allowed by study club admins
+$arr_as = getSEP_subjects_list($link, $cid);
 
-if(isset($_POST['sat_math_score'])) {
+for($i = 0; $i <= 46; $i++) {
 
-    if(trim($_POST['sat_math_score']) != getTutorSATmathScore($link, $uid)) {
+    if($_POST[$i] == ''.$i.'.0') {array_push($arr_tp, 0);}
+    if($_POST[$i] == ''.$i.'.1') {array_push($arr_tp, 1);}
+    if($_POST[$i] == ''.$i.'.2') {array_push($arr_tp, 2);}
 
-        //Trim only removes whitespace from both sides of string.
-        $newScore = trim($_POST['sat_math_score']);
-        if(($newScore <= 800) && ($newScore >= 400)) {
+    if((null == $_POST[$i]) || !isset($_POST[$i])) {array_push($arr_tp, 0);}
 
-            if($newScore % 10 == 0) {
+}
 
-                if (strlen($newScore) > 3) {
-                    $newScore = (substr($newScore, 0, 3));
-                }
-
-                if(updateTutorMathScore($link, $newScore, $uid)) {
-                    $_SESSION['informationUpdated'] = "true";
-                }
-
-                } else {
-                    $_SESSION['sat_score'] = "not multiple of 10";
-                }
-
-            } else {
-                $_SESSION['sat_score'] = "bad range";
-            }
-
-        }
+if($arr_tp != getTutorProfile($link, $uid)) {
+    $arr_tp_json = json_encode($arr_tp);
+    updateTutorProfile($link, $arr_tp_json, $uid);
 }
 
 
-
-
-
-
-if(isset($_POST['sat_randg_score'])) {
-
-    if(trim($_POST['sat_randg_score']) != getTutorRandgScore($link, $uid)) {
-
-        //Trim only removes whitespace from both sides of string.
-        $newScore = trim($_POST['sat_randg_score']);
-        if(($newScore <= 800) && ($newScore >= 400)) {
-
-            if($newScore % 10 == 0) {
-
-                if (strlen($newScore) > 3) {
-                    $newScore = (substr($newScore, 0, 3));
-                }
-
-                if(updateTutorRandgScore($link, $newScore, $uid)) {
-                    $_SESSION['informationUpdated'] = "true";
-                }
-
-                } else {
-                    $_SESSION['sat_score'] = "not multiple of 10";
-                }
-
-            } else {
-                $_SESSION['sat_score'] = "bad range";
-            }
-
-        }
-}
-
-if((getTutorSATmathScore($link, $uid) != "") && (getTutorRandgScore($link, $uid) != "") && (getTutorPhoneNumber($link, $uid) != "")) {
+if(getTutorPhoneNumber($link, $uid) != "") {
     if($_POST['enlisted_as'] != getTutorEnlistedAs($link, $uid)) {
         
         $eas = $_POST['enlisted_as'];
@@ -145,29 +102,16 @@ if((getTutorSATmathScore($link, $uid) != "") && (getTutorRandgScore($link, $uid)
             updateTutorEnlistedTime($link, $uid);
             updateTutorEnlistedAs($link, "NULL", $uid);
             updateTutorStatus($link, "standby", $uid);
-        } elseif($eas == "SAT.MATH") {
-            if(getTutorSATmathScore($link, $uid) >= getClubSATmathMinimum($link, $cid)) {
-                updateTutorEnlistedTime($link, $uid);
-                updateTutorEnlistedAs($link, "SAT.MATH", $uid);
-                updateTutorStatus($link, "enlisted", $uid);
-                matchmake($link);
-            } else {$_SESSION['sat_math'] = "not high enough";}
-        } elseif($eas == "SAT.GRAMMAR") {
-            if(getTutorRandgScore($link, $uid) >= getClubSATrandgMinimum($link, $cid)) {
-                updateTutorEnlistedTime($link, $uid);
-                updateTutorEnlistedAs($link, "SAT.GRAMMAR", $uid);
-                updateTutorStatus($link, "enlisted", $uid);
-                matchmake($link);
-            } else {$_SESSION['sat_randg'] = "not high enough";}
+        } elseif($eas == "SUBJECT") {
+            updateTutorEnlistedTime($link, $uid);
+            updateTutorEnlistedAs($link, "SUBJECT", $uid);
+            updateTutorStatus($link, "enlisted", $uid);
+            //matchmake_subject($link);
         }
 
         $_SESSION['informationUpdated'] = "true";
     }
-} else {
-    //Commented out b/c if user types bad SAT&reg; score for the first time, it doens't register.
-    //("Error 693.3x - Missing necessary tutor information like phone #, math score, and grammar score.");
-    //exit();
 }
 
-header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/manage_tutor_sat');
+header('Location: ' . $return_location);
 exit();
