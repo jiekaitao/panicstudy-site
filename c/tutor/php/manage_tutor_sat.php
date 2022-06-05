@@ -1,6 +1,5 @@
 <?php 
 session_start();
-$_SESSION['page'] = "SAT Tutor Enlistment";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
@@ -17,57 +16,34 @@ $session_length = getSEPsessionLength($link, $cid);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
-if(!checkEnrollment($link, $uid, $cid)) {
-  $_SESSION['red_general'] = "Sorry, you cannot visit this page because you are not enrolled in your school's study club. Please visit https://panicstudy.com/c/enroll";
-  header('Location: '.$return_location.'');
-  exit();
+
+////////////////// BEGIN TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
+
+if($tutee_code > 0) {
+    //Currently enlisted as tutee. Shouldn't be modifying tutor SAT settings
+    header("Location: " . $return_location);
 }
 
-//If SAT tutoring is disabled, then boot the user back to the info page
+if($tutor_code != 1) {
+    //Currently not WAITING for an SAT tutoring session as a tutor. Shouldn't be on this page.
+    header("Location: " . $return_location);
+} 
+
 if(!getSEPsatBool($link, $cid)) {
-  header('Location: '.$return_location.'');
-  exit();
+    die("Error 993x.34 - Sorry. Your club admin has disabled SAT tutoring.");
 }
 
-////////////////////////////////////////////////////////////////// START TUTORING/TUTEE CONFLICT CHECK
-
-if($tutee_code != 0) {
-  //Either enlisted as tutee or currently active tutee (across any tutoring type), cannot be on this page
-  $_SESSION['red_general'] = "Sorry, you can't sign up to tutor when you are signed up to get tutoring in either SAT/ACT/Subject tutoring. Please consider setting yourself on \"standby.\"";
-  header('Location: '.$return_location.'');
-  exit();
+if ($_SERVER['REQUEST_METHOD'] != 'POST') {
+    die("Error 338x - Java page accessed without post data.");
 }
 
-if($tutor_code == 1) {
-  /*Enlisted for SAT, can be on this page
-  $_SESSION['red_general'] = "Sorry, you can't enlist to tutor SAT when you are enlisted to tutor SAT. Please de-list yourself in the SAT settings by setting yourself on \"standby.\"";
-  header('Location: '.$return_location.'');
-  exit();
-  */
+if(!checkEnrollment($link, $uid, $cid)) {
+    die('Error 883.34x - Not enrolled in school study club.');
 }
 
-if($tutor_code == 2) {
-  //Enlisted for ACT, cannot be on this page
-  $_SESSION['red_general'] = "Sorry, you can't enlist to tutor SAT when you are enlisted to tutor ACT. Please de-list yourself in the ACT settings by setting yourself on \"standby.\"";
-  header('Location: '.$return_location.'');
-  exit();
-}
+////////////////// END TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
 
-if($tutor_code == 3) {
-  //Enlisted for subject, cannot be on this page
-  $_SESSION['red_general'] = "Sorry, you can't enlist to tutor SAT when you are enlisted to tutor subjects. Please de-list yourself in the subject tutoring settings by setting yourself on \"standby.\"";
-  header('Location: '.$return_location.'');
-  exit();
 
-}
-
-//If the user's tutor status is neither on standby, enlisted, or tutoring, then they may be banned. They should not be on this page.
-$logic = getTutorStatus($link, $uid);
-if(!(($logic == "standby") || ($logic == "enlisted"))) {
-  header('Location: '.$return_location.'');
-  exit();
-}
-////////////////////////////////////////////////////////////////// END TUTORING/TUTEE CONFLICT CHECK
 
 if(getTutorTrainingStatus($link, $uid) != 2) {
   $_SESSION['red_general'] = "Sorry, you can't tutor SAT yet because you didn't complete the mandatory SAT/ACT tutor training.";

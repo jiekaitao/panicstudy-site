@@ -284,6 +284,47 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 <style>
+
+    #myInput2 {
+    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
+    background-position: 10px 12px; /* Position the search icon */
+    background-repeat: no-repeat; /* Do not repeat the icon image */
+    width: 100%; /* Full-width */
+    font-size: 16px; /* Increase font-size */
+    padding: 12px 20px 12px 40px; /* Add some padding */
+    border: 1px solid #ddd; /* Add a grey border */
+    margin-bottom: 12px; /* Add some space below the input */
+    }
+
+    #myTable2 {
+    border-collapse: collapse; /* Collapse borders */
+    width: 100%; /* Full-width */
+    border: 1px solid #ddd; /* Add a grey border */
+    font-size: 18px; /* Increase font-size */
+    }
+
+    #myTable2 th, #myTable2 td {
+    text-align: left; /* Left-align text */
+    padding: 12px; /* Add padding */
+    }
+
+    #myTable2 tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd; 
+    }
+
+    #myTable2 tr.header, #myTable2 tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+    }
+
+    .pane {
+      display: inline-block;
+      overflow-y: scroll;
+      max-height: 600px;
+      width: 1170px;
+    }
+
     #myInput {
     background-image: url('/css/searchicon.png'); /* Add a search icon to input */
     background-position: 10px 12px; /* Position the search icon */
@@ -444,36 +485,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <td></td>
             </tr>
 
-
-
-
-            <tr style='background-color: white;'>
-                  <td><b>Tutorable Courses <span style='color: red;'>*</span></b></td>
-                  <td>Please check the courses that you can tutor. The checklist to the right consists of courses that your school has enabled.
-              </td>
-                  
-                  <td>
-                    <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_math_score" placeholder="SAT Math Score" value="<?php echo htmlspecialchars(getTutorSATmathScore($link, $uid)); ?>" required>
-                      <br>
-                    </center>
-                  </td>
-              </tr>
-
-              <tr style='background-color: white;'>
-                  <td><b>SAT&reg; Tutoring Reading & Writing Score <span style='color: red;'>*</span></b></td>
-                  <td>Please write your combined SAT&reg; reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
-                      for the section that you will tutor. Please remember that your school's administrators may verify these scores on their end.
-              </td>
-                  
-                  <td>
-                    <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_randg_score" placeholder="SAT Reading & Grammar Score" value="<?php echo htmlspecialchars(getTutorRandgScore($link, $uid)); ?>" required>
-                      <br>
-                    </center>
-                  </td>
-              </tr>
-
               <tr style='background-color: white;'>
                   <td><b>Phone Number <span style='color: red;'>*</span></b></td>
                   <td>Your phone number will <u>only be accessible</u> to your school admin and Panic Study. It is only used in the event 
@@ -510,6 +521,108 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                   </td>
               </tr>
 
+              <tr style='background-color: white;'>
+                  <td><b>Tutorable Courses <span style='color: red;'>*</span></b></td>
+                  <td>At the bottom, please select the courses that you can tutor. The checklist consists of courses that your school has enabled.
+              </td>
+                  
+                  <td>
+
+                      (See below)
+
+                  </td>
+              </tr>
+              </table>
+
+              <hr>
+            <input type="text" style='width: 94.75%;' id="myInput2" onkeyup="displayTable()" placeholder="Search for courses..">
+
+            <div class="pane">
+            <table id="myTable2">
+              <tr class="header">
+                <th style="width:40%;">Course Name</th>
+                <th style="width:40%;">Description</th>
+                <th style="width:20%;">Can Tutor?</th>
+              </tr>
+
+              <?php
+              //$as is array subjects
+              //$tp is tutor profile
+              //$bp is bypass when $array_subjects is null b/c the clubsData function returns "ALL"
+              $as = getSEP_subjects_list($link, $cid);
+              $tp = getTutorProfile($link, $uid);
+              if($as == "ALL") {$bp = true;} else {$bp = false;}
+                
+              ?>
+
+
+              <?php if(($as[0] == 1) || ($bp)) { ?>
+              <tr>
+                <td>General Middle School Math (CP / H / Pre-AP)</td> 
+                <td>
+                <b>Note</b> Includes Math 6, Math 7, Basic Geometry, and Pre-Algebra.<br>
+                <br>
+                <b>Recommended</b> Good understanding of Algebra I.
+                </td>
+                <td>
+                <select class="minimal" name="enlisted_as">
+                      <option value='0.2' <?php if ($tp[0] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
+                      <option value='0.1' <?php if ($tp[0] == "1") { ?>selected<?php } ?>>Yes - Confident</option>
+                      <option value='0.0' <?php if ($tp[0] == "0") { ?>selected<?php } ?>>No</option>
+                </select>
+                </td>
+              </tr>
+              <?php } ?>
+
+
+              <?php if(($as[1] == 1) || ($bp)) { ?>
+              <tr>
+                <td>Algebra I (CP / H)</td> 
+                <td><b>Recommended</b> Good understanding of Algebra II</td>
+                <td>
+                <select class="minimal" name="enlisted_as">
+                      <option value='1.2' <?php if ($tp[1] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
+                      <option value='1.1' <?php if ($tp[2] == "1") { ?>selected<?php } ?>>Yes - Confident</option>
+                      <option value='1.0' <?php if ($tp[1] == "0") { ?>selected<?php } ?>>No</option>
+                </select>
+                </td>
+              </tr>
+              <?php } ?>
+
+
+              <?php if(($as[2] == 1) || ($bp)) { ?>
+              <tr>
+                <td>Algebra II (CP / H)</td> 
+                <td><b>Recommended</b> Good understanding of Algebra II and Trigonometry</td>
+                <td>
+                <select class="minimal" name="enlisted_as">
+                      <option value='2.2' <?php if ($tp[2] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
+                      <option value='2.1' <?php if ($tp[2] == "1") { ?>selected<?php } ?>>Yes - Confident</option>
+                      <option value='2.0' <?php if ($tp[2] == "0") { ?>selected<?php } ?>>No</option>
+                </select>
+                </td>
+              </tr>
+              <?php } ?>
+
+
+
+            </table>
+
+          </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -519,12 +632,37 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
               </form>
-            </table>
+
         </section>
 <br>
 <br>
 
 <script>
+
+function displayTable() {
+    // Declare variables 
+    var input, filter, table, tr, td, i, txtValue;
+    input = document.getElementById("myInput2");
+    filter = input.value.toUpperCase();
+    table = document.getElementById("myTable2");
+    tr = table.getElementsByTagName("tr");
+
+    // Loop through all table rows, and hide those who don't match the search query
+    for (i = 0; i < tr.length; i++) {
+      td = tr[i].getElementsByTagName("td")[0];
+      if (td) {
+        txtValue = td.textContent || td.innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+          tr[i].style.display = "";
+        } else {
+          tr[i].style.display = "none";
+        }
+      } 
+    }
+  }
+
+
+
 <?php if(!$blocksettings) { ?>
   count = 0;
 

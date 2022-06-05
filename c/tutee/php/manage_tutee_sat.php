@@ -1,5 +1,4 @@
 <?php session_start();
-
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
@@ -8,35 +7,60 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake.php");
 checkLI("login");
 
+$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutor/manage_tutor_sat";
+
 $domain = $_SESSION['domain'];
 $uid = $_SESSION['id'];
 $cid = getClubID($link, $domain);
+$tutor_code = checkEnlistedORActiveTutors($link, $uid);
+$tutee_code = checkEnlistedORActiveTutees($link, $uid);
+
+////////////////// BEGIN TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
+
+if($tutor_code > 0) {
+    //Currently enlisted as tutor. Shouldn't be modifying tutee SAT settings
+    header("Location: " . $return_location);
+}
+
+if($tutee_code != 1) {
+    //Currently not WAITING for an SAT tutoring session as a tutee. Shouldn't be on this page.
+    header("Location: " . $return_location);
+} 
+
+if(!getSEPsatBool($link, $cid)) {
+    die("Error 993x.34 - Sorry. Your club admin has disabled SAT tutoring.");
+}
+
+if ($_SERVER['REQUEST_METHOD'] != 'POST') {
+    die("Error 338x - Java page accessed without post data.");
+}
 
 if(!checkEnrollment($link, $uid, $cid)) {
     die('Error 883.34x - Not enrolled in school study club.');
 }
 
-if($_SERVER["REQUEST_METHOD"] != "POST"){
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'');
-    exit();
-}
+////////////////// END TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
 
 if(getTuteeStatus($link, $uid) == false) {
     //first time user of tutoring program
     addTutee($link, $uid);
 }
 
-$tutorStatus = getTutorStatus($link, $uid);
 
-if($tutorStatus == "enlisted") {
-    $_SESSION['SEP_status_conflict'] = "tutor_wannabe_tutee";
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/sep_sat');
-    exit();
-}
 
-if(!getSEPsatBool($link, $cid)) {
-    die("Error 993x.34 - Sorry. Your club admin has disabled SAT tutoring.");
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
