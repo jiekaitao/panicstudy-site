@@ -89,6 +89,7 @@ for($i = 0; $i <= 46; $i++) {
 if($arr_tp != getTutorProfile($link, $uid)) {
     $arr_tp_json = json_encode($arr_tp);
     updateTutorProfile($link, $arr_tp_json, $uid);
+    $_SESSION['informationUpdated'] = "true";
 }
 
 
