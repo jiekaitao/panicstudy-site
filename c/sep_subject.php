@@ -441,7 +441,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             
       <?php if($tutorAuthorized || $setting_bypass) { ?>
           <hr>
-            <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring<br> 
+            <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring (SAT / ACT / Subject)<br> 
             <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
             <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
             <i>Hover over the card that pertains to you. Click on "Manage Settings" to enlist / standby.</i>
