@@ -576,11 +576,45 @@ foreach($arr_enlisted_tutors as $tutor) {
 
               <?php 
               $arr_course_name = array();
-              $arr_course_name = ["General Middle School Math (CP / H / Pre-AP)", "Algebra I (CP / H)", "Algebra II (CP / H)"];
+              $arr_course_name = ["General Middle School Math (CP / H / Pre-AP)", "Algebra I (CP / H)", "Algebra II (CP / H)", "Geometry (CP / H)", "Trigonometry (CP / H)", "College Algebra (CP)", "Pre-Calculus (CP / H)", "Calculus (H)", "Calculus AB (AP)", "Calculus BC (AP)", "General Middle School Language Arts (CP / H / Pre-AP)", "Literature and Composition (CP / H)", "American Literature (CP / H)", "British Literature (CP / H)", "World Literature (CP / H)", "English Lang and Comp (AP)", "English Lit and Comp (AP)", "Earth and Space Science (MS)", "Life Science (MS)", "Physical Science (CP / H)", "Physics (CP / H)", "Physics I (AP)", "Physics II (AP)", "Physics C: Mechanics (AP)", "Physics C: Electricity and Magnetism (AP)", "Chemistry (CP / H)", "Chemistry (AP)", "Biology (CP / H)", "Biology (AP)"];
               
               for($i = 0; $i <= 46; $i++) {
-                
-                if($as[$i] == 1) { ?>
+
+                if($i = 0) { ?>
+                    <tr style='background-color: darkblue;'>
+                        <td></td>
+                        <td style='color: white;'>Maths</td>
+                        <td></td>
+                    </tr>
+                <?php } ?>
+
+                <?php if($i = 10) { ?>
+                    <tr style='background-color: royalblue;'>
+                        <td></td>
+                        <td style='color: white;'>Language Arts</td>
+                        <td></td>
+                    </tr>
+                <?php } ?>
+
+                <?php if($i = 17) { ?>
+                    <tr style='background-color: darkslateblue;'>
+                        <td></td>
+                        <td style='color: white;'>Sciences</td>
+                        <td></td>
+                    </tr>
+                <?php } ?>
+
+
+
+                <?php if($i = 33) { ?>
+                    <tr style='background-color: darkblue;'>
+                        <td></td>
+                        <td style='color: white;'>Humanities / Social Sciences</td>
+                        <td></td>
+                    </tr>
+                <?php } ?>
+
+
                 <tr>
                     <td><?php echo htmlspecialchars($arr_course_name[$i]); ?></td> 
                     <td><?php echo $availability_msg[$i]; ?></td>
@@ -608,7 +642,7 @@ foreach($arr_enlisted_tutors as $tutor) {
 
           </div>
 
-<?php } // end if $blocksettings ?>
+<?php } // end if not $blocksettings ?>
 
 
 
