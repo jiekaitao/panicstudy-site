@@ -428,7 +428,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <th style="width:20%;">Value</th>
           </tr>
 
-        <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/manage_tutee_sat.php" method="post">
+        <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/manage_tutee_subject.php" method="post">
         <!-- Special pencil button -->
         <div style='position: absolute;'>
         <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
@@ -489,7 +489,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 <hr>
 
-<?php if($tutee_code >= 101) { ?>
+<?php if($tutee_code == 103) { ?>
     <table id="myTable">
         <tr class="header">
             <th style="width:40%;">Cancellation</th>
@@ -512,9 +512,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     </table>
 <?php } ?>
 
-
-
-<?php if((!$blocksettings) || true) { ?>
 
 
 <?php
@@ -556,117 +553,116 @@ foreach($arr_enlisted_tutors as $tutor) {
 
 
 ?>
+<?php if(getTuteePhoneNumber($link, $uid)) { ?>
+    <b>Reserve a Tutoring Session</b>
+    <br>
+    <p>To reserve a session, search for the subject you would like tutoring in. There may not be availability for the subject or the subject may be disabled by your school's administrators.</p>
+                <input type="text" style='width: 94.75%;' id="myInput2" onkeyup="displayTable()" placeholder="Search for courses..">
 
-<b>Reserve a Tutoring Session</b>
-<br>
-<p>To reserve a session, search for the subject you would like tutoring in. There may not be availability for the subject or the subject may be disabled by your school's administrators.</p>
-            <input type="text" style='width: 94.75%;' id="myInput2" onkeyup="displayTable()" placeholder="Search for courses..">
+                <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc'>
+                <table id="myTable2">
+                <tr class="header">
+                    <th style="width:40%;">Course Name</th>
+                    <th style="width:40%;">Availability</th>
+                    <th style="width:20%;">Reserve Session?</th>
+                </tr>
 
-            <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc'>
-            <table id="myTable2">
-              <tr class="header">
-                <th style="width:40%;">Course Name</th>
-                <th style="width:40%;">Availability</th>
-                <th style="width:20%;">Reserve Session?</th>
-            </tr>
+                <?php 
+                $arr_course_name = array();
+                $arr_course_name = ["General Middle School Math (CP / H / Pre-AP)", "Algebra I (CP / H)", "Algebra II (CP / H)", "Geometry (CP / H)", "Trigonometry (CP / H)", "College Algebra (CP)", "Pre-Calculus (CP / H)", "Calculus (H)", "Calculus AB (AP)", "Calculus BC (AP)", "General Middle School Language Arts (CP / H / Pre-AP)", "Literature and Composition (CP / H)", "American Literature (CP / H)", "British Literature (CP / H)", "World Literature (CP / H)", "English Lang and Comp (AP)", "English Lit and Comp (AP)", "Earth and Space Science (MS)", "Life Science (MS)", "Physical Science (CP / H)", "Physics (CP / H)", "Physics I (AP)", "Physics II (AP)", "Physics C: Mechanics (AP)", "Physics C: Electricity and Magnetism (AP)", "Chemistry (CP / H)", "Chemistry (AP)", "Biology (CP / H)", "Biology (AP)", "Environmental Science (CP / H)", "Environmental Science (AP)", "Organic Chemistry (H)", "Human Anatomy and Physiology (H)", "World History (MS / CP / H)", "Civics (MS)", "American History (CP / H)", "World History (CP / H)", "World History (AP)", "US History (CP / H)", "US History (AP)", "U.S. Government (CP / H)", "U.S. Government (AP)", "U.S. Economics (CP / H)", "U.S. Economics (AP)", "European History (AP)", "Human Geography (AP)", "Psychology (AP)"]; 
+                            
+                for($i = 0; $i <= 46; $i++) {
 
-              <?php 
-              $arr_course_name = array();
-              $arr_course_name = ["General Middle School Math (CP / H / Pre-AP)", "Algebra I (CP / H)", "Algebra II (CP / H)", "Geometry (CP / H)", "Trigonometry (CP / H)", "College Algebra (CP)", "Pre-Calculus (CP / H)", "Calculus (H)", "Calculus AB (AP)", "Calculus BC (AP)", "General Middle School Language Arts (CP / H / Pre-AP)", "Literature and Composition (CP / H)", "American Literature (CP / H)", "British Literature (CP / H)", "World Literature (CP / H)", "English Lang and Comp (AP)", "English Lit and Comp (AP)", "Earth and Space Science (MS)", "Life Science (MS)", "Physical Science (CP / H)", "Physics (CP / H)", "Physics I (AP)", "Physics II (AP)", "Physics C: Mechanics (AP)", "Physics C: Electricity and Magnetism (AP)", "Chemistry (CP / H)", "Chemistry (AP)", "Biology (CP / H)", "Biology (AP)", "Environmental Science (CP / H)", "Environmental Science (AP)", "Organic Chemistry (H)", "Human Anatomy and Physiology (H)", "World History (MS / CP / H)", "Civics (MS)", "American History (CP / H)", "World History (CP / H)", "World History (AP)", "US History (CP / H)", "US History (AP)", "U.S. Government (CP / H)", "U.S. Government (AP)", "U.S. Economics (CP / H)", "U.S. Economics (AP)", "European History (AP)", "Human Geography (AP)", "Psychology (AP)"]; 
-                         
-              for($i = 0; $i <= 46; $i++) {
-
-                if($i == 0) { ?>
-                    <tr style='background-color: darkblue;'>
-                        <td></td>
-                        <td style='color: white;'>Maths</td>
-                        <td></td>
-                    </tr>
-                <?php } ?>
-
-                <?php if($i == 10) { ?>
-                    <tr style='background-color: royalblue;'>
-                        <td></td>
-                        <td style='color: white;'>Language Arts</td>
-                        <td></td>
-                    </tr>
-                <?php } ?>
-
-                <?php if($i == 17) { ?>
-                    <tr style='background-color: darkslateblue;'>
-                        <td></td>
-                        <td style='color: white;'>Sciences</td>
-                        <td></td>
-                    </tr>
-                <?php } ?>
-
-
-
-                <?php if($i == 33) { ?>
-                    <tr style='background-color: darkblue;'>
-                        <td></td>
-                        <td style='color: white;'>Humanities / Social Sciences</td>
-                        <td></td>
-                    </tr>
-                <?php } ?>
-
-
-                <tr <?php if($availability_index[$i] == 0) {?>style='opacity: 0.55; pointer-events: none;'<?php } ?>>
-                    <td><?php echo htmlspecialchars($arr_course_name[$i]); ?></td> 
-                    <td><?php echo $availability_msg[$i]; ?></td>
-                    <td>
-
-                    <center>
-                    <?php if($availability_index[$i] == 1) { ?>
-                        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/reserve_subject_session?subject_id=<?php echo $i; ?>" target='blank_'><center><button type="button" class="btn btn-danger" style="max-height: 80px; width: 120px; position: relative; background-color: green;">Reserve Tutoring Session</button></center></a>
-                    <?php } else { ?> 
-                        <div style='pointer-events: none;'>
-                            <a href="#"><center><button type="button" class="btn btn-danger" style="max-height: 80px; width: 120px; position: relative; background-color: black; cursor: not-allowed;">Unavailable</button></center></a>
-                        </div>
+                    if($i == 0) { ?>
+                        <tr style='background-color: darkblue;'>
+                            <td></td>
+                            <td style='color: white;'>Maths</td>
+                            <td></td>
+                        </tr>
                     <?php } ?>
 
-                    <br>
-                    </center>
+                    <?php if($i == 10) { ?>
+                        <tr style='background-color: royalblue;'>
+                            <td></td>
+                            <td style='color: white;'>Language Arts</td>
+                            <td></td>
+                        </tr>
+                    <?php } ?>
 
-
-                    </td>
-                </tr>
-            <?php } ?>
-
-
-            </table>
-
-          </div>
-
-<?php } // end if not $blocksettings ?>
-
-
-
-
+                    <?php if($i == 17) { ?>
+                        <tr style='background-color: darkslateblue;'>
+                            <td></td>
+                            <td style='color: white;'>Sciences</td>
+                            <td></td>
+                        </tr>
+                    <?php } ?>
 
 
 
+                    <?php if($i == 33) { ?>
+                        <tr style='background-color: darkblue;'>
+                            <td></td>
+                            <td style='color: white;'>Humanities / Social Sciences</td>
+                            <td></td>
+                        </tr>
+                    <?php } ?>
 
 
+                    <tr <?php if($availability_index[$i] == 0) {?>style='opacity: 0.55; pointer-events: none;'<?php } ?>>
+                        <td><?php echo htmlspecialchars($arr_course_name[$i]); ?></td> 
+                        <td><?php echo $availability_msg[$i]; ?></td>
+                        <td>
+
+                        <center>
+                        <?php if($availability_index[$i] == 1) { ?>
+                            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/reserve_subject_session?subject_id=<?php echo $i; ?>" target='blank_'><center><button type="button" class="btn btn-danger" style="max-height: 80px; width: 120px; position: relative; background-color: green;">Reserve Tutoring Session</button></center></a>
+                        <?php } else { ?> 
+                            <div style='pointer-events: none;'>
+                                <a href="#"><center><button type="button" class="btn btn-danger" style="max-height: 80px; width: 120px; position: relative; background-color: black; cursor: not-allowed;">Unavailable</button></center></a>
+                            </div>
+                        <?php } ?>
+
+                        <br>
+                        </center>
 
 
+                        </td>
+                    </tr>
+                <?php } ?>
 
 
+                </table>
 
-
-
+            </div>
 
 
 
 <br>
+
+<?php } else { //Tutee did not set their phone number yet. ?>
+
+
+<div class="container groove" style='border-radius: 25px;'>
+    <div class="row" style='margin-top: 15px;'>
+        <div class="col-lg-6 mb-5 mb-lg-0">
+            <center>
+            <p style='color: black;'>To reserve a subject tutoring session, please input your phone number above.</p>
+            </center>
+        </div>
+    </div>
+</div>
+
+<?php } ?>
+
 </section>
 
+
+
+
+
+
+
 <script>
-
-
-
-
-
 
 function displayTable() {
     // Declare variables 
