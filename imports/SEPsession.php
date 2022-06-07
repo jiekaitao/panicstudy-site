@@ -3,9 +3,182 @@
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+
+//General functions
+function getEnlistedTutors($link, $cid, $type) {
+    //Type IDs
+    //0 - Not enlisted
+    //1 - Enlisted for SAT
+    //2 - Enlisted for ACT
+    //3 - Enlisted for subject tutoring
+    if($type == 1) {
+        $tutor_enlisted_as = "SAT";
+    } elseif($type == 2) {
+        $tutor_enlisted_as = "ACT";
+    } else {
+        $tutor_enlisted_as = "SUBJECT";
+    }
+
+
+    $stmt = 'SELECT user_id FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE domain = "'.getClubDomain($link, $cid).'" AND tutors.enlisted_as="'.$tutor_enlisted_as.'" ORDER BY time_enlisted ASC';
+    
+    $tutors_rows = mysqli_query($link,$stmt);
+    $upper_limit = mysqli_num_rows($tutors_rows);
+
+    $arr_tutors = array();
+    for($i = 0; $i <= $upper_limit; $i++) {
+        $row = mysqli_fetch_assoc($tutors_rows);
+        array_push($arr_tutors, $row['user_id']);
+    }
+
+    return $arr_tutors;
+
+}
+
+//Subject tutoring
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//SAT
 function addSEPsession($link, $type, $id_tutor_math, $id_tutor_grammar, $id_tutee, $time_stamp, $math_tutor_rating, $grammar_tutor_rating, $club_id, $tutor1, $tutor2) {
 
     $sql = "INSERT INTO sep_sessions (type, id_tutor_math, id_tutor_grammar, id_tutee, time_stamp, math_tutor_rating, grammar_tutor_rating, club_id, tutor1, tutor2) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";

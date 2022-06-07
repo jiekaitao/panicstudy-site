@@ -914,7 +914,7 @@ $.toast({
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Common Links</h3>
       <ul class="list-unstyled">
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Main</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Main Page</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login">Login / Sign Up</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Portal</a></li>
         <!--li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/faq">FAQ</a></li-->

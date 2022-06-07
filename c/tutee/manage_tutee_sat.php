@@ -284,16 +284,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <?php } ?>
 
 
-
-
-
-
-
-
-          
-
-
-
             </div>
           </div>
         </div>
@@ -362,7 +352,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Student Educator Program (SEP) - Sign up for SAT&reg; Tutoring</h2>
+            <h2 class="section-title mb-3">Sign to get SAT&reg; Tutoring</h2>
             <p class="lead">
               Your school offers free Zoom-based peer SAT&reg; tutoring. <br>
               But there's a bit more <b>(good things)</b> to it that just that.
@@ -481,7 +471,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <?php if($tuteeStatus == "STANDBY") { ?><b style='color: tomato'>&#11044;</b> <br> Not Looking For Tutoring.<?php } ?>
                 <?php if($tuteeStatus == "SAT.active") { ?><b style='color: violet'>&#11044;</b> <br> In an active or upcoming tutoring session.<br><br><?php } ?>
               <?php } else { ?>
-                <b style='color: black'>&#11044;</b> - <span style='font-size: medium;'>Enlisted as another tutor type or as a tutee</span><br><br>
+                <b style='color: black'>&#11044;</b> - <span style='font-size: medium;'>Enlisted as another tutee type or as a tutor.</span><br><br>
               <?php } ?>
 
               </td>

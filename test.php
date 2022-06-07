@@ -1,14 +1,7 @@
-<?php
-
-
-$array = array();
-
-for($x = 1; $x <= 47; $x++) {
- array_push($array, 0);
-}
+<?php 
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 
 
 
-
-
-echo(json_encode($array));
+die(var_dump(getEnlistedTutors($link, 3, 3)));

@@ -446,7 +446,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                       <?php } elseif((getTutorStatus($link, $uid) == "enlisted") && !$blocksettings) { ?>
                         <span style='color: black;'>
                           You <u style='color: green;'>are</u> currently enlisted as a tutor. <br>
-                          You will be matched for a group session.<br><br>
+                          You will be matched for a one-on-one tutoring session.<br><br>
                           You have been enlisted since <?php echo htmlspecialchars(date('m/d/Y', getTutorTimeEnlisted($link, $uid))); ?>.
                         </span>
                       <?php } ?>

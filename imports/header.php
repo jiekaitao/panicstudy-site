@@ -180,7 +180,7 @@ function checkSubjectTutoringMisc() { ?>
       <li><hr></li>
         <li><b><i style='margin-left: 5px;'>Subject Tutoring is Live!</i></b></li>
         <li><hr></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat_subjects">Find Out More</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subject">Find Out More</a></li>
         <li><hr></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_sat_subjects">Get Free Tutoring</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start_subjects">Become a Tutor</a></li>
