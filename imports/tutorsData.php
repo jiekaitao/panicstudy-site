@@ -373,7 +373,21 @@ function checkEnlistedORActiveTutors($link, $user_id) {
     }
 
     if($tutorStatus == "tutoring") {
-        return 99;
+        if(
+            ($enlisted_as == "SAT.MATH") || 
+            ($enlisted_as == "SAT.GRAMMAR") 
+        ) {
+            return 101;
+        } elseif (
+            ($enlisted_as == "ACT.MATH") || 
+            ($enlisted_as == "ACT.GRAMMAR") 
+        ) {
+            return 102;
+        } elseif (
+            ($enlisted_as == "SUBJECT")
+        ) {
+            return 103;
+        }
     }
 
 }

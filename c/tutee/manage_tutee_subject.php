@@ -239,12 +239,12 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
               <?php $settings_type = "SAT tutee"; ?>
 
-              <?php if($tutor_code == 99) { $blocksettings = true; ?>
+              <?php if($tutor_code > 100) { $blocksettings = true; ?>
               <br>
               <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutor.</span>
               <?php } ?>
 
-              <?php if($tutee_code == 99) { $blocksettings = true; ?>
+              <?php if($tutee_code > 100) { $blocksettings = true; ?>
               <br>
               <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutee.</span>
               <?php } ?>
@@ -489,7 +489,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 <hr>
 
-<?php if($tutee_code == "3") { ?>
+<?php if($tutee_code >= 101) { ?>
     <table id="myTable">
         <tr class="header">
             <th style="width:40%;">Cancellation</th>
@@ -524,7 +524,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 $as = getSEP_subjects_list($link, $cid);
 
 //Tutors who are currently enlisted as subject tutors
-$arr_enlisted_tutors = getEnlistedTutors($link, $cid, 2);
+$arr_enlisted_tutors = getEnlistedTutors($link, $cid, 3);
 
 
 //Combined tutor profile into an availability index (available tutorable subjects)
@@ -533,13 +533,17 @@ $availability_index = array();
 //Array of availability messages
 $availability_msg = array();
 
+for($i = 0; $i <= 46; $i++) {
+    array_push($availability_index, 0);
+}
+
 foreach($arr_enlisted_tutors as $tutor) {
     $tp = getTutorProfile($link, $tutor);
     for($i = 0; $i <= 46; $i++) {
-        if(($tp[$i] == 1) && ($combined_tp[1] == (null || 0))) {
+        if(($tp[$i] >= 1) && ($availability_index[$i] == 0)) {
             $availability_index[$i] = 1;
             $availability_msg[$i] = "<b style='color: green'>&#11044;</b> There is an available tutor for this subject.";
-        } else {
+        } elseif(($tp[$i] == 0) && ($availability_index[$i] == 0)) {
             $availability_index[$i] = 0;
             $availability_msg[$i] = "<b style='color: darkred'>&#11044;</b> There are no available tutors for this subject.";
             

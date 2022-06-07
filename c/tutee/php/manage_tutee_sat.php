@@ -18,7 +18,7 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 ////////////////// BEGIN TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
 
 if($tutor_code > 0) {
-    //Currently enlisted as tutor. Shouldn't be modifying tutee SAT settings
+    //Currently enlisted or active as tutor. Shouldn't be modifying tutee SAT settings
     header("Location: " . $return_location);
 }
 

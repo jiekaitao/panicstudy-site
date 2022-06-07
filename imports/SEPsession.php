@@ -16,7 +16,7 @@ function getEnlistedTutors($link, $cid, $type) {
         $tutor_enlisted_as = "SAT";
     } elseif($type == 2) {
         $tutor_enlisted_as = "ACT";
-    } else {
+    } elseif($type == 3) {
         $tutor_enlisted_as = "SUBJECT";
     }
 

@@ -241,12 +241,12 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
               <?php $settings_type = "SAT tutee"; ?>
 
-              <?php if($tutor_code == 99) { $blocksettings = true; ?>
+              <?php if($tutor_code > 100) { $blocksettings = true; ?>
               <br>
               <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutor.</span>
               <?php } ?>
 
-              <?php if($tutee_code == 99) { $blocksettings = true; ?>
+              <?php if($tutee_code > 100) { $blocksettings = true; ?>
               <br>
               <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutee.</span>
               <?php } ?>

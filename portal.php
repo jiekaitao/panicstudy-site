@@ -17,6 +17,8 @@ $uid = $_SESSION['id'];
 $cid = getClubID($link, $_SESSION['domain']);
 $sid = getLastSessionID($link, $uid);
 $loggedin = checkLI();
+$tutor_code = checkEnlistedORActiveTutors($link, $uid);
+$tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
 ?>
 
@@ -316,9 +318,10 @@ if ($_SESSION['status'] == "admin") {
 
 
 <?php
-//If 
-if ((getTuteeStatus($link, $uid) == "SAT.active") || (getTutorStatus($link, $uid) == "tutoring")) {
-?>
+//If either active as a tutor or tutee
+
+if(($tutee_code > 100) || ($tutor_code > 100)) { ?>
+
 
 <!-- SEP Upcoming Tutor Session -->
 

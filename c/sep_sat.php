@@ -538,17 +538,19 @@ if(getTutorTrainingStatus($link, $uid) == 2) {
             if($enlisted_asv == "SAT.MATH") {
               $enlisted_asv_translated = "SAT Math Tutor";
               $enlisted_asv_color = "#1e1e63";
-            }
-
-            if($enlisted_asv == "SAT.GRAMMAR") {
+            } elseif($enlisted_asv == "SAT.GRAMMAR") {
               $enlisted_asv_translated = "SAT Grammar Tutor";
               $enlisted_asv_color = "#3a3a94";
-            }
-
-            if($enlisted_asv == "NULL") {
+            } elseif($enlisted_asv == "NULL") {
               $enlisted_asv_translated = "NULL (Please report this bug)";
               $enlisted_asv_color = "red";
+            } else {
+              //Break and continue because this tutor is not enlisted as an SAT or ACT tutor. (Probably a subject tutor)
+              continue;
             }
+            
+
+
             ?>
             <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
 
