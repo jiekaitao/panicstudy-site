@@ -4,13 +4,18 @@
 
 <div class="g-recaptcha" data-sitekey="<?php echo htmlspecialchars(getenv('captcha_key')); ?>" data-callback="enableBtn"></div>
 <br>
-<br>
 
 <?php if($includeRecaptchaButton == true) { 
     //g-recaptcha-front includes a button unless specified otherwise
 ?>
 
-<input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit" id="captchaProtectedBtn" disabled="disabled"> 
+  <?php if(!(isset($btn_value))) { ?>
+    <input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit" id="captchaProtectedBtn" disabled="disabled"> 
+  <?php } else { ?>
+    <input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="<?php echo htmlspecialchars($btn_value); ?>" id="captchaProtectedBtn" disabled="disabled"> 
+  <?php } ?>
+
+
 <?php } ?>
 
 <script>

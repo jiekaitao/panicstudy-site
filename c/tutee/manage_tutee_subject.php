@@ -233,11 +233,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Subject Tutoring Tutee Sign Up</h1>
             <div class="custom-breadcrumbs">
-            <span class="slash">To return to the SAT tutoring information page, </span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep_sat"><b><u>click here</u></b>.</a>
+            <span class="slash">To return to the subject tutoring information page, </span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/sep_subject"><b><u>click here</u></b>.</a>
             
 
 
-              <?php $settings_type = "SAT tutee"; ?>
+              <?php $settings_type = "subject tutee"; ?>
 
               <?php if($tutor_code > 100) { $blocksettings = true; ?>
               <br>
@@ -517,7 +517,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <?php
 //$as is array subjects
 //$tp is tutor profile
-//$bp is bypass when $array_subjects is null b/c the clubsData function returns "ALL"
 $as = getSEP_subjects_list($link, $cid);
 
 //Tutors who are currently enlisted as subject tutors
