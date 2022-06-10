@@ -344,7 +344,10 @@ function updateSEPsessionStatus($link, $new_status, $session_id) {
 
 function getLastSessionID($link, $user_id, $override = false) {
 
-    if(getTuteeStatus($link, $user_id) == "SAT.active") {
+    $tutor_code = checkEnlistedORActiveTutors($link, $user_id);
+    $tutee_code = checkEnlistedORActiveTutees($link, $user_id);
+
+    if($tutee_code > 100) {
         $sql = "SELECT last_sep_session_id FROM tutees WHERE user_id = ?";
         $stmt = mysqli_prepare($link, $sql);
         mysqli_stmt_bind_param($stmt, "i", $param_user_id);
@@ -361,7 +364,7 @@ function getLastSessionID($link, $user_id, $override = false) {
         mysqli_stmt_close($stmt);
     }
 
-    if((getTutorStatus($link, $user_id) == "tutoring") || $override) {
+    if(($tutor_code > 100) || $override) {
         $sql = "SELECT last_sep_session_id FROM tutors WHERE user_id = ?";
         $stmt = mysqli_prepare($link, $sql);
         mysqli_stmt_bind_param($stmt, "i", $param_user_id);
@@ -402,6 +405,23 @@ function getSessionGrammarTutor($link, $session_id) {
 
 function getSessionCreationTime($link, $session_id) {
     $sql = "SELECT time_stamp FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $session_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){       
+        return $result;
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+function getTutor($link, $session_id) {
+    $sql = "SELECT id_tutor FROM sep_sessions WHERE session_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
     $param_id = $session_id;

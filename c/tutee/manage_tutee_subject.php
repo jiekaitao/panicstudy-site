@@ -397,7 +397,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
         <ul>
             <li>Tutors self-certify and select subjects they can confidently tutor.</li>
-            <li>When they are available, their tutorable subjects will appear here. </li>
+            <li>When they are available, their tutorable subjects will appear in the subject availability index. </li>
             <li>You can also request for a specific subject to be tutored. Tutors in your study club will see demand for the subject.</li>
        </ul>
       </div>
@@ -550,8 +550,10 @@ foreach($arr_enlisted_tutors as $tutor) {
 </section>
 
 
-<section class="site-section" id="accordion" style="position: relative; bottom: 100px;">
+
 <?php if($tutee_code == 103) { ?>
+<section class="site-section" id="accordion" style="position: relative; bottom: 325px;">
+  <div class="container">
     <table id="myTable" style='opacity: 1;'>
         <tr class="header">
             <th style="width:40%;">Cancellation</th>
@@ -562,7 +564,7 @@ foreach($arr_enlisted_tutors as $tutor) {
         <tr style='background-color: white;'>
             <td><b><u>Cancel Tutoring Session</u></u></b></td>
 
-            <td>In extrenuous circumstances, you may cancel your tutoring session with {TUTOR'S NAME}. Please note that you will have to select a reason for the cancellation.</td>
+            <td>In extrenuous circumstances, you may cancel your tutoring session with <?php echo htmlspecialchars(getName($link, getUsername($link, getTutor($link, getLastSessionID($link, $uid))))); ?> Please note that you will have to select a reason for the cancellation.</td>
             
             <td>
                 <center>
@@ -572,8 +574,10 @@ foreach($arr_enlisted_tutors as $tutor) {
             </td>
         </tr>
     </table>
-<?php } ?>
+  </div>
 </section>
+<?php } ?>
+
 
 
 <script>

@@ -20,7 +20,7 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 if(!isset($_GET['subject_id'])) {
     die("Error 664x - Failed to get subject_id from GET header.");
 } else {
-    $subject_id = intval($_POST['subject_id']);
+    $subject_id = intval($_GET['subject_id']);
 }
 
 

@@ -543,48 +543,6 @@ function displayTable() {
   }
 
 
-
-
-
-
-<?php if(!$blocksettings) { ?>
-  count = 0;
-
-  function getEventType(event) {
-    if(count == 0) {
-
-      // Enable navigation prompt
-      window.onbeforeunload = function() {
-          return true;
-      };
-
-      $.toast({
-          heading: 'Reminder',
-          text: 'Please remember to save your settings using the "save" button at the top.',
-          icon: 'info',
-          showHideTransition: 'fade', // fade, slide or plain
-          allowToastClose: true, // Boolean value true or false
-          hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-          textAlign: 'left',  // Text alignment i.e. left, right or center
-          loader: true,  // Whether to show loader or not. True by default
-      })
-
-    }
-    count++;
-  }
-
-
-  document.addEventListener('keypress', getEventType, false); // second
-
-<?php } ?>
-
-
-// Enable navigation prompt
-window.onbeforeunload = function() {
-    return true;
-};
-// Remove navigation prompt
-window.onbeforeunload = null;
 </script>
 
 

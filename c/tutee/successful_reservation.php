@@ -31,28 +31,18 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <div style='margin: 15px;'>
         <b style='color: darkblue; font-size: 2em;'>Successful Session Reservation</b>
         <hr>
-            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/reserve_subject_session.php" name="Form" id="Form" method="post" enctype="multipart/form-data">
 
-                <label for="description"><b>What's Next?</b></label><br>
-                <textarea name="description" id="a" rows="6" cols="50" placeholder="Ex. I need some help with the Angle-Side-Angle postulate. (Max Length: 1000 Characters)" maxlength="1000"></textarea>
+                <b>What's Next?</b>
                 <br>
-                <br>
-                <br>
-                <b style='color: black'>AND / OR</b>
-                <br>
-                <br>
-                <p style='font-size: smaller; position: relative; top: 15px;'>.pdf files <u>only</u>. Maximum size 5 MB</p>
-                <label for="file"><b>Worksheet to go over <i class="fa-solid fa-file"></i></b></label><br>
-                <input name="fileToUpload" id="b" type="file" id="fileToUpload" style='position: relative; left: 50px;'>
-                <input name="subject_id" type="hidden" value="<?php echo htmlspecialchars($subject_id); ?>">
+                <ul>
+                    <li>Your tutor, <b style='color: blue;'><?php echo htmlspecialchars(getTutor($link, getLastSessionID($link, $uid))); ?></b></li>
+                </ul>
             
 
 
 
 
             <hr>
-            </form>
-            <button class="btn btn-primary btn-md text-white" onclick="validateForm()">Reserve Tutoring Session</button>
         </div>
     </div>
     </center>

@@ -345,7 +345,7 @@ function checkEnlistedORActiveTutors($link, $user_id) {
     //2 - Enlisted for ACT
     //3 - Enlisted for subject tutoring
 
-    //99 - active tutor
+    //Any int > 100 - active tutor
     
     $tutorStatus = getTutorStatus($link, $user_id);
     $enlisted_as = getTutorEnlistedAs($link, $user_id);

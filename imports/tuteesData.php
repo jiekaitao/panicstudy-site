@@ -218,7 +218,7 @@ function checkEnlistedORActiveTutees($link, $user_id) {
     //1 - waiting for an SAT tutoring session
     //2 - waiting for an ACT tutoring session
     //3 - waiting for a subject tutoring session (won't happen yet)
-    //99 - actively in a tutoring session
+    //Any int > 100 - actively in a tutoring session
 
     $tuteeStatus = getTuteeStatus($link, $user_id);
     if ( ($tuteeStatus == "STANDBY") ) {

@@ -174,9 +174,23 @@ if(!isset($_POST['description'])) {
 //If either subject_desc or subject_file is "none," then the tutee did not upload a that tidbit of info.
 addSEPsessionSUBJECT($link, $final_tutor, $uid, time(), $cid, $subject_desc, $uploadPath);
 
-//Set status of tutee to active
+
+//Get the new session's ID WHERE the tutor has been inserted LATEST
+$sql = "SELECT session_id FROM sep_sessions WHERE id_tutor = ? ORDER BY time_stamp DESC LIMIT 1;";
+$stmt = mysqli_prepare($link, $sql);
+mysqli_stmt_bind_param($stmt, "i", $final_tutor);
+mysqli_stmt_execute($stmt);
+mysqli_stmt_store_result($stmt);
+mysqli_stmt_bind_result($stmt, $session_id);
+mysqli_stmt_fetch($stmt);
+mysqli_stmt_close($stmt); 
+
+//Set status of tutee to active & add last SEP session ID
 updateTutorStatus($link, "tutoring", $final_tutor);
+updateLastSessionID($link, $session_id, $final_tutor);
+
 updateTuteeStatus($link, "SUBJECT.active", $uid);
+updateLastSessionID($link, $session_id, $uid);
 
 //Update tutee "enlisted" time but really the tutee already has the session reserved.
 updateTuteeEnlistedTime($link, $uid);
