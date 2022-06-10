@@ -165,10 +165,10 @@ if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
 /* End file handling */
 
 
-if(!isset($_POST['description'])) {
+if(!(isset($_POST['description']))) {
     $subject_desc = "none";
 } else {
-    $subject_desc = $_POST['description'];
+    $subject_desc = trim($_POST['description']);
 }
 
 //If either subject_desc or subject_file is "none," then the tutee did not upload a that tidbit of info.

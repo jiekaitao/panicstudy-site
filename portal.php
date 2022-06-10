@@ -326,7 +326,7 @@ if(($tutee_code > 100) || ($tutor_code > 100)) { ?>
 <!-- SEP Upcoming Tutor Session -->
 
 
-<h1 style='color: white;'> Upcoming SEP Session <i class="fa-solid fa-book"></i>
+<h1 style='color: white;'> Upcoming Session <i class="fa-solid fa-book"></i>
 
 
 <?php if(getAgreedTime($link, $sid) != "") { 
@@ -356,21 +356,23 @@ if(($tutee_code > 100) || ($tutor_code > 100)) { ?>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1536311820367-a38e1846ad14?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1935&q=80); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Tutor / Tutee</p>
-    <h3 class="cardf__heading">Enter<span style='opacity: 0'>f</span>Session Group<span style='opacity: 0'>f</span>Chat </h3>
+    
+    <?php if(($session_type == "SAT") || ($session_type == "ACT")) { ?>  
+      <h3 class="cardf__heading">Enter<span style='opacity: 0'>f</span>Session Group<span style='opacity: 0'>f</span>Chat </h3>
+    <?php } elseif($session_type == "SUBJECT") { ?>
+      <h3 class="cardf__heading">Enter<span style='opacity: 0'>f</span>Session<span style='opacity: 0'>f</span> Chat</h3>
+    <?php } ?>
   </div>
 </a>
 
 
-<?php if($session_type == "SAT") { ?>
-  <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/session_info_SAT" style='opacity: 1; height: 50%;'>
-<?php } elseif($session_type == "ACT") { ?>
-  <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/session_info_ACT" style='opacity: 1; height: 50%;'>
-<?php } elseif($session_type == "SUBJECT") { ?>
-  <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/session_info_SUBJECT" style='opacity: 1; height: 50%;'>
-<?php } ?>
-
-
-
+  <?php if($session_type == "SAT") { ?>
+    <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/session_info_SAT" style='opacity: 1; height: 50%;'>
+  <?php } elseif($session_type == "ACT") { ?>
+    <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/session_info_ACT" style='opacity: 1; height: 50%;'>
+  <?php } elseif($session_type == "SUBJECT") { ?>
+    <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/session_info_SUBJECT" style='opacity: 1; height: 50%;'>
+  <?php } ?>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1536311820367-a38e1846ad14?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1935&q=80); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Tutor / Tutee</p>
@@ -378,7 +380,8 @@ if(($tutee_code > 100) || ($tutor_code > 100)) { ?>
   </div>
 </a>
 
-<a class="cardf grid-container <?php if(!$_SESSION['first_click']) { ?>glow<?php } ?>" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/manage_session" style='opacity: 1; height: 50%; <?php if(getTutorStatus($link, $uid) != "tutoring") { ?>opacity: 0; pointer-events: none; cursor: not-allowed;<?php } ?>;'>
+<?php if(($session_type == "SAT") || ($session_type == "ACT")) { ?>
+<a class="cardf grid-container <?php if(!$_SESSION['first_click']) { ?>glow<?php } ?>" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/manage_session_SAT" style='opacity: 1; height: 50%; <?php if(getTutorStatus($link, $uid) != "tutoring") { ?>opacity: 0; pointer-events: none; cursor: not-allowed;<?php } ?>;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1567360425618-1594206637d2?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1136&q=80); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Tutor</p>
@@ -388,14 +391,18 @@ if(($tutee_code > 100) || ($tutor_code > 100)) { ?>
     <object style='position: relative; bottom: 16px;'>Modify<span style='opacity: 0'>f</span>PSPs</h3></object>
   </div>
 </a>
-
+<?php } elseif($session_type == "SUBJECT")  { ?>
+  <a class="cardf grid-container <?php if(!$_SESSION['first_click']) { ?>glow<?php } ?>" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/manage_session_SUBJECT" style='opacity: 1; height: 50%; <?php if(getTutorStatus($link, $uid) != "tutoring") { ?>opacity: 0; pointer-events: none; cursor: not-allowed;<?php } ?>;'>
+  <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1567360425618-1594206637d2?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1136&q=80); opacity: 0.9;" id="stripes"></div>
+  <div class="cardf__content">
+    <p class="cardf__category">Tutor</p>
+    <h3 class="cardf__heading">Manage<span style='opacity: 0'>f</span>My Tutoring<span style='opacity: 0'>f</span>Session
+  </div>
+</a>
+<?php } ?>
 
 <?php
-} ?>
-
-<?php
-//If 
-if ((getTuteeStatus($link, $uid) == "SAT.waiting") || (getTutorStatus($link, $uid) == "enlisted")) {
+} elseif (($tutee_code > 0) || ($tutor_code > 0)) {
 ?>
 
 <!-- SEP Upcoming Tutor Session -->
@@ -412,7 +419,7 @@ if ((getTuteeStatus($link, $uid) == "SAT.waiting") || (getTutorStatus($link, $ui
   <p style='font-size: 14px;'>We are looking a tutoring session for you...
   <br>
   <br>
-  Please hang tight, it may take up to 48 hours.</p>
+  Please hang tight, it may take some time depending on demand/supply.</p>
 
 </div>
 </h1>

@@ -108,9 +108,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Modify Your Tutoring Session's Zoom Information</h2>
+            <h2 class="section-title mb-3">Modify Your Tutoring Session's Location Information</h2>
             
-        <p>Please copy and paste the Zoom meeting information for your tutoring session. </p>
+        <p>Please copy and paste the Zoom meeting information for your tutoring session OR indicate the physical location where you will meet up with your tutee(s). </p>
 
         <hr>
 
@@ -119,15 +119,16 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
         <div class="container">
         <div class="panel panel-primary">
-            <div class="panel-heading">Modify Zoom Meeting Info</div>
+            <div class="panel-heading">Modify Meeting Location / Zoom Info</div>
             <div class="panel-body">
                 <div class="row">
                     <div class='col-md-6'>
                     <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="post" autocomplete="off">
                     <div class="form-group">
-                        <label class="control-label">Zoom Link</label>
+                        <label class="control-label">Meeting Physical Location / Zoom Information (Link)</label>
                         <div class='input-group date'>
-                            <textarea rows="16" cols="250" maxlength="500" name='zoom_info' class="form-control" placeholder="Your meeting info should look like this:
+                            <textarea rows="16" cols="250" maxlength="500" name='zoom_info' class="form-control" placeholder="
+Your meeting info should look like this:
 
 Jack is inviting you to a scheduled Zoom meeting.
 
@@ -139,6 +140,10 @@ https://zoom.us/j/1234567?passwd=1234567
 
 Meeting ID: 123 456 789
 Passcode: watermelon
+
+If you and your tutee(s) prefer a physical location, please indicate it here. Ex:
+
+Library at school
 
 
                             "

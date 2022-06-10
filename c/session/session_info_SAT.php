@@ -1,5 +1,5 @@
 <?php session_start();
-$_SESSION['page'] = "SEP Session Info";
+$_SESSION['page'] = "SAT Tutoring Session Info";
 
 
 
@@ -172,11 +172,11 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
     <div class="col-lg-6 mb-5 mb-lg-0">
     <br>
     <center>
-    <h3>Zoom Meeting Link</h3>
+    <h3>Zoom Meeting Link / Physical Location</h3>
     <br>
     <br>
     <p><?php if($zoom_info != "") { ?><?php echo nl2br($zoom_info); ?>
-      <?php } else { ?><span style='color: red;'>Your peer tutors have not uploaded the Zoom meeting information yet.</span><?php } ?></p>
+      <?php } else { ?><span style='color: red;'>Your peer tutor has not uploaded the Zoom link or physical location yet.</span><?php } ?></p>
 
       <br>
       <br>
@@ -187,13 +187,13 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
     <div class="col-lg-5 ml-auto">
     <hr width="1" size="500">
         <div class="p-4 mb-3 bg-white">
-        <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>What to do if you haven't got your Zoom meeting link yet?</b></h3>
+        <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>What to do if you haven't got your meeting info yet?</b></h3>
         <hr>
         <br>
         <ol>
-        <li>Please wait up to 24 hours since the session creation for your tutors to upload the Zoom meeting link.</li>
+        <li>Please wait up to 24 hours since the session creation for your tutors to upload the Zoom meeting link or physical location.</li>
           <br>
-          <li>Contact everyone in your session through the session group chat.</li>
+          <li>Use the session chat to discuss day, time, and location.</li>
           <br>
           <li>If that doesn't work, then email us at support@panicstudy.com</li>
         </ol>

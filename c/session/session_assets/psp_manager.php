@@ -68,7 +68,7 @@ print_r(getGrammarQuestionsFromPool($question_pool));
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">PSP Manager / Question Pool</h1>
         <div class="custom-breadcrumbs">
-        <span class="mx-2 slash">To return to the session manager,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session"><b><u>click here</u></b>.</a>
+        <span class="mx-2 slash">To return to the session manager,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SAT"><b><u>click here</u></b>.</a>
         </div>
       </div>
     </div>
@@ -161,7 +161,7 @@ print_r(getGrammarQuestionsFromPool($question_pool));
           <center>
           <div id="iframe">
           <h2>Question Pool</h2>
-          <span>Looking for the SAT&reg; practice tests? <a target="blank_" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/sat_practice_tests">Click here</a>.</span>
+          <span>Looking for the SAT&reg; practice tests? <a target="_blank" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/sat_practice_tests">Click here</a>.</span>
             <hr>
               <iframe id="frame" width="90%" height="900px" frameBorder="0" src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/get_current_q_section" scrolling="no" onload="resizeIframe(this)"></iframe>
             <hr>
@@ -255,7 +255,7 @@ function refresh_box() {
 
 <script>
   $.toast({
-  text: "<b>YOU ARE TUTOR #2</b> Please remember to read the <a target='blank_' href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/script'> script (click here).", // Text that is to be shown in the toast
+  text: "<b>YOU ARE TUTOR #2</b> Please remember to read the <a target='_blank' href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/script'> script (click here).", // Text that is to be shown in the toast
   heading: 'Note', // Optional heading to be shown on the toast
   icon: 'error', // Type of toast icon
   showHideTransition: 'slide', // fade, slide or plain

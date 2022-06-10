@@ -1,6 +1,5 @@
 <?php session_start();
-$_SESSION['page'] = "SEP Session Info";
-
+$_SESSION['page'] = "Subject Tutoring Session Info";
 
 
 function linkify($value, $protocols = array('http', 'mail'), array $attributes = array())
@@ -70,6 +69,7 @@ $uid = $_SESSION['id'];
 $cid = getClubID($link, $domain);
 $sid = getLastSessionID($link, $uid);
 $_SESSION['SEP_session_id'] = $sid;
+$subject_id = getSubject($link, $sid);
 
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
@@ -203,11 +203,11 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
             <div class="col-lg-6 mb-5 mb-lg-0">
               <br>
               <center>
-                <h3>Zoom Meeting Link</h3>
+                <h3>Zoom Meeting Link / Physical Location</h3>
                 <br>
                 <br>
                 <p><?php if ($zoom_info != "") { ?><?php echo nl2br($zoom_info); ?>
-                <?php } else { ?><span style='color: red;'>Your peer tutor have not uploaded the Zoom meeting information yet.</span><?php } ?></p>
+                <?php } else { ?><span style='color: red;'>Your peer tutor has not uploaded the Zoom link or physical location yet.</span><?php } ?></p>
 
                 <br>
                 <br>
@@ -218,13 +218,13 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
             <div class="col-lg-5 ml-auto">
               <hr width="1" size="500">
               <div class="p-4 mb-3 bg-white">
-                <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>What to do if you haven't got your Zoom meeting link yet?</b></h3>
+                <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>What to do if you haven't got your meeting info yet?</b></h3>
                 <hr>
                 <br>
                 <ol>
-                  <li>Please wait up to 24 hours since the session creation for your tutors to upload the Zoom meeting link.</li>
+                  <li>Please wait up to 24 hours since the session creation for your tutors to upload the Zoom meeting link or physical location.</li>
                   <br>
-                  <li>Contact everyone in your session through the session group chat.</li>
+                  <li>Use the session chat to discuss day, time, and location.</li>
                   <br>
                   <li>If that doesn't work, then email us at support@panicstudy.com</li>
                 </ol>
@@ -277,19 +277,59 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
     <br>
     <br>
 
-    <?php if(getSubjectDesc($link, $sid)) { ?>
+    <?php if(getSubjectDesc($link, $sid) && (getSubjectFile($link, $sid) != "none")) { 
+      
+      $file = getSubjectFile($link, $sid);
+      $arr = explode('uploads/', $file);
+      $URL = $arr[1];
+      
+      ?>
     <table>
       <tr class="header">
         <th style="width:50%;">Subject Being Tutored</th>
-        <th style="width:50%;">Session Length</th>
+        <th style="width:30%;">Topic Description</th>
+        <th style="width:20%;">Worksheet</th>
       </tr>
 
       <tr style='background-color: white;'>
-        <td><b><?php echo htmlspecialchars(getName($link, getUsername($link, $id_tutee))); ?></b></td>
-        <td><b><?php echo htmlspecialchars(getName($link, getUsername($link, $id_tutor))); ?></b></td>
+        <td><b><?php echo htmlspecialchars($arr_course_name[$subject_id]); ?></b></td>
+        <td><b><?php echo htmlspecialchars(getSubjectDesc($link, $sid)); ?></b></td>
+        <td><a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/uploads/<?php echo $URL; ?>' target="_blank">Open File<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></a></b></td>
       </tr>
     </table>
-    <?php } else { ?>
+
+    <?php } elseif(getSubjectDesc($link, $sid) && (getSubjectFile($link, $sid) == "none")) { ?>
+
+      <table>
+      <tr class="header">
+        <th style="width:50%;">Subject Being Tutored</th>
+        <th style="width:50%;">Topic Description</th>
+      </tr>
+
+      <tr style='background-color: white;'>
+      <td><b><?php echo htmlspecialchars($arr_course_name[$subject_id]); ?></b></td>
+      <td><b><?php echo htmlspecialchars(getSubjectDesc($link, $sid)); ?></b></td>
+      </tr>
+    </table>
+
+    <?php } elseif(!getSubjectDesc($link, $sid) && getSubjectFile($link, $sid)) { 
+
+      $file = getSubjectFile($link, $sid);
+      $arr = explode('c/tutee/php/uploads/', $file);
+      $URL = $arr[1];
+      ?>
+
+      <table>
+      <tr class="header">
+        <th style="width:50%;">Subject Being Tutored</th>
+        <th style="width:50%;">Worksheet</th>
+      </tr>
+
+      <tr style='background-color: white;'>
+      <td><b><?php echo htmlspecialchars($arr_course_name[$subject_id]); ?></b></td>
+      <td><a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/uploads/<?php echo $URL; ?>' target="_blank">Open File<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></a></b></td>
+      </tr>
+    </table>
 
     <?php } ?>
 

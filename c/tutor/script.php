@@ -44,7 +44,7 @@ $grammarTutor = getName($link, getEmail($link, getSessionGrammarTutor($link, $si
         <div class="col-md-7">
         <h1 class="text-white font-weight-bold">SEP - Tutor Script</h1>
         <div class="custom-breadcrumbs">
-        <span class="mx-2 slash">To return to the tutor's manage session page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session"><b><u>click here</u></b>.</a>
+        <span class="mx-2 slash">To return to the tutor's manage session page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SAT"><b><u>click here</u></b>.</a>
         </div>
         </div>
     </div>

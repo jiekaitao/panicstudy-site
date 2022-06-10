@@ -28,3 +28,9 @@ STRING PARSING
                 //This is a different "trim". It should really be called "shortened"
                 $_SESSION['noteTrimmed'] = "true";
             }
+
+
+
+
+
+<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i>

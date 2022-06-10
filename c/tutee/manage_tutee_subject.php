@@ -451,7 +451,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <tr style='background-color: white;<?php if(!getTuteePhoneNumber($link, $uid)) { ?> opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?>'>
           <td><b>Reserve a Session</b></td>
           <td>To reserve a session, access the subject availability index and select the subject you would like tutoring in.</td>
-          <td><center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/subject_availability_index" target="blank_">Availability Index<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></a></center></td>
+          <td><center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/subject_availability_index" target="_blank">Availability Index<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></a></center></td>
         </tr>
 
 

@@ -1,5 +1,5 @@
 <?php session_start();
-$_SESSION['page'] = "SEP Session Info";
+$_SESSION['page'] = "Manage Subject Tutoring Session";
 
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -21,8 +21,8 @@ $sid = getLastSessionID($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 
-//check if active tutor or tutee
-if(!(($tutee_code > 100) || ($tutor_code > 100))) {
+//check if active subject tutor 
+if(!($tutor_code == 103)) {
   header('Location: https://'.$_SERVER["HTTP_HOST"].'');
   exit();
 }
@@ -38,7 +38,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">SEP Manage Session</h1>
+        <h1 class="text-white font-weight-bold">Manage Subject Tutoring Session</h1>
         <div class="custom-breadcrumbs">
         <span class="mx-2 slash">To return to the portal,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
         </div>
@@ -113,7 +113,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 
           <tr>
             <td>
-              <button class="buttonlink" onclick="displayiframe('zoom_info');">Modify Zoom Info</button>
+              <button class="buttonlink" onclick="displayiframe('zoom_info');">Modify Zoom Info or Indicate Physical Location</button>
             </td>
           </tr>
 
@@ -130,63 +130,6 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 
         <br>
         <hr>
-
-        <?php 
-        if((getAgreedTime($link, $sid) - time()) >= 86400) {
-          $early = true;
-
-        } else {
-          $early = false;
-        }
-
-        if(getAgreedTime($link, $sid) == "") {
-          $early = true;
-        }
-        
-        if($early) { 
-          
-          ?>
-        <br>
-        <b style='color: black;'><span style='color: red;'>It's a bit early to modify your tutees' PSPs.</span>
-        <br>
-        <br>
-        This setting will be open to you 24 hours before the session's meeting time.<br>
-        <i>If you just updated your session's agreed time, please refresh this page.</i>
-
-        </b>
-        <?php } ?>
-        <br>
-        <br>
-
-        <div style="<?php if(!$early) { ?>opacity: 1;<?php } else { ?>opacity: 0.38; pointer-events: none;<?php } ?>">
-
-        <br>
-
-        <table id="myTable">
-          <tr class="header">
-            <th style="width: 100%;">Meeting's Question Pool</th>
-          </tr>
-
-
-          <tr>
-            <td>
-              <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/psp_manager" target="_blank" style='color: darkblue;'>Open PSP Manager / Question Pool<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i>
-            </td>
-          </tr>
-
-
-        </table>
-
-        </div>
-        <br>
-        <hr>
-        <br>
-
-
-
-
-
-
 
       </div>
 
