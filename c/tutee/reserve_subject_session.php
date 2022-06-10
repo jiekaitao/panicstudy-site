@@ -20,7 +20,7 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 if(!isset($_GET['subject_id'])) {
     die("Error 664x - Failed to get subject_id from GET header.");
 } else {
-    $subject_id = $_GET['subject_id'];
+    $subject_id = intval($_POST['subject_id']);
 }
 
 
@@ -116,7 +116,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">Subject Tutoring Reserving a Session</h1>
+          <h1 class="text-white font-weight-bold">Reserve a Subject Tutoring Session (Confirmation)</h1>
             <div class="custom-breadcrumbs">
             <span class="mx-2 slash">This page was opened in a separate tab. To cancel your session reservation, <span style='color: lightblue;'>close this page.</span></a>
             </div>
@@ -165,27 +165,28 @@ $arr_course_name = ["General Middle School Math (CP / H / Pre-AP)", "Algebra I (
         <div style='margin: 15px;'>
         <b style='color: darkblue; font-size: 2em;'>Session Reservation Form</b>
         <hr>
-            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/manage_tutee_subject.php" name="Form" method="post">
+            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/reserve_subject_session.php" name="Form" id="Form" method="post" enctype="multipart/form-data">
 
                 <label for="description"><b>Description of Subject Material <i class="fa-solid fa-text-height"></i></b></label><br>
                 <textarea name="description" id="a" rows="6" cols="50" placeholder="Ex. I need some help with the Angle-Side-Angle postulate. (Max Length: 1000 Characters)" maxlength="1000"></textarea>
                 <br>
                 <br>
+                <br>
                 <b style='color: black'>AND / OR</b>
                 <br>
                 <br>
+                <p style='font-size: smaller; position: relative; top: 15px;'>.pdf files <u>only</u>. Maximum size 5 MB</p>
                 <label for="file"><b>Worksheet to go over <i class="fa-solid fa-file"></i></b></label><br>
                 <input name="fileToUpload" id="b" type="file" id="fileToUpload" style='position: relative; left: 50px;'>
+                <input name="subject_id" type="hidden" value="<?php echo htmlspecialchars($subject_id); ?>">
             
 
 
 
 
             <hr>
-            <button class="btn btn-primary btn-md text-white" onclick="validateForm()">Reserve Tutoring Session</button>
-
-
             </form>
+            <button class="btn btn-primary btn-md text-white" onclick="validateForm()">Reserve Tutoring Session</button>
         </div>
     </div>
     </center>
@@ -220,7 +221,7 @@ $arr_course_name = ["General Middle School Math (CP / H / Pre-AP)", "Algebra I (
 
     } else {
         $.toast({
-            text: "Successf! Submitting form...", // Text that is to be shown in the toast
+            text: "Success! Submitting form...", // Text that is to be shown in the toast
             heading: 'Success', // Optional heading to be shown on the toast
             icon: 'success', // Type of toast icon
             showHideTransition: 'slide', // fade, slide or plain

@@ -179,7 +179,7 @@ function getEnlistedTutors($link, $cid, $type) {
 
 
 //SAT
-function addSEPsession($link, $type, $id_tutor_math, $id_tutor_grammar, $id_tutee, $time_stamp, $math_tutor_rating, $grammar_tutor_rating, $club_id, $tutor1, $tutor2) {
+function addSEPsessionSAT($link, $id_tutor_math, $id_tutor_grammar, $id_tutee, $time_stamp, $math_tutor_rating, $grammar_tutor_rating, $club_id, $tutor1, $tutor2, $type = "SAT") {
 
     $sql = "INSERT INTO sep_sessions (type, id_tutor_math, id_tutor_grammar, id_tutee, time_stamp, math_tutor_rating, grammar_tutor_rating, club_id, tutor1, tutor2) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($link, $sql);
@@ -197,6 +197,23 @@ function addSEPsession($link, $type, $id_tutor_math, $id_tutor_grammar, $id_tute
     $ptutor2 = $tutor2;
 
     
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+
+}
+
+
+//Subject
+function addSEPsessionSUBJECT($link, $id_tutor, $id_tutee, $time_stamp, $club_id, $subject_desc, $subject_file, $type = "SUBJECT") {
+
+    $sql = "INSERT INTO sep_sessions (type, id_tutor, id_tutee, time_stamp, club_id, subject_desc, subject_file) VALUES (?, ?, ?, ?, ?, ?, ?)";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "siiiiss", $type, $id_tutor, $id_tutee, $time_stamp, $club_id, $subject_desc, $subject_file);
+
     if(mysqli_stmt_execute($stmt)){
         return true;
     } else {
@@ -587,6 +604,22 @@ function getSEPsessionStatus($link, $session_id) {
     mysqli_stmt_close($stmt);
 }
 
+function getSubjectDesc($link, $session_id) {
+    $sql = "SELECT status FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $session_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){       
+        return $result;
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
 
 
 

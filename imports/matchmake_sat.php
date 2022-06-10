@@ -274,7 +274,7 @@ function matchmake_sat($link) {
     }
 
 
-        if(addSEPsession($link, "SAT", $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating, $cid, $tutor1, $tutor2)) {
+        if(addSEPsessionSAT($link, $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating, $cid, $tutor1, $tutor2)) {
             //Send email notifying everyone
             $emailList = array();
             $emailList = $finalTutees;

@@ -5,10 +5,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake_sat.php");
 checkLI("login");
 
-$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutor/manage_tutee_subject";
+$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutee/reserve_subject_session?subject_id=".$_POST['subject_id']."";
 
 $cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
@@ -16,10 +17,10 @@ $session_length = getSEPsessionLength($link, $cid);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
-if(!isset($_GET['subject_id'])) {
-    die("Error 664x - Failed to get subject_id from GET header.");
+if(!isset($_POST['subject_id'])) {
+    die("Error 665x - Failed to get subject_id from POST header.");
 } else {
-    $subject_id = $_GET['subject_id'];
+    $subject_id = intval($_POST['subject_id']);
 }
 
 
@@ -58,12 +59,16 @@ if(!getTuteePhoneNumber($link, $uid)) {
     die('Error 75x - Tutee did not set their phone number yet tried to reserve a subject session.');
 }
 
+if(!isset($_POST['description']) && !isset($_POST['fileToUpload'])) {
+    die('Error 33x - Both description and file to upload are blank. One needs to be POSTed');
+}
+
 
 /* 
 
 Double check that the session is still reservable with the tutor and get the best tutor for the job.
 The best tutor for the job rates the subject as "very confident." If there exists no tutor with a "very confident"
-self-reflected subject rating, then it's alright to pick a tutor with a higher confidence.
+self-reflected subject rating, then it's alright to pick a tutor with a lower confidence.
 
 */
 
@@ -72,39 +77,110 @@ self-reflected subject rating, then it's alright to pick a tutor with a higher c
 $as = getSEP_subjects_list($link, $cid);
 
 //Tutors who are currently enlisted as subject tutors
+//This is ALREADY ORGANIZED BY TIME_ENLISTED!!
 $arr_enlisted_tutors = getEnlistedTutors($link, $cid, 3);
 
-//Combined tutor profile into an availability index (available tutorable subjects)
-$availability_index = array();
-
-for($i = 0; $i <= 46; $i++) {
-    array_push($availability_index, 0);
-}
+// Select optimal tutor & double check availability
+$tutors_very_confident = array();
+$tutors_confident = array();
 
 foreach($arr_enlisted_tutors as $tutor) {
     $tp = getTutorProfile($link, $tutor);
-    for($i = 0; $i <= 46; $i++) {
-        if(($tp[$i] >= 1) && ($availability_index[$i] == 0)) {
-            //Available
-            $availability_index[$i] = 1;
-        } elseif(($tp[$i] == 0) && ($availability_index[$i] == 0)) {
-            //Available
-            $availability_index[$i] = 0;
+
+    if($tp[$subject_id] >= 1) {
+        //This tutor is the first (based on ascending time_enlisted) tutor to have availability.
+        $available_tutor = true;
+
+        if($tp[$subject_id] == 2) {
+            //Tutor is very confident in this subject
+            array_push($tutors_very_confident, $tutor);
+        } else {
+            //Tutor is confident in this subject
+            array_push($tutors_confident, $tutor);
         }
     }
 }
 
-if(!($availability_index[$subject_id] >= 1)) {
+//Again, it is the first index BECAUSE getEnlistedTutors automatically orders by ascending enlisted time.
+if(!empty($tutors_very_confident)) {
+    $final_tutor = $tutors_very_confident[0];
+} else {
+    $final_tutor = $tutors_confident[0];
+}
+
+if(!$available_tutor) {
     $_SESSION['red_general'] = "Sorry! The subject you tried to reserve does not have any available tutors. This availability may have changed since the last time you refreshed the availability index.";
     header("Location: " . $return_location);
     exit();
 }
 
+/* Begin file handling */
+if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
+    $currentDirectory = getcwd();
+    $uploadDirectory = "/uploads/";
+
+    $errors = []; // Store errors here
+
+    $fileExtensionsAllowed = ['pdf']; // These will be the only file extensions allowed 
+
+    $fileName = $_FILES['fileToUpload']['name'];
+    $fileSize = $_FILES['fileToUpload']['size'];
+    $fileTmpName  = $_FILES['fileToUpload']['tmp_name'];
+    $fileType = $_FILES['fileToUpload']['type'];
+    $fileExtension = strtolower(end(explode('.', $fileName)));
+
+    $uploadPath = $currentDirectory . $uploadDirectory . basename($uid . "_" . $final_tutor . "_" . $fileName); 
 
 
 
+    if (! in_array($fileExtension,$fileExtensionsAllowed)) {
+        $errors[] = "This file extension is not allowed. Please upload a pdf file!";
+    }
+
+    if ($fileSize > 5000000) {
+        $errors[] = "PDF file exceeds maximum size (5MB)";
+    }
+
+    if (empty($errors)) {
+        $didUpload = move_uploaded_file($fileTmpName, $uploadPath);
+
+        if ($didUpload) {
+            echo "The file " . basename($fileName) . " has been uploaded";
+        } else {
+            echo "An error occurred. Please contact jietao@rivieraschools.com";
+        }
+    } else {
+        foreach ($errors as $error) {
+            echo $error . "These are the errors" . "\n";
+        }
+        die("Error 55x: Java script terminated because there exists errors in file upload.");
+    }
+
+    
+} else {
+    echo "User chose not to upload file. Continuing...";
+    $uploadPath = "none";
+}
+
+/* End file handling */
+
+
+if(!isset($_POST['description'])) {
+    $subject_desc = "none";
+} else {
+    $subject_desc = $_POST['description'];
+}
+
+//If either subject_desc or subject_file is "none," then the tutee did not upload a that tidbit of info.
+addSEPsessionSUBJECT($link, $final_tutor, $uid, time(), $cid, $subject_desc, $uploadPath);
 
 //Set status of tutee to active
-updateTutorEnlistedAs($link, "SUBJECT.active", $uid);
+updateTutorStatus($link, "tutoring", $final_tutor);
+updateTuteeStatus($link, "SUBJECT.active", $uid);
 
 //Update tutee "enlisted" time but really the tutee already has the session reserved.
+updateTuteeEnlistedTime($link, $uid);
+$_SESSION['green_general'] = "All set! You've been matched with ".getName($link, getUsername($link, $final_tutor)).". You and your tutor will recieve an email with more information.";
+header("Location: https://".$_SERVER["HTTP_HOST"]."/c/tutee/successful_reservation.php");
+exit();
+
