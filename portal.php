@@ -350,6 +350,7 @@ if(($tutee_code > 100) || ($tutor_code > 100)) { ?>
 
 </h1>
 
+<?php $session_type = getSessionType($link, $sid); ?>
 
 <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/session_group_chat" style='opacity: 1; height: 50%;'>
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1536311820367-a38e1846ad14?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1935&q=80); opacity: 0.9;" id="stripes"></div>
@@ -360,7 +361,16 @@ if(($tutee_code > 100) || ($tutor_code > 100)) { ?>
 </a>
 
 
-<a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/session_info" style='opacity: 1; height: 50%;'>
+<?php if($session_type == "SAT") { ?>
+  <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/session_info_SAT" style='opacity: 1; height: 50%;'>
+<?php } elseif($session_type == "ACT") { ?>
+  <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/session_info_ACT" style='opacity: 1; height: 50%;'>
+<?php } elseif($session_type == "SUBJECT") { ?>
+  <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/session/session_info_SUBJECT" style='opacity: 1; height: 50%;'>
+<?php } ?>
+
+
+
   <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1536311820367-a38e1846ad14?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1935&q=80); opacity: 0.9;" id="stripes"></div>
   <div class="cardf__content">
     <p class="cardf__category">Tutor / Tutee</p>

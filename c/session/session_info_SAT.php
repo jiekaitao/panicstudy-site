@@ -49,10 +49,13 @@ $cid = getClubID($link, $domain);
 $sid = getLastSessionID($link, $uid);
 $_SESSION['SEP_session_id'] = $sid;
 
+$tutee_code = checkEnlistedORActiveTutees($link, $uid);
+$tutor_code = checkEnlistedORActiveTutors($link, $uid);
+
 //check if active tutor or tutee
-if(!(getTutorStatus($link, $uid) == "tutoring" || getTuteeStatus($link, $uid) == "SAT.active")) {
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'');
-    exit();
+if(!(($tutee_code > 100) || ($tutor_code > 100))) {
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+  exit();
 }
 
 $displayHeadFoot = false;
@@ -140,7 +143,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">SEP Session Information</h1>
+        <h1 class="text-white font-weight-bold">SAT Tutoring Session Information</h1>
         <div class="custom-breadcrumbs">
         <span class="mx-2 slash">To return to the portal,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
         </div>

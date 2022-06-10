@@ -31,10 +31,6 @@ if($text == "/clear") {
     fclose($fp);
 
 
-} elseif($text == "/nick") {
-    
-    $_SESSION['username_chatroom'] = "test#3375";
-    
 } else {
 
 

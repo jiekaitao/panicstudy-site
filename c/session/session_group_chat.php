@@ -21,8 +21,11 @@ $cid = getClubID($link, $domain);
 $session_id = getLastSessionID($link, $uid);
 $_SESSION['SEP_session_id'] = $session_id;
 
+$tutee_code = checkEnlistedORActiveTutees($link, $uid);
+$tutor_code = checkEnlistedORActiveTutors($link, $uid);
+
 //check if active tutor or tutee
-if(!(getTutorStatus($link, $uid) == "tutoring" || getTuteeStatus($link, $uid) == "SAT.active")) {
+if(!(($tutee_code > 100) || ($tutor_code > 100))) {
   header('Location: https://'.$_SERVER["HTTP_HOST"].'');
   exit();
 }

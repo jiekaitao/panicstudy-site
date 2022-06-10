@@ -564,7 +564,7 @@ foreach($arr_enlisted_tutors as $tutor) {
         <tr style='background-color: white;'>
             <td><b><u>Cancel Tutoring Session</u></u></b></td>
 
-            <td>In extrenuous circumstances, you may cancel your tutoring session with <?php echo htmlspecialchars(getName($link, getUsername($link, getTutor($link, getLastSessionID($link, $uid))))); ?> Please note that you will have to select a reason for the cancellation.</td>
+            <td>In extrenuous circumstances, you may cancel your tutoring session with <?php echo htmlspecialchars(getName($link, getUsername($link, getTutorID($link, getLastSessionID($link, $uid))))); ?> Please note that you will have to select a reason for the cancellation.</td>
             
             <td>
                 <center>

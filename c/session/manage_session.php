@@ -18,10 +18,13 @@ $uid = $_SESSION['id'];
 $cid = getClubID($link, $domain);
 $sid = getLastSessionID($link, $uid);
 
+$tutee_code = checkEnlistedORActiveTutees($link, $uid);
+$tutor_code = checkEnlistedORActiveTutors($link, $uid);
+
 //check if active tutor or tutee
-if(!(getTutorStatus($link, $uid) == "tutoring" || getTuteeStatus($link, $uid) == "SAT.active")) {
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'');
-    exit();
+if(!(($tutee_code > 100) || ($tutor_code > 100))) {
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+  exit();
 }
 
 $displayHeadFoot = false;

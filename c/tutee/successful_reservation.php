@@ -2,6 +2,13 @@
 session_start();
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+
+$uid = $_SESSION['id'];
+
+
+
+//die(getLastSessionID($link, $uid) . 'f');
 ?>
 
     <!-- HOME -->
@@ -29,15 +36,25 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc'>
     
         <div style='margin: 15px;'>
-        <b style='color: darkblue; font-size: 2em;'>Successful Session Reservation</b>
+        <b style='color: darkblue; font-size: 1.5em;'>Successful Session Reservation</b>
         <hr>
 
                 <b>What's Next?</b>
                 <br>
-                <ul>
-                    <li>Your tutor, <b style='color: blue;'><?php echo htmlspecialchars(getTutor($link, getLastSessionID($link, $uid))); ?></b></li>
-                </ul>
-            
+                <br>
+
+                <div style='max-width: 500px;'>
+                  <ul>
+                      <li style='text-align: left;'>The portal has some more options for you. </li>
+                      <li style='text-align: left;'>You will communicate with your tutor, <b style='color: blue;'><?php echo htmlspecialchars(getName($link, getUsername($link, getTutorID($link, getLastSessionID($link, $uid))))); ?></b>, through the on-site chat.</li>
+                  </ul>
+
+                  <br>
+                  <button class="btn btn-primary btn-md text-white" onclick="location.href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal'">Visit Portal &#8594;</button>
+                  <br>
+                  <br>
+
+                </div>
 
 
 
@@ -48,52 +65,5 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     </center>
 
 </section>
-
-
-
-<script>
-  function validateForm() {
-    var a = document.forms["Form"]["description"].value;
-    var b = document.forms["Form"]["fileToUpload"].value;
-    if ((a == null || a == "") && (b == null || b == "")) {
-
-        $.toast({
-            text: "Please fill out either the description of the subject material you'd like to go over OR upload a worksheet to go over with your tutor.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 60000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-            
-            
-            
-            textAlign: 'left',  // Text alignment i.e. left, right or center
-            loader: true,  // Whether to show loader or not. True by default
-            loaderBg: '#9ec600',  // Background color of the toast loader
-        });
-        return false;
-
-    } else {
-        $.toast({
-            text: "Success! Submitting form...", // Text that is to be shown in the toast
-            heading: 'Success', // Optional heading to be shown on the toast
-            icon: 'success', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-            textAlign: 'left',  // Text alignment i.e. left, right or center
-            loader: true,  // Whether to show loader or not. True by default
-            loaderBg: '#9ec600',  // Background color of the toast loader
-        });
-
-        document.getElementById("Form").submit();
-    }
-  }
-</script>
-
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>

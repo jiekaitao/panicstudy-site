@@ -5,6 +5,8 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
+$arr_course_name = ["General Middle School Math (CP / H / Pre-AP)", "Algebra I (CP / H)", "Algebra II (CP / H)", "Geometry (CP / H)", "Trigonometry (CP / H)", "College Algebra (CP)", "Pre-Calculus (CP / H)", "Calculus (H)", "Calculus AB (AP)", "Calculus BC (AP)", "General Middle School Language Arts (CP / H / Pre-AP)", "Literature and Composition (CP / H)", "American Literature (CP / H)", "British Literature (CP / H)", "World Literature (CP / H)", "English Lang and Comp (AP)", "English Lit and Comp (AP)", "Earth and Space Science (MS)", "Life Science (MS)", "Physical Science (CP / H)", "Physics (CP / H)", "Physics I (AP)", "Physics II (AP)", "Physics C: Mechanics (AP)", "Physics C: Electricity and Magnetism (AP)", "Chemistry (CP / H)", "Chemistry (AP)", "Biology (CP / H)", "Biology (AP)", "Environmental Science (CP / H)", "Environmental Science (AP)", "Organic Chemistry (H)", "Human Anatomy and Physiology (H)", "World History (MS / CP / H)", "Civics (MS)", "American History (CP / H)", "World History (CP / H)", "World History (AP)", "US History (CP / H)", "US History (AP)", "U.S. Government (CP / H)", "U.S. Government (AP)", "U.S. Economics (CP / H)", "U.S. Economics (AP)", "European History (AP)", "Human Geography (AP)", "Psychology (AP)"]; 
+
 //General functions
 function getEnlistedTutors($link, $cid, $type) {
     //Type IDs
@@ -208,11 +210,11 @@ function addSEPsessionSAT($link, $id_tutor_math, $id_tutor_grammar, $id_tutee, $
 
 
 //Subject
-function addSEPsessionSUBJECT($link, $id_tutor, $id_tutee, $time_stamp, $club_id, $subject_desc, $subject_file, $type = "SUBJECT") {
+function addSEPsessionSUBJECT($link, $id_tutor, $id_tutee, $time_stamp, $club_id, $subject_desc, $subject_file, $subject, $type = "SUBJECT") {
 
-    $sql = "INSERT INTO sep_sessions (type, id_tutor, id_tutee, time_stamp, club_id, subject_desc, subject_file) VALUES (?, ?, ?, ?, ?, ?, ?)";
+    $sql = "INSERT INTO sep_sessions (type, id_tutor, id_tutee, time_stamp, club_id, subject_desc, subject_file, subject) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "siiiiss", $type, $id_tutor, $id_tutee, $time_stamp, $club_id, $subject_desc, $subject_file);
+    mysqli_stmt_bind_param($stmt, "siiiissi", $type, $id_tutor, $id_tutee, $time_stamp, $club_id, $subject_desc, $subject_file, $subject);
 
     if(mysqli_stmt_execute($stmt)){
         return true;
@@ -229,7 +231,10 @@ function addSEPsessionSUBJECT($link, $id_tutor, $id_tutee, $time_stamp, $club_id
 
 function updateLastSessionID($link, $new_session_id, $user_id) {
 
-    if(getTuteeStatus($link, $user_id) == "SAT.active") {
+    $tutor_code = checkEnlistedORActiveTutors($link, $user_id);
+    $tutee_code = checkEnlistedORActiveTutees($link, $user_id);
+
+    if($tutee_code > 100) {
         $sql = "UPDATE tutees SET last_sep_session_id = ? WHERE user_id = ?";
         $stmt = mysqli_prepare($link, $sql);
         mysqli_stmt_bind_param($stmt, "ii", $param_new_session_id, $param_user_id);
@@ -244,7 +249,7 @@ function updateLastSessionID($link, $new_session_id, $user_id) {
 
     }
 
-    if(getTutorStatus($link, $user_id) == "tutoring") {
+    if($tutor_code > 100) {
         $sql = "UPDATE tutors SET last_sep_session_id = ? WHERE user_id = ?";
         $stmt = mysqli_prepare($link, $sql);
         mysqli_stmt_bind_param($stmt, "ii", $param_new_session_id, $param_user_id);
@@ -420,7 +425,7 @@ function getSessionCreationTime($link, $session_id) {
     mysqli_stmt_close($stmt);
 }
 
-function getTutor($link, $session_id) {
+function getTutorID($link, $session_id) {
     $sql = "SELECT id_tutor FROM sep_sessions WHERE session_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
@@ -539,6 +544,7 @@ function getAverageSATscore($link, $session_id) {
 
 
 function getTuteeIDarray($link, $session_id) {
+    //Tutee arrays are only for group ACT/SAT sessions
     $sql = "SELECT id_tutee FROM sep_sessions WHERE session_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
@@ -553,6 +559,27 @@ function getTuteeIDarray($link, $session_id) {
 
         return $data_array;
     
+    }
+}
+
+function getTuteeID($link, $session_id) {
+    //Single tutee for single sessions such as subject sessions
+    $sql = "SELECT id_tutee FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $session_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){
+
+        return $result;
+    
+    } else {
+        
+        return false;
+
     }
 }
 
@@ -625,7 +652,7 @@ function getSEPsessionStatus($link, $session_id) {
 }
 
 function getSubjectDesc($link, $session_id) {
-    $sql = "SELECT status FROM sep_sessions WHERE session_id = ?";
+    $sql = "SELECT subject_desc FROM sep_sessions WHERE session_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
     $param_id = $session_id;
@@ -641,6 +668,23 @@ function getSubjectDesc($link, $session_id) {
     mysqli_stmt_close($stmt);
 }
 
+
+function getSubjectFile($link, $session_id) {
+    $sql = "SELECT subject_file FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $session_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){       
+        return $result;
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
 
 
 

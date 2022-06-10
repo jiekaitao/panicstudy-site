@@ -172,7 +172,7 @@ if(!isset($_POST['description'])) {
 }
 
 //If either subject_desc or subject_file is "none," then the tutee did not upload a that tidbit of info.
-addSEPsessionSUBJECT($link, $final_tutor, $uid, time(), $cid, $subject_desc, $uploadPath);
+addSEPsessionSUBJECT($link, $final_tutor, $uid, time(), $cid, $subject_desc, $uploadPath, $subject_id);
 
 
 //Get the new session's ID WHERE the tutor has been inserted LATEST
