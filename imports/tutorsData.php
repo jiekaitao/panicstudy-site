@@ -6,6 +6,24 @@
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
+function countSessionTypes($link, $user_id, $type_verbose) {
+    //ENSURE SECURE INPUT!!!
+    //TYPE IS VERBOSE, NOT USING IDs
+
+    $sql = 'SELECT type FROM sep_sessions WHERE id_tutor_math="' . (int)$user_id . '" OR id_tutor_grammar="' . (int)$user_id . '" OR id_tutor = "'. (int)$user_id .'" ORDER BY time_stamp DESC';
+    $result = mysqli_query($link, $sql);
+
+
+    $count = 0;
+    while ($row = mysqli_fetch_assoc($result)) {
+        if($row['type'] == $type_verbose) {
+            $count++;
+        }
+    }
+    
+    return $count;
+
+}
 
 function getTutorStatus($link, $user_id) {
     $sql = "SELECT status FROM tutors WHERE user_id = ?";

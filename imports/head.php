@@ -146,7 +146,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
 
+<?php if($_SESSION["page"] != "main") { ?>
+  <title>Panic Study!</title>
+} else { ?>
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
+<?php } ?>
   <!--script src="https://apis.google.com/js/platform.js" async defer></script-->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -158,11 +162,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="language" content="English">
 
-
-    <?php if(checkLI()) { 
-    //Logout after 60 minutes of inactivity?>
-    <!--meta http-equiv="refresh" content="3600;url='https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout?reason=inactivity'" /-->
-    <?php } ?>
     <!--script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead adsbygoogle.js?client=ca-pub-8825503060131060"
      crossorigin="anonymous"></script-->
 

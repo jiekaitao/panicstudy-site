@@ -240,7 +240,7 @@ mysqli_stmt_close($stmt);
       </div>
     </section>
 <?php } ?>
-    <br>
+<br>
 <br>
 <br>
 <br>
