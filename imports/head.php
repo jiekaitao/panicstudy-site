@@ -146,7 +146,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
 
-<?php if($_SESSION["page"] != "main") { ?>
+<?php if($_SESSION["page"] == "main") { ?>
   <title>Panic Study | Quick-Deploy Peer Tutoring</title>
 <?php } else { ?>
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
