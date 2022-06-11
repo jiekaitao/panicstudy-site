@@ -147,21 +147,20 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
 
 <?php if($_SESSION["page"] != "main") { ?>
-  <title>Panic Study!</title>
-} else { ?>
+  <title>Panic Study | Quick-Deploy Peer Tutoring</title>
+<?php } else { ?>
   <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
 <?php } ?>
   <!--script src="https://apis.google.com/js/platform.js" async defer></script-->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="description" content="Free Structured Peer SAT, ACT, and Subject Tutoring. (Run by students!)">
+    <meta name="keywords" content="Study, sparknotes, gradesaver, scene, scene one, scene two, homework help, homework, online study, panic, panicstudy, panic study, course hero, SAT Test Prep">
+    <meta name="robots" content="index, follow" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="language" content="English" />
     <link rel="shortcut icon" href="ftco-32x32.png">
-    <meta name="title" content="Panic Study - Your online portal for efficient studying! ">
-    <meta name="description" content="Sometimes studying last minute is mandatory. Efficient studying is available here when you need it!">
-    <meta name="keywords" content="Study, sparknotes, gradesaver, scene, scene one, scene two, homework help, homework, online study">
-    <meta name="robots" content="index, follow">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="language" content="English">
-
     <!--script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead adsbygoogle.js?client=ca-pub-8825503060131060"
      crossorigin="anonymous"></script-->
 
