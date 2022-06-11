@@ -76,41 +76,22 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <tr>
         <th>Name</th>
         <th>Position</th>
-        <th>Time Committed</th>
         <th>Email</th>
       </tr>
         <tr>
           <td>Pedro De Castilho</td>
           <td>User Experience Surveyor, Digital Media Creator </td>
-          <td>1 Hour</td>
           <td><span style='color: darkblue;'>pedrodecastilho@panicstudy.com</span></td>
         </tr>
         <tr>
           <td>Ryan Phinney</td>
           <td>User Experience Surveyor, Digital Media Creator</td>
-          <td>2+ Hours</td>
           <td><span style='color: darkblue;'>ryanphinney@panicstudy.com</span></td>
         </tr>
     </table>
 
-      <br>
-      <br>
-      <br>
-      <br>
-      <h2>Former Team Members:</h2>
 
-      <table>
-      <tr>
-          <th>Name</th>
-          <th>Contributions</th>
-        </tr>
-        <tr>
-          <td>Andrew Tamayo</td>
-          <td>Development in Back-End. Assistance in UI/UX Decisions.</td>
-        </tr>
-      </table>
-      <br>
-      <br>
+
       <br>
       <br>
       <h2>Special Thanks To:</h2>
@@ -123,6 +104,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <tr>
           <td>Mr. Brett Bernstein</td>
           <td>Our wonderful computer science teacher that brought us to the world of Heroku, Github, and the IoT!</td>
+        </tr>
+        <tr>
+          <td>Andrew Tamayo</td>
+          <td>Former Assistant Back-End Developer.</td>
         </tr>
       </table>
       <br>

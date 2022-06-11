@@ -155,11 +155,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <meta name="description" content="Free Structured Peer SAT, ACT, and Subject Tutoring. (Run by students!)">
+    <meta name="description" content="Panic Study offers free structured peer SAT, ACT, and Subject tutoring. Everything is run by students with no intention of taking your money!">
     <meta name="keywords" content="Study, sparknotes, gradesaver, scene, scene one, scene two, homework help, homework, online study, panic, panicstudy, panic study, course hero, SAT Test Prep">
-    <meta name="robots" content="index, follow" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta name="language" content="English" />
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="language" content="English">
     <link rel="shortcut icon" href="ftco-32x32.png">
     <!--script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead adsbygoogle.js?client=ca-pub-8825503060131060"
      crossorigin="anonymous"></script-->

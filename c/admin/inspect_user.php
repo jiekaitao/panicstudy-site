@@ -8,6 +8,7 @@ if (isset($_GET['open'])) {
     $_SESSION['open_state'] = $open;
 }
 
+$_SESSION['page'] = "Inspect Tutor Full View";
 $showLoader = true;
 $displayHeadFoot = false;
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
