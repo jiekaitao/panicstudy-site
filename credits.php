@@ -101,10 +101,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <th>Name</th>
           <th>Contributions</th>
         </tr>
-        <tr>
+        <!--tr>
           <td>Mr. Brett Bernstein</td>
           <td>Our wonderful computer science teacher that brought us to the world of Heroku, Github, and the IoT!</td>
-        </tr>
+        </tr-->
         <tr>
           <td>Andrew Tamayo</td>
           <td>Former Assistant Back-End Developer.</td>
