@@ -12,16 +12,14 @@ $DB_NAME = "heroku_a0100a60d78baad";
 
 $link = mysqli_connect($DB_SERVER, $DB_USERNAME, $DB_PASSWORD, $DB_NAME);
 
-$path = "/var/www/html";
-
 /* **************************************************************************** */
 
-include_once($path."/imports/usersData.php");
-include_once($path."/imports/tuteesData.php");
-include_once($path."/imports/tutorsData.php");
-include_once($path."/imports/SEPsession.php");
-require_once($path."/vendor/autoload.php");
-require_once($path."/vendor/config.php");
+include_once("/var/www/html/imports/usersData.php");
+include_once("/var/www/html/imports/tuteesData.php");
+include_once("/var/www/html/imports/tutorsData.php");
+include_once("/var/www/html/imports/SEPsession.php");
+require_once("/var/www/html/vendor/autoload.php");
+require_once("/var/www/html/vendor/config.php");
 
 
 
