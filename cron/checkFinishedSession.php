@@ -1,8 +1,6 @@
 <?php 
 
-echo "test";
-
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once("/var/www/html/imports/config.php");
 
 
 function incrementQueries($link) {
@@ -15,6 +13,11 @@ function incrementQueries($link) {
     }
     mysqli_stmt_close($stmt);
 }
+
+//Check if there exists any subject sessions where the agreed upon time has passed by 15 minutes.
+$current_time = time() + 900;
+
+
 
 
 incrementQueries($link);
