@@ -28,12 +28,32 @@ function incrementQueries($link) {
     mysqli_stmt_close($stmt);
 }
 
-//Check if there exists any subject sessions where the agreed upon time has passed by 15 minutes.
-$current_time = time() + 900;
+//Check if there exists any subject sessions where the agreed upon time has passed by 2 minutes and the session is no older than 30 days. ($time_limit)
+$current_time = time() + 120;
+$time_limit = time() - 2592000;
+
+$sql = 'SELECT survey_sent, agreed_time, time_stamp FROM sep_sessions WHERE agreed_time >= '.$current_time.' AND time_stamp > '.$time_limit.' AND status = "active"';
+
+$result = mysqli_query($link, $sql);
+
+while($row = mysqli_fetch_assoc($result)){
+
+    //$sur = $row['user_id'];
+    incrementQueries($link);
+    
+}
 
 
 
 
-incrementQueries($link);
+
+
+
+
+
+
+
+
+
 
 ?>
