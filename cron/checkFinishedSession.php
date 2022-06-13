@@ -1,20 +1,18 @@
 <?php 
 
-// Read all lines from file
-$htaccess = file($_SERVER['DOCUMENT_ROOT']."/.htaccess");
+date_default_timezone_set('America/New_York');
+$timezone = 'America/New_York';
 
-foreach ($htaccess as $line) {
-    // Trim left/right spaces, replace all repeated spaces by 1 space
-    $line = preg_replace('/[ \t]+/', ' ', trim($line));
+/* For some reason, getEnv does not work here. Must use actual db credentials. */
 
-    // It's our variable defined with SetEnv
-    if (substr($line, 0, 7) === 'SetEnv ') {
-        $tmp = explode(' ', substr($line, 7), 2);
-        $ENV[$tmp[0]] = str_replace('"', '', $tmp[1]);
-    }
-}
+$DB_SERVER = "us-cdbr-east-06.cleardb.net";
+$DB_USERNAME = "b62bf19af9e4c2";
+$DB_PASSWORD = "4b98321ad2ad957";
+$DB_NAME = "heroku_a0100a60d78baad";
 
-print_r($ENV);
+$link = mysqli_connect($DB_SERVER, $DB_USERNAME, $DB_PASSWORD, $DB_NAME);
+
+/* **************************************************************************** */
 
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/usersData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
