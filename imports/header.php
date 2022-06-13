@@ -327,6 +327,8 @@ if($headerMode == 1) {
               <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
               <?php checkSetActive("index", "main", "Home"); ?>
               <?php checkSetActive("clubs", "clubs", "Clubs"); ?>
+              <?php checkSetActive("contact", "contact", "Contact"); ?>
+              <?php checkSetActive("sep", "student Educator Program", "Tutoring"); ?>
                 <li class="has-children">
 
                 <?php checkMisc(); ?>
@@ -357,9 +359,7 @@ if($headerMode == 1) {
                 </li>
 
                 <?php //checkSetActive("about", "about", "About"); ?>
-                <?php //checkSetActive("contact", "contact", "Contact"); ?>
                 <?php //checkSetActive("covid-19", "covid-19", "Covid-19"); ?>
-                <?php checkSetActive("sep", "student Educator Program", "Tutoring"); ?>
                 
                 <?php if($_SESSION['loggedin']==true) { ?>
                 <div style='position: relative; right: 20px;'>
