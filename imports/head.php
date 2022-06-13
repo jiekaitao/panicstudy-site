@@ -71,6 +71,7 @@ setNull('informationUpdated');
 setNull('sat_randg');
 setNull('loggedout_toast');
 setNull('posted_psp_update');
+setNull('firsttime_msg');
 setNull('sat_math');
 setNull('closingSAT');
 setNull('closingSubject');

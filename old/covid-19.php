@@ -7,6 +7,7 @@
 session_start();
 $_SESSION['page'] = "covid-19";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+die("old page");
 ?>
 
     <!-- HOME -->

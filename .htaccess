@@ -21,7 +21,7 @@ Header append X-FRAME-OPTIONS "SAMEORIGIN"
 
 # Put the rest of your rewrite rules here
 
-DirectoryIndex main.php
+DirectoryIndex index.php
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^([^\.]+)$ $1.php [NC,L]

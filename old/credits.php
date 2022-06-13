@@ -2,6 +2,7 @@
 session_start();
 $_SESSION["page"] = "credits";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+die('Old page');
 ?>
 
 <style>
@@ -161,6 +162,12 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <tr>
           <td>https://unsplash.com/photos/NsPqV-WsZYY</td>
         </tr>
+        <tr>
+          <td>https://codepen.io/seyedi/pen/zYoeLEv</td>
+        </tr>
+
+
+        
 
         
         

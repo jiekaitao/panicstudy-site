@@ -929,10 +929,10 @@ $.toast({
     <div class="col-6 col-md-3 mb-4 mb-md-0">
       <h3>Support</h3>
       <ul class="list-unstyled">
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/credits">Team / Credits</a></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Privacy / ToS</a></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Contact</a><br><br></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/version_history">Version History</a><br><br></li>
+        <!--li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/credits">Team / Credits</a></li-->
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Contact / Team</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Privacy / ToS</a></li><br><br>
+        <!--li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/version_history">Version History</a><br><br></li-->
       <p>support@panicstudy.com</p><br>
     </ul>
 

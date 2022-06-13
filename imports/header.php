@@ -117,7 +117,6 @@ function checkMisc() {
   $_SESSION['page']=='survey List' ||
   $_SESSION['page']=='version history' ||
   $_SESSION['page']=='endgame' ||
-  $_SESSION['page']=='student Educator Program' ||
   $_SESSION['page']=='commands') { ?>
   
   <a href="#" class="active">Misc.</a><?php } else { ?>
@@ -357,9 +356,10 @@ if($headerMode == 1) {
                   </ul>
                 </li>
 
-                <?php checkSetActive("about", "about", "About"); ?>
-                <?php checkSetActive("contact", "contact", "Contact"); ?>
-                <?php checkSetActive("covid-19", "covid-19", "Covid-19"); ?>
+                <?php //checkSetActive("about", "about", "About"); ?>
+                <?php //checkSetActive("contact", "contact", "Contact"); ?>
+                <?php //checkSetActive("covid-19", "covid-19", "Covid-19"); ?>
+                <?php checkSetActive("sep", "student Educator Program", "Tutoring"); ?>
                 
                 <?php if($_SESSION['loggedin']==true) { ?>
                 <div style='position: relative; right: 20px;'>

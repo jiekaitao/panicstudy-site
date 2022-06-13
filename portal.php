@@ -555,7 +555,7 @@ if ($scenario == 3) {
 
 
 <?php if(getClubVerifiedStep($link, $cid) >= 1) { ?>
-<center>
+<!--center>
 <hr>
 <span style='color: white; font-size: 2em;'><b>Club Validation Level:</b> <span style='color: lightgreen;'> <?php echo getClubVerifiedStep($link, $cid); ?></span> </span>
 <hr>
@@ -574,7 +574,7 @@ if ($scenario == 3) {
 <br>
 <br>
 <br>
-<br>
+<br-->
 <?php } ?>
 
 
