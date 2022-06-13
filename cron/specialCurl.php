@@ -7,5 +7,6 @@
     curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
     $result = curl_exec($curl);
     echo $result;
+    echo "test";
     curl_close($curl);
 ?>
