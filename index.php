@@ -597,9 +597,10 @@ window.onload = function() {
           <div class="col-md-8">
             <h2 class="text-white">Introducing the Student Educator Program</h2>
             <p class="mb-0 text-white lead">
-              Community-involved student tutors set to empower students in need.<hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0;'>
+              Community-involved peer student tutors set to empower students in need.<hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0;'>
               <ul>
                 <li style='color: white;'><b>SAT&reg; Tutoring</b> but without the $200/hour charge!</li>
+                <li style='color: white;'><b>Subject Tutoring</b> with easy and fast set-up!</li>
                 <li style='color: white;'><b>Community Service Hours</b> available for peer tutors.</li>
                 <li style='color: white;'><b>Group Sessions</b> available for high-demand subjects.</li>
               </ul>
