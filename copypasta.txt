@@ -34,3 +34,40 @@ STRING PARSING
 
 
 <invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i>
+
+
+
+
+
+
+
+
+
+SENDING EMAIL
+require_once $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
+
+if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
+    foreach($everyone as $person) {
+
+        //Document root required .php extension
+        $email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/finishSEPsessionSAT.php");
+
+        $emailv = getEmail($link, $person);
+        
+        $email = new \SendGrid\Mail\Mail();
+        $email->setFrom("no-reply@panicstudy.com", "Panic Study");
+        $email->setSubject("SAT Tutoring Session Finished");
+        $email->addTo($emailv, getName($link, $emailv));
+
+
+        $email->addContent("text/html", $email_contents);
+        $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+        try {
+            $response = $sendgrid->send($email);
+        }
+        catch (Exception $e) {
+            echo 'Caught exception: ', $e->getMessage(), "\n";
+        }
+
+    }
+}

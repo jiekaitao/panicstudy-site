@@ -3,6 +3,7 @@
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/usersData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/vendor/autoload.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/vendor/config.php");
 
@@ -23,26 +24,26 @@ function incrementQueries($link) {
 $current_time = time() + 2700;
 $time_limit = time() - 2592000;
 
-$sql = 'SELECT survey_sent, agreed_time, time_stamp, id_tutee, id_tutor, tutee_survey_hash FROM sep_sessions WHERE agreed_time <= '.$current_time.' AND time_stamp > '.$time_limit.' AND status = "active" AND type = "SUBJECT"';
+$sql = 'SELECT session_id, survey_sent, agreed_time, time_stamp, id_tutee, id_tutor, tutee_survey_hash FROM sep_sessions WHERE agreed_time <= '.$current_time.' AND time_stamp > '.$time_limit.' AND status = "active" AND type = "SUBJECT"';
 
 $result = mysqli_query($link, $sql);
 
 while($row = mysqli_fetch_assoc($result)){
 
-    $survey_sent = $row['survey_sent'];
-    $agreed_time = $row['agreed_time'];
-    $time_stamp = $row['time_stamp'];
     $tutee_survey_hash = $row['tutee_survey_hash'];
+    $tutee_email = getEmail($link, $row['id_tutee']);
+    $tutee_name = getName($link, getEmail($link, $row['id_tutee']));
+    $tutor_name = getName($link, getEmail($link, $row['id_tutor']));
+    $subject = getSubject($link, $row['session_id']);
 
     if($survey_sent == 0) {
 
-
         $email = new \SendGrid\Mail\Mail();
-        $email->setFrom("tutoring@panicstudy.com", "Panic Study");
-        $email->setSubject("Account Verification for " . $_SESSION['username'] . "");
-        $email->addTo($_SESSION['email'], $_SESSION['name']);
+        $email->setFrom("no-reply@panicstudy.com", "Panic Study");
+        $email->setSubject("Completed ".$arr_course_name[$subject]." Tutoring Session with ".$tutor_name."");
+        $email->addTo($tutee_email, $tutee_name);
 
-        $email->addContent("text/html", "");
+        $email->addContent("text/html", "Dear ".$tutee_name.", <br><br><br>Please fill out this post-session certification statement within 2 days to close the tutoring session: <br><br><br> <a href='https://panicstudy.com/c/tutee/post_session_statement?id=".$tutee_survey_hash."'>https://panicstudy.com/c/tutee/post_session_statement?hash=".$tutee_survey_hash."</a><br><br> Thank you, Panic Study");
         $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
         try {
             $response = $sendgrid->send($email);
@@ -55,11 +56,16 @@ while($row = mysqli_fetch_assoc($result)){
         }
 
 
-
+        $sql2 = "UPDATE sep_sessions SET survey_sent = survey_sent + 1 WHERE session_id = ?";
+        $stmt2 = mysqli_prepare($link, $sql2);
+        mysqli_stmt_bind_param($stmt, "i", $param_id);
+        $param_id = $row['session_id'];
+        mysqli_stmt_execute($stmt2);
+        mysqli_stmt_close($stmt2);
 
         
     } elseif($survey_sent == 1) {
-
+        //Send another email? Maybe abstain and have tutor contact us in the event that the tutee does not fill out form?
     }
 
 }

@@ -29,11 +29,6 @@ if(!getSEPsatBool($link, $cid)) {
   exit();
 }
 
-$displayHeadFoot = false;
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-
-
-
 
 if(getTuteeStatus($link, $uid) == false) {
 addTutee($link, $uid);

@@ -45,7 +45,7 @@ if(($_SESSION['page'] != "SEP Test") && (checkLI())) {
       $session_length = getSEPsessionLength($link, $cid);
 
       if((time() - $agreed_time) >= (($session_length)*(60)+900) && (getQuestionPool($link, $sid) != null)) {
-        endSEPsession($link, $sid);
+        endSEPsessionSAT($link, $sid);
       }
     }
 

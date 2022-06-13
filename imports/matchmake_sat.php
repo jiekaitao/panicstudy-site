@@ -313,7 +313,7 @@ function matchmake_sat($link) {
                     $emailv = getEmail($link, $recipient);
                     
                     $email = new \SendGrid\Mail\Mail();
-                    $email->setFrom("sep@panicstudy.com", "Panic Study");
+                    $email->setFrom("no-reply@panicstudy.com", "Panic Study");
                     $email->setSubject("SAT Tutoring Match Found");
                     $email->addTo($emailv, getName($link, $emailv));
 
