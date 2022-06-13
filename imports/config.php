@@ -6,10 +6,10 @@ $timezone = 'America/New_York';
 /* Database credentials. Assuming you are running MySQL
 server with default setting (user 'root' with no password) */
 
-$DB_SERVER = getenv('DB_HOST');
-$DB_USERNAME = getenv('DB_USER');
-$DB_PASSWORD = getenv('DB_PASSWORD');
-$DB_NAME = getenv('DB_NAME');
+$DB_SERVER = "us-cdbr-east-06.cleardb.net";
+$DB_USERNAME = "b62bf19af9e4c2";
+$DB_PASSWORD = "4b98321ad2ad957";
+$DB_NAME = "heroku_a0100a60d78baad";
 
 $link = mysqli_connect($DB_SERVER, $DB_USERNAME, $DB_PASSWORD, $DB_NAME);
 
