@@ -212,9 +212,9 @@ function addSEPsessionSAT($link, $id_tutor_math, $id_tutor_grammar, $id_tutee, $
 //Subject
 function addSEPsessionSUBJECT($link, $id_tutor, $id_tutee, $time_stamp, $club_id, $subject_desc, $subject_file, $subject, $type = "SUBJECT") {
 
-    $sql = "INSERT INTO sep_sessions (type, id_tutor, id_tutee, time_stamp, club_id, subject_desc, subject_file, subject) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    $sql = "INSERT INTO sep_sessions (type, id_tutor, id_tutee, time_stamp, club_id, subject_desc, subject_file, subject, tutee_survey_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "siiiissi", $type, $id_tutor, $id_tutee, $time_stamp, $club_id, $subject_desc, $subject_file, $subject);
+    mysqli_stmt_bind_param($stmt, "siiiissis", $type, $id_tutor, $id_tutee, $time_stamp, $club_id, $subject_desc, $subject_file, $subject, md5(rand(0, 99192)));
 
     if(mysqli_stmt_execute($stmt)){
         return true;

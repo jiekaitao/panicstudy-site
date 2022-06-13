@@ -1,19 +1,10 @@
 <?php 
 
-date_default_timezone_set('America/New_York');
-$timezone = 'America/New_York';
-
-/* For some reason, getEnv does not work here. Must use actual db credentials. */
-
-$DB_SERVER = "us-cdbr-east-06.cleardb.net";
-$DB_USERNAME = "b62bf19af9e4c2";
-$DB_PASSWORD = "4b98321ad2ad957";
-$DB_NAME = "heroku_a0100a60d78baad";
-
-$link = mysqli_connect($DB_SERVER, $DB_USERNAME, $DB_PASSWORD, $DB_NAME);
-
-/* **************************************************************************** */
-
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/usersData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/vendor/autoload.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/vendor/config.php");
 
 
 
@@ -28,23 +19,55 @@ function incrementQueries($link) {
     mysqli_stmt_close($stmt);
 }
 
-//Check if there exists any subject sessions where the agreed upon time has passed by 2 minutes and the session is no older than 30 days. ($time_limit)
-$current_time = time() + 120;
+//Check if there exists any subject sessions where the agreed upon time has passed by admin-set session_length (To simplify code, I will assume that this length is 45 minutes) and the session is no older than 30 days. ($time_limit)
+$current_time = time() + 2700;
 $time_limit = time() - 2592000;
 
-$sql = 'SELECT survey_sent, agreed_time, time_stamp FROM sep_sessions WHERE agreed_time >= '.$current_time.' AND time_stamp > '.$time_limit.' AND status = "active"';
+$sql = 'SELECT survey_sent, agreed_time, time_stamp, id_tutee, id_tutor, tutee_survey_hash FROM sep_sessions WHERE agreed_time <= '.$current_time.' AND time_stamp > '.$time_limit.' AND status = "active" AND type = "SUBJECT"';
 
 $result = mysqli_query($link, $sql);
 
 while($row = mysqli_fetch_assoc($result)){
 
-    //$sur = $row['user_id'];
-    incrementQueries($link);
-    
+    $survey_sent = $row['survey_sent'];
+    $agreed_time = $row['agreed_time'];
+    $time_stamp = $row['time_stamp'];
+    $tutee_survey_hash = $row['tutee_survey_hash'];
+
+    if($survey_sent == 0) {
+
+
+        $email = new \SendGrid\Mail\Mail();
+        $email->setFrom("tutoring@panicstudy.com", "Panic Study");
+        $email->setSubject("Account Verification for " . $_SESSION['username'] . "");
+        $email->addTo($_SESSION['email'], $_SESSION['name']);
+
+        $email->addContent("text/html", "");
+        $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+        try {
+            $response = $sendgrid->send($email);
+            print $response->statusCode() . "\n";
+            print_r($response->headers());
+            print $response->body() . "\n";
+        }
+        catch (Exception $e) {
+            echo 'Caught exception: ', $e->getMessage(), "\n";
+        }
+
+
+
+
+        
+    } elseif($survey_sent == 1) {
+
+    }
+
 }
 
 
 
+
+incrementQueries($link);
 
 
 
