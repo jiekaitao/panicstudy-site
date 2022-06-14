@@ -1,14 +1,13 @@
 <?php 
 
-date_default_timezone_set('America/New_York');
-$timezone = 'America/New_York';
-
+require_once($_SERVER['DOCUMENT_ROOT']."/vendor/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/usersData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/vendor/autoload.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/vendor/config.php");
+
+
 
 
 
