@@ -1,14 +1,10 @@
-<?php 
-
+<?php
 require_once($_SERVER['DOCUMENT_ROOT']."/vendor/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/usersData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/vendor/autoload.php");
-
-
-
 
 
 function incrementQueries($link) {
