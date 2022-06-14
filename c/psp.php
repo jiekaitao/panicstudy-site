@@ -609,7 +609,7 @@ function displayiframe(psp_question_type) {
   }
 
 
-  document.getElementById('frame').scrollIntoView();
+  document.getElementById('iframe').scrollIntoView();
 
   $.toast({
       heading: 'Note',

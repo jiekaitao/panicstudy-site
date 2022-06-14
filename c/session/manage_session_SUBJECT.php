@@ -171,7 +171,7 @@ function displayiframe(setting_page) {
 
   }
 
-  document.getElementById('frame').scrollIntoView();
+  document.getElementById('iframe').scrollIntoView();
 
   $.toast({
       heading: 'Note',

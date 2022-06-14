@@ -245,7 +245,7 @@ function displayiframe(id) {
   }
 
 
-  document.getElementById('frame').scrollIntoView();
+  document.getElementById('iframe').scrollIntoView();
 
   $.toast({
       heading: 'Note',
