@@ -15,18 +15,8 @@ $link = mysqli_connect($DB_SERVER, $DB_USERNAME, $DB_PASSWORD, $DB_NAME);
 $path = "/var/www/html";
 
 
+echo $_SERVER['DOCUMENT_ROOT'];
 
-
-function debug_to_console($data) {
-    $output = $data;
-    if (is_array($output))
-        $output = implode(',', $output);
-
-    echo "<script>console.log('Debug Objects: " . $output . "' );</script>";
-}
-
-debug_to_console($_SERVER['DOCUMENT_ROOT']);
-die($_SERVER['DOCUMENT_ROOT']);
 
 /* **************************************************************************** */
 
