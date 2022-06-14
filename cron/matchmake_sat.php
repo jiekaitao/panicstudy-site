@@ -1,7 +1,7 @@
 <?php
 //之前的猜测和之后的猜测将是壮观的
 //Speculation before and speculation after will always be spectacular.
-session_start();
+//session_start();
 
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -10,17 +10,17 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
-checkLI("login");
+//checkLI("login");
 
-function matchmake_sat($link) {
+function matchmake_sat($link, $club_id) {
 
-    $domain = $_SESSION['domain'];
-    $cid = getClubID($link, $domain);
-    $uid = $_SESSION['id'];
+    
+    $cid = $club_id;
+    $domain = getClubIDfromSessionID($link, $cid);
 
-    if(!checkEnrollment($link, $uid, $cid)) {
+    /*if(!checkEnrollment($link, $uid, $cid)) {
         die('Error 883.34x - Not enrolled in school study club.');
-    }
+    }*/
 
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
     //                                                     GET MATH TUTOR
@@ -150,7 +150,7 @@ function matchmake_sat($link) {
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
     //                                                     FINALIZE
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-    /*print('done. Ratio: '. $tuteeTutorRatio . "<br>");
+    print('done. Ratio: '. $tuteeTutorRatio . "<br>");
 
     print('Tutor Count: '. $row_cnt_tutors . "<br>");
     print('Tutee Count: '. $row_cnt_tutees . "<br>");
@@ -164,7 +164,7 @@ function matchmake_sat($link) {
     print("<br>");
     print("Longest a tutee has waited: " . (time() - $oldest_tutee_enlistment) . " seconds. ID: ".$oldest_tutee_id." Timestamp: " . $oldest_tutee_enlistment);
     print("<br>");
-    print("Shortest a tutee has waited: " . (time() - $youngest_tutee_enlistment) . " seconds. ID: ".$youngest_tutee_id." Timestamp: " . $youngest_tutee_enlistment);*/
+    print("Shortest a tutee has waited: " . (time() - $youngest_tutee_enlistment) . " seconds. ID: ".$youngest_tutee_id." Timestamp: " . $youngest_tutee_enlistment);
 
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
     //                                           CONCEPTUALIZE AND ACTUALIZE
@@ -191,27 +191,49 @@ function matchmake_sat($link) {
 
     $proceedWithTutoring = true;
 
+    //Get average waiting time. If average waiting time is more than a day, then proceed with tutoring anyway. (As long as there is at least 2 tutees and 2 tutors.)
+    
 
+    function checkOverridable($link, $arr_tutees) {
+        $i = 0;
+        $combined_time_stamps = 0;
+        foreach($arr_tutees as $tutee) {
+            $i++;
+            $combined_time_stamps = $combined_time_stamps + getTuteeTimeEnlisted($link, $tutee);
+        }
+        $average_time_stamp = $combined_time_stamps / $i;
 
-
-    //TEMPORARY BETA TESTING LINE
-    if(($tuteeTutorRatio != 0.4)) {
-        $proceedWithTutoring = false;
+        if($average_time_stamp <= (time() - 86400)) {
+            return true;
+        } else {
+            return false;
+        }
     }
-
-
 
 
 
 
     if(count($finalTutees) < 2) {
         //Too few tutees. DO NOT continue with tutoring
+        //This is NOT overridable
         $proceedWithTutoring = false;
     }
 
+    if(count($finalTutees) < 5) {
+        //Too few tutees. DO NOT continue with tutoring
+        //This IS overridable IF avg waiting time is > 24 hours.
+        $proceedWithTutoring = false;
+
+        if(checkOverridable($link, $finalTutees)) {
+            //The average waiting time is more than a day.
+            $proceedWithTutoring = true;
+        }
+    }
+
+
     if(count($finalTutees) > 6) {
         //Too many tutees. DO NOT continue with tutoring
-        //This shouldn't happen
+        //This shouldn't happen b/c the finalTutees array has already been trimmed and should not contain 7 or more tutees.
         $proceedWithTutoring = false;
         die("Error 988x.45 - Please report this bug to support@panicstudy.com");
     }
@@ -222,7 +244,7 @@ function matchmake_sat($link) {
     }
 
     if(!isset($user_id_math_tutor)) {
-        //Grammar tutor is missing
+        //Math tutor is missing
         $proceedWithTutoring = false;
     }
 
@@ -260,8 +282,10 @@ function matchmake_sat($link) {
 
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
     //The rating will be concantonated
-    $math_tutor_rating = "At the time of session creation, this tutor has reported an SAT&reg; math score of " . getTutorSATmathScore($link, $user_id_math_tutor) . ".";
-    $grammar_tutor_rating = "At the time of session creation, this tutor has reported an SAT&reg; reading & writing score of " . getTutorRandgScore($link, $user_id_grammar_tutor) . ".";
+    $math_tutor_rating = "";
+    $grammar_tutor_rating = "";
+    //$math_tutor_rating = "At the time of session creation, this tutor has reported an SAT&reg; math score of " . getTutorSATmathScore($link, $user_id_math_tutor) . ".";
+    //$grammar_tutor_rating = "At the time of session creation, this tutor has reported an SAT&reg; reading & writing score of " . getTutorRandgScore($link, $user_id_grammar_tutor) . ".";
 
     $rnum = rand(0, 1);
 
@@ -308,7 +332,6 @@ function matchmake_sat($link) {
             foreach($emailList as $recipient => $score) {
 
                 if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
-                    //Please do not spam myself lmfao (Can range up to 8 emails, which is not good when relying on 100 emails/day.)
 
                     $emailv = getEmail($link, $recipient);
                     
@@ -346,7 +369,7 @@ function matchmake_sat($link) {
 
             }
 
-            $_SESSION['matchmaked'] = true;
+            //$_SESSION['matchmaked'] = true;
             /*print("<br>");
             print("Sent " . $emailCount . " emails");
             print("<br>");*/

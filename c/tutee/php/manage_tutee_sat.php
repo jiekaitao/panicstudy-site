@@ -4,7 +4,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake_sat.php");
 checkLI("login");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutor/manage_tutor_sat";
@@ -164,7 +163,6 @@ if((getTuteeSATmathScore($link, $uid) != "") && (getTuteeRandgScore($link, $uid)
             updateTuteeEnlistedTime($link, $uid);
             updateTuteeStatus($link, "SAT.waiting", $uid);
 
-            matchmake_sat($link);
         }
 
         $_SESSION['informationUpdated'] = "true";
