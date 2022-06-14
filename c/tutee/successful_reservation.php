@@ -59,7 +59,6 @@ $uid = $_SESSION['id'];
 
 
 
-            <hr>
         </div>
     </div>
     </center>

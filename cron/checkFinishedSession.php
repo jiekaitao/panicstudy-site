@@ -18,8 +18,11 @@ function incrementQueries($link) {
     mysqli_stmt_close($stmt);
 }
 
+
+
+
 //Check if there exists any subject sessions where the agreed upon time has passed by admin-set session_length (To simplify code, I will assume that this length is 45 minutes) and the session is no older than 30 days. ($time_limit)
-$current_time = time() + 2700;
+$current_time = time() - 2700;
 $time_limit = time() - 2592000;
 
 $sql = 'SELECT session_id, survey_sent, agreed_time, time_stamp, id_tutee, id_tutor, tutee_survey_hash FROM sep_sessions WHERE agreed_time <= '.$current_time.' AND time_stamp > '.$time_limit.' AND status = "active" AND type = "SUBJECT"';
@@ -41,7 +44,7 @@ while($row = mysqli_fetch_assoc($result)){
         $email->setSubject("Completed ".$arr_course_name[$subject]." Tutoring Session with ".$tutor_name."");
         $email->addTo($tutee_email, $tutee_name);
 
-        $email->addContent("text/html", "Dear ".$tutee_name.", <br><br><br>Please fill out this post-session certification statement within 2 days to close the tutoring session: <br><br><br> <a href='https://panicstudy.com/c/tutee/post_session_statement?id=".$tutee_survey_hash."'>https://panicstudy.com/c/tutee/post_session_statement?hash=".$tutee_survey_hash."</a><br><br> Thank you, Panic Study");
+        $email->addContent("text/html", "Dear ".$tutee_name.", <br><br><br>Please fill out this post-session certification statement within 2 days to close the tutoring session: <br><br><br> <a href='https://panicstudy.com/c/tutee/post_session_statement?hash=".$tutee_survey_hash."'>https://panicstudy.com/c/tutee/post_session_statement?hash=".$tutee_survey_hash."</a><br><br> Thank you, Panic Study");
         $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
         try {
             $response = $sendgrid->send($email);
@@ -63,7 +66,7 @@ while($row = mysqli_fetch_assoc($result)){
 
         
     } elseif($survey_sent == 1) {
-        //Send another email? Maybe abstain and have tutor contact us in the event that the tutee does not fill out form?
+        //Send another email? Maybe abstain from sending a reminder and have tutor contact us in the event that the tutee does not fill out form?
     }
 
 }

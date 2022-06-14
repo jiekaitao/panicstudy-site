@@ -490,7 +490,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           </tr>
           </form>
         </table>
-<hr>
 
 <?php
 //$as is array subjects
@@ -531,7 +530,7 @@ foreach($arr_enlisted_tutors as $tutor) {
 
 ?>
 <?php if(!getTuteePhoneNumber($link, $uid)) { ?>
-
+<hr>
 <div class="container groove" style='border-radius: 25px;'>
     <div class="row" style='margin-top: 15px;'>
         <div class="col-lg-6 mb-5 mb-lg-0">
