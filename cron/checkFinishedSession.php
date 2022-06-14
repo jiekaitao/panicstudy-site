@@ -3,24 +3,12 @@
 date_default_timezone_set('America/New_York');
 $timezone = 'America/New_York';
 
-/* For some reason, getEnv does not work here. Must use actual db credentials. */
-
-$DB_SERVER = "us-cdbr-east-06.cleardb.net";
-$DB_USERNAME = "b62bf19af9e4c2";
-$DB_PASSWORD = "4b98321ad2ad957";
-$DB_NAME = "heroku_a0100a60d78baad";
-
-$link = mysqli_connect($DB_SERVER, $DB_USERNAME, $DB_PASSWORD, $DB_NAME);
-
-
-/* **************************************************************************** */
-
-include_once($path."/imports/usersData.php");
-include_once($path."/imports/tuteesData.php");
-include_once($path."/imports/tutorsData.php");
-include_once($path."/imports/SEPsession.php");
-require_once($path."/vendor/autoload.php");
-require_once($path."/vendor/config.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/usersData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/vendor/autoload.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/vendor/config.php");
 
 
 
