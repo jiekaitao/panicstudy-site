@@ -65,7 +65,7 @@ function checkPortal($headerMode) {
       if ($_SESSION['page'] != "portal") { ?>
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Back To Portal</a>
       <?php } else { ?>
-        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/main" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><i class="fas fa-minus"></i> Exit Portal</a> 
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><i class="fas fa-minus"></i> Exit Portal</a> 
       <?php }
 
 
