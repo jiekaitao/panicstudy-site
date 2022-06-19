@@ -1,6 +1,6 @@
 <?php
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/usersData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
