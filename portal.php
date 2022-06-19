@@ -403,12 +403,44 @@ if(($tutee_code > 100) || ($tutor_code > 100)) { ?>
 
 <?php
 } elseif (($tutee_code > 0) || ($tutor_code > 0)) {
+
+if($tutee_code == 1) {
+  $type = "SAT";
+  $url = "https://".$_SERVER['HTTP_HOST']."/c/tutee/manage_tutee_sat";
+}
+
+if($tutee_code == 2) {
+  $type = "ACT";
+  $url = null;
+}
+
+if($tutee_code == 3) {
+  $type = "Subject";
+  $url = "https://".$_SERVER['HTTP_HOST']."/c/tutee/manage_tutee_subject";
+}
+
+
+if($tutor_code == 1) {
+  $type = "SAT";
+  $url = "https://".$_SERVER['HTTP_HOST']."/c/tutor/manage_tutor_sat";
+}
+
+if($tutor_code == 2) {
+  $type = "ACT";
+  $url = null;
+}
+
+if($tutor_code == 3) {
+  $type = "Subject";
+  $url = "https://".$_SERVER['HTTP_HOST']."/c/tutor/manage_tutor_subject";
+}
+
 ?>
 
 <!-- SEP Upcoming Tutor Session -->
 
 
-<h1 style='color: white;'>Waiting For SEP Session...</i>
+<h1 style='color: white;'>Waiting For <?php echo htmlspecialchars($type); ?> Session...</i>
 
 
 <div style='position: relative; bottom: 18px;'>
@@ -419,8 +451,11 @@ if(($tutee_code > 100) || ($tutor_code > 100)) { ?>
   <p style='font-size: 14px;'>We are looking a tutoring session for you...
   <br>
   <br>
-  Please hang tight, it may take some time depending on demand/supply.</p>
-
+  Please hang tight, it may take some time depending on demand/supply.
+  <br>
+  <br>
+  <u><a href="<?php echo htmlspecialchars($url); ?>">Manage <?php echo htmlspecialchars($type); ?> Settings <invisible style='opacity: 0;'>f</invisible></u><i class="fa-solid fa-up-right-from-square"></i></a></u>
+  </p>
 </div>
 </h1>
 
