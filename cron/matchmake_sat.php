@@ -405,4 +405,4 @@ $enlisted_asv = $row['enlisted_as'];
 
 
 
-//matchmake_sat($link);
+matchmake_sat($link);
