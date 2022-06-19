@@ -404,5 +404,13 @@ $enlisted_asv = $row['enlisted_as'];
 
 
 
+$sql = 'SELECT club_id FROM clubs WHERE status=="verified" AND sep_sat == 1';
 
-matchmake_sat($link);
+$result=mysqli_query($link, $sql);
+
+while($row=mysqli_fetch_assoc($result)){
+$club_idv = $row['club_id'];
+
+matchmake_sat($link, $club_idv);
+
+}
