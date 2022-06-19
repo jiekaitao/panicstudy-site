@@ -10,6 +10,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 //checkLI("login");
 
 function matchmake_sat($link, $club_id) {
@@ -404,7 +405,7 @@ $enlisted_asv = $row['enlisted_as'];
 
 
 
-$sql = 'SELECT club_id FROM clubs WHERE status=="verified" AND sep_sat == 1';
+$sql = 'SELECT club_id FROM clubs WHERE status = "verified" AND sep_sat = 1';
 
 $result=mysqli_query($link, $sql);
 
