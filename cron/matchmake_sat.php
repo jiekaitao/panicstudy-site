@@ -414,3 +414,5 @@ $club_idv = $row['club_id'];
 matchmake_sat($link, $club_idv);
 
 }
+
+echo "End of file reached.";
