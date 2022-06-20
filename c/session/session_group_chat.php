@@ -287,7 +287,7 @@ $(document).ready(function(){
     function(){
       //clears text input box & adds loader
 
-        if(($("#usermsg").val() != "")) {
+        if($("#usermsg").val()) {
           send_loader.show();
           setTimeout(function(){
             send_loader.hide();
