@@ -3,7 +3,6 @@ $blocksettings = false;
 session_start();
 $_SESSION['page'] = "Subject Session Closing";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
-checkLI("login");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");

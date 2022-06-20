@@ -192,6 +192,28 @@ updateLastSessionID($link, $session_id, $final_tutor);
 updateTuteeStatus($link, "SUBJECT.active", $uid);
 updateLastSessionID($link, $session_id, $uid);
 
+//SEND AN EMAIL TO THE TUTOR AND TUTEE INDICATING SESSION CREATION!
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 //Update tutee "enlisted" time but really the tutee already has the session reserved.
 updateTuteeEnlistedTime($link, $uid);
 $_SESSION['green_general'] = "All set! You've been matched with ".getName($link, getUsername($link, $final_tutor)).". You and your tutor will recieve an email with more information.";

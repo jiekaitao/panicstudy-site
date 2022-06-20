@@ -325,6 +325,34 @@ function updateTutorStatus($link, $new_status, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
+
+
+
+function checkPastTutor($link, $user_id) {
+    $sql = "SELECT total_hours FROM users WHERE id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $user_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){  
+        mysqli_stmt_bind_result($stmt, $saved_result);
+        mysqli_stmt_fetch($stmt);     
+        if($saved_result > 0) {
+            //Has tutored before b/c total hours is positive
+            return true;
+        } else {
+            return false;
+        }
+
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return null;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+
+
 function addTutor($link, $uid) {
     $sql = "INSERT INTO tutors (user_id) VALUES (?)";
     $stmt = mysqli_prepare($link, $sql);

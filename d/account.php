@@ -79,7 +79,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     <div class="container">
     <div class="row">
         <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Panic Study - Account Settings</h1>
+        <h1 class="text-white font-weight-bold">Account Settings</h1>
         <div class="custom-breadcrumbs">
         <span class="mx-2 slash">To return to the main page, </span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/"><b><u>click here</u></b>.</a>
         </div>
@@ -98,18 +98,16 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 <br>
 <hr>
 
-<p class="lead">Panic Study General Account Settings</p>
+<p class="lead">General Account Settings</p>
 
 <hr>
 <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post" style='width: 50%;'>
-<div class="form-group"><label for="emailf"><strong>Username&nbsp;</strong>🔒<br></label><input class="form-control" type="emailf" placeholder="<?php echo htmlspecialchars($_SESSION["username"]); ?>" name="emailf" disabled></div>
-<div class="form-group"><label for="emailf"><strong>Email Address&nbsp;</strong>🔒<br></label><input class="form-control" type="emailf" placeholder="<?php echo htmlspecialchars($_SESSION["email"]); ?>" name="emailf" disabled></div>
+<div class="form-group"><label for="emailf"><strong>Username&nbsp;</strong>&#x1F512;<br></label><input class="form-control" type="emailf" placeholder="<?php echo htmlspecialchars($_SESSION["username"]); ?>" name="emailf" disabled></div>
+<div class="form-group"><label for="emailf"><strong>Email Address&nbsp;</strong>&#x1F512;<br></label><input class="form-control" type="emailf" placeholder="<?php echo htmlspecialchars($_SESSION["email"]); ?>" name="emailf" disabled></div>
 <div class="form-group"><label for="name"><strong>Name</strong></label><input class="form-control" type="text" placeholder="Name" name="name" value="<?php echo htmlspecialchars(getName($link, $_SESSION["email"])); ?>"></input></div>
 <div class="form-group"><label for="bio"><strong>Bio</strong> (Only shown to verified members of your club)<br></label><textarea class="form-control" rows="4" name="bio" maxlength="500" placeholder="Type something to make your profile unique!!"><?php echo htmlspecialchars(getBio($link, $_SESSION['email'])); ?></textarea></div>
 <div class="form-group"><button class="btn btn-primary btn-sm" type="submit" style='width: 150px; height: auto;'>Save Settings</button></div>
 
-
-<hr>
 <br>
 <br>
 <br>

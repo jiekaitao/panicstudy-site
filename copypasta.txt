@@ -32,12 +32,20 @@ STRING PARSING
 
 
 
-
+OPEN TARGET BLANK
 <invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i>
 
 
 
 
+WHILE FETCH ASSOC
+$sql = 'SELECT email, name FROM users WHERE status<>"unverified" AND domain = "'.$_SESSION['domain'].'"';
+
+$result=mysqli_query($link,$sql);
+
+while($row=mysqli_fetch_assoc($result)){
+$emailv = $row['email'];
+$namev = $row['name'];
 
 
 

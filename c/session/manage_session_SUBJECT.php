@@ -204,7 +204,7 @@ $_SESSION['first_click'] = true;
 <script>
     $.toast({
         heading: 'Reminder',
-        text: "If you haven't done so already, please make sure that you have communicated with your tutees and tutor counterpart. Set the agreed-upon time ASAP!",
+        text: "If you haven't done so already, please make sure that you have communicated with your tutee. Set the agreed-upon time ASAP!",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false

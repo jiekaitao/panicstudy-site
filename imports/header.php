@@ -181,7 +181,7 @@ function checkSubjectTutoringMisc() { ?>
         <li><hr></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subject">Find Out More</a></li>
         <li><hr></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_sat_subjects">Get Free Tutoring</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject">Get Free Tutoring</a></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start_subjects">Become a Tutor</a></li>
         <li><br></li>
       </ul>
@@ -360,14 +360,6 @@ if($headerMode == 1) {
                 <?php //checkSetActive("about", "about", "About"); ?>
                 <?php //checkSetActive("covid-19", "covid-19", "Covid-19"); ?>
                 <?php checkSetActive("contact", "contact", "Contact"); ?>
-                
-                <?php if($_SESSION['loggedin']==true) { ?>
-                <div style='position: relative; right: 20px;'>
-                </div>
-                <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
-                <?php } else { ?>
-                <li class="d-lg-none"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Log In</a></li>
-                <?php } ?>
               </ul>
             </nav>
 
@@ -386,6 +378,7 @@ if($headerMode == 1) {
               <div class="dropdownf-content">
                 <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/account"><span><b>Manage Account</b></span></a><hr>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/profile"><span><b>View My <br>Profile</b></span></a><hr>
                 <!--a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.2;'><span><b>Manage Clubs</b disabled></a><hr-->
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 35px;">Log Out</button></center></a>
                 <?php 

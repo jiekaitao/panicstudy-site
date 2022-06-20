@@ -9,9 +9,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 $cid = getClubID($link, $_SESSION['domain']);
-$user_id = $_SESSION['id'];
+$uid = $_SESSION['id'];
 
-if((CheckEnrollment($link, $user_id, $cid) == false)) {
+if((CheckEnrollment($link, $uid, $cid) == false)) {
   $_SESSION['NoticeNotEnrolled'] = "true";
   header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
   //Be sure to include exit, otherwise the new session variables don't save
@@ -24,6 +24,11 @@ if(getClubStatus($link, $_SESSION['domain'])=="unverified" || 0) {
   header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
   //Be sure to include exit, otherwise the new session variables don't save
   exit();
+}
+
+if(!getTutorStatus($link, $uid)) {
+  //Not in tutor database yet
+  addTutor($link, $uid);
 }
 
 
@@ -356,11 +361,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <?php } ?>>
 
 
-        <?php if(getTuteeStatus($link, $user_id) == "STANDBY") { ?>
+        <?php 
+        $logic = getTuteeStatus($link, $uid);
+        if($logic == "STANDBY") { ?>
               <span style='width: 208px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
-          <?php } elseif(getTuteeStatus($link, $user_id) == "SUBJECT.waiting") { ?>
+          <?php } elseif($logic == "SUBJECT.waiting") { ?>
             <span style='width: 208px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
-          <?php } elseif(getTuteeStatus($link, $user_id) == "SUBJECT.active") { ?>
+          <?php } elseif($logic == "SUBJECT.active") { ?>
             <span style='width: 208px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
           <?php } else { ?>
             <span style='width: 208px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
@@ -406,18 +413,19 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <?php if($tutorAuthorized || $setting_bypass) { ?>
             <h3>Tutor</h3>
 
-
-
             <div
             <?php if(!getSEPsubjectBool($link, $cid)) { ?>
               style='pointer-events: none; opacity: 0.3'
             <?php } ?>>
 
-            <?php if(getTutorStatus($link, $_SESSION['id']) == "standby") { ?>
+            <?php 
+            $logic = getTutorStatus($link, $_SESSION['id']);
+            
+            if($logic == "standby") { ?>
               <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
-            <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "enlisted") { ?>
+            <?php } elseif($logic == "enlisted") { ?>
               <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
-            <?php } elseif(getTutorStatus($link, $_SESSION['id']) == "tutoring") { ?>
+            <?php } elseif($logic == "tutoring") { ?>
               <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
             <?php } ?>
 
