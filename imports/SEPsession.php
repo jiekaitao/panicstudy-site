@@ -822,7 +822,7 @@ function endSEPsessionSAT($link, $session_id) {
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
     
     $sid = $session_id;
-    $cid = getClubID($link, $_SESSION['domain']);
+    $cid = getClubIDfromSessionID($link, $session_id);
 
         $tutee_list = getTuteeIDarray($link, $sid);
         $tutor_list = array();

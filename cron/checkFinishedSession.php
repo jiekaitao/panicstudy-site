@@ -98,9 +98,11 @@ while($row = mysqli_fetch_assoc($result)){
 
 
 
-//Check if there exists any SAT sessions where the agreed upon time has passed by admin-set session_length (To simplify code, I will assume that this length is 45 minutes + 3 hours just in case the length
-// is longer.) and the session is no older than 30 days. ($time_limit)
-$current_time = time() - 2700 - 3*60*60;
+//Check if there exists any SAT sessions where the agreed upon time has passed by admin-set session_length (To simplify code, I will assume that this length is 45 minutes + 2 hours just in case the length
+// is longer.) and the session is no older than 30 days. ($time_limit) It doesn't matter too much because the website it constantly checking for session termination. I didn't have to add hours to ending
+// the subject session because the tutors really don't have to touch anything on the site once they are in the Zoom session.
+//This may affect if users want to sign up for a session IMMEDIATELY after the last session ended!!!!
+$current_time = time() - 2700 - 2*60*60;
 $time_limit = time() - 2592000;
 
 $sql = 'SELECT session_id FROM sep_sessions WHERE agreed_time <= '.$current_time.' AND time_stamp > '.$time_limit.' AND status = "active" AND type = "SAT"';
