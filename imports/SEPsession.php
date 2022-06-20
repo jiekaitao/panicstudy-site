@@ -824,7 +824,13 @@ function endSEPsessionSAT($link, $session_id) {
     $sid = $session_id;
     $cid = getClubIDfromSessionID($link, $session_id);
 
+        //Tutee list is associative array with scores
+        //Tutor list is indexed array with no scores
+
+        //Must write custom function to combine them.
+
         $tutee_list = getTuteeIDarray($link, $sid);
+        $tutee_list_indexed_arr = array();
         $tutor_list = array();
 
         array_push($tutor_list, getTutor1($link, $sid));
@@ -832,9 +838,11 @@ function endSEPsessionSAT($link, $session_id) {
         
         foreach($tutee_list as $tutee => $score) {
         updateTuteeStatus($link, "STANDBY", $tutee);
+        array_push($tutee_list_indexed_arr, $tutee);
         }
 
         foreach($tutor_list as $tutor) {
+
         updateTutorStatus($link, "standby", $tutor);
         updateTutorEnlistedAs($link, "NULL", $tutor);
 
@@ -866,15 +874,15 @@ function endSEPsessionSAT($link, $session_id) {
 
         }
 
-        $everyone = array_merge($tutee_list, $tutor_list);
+        $everyone = array_merge($tutee_list_indexed_arr, $tutor_list);
         require_once $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
-        if($_SERVER['HTTP_HOST'] == "127.0.0.1") {
+        if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
 
         //Document root required .php extension, interesting...
         $email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/finishSEPsessionSAT.php");
 
-        foreach($everyone as $person => $SAT_score) {
+        foreach($everyone as $person) {
             $emailv = getEmail($link, $person);
 
             $email = new \SendGrid\Mail\Mail();
