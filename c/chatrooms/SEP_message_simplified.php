@@ -39,7 +39,7 @@ if($text == "/clear") {
     if($_SESSION['is_tutor']) {
         $output = "<div class='msgln'><span class='label bg-orange text-uppercase'>tutor</span> <span title='User ID: " . $_SESSION['id'] . "'>(" . date("g:i A") . ")<b> " . htmlspecialchars($username) . ": </b>" . htmlspecialchars($text) . "</b></span> <br> </div>";
     } else {
-        $output = "<div class='msgln'><span title='User ID: " . $_SESSION['id'] . "'>(" . date("g:i A") . ")<b> " . htmlspecialchars($username) . ": </b>" . htmlspecialchars($text) . "</b></span> <br> </div>";
+        $output = "<div class='msgln'><span class='label bg-green text-uppercase'>tutee</span> <span title='User ID: " . $_SESSION['id'] . "'>(" . date("g:i A") . ")<b> " . htmlspecialchars($username) . ": </b>" . htmlspecialchars($text) . "</b></span> <br> </div>";
     }
     
     $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php', 'a');
