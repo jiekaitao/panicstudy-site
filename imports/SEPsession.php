@@ -852,7 +852,7 @@ function endSEPsessionSAT($link, $session_id) {
 
         if(($totalHours == 0) || ($num_rows == 0)) {
             //This was the tutor's first session.
-            //(never had hours before)
+            //(never had hours before) so CREDIT THE 30 MINUTE TRAINING
             $new_unredeemedHours = $new_unredeemedHours + 30;
             $new_totalHours = $new_totalHours + 30;
         }

@@ -77,27 +77,6 @@ while($row = mysqli_fetch_assoc($result)){
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 //Check if there exists any SAT sessions where the agreed upon time has passed by admin-set session_length (To simplify code, I will assume that this length is 45 minutes + 2 hours just in case the length
 // is longer.) and the session is no older than 30 days. ($time_limit) It doesn't matter too much because the website it constantly checking for session termination. I didn't have to add hours to ending
 // the subject session because the tutors really don't have to touch anything on the site once they are in the Zoom session.
@@ -114,6 +93,10 @@ while($row = mysqli_fetch_assoc($result)){
     $session_idv = $row['session_id'];
 
     endSEPsessionSAT($link, $session_idv);
+
+    echo "Ended an SAT session";
+    echo "<br>";
+    echo "<br>";
 
 }
 
