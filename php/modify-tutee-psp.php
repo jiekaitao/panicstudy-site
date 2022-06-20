@@ -1,5 +1,7 @@
 <?php session_start();
 
+$cancel_other_message = false;
+
 if(isset($_GET['p'])) {
     $_SESSION['posted_psp_update'] = "true";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/php/modify-tutee-psp');
@@ -167,7 +169,7 @@ like to go over any material!
 
 
 
-if($tutoring_this_question && !$cancel_other_message) { ?>
+if($tutoring_this_question) { ?>
 
     <br>
 
@@ -215,7 +217,7 @@ if($tutoring_this_question && !$cancel_other_message) { ?>
 
     <?php } ?>
 
-<?php } else { ?>
+<?php } elseif (!$cancel_other_message) { ?>
 
 <div style='text-align: left;border-style: dashed; border-radius: 25px;'>
 
