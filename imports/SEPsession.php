@@ -895,6 +895,8 @@ function endSEPsessionSAT($link, $session_id) {
 
         }
 
+    } else {
+        echo "<br>Not sending any emails because request made from local host.<br>";
     }
 
 
