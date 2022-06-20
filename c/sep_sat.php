@@ -396,9 +396,6 @@
 </div>
 </div>
 
-<br>
-<br>
-<br>
 <?php
 $passedTutorQuiz = false;
 if(getTutorTrainingStatus($link, $uid) == 2) {
@@ -406,7 +403,7 @@ if(getTutorTrainingStatus($link, $uid) == 2) {
 }
 ?>
 
-<div class="container" style='position: relative; left: 105px; bottom: 105px; width: 1200px;'>
+<div class="container" style='position: relative; left: 105px; bottom: 150px; width: 1200px;'>
   <div class="row align-items-center">
     <div style='position: absolute;'>
       <div class="card" style='width: 850px;'>
@@ -486,14 +483,6 @@ if(getTutorTrainingStatus($link, $uid) == 2) {
 <br>
 <br>
 <br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-
-
 
 
 
