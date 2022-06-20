@@ -30,6 +30,10 @@ if(!(($tutee_code > 100) || ($tutor_code > 100))) {
   exit();
 }
 
+if($tutor_code > 100) {
+  $_SESSION['is_tutor'] = true;
+}
+
 $displayHeadFoot = false;
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
