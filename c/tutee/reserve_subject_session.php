@@ -5,7 +5,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake_sat.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 checkLI("login");
 
