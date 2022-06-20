@@ -197,6 +197,21 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$ses
   .welcome { float:left; }
   
   .msgln { margin:0 5px 0; overflow-y: auto; }
+
+
+  .send_loader {
+    border: 5px solid #f3f3f3; /* Light grey */
+    border-top: 5px solid #3498db; /* Blue */
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    animation: spin 0.5s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
   
  
 </style>
@@ -247,6 +262,7 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$ses
 <form name="message" action="">
 		<input name="usermsg" type="text" id="usermsg" size="63" />
 		<input name="submitmsg" type="submit"  id="submitmsg" class="btn4 btn-white4 btn-animated4" value="Send" />
+    <div style='position: absolute; bottom: 40px; left: 880px;' class="send_loader"></div>
 	</form>
 
 </center>
@@ -255,17 +271,28 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$ses
 
 // jQuery Document
 $(document).ready(function(){
+  var send_loader = $('.send_loader');
+  send_loader.hide();
+  
 	//If user submits the form
 	$("#submitmsg").click(function(){	
 		var clientmsg = $("#usermsg").val();
 		$.post('https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/SEP_message_simplified.php', {text: clientmsg});				
 		$("#usermsg").attr("value", "");
+
 		return false;
 	});
 
 	$("#submitmsg").click(
     function(){
+      //clears text input box & adds loader
         $("#usermsg").val('');
+
+        send_loader.show();
+        setTimeout(function(){
+          send_loader.hide();
+        }, 1000);
+
     });
 	
 
@@ -308,9 +335,9 @@ $(document).ready(function(){
 
 	
 	//If user wants to end session
-	$("#exit").click(function(){
+	/* $("#exit").click(function(){
 		if(exit==true){window.location = 'contact.php';}		
-	});
+	}); */
 });
 
 
