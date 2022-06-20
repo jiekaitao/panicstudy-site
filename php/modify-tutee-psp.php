@@ -154,8 +154,7 @@ if(getSectionFromQuestion($questionv) == "2") {
 </span>
 <hr>
 <span style='position: relative; left: 25px;'>
-With the remaining time available, please ask your tutees if they would
-like to go over any material!
+With the remaining time available, please ask your tutees if<br> they would like to go over any material!
 <br>
 <br>
 </span>
