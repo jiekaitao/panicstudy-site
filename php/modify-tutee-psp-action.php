@@ -130,7 +130,6 @@ foreach($arr as $input_arr) {
         } else {
             //The user has never seen this question before
             if($color == "green") {
-                //if green before, and green now, then archive
                 $new_status = "P";
             }
         }

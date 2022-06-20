@@ -141,7 +141,7 @@ if(getSectionFromQuestion($questionv) == "2") {
 
 
 
-<?php if($question_pool[0] == null) { 
+<?php if($question_pool[0] == null) { $cancel_other_message = true;
 //Done with all questions! ?>
 
 <div style='text-align: left;border-style: dashed; border-radius: 25px;'>
@@ -167,7 +167,7 @@ like to go over any material!
 
 
 
-if($tutoring_this_question) { ?>
+if($tutoring_this_question && !$cancel_other_message) { ?>
 
     <br>
 
