@@ -35,20 +35,6 @@ if(($_SESSION['page'] != "SEP Test") && (checkLI())) {
         exit();
     }
 
-  if(
-
-    (getTutorStatus($link, $uid) == "tutoring") || 
-    (getTuteeStatus($link, $uid) == "SAT.active")
-    
-    ) {
-      $agreed_time = getAgreedTime($link, $sid);
-      $session_length = getSEPsessionLength($link, $cid);
-
-      if((time() - $agreed_time) >= (($session_length)*(60)+900) && (getQuestionPool($link, $sid) != null)) {
-        endSEPsessionSAT($link, $sid);
-      }
-    }
-
 }
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");

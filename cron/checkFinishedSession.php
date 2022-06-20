@@ -21,7 +21,7 @@ function incrementQueries($link) {
 
 
 
-//Check if there exists any subject sessions where the agreed upon time has passed by admin-set session_length (To simplify code, I will assume that this length is 45 minutes) and the session is no older than 30 days. ($time_limit)
+//Check if there exists any SUBJECT sessions where the agreed upon time has passed by admin-set session_length (To simplify code, I will assume that this length is 45 minutes) and the session is no older than 30 days. ($time_limit)
 $current_time = time() - 2700;
 $time_limit = time() - 2592000;
 
@@ -70,6 +70,72 @@ while($row = mysqli_fetch_assoc($result)){
     }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Check if there exists any SAT sessions where the agreed upon time has passed by admin-set session_length (To simplify code, I will assume that this length is 45 minutes + 3 hours just in case the length
+// is longer.) and the session is no older than 30 days. ($time_limit)
+$current_time = time() - 2700 - 3*60*60;
+$time_limit = time() - 2592000;
+
+$sql = 'SELECT session_id FROM sep_sessions WHERE agreed_time <= '.$current_time.' AND time_stamp > '.$time_limit.' AND status = "active" AND type = "SAT"';
+
+$result = mysqli_query($link, $sql);
+
+while($row = mysqli_fetch_assoc($result)){
+
+    $session_idv = $row['session_id'];
+
+    endSEPsessionSAT($link, $session_idv);
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
