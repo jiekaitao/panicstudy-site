@@ -291,7 +291,7 @@ $(document).ready(function(){
           send_loader.show();
           setTimeout(function(){
             send_loader.hide();
-          }, 1800);
+          }, 2000);
         }
 
         $("#usermsg").val('');
