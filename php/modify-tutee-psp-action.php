@@ -128,7 +128,7 @@ foreach($arr as $input_arr) {
 
             $mode = "replace";
         } else {
-            //The user has never seen this question before
+            //The user has never seen this question before. Got it right? Then, just archive it. May be easy question
             if($color == "green") {
                 $new_status = "P";
             }
