@@ -1,23 +1,9 @@
 <?php 
-        require_once $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/SEPsession.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tutorsData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
 
-
-
-
-            //Document root required .php extension, interesting...
-            $email_contents = "test email";
-            
-            $email = new \SendGrid\Mail\Mail();
-            $email->setFrom("no-reply@panicstudy.com", "Panic Study");
-            $email->setSubject("SAT Tutoring Session Finished");
-            $email->addTo("jietao@rivieraschools.com", "Jack Tao");
-
-
-            $email->addContent("text/html", $email_contents);
-            $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
-            try {
-                $response = $sendgrid->send($email);
-            }
-            catch (Exception $e) {
-                echo 'Caught exception: ', $e->getMessage(), "\n";
-            }
+echo getSessionType($link, 774);

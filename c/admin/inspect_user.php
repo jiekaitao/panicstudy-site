@@ -10,13 +10,15 @@ if (isset($_GET['open'])) {
 
 $_SESSION['page'] = "Inspect Tutor Full View";
 $showLoader = true;
-$displayHeadFoot = false;
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
+
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/SEPsession.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
+
+$displayHeadFoot = false;
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 //Three checks: For admin, for enrollment, and for shared clubID
 if ($_SESSION['status'] != "admin") {
@@ -330,15 +332,8 @@ $uidv = $_GET['id'];
             <?php } else { ?>
 
                 <?php
-                    $sql = 'SELECT session_id FROM sep_sessions WHERE id_tutor_math="' . (int)$_SESSION['id'] . '" OR id_tutor_grammar="' . (int)$_SESSION['id'] . '" OR id_tutor = "'. (int)$_SESSION['id'] .'" ORDER BY time_stamp DESC LIMIT 1';
-
-                    $result = mysqli_query($link, $sql);
-                    $num_rows = mysqli_num_rows($result);
-
-                    $row = mysqli_fetch_assoc($result);
-
-                    $sidvv = $row['session_id'];
-                    $session_typevv = getSessionType($link, $sidvv);
+                    $session_typevv = getSessionType($link, $last_session);
+                    
                 ?>
 
 
@@ -425,7 +420,49 @@ $uidv = $_GET['id'];
             <a target="_blank" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=<?php echo htmlspecialchars($_GET['id']); ?>&open=blank">View All Tutoring Sessions (Full Screen)</a>
             <br>
             <br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         <?php } else { ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
             <br>
             Viewing ALL Tutoring Sessions<br><br>
@@ -439,7 +476,7 @@ $uidv = $_GET['id'];
 
                 <ul class="job-listings" style='width: 80%;'>
                     <?php
-                    $sql = 'SELECT session_id FROM sep_sessions WHERE id_tutor_math="' . (int)$_SESSION['id'] . '" OR id_tutor_grammar="' . (int)$_SESSION['id'] . '" OR id_tutor = "'. (int)$_SESSION['id'] .'" ORDER BY time_stamp DESC';
+                    $sql = 'SELECT session_id FROM sep_sessions WHERE id_tutor_math="' . (int)$uidv . '" OR id_tutor_grammar="' . (int)$uidv . '" OR id_tutor = "'. (int)$uidv .'" ORDER BY time_stamp DESC';
 
                     $result = mysqli_query($link, $sql);
                     $num_rows = mysqli_num_rows($result);
@@ -452,9 +489,7 @@ $uidv = $_GET['id'];
                     $session_typevv = getSessionType($link, $sidvv);
                     ?>
 
-
                         <li class="job-listing align-items-center">
-
                             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
                                 <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
                                     <br>

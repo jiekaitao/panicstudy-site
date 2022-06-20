@@ -378,7 +378,7 @@ if($headerMode == 1) {
               <div class="dropdownf-content">
                 <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/account"><span><b>Manage Account</b></span></a><hr>
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/profile"><span><b>View My <br>Profile</b></span></a><hr>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/activity"><span><b>View My <br>Activity</b></span></a><hr>
                 <!--a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.2;'><span><b>Manage Clubs</b disabled></a><hr-->
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 35px;">Log Out</button></center></a>
                 <?php 
@@ -495,6 +495,7 @@ if($headerMode == 2) {
             <div class="dropdownf-content">
               <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
               <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/account"><span><b>Manage Account</b></span></a><hr>
+              <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/activity"><span><b>View My <br>Activity</b></span></a><hr>
               <!--a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.2;'><span><b>Manage Clubs</b disabled></a><hr-->
               <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout"><center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 35px;">Log Out</button></center></a>
               <?php 

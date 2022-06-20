@@ -9,7 +9,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 checkLI("login");
 
 //Refresh data
-$_SESSION['page'] = 'Account Profile';
+$_SESSION['page'] = 'Account Activity';
 $_SESSION['loginReqSource'] = "head";
 $username = $_SESSION['username'];
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
@@ -269,7 +269,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <div class="container">
     <div class="row">
         <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Account Profile</h1>
+        <h1 class="text-white font-weight-bold">Account Activity</h1>
         <div class="custom-breadcrumbs">
         <span class="mx-2 slash">To return to the main page, </span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/"><b><u>click here</u></b>.</a>
         </div>
@@ -301,6 +301,8 @@ $row_cnt = mysqli_num_rows($result);
 <br>
 <b>Number of Sessions Tutored</b> <?php echo htmlspecialchars($row_cnt); ?>
 <br>
+<b>Total Service Hours</b> <?php echo (round((getTotalHours($link, $uid) / 60), 2)); ?>
+<br>
 
 <br>
 
@@ -324,7 +326,7 @@ if($row_cnt > 0) { ?>
                         echo htmlspecialchars($formattedDate); ?></h2>
 
 
-                        <?php if($session_typevv != "SUBJECT") { ?>
+                        <?php if($session_typev != "SUBJECT") { ?>
                         <u><strong style='color: darkcyan;'>Tutees</strong></u> <?php
                         $tutee_list = getTuteeIDarray($link, $sidv);
                         print('<br>');
