@@ -870,11 +870,12 @@ function endSEPsessionSAT($link, $session_id) {
         require_once $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
         if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
+
+        //Document root required .php extension, interesting...
+        $email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/finishSEPsessionSAT.php");
+
         foreach($everyone as $person) {
-
-            //Document root required .php extension, interesting...
-            $email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/finishSEPsessionSAT.php");
-
+            echo "Code 55 <br><br>";
             $emailv = getEmail($link, $person);
             
             $email = new \SendGrid\Mail\Mail();
