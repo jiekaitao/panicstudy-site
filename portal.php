@@ -326,7 +326,7 @@ if(($tutee_code > 100) || ($tutor_code > 100)) { ?>
 <!-- SEP Upcoming Tutor Session -->
 
 
-<h1 style='color: white;'> Upcoming Session <i class="fa-solid fa-book"></i>
+<h1 style='color: white;'> Upcoming Peer Tutoring Session <i class="fa-solid fa-book"></i>
 
 
 <?php if(getAgreedTime($link, $sid) != "") { 

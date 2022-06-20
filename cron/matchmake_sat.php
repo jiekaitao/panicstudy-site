@@ -15,9 +15,14 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 
 function matchmake_sat($link, $club_id) {
 
+    echo "<br>";
+    echo "-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-";
+    echo "<br>";
+    echo "Function iteration started with club_id ".$club_id."";
+    echo "<br>";
     
     $cid = $club_id;
-    $domain = getClubIDfromSessionID($link, $cid);
+    $domain = getDomainFromClubID($link, $cid);
 
     /*if(!checkEnrollment($link, $uid, $cid)) {
         die('Error 883.34x - Not enrolled in school study club.');
@@ -37,6 +42,7 @@ function matchmake_sat($link, $club_id) {
     $user_id_math_tutor = $row['user_id'];
 
     if($user_id_math_tutor == "") {
+        echo "No math tutor found... Ending this iteration.";
         return(null);
     }
 
@@ -55,6 +61,7 @@ function matchmake_sat($link, $club_id) {
     $user_id_grammar_tutor = $row['user_id'];
 
     if($user_id_grammar_tutor == "") {
+        echo "No grammar tutor found... Ending this iteration.";
         return(null);
     }
 
@@ -151,6 +158,9 @@ function matchmake_sat($link, $club_id) {
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
     //                                                     FINALIZE
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+    echo "<br>";
+    echo "<br>";
+    echo "<br>";
     print('done. Ratio: '. $tuteeTutorRatio . "<br>");
 
     print('Tutor Count: '. $row_cnt_tutors . "<br>");
@@ -166,6 +176,9 @@ function matchmake_sat($link, $club_id) {
     print("Longest a tutee has waited: " . (time() - $oldest_tutee_enlistment) . " seconds. ID: ".$oldest_tutee_id." Timestamp: " . $oldest_tutee_enlistment);
     print("<br>");
     print("Shortest a tutee has waited: " . (time() - $youngest_tutee_enlistment) . " seconds. ID: ".$youngest_tutee_id." Timestamp: " . $youngest_tutee_enlistment);
+    echo "<br>";
+    echo "<br>";
+    echo "<br>";
 
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
     //                                           CONCEPTUALIZE AND ACTUALIZE
@@ -206,8 +219,10 @@ function matchmake_sat($link, $club_id) {
 
         if($average_time_stamp <= (time() - 86400)) {
             return true;
+            echo "<br> The minimum tutee requirement is overridable. Too much wait time. Continuing... <br>";
         } else {
             return false;
+            echo "<br> The minimum tutee requirement not overridable. <br>";
         }
     }
 
@@ -236,7 +251,7 @@ function matchmake_sat($link, $club_id) {
         //Too many tutees. DO NOT continue with tutoring
         //This shouldn't happen b/c the finalTutees array has already been trimmed and should not contain 7 or more tutees.
         $proceedWithTutoring = false;
-        die("Error 988x.45 - Please report this bug to support@panicstudy.com");
+        //die("Error 988x.45 - Please report this bug to support@panicstudy.com");
     }
 
     if(!isset($user_id_grammar_tutor)) {
@@ -416,4 +431,8 @@ matchmake_sat($link, $club_idv);
 
 }
 
-echo "End of file reached.";
+echo "<br>";
+echo "<br>";
+echo "<br>";
+echo "<br>";
+print("End of file reached.");
