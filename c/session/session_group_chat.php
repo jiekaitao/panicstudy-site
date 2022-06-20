@@ -286,12 +286,15 @@ $(document).ready(function(){
 	$("#submitmsg").click(
     function(){
       //clears text input box & adds loader
-        $("#usermsg").val('');
 
-        send_loader.show();
-        setTimeout(function(){
-          send_loader.hide();
-        }, 1000);
+        if(($("#usermsg").val() != "")) {
+          send_loader.show();
+          setTimeout(function(){
+            send_loader.hide();
+          }, 2350);
+        }
+
+        $("#usermsg").val('');
 
     });
 	
