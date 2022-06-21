@@ -215,7 +215,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <img class="card__thumb" src="https://jiekaitao.github.io/assets/ps-img/front-page-logo.png" alt="" />
           <div class="card__header-text">
             <h3 class="card__title">Ryan Phinney</h3>
-            <span class="card__status">User Experience Surveyor</span>
+            <span class="card__status">Senior UI / UX (User Experience Developer)</span>
           </div>
         </div>
         <center>
@@ -239,7 +239,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <img class="card__thumb" src="https://freesvg.org/img/elder.png" alt="" />
           <div class="card__header-text">
             <h3 class="card__title">Pedro De Castilho</h3>
-            <span class="card__status">User Experience Surveyor</span>            
+            <span class="card__status">Senior UI / UX (User Experience Developer)</span>            
           </div>
         </div>
         <center>
