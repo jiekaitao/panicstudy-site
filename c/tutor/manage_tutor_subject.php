@@ -682,7 +682,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <?php if($as[7] == 1) { ?>
               <tr>
                 <td>Calculus (H)</td> 
-                <td><b>Recommended</b> Good understanding of all derivitives (with their derivations), all integrals covered in the cirriculum, first/secondary derivitive graphs.<br>
+                <td><b>Recommended</b> Good understanding of all derivatives (with their derivations), all integrals covered in the cirriculum, first/secondary derivitive graphs.<br>
                 <br>
                 <b>Preffered</b> 93+ in Calculus AB or an AP score of 4+</td>
                 <td>
@@ -700,7 +700,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <?php if($as[8] == 1) { ?>
               <tr>
                 <td>Calculus AB (AP)</td> 
-                <td><b>Recommended</b> Good understanding of all derivitives (with their derivations), all integrals covered in the cirriculum, first/secondary derivitive graphs, and College Board FRQ types. <br>
+                <td><b>Recommended</b> Good understanding of all derivatives (with their derivations), all integrals covered in the cirriculum, first/secondary derivitive graphs, and College Board FRQ types. <br>
                 <br>
                 <b>Preffered</b> 93+ in Calculus AB or an AP score of 5.</td>
                 <td>
