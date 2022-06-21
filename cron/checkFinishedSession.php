@@ -32,6 +32,7 @@ $result = mysqli_query($link, $sql);
 while($row = mysqli_fetch_assoc($result)){
 
     $tutee_survey_hash = $row['tutee_survey_hash'];
+    $survey_sent = $row['survey_sent'];
     $tutee_email = getEmail($link, $row['id_tutee']);
     $tutee_name = getName($link, getEmail($link, $row['id_tutee']));
     $tutor_name = getName($link, getEmail($link, $row['id_tutor']));

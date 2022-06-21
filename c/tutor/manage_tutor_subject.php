@@ -930,7 +930,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <?php if($as[20] == 1) { ?>
               <tr>
                 <td>Physics (CP / H)</td> 
-                <td><b>Recommended</b> Good understanding of Newtonian mechanics (kinematics), Keplar's laws of motion, and x/y vector math.</td>
+                <td><b>Recommended</b> Good understanding of Newtonian mechanics (kinematics), Kepler's laws of motion, and x/y vector math.</td>
                 <td>
                 <select class="minimal" name="20">
                       <option value='20.2' <?php if ($tp[20] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
@@ -970,7 +970,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <?php if($as[22] == 1) { ?>
               <tr>
                 <td>Physics II (AP)</td> 
-                <td><b>Recommended</b> Good understanding of harder physics 2 concepts such as bernoulli's equations, optics, electromagnetism, and quantum physics.<br>
+                <td><b>Recommended</b> Good understanding of harder physics 2 concepts such as Bernoulli's equations, optics, electromagnetism, and quantum physics.<br>
                 <br>
                 <b>Preferred</b> 93+ in AP Physics II or a 4+ as an AP score.</td>
                 <td>
