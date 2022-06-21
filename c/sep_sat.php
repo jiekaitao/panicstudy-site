@@ -396,6 +396,10 @@
 </div>
 </div>
 
+<br>
+<br>
+<br>
+
 <?php
 $passedTutorQuiz = false;
 if(getTutorTrainingStatus($link, $uid) == 2) {

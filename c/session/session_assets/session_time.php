@@ -115,7 +115,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             <h2 class="section-title mb-3">Modify Your Tutoring Session's Date & Time</h2>
             
         <p>Please make sure everyone in your group has agreed upon the time you are about to set! <br>
-        Use the date and time picker by selecting the calendar button.</p>
+        <b>Use the date and time picker by selecting the calendar button.</b></p>
 
         <?php 
         $currentlySetTime = getAgreedTime($link, $sid);

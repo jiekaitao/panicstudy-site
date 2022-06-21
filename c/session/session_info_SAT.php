@@ -310,6 +310,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
     <br>
 
     <details>
+      Have any problems?<br>
           <summary>Chart Spoiler [Your Club's Admins]</summary>
           <div>
 
