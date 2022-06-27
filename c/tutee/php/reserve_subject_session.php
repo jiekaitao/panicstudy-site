@@ -196,14 +196,24 @@ updateLastSessionID($link, $session_id, $uid);
 
 //SEND AN EMAIL TO THE TUTOR AND TUTEE INDICATING SESSION CREATION!
 
+$subject_name = $arr_course_name[$subject_id];
+
+$tutor_email = getEmail($link, $final_tutor);
+$tutor_name = getName($link, $final_tutor);
+
+$tutee_name = $_SESSION['name'];
+$tutee_email = $_SESSION['email'];
+
 //Tutor Email
 $email = new \SendGrid\Mail\Mail();
 $email->setFrom("no-reply@panicstudy.com", "Panic Study");
-$email->setSubject("Completed ".$arr_course_name[$subject]." Tutoring Session with ".$tutor_name."");
-$email->addTo($tutee_email, $tutee_name);
+$email->setSubject("New ".$subject_name." Session to Tutor");
+$email->addTo($tutor_email, $tutor_name);
 
-$email->addContent("text/html", "Dear ".$tutee_name.", <br><br><br>Please fill out this post-session certification statement within 2 days to close the tutoring session: <br><br><br> <a href='https://panicstudy.com/c/tutee/post_session_statement?hash=".$tutee_survey_hash."'>https://panicstudy.com/c/tutee/post_session_statement?hash=".$tutee_survey_hash."</a><br><br> Thank you, Panic Study");
-$sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+$email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/new_subject_session_tutor.php");
+$email->addContent("text/html", $email_contents);
+
+    $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
 try {
     $response = $sendgrid->send($email);
     print $response->statusCode() . "\n";
@@ -218,10 +228,11 @@ catch (Exception $e) {
 //Tutee Email
 $email = new \SendGrid\Mail\Mail();
 $email->setFrom("no-reply@panicstudy.com", "Panic Study");
-$email->setSubject("Completed ".$arr_course_name[$subject]." Tutoring Session with ".$tutor_name."");
+$email->setSubject("Successfully Reserved ".$subject_name." Session");
 $email->addTo($tutee_email, $tutee_name);
 
-$email->addContent("text/html", "Dear ".$tutee_name.", <br><br><br>Please fill out this post-session certification statement within 2 days to close the tutoring session: <br><br><br> <a href='https://panicstudy.com/c/tutee/post_session_statement?hash=".$tutee_survey_hash."'>https://panicstudy.com/c/tutee/post_session_statement?hash=".$tutee_survey_hash."</a><br><br> Thank you, Panic Study");
+$email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/new_subject_session_tutee.php");
+$email->addContent("text/html", $email_contents);
 $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
 try {
     $response = $sendgrid->send($email);
