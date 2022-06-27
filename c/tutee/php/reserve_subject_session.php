@@ -134,11 +134,21 @@ if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
 
 
     if (! in_array($fileExtension,$fileExtensionsAllowed)) {
-        $errors[] = "This file extension is not allowed. Please upload a pdf file!";
+
+        $_SESSION['red_general'] = "Sorry! We can only accept .pdf files.";
+        header("Location: $return_location");
+        exit();
+
+
+        //$errors[] = "This file extension is not allowed. Please upload a pdf file!";
     }
 
     if ($fileSize > 5000000) {
-        $errors[] = "PDF file exceeds maximum size (5MB)";
+        $_SESSION['red_general'] = "Error! File size too large. Please upload a file that is less than 5 MB.";
+        header("Location: $return_location");
+        exit();
+
+        //$errors[] = "PDF file exceeds maximum size (5MB)";
     }
 
     if (empty($errors)) {
@@ -147,12 +157,15 @@ if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
         if ($didUpload) {
             echo "The file " . basename($fileName) . " has been uploaded";
         } else {
-            echo "An error occurred. Please contact jietao@rivieraschools.com";
+            $_SESSION['red_general'] = "Error! File uploading is down. Please contact jietao@rivieraschools.com";
+            header("Location: $return_location");
+            exit();
+            //echo "An error occurred. Please contact jietao@rivieraschools.com";
         }
     } else {
-        foreach ($errors as $error) {
+        /*foreach ($errors as $error) {
             echo $error . "These are the errors" . "\n";
-        }
+        }*/
         die("Error 55x: Java script terminated because there exists errors in file upload.");
     }
 
