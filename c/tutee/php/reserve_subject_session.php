@@ -119,7 +119,7 @@ if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
     $currentDirectory = getcwd();
     $uploadDirectory = "/uploads/";
 
-    $errors = []; // Store errors here
+    //$errors = []; // Store errors here
 
     $fileExtensionsAllowed = ['pdf']; // These will be the only file extensions allowed 
 
@@ -151,27 +151,27 @@ if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
         //$errors[] = "PDF file exceeds maximum size (5MB)";
     }
 
-    if (empty($errors)) {
+    //if (empty($errors)) {
         $didUpload = move_uploaded_file($fileTmpName, $uploadPath);
 
         if ($didUpload) {
-            echo "The file " . basename($fileName) . " has been uploaded";
+            //echo "The file " . basename($fileName) . " has been uploaded";
         } else {
             $_SESSION['red_general'] = "Error! File uploading is down. Please contact jietao@rivieraschools.com";
             header("Location: $return_location");
             exit();
             //echo "An error occurred. Please contact jietao@rivieraschools.com";
         }
-    } else {
+    //} else {
         /*foreach ($errors as $error) {
             echo $error . "These are the errors" . "\n";
         }*/
-        die("Error 55x: Java script terminated because there exists errors in file upload.");
-    }
+    //    die("Error 55x: Java script terminated because there exists errors in file upload.");
+    //}
 
     
 } else {
-    echo "User chose not to upload file. Continuing...";
+    //echo "User chose not to upload file. Continuing...";
     $uploadPath = "none";
 }
 
@@ -226,8 +226,11 @@ $email->addTo($tutor_email, $tutor_name);
 $email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/new_subject_session_tutor.php");
 $email->addContent("text/html", $email_contents);
 
-    $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
-try {
+$sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+$response = $sendgrid->send($email);
+
+
+/*try {
     $response = $sendgrid->send($email);
     print $response->statusCode() . "\n";
     print_r($response->headers());
@@ -235,8 +238,7 @@ try {
 }
 catch (Exception $e) {
     echo 'Caught exception: ', $e->getMessage(), "\n";
-}
-
+}*/
 
 //Tutee Email
 $email = new \SendGrid\Mail\Mail();
@@ -247,7 +249,11 @@ $email->addTo($tutee_email, $tutee_name);
 $email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/new_subject_session_tutee.php");
 $email->addContent("text/html", $email_contents);
 $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
-try {
+
+$response = $sendgrid->send($email);
+
+
+/*try {
     $response = $sendgrid->send($email);
     print $response->statusCode() . "\n";
     print_r($response->headers());
@@ -255,7 +261,7 @@ try {
 }
 catch (Exception $e) {
     echo 'Caught exception: ', $e->getMessage(), "\n";
-}
+}*/
 
 
 

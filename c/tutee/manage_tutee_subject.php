@@ -548,6 +548,7 @@ foreach($arr_enlisted_tutors as $tutor) {
 
 
 <?php if($tutee_code == 103) { ?>
+<!--br>
 <section class="site-section" id="accordion" style="position: relative; bottom: 325px;">
   <div class="container">
     <table id="myTable" style='opacity: 1;'>
@@ -571,7 +572,7 @@ foreach($arr_enlisted_tutors as $tutor) {
         </tr>
     </table>
   </div>
-</section>
+</section-->
 <?php } ?>
 
 
