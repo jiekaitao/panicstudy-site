@@ -224,7 +224,7 @@ $yearFounded = $date->format('Y');
             <br>
             <table>
               <tr class="header">
-                <th style="width:50%;">Total Club Hours</th>
+                <th style="width:50%;">Total Hours Tutored by Your Club</th>
                 <th style="width:50%;">Total Tutoring Sessions</th>
               </tr>
 

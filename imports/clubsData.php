@@ -106,7 +106,8 @@ function getClubTotalHours($link, $clubid) {
 
     $domain = getClubDomain($link, $clubid);
     //Get total hours from a club
-    $sql = 'SELECT total_hours FROM users WHERE status="member" AND domain = "'.$domain.'" ORDER BY total_hours DESC';
+    //$sql = 'SELECT total_hours FROM users WHERE status="member" AND domain = "'.$domain.'" ORDER BY total_hours DESC';
+    $sql = 'SELECT total_hours FROM users WHERE domain = "'.$domain.'" ORDER BY total_hours DESC';
 
     $result=mysqli_query($link,$sql);
 
