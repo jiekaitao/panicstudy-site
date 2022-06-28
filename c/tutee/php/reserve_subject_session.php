@@ -214,7 +214,7 @@ updateLastSessionID($link, $session_id, $uid);
 $subject_name = $arr_course_name[$_SESSION['subject_id']];
 
 $tutor_email = getEmail($link, $final_tutor);
-$tutor_name = getName($link, $final_tutor);
+$tutor_name = getName($link, getEmail($link, $final_tutor));
 
 $tutee_name = $_SESSION['name'];
 $tutee_email = $_SESSION['email'];
