@@ -151,8 +151,6 @@ if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
         exit();
 
         //$errors[] = "PDF file exceeds maximum size (5MB)";
-    } else {
-        die(strval($fileSize));
     }
 
     //if (empty($errors)) {
