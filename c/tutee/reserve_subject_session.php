@@ -8,7 +8,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 checkLI("login");
 
-$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutor/manage_tutee_subject";
+$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutee/manage_tutee_subject";
 
 $cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
@@ -19,7 +19,7 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 if(!isset($_GET['subject_id'])) {
     die("Error 664x - Failed to get subject_id from GET header.");
 } else {
-    $subject_id = intval($_GET['subject_id']);
+    $_SESSION['subject_id'] = intval($_GET['subject_id']);
 }
 
 
@@ -94,7 +94,7 @@ foreach($arr_enlisted_tutors as $tutor) {
     }
 }
 
-if(!($availability_index[$subject_id] >= 1)) {
+if(!($availability_index[$_SESSION['subject_id']] >= 1)) {
     $_SESSION['red_general'] = "Sorry! The subject you tried to reserve does not have any available tutors. This availability may have changed since the last time you refreshed the availability index.";
     header("Location: " . $return_location);
     exit();
@@ -132,7 +132,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Sign up to get tutoring in <u style='color: blue;'><?php echo htmlspecialchars($arr_course_name[$subject_id]); ?></u></h2>
+            <h2 class="section-title mb-3">Sign up to get tutoring in <u style='color: blue;'><?php echo htmlspecialchars($arr_course_name[$_SESSION['subject_id']]); ?></u></h2>
             <p class="lead">
               A few things to note: <br>
 
@@ -169,7 +169,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <p style='font-size: smaller; position: relative; top: 15px;'>.pdf files <u>only</u>. Maximum size 5 MB</p>
                 <label for="file"><b>Worksheet to go over <i class="fa-solid fa-file"></i></b></label><br>
                 <input name="fileToUpload" id="b" type="file" id="fileToUpload" style='position: relative; left: 50px;'>
-                <input name="subject_id" type="hidden" value="<?php echo htmlspecialchars($subject_id); ?>">
+                <input name="subject_id" type="hidden" value="<?php echo htmlspecialchars($_SESSION['subject_id']); ?>">
             
 
 

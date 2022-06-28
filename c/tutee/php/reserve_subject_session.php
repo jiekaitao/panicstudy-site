@@ -6,10 +6,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake_sat.php");
+require_once $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 checkLI("login");
 
-$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutee/reserve_subject_session?subject_id=".$_POST['subject_id']."";
+$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutee/reserve_subject_session?subject_id=".$_SESSION['subject_id']."";
 
 $cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
@@ -17,10 +17,8 @@ $session_length = getSEPsessionLength($link, $cid);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
-if(!isset($_POST['subject_id'])) {
-    die("Error 665x - Failed to get subject_id from POST header.");
-} else {
-    $subject_id = intval($_POST['subject_id']);
+if(!isset($_SESSION['subject_id'])) {
+    die("Error 665x - Failed to get subject_id from SESSION var.");
 }
 
 
@@ -56,11 +54,15 @@ if(!checkEnrollment($link, $uid, $cid)) {
 
 
 if(!getTuteePhoneNumber($link, $uid)) {
-    die('Error 75x - Tutee did not set their phone number yet tried to reserve a subject session.');
+    //Currently enlisted as a tutor. Shouldn't be reserving subject sesisons as a tutee.
+    $_SESSION['red_general'] = "Error 75x - Tutee did not set their phone number yet tried to reserve a subject session.";
+    header("Location: " . $return_location);
 }
 
 if(!isset($_POST['description']) && !isset($_POST['fileToUpload'])) {
-    die('Error 33x - Both description and file to upload are blank. One needs to be POSTed');
+    //Currently enlisted as a tutor. Shouldn't be reserving subject sesisons as a tutee.
+    $_SESSION['red_general'] = "Error 33x - Both description and file to upload are blank. One needs to be POSTed";
+    header("Location: " . $return_location);
 }
 
 
@@ -87,11 +89,11 @@ $tutors_confident = array();
 foreach($arr_enlisted_tutors as $tutor) {
     $tp = getTutorProfile($link, $tutor);
 
-    if($tp[$subject_id] >= 1) {
+    if($tp[$_SESSION['subject_id']] >= 1) {
         //This tutor is the first (based on ascending time_enlisted) tutor to have availability.
         $available_tutor = true;
 
-        if($tp[$subject_id] == 2) {
+        if($tp[$_SESSION['subject_id']] == 2) {
             //Tutor is very confident in this subject
             array_push($tutors_very_confident, $tutor);
         } else {
@@ -149,6 +151,8 @@ if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
         exit();
 
         //$errors[] = "PDF file exceeds maximum size (5MB)";
+    } else {
+        die(strval($fileSize));
     }
 
     //if (empty($errors)) {
@@ -185,7 +189,7 @@ if(!(isset($_POST['description']))) {
 }
 
 //If either subject_desc or subject_file is "none," then the tutee did not upload a that tidbit of info.
-addSEPsessionSUBJECT($link, $final_tutor, $uid, time(), $cid, $subject_desc, $uploadPath, $subject_id);
+addSEPsessionSUBJECT($link, $final_tutor, $uid, time(), $cid, $subject_desc, $uploadPath, $_SESSION['subject_id']);
 
 
 //Get the new session's ID WHERE the tutor has been inserted LATEST
@@ -209,7 +213,7 @@ updateLastSessionID($link, $session_id, $uid);
 
 //SEND AN EMAIL TO THE TUTOR AND TUTEE INDICATING SESSION CREATION!
 
-$subject_name = $arr_course_name[$subject_id];
+$subject_name = $arr_course_name[$_SESSION['subject_id']];
 
 $tutor_email = getEmail($link, $final_tutor);
 $tutor_name = getName($link, $final_tutor);
