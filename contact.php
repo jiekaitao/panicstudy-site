@@ -200,7 +200,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <hr>
             jietao@panicstudy.com<br>
-            +1 (754) 666-6333 <i style='font-size: smaller;'>(Text Only Please)</i>
+            +1 (754) 666-6333 <i style='font-size: smaller;'>(Text Only Please)</i><br>
+            <span onclick="window.open('https://reddit.com/u/Vegetable-Shake7567');" target="_blank"><b>Reddit</b> u/Vegetable-Shake7567 <i class="fa-solid fa-up-right-from-square"></i></span>
         </p>
         </center>
       </div>

@@ -47,14 +47,14 @@
         <div style='opacity: 0.3;'>
         <?php } else { ?>
         <div style='opacity: 0.5;'> 
-        <hr>
+        <!--hr-->
         <?php } ?>
 
-        <p class="mb-0 font-weight-bold">Step 4 (Optional) <i class="fas fa-school"></i> <i class="fas fa-heart"></i> <i class="fas fa-school"></i></p>
+        <!--p class="mb-0 font-weight-bold">Step 4 (Optional) <i class="fas fa-school"></i> <i class="fas fa-heart"></i> <i class="fas fa-school"></i></p>
         <p class="mb-0">Request that your school participate in study pacts. <i>This feature is coming soon...</i> (Level 2 Validation)</p>
         </div>
         <br>
-        <br>
+        <br-->
         </div>
         </div>
     </div>
@@ -147,9 +147,9 @@
 
         <p class="mb-0 font-weight-bold">Requirement 1 <i class="fa fa-id-card-alt"></i></p>
         <?php if(getClubStatus($link, $_SESSION['domain']) == "unverified") { ?>
-        <p class="mb-4">Get level 1 validation to proof school's legitimancy. <b><i>Pending ✘</b></i></p>
+        <p class="mb-4">Get level 1 validation to prove school's legitimancy. <b><i>Pending ✘</b></i></p>
         <?php } elseif(getClubStatus($link, $_SESSION['domain']) == "verified") { ?>
-        <p class="mb-4">Get level 1 validation to proof school's legitimancy. <b><i>Done ✔</b></i></p><?php } ?>
+        <p class="mb-4">Get level 1 validation to prove school's legitimancy. <b><i>Done ✔</b></i></p><?php } ?>
 
         <p class="mb-0 font-weight-bold">Requirement 2 <i class="fa fa-people-carry"> </i></p>
         <?php if(true) { ?>
