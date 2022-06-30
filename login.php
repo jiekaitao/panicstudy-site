@@ -477,7 +477,7 @@ $_SESSION['captcha-verified'] = false;
 
 
 	<div class="form-container sign-up-container">
-		<form id="form_id" method="post" action="./php/check_register.php">
+		<form id="form_id" method="post" action="./check_register.php">
 			<h1>Create Account</h1>
 			<div class="social-container">
 				<!--a href="#" class="social"><img src='./images/facebook.png' style='width: 16px'></img></a>
