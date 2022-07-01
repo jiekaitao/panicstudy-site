@@ -14,12 +14,11 @@ if (checkLI()) {
 }
 
 
-
+$_SESSION['page'] = 'Club & Admin Account Creation';
 $displayHeadFoot = false;
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 ?>
-<title>Administrative Account & Club Registration</title>
 <style>
     table {
       font-family: arial, sans-serif;
@@ -173,7 +172,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <li>Future admins have to sign-up as regular users. You will be able to mark them as "Helper Admins."</li>
             <br>
-            <li>Your must be verified in order to participate in study pacts. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-pacts" target='_blank'>( ? )</a> Please allow up to two business days for us to verify your new study club.</li>
+            <li>Your club must be verified in order to participate in study pacts. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-pacts" target='_blank'>( ? )</a> Please allow up to two business days for us to verify your new study club.</li>
         </ul>
 
 

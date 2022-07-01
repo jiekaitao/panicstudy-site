@@ -16,12 +16,11 @@ if (checkLI()) {
 if($_SERVER["REQUEST_METHOD"] !== "POST"){die("Error 0x - Java form recieved no post data.");}
 
 $email = $_POST['email'];
-$naked_password = $_POST['password'];
+$password = $_POST['password'];
 $name = $_POST['name'];
 $job_title = $_POST['job_title'];
 $school_name = ucfirst($_POST['school_name']);
-$school_mascot = $_POST['school_mascot'];
-$school_type = $_POST['school_state'];
+$school_type = $_POST['school_type'];
 $school_state = $_POST['school_state'];
 
 
@@ -40,13 +39,14 @@ if(getName($link, $email)) {
     exit();
 }
 
-if(strlen($naked_password) < 6) {
+if(strlen($password) < 6) {
     $_SESSION['red_general'] = "Sorry! Your password needs to be at least 6 characters long.";
     header("Location $return_location");
     exit();
 }
 
-if(empty($email) || empty($naked_password) || empty($name) || empty($job_title) || empty($school_name) || empty($school_type) || empty($school_state)) {
+if(empty($email) || empty($password) || empty($name) || empty($job_title) || empty($school_name) || !($school_type >= 0) || empty($school_state)) {
+    //empty() checks for null or 0!
     die("Error 44x - One or more required forms are empty.");
 }
 
@@ -58,6 +58,28 @@ if(!(($school_state >= 1) && ($school_state <= 50))) {
     //Note that an ID of 51 (international) is possible but not accessible here.
     die("Error 56x - School state is left empty");
 }
+
+
+
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+//                                                     
+//                                   Step 1: Create Admin Account           
+//                      
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+$_SESSION['reg_admin'] = true;
+require_once($_SERVER['DOCUMENT_ROOT']."/php/register.php");
+
+
+
+
+
+
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+//                                                     
+//                                   Step 2: Create Club           
+//                      
+//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
 
 
