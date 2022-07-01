@@ -589,28 +589,6 @@ if ($scenario == 3) {
 
 
 
-<?php if(getClubVerifiedStep($link, $cid) >= 1) { ?>
-<!--center>
-<hr>
-<span style='color: white; font-size: 2em;'><b>Club Validation Level:</b> <span style='color: lightgreen;'> <?php echo getClubVerifiedStep($link, $cid); ?></span> </span>
-<hr>
-</center>
-<br>
-<br>
-<p style='color: white; border-style: dotted; border-width: thin; border-color: #FFFFFF;'>
-<span style='left: 5px; top: 15px; right: 5px; position: relative; color: white;'>
-
-<?php if(getClubVerifiedStep($link, $cid) == 1) { ?>
-  You're school's online PanicStudy club has the SEP (Student Educator Program) available. The SEP program allows for peer SAT, ACT, and subject tutoring within your school.
-<?php } ?>
-
-</span>
-</p>
-<br>
-<br>
-<br>
-<br-->
-<?php } ?>
 
 
 

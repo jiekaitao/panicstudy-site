@@ -362,7 +362,7 @@ window.onload = function() {
 
 
           <?php
-          for ($club_ascending_id = 1; $club_ascending_id <= 7; $club_ascending_id++) { 
+          for ($club_ascending_id = 1; $club_ascending_id <= 3; $club_ascending_id++) { 
                 $sql = "SELECT club_id, club_school, status, domain, created_at, school_state FROM clubs WHERE club_id = ?";
                 $stmt = mysqli_prepare($link, $sql);
 
@@ -371,7 +371,8 @@ window.onload = function() {
                 if (mysqli_stmt_execute($stmt) == false) { $_SESSION['sql_err'] = "Sorry! A visual element on this page could not be displayed for server issues.";}
                 mysqli_stmt_store_result($stmt);
                 mysqli_stmt_bind_result($stmt, $club_id_temp, $club_school_temp, $status_temp, $domain_temp, $created_at, $school_state);
-                $statev = $us_state_abbrevs_names[$school_state];
+                die(strval($school_state) . 'f');
+                $statev = $us_state_names[$school_state];
                 if(mysqli_stmt_fetch($stmt)){
                   
             ?>
@@ -393,7 +394,7 @@ window.onload = function() {
                 <strong>Year Joined</strong> <?php echo gmdate("Y", $created_at);?>
               </div>
               <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <?php if($domain_temp == "panicstudy.com") {?><i class="fa-solid fa-globe"></i> <?php } else { ?><span class="icon-room"></span><?php } ?> <?php echo htmlspecialchars($club_school_temp); ?>
+                <?php if($school_state == 51) {?><i class="fa-solid fa-globe"></i> <?php } else { ?><span class="icon-room"></span><?php } ?> <?php echo htmlspecialchars($statev); ?>
               </div>
               <div class="job-listing-meta">
                 <?php if($status_temp!="unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span> <?php } else { ?>
