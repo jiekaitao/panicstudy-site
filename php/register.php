@@ -147,8 +147,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
     //get domain
     $getdomain = $_SESSION["email-stored"];
-    $domain    = explode('@', $getdomain)[1];
-    
+    $explodedx = explode('@', $getdomain);
+    $domain = end($explodedx);
+
     $checker = new EmailChecker();
     $checker->isValid($_SESSION["email-stored"]);
     if ($checker == false) {

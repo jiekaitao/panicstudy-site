@@ -489,7 +489,7 @@ $_SESSION['captcha-verified'] = false;
 			<input type="email" placeholder="School Email" name="email" readonly="" onfocus="this.removeAttribute('readonly');"/>
 			<!--input type="password" id="password" placeholder="Password (min 6 chars)" name="password" minlength="6"/-->
       <br>
-      <span><u><a href='' target='_blank'>I'm a school administrator</a></u><i style='opacity: 0;'>fff</i><i class="fa-solid fa-arrow-pointer"></i> </span>
+      <span><u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/admin_reg">I'm a school administrator</a></u><i style='opacity: 0;'>fff</i><i class="fa-solid fa-arrow-pointer"></i> </span>
       <br>
       <button>Sign Up</button>
 
@@ -627,7 +627,7 @@ signInButton.addEventListener('click', () => {
 <script src="https://apis.google.com/js/platform.js" async defer></script>
 
 
-<script>
+<!--script>
 
   function signOut() {
     var auth2 = gapi.auth2.getAuthInstance();
@@ -644,7 +644,9 @@ function onSignIn(googleUser) {
   console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
 }
 
-</script>
+</script-->
+
+
 <div style='position: relative; margin-top: -138px; opacity: 0.2; margin-bottom: 80px;'>
 <!--div style='opacity: 0.2; margin-bottom: 80px; margin-left: 20px; left: 0; bottom: 0; position: absolute;'-->
 <!-- SSL DATA -->
@@ -677,9 +679,9 @@ $.toast({
     loader: true,  // Whether to show loader or not. True by default
     loaderBg: '#9ec600',  // Background color of the toast loader
 });
-console.log("Error Message Displayed");
 </script>
 <?php } ?>     
+
 
 <?php if($_SESSION['email_err']=="missing") { $_SESSION['email_err']='null'; ?>
 <script>

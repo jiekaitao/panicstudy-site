@@ -182,7 +182,7 @@ function checkSubjectTutoringMisc() { ?>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subject">Find Out More</a></li>
         <li><hr></li>
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject">Get Free Tutoring</a></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start_subjects">Become a Tutor</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject">Become a Tutor</a></li>
         <li><br></li>
       </ul>
   </li>

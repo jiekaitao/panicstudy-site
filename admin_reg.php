@@ -1,0 +1,244 @@
+<?php
+session_start();
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+$return_location = "https://".$_SERVER["HTTP_HOST"]."/login";
+
+
+if (checkLI()) {
+    //User is already logged in and should not be here
+    header('location: https://'.$_SERVER["HTTP_HOST"].'');
+    exit();
+}
+
+
+
+$displayHeadFoot = false;
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+
+?>
+<title>Administrative Account & Club Registration</title>
+<style>
+    table {
+      font-family: arial, sans-serif;
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    td, th {
+      border: 1px solid #dddddd;
+      text-align: left;
+      padding: 8px;
+    }
+
+    tr:nth-child(even) {
+      background-color: #dddddd;
+    }
+
+    .row {
+      display: flex;
+    }
+
+    .column {
+      flex: 50%;
+    }
+    
+</style>
+
+<!-- HOME -->
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://images.unsplash.com/photo-1609083590460-7b8cc0ca65f8?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1287&q=80');" id="home-section">
+<span style='position: absolute; right: 15; bottom: 0;'>Credit: Pawel Czerwinski (Unsplash)</span>
+    <div class="container">
+    <div class="row">
+        <div class="col-md-7">
+        <h1 class="text-white font-weight-bold">Admin Account & Study Club Creation</h1>
+        <div class="custom-breadcrumbs">
+        <span class="mx-2 slash">To return to the login/registration page, </span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/login"><b><u>click here</u></b>.</a>
+        </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<center>
+
+
+
+<br>
+<br>
+
+<div class="container">
+    <div class="row">
+
+
+
+
+
+
+    <div class="column" style='position: relative; right: 80px;'>
+        <div style='margin-left: 50px; text-align: left;'>
+    
+
+
+        <b style='color: green;'>Welcome to Click-and-Deploy Peer Tutoring!</b>
+        <br>
+        <br>We will need to ask you a few questions to create both your administrative account and your school's online study club.
+        <br><br>
+        Immediately after you complete this 3 minute set up and verify your email, your students can sign up using their school emails and begin tutoring in SAT / ACT / Subjects. (Depending on what you enable in the club settings)
+
+        <br>
+        <div style='width: 250px;'><hr></div>
+
+        <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/admin_reg" method="post">
+        <div class="form-group"><label for="email"><strong>Your Email Address&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="email" placeholder='Ex. example@panicstudy.org' name="email" required></div>
+        <br>
+        <div class="form-group"><label for="password"><strong>Password&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="password" placeholder='Min Length 6 Characters' name="password" minlength="6" required></div>
+        <br>
+        <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="name" placeholder='Ex. John Doe' name="name" required></div>
+        <br>
+        <div class="form-group">
+            <label for="school_name">
+            <strong>Your Job Title&nbsp;<span style='color: red;'>*</span></strong><br>
+            <span style='color: gray;'>Your job title will be seen by other school admins if you decide to opt-into study pacts. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-pacts" target='_blank'> What are study pacts? <i class="fa-solid fa-up-right-from-square"></i></a></span>
+            <br>
+        </label><input class="form-control" type="text" placeholder='Ex. High School Counselor' name="job_title" required></div>
+        <br>
+        <div class="form-group"><label for="school_name"><strong>Your School's Name&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="text" placeholder='Ex. Riviera Preparatory Schools' name="school_name" required></div>
+        <br>
+        <div class="form-group"><label for="school_type"><strong>Type of School&nbsp;<span style='color: red;'>*</span></strong></label><br>
+        <select class="minimal" name="school_type" required>
+            <option value=''></option>
+            <option value='0'>Public</option>
+            <option value='1'>Private </option>
+            <option value='2'>Public Charter</option>
+            <option value='3'>Public Magnet</option>
+            <option value='4'>Online Academy</option>
+            <option value='5'>Orphanage</option>
+            <option value='6'>Ukranian Refugee Home / Shelter</option>
+        </select>
+        </div>
+        <br>
+        <div class="form-group"><label for="school_state"><strong>School State&nbsp;<span style='color: red;'>*</span></strong></label><br>
+        <select class="minimal" name="school_state" required>
+        <option value=''></option>
+
+
+            <?php 
+            $i = 1;
+            foreach($us_state_abbrevs_names as $abbrev => $full_state) { ?>
+
+            <option value='<?php echo $i; ?>'><?php echo $abbrev; ?> &mdash; <?php echo $full_state; ?></option>
+
+            <?php $i++; } ?>
+
+
+        </select>
+        </div>
+
+
+
+
+
+
+
+        <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
+        <br>
+        <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); ?>
+
+        </form>
+        </div>
+    </div>
+    
+
+
+
+    <div class="column" style='position: relative; left: 70px;'>
+        <div style='border-style: solid; border-radius: 25px;'>
+
+        <br>
+        <b>IMPORTANT</b>
+        <br>
+        Please Read!
+        <hr>
+        <ul style='text-align: left;'>
+            <li>Panic Study <b><u>DOES NOT</u></b> award/sign community service hours.
+            We will provide in-depth information about all the tutoring sessions carried out in your school. 
+            You must be capable of signing hours.</li>
+            <br>
+            <li>Your students can register only after you verify your email address. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification" target='_blank'>( ? )</a></li>
+            <br>
+            <li>You must have the same email domain <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains" target='_blank'>( ? )</a> as your students.</li>
+            <br>
+            <li>Future admins have to sign-up as regular users. You will be able to mark them as "Helper Admins."</li>
+            <br>
+            <li>Your must be verified in order to participate in study pacts. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-pacts" target='_blank'>( ? )</a> Please allow up to two business days for us to verify your new study club.</li>
+        </ul>
+
+
+        </div>
+    </div> 
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+</div>
+
+
+<br>
+<br>
+
+</center>
+
+<script>
+grecaptcha.ready(function() {
+// do request for recaptcha token
+// response is promise with passed token
+    grecaptcha.execute('<?php echo SITE_KEY; ?>', {action:'validate_captcha'})
+        .then(function(token) {
+        // add token value to form
+        console.log(token);
+        document.getElementById('g-recaptcha-response-login').value = token;
+        document.getElementById('g-recaptcha-response-signup').value = token;
+    });
+});
+</script>
+
+<?php if($_SESSION['email_err']=="taken") { $_SESSION['email_err']='null'; ?>
+<script>
+$.toast({
+    text: "Sorry! This email is already taken. Please sign in.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+
+</script>
+<?php } ?>     
+
+
+<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); ?>

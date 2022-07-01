@@ -333,7 +333,7 @@ window.onload = function() {
           <div class="col-md-7 text-center">
             <?php
 
-            $stmt = "SELECT club_id, club_name, associations FROM clubs";
+            $stmt = "SELECT club_id FROM clubs";
 
             // Execute the query and store the result set
             $result = mysqli_query($link, $stmt);
@@ -363,14 +363,14 @@ window.onload = function() {
 
           <?php
           for ($club_ascending_id = 1; $club_ascending_id <= 7; $club_ascending_id++) { 
-                $sql = "SELECT club_id, club_name, associations, club_school, status, domain FROM clubs WHERE club_id = ?";
+                $sql = "SELECT club_id, club_school, status, domain, created_at FROM clubs WHERE club_id = ?";
                 $stmt = mysqli_prepare($link, $sql);
 
                 mysqli_stmt_bind_param($stmt, "i", $param_id);
                 $param_id = $club_ascending_id;
                 if (mysqli_stmt_execute($stmt) == false) { $_SESSION['sql_err'] = "Sorry! A visual element on this page could not be displayed for server issues.";}
                 mysqli_stmt_store_result($stmt);
-                mysqli_stmt_bind_result($stmt, $club_id_temp, $club_name_temp, $associations_temp, $club_school_temp, $status_temp, $domain_temp);
+                mysqli_stmt_bind_result($stmt, $club_id_temp, $club_school_temp, $status_temp, $domain_temp, $created_at);
                 if(mysqli_stmt_fetch($stmt)){
                   
             ?>
@@ -382,14 +382,14 @@ window.onload = function() {
             <?php if(getClubLogo($link, $domain_temp) == "f") { ?>
               <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid">
               <?php } else { ?>
-                <img src="<?php echo htmlspecialchars(getClubLogo($link, $domain_temp)); ?>" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid">
+                <img src="<?php echo htmlspecialchars(getClubLogo($link, $domain_temp)); ?>" alt="<?php echo htmlspecialchars($club_school_temp); ?>" class="img-fluid">
               <?php } ?>
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
               <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2><?php echo htmlspecialchars($club_name_temp) ?></h2>
-                <strong>Study Pacts: <?php echo htmlspecialchars($associations_temp) ?></strong>
+                <h2><?php echo htmlspecialchars($club_school_temp) ?></h2>
+                <strong>Year Joined</strong> <?php echo gmdate("Y", $created_at);?>
               </div>
               <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
                 <?php if($domain_temp == "panicstudy.com") {?><i class="fa-solid fa-globe"></i> <?php } else { ?><span class="icon-room"></span><?php } ?> <?php echo htmlspecialchars($club_school_temp); ?>

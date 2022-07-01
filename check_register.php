@@ -1,10 +1,10 @@
 <?php
 session_start();
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-$_SESSION['page'] = "Account Registration";
-$displayHeadFoot = false;
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+$return_location = "https://".$_SERVER["HTTP_HOST"]."/login";
 
 
 if (checkLI()) {
@@ -22,6 +22,12 @@ $email = $_SESSION['email_temp']; */
 
 $email = $_POST["email"];
 
+if(getName($link, $email)) {
+    $_SESSION['email_err'] = "taken";
+    header('Location: '.$return_location.'');
+    exit();
+}
+
 // split on @ and return last value of array (the domain)
 $explode = explode('@', $email);
 $domain = end($explode);
@@ -33,6 +39,10 @@ if(!getClubID($link, $domain)) {
 } else {
     $scenario = 1;
 }
+
+$_SESSION['page'] = "Account Registration";
+$displayHeadFoot = false;
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 ?>
 
@@ -187,20 +197,24 @@ if(!getClubID($link, $domain)) {
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
             <!-- Become an ambassador VIDEO --> 
-              <img src="images/about-domains.png" alt="Image" class="img-fluid img-shadow">
+              <img src="https://jiekaitao.github.io/assets/ps-img/help_wanted_ambassador.gif" class="img-fluid img-shadow">
             </a>
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0" style='text-align: left;'>
             <h2 class="section-title mb-3">We need your help...</h2>
             <p class="lead"><b>Panic Study Ambassadors</b> are high school students who light the path to quality peer tutoring for their schools and communities.</a></p>
             <br>
-            <p>We can't find any records of an online study club associated with the email domain "<b style='color: blue;'><?php echo htmlspecialchars($domain); ?></b>". This is where <i>you</i> come in!</p>
+            <p>Given your email domain, "<b style='color: blue;'><?php echo htmlspecialchars($domain); ?></b>", it seems that your school has not created a study club with us yet.
+            <br>
+            <br> This is where <i>you</i> come in!</p>
             <br>
             <p>If you are interested, you have a few options of contacting us:</p>
             <ol>
                 <li>Here's our <a href='https://discord.gg/286AvPhQaU' target="_blank"><b>Discord Server</b> <i class="fa-solid fa-up-right-from-square"></i></a></li>
                 <li>Or email us directly: <b>jietao@panicstudy.com</b></li>
             </ol>
+            <br>
+            <b>We hope that you join us in spreading free accessible peer tutoring to schools across the country! Thank you.</b>
             <br>
           </div>
         </div>
@@ -246,7 +260,6 @@ $.toast({
     loader: true,  // Whether to show loader or not. True by default
     loaderBg: '#9ec600',  // Background color of the toast loader
 });
-console.log("Error Message Displayed");
 </script>
 <?php } ?>     
 
