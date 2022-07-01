@@ -365,13 +365,13 @@ window.onload = function() {
           for ($club_ascending_id = 1; $club_ascending_id <= 3; $club_ascending_id++) { 
                 $sql = "SELECT club_id, club_school, status, domain, created_at, school_state FROM clubs WHERE club_id = ?";
                 $stmt = mysqli_prepare($link, $sql);
-
                 mysqli_stmt_bind_param($stmt, "i", $param_id);
+                mysqli_stmt_execute($stmt);
                 $param_id = $club_ascending_id;
                 mysqli_stmt_store_result($stmt);
                 mysqli_stmt_bind_result($stmt, $club_id_temp, $club_school_temp, $status_temp, $domain_temp, $created_at, $school_state);
-                $statev = $us_state_names[$school_state];
                 if(mysqli_stmt_fetch($stmt)){
+                  $statev = $us_state_names[$school_state];  
                   
             ?>
             <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
