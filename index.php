@@ -363,14 +363,15 @@ window.onload = function() {
 
           <?php
           for ($club_ascending_id = 1; $club_ascending_id <= 7; $club_ascending_id++) { 
-                $sql = "SELECT club_id, club_school, status, domain, created_at FROM clubs WHERE club_id = ?";
+                $sql = "SELECT club_id, club_school, status, domain, created_at, school_state FROM clubs WHERE club_id = ?";
                 $stmt = mysqli_prepare($link, $sql);
 
                 mysqli_stmt_bind_param($stmt, "i", $param_id);
                 $param_id = $club_ascending_id;
                 if (mysqli_stmt_execute($stmt) == false) { $_SESSION['sql_err'] = "Sorry! A visual element on this page could not be displayed for server issues.";}
                 mysqli_stmt_store_result($stmt);
-                mysqli_stmt_bind_result($stmt, $club_id_temp, $club_school_temp, $status_temp, $domain_temp, $created_at);
+                mysqli_stmt_bind_result($stmt, $club_id_temp, $club_school_temp, $status_temp, $domain_temp, $created_at, $school_state);
+                $statev = $us_state_abbrevs_names[$school_state];
                 if(mysqli_stmt_fetch($stmt)){
                   
             ?>
