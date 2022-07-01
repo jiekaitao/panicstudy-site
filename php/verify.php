@@ -73,14 +73,6 @@ if (isset($_GET['verhash'])) {
                         }
                         exit();
 
-                    } elseif ($status == 'unverified.student.educator') {
-
-                        $param_newstatus = 'member.student.educator';
-                        mysqli_stmt_execute($stmt);
-                        $_SESSION['verified'] = "justdid";
-                        header('location: https://'.$_SERVER["HTTP_HOST"].'');
-                        exit();
-
                     } else {
 
                         $_SESSION['verified'] = "alreadydid";

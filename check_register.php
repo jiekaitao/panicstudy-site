@@ -34,8 +34,6 @@ if(!getClubID($link, $domain)) {
     $scenario = 1;
 }
 
-
-$scenario = 1;
 ?>
 
 <style>
@@ -88,107 +86,128 @@ $scenario = 1;
 
 <?php if($scenario == 1) { 
 
-$clubImgSrc = getClubLogo($link, $domain); 
+    $clubImgSrc = getClubLogo($link, $domain); 
 
-if($clubImgSrc == 'f') { 
-    $clubImg = false; 
-} else {
-    $clubImg = true;
-}
-?>
-    
-<br>
-<br>
-<br>
-
-<div class="container">
-    <div class="row">
-
-
-
-
-
-
-    <div class="column" style='position: relative; right: 140px;'>
-        <div style='margin-left: 50px;'>
+    if($clubImgSrc == 'f') { 
+        $clubImg = false; 
+    } else {
+        $clubImg = true;
+    }
+    ?>
         
-        
-        <b style='color: green;'>You're club is ready for you.</b> <br>Your school has already created an online study club on Panic Study.
-        <?php } ?>
-        <br>
-        <div style='width: 250px;'><hr></div>
+    <br>
 
-        <?php if($scenario == 1) { ?>
-        <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/register.php" method="post">
-        <div class="form-group"><label for="email"><strong>Email Address&nbsp;</strong><br></label><input class="form-control" type="email" placeholder='Ex. example@panicstudy.org' value="<?php echo $email; ?>" name="email" required></div>
-        <br>
-        <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;</strong><br></label><input class="form-control" type="name" placeholder='Ex. Benedict Cumberbatch' name="name" required></div>
-        <br>
-        <div class="form-group"><label for="email"><strong>Password&nbsp;</strong><br></label><input class="form-control" type="password" placeholder='Min Length 6 Characters' name="password" required></div>
-        <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
-        <br>
-        <div class="form-group"><button class="btn btn-primary btn-sm" type="submit" style='width: 150px; height: 50px;' onclick="grecaptcha.execute();">Let's Do This! </button></div>
-        </form>
-        <?php } ?>
+    <div class="container">
+        <div class="row">
+
+
+
+
+
+
+        <div class="column" style='position: relative; right: 140px;'>
+            <div style='margin-left: 50px;'>
+            
+            
+            <b style='color: green;'>You're club is ready for you.</b> 
+            <br>Your school has already created an online study club on Panic Study.
+            <br>We just need a bit more info from you...
+
+            <br>
+            <div style='width: 250px;'><hr></div>
+
+            <?php if($scenario == 1) { ?>
+            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/register.php" method="post">
+            <div class="form-group"><label for="email"><strong>Email Address&nbsp;</strong><br></label><input class="form-control" type="email" placeholder='Ex. example@panicstudy.org' value="<?php echo $email; ?>" name="email" required disabled></div>
+            <br>
+            <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;</strong><br></label><input class="form-control" type="name" placeholder='Ex. Benedict Cumberbatch' name="name" required></div>
+            <br>
+            <div class="form-group"><label for="email"><strong>Password&nbsp;</strong><br></label><input class="form-control" type="password" placeholder='Min Length 6 Characters' name="password" required></div>
+            <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
+            <br>
+            <div class="form-group"><button class="btn btn-primary btn-sm" type="submit" style='width: 150px; height: 50px;' onclick="grecaptcha.execute();">Let's Do This! </button></div>
+            </form>
+            <?php } ?>
+
+            </div>
+        </div>
+        
+
+
+
+
+
+
+
+
+
+        <div class="column" style='position: relative; left: 170px;'>
+
+            <?php 
+                $created_at = intval(getClubFoundingDate($link, $domain)); 
+                $date = new DateTime();
+                $date->setTimestamp($created_at);
+                ?>
+                <div class="bg-light p-3 border rounded mb-4">
+                <h3 class="text-primary  mt-3 h5 pl-3 mb-3">Club Summary</h3>
+                <ul class="list-unstyled pl-3 mb-0">
+
+                    <li class="mb-2"><strong class="text-black">Year Founded:</strong> <?php echo htmlspecialchars($date->format('Y') . "\n"); ?></li>
+                    <li class="mb-2"><strong class="text-black">Member Count:</strong> <?php echo htmlspecialchars(getClubUserCount($link, getClubID($link, $domain))); ?></li>
+                </ul>
+                </div>
+
+
+
+        <?php if($clubImg) { ?><img src="<?php echo $clubImgSrc; ?>" style='border-radius: 15px; width: 400px; height: auto; position: relative;'><br><?php } ?>
+        <?php if(!$clubImg) { ?><img src="https://jiekaitao.github.io/assets/ps-img/front-page-logo.png" style='border-radius: 15px; width: 400px; height: auto; position: relative;'><br><?php } ?>
+        </div> 
+
+
+
+
+
+
+
+
+
+
+
 
         </div>
-      </div>
-    
-
-
-
-
-
-
-
-
-
-      <div class="column" style='position: relative; left: 170px;'>
-
-        <?php if($scenario == 1) { 
-            $created_at = intval(getClubFoundingDate($link, $domain)); 
-            $date = new DateTime();
-            $date->setTimestamp($created_at);
-            ?>
-            <div class="bg-light p-3 border rounded mb-4">
-              <h3 class="text-primary  mt-3 h5 pl-3 mb-3">Club Summary</h3>
-              <ul class="list-unstyled pl-3 mb-0">
-
-                <li class="mb-2"><strong class="text-black">Year Founded:</strong> <?php echo htmlspecialchars($date->format('Y') . "\n"); ?></li>
-                <li class="mb-2"><strong class="text-black">Member Count:</strong> <?php echo htmlspecialchars(getClubUserCount($link, getClubID($link, $domain))); ?></li>
-              </ul>
-            </div>
-        <?php } ?>
-
-
-
-      <?php if($clubImg) { ?><img src="<?php echo $clubImgSrc ?>" style='border-radius: 15px; width: 400px; height: auto; position: relative;'><br><?php } ?>
-      <?php if(!$clubImg) { ?><img src="https://jiekaitao.github.io/assets/ps-img/front-page-logo.png" style='border-radius: 15px; width: 400px; height: auto; position: relative;'><br><?php } ?>
-    </div> 
-
-
-
-
-
-
-
-
-
-
-
-
     </div>
-</div>
 
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+
+<?php } elseif( $scenario = 2 ) { ?>
+    <br>
+    <section class="site-section pt-0">
+    <br>
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
+            <!-- Become an ambassador VIDEO --> 
+              <img src="images/about-domains.png" alt="Image" class="img-fluid img-shadow">
+            </a>
+          </div>
+          <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0" style='text-align: left;'>
+            <h2 class="section-title mb-3">We need your help...</h2>
+            <p class="lead"><b>Panic Study Ambassadors</b> are high school students who light the path to quality peer tutoring for their schools and communities.</a></p>
+            <br>
+            <p>We can't find any records of an online study club associated with the email domain "<b style='color: blue;'><?php echo htmlspecialchars($domain); ?></b>". This is where <i>you</i> come in!</p>
+            <br>
+            <p>If you are interested, you have a few options of contacting us:</p>
+            <ol>
+                <li>Here's our <a href='https://discord.gg/286AvPhQaU' target="_blank"><b>Discord Server</b> <i class="fa-solid fa-up-right-from-square"></i></a></li>
+                <li>Or email us directly: <b>jietao@panicstudy.com</b></li>
+            </ol>
+            <br>
+          </div>
+        </div>
+      </div>
+    </section>
+<?php } ?>
+
 <br>
 <br>
 

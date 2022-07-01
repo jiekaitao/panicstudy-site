@@ -1,7 +1,11 @@
 <?php
 session_start();
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
-if (isset($_SESSION['username']) && !empty($_SESSION['username'])) {
+
+if (checkLI()) {
+    //User is already logged in and should not be here
     header('location: https://'.$_SERVER["HTTP_HOST"].'');
     exit();
 }
@@ -15,6 +19,20 @@ if($_SESSION['captcha-verified']!=true) {
     $email    = $_SESSION["email-stored"];
     $password = $_SESSION["password-stored"];
 }
+
+// split on @ and return last value of array (the domain)
+$explode = explode('@', $email);
+$domain = end($explode);
+
+
+if(!getClubID($link, $domain)) {
+    //There is no currently existing club with the user's current domain
+    die("Error 55x - There exists no club with the user's given email domain.");
+} else {
+    $scenario = 1;
+}
+
+
 
     
 require './vendor/autoload.php';
