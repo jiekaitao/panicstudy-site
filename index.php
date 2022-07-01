@@ -326,7 +326,7 @@ window.onload = function() {
     <div id="snackbar">testing testing 123</div-->
 
 
-    <section class="site-section">
+    <!--section class="site-section">
       <div class="container">
 
         <div class="row mb-5 justify-content-center">
@@ -370,7 +370,7 @@ window.onload = function() {
                 $param_id = $club_ascending_id;
                 mysqli_stmt_store_result($stmt);
                 mysqli_stmt_bind_result($stmt, $club_id_temp, $club_school_temp, $status_temp, $domain_temp, $created_at, $school_state);
-                if(mysqli_stmt_fetch($stmt)){
+                mysqli_stmt_fetch($stmt);
                   $statev = $us_state_names[$school_state];  
                   
             ?>
@@ -392,7 +392,7 @@ window.onload = function() {
                 <strong>Year Joined</strong> <?php echo gmdate("Y", $created_at);?>
               </div>
               <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <?php if($school_state == 51) {?><i class="fa-solid fa-globe"></i> <?php } else { ?><span class="icon-room"></span><?php } ?> <?php echo htmlspecialchars($statev); ?>
+                <?php if($school_state == 51) {?><i class="fa-solid fa-globe"></i> <?php } else { ?><span class="icon-room"></span><?php } ?> <?php echo htmlspecialchars(ucfirst(strtolower($statev))); ?>
               </div>
               <div class="job-listing-meta">
                 <?php if($status_temp!="unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span> <?php } else { ?>
@@ -410,13 +410,13 @@ window.onload = function() {
             mysqli_stmt_close($stmt);
             
             }
-          }
+          
           ?>
 
 
 
 
-          <!--li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
+          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.html"></a>
             <div class="job-listing-logo">
               <img src="images/job_logo_1.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
@@ -553,7 +553,7 @@ window.onload = function() {
                 <span class="badge badge-success">Full Time</span>
               </div>
             </div>
-          </li-->
+          </li>
 
 
 
@@ -562,24 +562,24 @@ window.onload = function() {
 
         <div class="row pagination-wrap">
           <div class="col-md-6 text-center text-md-left mb-4 mb-md-0">
-            <span>Showing 1-7 Of <?php echo htmlspecialchars($row_cnt); ?> Online Study Clubs</span>
+            <span>Showing 1-3 Of <?php echo htmlspecialchars($row_cnt); ?> Online Study Clubs</span>
           </div>
           <div class="col-md-6 text-center text-md-right">
             <div class="custom-pagination ml-auto">
-              <!--a href="#" class="prev">Prev</a>
+              <a href="#" class="prev">Prev</a>
               <div class="d-inline-block">
               <a href="#" class="active">1</a>
               <a href="#">2</a>
               <a href="#">3</a>
               <a href="#">4</a>
               </div>
-              <a href="#" class="next">Next</a-->
+              <a href="#" class="next">Next</a>
             </div>
           </div>
         </div>
       </div>
 
-          <!--br>
+          <br>
           <br>
           <br>
           <div style="transform: scale(0.75);">
@@ -587,9 +587,9 @@ window.onload = function() {
           </div>
           <br>
           <br>
-          <br-->
+          <br>
 
-    </section>
+    </section-->
     <body id="next">
     <section class="py-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
