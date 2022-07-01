@@ -915,42 +915,5 @@ $.toast({
 <?php } ?> 
 
 
-
-
-
-
-
-<?php if($_SESSION['firsttime_msg']=="y") { 
-$_SESSION['firsttime_msg']="n";
-?>
-<script>
-$.toast({
-  heading: 'Information',
-  text: 'Bug reporting to support@panicstudy.com is extremely appreciated. Thank you.',
-  icon: 'info',
-  showHideTransition: 'fade', // fade, slide or plain
-  allowToastClose: true, // Boolean value true or false
-  hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-  textAlign: 'left',  // Text alignment i.e. left, right or center
-  loader: true,  // Whether to show loader or not. True by default
-}) 
-</script>
-
-
-
-<script>
-$.toast({
-    text: "Bulldogs: Please make sure you sign up with your <u><b>rivieraschools.com</b></u> email.", // Text that is to be shown in the toast
-    heading: 'PLEASE NOTE', // Optional heading to be shown on the toast
-    icon: 'info', // Type of toast icon
-    showHideTransition: 'fade', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-});
-</script>
-<?php } ?>
-
 </footer>
 </html>
