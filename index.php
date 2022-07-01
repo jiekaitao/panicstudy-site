@@ -591,7 +591,7 @@ window.onload = function() {
 
     </section-->
     <body id="next">
-    <section class="py-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
+    <section class="py-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg'); position: relative; bottom: 16px;">
       <div class="container">
         <div class="row align-items-center">
           <div class="col-md-8">
@@ -626,7 +626,6 @@ window.onload = function() {
                 <p class="lead">Share study resources, exchange peer tutoring resources, and build direct community involvement with an ad-free experience! In short, Panic Study is an assist hub for students. Run by students.</p>
               </div>
             </div>
-
           </div>
           <!--div class="col-6 col-lg-3 col-md-6 text-center">
             <img src="images/logo_mailchimp.svg" alt="Image" class="img-fluid logo-1">
@@ -653,10 +652,6 @@ window.onload = function() {
           <div class="col-6 col-lg-3 col-md-6 text-center">
             <img src="images/logo_airbnb.svg" alt="Image" class="img-fluid logo-8">
           </div-->
-          
-          
-        <!--  {placeholder; insert participating schools here?} -->
-        
         
         </div>
       </div>
