@@ -13,13 +13,6 @@ if (checkLI()) {
     exit();
 }
 
-/*
-if(isset($_POST["email"])) {
-    $_SESSION['email_temp'] = $_POST["email"];
-}
- 
-$email = $_SESSION['email_temp']; */
-
 $email = $_POST["email"];
 
 if(getName($link, $email)) {
@@ -36,6 +29,8 @@ $domain = end($explode);
 if(!getClubID($link, $domain)) {
     //There is no currently existing club with the user's current domain
     $scenario = 0;
+} elseif(getClubID($link, $domain) && (getClubStatus($link, $domain) == "uninitiated")) {
+    $scenario = 2;
 } else {
     $scenario = 1;
 }
@@ -197,7 +192,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 
-<?php } elseif( $scenario = 2 ) { ?>
+<?php } elseif( $scenario == 0 ) { ?>
     <br>
     <section class="site-section pt-0">
     <br>
@@ -228,6 +223,31 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </div>
       </div>
     </section>
+<?php } elseif($scenario == 2) { ?>
+
+<br>
+<section class="site-section pt-0">
+<br>
+    <div class="container">
+    <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
+            <img src="https://jiekaitao.github.io/assets/ps-img/bear.jpg" class="img-fluid img-shadow">
+        </a>
+        </div>
+        <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0" style='text-align: left;'>
+        <h2 class="section-title mb-3">You did everything right but...</h2>
+        <p class="lead"><b>We are unable to create an account for you right now.</b></p>
+        <br>
+        <p>Your school's administrator created a Panic Study account but they need to verify it first by clicking the email verification link.</p>
+        <br>
+        <br>Once your school's administrator has a verified account, your school's study club will be open for sessions!</p>
+        <br>
+        <p></p>
+        </div>
+    </div>
+    </div>
+</section>
+
 <?php } ?>
 
 <br>
