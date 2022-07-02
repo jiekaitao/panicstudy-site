@@ -704,7 +704,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
             <li>If you are tutoring people from the same school, you will have <u>access to their school email addresses</u>.
                 If they are not responding in the session group chat, <b>write them an email</b>.</li>
             <li>If you are tutoring people in a study pact, which are connections of tutoring services between schools, foster homes, or other locations, 
-              then we will give you an email address that fowards to them.</li>
+              then we will give you an email address that forwards to them.</li>
         </ol>
         <hr>
       </div>
@@ -1191,7 +1191,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
                   <li><b>Community Service Hours</b> - You will recieve the session's time multiplied by your admin's time multiplier.</li>
                   <li><b>General Meeting Details</b> - There will always be a math tutor and a grammar tutor alternating between sharing questions from their
                   question pools. There will be 4-6 tutees (of similar SAT/ACT scores) in the Zoom room. Please be reliable! Double-check your schedules and only
-                  cancel when there is an emergency. We have to manually replace absent tutors in the programming code and this takes 
+                  cancel when there is an emergency. We have to manually replace absent tutors in the database and this takes 
                   a while!</li>
                   <li><b>Tutoring</b> - You will need to do the following before, during, and after you tutor each session: 
                     <ol>
@@ -1201,7 +1201,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
                       <li><b>Arrange the meeting</b> by contacting your group via the session group chat.</li>
                       <li><b>Introduce yourselves</b> with your names, grade level, and school.</li>
                       <!--li><b>Tutor 1</b> will take role by marking who is in the meeting.</li-->
-                      <li><b>Tutor 2</b> will read the short script found next to the question pool in the meantime.</li>
+                      <li><b>Tutor 2</b> will read the short script sent via email in the meantime.</li>
                       <li><b>When the tutoring starts</b>, you and your partner tutor will alternate between
                       tutoring and updating your tutees' PSPs.</li>
                       <li><b>When you are the active tutor</b>, share your screen containing the SAT/ACT question
@@ -1242,7 +1242,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
                 Here is some information regarding the quiz:
                 <ul>   
                   <li><b>Time Counter</b> - Because this technically an open-textbook quiz, there is a time counter.
-                  This time may be sent to your school's club administrator <b>if it is too <u>high</u></b>.</li>
+                  This time may be sent to your school's administrator <b>if it is too <u>high</u></b>.</li>
                   <li><b>Question Count</b> - There are only <b>9</b> MCQ questions.</li>
                   <li><b>Passing Score</b> - To pass, you need to get 7 right.</li>
                   <li><b>Lock Down</b> - The website will lock down for you during the test. You won't be able to access the 
