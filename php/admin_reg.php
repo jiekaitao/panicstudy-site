@@ -208,7 +208,7 @@ $uid = getUserIDFromEmail($link, $email);
 $sql = "INSERT INTO clubs (club_school, domain, created_at, created_by, school_state, school_type, logo) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
 $stmt = mysqli_prepare($link, $sql);
-mysqli_stmt_bind_param($stmt, "ssiiiis", $ref_school_name, $ref_domain, $ref_time, $ref_uid, $ref_school_state, $ref_school_type, "f");
+mysqli_stmt_bind_param($stmt, "ssiiiis", $ref_school_name, $ref_domain, $ref_time, $ref_uid, $ref_school_state, $ref_school_type, $ref_logo);
 
 $ref_school_name = $school_name;
 $ref_domain = $domain;
@@ -216,6 +216,7 @@ $ref_time = time();
 $ref_uid = $uid;
 $ref_school_state = $school_state;
 $ref_school_type = $school_type;
+$ref_logo = "f";
 
 mysqli_stmt_execute($stmt);
 mysqli_stmt_close($stmt);

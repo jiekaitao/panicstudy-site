@@ -538,12 +538,12 @@ $_SESSION['captcha-verified'] = false;
 		<div class="overlay">
 			<div class="overlay-panel overlay-left">
 				<h1>Welcome Back!</h1>
-				<p>If you dont need to register a new account, click here to login.</p>
+				<p>If you don't need to register a new account, click here to login.</p>
 				<button class="ghost" id="signIn">Sign In</button>
 			</div>
 			<div class="overlay-panel overlay-right">
 				<h1>Hello, There!</h1>
-				<p>If you need to a new account, click here to register.</p>
+				<p>If you need a new account, click here to register.</p>
 
 				<button class="ghost" id="signUp" onclick="grecaptcha.execute()">Sign Up</button>
 			</div>
