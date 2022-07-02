@@ -1,4 +1,6 @@
 <?php session_start();
+
+die("Deactivated Page");
  
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");

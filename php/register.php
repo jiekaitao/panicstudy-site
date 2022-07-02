@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
@@ -11,9 +12,9 @@ if (checkLI()) {
 }
 
 if($_SESSION['captcha-verified']!=true) {
-    $_SESSION['name-stored'] = $_POST["name"];
-    $_SESSION['email-stored'] = $_POST["email"];
-    $_SESSION['password-stored'] = $_POST['password'];
+    $name = $_SESSION['name-stored'] = $_POST["name"];
+    $email = $_SESSION['email-stored'] = $_POST["email"];
+    $password = $_SESSION['password-stored'] = $_POST['password'];
 } else {
     $name     = $_SESSION["name-stored"];
     $email    = $_SESSION["email-stored"];

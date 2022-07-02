@@ -47,6 +47,13 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 ?>
 
 <style>
+
+    .disabled{
+    pointer-events:none;
+    background: #D8D8D8;
+    }
+
+
     table {
       font-family: arial, sans-serif;
       border-collapse: collapse;
@@ -128,11 +135,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
             <?php if($scenario == 1) { ?>
             <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/register.php" method="post">
-            <div class="form-group"><label for="email"><strong>Email Address&nbsp;</strong><br></label><input class="form-control" type="email" placeholder='Ex. example@panicstudy.org' value="<?php echo $email; ?>" name="email" required disabled></div>
+            <div class="form-group"><label for="email"><strong>Email Address&nbsp;&#128274;</strong><br></label><input class="form-control disabled" name="email" type="email" value="<?php echo $email; ?>"></div>
+
             <br>
             <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;</strong><br></label><input class="form-control" type="name" placeholder='Ex. Benedict Cumberbatch' name="name" required></div>
             <br>
-            <div class="form-group"><label for="email"><strong>Password&nbsp;</strong><br></label><input class="form-control" type="password" placeholder='Min Length 6 Characters' name="password" required></div>
+            <div class="form-group"><label for="password"><strong>Password&nbsp;</strong><br></label><input class="form-control" type="password" placeholder='Min Length 6 Characters' name="password" required></div>
             <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
             <br>
             <div class="form-group"><button class="btn btn-primary btn-sm" type="submit" style='width: 150px; height: 50px;' onclick="grecaptcha.execute();">Let's Do This! </button></div>
