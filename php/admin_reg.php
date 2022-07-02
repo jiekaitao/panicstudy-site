@@ -163,6 +163,7 @@ $param_status = "unverified";
 $param_job_title = $job_title;
 
 
+/*
 // Attempt to execute the prepared statement
 if (mysqli_stmt_execute($stmt)) {
     if (checkdnsrr($domain, "MX")) {
@@ -188,6 +189,8 @@ if (mysqli_stmt_execute($stmt)) {
         $_SESSION['red_general'] = "Error 000005x - Verification email unable to send. Please contact us. Sorry!";
     }
 }
+*/
+
 
 // Close statement
 mysqli_stmt_close($stmt);
@@ -202,6 +205,16 @@ $uid = getUserIDFromEmail($link, $email);
 
 
 
+// Prepare an insert statement
+$sql = "INSERT INTO clubs (club_school, domain, created_at, created_by, school_state, school_type, logo) VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+$stmt = mysqli_prepare($link, $sql);
+//Time must be passed in by reference variable.
+$time = time();
+mysqli_stmt_bind_param($stmt, "ssiiiis", $school_name, $domain, $time, $uid, $school_state, $school_type, "f");
+mysqli_stmt_execute($stmt);
+mysqli_stmt_close($stmt);
 
 
-echo 'f';
+echo 'Club & Account Created';
+
