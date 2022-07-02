@@ -25,8 +25,7 @@ if (checkLI()) {
 
 //Clubs Scenarios
 //0 - Not logged in
-//1 - Logged in and club exists BUT not verified (Clubs are now always created by admins first)
-//2 - Logged in and club exists and user is verified (in club)
+//1 - Logged in and club exists and user is verified (in club)
 ?>
 
 <!doctype html>
@@ -144,69 +143,6 @@ if($scenario == 0) {
 
 
 
-
-
-<?php
-//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-//                                                     Scenario 1                                               //
-//                                                                                                              //
-//                          User is logged in, club exists, but user is not verified                            //
-//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-
-if($scenario == 1) {
-?>
-<section class="site-section" id="next-section">
-          <div class="container groove" style='margin-top: 15px;'>
-            <div class="row" style='margin-top: 45px;'>
-              <div class="col-lg-6 mb-5 mb-lg-0">
-                <center>
-                <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 150px;'></i>
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 220px;'>Please <b>verify your account</b>.</a>
-              </center>
-              </div>
-              </div>
-              <div class="col-lg-5 ml-auto">
-              <hr width="1" size="500">
-                <div class="p-4 mb-3 bg-white">
-                  <h3 class="mb-0 font-weight-bold" style='font-size: 0.9em;'>Club Participation Roadmap</h3>
-                  <br>
-                  <div style='opacity: 1;'>
-                  <p class="mb-0 font-weight-bold">Step 1 <i class="fas fa-rocket"> </i></p>
-                  <p class="mb-4">Get your school to create an administrative account.</p>
-                  </div>
-                  <hr>
-                  <div style='opacity: 0.5;'>
-                  <p class="mb-0 font-weight-bold">Step 2 <i class="fa-solid fa-person-circle-check"></i></p>
-                  <p class="mb-4">Register your account and verify it through email.</p>
-                  </div>
-                  <div style='opacity: 0.3;'>
-                  <p class="mb-0 font-weight-bold">Step 3 <i class="fas fa-school"> </i></p>
-                  <p class="mb-4">Enlist as a tutor or sign up as a tutee via the tutoring programs your school offers!</p>
-                  </div>
-                  <br>
-                  <!--div style='opacity: 0.09;'>
-                  <p class="mb-0 font-weight-bold">Step 4 (Optional) <i class="fas fa-school"></i> <i class="fas fa-heart"></i> <i class="fas fa-school"></i></p>
-                  <p class="mb-0">Request that your school participate in study pacts. <i>This feature is coming soon...</i> (Level 2 Validation)</p>
-                  </div>
-                  <br-->
-                  <br>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-          </p>
-        </div>
-      </div>
-    </div>
-</section>
-<?php } ?>
-
-
-
-
-
 <?php
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 //                                                     Scenario 2                                               //
@@ -214,7 +150,7 @@ if($scenario == 1) {
 //                          User is logged in, club exists, and user is logged in (NOMINAL)                     //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
-if($scenario == 2) {
+if($scenario == 1) {
 ?>
 <section class="site-section" id="next-section">
           <div class="container groove" style='margin-top: 15px;'>
@@ -272,18 +208,6 @@ if($scenario == 2) {
 
 
 
-
-
-
-<br>
-<br>
-<!--center>
-<img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; align-content: center; width: 300px; height: auto; margin-top: 30px;">
-</center>
-<br>
-<br>
-<br>
-<br-->
 <br>
 <br>
 <br>
