@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 //If user is enrolled in primary club and the clubdomain is the user's own club, then redirect to a fuller view
-if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $clubdomain))) {
+if(getClubID($link, $_SESSION['domain']) == getClubID($link, $clubdomain)) {
   $_SESSION['directFullerViewForOwnClub'] = "true";
   header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/inspect');
   exit();
@@ -125,34 +125,14 @@ if (strlen($clubdomain) > 26) {
           </div>
           <div class="col-lg-4">
             <div class="row">
-              <!--div class="col-6">
-                <a href="#" class="btn btn-block btn-light btn-md"><span class="icon-heart-o mr-2 text-danger"></span>Save Job</a>
-              </div-->
-
-                <?php 
-                
-              if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $clubdomain)) == true) {
-                //The $clubdomain provided is the user's primary school and the user is enrolled ?>
-
-                  <!--a href="https://<?php echo $_SERVER['HTTP_HOST']?>/portal" class="btn btn-block btn-primary btn-md">Club Portal &#8594;</a-->
-                
-              <?php } 
-              
-              if((checkEnrollment($link, $_SESSION['id'], getClubID($link, $clubdomain)) == false) && ($_SESSION['domain'] == $clubdomain)) {
-                //The $clubdomain provided is the user's primary school and the user is NOT enrolled ?>
-                <br>
-                <br>
-
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']?>/c/enroll" style='align:right;' class="btn btn-block btn-primary btn-md">Enroll &#8594;</a>
-                
-                <br>
-                <br>
-              <?php } ?>
 
 
 
 
 
+
+
+            
             </div>
           </div>
         </div>
