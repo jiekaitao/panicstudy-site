@@ -443,16 +443,8 @@ if($headerMode == 2) {
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <?php 
             //Check if user is enrolled in the primary club
-            if($_SESSION['loggedin']==true) {
-              if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $domain))) {
-
-
+            if(checkLI()) {
               checkSetActive("c/psp", "Personal Study Plan", "PSP"); 
-
-              } else {
-
-                checkSetActive("c/psp", "Personal Study Plan", "PSP"); 
-              }
             } else {
               checkSetActive("c/psp", "Personal Study Plan", "PSP"); 
             }

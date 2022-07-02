@@ -102,7 +102,7 @@
   </div>
 
 
-  <?php if(getTutorStatus($link, $_SESSION['id']) == false) { ?>
+  <?php if(getTutorTrainingStatus($link, $_SESSION['id']) == 0) { ?>
 <section class="site-section" id="next-section">
   <div class="container groove" style='bottom: 15px; border-radius: 45px;'>
     <div class="row" style='margin-top: 45px;'>
@@ -170,7 +170,7 @@
 
 
 
-<?php } elseif(getTutorStatus($link, $_SESSION['id']) == "training") { ?>
+<?php } elseif(getTutorTrainingStatus($link, $_SESSION['id']) == 1) { ?>
 
 
 
@@ -252,7 +252,7 @@
 
 
 
-<?php } elseif(getTutorStatus($link, $_SESSION['id']) == "standby" || "enlisted" || "tutoring") { ?>
+<?php } elseif(getTutorTrainingStatus($link, $_SESSION['id']) == 2) { ?>
 
   <section class="site-section" id="next-section">
 <div class="container groove" style='bottom: 15px; border-radius: 45px; color: purple;'>
@@ -335,8 +335,6 @@
 <br>
 <br>
 <br>
-
-
 <br>
 <br>
 <br>

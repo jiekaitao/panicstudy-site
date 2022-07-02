@@ -82,6 +82,9 @@ array_unshift($us_state_names, "0-index to 1-index conversion Buffer");
 //                                                                                                              //
 //                      Most functions here need a user_id and club_id to cross compare with.                   //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+/*
+//DEPRECATED FUNCTION
 function checkEnrollment($link, $user_id, $club_id) {
     $sql = "SELECT assoc_time FROM in_clubs WHERE user_id = ? AND club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -101,12 +104,15 @@ function checkEnrollment($link, $user_id, $club_id) {
 }
 
 //A derivitive of the above function:
+//DEPRECATED FUNCTION
 function bootNotEnrolled($link, $domain) {
     if(!checkEnrollment($link, $_SESSION['id'], getClubID($link, $domain))) {
         $_SESSION['not_enrolled'] = "true";
         header('Location: https://'.$_SERVER["HTTP_HOST"].'');
     }
 }
+*/
+
 
 function getRole($link, $user_id, $club_id) {
     //Gets a user's role in a club (Does not have to necessarily be the user's club)
