@@ -55,7 +55,7 @@
          "type":"multiple",
          "difficulty":"hard",
          "question":"Larry has been automatically assigned tutor 1 while you have been assigned tutor 2. What are your responsibilities during the meeting?",
-         "correct_answer":"Tutor 1 takes role by marking who is in the meeting while tutor 2 will read the short script in the meantime.",
+         "correct_answer":"Tutor 1 contacts missing attendees while tutor 2 reads the short script in the meantime.",
          "incorrect_answers":[
             "Tutor 2 takes role by marking who is in the meeting while tutor 1 will read the short script in the meantime.",
             "Tutor 1 is the math tutor while tutor 2 is the grammar tutor.",
