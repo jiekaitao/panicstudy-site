@@ -8,7 +8,7 @@ if ($_SESSION['loggedin']==true) {
 
 if ($_SESSION['loggedin']==true) {
   if($_SESSION['status']!="unverified") {
-    if(getClubName($link, $_SESSION['domain']) != false) {
+    if(getClubID($link, $_SESSION['domain']) != false) {
       //User is logged in, verified, and club exists
 
       if(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain'])) == false) {
@@ -24,7 +24,7 @@ if ($_SESSION['loggedin']==true) {
 
 if ($_SESSION['loggedin']==true) {
   if($_SESSION['status']!="unverified") {
-    if(getClubName($link, $_SESSION['domain']) == false) {
+    if(getClubID($link, $_SESSION['domain']) == false) {
       //User is logged in, and verified but club does not exist. Count how many 
       //verified members sharing domain.
 

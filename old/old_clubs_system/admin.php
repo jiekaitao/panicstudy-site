@@ -1,5 +1,5 @@
 <?php 
-
+die("disabled page");
 if($_SESSION['status'] == "admin") {
     //config inhereted
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");

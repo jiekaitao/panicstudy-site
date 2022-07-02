@@ -24,9 +24,8 @@ if(getClubID($link, $_SESSION['domain']) == getClubID($link, $clubdomain)) {
 
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
-if ($clubdomain != "null" && getClubName($link, $clubdomain) != false) {
+if ($clubdomain != "null" && getClubID($link, $clubdomain) != false) {
 //club domain is given and is valid
-$club_name = getClubName($link, $clubdomain);
 $created_at = intval(getClubFoundingDate($link, $clubdomain));
 $school_state = getClubState($link, $clubdomain);
 $school_name = getClubSchool($link, $clubdomain);
@@ -51,7 +50,7 @@ $student_count = getClubUserCount($link, getClubID($link, $clubdomain));
 }
 
 if($clubdomain != "null") {
-  if(getClubName($link, $clubdomain) == false) {
+  if(getClubID($link, $clubdomain) == false) {
     //User entered club through get or post does not exist
   }
 }
@@ -132,7 +131,7 @@ if (strlen($clubdomain) > 26) {
 
 
 
-            
+
             </div>
           </div>
         </div>

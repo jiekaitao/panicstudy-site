@@ -105,8 +105,6 @@ if(!isset($displayHeadFoot)) {
   $displayHeadFoot = true;
 };
 
-if($_SESSION['status'] == "admin") {require_once($_SERVER['DOCUMENT_ROOT']."/imports/admin.php");}
-
 ?>
 
 

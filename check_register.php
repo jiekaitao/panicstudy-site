@@ -29,10 +29,14 @@ $domain = end($explode);
 if(!getClubID($link, $domain)) {
     //There is no currently existing club with the user's current domain
     $scenario = 0;
-} elseif(getClubID($link, $domain) && (getClubStatus($link, $domain) == "uninitiated")) {
+} elseif(getClubID($link, $domain) && (getClubStatus($link, $domain) == 0)) {
+    //Club is uninitiated
     $scenario = 2;
-} else {
+} elseif(getClubStatus($link, $domain) >= 1) {
+    //Club is ready to take in new sign ups
     $scenario = 1;
+} else {
+    die("Error 8844x - Situation unaccounted for");
 }
 
 $_SESSION['page'] = "Account Registration";

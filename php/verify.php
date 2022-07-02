@@ -64,9 +64,9 @@ if (isset($_GET['verhash'])) {
 
                         if($uid == getClubCreatedBy($link, $domain)) {
                             //The user who just verified their account is an administrator. Initiate club!
-                            updateClubStatus($link, "unverified", $domain);
+                            updateClubStatus($link, 1, $domain);
                             updateUserStatus($link, "admin", $uid);
-                            $_SESSION['green_general'] = "Thank you. Your school's online study club is now active. Your students can register and tutor. Please consider looking at the portal (top right of your screen) to see options exclusive to you.";
+                            $_SESSION['club_created'] = true;
                         }
 
                         $_SESSION['verified'] = "justdid";
