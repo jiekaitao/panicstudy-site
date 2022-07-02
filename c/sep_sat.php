@@ -11,22 +11,14 @@
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
     $cid = getClubID($link, $_SESSION['domain']);
 
     $user_id = $_SESSION['id'];
 
-    if((CheckEnrollment($link, $user_id, $cid) == false)) {
-      $_SESSION['NoticeNotEnrolled'] = "true";
+    if(!checkLI()) {
+      $_SESSION['NotLoggedIn'] = "true";
       header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
-      //Be sure to include exit, otherwise the new session variables don't save
-      exit();
-    }
-
-
-    if(getClubStatus($link, $_SESSION['domain'])=="unverified" || 0) {
-      $_SESSION['NoticeNotEnrolled'] = "true";
-      header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
-      //Be sure to include exit, otherwise the new session variables don't save
       exit();
     }
 

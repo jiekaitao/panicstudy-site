@@ -10,23 +10,15 @@
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
     $club_id = getClubID($link, $_SESSION['domain']);
 
-    if((CheckEnrollment($link, $_SESSION['id'], $club_id) == false)) {
-      $_SESSION['NoticeNotEnrolled'] = "true";
+    if(!checkLI()) {
+      $_SESSION['NotLoggedIn'] = "true";
       header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
       //Be sure to include exit, otherwise the new session variables don't save
       exit();
     }
-
-
-    if(getClubStatus($link, $_SESSION['domain'])=="unverified" || 0) {
-      $_SESSION['NoticeNotEnrolled'] = "true";
-      header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
-      //Be sure to include exit, otherwise the new session variables don't save
-      exit();
-    }
-
 
     $_SESSION['page'] = "Getting Started as an SAT/ACT Tutor";
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");

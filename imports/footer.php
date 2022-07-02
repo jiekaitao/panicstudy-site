@@ -479,11 +479,11 @@ $.toast({
 
 
 
-<?php if ($_SESSION['NoticeNotEnrolled'] == "true") { $_SESSION['NoticeNotEnrolled'] = null; ?>
+<?php if ($_SESSION['NotLoggedIn'] == "true") { $_SESSION['NotLoggedIn'] = null; ?>
 <script>
     $.toast({
         heading: 'Notice',
-        text: 'You are not <?php if(!checkLI()) { ?>logged in or<?php } ?> enrolled in a club with level one validation, so we redirected you to the information page. <?php if(!checkLI()) { ?>(You might be enrolled in a club already, please log in if you are.)<?php } ?>',
+        text: "You are not logged in, so we redirected you to the information-only page. If you'd like to see information that concerns you, please sign in.",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
