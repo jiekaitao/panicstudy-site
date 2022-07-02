@@ -26,6 +26,7 @@ if (checkLI()) {
 //Clubs Scenarios
 //0 - Not logged in
 //1 - Logged in and club exists and user is verified (in club)
+//^ Everything is much more simplified. Users HAVE to be verified to even log into the site.
 ?>
 
 <!doctype html>
@@ -145,7 +146,7 @@ if($scenario == 0) {
 
 <?php
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-//                                                     Scenario 2                                               //
+//                                                     Scenario 1                                               //
 //                                                                                                              //
 //                          User is logged in, club exists, and user is logged in (NOMINAL)                     //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=

@@ -198,7 +198,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                   
                   <td>
                     <center>
-                    <i style='font-size: 75%;'>(As of now, document sharing is required.)</i>
+                    <i style='font-size: 75%;'>(As of now, tutees are mandated to share either what topic they are learning and/or a worksheet to go over with the tutor.)</i>
                       <br>
                     </center>
                   </td>
