@@ -8,15 +8,14 @@ $_SESSION["page"] = "portal";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 $scenario = 0;
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 
 $uid = $_SESSION['id'];
 $cid = getClubID($link, $_SESSION['domain']);
 $sid = getLastSessionID($link, $uid);
-$loggedin = checkLI();
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
@@ -538,8 +537,8 @@ if($tutor_code == 3) {
 
 
 <?php
-if ($scenario == 3) {
-  //User is in club b/c verified email
+if (checkLI()) {
+  //User is in club b/c verified email & logged in.
 ?>
 
 <a class="cardf grid-container" href="#" style='opacity: 0; height: 50%;'>
@@ -595,6 +594,15 @@ if ($scenario == 3) {
 
 
 
+<?php }  else { ?>
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+
 <?php } ?>
 
 </div>
@@ -602,6 +610,8 @@ if ($scenario == 3) {
 </div>
 </div>
 </div>
+
+
 
 
 

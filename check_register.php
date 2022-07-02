@@ -243,10 +243,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <p class="lead"><b>We are unable to create an account for you right now.</b></p>
         <br>
         <p>Your school's administrator created a Panic Study account but they need to verify it first by clicking the email verification link.</p>
-        <br>
-        <br>Once your school's administrator has a verified account, your school's study club will be open for sessions!</p>
-        <br>
-        <p></p>
+        <br>Once your school's administrator has a <b>verified account</b>, your school's study club will be open for sessions!</p>
         </div>
     </div>
     </div>

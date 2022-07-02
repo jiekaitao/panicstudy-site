@@ -1,3 +1,5 @@
+<?php die("Temporarily disabled"); ?>
+
 <!doctype html>
 <html lang="en">
 

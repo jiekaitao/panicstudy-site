@@ -5,9 +5,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsScenarios.php");
-
-
 ?>
 
 <!doctype html>

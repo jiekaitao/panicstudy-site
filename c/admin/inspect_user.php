@@ -20,13 +20,9 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
 $displayHeadFoot = false;
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
-//Three checks: For admin, for enrollment, and for shared clubID
+//Two checks: For admin and for shared clubID
 if ($_SESSION['status'] != "admin") {
     die("Error 3129x42 – Not admin");
-}
-
-if (!checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
-    die("Error 2347x19 – Not enrolled in primary club.");
 }
 
 if (getClubID($link, $_SESSION['domain']) != getClubID($link, getDomain($link, $_GET['id']))) {
