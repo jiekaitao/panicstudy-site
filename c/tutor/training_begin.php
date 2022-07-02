@@ -6,8 +6,8 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 
 
 $uid = $_SESSION['id'];
-if(getTrainingStep($link, $uid) != false) {die('Error 383.1x - User already has elevated training step.');}
-if(getTutorTrainingStatus($link, $uid) != 1) {die('Error 384.1x - User already has initiated SAT/ACT tutor training. (On step 1)');}
+if(getTrainingStep($link, $uid) != 1) {die('Error 383.1x - User already has elevated training step.');}
+if(getTutorTrainingStatus($link, $uid) != 0) {die('Error 384.1x - User already has initiated SAT/ACT tutor training. (On step 1)');}
 
 //The user is eligible to become a tutor
 if(getTutorStatus($link, $uid) == false) {
