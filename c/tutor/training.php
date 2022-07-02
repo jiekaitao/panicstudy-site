@@ -364,7 +364,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
         <b style='color: red;'>You and another</b> peer tutor will be in the session. The two of you will be responsible for the respective SAT&reg; sub-section you each enlisted for. There will always
         be one math tutor and one grammar tutor. You will be randomly assigned numbers. 
         
-        (Tutor 1 will take role while Tutor 2
+        (Tutor 1 checks if everyone is there and quickly email any missing tutors. Tutor 2 
         will read a short script. This short script can be found in the checklist of the session manager.)
         <br>
         <br>
@@ -727,7 +727,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
         </p>
         <hr>
         <ul>
-            <li><b style='color: darkslategrey;'>Topic</b> - <span style='color: black;'>"PS Tutoring - {Last Name of Tutor 1}, {Last Name of Tutor 2}"</span></li>
+            <li><b style='color: darkslategrey;'>Topic</b> - <span style='color: black;'>"SAT Tutoring w/ {First Name of Either Tutor} and {First Name of Other Tutor}"</span></li>
             <li><b style='color: darkslategrey;'>Meeting ID</b> - <span style='color: black;'>Generated (Don't use personal meeting ID)</span></li>
             <li><b style='color: darkslategrey;'>Waiting Room</b> - <span style='color: black;'>Enabled</span></li>
             <li><b style='color: darkslategrey;'>Video Options</b> - <span style='color: black;'>We <b>recommend</b> that you disable it at first
@@ -1200,7 +1200,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
                       email when this occurs. </li>
                       <li><b>Arrange the meeting</b> by contacting your group via the session group chat.</li>
                       <li><b>Introduce yourselves</b> with your names, grade level, and school.</li>
-                      <!--li><b>Tutor 1</b> will take role by marking who is in the meeting.</li-->
+                      <li><b>Tutor 1</b> will take make efforts to email anyone who is late. </li>
                       <li><b>Tutor 2</b> will read the short script sent via email in the meantime.</li>
                       <li><b>When the tutoring starts</b>, you and your partner tutor will alternate between
                       tutoring and updating your tutees' PSPs.</li>
