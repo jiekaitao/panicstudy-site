@@ -105,6 +105,21 @@ $_SESSION['captcha-verified']=false;
                         exit();
                     }
                     if(password_verify($password, $hashed_password)){
+
+                        if($status == "unverified") {
+                            $_SESSION['red_general'] = "Sorry! You need to verify your account before you can log into your account. Please check your email or spam inbox for a link. Contact jietao@panicstudy.com if you are still having trouble.";
+                            
+                            $returnURL = $_SESSION['return-url'];
+
+                            if(isset($_SESSION['return-url'])){
+    
+                                header("Location: $returnURL");
+                            } else {
+                                header('location: https://'.$_SERVER["HTTP_HOST"].'');
+                            }
+                            exit();
+                        }
+
                         // Store data in session variables
                         $_SESSION["loggedin"] = true;
                         $_SESSION["id"] = $id;
@@ -126,25 +141,6 @@ $_SESSION['captcha-verified']=false;
                         mysqli_stmt_close($stmt);
 
                         include_once($_SERVER['DOCUMENT_ROOT'].'/imports/userData.php');
-
-                        if(checkAdsEnabled($link, $_SESSION['id']) && $_SESSION['status'] != "banned") {
-
-                            //USER IS AN AD SUPPORTER
-                            $_SESSION['status_ads'] = "enabled";
-
-                        }
-
-                        if ($_SESSION["status"] == "member") {
-                            $_SESSION['chatcolor'] = "black";
-                        } elseif ($_SESSION["status_ads"] == "supporter") {
-                            $_SESSION['chatcolor'] = "#00c3ff";
-                        } elseif ($_SESSION["status"] == "admin") {
-                            $_SESSION['chatcolor'] = "red";
-                        } elseif ($_SESSION["status"] == "jack") {
-                            $_SESSION['chatcolor'] = "black";
-                        } else {
-                            $_SESSION['chatcolor'] = "black";
-                        }
 
                         // Add timestamp for last logged in and add IP
                         function getUserIP()

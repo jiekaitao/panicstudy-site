@@ -147,8 +147,6 @@ if($_SESSION['captcha-verified']!=true) {
         $_SESSION['psswd_err'] = "missing";
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
-    } else {
-        //pass
     }
     
 

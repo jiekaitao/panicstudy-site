@@ -19,7 +19,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 <link href="https://fonts.googleapis.com/css?family=Raleway:200,100,400" rel="stylesheet" type="text/css" />
 <link href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/stickyNote.css" rel="stylesheet" type="text/css" />
 <section class="home-section section-hero overlay bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/hero_1.jpg');" id="home-section">
-
+<br>
+<br>
   <div class="container">
     <div class="row align-items-center justify-content-center">
       <div class="col-md-12">
@@ -35,7 +36,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
               <div class="fade-in" style='animation-delay: 1.5s;'>
                 <h1>
                   <!--Make studying-->
-                  <span class="txt-rotate" data-period="4000" data-rotate='["Structured SAT&reg; Peer Tutoring.", "Trusted School Resources.", "Community Service Hours for Peer Tutors."]'>
+                  <span class="txt-rotate" data-period="4000" data-rotate='["Structured SAT&reg; Peer Tutoring.", "Click-to-Deploy Peer Tutoring.", "Community Service Hours for Peer Tutors."]'>
                   </span>
                 </h1>
               </div>
@@ -68,35 +69,6 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
                 </div>
               </div>
             <?php } ?>
-
-            <?php if (($_SESSION['status'] == "member") && (getClubID($link, $_SESSION['domain']) != false) && ($_SESSION['loggedin'] == true)) {
-              if (!checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) {
-            ?>
-
-                <div style='position: relative; left: -50px; bottom: 350px;'>
-                  <div class="content-card" style='position: absolute;'>
-                    <div class="card-big-shadow">
-                      <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
-                        <div class="content">
-                          <h6 class="category">SUGGESTED ACTION</h6>
-                          <hr>
-                          <h4 class="title" style="color: brown;">Enroll</h4>
-                          <hr>
-                          <p class="description" style='width: 180px'>Hey! Check out your school's online study club <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo htmlspecialchars($_SESSION['domain']) ?>" style='color: blue'>HERE</a></u> and join it by simply clicking "enroll" to take advantage of club benefits!</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-            </div>
-          </div>
-      <?php }
-            } ?>
-
-
-
-
-
 
       <?php if ($_SESSION['loggedin'] == true) {
         if (getTutorStatus($link, $_SESSION['id']) == "training") {

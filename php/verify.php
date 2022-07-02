@@ -27,7 +27,7 @@ if (isset($_GET['verhash'])) {
     echo $hash;
     
     // Prepare a select statement
-    $sql = "SELECT status, id FROM users WHERE verhash = ?";
+    $sql = "SELECT status, id, domain FROM users WHERE verhash = ?";
     
     if ($stmt = mysqli_prepare($link, $sql)) {
         // Bind variables to the prepared statement as parameters
@@ -44,12 +44,8 @@ if (isset($_GET['verhash'])) {
             // Check if username exists
             if (mysqli_stmt_num_rows($stmt) == 1) {
                 // Bind result variables
-                mysqli_stmt_bind_result($stmt, $status_temp, $id);
+                mysqli_stmt_bind_result($stmt, $status, $uid, $domain);
                 if (mysqli_stmt_fetch($stmt)) {
-                    
-                    // Store data in temp vars
-                    $status   = $status_temp;
-                    $userid = $id;
                     
                     // Close statement
                     mysqli_stmt_close($stmt);
@@ -64,13 +60,16 @@ if (isset($_GET['verhash'])) {
 
                         $param_newstatus = 'member';
                         mysqli_stmt_execute($stmt);
-                        $_SESSION['verified'] = "justdid";
 
-                        if(getClubID($link, getDomain($link, $userid)) != false) {
-                            header('location: https://'.$_SERVER["HTTP_HOST"].'/c/enroll?enroll_state=true');
-                        } else {
-                            header('location: https://'.$_SERVER["HTTP_HOST"].'');
+
+                        if($uid == getClubCreatedBy($link, $domain)) {
+                            //The user who just verified their account is an administrator. Initiate club!
+                            updateClubStatus($link, "unverified", $domain);
+                            $_SESSION['green_general'] = "Thank you. Your school's online study club is now active. Your students can register and tutor. Please consider looking at the portal (top right of your screen) to see options exclusive to you.";
                         }
+
+                        $_SESSION['verified'] = "justdid";
+                        header('location: https://'.$_SERVER["HTTP_HOST"].'');
                         exit();
 
                     } else {
@@ -89,7 +88,7 @@ if (isset($_GET['verhash'])) {
                 exit();
             }
             echo $rank;
-            echo $userid;
+            echo $uid;
             // Close statement
             mysqli_stmt_close($stmt);
             
