@@ -68,7 +68,7 @@
             <br>
             <br>
 
-            <?php if(checkEnrollment($link, $uid, $cid)) { ?>
+            <?php if(checkLI()) { ?>
             <h5>This is the general information page. <b style='color: red;'>You can access your PSP in the portal.</b>
             </h5>
             <?php } ?>

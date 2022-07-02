@@ -314,33 +314,12 @@ $club_id = getClubID($link, $_SESSION['domain']);
 </script>
 <?php } ?>
 
-<?php if ($_SESSION['user_added'] == 'requester not enrolled in current club') { $_SESSION['user_added'] = "null"; 
-//origin: add_admin ?>
-<script>
-    $.toast({
-    text: "Error! You are not enrolled in your club! This error should be impossible.", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?>
 
 <?php if ($_SESSION['user_added'] == 'mismatched domain; dissimilar club') { $_SESSION['user_added'] = "null"; 
 //origin: add_admin ?>
 <script>
     $.toast({
-    text: "Error! The requested user does not have the same email domain as your club.", // Text that is to be shown in the toast
+    text: "Error! The requested user is not in your club. (Does not have the same email domain.)", // Text that is to be shown in the toast
     heading: 'Note', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
@@ -398,28 +377,6 @@ $club_id = getClubID($link, $_SESSION['domain']);
 </script>
 <?php } ?>
 
-<?php if($_SESSION['user_added'] == "the new admin is not in the requester's club") { $_SESSION['user_added'] = "null";
-//Origin: add_admin.php
-?>
-<script>
-    $.toast({
-    text: "Error! The user you tried to add is not enrolled in your study club. (But is eligible to enroll.) Perhaps ask this person to visit https://panicstudy.com/c/enroll and enroll.", // Text that is to be shown in the toast
-    heading: 'Note', // Optional heading to be shown on the toast
-    icon: 'error', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    
-    
-    
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?>
 
 
 <?php if($_SESSION['user_added'] == "no; user is not verified") { $_SESSION['user_added'] = "null";

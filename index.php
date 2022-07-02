@@ -105,7 +105,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
 
 
-    <?php if ((getClubStickyNote($link, $_SESSION['domain']) != "") && ($_SESSION['loggedin']) && checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain']))) { ?>
+    <?php if ((getClubStickyNote($link, $_SESSION['domain']) != "") && (checkLI())) { ?>
       <div style='position: relative; left: -50px; bottom: 350px;'>
         <div class="content-card" style='position: absolute;'>
           <div class="card-big-shadow">

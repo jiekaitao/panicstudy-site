@@ -37,6 +37,10 @@ if(getUserStatus($link, getUserIDFromEmail($link, $emailv)) == "unverified") {
     exit();
 }
 
+/*
+DEPRECATED CHECK ENROLLMENT
+ALL REGISTERED MEMBERS ARE REGISTERED UNDER CLUBS
+
 if(!(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain'])))) {
     $_SESSION['user_added'] = "requester not enrolled in current club";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
@@ -54,9 +58,9 @@ if(!(checkEnrollment($link, getUserIDFromEmail($link, $emailv), getClubID($link,
     $_SESSION['user_added'] = "the new admin is not in the requester's club";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
     exit();
-}
+} */
 
-//Must be equal vartype in case somebody managed to inject string
+
 if(!(getClubID($link, $_SESSION['domain']) === getClubID($link, getUserDomain($link, getUserIDFromEmail($link, $emailv))))) {
     $_SESSION['user_added'] = "mismatched domain; dissimilar club";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');

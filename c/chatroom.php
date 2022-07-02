@@ -5,17 +5,10 @@ $_SESSION['page'] = "Club Space";
 
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-
-
-// Check if the user is logged in, if not then redirect to login page.
-if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
-    header('location: https://'.$_SERVER["HTTP_HOST"].'/login.php');
-    exit;
-}
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+checkLI("login");
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-//Check if user is actually in the primary club
-bootNotEnrolled($link, $_SESSION['domain']);
 
 
 if(getClubSpaceBool($link, $_SESSION['domain'])==0) {
@@ -58,11 +51,6 @@ $_SESSION['clubidChat'] = $clubid;
 //clubname
 //check if user is enrolled in at least one club
 require_once($_SERVER['DOCUMENT_ROOT'].'/imports/clubsData.php');
-
-if (checkEnrollment($link, $_SESSION['id'], $_SESSION['clubidChat']) === false) {
-	header($_SERVER["HTTP_HOST"]."/c/enroll.php");
-	exit();
-}
 
 
 

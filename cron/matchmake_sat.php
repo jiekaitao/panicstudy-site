@@ -24,9 +24,6 @@ function matchmake_sat($link, $club_id) {
     $cid = $club_id;
     $domain = getDomainFromClubID($link, $cid);
 
-    /*if(!checkEnrollment($link, $uid, $cid)) {
-        die('Error 883.34x - Not enrolled in school study club.');
-    }*/
 
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
     //                                                     GET MATH TUTOR

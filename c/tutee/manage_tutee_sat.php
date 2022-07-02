@@ -17,12 +17,6 @@ $session_length = getSEPsessionLength($link, $cid);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
-if(!checkEnrollment($link, $uid, $cid)) {
-  $_SESSION['red_general'] = "Sorry, you cannot visit this page because you are not enrolled in your school's study club. Please visit https://panicstudy.com/c/enroll";
-  header('Location: '.$return_location.'');
-  exit();
-}
-
 //If subject tutoring is disabled, then boot the user back to the info page
 if(!getSEPsatBool($link, $cid)) {
   header('Location: '.$return_location.'');

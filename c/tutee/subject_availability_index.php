@@ -21,12 +21,6 @@ $tuteeStatus = getTuteeStatus($link, $uid);
 
 if(!getTuteePhoneNumber($link, $uid)) { die("Error 443x - Tutee did not input phone number"); }
 
-if(!checkEnrollment($link, $uid, $cid)) {
-  $_SESSION['red_general'] = "Sorry, you cannot visit this page because you are not enrolled in your school's study club. Please visit https://panicstudy.com/c/enroll";
-  header('Location: '.$return_location.'');
-  exit();
-}
-
 //If subject tutoring is disabled, then boot the user back to the info page
 if(!getSEPsubjectBool($link, $cid)) {
   header('Location: '.$return_location.'');

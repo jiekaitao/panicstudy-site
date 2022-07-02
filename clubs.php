@@ -12,10 +12,6 @@ if (checkLI()) {
   $uid = $_SESSION['id'];
   $cid = getClubID($link, $_SESSION['domain']);
 
-  if(checkEnrollment($link, $uid, $cid)) {
-    $scenario = 2;
-  }
-
 } else {
   $scenario = 0;
 }

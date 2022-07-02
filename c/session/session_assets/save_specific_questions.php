@@ -15,10 +15,6 @@ $domain = $_SESSION['domain'];
 $cid = getClubID($link, $domain);
 $uid = $_SESSION['id'];
 
-if(!checkEnrollment($link, $uid, $cid)) {
-    die('Error 883.34x - Not enrolled in school study club.');
-}
-
 if(getTuteeStatus($link, $uid) == false) {
     addTutee($link, $uid);
 }

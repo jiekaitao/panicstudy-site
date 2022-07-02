@@ -46,10 +46,6 @@ if(!getSEPsubjectBool($link, $cid)) {
     die("Error 338x - Java page accessed without post data.");
 }*/
 
-if(!checkEnrollment($link, $uid, $cid)) {
-    die('Error 883.34x - Not enrolled in school study club.');
-}
-
 ////////////////// END TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
 
 
