@@ -490,62 +490,6 @@
 
 <br>
 
-<!--section class="site-section" id="next-section" style='position: relative; top: -250px;'>
-  <div class="container groove" style='margin-top: 15px;'>
-      <div class="row" style='margin-top: 45px;'>
-      <div class="col-lg-6 mb-5 mb-lg-0">
-      <br>
-      <center>
-      <h3>Endgame Progress
-
-      <?php if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?>
-          <span style='color: green;'>✔</span>
-      <?php } else { ?>
-          <span style='color: red;'>✘</span>
-      <?php } ?>
-      </h3>
-      <br>
-      <br>
-      <p>In order for participation in the <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-educator-program">Student Educator Program</a>, 
-          your club needs to be checked for improper descriptions and your school needs to create an administrator account
-          for your club. <br><br><br>
-          <?php if(getClubStatus($link, $_SESSION['domain']) == "verified") { ?>
-          Your club <b style='color: green'>already has</b> level 1 validation, which means the requirements to the right have been completed. <br>
-      <?php } else { ?>
-      Your club <b style='color: red'>does not</b> have level 1 validation. The requirement listed on the right need to be completed. They do not have be completed in any particular order.<br>
-      </p>
-      <?php } ?> </p>
-      </center>
-      </div>
-      <div class="col-lg-5 ml-auto">
-      <hr width="1" size="500">
-          <div class="p-4 mb-3 bg-white">
-          <h3 class="mb-0 font-weight-bold" style='font-size: 0.75em;'>Steps to <b>Lvl. 1 Validation</b></h3>
-          <hr>
-          <br>
-
-          <p class="mb-0 font-weight-bold">Requirement 1 <i class="fa fa-id-card-o"> </i></p>
-          <?php if(getClubVerifiedStep($link, $_SESSION['domain']) == "1") { ?>
-          <p class="mb-4">Wait for Panic Study to verify your club's information. (This can take up to 48 business hrs.) <b><i>Pending ✘</b></i></p>
-          <?php } elseif(getClubVerifiedStep($link, $_SESSION['domain']) == "2") { ?>
-          <p class="mb-4">Panic Study has verified your club's information. <b><i>Done ✔</b></i></p><?php } ?>
-
-          <p class="mb-0 font-weight-bold">Requirement 2 <i class="fa fa-bank"> </i></p>
-          <?php if(checkAdminAccount($link, $_SESSION['domain']) == false) { ?>
-          <p class="mb-4">Have your school's administration sign up for an administrator account for your club. More information can be found <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-educator-program'>HERE</a> <b><i>Pending ✘</b></i></p>
-          <?php } else { ?>
-          <p class="mb-4">Your school's administration has signed up for an administrator account. <b><i>Done ✔</b></i></p>
-          <?php } ?>
-          <br>
-          <br>
-          </div>
-          </div>
-      </div>
-      </div>
-  </div>
-  </section>
-<br-->
-
 
 
 
