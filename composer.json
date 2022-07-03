@@ -1,6 +1,5 @@
 {
     "require": {
-        "sendgrid/sendgrid": "^7.5",
-        "mattketmo/email-checker": "^1.5"
+        "sendinblue/api-v3-sdk": "8.x.x"
     }
 }

@@ -4,56 +4,71 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInite47d8da9c22c8a0bca71eb3335ac0328
+class ComposerStaticInit50bee0898ac98ebf54e8215c185691ee
 {
     public static $files = array (
-        'fe81f4db7ca976f7e113f097866cf957' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/BaseInterface.php',
-        '3f8bdd3b35094c73a26f0106e3c0f8b2' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/SendGrid.php',
-        '0596c9fb5a9dba3cf8abc2fdaa05141c' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/TwilioEmail.php',
+        '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
+        'c964ee0ededf28c96ebd9db5099ef910' => __DIR__ . '/..' . '/guzzlehttp/promises/src/functions_include.php',
+        '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
+        '37a3dc5111fe8f707ab4c132ef1dbc62' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/functions_include.php',
     );
 
     public static $prefixLengthsPsr4 = array (
         'S' => 
         array (
-            'SendGrid\\Stats\\' => 15,
-            'SendGrid\\Mail\\' => 14,
-            'SendGrid\\Contacts\\' => 18,
-            'SendGrid\\' => 9,
+            'SendinBlue\\Client\\' => 18,
         ),
-        'E' => 
+        'P' => 
         array (
-            'EmailChecker\\' => 13,
+            'Psr\\Http\\Message\\' => 17,
+            'Psr\\Http\\Client\\' => 16,
+        ),
+        'G' => 
+        array (
+            'GuzzleHttp\\Psr7\\' => 16,
+            'GuzzleHttp\\Promise\\' => 19,
+            'GuzzleHttp\\' => 11,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'SendGrid\\Stats\\' => 
+        'SendinBlue\\Client\\' => 
         array (
-            0 => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/stats',
+            0 => __DIR__ . '/..' . '/sendinblue/api-v3-sdk/lib',
         ),
-        'SendGrid\\Mail\\' => 
+        'Psr\\Http\\Message\\' => 
         array (
-            0 => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/mail',
+            0 => __DIR__ . '/..' . '/psr/http-message/src',
+            1 => __DIR__ . '/..' . '/psr/http-factory/src',
         ),
-        'SendGrid\\Contacts\\' => 
+        'Psr\\Http\\Client\\' => 
         array (
-            0 => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/contacts',
+            0 => __DIR__ . '/..' . '/psr/http-client/src',
         ),
-        'SendGrid\\' => 
+        'GuzzleHttp\\Psr7\\' => 
         array (
-            0 => __DIR__ . '/..' . '/sendgrid/php-http-client/lib',
+            0 => __DIR__ . '/..' . '/guzzlehttp/psr7/src',
         ),
-        'EmailChecker\\' => 
+        'GuzzleHttp\\Promise\\' => 
         array (
-            0 => __DIR__ . '/..' . '/mattketmo/email-checker/src/EmailChecker',
+            0 => __DIR__ . '/..' . '/guzzlehttp/promises/src',
         ),
+        'GuzzleHttp\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
+        ),
+    );
+
+    public static $classMap = array (
+        'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInite47d8da9c22c8a0bca71eb3335ac0328::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInite47d8da9c22c8a0bca71eb3335ac0328::$prefixDirsPsr4;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit50bee0898ac98ebf54e8215c185691ee::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit50bee0898ac98ebf54e8215c185691ee::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit50bee0898ac98ebf54e8215c185691ee::$classMap;
 
         }, null, ClassLoader::class);
     }
