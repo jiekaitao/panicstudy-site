@@ -37,7 +37,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <br>
                 <br>
                 <h2 class="text-center">Forgot Password?</h2>
-                <center><p>Please tell us the email that you used to register your account. We will send a email with a link to reset your password, which will secure and reset your account. </p></center>
+                <center><p>Please tell us the email that you used to register your account. We will send a email with a link to reset your password, which will secure and recover your account.</p></center>
 
 
                     <form class="form" method="post" action="./php/send-pass-reset.php">

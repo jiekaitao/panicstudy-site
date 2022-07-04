@@ -256,19 +256,13 @@ button.colins-submit svg rect.btn-shape.btn-color {
 
 
 <section class="site-section pt-0">
-<br>
 <div class="container">
 <div class="row align-items-center">
 <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-<br>
-<br>
 <?php if ($form == 'True') { ?>
 <body>
-    <div class="wrapper">
+<div class="wrapper">
 <br>
-<br>
-<br>
-  <img src='https://jiekaitao.github.io/assets/ps-img/logo-black.png'></img>
 <br>
         <a>Please fill out this form to reset your password</p>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
