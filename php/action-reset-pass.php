@@ -281,7 +281,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                   <div class="form-group">
                     <div class="center-component">
 
-                      <button class="colins-submit" style='position: relative; top: 200px; right: 500px;'>
+                      <button class="colins-submit" style='position: relative; top: 150px; right: 500px;'>
                         <svg width="196" height="70" viewPort="0 0 196 70" version="1.1" xmlns="http://www.w3.org/2000/svg">
 
                           <rect class="btn-shape btn-bg" x="3" y="3" width="190" height="64" rx="32" ry="32" fill="#ffffff" fill-opacity="1" stroke="#ccc" stroke-width="4" />
