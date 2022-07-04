@@ -81,7 +81,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 
 
-require './vendor/autoload.php';
+require_once($_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php');
 
 //Check once
 $sql = "SELECT COUNT(club_id) AS yo_wazzup_xD FROM clubs WHERE domain = ?"; 
