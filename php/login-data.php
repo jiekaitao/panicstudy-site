@@ -26,7 +26,7 @@
                             if($failed_logins==5) {
                                 //send email cautioning that their account was locked
 
-                                require './vendor/autoload.php';
+                                require_once($_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php');
                                 $email = new \SendGrid\Mail\Mail();
                                 $email->setFrom("accounts@panicstudy.com", "Panic Study");
                                 $email->setSubject("" . $name . ", Your Account Has Been Locked for Security Reasons");

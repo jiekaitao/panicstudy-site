@@ -30,7 +30,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
             die("Bot verification failed, please try again. (Error 2)");
         }
 
-require './vendor/autoload.php';
+require_once($_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php');
 
 use EmailChecker\EmailChecker;
 

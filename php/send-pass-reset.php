@@ -70,7 +70,7 @@ $username_err = $password_err = "";
 
                         // Attempt to execute the prepared statement
                         mysqli_stmt_execute($stmt);
-                            require './vendor/autoload.php';
+                        require_once($_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php');
                             $email = new \SendGrid\Mail\Mail();
                             $email->setFrom("support@panicstudy.com", "Panic Study!");
                             $email->setSubject("Panic Study Password Reset for ".$_SESSION['untemp12']."");
