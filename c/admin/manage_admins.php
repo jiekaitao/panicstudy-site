@@ -57,6 +57,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
     <!-- HOME -->
     <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/dark_bg.jpg');" id="home-section">
+    <span style='position: absolute; right: 15px; bottom: 0;'>Credit: Prairat Fhunta (Unsplash)</span>
       <div class="container">
         <div class="row">
           <div class="col-md-7">

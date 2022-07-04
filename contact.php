@@ -255,9 +255,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     </a>
   </li>
 </ul>
-    </section>
-
-
+</section>
 
 
 
@@ -271,6 +269,12 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     </div>
    </div>
   </section>
+
+
+
+
+
+  
 
 <?php
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); 
