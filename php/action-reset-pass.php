@@ -300,7 +300,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             </div>
           </body>
         <?php } else {
-          header("Location: passresetsend.php");
+          header("Location: https://".$_SERVER["HTTP_HOST"]."/php/send-pass-reset.php");
         } ?>
         </center>
 
