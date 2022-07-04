@@ -170,7 +170,7 @@ if (mysqli_stmt_execute($stmt)) {
         $_SESSION['captcha-verified'] = false;
         // this is a valid email domain! 
 
-        require_once './vendor/autoload.php';
+        require_once $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
         $emailv = new \SendGrid\Mail\Mail();
         $emailv->setFrom("no-reply@panicstudy.com", "Panic Study");
         $emailv->setSubject("Account Verification for " . $name . "");

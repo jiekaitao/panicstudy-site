@@ -1,63 +1,27 @@
 <?php
 
-/*
-include_once($_SERVER['DOCUMENT_ROOT']."/vendor/sendinblue/Mailin.php");
-use Sendinblue\Mailin;
+require_once($_SERVER['DOCUMENT_ROOT']. '/vendor/autoload.php');    // You may have to modify the path based on your own configuration.
 
-$api_key = getenv('EMAIL_KEY');
 
-$from_email = 'no-reply@panicstudy.com';
-$from_name = 'Panic Study';
+// Uncomment next line if you're not using a dependency loader (such as Composer)
+// require_once '<PATH TO>/sendgrid-php.php';
 
-$to_email = 'jietao@rivieraschools';
-$to_name = 'Jie Kai Tao';
-$subject = 'Test Email';
-$message = '<h2>Heading 2</h2><p>Here goes the paragraph blah blah blah</p>';
+use SendGrid\Mail\Mail;
 
-$mailin = new Mailin('https://api.sendinblue.com/v2.0',$api_key);
-$data = array( 
-  "to" => array($to_email=>$to_name),
-  "from" => array($from_email,$from_name),
-  "subject" => $subject,
-  "html" => $message,
-  "attachment" => array()
+$email = new Mail();
+$email->setFrom("test@example.com", "Example User");
+$email->setSubject("Sending with Twilio SendGrid is Fun");
+$email->addTo("test@example.com", "Example User");
+$email->addContent("text/plain", "and easy to do anywhere, even with PHP");
+$email->addContent(
+    "text/html", "<strong>and easy to do anywhere, even with PHP</strong>"
 );
-
-$response = $mailin->send_email($data);
-if(isset($response['code']) && $response['code']=='success'){
-  echo 'Email Sent';
-} else {
-  echo 'Email not sent';
-  echo "\n" . print_r($response);
-}
-exit;
-*/
-
-# ------------------
-# Create a campaign\
-# ------------------
-# Include the Sendinblue library\
-include_once($_SERVER['DOCUMENT_ROOT']."/vendor/autoload.php");
-# Instantiate the client\
-SendinBlue\Client\Configuration::getDefaultConfiguration()->setApiKey("api-key", "YOUR_API_V3_KEY");
-$api_instance = new SendinBlue\Client\Api\EmailCampaignsApi();
-$emailCampaigns = new \SendinBlue\Client\Model\CreateEmailCampaign();
-# Define the campaign settings\
-$email_campaigns['name'] = "Campaign sent via the API";
-$email_campaigns['subject'] = "My subject";
-$email_campaigns['sender'] = array("name"=> "From name", "email"=>"taojiekai@icloud.com");
-$email_campaigns['type'] = "classic";
-
-
-# Content that will be sent\
-$email_campaigns['htmlContent'] = "Congratulations! You successfully sent this example campaign via the Sendinblue API.";
-# Select the recipients\
-$email_campaigns['recipients'] = array("listIds"=> [2, 7]);
-
-# Make the call to the client\
+$sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
 try {
-$result = $api_instance->createEmailCampaign($emailCampaigns);
-print_r($result);
+    $response = $sendgrid->send($email);
+    print $response->statusCode() . "\n";
+    print_r($response->headers());
+    print $response->body() . "\n";
 } catch (Exception $e) {
-echo 'Exception when calling EmailCampaignsApi->createEmailCampaign: ', $e->getMessage(), PHP_EOL;
+    echo 'Caught exception: '.  $e->getMessage(). "\n";
 }

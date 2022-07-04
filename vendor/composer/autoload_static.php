@@ -4,71 +4,64 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit50bee0898ac98ebf54e8215c185691ee
+class ComposerStaticInit5da8fadcc9011c6d91aaab7408d8d041
 {
     public static $files = array (
-        '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
-        'c964ee0ededf28c96ebd9db5099ef910' => __DIR__ . '/..' . '/guzzlehttp/promises/src/functions_include.php',
-        '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
-        '37a3dc5111fe8f707ab4c132ef1dbc62' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/functions_include.php',
+        '79f66bc0a1900f77abe4a9a299057a0a' => __DIR__ . '/..' . '/starkbank/ecdsa/src/ellipticcurve.php',
     );
 
     public static $prefixLengthsPsr4 = array (
         'S' => 
         array (
-            'SendinBlue\\Client\\' => 18,
-        ),
-        'P' => 
-        array (
-            'Psr\\Http\\Message\\' => 17,
-            'Psr\\Http\\Client\\' => 16,
-        ),
-        'G' => 
-        array (
-            'GuzzleHttp\\Psr7\\' => 16,
-            'GuzzleHttp\\Promise\\' => 19,
-            'GuzzleHttp\\' => 11,
+            'SendGrid\\Stats\\' => 15,
+            'SendGrid\\Mail\\' => 14,
+            'SendGrid\\Helper\\' => 16,
+            'SendGrid\\EventWebhook\\' => 22,
+            'SendGrid\\Contacts\\' => 18,
+            'SendGrid\\' => 9,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'SendinBlue\\Client\\' => 
+        'SendGrid\\Stats\\' => 
         array (
-            0 => __DIR__ . '/..' . '/sendinblue/api-v3-sdk/lib',
+            0 => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/stats',
         ),
-        'Psr\\Http\\Message\\' => 
+        'SendGrid\\Mail\\' => 
         array (
-            0 => __DIR__ . '/..' . '/psr/http-message/src',
-            1 => __DIR__ . '/..' . '/psr/http-factory/src',
+            0 => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/mail',
         ),
-        'Psr\\Http\\Client\\' => 
+        'SendGrid\\Helper\\' => 
         array (
-            0 => __DIR__ . '/..' . '/psr/http-client/src',
+            0 => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/helper',
         ),
-        'GuzzleHttp\\Psr7\\' => 
+        'SendGrid\\EventWebhook\\' => 
         array (
-            0 => __DIR__ . '/..' . '/guzzlehttp/psr7/src',
+            0 => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/eventwebhook',
         ),
-        'GuzzleHttp\\Promise\\' => 
+        'SendGrid\\Contacts\\' => 
         array (
-            0 => __DIR__ . '/..' . '/guzzlehttp/promises/src',
+            0 => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/contacts',
         ),
-        'GuzzleHttp\\' => 
+        'SendGrid\\' => 
         array (
-            0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
+            0 => __DIR__ . '/..' . '/sendgrid/php-http-client/lib',
         ),
     );
 
     public static $classMap = array (
+        'BaseSendGridClientInterface' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/BaseSendGridClientInterface.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'SendGrid' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/SendGrid.php',
+        'TwilioEmail' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/TwilioEmail.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit50bee0898ac98ebf54e8215c185691ee::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit50bee0898ac98ebf54e8215c185691ee::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit50bee0898ac98ebf54e8215c185691ee::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit5da8fadcc9011c6d91aaab7408d8d041::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit5da8fadcc9011c6d91aaab7408d8d041::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit5da8fadcc9011c6d91aaab7408d8d041::$classMap;
 
         }, null, ClassLoader::class);
     }

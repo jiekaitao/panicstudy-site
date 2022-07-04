@@ -3,8 +3,8 @@ RewriteEngine On
 
 #php_value upload_max_filesize 20M
 #php_value post_max_size 20M
-php_value max_execution_time 300
-php_value max_input_time 300
+#php_value max_execution_time 300
+#php_value max_input_time 300
 
 
 # If we receive a forwarded http request from a proxy...
@@ -28,16 +28,20 @@ RewriteRule ^([^\.]+)$ $1.php [NC,L]
 
 ErrorDocument 404 /404.php
 
+#SetEnv is also included in httpd.conf
+
 SetEnv captcha-filter-strength "0.8"
 SetEnv captcha_key "6LfGplweAAAAAJvUg8NZnItn-abu_0k3AHw6ncE6"
 SetEnv captcha_key_challenge "6LfGplweAAAAAC0zoslPaG_jvAwU2oAole24uCIa"
 SetEnv captcha_key_v3 "6LcVsFweAAAAAIjyaG9Lphno6h4e8--rziZJjfgc"
 SetEnv captcha_key_challenge_v3 "6LcVsFweAAAAAIKQynmynmDBnbvTuzMgTcu07jKs"
+
 SetEnv CLEARDB_DATABASE_URL "mysql://b62bf19af9e4c2:d3decbad@us-cdbr-east-06.cleardb.net/heroku_a0100a60d78baad?reconnect=true"
 SetEnv DB_HOST "us-cdbr-east-06.cleardb.net"
 SetEnv DB_NAME "heroku_a0100a60d78baad"
 SetEnv DB_PASSWORD "4b98321ad2ad957"
 SetEnv DB_USER "b62bf19af9e4c2"
+
 SetEnv DEV_PASS "passwordLOL"
 SetEnv SALT "MDk.6:ic.*"
 SetEnv SALT1 "=]m%"
@@ -49,11 +53,7 @@ SetEnv SALT6 ":;#>"
 SetEnv SALT7 "(&!("
 SetEnv SALT8 "*#Rko|"
 SetEnv SALT9 "&%.N+"
-#SetEnv SENDGRID_API_KEY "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"
-#SetEnv SENDGRID_PASSWORD "xaszYr-zodwo1-pavkav"
-#SetEnv SENDGRID_USERNAME "Jack_Tao"
 
-
-SetEnv EMAIL_KEY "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"
+SetEnv SENDGRID_API_KEY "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"
 
 
