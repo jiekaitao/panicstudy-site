@@ -16,7 +16,7 @@ if ($_SESSION['status'] != "admin") {
     die("Error 3129x42 – Not admin");
 }
 
-if (getClubID($link, $_SESSION['domain']) != getClubID($link, getDomain($link, $_GET['id']))) {
+if ($_SESSION['domain'] != getDomain($link, $uidv)) {
     die("Error 1532x51 – User attempted to inspect does not share the same club as inspector.");
 }
 
