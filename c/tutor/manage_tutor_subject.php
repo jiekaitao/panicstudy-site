@@ -642,7 +642,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <td>College Algebra (CP)</td> 
                 <td><b>Recommended</b> Good understanding of Algebra II.<br>
                 <br>
-                <b>Preffered</b> 720+ in SAT Math.</td>
+                <b>Preferred</b> 720+ in SAT Math.</td>
                 <td>
                 <select class="minimal" name="5">
                       <option value='5.2' <?php if ($tp[5] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
@@ -660,7 +660,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <td>Pre-Calculus (CP / H)</td> 
                 <td><b>Recommended</b> Good understanding of harder Pre-Calc topics such as exponential and logarithmic functions, three-dimensional vectors, and the manipulation of algebraic expressions using trigonometric functions and identities. <br>
                 <br>
-                <b>Preffered</b> 90+ in Calculus AB or an AP score of 4+</td>
+                <b>Preferred</b> 90+ in Calculus AB or an AP score of 4+</td>
                 <td>
                 <select class="minimal" name="6">
                       <option value='6.2' <?php if ($tp[6] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
@@ -678,7 +678,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <td>Calculus (H)</td> 
                 <td><b>Recommended</b> Good understanding of all derivatives (with their derivations), all integrals covered in the cirriculum, first/secondary derivitive graphs.<br>
                 <br>
-                <b>Preffered</b> 93+ in Calculus AB or an AP score of 4+</td>
+                <b>Preferred</b> 93+ in Calculus AB or an AP score of 4+</td>
                 <td>
                 <select class="minimal" name="7">
                       <option value='7.2' <?php if ($tp[7] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
@@ -696,7 +696,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <td>Calculus AB (AP)</td> 
                 <td><b>Recommended</b> Good understanding of all derivatives (with their derivations), all integrals covered in the cirriculum, first/secondary derivitive graphs, and College Board FRQ types. <br>
                 <br>
-                <b>Preffered</b> 93+ in Calculus AB or an AP score of 5.</td>
+                <b>Preferred</b> 93+ in Calculus AB or an AP score of 5.</td>
                 <td>
                 <select class="minimal" name="8">
                       <option value='8.2' <?php if ($tp[8] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
@@ -714,7 +714,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <td>Calculus BC (AP)</td> 
                 <td><b>Recommended</b> Good understanding of harder BC concepts such as taylor polynomials, lagrange error bounds, and volume shape integrations. <br>
                 <br>
-                <b>Preffered</b> 93+ in Calculus BC or an AP score of 5.</td>
+                <b>Preferred</b> 93+ in Calculus BC or an AP score of 5.</td>
                 <td>
                 <select class="minimal" name="9">
                       <option value='9.2' <?php if ($tp[9] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
