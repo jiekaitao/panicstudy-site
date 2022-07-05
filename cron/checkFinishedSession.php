@@ -7,20 +7,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/vendor/autoload.php");
 
 
-function incrementQueries($link) {
-    $sql = "UPDATE crontab SET queries = queries + 1";
-    $stmt = mysqli_prepare($link, $sql);
-    if(mysqli_stmt_execute($stmt)){
-        return true;
-    } else {
-        return false;
-    }
-    mysqli_stmt_close($stmt);
-}
-
-
-
-
 //Check if there exists any SUBJECT sessions where the agreed upon time has passed by admin-set session_length (To simplify code, I will assume that this length is 45 minutes) and the session is no older than 30 days. ($time_limit)
 $current_time = time() - 2700;
 $time_limit = time() - 2592000;

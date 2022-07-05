@@ -59,7 +59,9 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
   .hero-section {
     align-items: flex-start !important;
+
     background-image: linear-gradient(15deg, #0f4667 0%, #2a6973 150%) !important;
+
     display: flex !important;
     min-height: 100% !important;
     justify-content: center !important;
@@ -534,11 +536,11 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
 
 
-  <a class="cardf" href="#" style='opacity: 0.1; pointer-events: none;'>
-    <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1557177324-56c542165309?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80); opacity: 0.95;"></div>
+  <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/navigation">
+    <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1620207418302-439b387441b0?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3067&q=80); opacity: 0.95;"></div>
     <div class="cardf__content">
       <p class="cardf__category">General Academics</p>
-      <h3 class="cardf__heading">Forums</h3>
+      <h3 class="cardf__heading">Test Training <i class="fa-solid fa-arrow-left" style='color: lightblue; position: relative; top: 50px;'></i></h3>
     </div>
   </a>
   <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/psp">
