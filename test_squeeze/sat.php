@@ -35,23 +35,21 @@ if(isset($_GET['step'])) {
     if($_SESSION['sat_step'] != 6) {
       $_SESSION['sat_step'] = $_SESSION['sat_step'] + 1;
     }
-
-
-
-
-    if(updateTrainingStep($link, $_SESSION['sat_step'], $uid) && checkLI()) {
-      $_SESSION['training_step_toast'] = "up";
-      header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/training');
-      exit();
-    }
     
   }
 
   if($_GET['step'] == "down") {
-    $_SESSION['sat_step'] = $_SESSION['sat_step'] - 1;
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/training');
-    exit();
+    if(!($_SESSION['sat_step'] <= 1)) {
+      $_SESSION['sat_step'] = $_SESSION['sat_step'] - 1;
+    }
   }
+
+  if(checkLI()) {
+    updateSATstep($link, $_SESSION['sat_step'], $uid);
+  }
+
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/test_squeeze/sat');
+  exit();
 
 }
 
@@ -149,12 +147,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br>
       <br>
       <span>The SAT is designed to be intensive and time-sensitive. To score high, you need to squeeze every point you can.
-         By the end of reading this 30-minute guide, you will develop a good understanding of the <b style='color: red;'>SQUEEZIFICATION</b> techniques that 
+         By the end of reading this 30-minute guide, you will develop a good understanding of the <b style='color: red;'>POINT SQUEEZIFICATION</b> techniques that 
             high SAT scorers employ. <br>
             <ul>
               <li>We are NOT going to tell you basic tips such as "pace yourself." </li>
               <li>We ARE going to tell you about important test structure information. </li>
               <li>We ARE going to tell you how to take advantage of your calculator like a modern student.</li>
+              <li>We ARE going to help you squeeze out every possible point from your test attempts.</li>
             </ul>
 
           </span>
@@ -1256,16 +1255,6 @@ if(($_SESSION['step_training'] == $const_step) && ($const_step != 6)) {$continue
 <div style="position: relative; left: 1100px;">
 
 
-<div style="position: absolute;">
-    <div style="position: relative; right: 9px; bottom: 30px; border-left:1px solid #000; height:115px; opacity: 0.3;"></div>
-    </div>
-
-<?php if($continueDelay) { ?>
-<div style='position: absolute; width: 300px;'>
-<i style='position: relative; right: 1120px; top: 50px;'>The continue button is disabled for 30 seconds. We will notify you when it unlocks. <!--Might as well study the text for the MCQ quiz at the end.--></i>
-</div>
-<?php } ?>
-
       <?php if($step == 1) { ?>
       <div style="position: relative; right: 120px; opacity: 0.3; pointer-events: none;">
       <div style="position: absolute;">
@@ -1277,25 +1266,17 @@ if(($_SESSION['step_training'] == $const_step) && ($const_step != 6)) {$continue
           <span style="position: relative; bottom: 35px; left: 65px;"><i>Back</i></span>
         </div>
       <?php } ?>
-      <button onclick="window.location.href = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training?step=down'" id="step-down-btn" class="step-down-btn btn btn-dark btn-md px-4 border-width-2"><i class="fa-solid fa-arrow-left"></i></button>
+      <button onclick="window.location.href = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/sat?step=down'" id="step-down-btn" class="step-down-btn btn btn-dark btn-md px-4 border-width-2"><i class="fa-solid fa-arrow-left"></i></button>
     </div>
     
 
 
       <?php if($step != 6) { ?>
       <div style="position: absolute;"><span style="position: relative; bottom: 35px;"><i>Next</i></span></div>
-      <button onclick="window.location.href = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training?step=up'" id="step-up-btn" disabled="disabled" class="step-up-btn btn btn-dark btn-md px-4 border-width-2"><i class="fa-solid fa-arrow-right"></i></button>
+      <button onclick="window.location.href = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/sat?step=up'" id="step-up-btn" class="step-up-btn btn btn-dark btn-md px-4 border-width-2"><i class="fa-solid fa-arrow-right"></i></button>
 
       
-      <?php } else { 
-        if(!$completedTraining) { ?>
-
-
-      <div style="position: absolute;"><span style="position: relative; bottom: 35px;"><i>Finalizado!</i></span></div>
-      <button onclick="window.location.href = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training?step=up'" id="step-up-btn" disabled="disabled" class="step-up-btn btn btn-dark btn-md px-4 border-width-2" style='background-color: darkgreen'>QUIZ</button>
-      
-      
-      <?php }} ?>
+      <?php } ?>
     
 
 
@@ -1305,62 +1286,8 @@ if(($_SESSION['step_training'] == $const_step) && ($const_step != 6)) {$continue
 </div>
 </section>
 
-
 <br>
 <br>
-<script>
-
-<?php if($continueDelay) { ?>
-setTimeout(enableBtn, 30000)
-//recaptcha enable captchaProtectedBtn
-  function enableBtn(){
-   document.getElementById("step-up-btn").disabled = false;
-   notifyNext();
-  }
-<?php } else { ?>
-   document.getElementById("step-up-btn").disabled = false;
-<?php } ?>
-
-</script>
-<br>
-<br>
-
-<script>
-
-function notifyNext() {
-  $.toast({
-        heading: 'Notice',
-        text: 'You can now proceed to the next part of the training.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 8000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-}
-</script>
-
-
-<?php if($_SESSION['training_step_toast']=="up") { 
-$_SESSION['training_step_toast']="null";
-?>
-<script>
-$.toast({
-    text: "You made it to step <?php echo htmlspecialchars($step); ?> of the training!", // Text that is to be shown in the toast
-    heading: 'Success', // Optional heading to be shown on the toast
-    icon: 'success', // Type of toast icon
-    showHideTransition: 'slide', // fade, slide or plain
-    allowToastClose: true, // Boolean value true or false
-    hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-    textAlign: 'left',  // Text alignment i.e. left, right or center
-    loader: true,  // Whether to show loader or not. True by default
-    loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?>
 
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>

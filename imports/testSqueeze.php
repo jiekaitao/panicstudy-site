@@ -16,7 +16,7 @@ function addSqueezeTrainee($link, $user_id) {
 function getSATstep($link, $user_id) {
     $sql = "SELECT sat_training_step FROM test_squeeze WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "s", $param_user_id);
+    mysqli_stmt_bind_param($stmt, "i", $param_user_id);
     $param_user_id = $user_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
@@ -31,12 +31,12 @@ function getSATstep($link, $user_id) {
 }
 
 
-function updateNamef($link, $newName, $email) {
-    $sql = "UPDATE users SET name = ? WHERE email = ?";
+function updateSATstep($link, $new_step, $user_id) {
+    $sql = "UPDATE test_squeeze SET sat_training_step = ? WHERE user_id = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "ss", $param_name, $param_email);
-    $param_name = $newName;
-    $param_email = $email;
+    mysqli_stmt_bind_param($stmt, "ii", $param_step, $param_id);
+    $param_step = $new_step;
+    $param_id = $user_id;
     if(mysqli_stmt_execute($stmt)){
         return true;
     } else {
