@@ -3,60 +3,52 @@ $step = 0;
 session_start();
 $_SESSION['page'] = "SAT Test Taking";
 
-if(!$completedTraining) {
-  if(!isset($_SESSION['step_training'])) {
-    $_SESSION['step_training'] = getTrainingStep($link, $uid);
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/testSqueeze.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+
+if(checkLI()) {
+
+  $uid = $_SESSION['id'];
+
+  if(!getSATstep($link, $uid)) {
+      addSqueezeTrainee($link, $uid);
   }
+
+  if(!isset($_SESSION['sat_step'])) {
+    $_SESSION['sat_step'] = getSATstep($link, $uid);
+  }
+
 } else {
-  if(!isset($_SESSION['step_training'])) {
-    $_SESSION['step_training'] = 1;
-  }
+
+  if(!isset($_SESSION['sat_step'])) {
+    $_SESSION['sat_step'] = 1;
+  }  
+
 }
-
-$const_step = getTrainingStep($link, $uid);
-
-if($const_step == 7) {
-  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/test');
-  exit();
-}
-
-if(!(getTutorTrainingStatus($link, $uid) > 0)) {
-    die("Error 552.12x - User has not initiated training. (Tutor training status code is NOT > 0)");
-}
-
 
 if(isset($_GET['step'])) {
 
   if($_GET['step'] == "up") {
 
-
-    if(($_SESSION['step_training'] == 6) && (getTutorTrainingStatus($link, $uid) != 1)) {
-    
-    } else {
-      $_SESSION['step_training'] = $_SESSION['step_training'] + 1;
+    //CHANGE NUMBER OF TRAINING STEPS!
+    if($_SESSION['sat_step'] != 6) {
+      $_SESSION['sat_step'] = $_SESSION['sat_step'] + 1;
     }
 
-    if($_SESSION['step_training'] == 7) {
-      updateTrainingStep($link, $_SESSION['step_training'], $uid);
-      unset($_SESSION['step_training']);
-      header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/test');
+
+
+
+    if(updateTrainingStep($link, $_SESSION['sat_step'], $uid) && checkLI()) {
+      $_SESSION['training_step_toast'] = "up";
+      header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/training');
       exit();
     }
-
-
-    if(getTrainingStep($link, $uid) < $_SESSION['step_training']) {
-      if(updateTrainingStep($link, $_SESSION['step_training'], $uid)) {
-        $_SESSION['training_step_toast'] = "up";
-        header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/training');
-        exit();
-      }
-    }
+    
   }
 
-
-
   if($_GET['step'] == "down") {
-    $_SESSION['step_training'] = $_SESSION['step_training'] - 1;
+    $_SESSION['sat_step'] = $_SESSION['sat_step'] - 1;
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/training');
     exit();
   }
@@ -64,7 +56,7 @@ if(isset($_GET['step'])) {
 }
 
 
-$step = $_SESSION['step_training'];
+$step = $_SESSION['sat_step'];
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
@@ -79,71 +71,52 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 <style>
 
-body {
-  overflow-x: hidden;
-}
+  body {
+    overflow-x: hidden;
+  }
 
-.btn {
-  content: "";
-  position: absolute;
-  width: 50px;
-  height: 50px;
-  /*Other styles*/
-}
+  .btn {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    /*Other styles*/
+  }
 
-table {
-  font-family: arial, sans-serif;
-  border-collapse: collapse;
-  width: 100%;
-}
+  table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
 
-td, th {
-  border: 1px solid #dddddd;
-  text-align: left;
-  padding: 8px;
-}
+  td, th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
 
-tr:nth-child(even) {
-  background-color: #dddddd;
-}
+  tr:nth-child(even) {
+    background-color: #dddddd;
+  }
 
-.pane {
-  display: inline-block;
-  overflow-y: scroll;
-  max-height: 600px;
-  width: 1170px;
-}
+  .pane {
+    display: inline-block;
+    overflow-y: scroll;
+    max-height: 600px;
+    width: 1170px;
+  }
 </style>
 
 
     <!-- HOME -->
-    <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg');" id="home-section">
-      <div class="container">
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://images.unsplash.com/photo-1500835176302-48dbd01f6437?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2599&q=80');" id="home-section">
+    <span style='position: absolute; right: 15; bottom: 0;'>Credit: Tom Barrett (Unsplash)</span>  
+    <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">SAT/ACT Tutor Training <?php if($completedTraining) {?> (Reviewing) <?php } ?></h1>
+            <h1 class="text-white font-weight-bold">SAT Squeezify Training</h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">To return to the tutor start page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/tutor/start"><b><u>click here</u></b>.</a>
-        
-
-            <?php if(!$completedTraining) { ?>
-            <div style='position: absolute;'>
-                <div style='position: relative; left: 650px; bottom: 150px;'>
-                    <?php
-                        $ratio = ($const_step / 0.06);
-                    ?>
-                    <i style='position: relative; top: 50px; left: 180px; color: white;'>Training Progress ( <?php echo htmlspecialchars((int)$ratio); ?>% )</i>
-                    <div class="progress-bar green stripes">
-                        <span style="width: <?php echo htmlspecialchars($ratio); ?>%"></span>
-                    </div>
-                </div>
-            </div>
-            <?php } ?>
-
-
-
-
-
+            <span class="mx-2 slash">To return to the test training navigation page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/test_squeeze/navigation"><b><u>click here</u></b>.</a>
             </div>
           </div>
         </div>
@@ -156,27 +129,6 @@ tr:nth-child(even) {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <?php if($step == 1) { ?>
 
 <section class="site-section pt-0">
@@ -184,26 +136,32 @@ tr:nth-child(even) {
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Welcome to the SAT/ACT Peer Tutor Training!</h2>
+            <h2 class="section-title mb-3">How to Take the SAT?</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
-            
-        <p>We would like to start off with a personal thank you for your interest. </p>
         <br>
-        <ul>
-            <li>We sacrificed sleep and eye moisture making this project but the site is nothing without  
-                you, our peer tutors. This site has many purposes centering around direct community involvement. 
-                <br>
-                <hr>
-                <i><b>You are what drives this endeavor, not us. <i class="fa-solid fa-heart"></i></b></i>
-                <hr>
-                <br>
-      </ul>
-      <span> Now onto the training... This 30-minute training will consist of <b>6 parts</b>. You can <u>leave and continue at any time</u> by repeating the same
-          steps you took to get here. Your progress will be saved.
-        <br>
+      <span>You studied the material. But did you study <u>the test?</u> </span>
       <br>
-      Of the six parts to this training, this the longest. You don't have to heavily digest anything on this page as we will
-        expand on everything later on. We advise you to <b style='color: purple;'>just brief</b> yourself on it! </span>
+      <p>In general, students who come from higher income families are better prepared for the SAT. Usually as a result of greater educational opportunities and conditions: expensive tutors, financial stability, and/or better teachers).
+      <br>
+      <br>
+      <a href='https://www.vox.com/videos/2019/7/12/20690615/sat-score-measures-video' target='_blank'>We suggest you check out this video from Vox to learn more.</a>
+      <br>
+      <br>
+      <br>
+      <span>The SAT is designed to be intensive and time-sensitive. To score high, you need to squeeze every point you can.
+         By the end of reading this 30-minute guide, you will develop a good understanding of the <b style='color: red;'>SQUEEZIFICATION</b> techniques that 
+            high SAT scorers employ. <br>
+            <ul>
+              <li>We are NOT going to tell you basic tips such as "pace yourself." </li>
+              <li>We ARE going to tell you about important test structure information. </li>
+              <li>We ARE going to tell you how to take advantage of your calculator like a modern student.</li>
+            </ul>
+
+          </span>
+      <br>
+      <br>
+      
+
       </div>
     </div>
   </div>

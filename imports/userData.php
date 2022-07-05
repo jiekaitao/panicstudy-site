@@ -1,7 +1,5 @@
 <?php
 
-//GET USER ID
-
 function getUserIDFromEmail($link, $email) {
     $sql = "SELECT id FROM users WHERE email = ?";
     $stmt = mysqli_prepare($link, $sql);

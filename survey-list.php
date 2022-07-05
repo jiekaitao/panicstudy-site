@@ -1,4 +1,5 @@
 <?php 
+die("Deactivated page");
 session_start();
 $_SESSION['page'] = "survey List";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");

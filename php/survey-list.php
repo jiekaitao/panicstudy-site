@@ -1,4 +1,5 @@
 <?php
+die("Deactivated page");
 //This form interprets the data from nhs-form
 session_start();
 

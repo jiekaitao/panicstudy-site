@@ -114,7 +114,7 @@ function checkMisc() {
   $_SESSION['page']=='tuteeform' ||
   $_SESSION['page']=='personal Study Plan' ||
   $_SESSION['page']=='tutor Form' ||
-  $_SESSION['page']=='survey List' ||
+  //$_SESSION['page']=='survey List' ||
   $_SESSION['page']=='version history' ||
   $_SESSION['page']=='endgame' ||
   $_SESSION['page']=='commands') { ?>
