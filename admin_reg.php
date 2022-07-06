@@ -81,7 +81,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     
 
 
-        <b style='color: green;'>Welcome to Click-and-Deploy Peer Tutoring!</b>
+        <b style='color: green;'>Welcome to Click-to-Deploy Peer Tutoring!</b>
         <br>
         <br>We will need to ask you a few questions to create both your administrative account and your school's online study club.
         <br><br>
@@ -173,6 +173,8 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <li>Future admins have to sign-up as regular users. You will be able to mark them as "Helper Admins."</li>
             <br>
             <li>Your club must be verified in order to participate in study pacts. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-pacts" target='_blank'>( ? )</a> Please allow up to two business days for us to verify your new study club.</li>
+            <br>
+            <li><a href='https://docs.google.com/document/d/1XKVz7mEPLtvhK2morDR9O_p1WVuUm5ihFJIuHVEP7tc/edit?usp=sharing' target='_blank'>Click Here <i class="fa-solid fa-up-right-from-square"></i></a> to access a document about our features.</li>
         </ul>
 
 

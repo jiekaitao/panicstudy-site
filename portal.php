@@ -577,20 +577,13 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
   if (checkLI()) {
     //User is in club b/c verified email & logged in.
   ?>
+  
 
     <a class="cardf grid-container" href="#" style='opacity: 0; height: 50%;'>
       <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
       <div class="cardf__content">
         <p class="cardf__category">Clubs</p>
         <h3 class="cardf__heading">Get Clubs<span style='opacity: 0'>f</span>Support</h3>
-      </div>
-    </a>
-
-    <a class="cardf grid-container" href="#" style='opacity: 0; height: 50%;'>
-      <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
-      <div class="cardf__content">
-        <p class="cardf__category">Clubs</p>
-        <h3 class="cardf__heading">Upgrade<span style='opacity: 0'>f</span>Club</h3>
       </div>
     </a>
 
@@ -604,15 +597,23 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
       </a>
     <?php } else { ?>
 
-      <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom" style='opacity: 0.3; height: 50%; pointer-events: none;'>
+      <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom" style='opacity: 0; height: 50%; pointer-events: none;'>
         <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
         <div class="cardf__content">
           <p class="cardf__category">Clubs</p>
           <h3 class="cardf__heading">Visit<span style='opacity: 0'>f</span>My Club<span style='opacity: 0'>f</span>Space <span style='color: red;'>(Temporarily Disabled)</span></h3>
         </div>
-      </a>
+    </a>
 
     <?php } ?>
+
+    <a class="cardf grid-container" href="#" style='opacity: 0.95; height: 50%;'>
+      <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
+      <div class="cardf__content">
+        <p class="cardf__category">Clubs</p>
+        <h3 class="cardf__heading">View<span style='opacity: 0'>f</span>Class Help<span style='opacity: 0'>f</span>Listings</h3>
+      </div>
+    </a>
 
 
     <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/inspect" style='opacity: 0.95; height: 50%;'>

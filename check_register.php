@@ -220,6 +220,10 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <li>Here's our <a href='https://discord.gg/286AvPhQaU' target="_blank"><b>Discord Server</b> <i class="fa-solid fa-up-right-from-square"></i></a></li>
                 <li>Or email us directly: <b>jietao@panicstudy.com</b></li>
             </ol>
+            <hr>
+            <a href='https://docs.google.com/document/d/1XKVz7mEPLtvhK2morDR9O_p1WVuUm5ihFJIuHVEP7tc/edit?usp=sharing' target='_blank'>Here's a document that might help you decide whether it's worth advocating for our non-profit peer education services. <i class="fa-solid fa-up-right-from-square"></i></a>
+            <hr>
+            <br>
             <br>
             <b>We hope that you join us in spreading free accessible peer tutoring to schools across the country! Thank you.</b>
             <br>
