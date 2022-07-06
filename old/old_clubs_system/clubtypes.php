@@ -1,4 +1,4 @@
-
+<?php die("old page"); ?>
 <!doctype html>
 <html lang="en">
 
@@ -37,15 +37,9 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">What are club types?</h2>
-            <p><b>School Clubs</b> are congregatory units consisting of students within the same <a href="about-domains">domain</a>.</p>
+            <p><b>School Clubs</b> are congregatory units of students within the same <a href="about-domains">email domain</a>.</p>
             <br>
-            <p>School Clubs are eligible to make study pacts and apply for the <a href="student-educator-program">Student Educator Program.</a></p>
-            <br>
-            <hr>
-            <br>
-            <p>On the other hand, <b>Public Study Clubs</b> are created for public email domains such as "gmail.com"</a></p>
-            <br>
-            <p>Since they are not affiliated with any particular school, they are not eligible to make study pacts or apply to the Student Educator Program. </p>
+            <p>School Clubs are created by school administrators (Ex. Counselors). The setup process takes about 3 minutes!</p>
             <br>
             <p>If you need any more clarification, please do not hesitate to <a href='contact'>contact</a>.
             <br>

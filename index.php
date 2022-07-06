@@ -565,15 +565,16 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
     <div class="container">
       <div class="row align-items-center">
         <div class="col-md-8">
-          <h2 class="text-white">Introducing the Student Educator Program</h2>
+          <h2 class="text-white">Introducing Click-to-Deploy Peer Tutoring</h2>
           <p class="mb-0 text-white lead">
-            Community-involved peer student tutors set to empower students in need.
+            It takes on average 3 minutes for school admins to create a study club!
             <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0;'>
           <ul>
             <li style='color: white;'><b>SAT&reg; Tutoring</b> but without the $200/hour charge!</li>
             <li style='color: white;'><b>Subject Tutoring</b> with easy and fast set-up!</li>
             <li style='color: white;'><b>Community Service Hours</b> available for peer tutors.</li>
             <li style='color: white;'><b>Group Sessions</b> available for high-demand subjects.</li>
+            <li style='color: white;'><b>Everything</b> is carefully made by high school students!</li>
           </ul>
 
           </p>
@@ -593,8 +594,10 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
         <div class="col-12 text-center mt-4 mb-5">
           <div class="row justify-content-center">
             <div class="col-md-7">
-              <h2 class="section-title mb-2">What is <i>Panic Study</i>?</h2>
-              <p class="lead">Share study resources, exchange peer tutoring resources, and build direct community involvement with an ad-free experience! In short, Panic Study is an assist hub for students. Run by students.</p>
+              <h2 class="section-title mb-2">What are Study Clubs?</h2>
+              <p class="lead" style='text-align: left;'>
+              School admins can create an online study club for your school to access 
+            </p>
             </div>
           </div>
         </div>
@@ -699,24 +702,35 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
     </section-->
 
 
-
+<?php if(!checkLI()) { ?>
   <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
     <div class="container">
       <div class="row">
         <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
-          <h2 class="text-white">Form Your Online Study Club</h2>
-          <p class="mb-5 lead text-white">Automatically gather your schoolmates to form an online study club together.</p>
+          <h2 class="text-white">Introducing the Ambassador Program!</h2>
+          <p class="mb-5 lead text-white">
+            We are building a network of trusted schools and trusted peer tutors to help distribute socioeconomic academic advantages and we need your help!
+            <br>
+            <br>
+            Help bring peer tutoring to your school and get your school involved!
+            <br>
+            <br>
+          </p>
           <p class="mb-0">
           </p>
         </div>
         <div class="col-md-6 ml-auto align-self-end">
-          <img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -210px; margin-left: 73px; width: 60%; height: auto;">
+          <img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -300px; margin-left: 90px; width: 60%; height: auto;">
           <br>
           <br>
         </div>
       </div>
     </div>
   </section>
+
+  <?php } ?>
+
+  
   <?php
   // Close statement
   //mysqli_stmt_close($stmt);

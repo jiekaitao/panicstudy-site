@@ -141,14 +141,7 @@ if (strlen($clubdomain) > 26) {
               <!--figure class="mb-5"><img src="images/job_single_img_1.jpg" alt="Image" class="img-fluid rounded"></figure-->
               <h3 class="h5 d-flex align-items-center mb-4 text-primary"><span class="icon-align-left mr-3"></span>Club Description</h3>
               <p>
-                <?php if($type == "school") { ?>
                   <?php echo htmlspecialchars($club_name); ?> was founded by the fine students at <?php echo htmlspecialchars($school_name); ?>. This school is located in <?php echo htmlspecialchars($school_state); ?>.
-
-                  <? } elseif($type == "public") { ?>
-
-                    <?php echo htmlspecialchars($club_name); ?> is classified as a "public" club. This study club belongs to an email domain that anyone can send and recieve email from. (Such as gmail.com and hotmail.com). The members of this club cannot access their club space's chatroom or participate in the student educator program.
-
-                  <?php } ?>
                 </p>
             </div>
             <!--div class="mb-5">
