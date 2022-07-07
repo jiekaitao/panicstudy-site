@@ -74,9 +74,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       display: flex;
     }
 
-    .column {
-      flex: 50%;
-    }
+  .column {
+    flex: 50%;
+  }
 
   body {
     overflow-x: hidden;
@@ -242,13 +242,49 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 <section class="site-section pt-0">
 <br>
-  <div class="container">
-    <div class="row align-items-center">
+  <div class="container" style='border-style: dashed; border-radius: 35px;'>
+    <div class="row align-items-center" style='margin-top: 15px; margin-left: 15px;'>
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">SAT Question 1.4.36</h2>
+            <h2 class="section-title mb-3">When in Doubt, Table it Out <br><br><span style='color: gray;'>SAT Question 1.4.36</span></h2>
             <hr>
 
+            <div class="container" style='width: 100em; font-size: larger;'>
+              <div class="row">
 
+
+
+
+                <div class="column">
+                  <b style='color: darkgreen;'>How to solve this without understanding this in 10 seconds.</b>
+                  <br>
+                  <p>Note: I used a <span style='color: black;'>Texas Instruments Ti-84 Plus CE</span> graphing calculator. You may have different buttons and settings on your calculator.</p>
+                  <ol>
+                    <li>
+                      <b>f</b>
+                      <br>
+                      test
+
+
+
+
+                      <br>
+                      <br>
+                      <br>
+                      <br>
+                      <details>
+                        <summary>What if I don't have a graphing calculator?</summary>
+                        <div>If you don't have a graphing calculator, then I suggest you check around if you could borrow one from your Math class, schoolmates, or school.</div>
+                      </details>
+                    </li>
+                  </ol>
+                </div>
+
+
+
+
+                <div class="column">
+                  <img src='https://jiekaitao.github.io/assets/ps-img/sat_1.4.36.jpeg' style='width: 550px; height: auto;'></img>
+                </div>
 
 
 
@@ -295,7 +331,12 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 </ul>
             </li>
             <hr>
-            <p style='color: purple;'>We suggest that you share your screen with the test question and give your tutees some time to work through the problem.</p>
+
+            <details>
+              <summary>What if I don't have a graphing calculator?</summary>
+              <div><img style='width: 450px; height: auto;' src="https://jiekaitao.github.io/assets/ps-img/zoom_config.png" /></div>
+            </details>
+            <p style='color: purple;'>If you don't have a graphing calculator, might I suggest you check around if you could borrow one from your Math class, schoolmates, or</p>
             <hr>
       </ul>
       </div>
