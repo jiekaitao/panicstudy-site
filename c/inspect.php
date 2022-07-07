@@ -14,8 +14,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkBanned.php");
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-//Check if user is actually in the primary club
-bootNotEnrolled($link, $_SESSION['domain']);
 
 //sendgrind (emails)
 require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
@@ -29,9 +27,9 @@ $clubid = getClubID($link, $_SESSION['domain']);
 $totalClubHours = getClubTotalHours($link, $clubid);
 $countSessions = getClubSessionsTaughtCount($link, $clubid);
 $clubDomain = getClubDomain($link, $clubid);
-$clubState = getClubState($link, $clubid);
-$enrolledCount = getClubUserCount($link, $clubid);
-$clubtype = getClubType($link, $clubid);
+$clubState = ucfirst(strtolower($us_state_names[getClubState($link, $clubid)]));
+$memberCount = getClubUserCount($link, $clubid);
+$clubSchool = getClubSchool($link, $clubid);
 
 
 $created_at_unparsed = intval(getClubFoundingDate($link, $clubid));
@@ -145,10 +143,10 @@ $yearFounded = $date->format('Y');
 
             <table>
               <tr class="header">
-                <th style="width:40%;">Club Type</th>
+                <th style="width:40%;">Club School</th>
                 <th style="width:30%;">Club State</th>
                 <th style="width:20%;">Club ID</th>
-                <th style="width:10%;">Enrolled Count</th>
+                <th style="width:10%;">Member Count</th>
                 <th style="width:10%;">Year Founded</th>
               </tr>
 
@@ -156,10 +154,10 @@ $yearFounded = $date->format('Y');
 
 
               <tr style='background-color: white;'>
-                <td><?php echo ucfirst(htmlspecialchars($clubtype)) ?></td>
+                <td><?php echo ucfirst(htmlspecialchars($clubSchool)) ?></td>
                 <td><?php echo htmlspecialchars($clubState) ?></td>
                 <td><?php echo htmlspecialchars($clubid) ?></td>
-                <td><?php echo htmlspecialchars($enrolledCount) ?></td>
+                <td><?php echo htmlspecialchars($memberCount) ?></td>
                 <td><?php echo htmlspecialchars($yearFounded) ?></td>
               </tr>
 
@@ -234,18 +232,6 @@ $yearFounded = $date->format('Y');
               </tr>
             </table>
         <br>
-        <hr>
-        <br>
-        <b>Club Progression</b>
-        <br>
-        <p>Below is a card that shows the progression of your club and what you and your peers can do
-            to level it up! </p>
-        <div style='position: relative; bottom: 125px;'>
-        <?php
-            require_once($_SERVER['DOCUMENT_ROOT']."/imports/scenario3.php");
-        ?>
-        </div>
-        <hr>
 
 
         </div>

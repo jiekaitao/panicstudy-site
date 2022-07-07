@@ -383,7 +383,7 @@ function getClubState($link, $domainORclubid) {
     }
 }
 
-function getClubType($link, $domainORclubid) {    
+/*function getClubType($link, $domainORclubid) {    
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT type FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -401,7 +401,7 @@ function getClubType($link, $domainORclubid) {
         //0 or more than 1 row, which is impossible
         return false;
     }
-}
+}*/
 
 function getClubSpaceBool($link, $domainORclubid) {    
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
@@ -507,11 +507,12 @@ function getAdminAccountID($link, $domain) {
 
 function getClubUserCount($link, $club_id) {
 
-    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
-    $sql = "SELECT COUNT(*) FROM in_clubs WHERE club_id = ?";
+    $sql = "SELECT COUNT(*) FROM users WHERE domain = ? AND status = 'member'";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "i", $param_clubid);
-    $param_clubid = $club_id;
+    mysqli_stmt_bind_param($stmt, "s", $param_domain);
+    
+    $param_domain = getDomainFromClubID($link, $club_id);
+    
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_num_rows($stmt) == 1) {

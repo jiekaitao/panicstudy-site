@@ -587,7 +587,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
   </section>
 
 
-  <section class="site-section py-4">
+  <!--section class="site-section py-4">
     <div class="container">
 
       <div class="row align-items-center">
@@ -595,13 +595,19 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
           <div class="row justify-content-center">
             <div class="col-md-7">
               <h2 class="section-title mb-2">What are Study Clubs?</h2>
-              <p class="lead" style='text-align: left;'>
-              School admins can create an online study club for your school to access 
-            </p>
+              <h5 class="lead" style='text-align: left;'>
+              <hr>
+              School admins can create an online study club for your school to access subject and SAT peer tutoring. 
+              <br>
+              <br>
+              Once the club is created, all students from your school can sign up for a Panic Study account.
+              <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Read more about it here <i class="fa-solid fa-up-right-from-square"></i> </a>
+              <hr>
+        </h5>
             </div>
           </div>
         </div>
-        <!--div class="col-6 col-lg-3 col-md-6 text-center">
+        <div class="col-6 col-lg-3 col-md-6 text-center">
             <img src="images/logo_mailchimp.svg" alt="Image" class="img-fluid logo-1">
           </div>
           <div class="col-6 col-lg-3 col-md-6 text-center">
@@ -625,11 +631,11 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
           </div>
           <div class="col-6 col-lg-3 col-md-6 text-center">
             <img src="images/logo_airbnb.svg" alt="Image" class="img-fluid logo-8">
-          </div-->
+          </div>
 
       </div>
     </div>
-  </section>
+  </section-->
 
 
 
@@ -730,7 +736,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
   <?php } ?>
 
-  
+
   <?php
   // Close statement
   //mysqli_stmt_close($stmt);

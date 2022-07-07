@@ -337,7 +337,7 @@ if($headerMode == 1) {
                     <?php if(!checkLI()) { ?><li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li><?php } ?>
                     <li><a href="portal">Portal</a></li>
                     <li><a href="check-hours">Check Hours</a></li>
-                    <li><a href="club">Inspect Club</a></li>
+                    <!--li><a href="club">Inspect Club</a></li-->
 
                     <li><span style='opacity: 0'>f</span></li>
                     <li><hr></li>
@@ -349,7 +349,6 @@ if($headerMode == 1) {
                     <li><a href="endgame">Endgame Program</a></li>
                     <li><a href="invite">Inviting Schoolmates</a></li>
                     <li><a href="about-domains">About Email Domains</a></li>
-                    <li><a href="clubtypes">Club Types</a></li>
                     <li><a href="sat_practice_tests">SAT Practice Tests</a></li>
                     <!--li><a href="faq">Frequently Asked Questions (FAQ)</a></li-->
                     <!--li><a href="survey-list">Join Survey List</a></li-->

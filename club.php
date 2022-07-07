@@ -1,4 +1,5 @@
 <?php
+die('disabled page (did you mean /clubs.php?)');
 session_start();
 $_SESSION["page"] = "Search Club";
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
