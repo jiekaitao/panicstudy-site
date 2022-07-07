@@ -135,26 +135,28 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">How to Take the SAT?</h2>
-            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: black;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
         <br>
       <span>You studied the material. But did you study <u>the test?</u> </span>
       <br>
       <p>In general, students who come from higher income families are better prepared for the SAT. Usually as a result of greater educational opportunities and conditions: expensive tutors, financial stability, and/or better teachers).
       <br>
       <br>
-      <a href='https://www.vox.com/videos/2019/7/12/20690615/sat-score-measures-video' target='_blank'>We suggest you check out this video from Vox to learn more.</a>
+      <a href='https://www.vox.com/videos/2019/7/12/20690615/sat-score-measures-video' target='_blank'>I suggest you check out this video from Vox to learn more.</a>
       <br>
       <br>
       <br>
       <span>The SAT is designed to be intensive and time-sensitive. To score high, you need to squeeze every point you can.
          By the end of reading this 30-minute guide, you will develop a good understanding of the <b style='color: red;'>POINT SQUEEZIFICATION</b> techniques that 
-            high SAT scorers employ. <br>
+            high SAT scorers and professionally-tutored students benefit from. <br>
             <ul>
-              <li>We are NOT going to tell you basic tips such as "pace yourself." </li>
-              <li>We ARE going to tell you about important test structure information. </li>
-              <li>We ARE going to tell you how to take advantage of your calculator like a modern student.</li>
-              <li>We ARE going to help you squeeze out every possible point from your test attempts.</li>
+              <li>I am NOT going to tell you basic tips such as "pace yourself." </li>
+              <li>I WILL tell you how to take advantage of your calculator like a modern student.</li>
+              <li>I WILL tell you about important test structure information. </li>
+              <li>I WILL help you squeeze out every possible point from your test attempts.</li>
             </ul>
+            <b>My main focus here
+            concerns everything from the start of your SAT test to the end of your SAT test. </b>
 
           </span>
       <br>
@@ -167,265 +169,33 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 </section>
 
 
-
-<?php $timeOutput = (getSEPmultiplier($link, $cid) * getSEPsessionLength($link, $cid));
-$timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
-
 <section class="site-section pt-0">
 <br>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.1 - Community Service!</h2>
+            <h2 class="section-title mb-3">Who's Talking?</h2>
             <hr>
             <p class="lead">            
-        So, what is in it for me? (Besides becoming an absolute boss!)
-        <br>
-        Panic Study helps facilitate personal study plans and the matching of tutors and tutees but <u>we don't</u> sign off on your hours!
-        <br>
-        <br>
-        Your study club has <b><u>club admins</b></u>, who are faculty from your school, that will sign off on your hours.
-        </p>
-        <p>
-        <hr>
-        <ul>About your <b>hours...</b>
+            My name is <b style='color: black;'>Jie Kai Tao</b>. At the time of writing this, I am an outgoing high school Junior and I've taken the SAT <b>6 times.</b>
             <br>
             <br>
-            <li>Each tutoring session lasts <b style='color: black;'><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> minutes</b> for the <u>tutees</u>. </li>
-            <li><b>You</b>, on the other hand will be reviewing each tutee's <b>personal study plans (PSPs)</b> and the hard questions found in the question pool.</li>
-            <li>Your admins have set a <b style='color: darkblue;'><u>time multiplier</u></b> of <b style='color: darkblue;'><u><?php echo htmlspecialchars(getSEPmultiplier($link, $cid)); ?></u></b>
-            that adds on <b><?php echo htmlspecialchars($timeDifference); ?> minutes</b> of community service time to each session to account for the time
-            spent before the meetings.
-
-            <li><b style='color: darkslategrey;'>So all in all, you will recieve a total of <u><?php echo htmlspecialchars($timeOutput); ?> minutes</u> for each session tutored. </b>
-            </i>
-            </i>
-        </ul>
-        <hr>
-
-
-        <details>
-          <summary>Chart Spoiler [Your Club's Admins]</summary>
-          <div>
-
-
-          <div class="pane">
-            <table id="myTable">
-              <tr class="header">
-                <th style="width:40%;">Name</th>
-                <th style="width:30%;">E-Mail</th>
-              </tr>
-        <?php 
-            $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'"';
-
-            $result=mysqli_query($link,$sql);
-            
-            while($row=mysqli_fetch_assoc($result)){
-            
-            $namev = $row['name'];
-            $emailv = $row['email'];
-
-        ?>
-            <tr>
-                <td><b><?php echo htmlspecialchars($namev) ?></b></td>
-                <td><?php echo htmlspecialchars($emailv) ?></td>
-              </tr>
-
+            I won't share my scores because I find that some people use the superficial numbers as a way to
+            check if my tips apply to their current SAT performance. Whether you have a 1060 or a 1560, the concepts and tips I'll 
+            offer to you <b>still apply</b>.
+            <br>
+            <br>
+            Click the "next" button found at the bottom of the page to continue to the "calculator hacks" section.
+            <?php if(checkLI()) { ?>
+            <br>
+            <br>
+            Since you're logged in, I'll save your progress for you.
             <?php } ?>
-
-            </table>
-        </div>
-
-
-          </div>
-        </details>
-
-
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-
-
-<section class="site-section pt-0">
-<br>
-  <div class="container">
-    <div class="row align-items-center">
-          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.2 - Introduction to Techniques Used</h2>
-            <hr>
-            <p class="lead">            
-        We give peer tutors some freedom as to how they tutor but we need to keep in mind of what works and what doesn't work.
-        <br>
-        Everything student-educators do revolves around the <b style='color: darkslategrey;'>ASF</b> acronym.
         </p>
-        <p>
-        <hr>
-        <ul><b style='color: darkslategrey;'>ASF</b> is composed of three scientifically proven components to effective learning. Maybe you'll recognize
-        some of these!
-            <br>
-            <br>
-            <li><b style='color: darkslategrey;'>A</b><b>ctive Participation</b></i>
-            <li><b style='color: darkslategrey;'>S</b><b>paced Repetition</b>
-            <li><b style='color: darkslategrey;'>F</b><b>eynman Technique</b>
-            </i>
-            </i>
-        </ul>
-        <hr>
-
       </div>
     </div>
   </div>
 </section>
-
-<section class="site-section pt-0">
-<br>
-  <div class="container">
-    <div class="row align-items-center">
-          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.3 - Overview of the Tutoring Sessions</h2>
-            <hr>
-            <p class="lead">            
-        As set by your study club's school admin, every tutoring session will last <b style='color: darkslategray;'><?php echo htmlspecialchars($session_length); ?></b> minutes.</p>
-        <p>
-        <br>
-                    
-        <p>After you complete this training, you will be able to find a button to <b style='color: darkgreen'>Enlist</b>.</p>
-        <ul>
-            <li>You will be able to select the <b>topic</b> <u>( SAT&reg; / ACT&reg; / Subjects )</u> and the subtopics (Eg. Math, Grammar, or Physics)
-        </ul>
-        <span>After you <b>enlist</b> yourself on the available tutor index, you have to play the waiting game.</span>
-        <br>
-        <span><b>Our matching algorithm</b> will find the best partner tutor to tutor tutees. (More about the algorithm in <b>1.4</b>)</span>
-        <br>
-        <br>
-        <b style='color: red;'>You and another</b> peer tutor will be in the session. The two of you will be responsible for the respective SAT&reg; sub-section you each enlisted for. There will always
-        be one math tutor and one grammar tutor. You will be randomly assigned numbers. 
-        
-        (Tutor 1 checks if everyone is there and quickly email any missing tutors. Tutor 2 
-        will read a short script. This short script can be found in the checklist of the session manager.)
-        <br>
-        <br>
-        <b style='color: red;'>Four to six</b> tutees will be matched to the two of you. These are email-verified students from your school.</p>
-        <br>
-        <ol><i style='color: darkolivegreen;'><u>What will happen when you get matched with your session group?</u></i>
-            <li>You and your group <b>coordinate a good time</b> to meet up on <b>Zoom</b> (I know... It probably hurt seeing that word again.) with your group through our on-site <u>session group chat</u>. </li>
-            <li>Either you or the other <b>peer tutor</b> will create a Zoom meeting room and paste it into the "Zoom Info" box.</li>
-            <li>You will review the <b>personalised study plans</b> of the 4-6 peer tutees matched to your group through our on-site
-                inspector. </li>
-            <li>You will prepare the previously missed test questions that are due for <b style='color: darkslategrey;'>spaced repetition</b>. Make sure you review
-                them so you can explain them well!</li>
-            <li>You will also need to review the <b>pre-determined questions</b> that the tutees requested to look at. 
-                This can be found in the personal study plans.</li>
-        </ol>
-        <br>
-        <ol><i style='color: darkolivegreen;'><u>What will happen during the session?</u></i>
-            <li>You and your tutor counterpart will first introduce yourselves and take role of the tutees attending.</li> 
-            <li>There is a short script that you will read. This script reminds tutees when they can interject to ask questions.</li> 
-            <li>Tutors will start reviewing questions, starting with the questions that the tutees requested to see. </li>
-            <li>The questions will be screen-shared for the tutees to attempt/reattempt. </li>
-            <li>The tutees will then send their answers to the tutees through the private text-chat box in Zoom. </li>
-            <li>The math and grammar tutor will alternate between questions in the following manner:
-              <ul>
-                <li><b>The math tutor</b> will be explaining a math question while the <b>grammar tutor</b>
-                    will be tracking the tutees' understanding of the previous grammar question. </li>
-                  <li><b>The grammar tutor</b> will then switch to explaining the next grammar question while the <b>math tutor</b> 
-                    writes down the tutees' understanding of the previous math question. </li>
-                  <li>This way, you two can have some time in between to add onto your tutees' personal plans. </li>
-              </ul>
-            </li>
-        </ol>
-        <br>
-        <ol><i style='color: darkolivegreen;'><u>What happens after the tutoring session?</u></i>
-            <li>You will have to fill out a <b>short post-session progress survey</b> for each tutee.</li>
-            <li>You also need to wrap up the personal study plans of each tutee if you haven't finished them
-              during the meeting.</li>
-        </ol>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-<section class="site-section pt-0">
-<br>
-  <div class="container">
-    <div class="row align-items-center">
-          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">1.4 - Who Exactly am I Tutoring?</h2>
-            <hr>
-            <p class="lead">You are tutoring email-verified students from your school. If you school has opted-in to 
-              any <b>study pacts</b> (connections with other schools, foster homes, or other organizations), 
-              then you may be tutoring from a wider pool of tutees. <br>
-
-            <li><b>Important things</b> to note about the matching algorithm:
-                <ul>   
-                  <li>The algorithm will try to group tutees of <b>similar SAT/ACT scores</b>.</li>
-                  <li>The algorithm will present you an average <b>score difference </b> of your tutee group. </li>
-                  <li>The algorithm will try to group tutees with <b>similar study plans</b>. (That is, similar strengths and weaknesses of 
-                  various standardized test topics.)</li>
-                </ul>
-            </li>
-      </ul>
-      <span>After you <b>enlist</b> yourself on the available tutor index, you have to play the waiting game.</span>
-      <br>
-      <span><b>Our matching algorithm</b> will find the best partner tutor to tutor tutees  </span>
-
-
-      <hr>
-        <ul>
-            <li><i><b>REMINDER:</b> Your study club's administrator has set the following minimums for tutors. Please make sure you meet these minimums and can effectively tutor your peers.</i>
-                <ul>   
-                    <li>SAT Math: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?></b></li>
-                    <li>SAT Reading / Grammar: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?></b></li>
-                </ul>
-            </li>
-        </ul>
-        <hr>
-
-
-
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 <?php } elseif($step == 2) { ?>
 
@@ -435,10 +205,26 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">We are a third there! Take a deep breath...</h2>
+            <h2 class="section-title mb-3">Serious (Graphing) Calculator Hacks</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
-        <p>In this part, we will dive deeper into the <b>effective and ineffective</b> methods of tutoring</p>
+        <h5>
+        The SAT rewards students who understand the material; however, when we do come across a tough question, we can use our 
+        graphing calculators to squeeze out SAT points we would never have recieved. 
+        <br>
+        <br>
+        Let's take a look at a few SAT questions and pretend we have absolutely no idea what to do.
+        <br>
+        <br>
+        Do we give up? Of course not! Like squeezing that extra bit at the end of your tube of toothpaste, pulling out your calculator and 
+        punching in numbers like a madman may save you in the long-run.
+        <br>
+        </h5>
+
+
+
+
+
       </div>
     </div>
   </div>
@@ -511,93 +297,6 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
     </div>
   </div>
 </section>
-
-
-
-
-
-<section class="site-section pt-0">
-<br>
-  <div class="container">
-    <div class="row align-items-center">
-          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">2.3 - <u><b style='color: darkslategrey;'>S</b></u>paced Repetition</h2>
-            <hr>
-            <p class="lead">As a tutor, you have to continuously update the <b>personal study plan (PSP)</b> of your tutees.<br>
-                <ul> 
-                  <li><b style='color: purple;'>Past Questions</b> are questions that your tutee got wrong in past
-                  tutoring sessions or homeworks. You need to have your tutees redo these questions to strengthen their memory.</li>
-                  
-                  <li>These <b style='color: purple;'>past questions</b> have <b>due dates</b> that are visible in their personal study plans. (PSPs)</li>
- 
-                  <li>Every time your tutee answers a <b style='color: purple;'>past questions</b>, <b>mark it in their PSPs.</b></li>
-
-                  <li>You will be able to see <b>options</b> that rate their ability to solve the problem.
-                    <ul>
-                      <li>Each option will push back the next due date of the particular question by a <b>different amount</b> of time.</li>
-                      <li>If the tutee had some trouble, for example, then the "Fair" option should be selected. This would push the due
-                        date for the question to be in <b>4 days</b>.</li>
-                      <li>If the tutee answered it on their first try and did not have any trouble then the "Good" option should be selected. 
-                        This would push the due date for the question to be in <b>7 days</b>. </li>
-                      <li>If, two sessions later, the tutee answered it again on their first try and you select "Good," then the 
-                        question will be <b style='color: midnightblue;'>archived</b>. (<i>More information about these options will come in step 5.</i>)</li>
-                        <li>Questions that are <b style='color: midnightblue;'>archived</b> will no longer be in the circulation of 
-                      the repeating <b style='color: purple;'>past questions</b>. Tutees can revisit these questions in their PSPs and flag them for recirculation
-                      if they want to.</li>
-                      <li>This is called <b style='color: black;'>spaced repetition</b> and it helps to <u>drive</u> the information into your peers' heads.</li>
-                    </ul>
-                  </li>
-
-                </ul>
-            </li>
-      </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-<section class="site-section pt-0">
-<br>
-  <div class="container">
-    <div class="row align-items-center">
-          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">2.4 - <u><b style='color: darkslategrey;'>F</b></u>eynman Technique</h2>
-            <hr>
-            <p class="lead">The term "<b>Feynman Technique</b>" can be as complex as you want it to be. But we 
-            consider its simplest definition: <i>Explain it to learn it.</i><br>
-            <br>
-                  <li>Ask a <b>tutee that got the question right</b>. (Avoid asking that tutee for answers if you are short on time and if s/he repeatedly fails to succintly
-                  explain his/her answer.)</li>
-                  <li>In doing so, you are providing that tutee the opportunity to <b>fortify</b> his/her understanding of the question.</li>
-                  <li>It also opens up the possibility for <b>compliments</b>.</li>
-                  <li><b>Listen in closely</b> and address any holes in his/her explanation so that your other tutees can benefit from the
-                   question time.</i></li>
-                </ul>
-            </li>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1235,15 +934,6 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
 
 
 
-
-
-
-
-
-
-<?php
-if(($_SESSION['step_training'] == $const_step) && ($const_step != 6)) {$continueDelay = true;} else {$continueDelay = false;}
-?>
 
 
 <section class="site-section pt-0">
