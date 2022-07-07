@@ -69,6 +69,15 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 <style>
 
+
+  .row {
+      display: flex;
+    }
+
+    .column {
+      flex: 50%;
+    }
+
   body {
     overflow-x: hidden;
   }
@@ -177,7 +186,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <h2 class="section-title mb-3">Who's Talking?</h2>
             <hr>
             <p class="lead">            
-            My name is <b style='color: black;'>Jie Kai Tao</b>. At the time of writing this, I am an outgoing high school Junior and I've taken the SAT <b>6 times.</b>
+            My name is <b style='color: black;'>Jie Kai Tao</b>. At the time of writing this, I am an outgoing high school Junior and I've taken the SAT <b style='color: black;'>6 times.</b>
             <br>
             <br>
             I won't share my scores because I find that some people use the superficial numbers as a way to
@@ -236,31 +245,27 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">2.1 - Introduction to Techniques Used</h2>
+            <h2 class="section-title mb-3">SAT Question 1.4.36</h2>
             <hr>
-            <p class="lead">            
-        Remember the <b style='color: darkslategrey;'>ASF</b> acronym from part one of the training?<br>
-        Everything student-educators do revolves around the <b style='color: darkslategrey;'>ASF</b> acronym.
-        <br>
-        </p>
-        <p>
-        <hr>
-        <ul><b style='color: darkslategrey;'>ASF</b> is composed of three scientifically proven components to effective learning:
-            <br>
-            <br>
-            <li><b style='color: darkslategrey;'>A</b><b>ctive Participation</b> - <i>Have your tutees participate actively! 
-            </i>
-            <li><b style='color: darkslategrey;'>S</b><b>paced Repetition</b> - <i>Combat extinction of memory by applying the knowledge of
-                the Ebbinghaus forgetting curve.</i>
-            <li><b style='color: darkslategrey;'>F</b><b>eynman Technique</b> - <i>Have your tutees explain why they think their
-                question is right or wrong. This will help them reinforce the material and help you identify gaps in their thinking process.</i>
-            </i>
-            </i>
-            <br>
-            <br>
-            <p style="font-size: 75%;">(You <b>won't</b> have to memorize the specifics of these for the multiple-choice quiz in the end!)</p>
-        </ul>
-        <hr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
       </div>
     </div>
