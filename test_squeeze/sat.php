@@ -186,7 +186,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <h2 class="section-title mb-3">Who's Talking?</h2>
             <hr>
             <p class="lead">            
-            My name is <b style='color: black;'>Jie Kai Tao</b>. At the time of writing this, I am an outgoing high school Junior and I've taken the SAT <b style='color: black;'>6 times.</b>
+            My name is Jie Kai Tao (You can call me Jack). At the time of writing this, I am an outgoing high school Junior and I've taken the SAT <b style='color: black;'>6 times.</b>
             <br>
             <br>
             I won't share my scores because I find that some people use the superficial numbers as a way to
@@ -218,15 +218,18 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
             
         <h5>
-        The SAT rewards students who understand the material; however, when we do come across a tough question, we can use our 
+        The SAT rewards students who understand the material well; however, when we do come across a tough question, we can use our 
         graphing calculators to squeeze out SAT points we would never have recieved. 
         <br>
         <br>
-        Let's take a look at a few SAT questions and pretend we have absolutely no idea what to do.
+        Let's take a look at a few SAT questions and pretend we have absolutely no idea how to algebraically solve it but <u>we have some idea of the concepts.</u>
         <br>
         <br>
         Do we give up? Of course not! Like squeezing that extra bit at the end of your tube of toothpaste, pulling out your calculator and 
         punching in numbers like a madman may save you in the long-run.
+        <br>
+        <br>
+        If you're a high math scorer (770+), consider using these quick calculator tricks to sanity-check your answer.
         <br>
         </h5>
 
@@ -241,14 +244,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 <section class="site-section pt-0">
-<br>
   <div class="container" style='border-style: dashed; border-radius: 35px;'>
     <div class="row align-items-center" style='margin-top: 15px; margin-left: 15px;'>
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">When in Doubt, Table it Out <br><br><span style='color: gray;'>SAT Question 1.4.36</span></h2>
             <hr>
 
-            <div class="container" style='width: 100em; font-size: larger;'>
+            <div class="container" style='width: 56em; font-size: larger;'>
               <div class="row">
 
 
@@ -260,20 +262,70 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                   <p>Note: I used a <span style='color: black;'>Texas Instruments Ti-84 Plus CE</span> graphing calculator. You may have different buttons and settings on your calculator.</p>
                   <ol>
                     <li>
-                      <b>f</b>
+                      <b>Press the <span class='label bg-orange' style='background-color:#bbbcbd!important; color: black;'>y=</span> button at the top left of your calculator.</b>
                       <br>
-                      test
+                        <span style='color: gray;'>Down below, in image spoiler (1), I circled it in red for you.</span>
+                    </li>
+
+                    <br>
+
+                    <li>
+                        <b>Plug in the equation. </b>
+                          <br>
+                          <span style='color: gray;'>On the Ti-84 Plus, press <span class='label bg-orange' style='background-color:#74cf8c!important;'>alpha</span> + <span class='label bg-orange' style='background-color:black!important;'>X,T,θ,n > (link)</span>  to get a fraction bar!</span>
+                    </li>
+
+                    <br>
+
+                    <li>
+                        <b>Hit <span class='label bg-orange' style='background-color:#95e1f0!important;'>2nd</span> + <span class='label bg-orange' style='background-color:#bbbcbd!important; color: black;'>graph > (table)</span></b>
+                        <br>
+                        <span style='color: gray;'>Down below, in image spoiler (2), I show my result. Look for the x-value that produces an undefined solution. (It should say "ERROR")</span>
+                    </li>
+
+                    <br>
+
+                    <li>
+                        <b>Why does this work?</b>
+                        <br>
+                        <span style='color: gray;'>
+                        When x=3, the denominator of h(x) is undefined. The big takeaway here is the "table" button. Rather than plugging in random values of "x", simply table it out!
+                        <br>
+                        <br>
+                        If you'd like, check out image spoiler (3) for how to do it for real. Use the table button to confirm your answer or replace it if you have no idea how to algebraically solve it.
+                      </span>
+                    </li>
 
 
-
-
-                      <br>
-                      <br>
                       <br>
                       <br>
                       <details>
+                        <summary>Image Spoiler (1) [Graphing Calculator]</summary>
+                        <div><img src='https://jiekaitao.github.io/assets/ps-img/sat_1.4.36_calc_4.jpeg' style='width: 500px; height: auto; border-radius: 50px;'></img></div>
+                      </details>
+
+                      <details>
+                        <summary>Image Spoiler (2) [Table Result]</summary>
+                        <div><img src='https://jiekaitao.github.io/assets/ps-img/sat_1.4.36_calc_1.jpg' style='width: 500px; height: auto; border-radius: 50px;'></img></div>
+                      </details>
+
+                      <details>
+                        <summary>Image Spoiler (3) [How to actually do it]</summary>
+                        <div><img src='https://jiekaitao.github.io/assets/ps-img/sat_1.4.36_calc_5.jpeg' style='width: 500px; height: auto; border-radius: 15px;'></img></div>
+                      </details>
+
+                      <details>
+                        <summary>Lemme try some example problems!</summary>
+                        <div>Coming soon</div>
+                      </details>
+
+
+                      <details>
                         <summary>What if I don't have a graphing calculator?</summary>
-                        <div>If you don't have a graphing calculator, then I suggest you check around if you could borrow one from your Math class, schoolmates, or school.</div>
+                        <div>A graphing calculator is a very powerful "last ditch" tool on the SAT.
+                          Graphing calculators are STUPIDLY expensive. 
+                          I suggest you check around if you could borrow one from your Math class, schoolmates, or school.
+                          </div>
                       </details>
                     </li>
                   </ol>
@@ -285,64 +337,131 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <div class="column">
                   <img src='https://jiekaitao.github.io/assets/ps-img/sat_1.4.36.jpeg' style='width: 550px; height: auto;'></img>
                 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
       </div>
     </div>
   </div>
 </section>
-
 
 <section class="site-section pt-0">
-<br>
-  <div class="container">
-    <div class="row align-items-center">
+  <div class="container" style='border-style: dashed; border-radius: 35px;'>
+    <div class="row align-items-center" style='margin-top: 15px; margin-left: 15px;'>
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">2.2 - <u><b style='color: darkslategrey;'>A</b></u>ctive Participation</h2>
-            <hr>
-            <p class="lead">It is imperitive that your tutees <u>actively participate</u>. <br>
-
-            <li>"<b>Wow... Thanks for the generic advice. You can give me my Ph.D now.</b>" you might be thinking. <br>
-            We really want to drive the point home because this is a major factor in score improvement for your tutees.<br>
-            <br>
-            <br>
-                <ul>   
-                  <li><b>Neural connections</b> are a big component to memory.</li>
-                  <li><b>Active participation</b> increases neural activity, which increases the likelihood for stronger neural
-                  connections to form.</li>
-                  <li><b>Active participation</b> also increases focus.</i></li>
-                  <li>Better neural connections = better SAT&reg; scores, no?</li>
-                </ul>
-            </li>
+            <h2 class="section-title mb-3">The Graphing Calculator Graphs! <br><br><span style='color: gray;'>SAT Question 1.4.25</span></h2>
             <hr>
 
-            <details>
-              <summary>What if I don't have a graphing calculator?</summary>
-              <div><img style='width: 450px; height: auto;' src="https://jiekaitao.github.io/assets/ps-img/zoom_config.png" /></div>
-            </details>
-            <p style='color: purple;'>If you don't have a graphing calculator, might I suggest you check around if you could borrow one from your Math class, schoolmates, or</p>
-            <hr>
-      </ul>
+            <div class="container" style='width: 56em; font-size: larger;'>
+              <div class="row">
+
+
+
+
+                <div class="column">
+                  <b style='color: darkgreen;'>How to get a different perspective.</b>
+                  <br>
+                  <p>Note: I used a <span style='color: black;'>Texas Instruments Ti-84 Plus CE</span> graphing calculator. You may have different buttons and settings on your calculator.</p>
+                  <ol>
+                    <li>
+                      <b>Press the <span class='label bg-orange' style='background-color:#bbbcbd!important; color: black;'>y=</span> button at the top left of your calculator.</b>
+                      <br>
+                        <span style='color: gray;'>Down below, in image spoiler (1), I pointed at it with my pencil.</span>
+                    </li>
+
+                    <br>
+
+                    <li>
+                        <b>Plug in the equation. </b>
+                          <br>
+                          <span style='color: gray;'>Be sure to use button shortcuts such as <span class='label bg-orange' style='background-color:black!important;'> x<sup>2</sup> </span> to reduce the time lost fiddling with your calculator.</span>
+                    </li>
+
+
+                    <br>
+
+                    <li>
+                        <b>Hit <span class='label bg-orange' style='background-color:#bbbcbd!important; color: black;'>zoom</span> + <span class='label bg-orange' style='background-color:#bbbcbd!important; color: black;'>0</span></b>
+                        <br>
+                        <span style='color: gray;'>This adjusts the window so that the graph fits on your screen. Normally, you would manually adjust the window but that can take 10-15 valuable seconds for even a seasoned graphing calculator user to think about and input.</span>
+                    </li>
+
+                    <br>
+
+                    <li>
+                        <b>Hit <span class='label bg-orange' style='background-color:#95e1f0!important;'>2nd</span> + <span class='label bg-orange' style='background-color:#bbbcbd!important; color: black;'>trace > (calc)</span></b>
+                        <br>
+                        <span style='color: gray;'>Select "zero" OR press "2" as a shortcut. Then, by holding your arrow buttons, move the "spider" to the left side of the second zero value and press <span class='label' style='background-color:#bbbcbd!important; color: black;'>enter</span>. Then move the spider to the right side of the second zero value and press <span class='label' style='background-color:#bbbcbd!important; color: black;'>enter</span>. When it prompts you to "guess?", press press <span class='label' style='background-color:#bbbcbd!important; color: black;'>enter</span> again. Check out image spoiler (2); the image on the left was taken after I set up the two spiders. The image on the right was taken after I confirmed the calculator's prompt to "guess?"
+                    </li>
+
+                    <br>
+                    
+
+                    <li>
+                        <b>Why does this work?</b>
+                        <br>
+                        <span style='color: gray;'>
+                        If you didn't know, your calculator can calculate unions (points at which two functions intersect), relative minimums, relative maximums, and zeroes (points where the "y" value of the function equal 0). We are looking for when <i>h</i>, the height of the ball, is 0. We won't use the first point because that's when the ball is first launched. 
+                        <br>
+                        <br>
+                        If you'd like, check out image spoiler (3) for how to do it for real. Use the "zero" function to confirm your answer or replace it if you have no idea how to algebraically solve for it.
+                      </span>
+                    </li>
+
+
+                    <br>
+
+                    <li>
+                        <b>OPTIONAL & HIGHLY RECOMMENDED</b>
+                        <br>
+                        <span style='color: gray;'>
+                        Select <span class='label bg-orange' style='background-color:#bbbcbd!important; color: black;'>window</span> and find "Xres." Go ahead and change that to any number between 2 and 8. Xres specifies the rate at which the calculator evaluates the function. (Function evaluations per X display pixels) When Xres = 1, the calculator is evaluating the function for every pixel. Increasing the Xres value can dramatically speed up graph drawing at the cost of some accuracy. (Ex. Using the calculator to find an intersection on points (4,5) between two functions may return (3.999999, 4.999999) when using Xres = 8).
+                      </span>
+                    </li>
+
+
+                      <br>
+                      <br>
+                      <details>
+                        <summary>Image Spoiler (1) ["y=" Button]</summary>
+                        <div><img src='https://jiekaitao.github.io/assets/ps-img/sat_1.4.25_calc_1.jpeg' style='width: 500px; height: auto; border-radius: 50px;'></img></div>
+                      </details>
+
+                      <details>
+                        <summary>Image Spoiler (2) [Graph Results]</summary>
+                        <div><img src='https://jiekaitao.github.io/assets/ps-img/sat_1.4.25_calc_3.jpeg' style='width: 500px; height: auto; border-radius: 50px;'></img></div>
+                      </details>
+
+                      <details>
+                        <summary>Image Spoiler (3) [How to actually do it]</summary>
+                        <div><img src='https://jiekaitao.github.io/assets/ps-img/sat_1.4.25_calc_4.jpeg' style='width: 500px; height: auto; border-radius: 15px;'></img></div>
+                      </details>
+
+                      <details>
+                        <summary>Lemme try some example problems!</summary>
+                        <div>Coming soon</div>
+                      </details>
+
+
+                      <details>
+                        <summary>What if I don't have a graphing calculator?</summary>
+                        <div>A graphing calculator is a very powerful "last ditch" tool on the SAT.
+                          Graphing calculators are STUPIDLY expensive. 
+                          I suggest you check around if you could borrow one from your Math class, schoolmates, or school.
+                          </div>
+                      </details>
+                    </li>
+                  </ol>
+                </div>
+
+
+
+
+                <div class="column">
+                  <img src='https://jiekaitao.github.io/assets/ps-img/sat_1.4.25.jpeg' style='width: 550px; height: auto;'></img>
+                </div>
       </div>
     </div>
   </div>
 </section>
+
 
 
 
