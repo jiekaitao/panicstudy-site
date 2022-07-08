@@ -109,10 +109,6 @@ while($row = mysqli_fetch_assoc($result)){
 
 
 
-
-
-
-incrementQueries($link);
 echo "End of file reached";
 
 

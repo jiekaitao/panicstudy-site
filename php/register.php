@@ -38,7 +38,7 @@ if(!getClubID($link, $domain)) {
     
 require_once($_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php');
 
-use EmailChecker\EmailChecker;
+//use EmailChecker\EmailChecker;
 
 global $link;
 
@@ -151,13 +151,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     $explodedx = explode('@', $getdomain);
     $domain = end($explodedx);
 
-    $checker = new EmailChecker();
+    /*$checker = new EmailChecker();
     $checker->isValid($_SESSION["email-stored"]);
     if ($checker == false) {
         $_SESSION['email_err'] = "temp mail";
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
-    }
+    }*/
     // Validate email
     if (empty(trim($_SESSION["email-stored"]))) {
         $_SESSION['email_err'] = "missing";
