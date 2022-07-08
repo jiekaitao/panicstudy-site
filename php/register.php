@@ -317,8 +317,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
                     $_SESSION["toast_sign_up"] = "true";
                     //$_SESSION["successful_register"] = "true";
-                    $_SESSION['login_override'] = true;
-                    header('location: https://'.$_SERVER["HTTP_HOST"].'/php/login');
+                    //$_SESSION['login_override'] = true;
+                    //header('location: https://'.$_SERVER["HTTP_HOST"].'/php/login');
+                    header('location: https://'.$_SERVER["HTTP_HOST"].'');
                     exit();
                 } else {
                     $_SESSION['email_err'] = "temp mail";

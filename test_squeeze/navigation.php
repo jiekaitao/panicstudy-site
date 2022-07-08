@@ -317,14 +317,14 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
       <h3 class="cardf__heading">About<span style='opacity: 0'>f</span>The SAT&reg;</h3>
     </div>
   </a>
-  <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subject">
+  <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subject" style='opacity: 0.3; pointer-events: none;'>
     <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1561212044-bac5ef688a07?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3687&q=80); opacity: 0.95;"></div>
     <div class="cardf__content">
       <p class="cardf__category">Test Training</p>
       <h3 class="cardf__heading">About<span style='opacity: 0'>f</span>The ACT&reg;</h3>
     </div>
   </a>
-  <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">
+  <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat" style='opacity: 0.3; pointer-events: none;'>
     <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1485841938031-1bf81239b815?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1265&q=80); opacity: 0.95;" id="stripes"></div>
     <div class="cardf__content">
       <p class="cardf__category">Test Training</p>
