@@ -50,9 +50,9 @@ setNullBool('avgTimeFail');
 setNullBool('passResponse');
 setNullBool('matchmake');
 
-
 setNull('directFullerViewForOwnClub');
 setNull('ver_err');
+setNull('NotLoggedIn');
 setNull('informationUpdated');
 setNull('sat_randg');
 setNull('loggedout_toast');
