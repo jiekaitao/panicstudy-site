@@ -3,12 +3,12 @@
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 if (isset($_GET['term'])) {
      
-   $query = "SELECT name, school_id, state FROM public_schools WHERE name LIKE '{$_GET['term']}%' LIMIT 10";
+   $query = "SELECT name, school_id, state, county FROM public_schools WHERE name LIKE '{$_GET['term']}%' LIMIT 10";
     $result = mysqli_query($link, $query);
  
     if (mysqli_num_rows($result) > 0) {
      while ($user = mysqli_fetch_array($result)) {
-      $res[] = $user['name'] . " (" .$user['state'] . ")";
+      $res[] = $user['name'] . " (" .$user['state'] . ")" . " - COUNTY: " . $user['county'];
      }
     } else {
       $res = array();
