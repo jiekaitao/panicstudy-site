@@ -36,11 +36,13 @@ SetEnv captcha_key_challenge "6LfGplweAAAAAC0zoslPaG_jvAwU2oAole24uCIa"
 SetEnv captcha_key_v3 "6LcVsFweAAAAAIjyaG9Lphno6h4e8--rziZJjfgc"
 SetEnv captcha_key_challenge_v3 "6LcVsFweAAAAAIKQynmynmDBnbvTuzMgTcu07jKs"
 
+#PRODUCTION ENVIRONMENT USES LOCAL DB ON GCLOUD COMPUTE INSTANCE
 SetEnv DB_HOST "localhost"
 SetEnv DB_NAME "panicstudy"
 SetEnv DB_PASSWORD "Jack0509xyg_f@!"
 SetEnv DB_USER "root"
 
+#TEST DATABASE
 #SetEnv DB_HOST "us-cdbr-east-06.cleardb.net"
 #SetEnv DB_NAME "heroku_a0100a60d78baad"
 #SetEnv DB_PASSWORD "4b98321ad2ad957"
