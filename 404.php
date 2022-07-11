@@ -1,4 +1,5 @@
 <?php session_start(); ?>
+<title>Panic Study - Page Not Found (404)</title>
 <!DOCTYPE html>
 <html>
 <head>
