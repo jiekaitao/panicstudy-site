@@ -41,6 +41,11 @@ SetEnv DB_NAME "panicstudy"
 SetEnv DB_PASSWORD "Jack0509xyg_f@!"
 SetEnv DB_USER "root"
 
+#SetEnv DB_HOST "us-cdbr-east-06.cleardb.net"
+#SetEnv DB_NAME "heroku_a0100a60d78baad"
+#SetEnv DB_PASSWORD "4b98321ad2ad957"
+#SetEnv DB_USER "b62bf19af9e4c2"
+
 SetEnv DEV_PASS "passwordLOL"
 SetEnv SALT "MDk.6:ic.*"
 SetEnv SALT1 "=]m%"
