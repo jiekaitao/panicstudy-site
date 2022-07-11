@@ -9,9 +9,6 @@ $_SESSION['firsttime_msg'] = "y";
 
 }
 
-
-
-$uid = $_SESSION['id'];
 //HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
 // Include config file for refreshdata (inherited from imports/login.php)
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
@@ -25,7 +22,7 @@ if(($_SESSION['page'] != "SEP Test") && (checkLI())) {
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
 
-
+  $uid = $_SESSION['id'];
   $sid = getLastSessionID($link, $uid);
   $cid = getClubID($link, $_SESSION['domain']);
 
