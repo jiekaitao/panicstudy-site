@@ -1,5 +1,5 @@
 <?php
-
+die('disabled page');
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 if (isset($_GET['term'])) {
      
