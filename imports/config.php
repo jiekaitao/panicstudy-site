@@ -11,6 +11,10 @@ $DB_USERNAME = getenv('DB_USER');
 $DB_PASSWORD = getenv('DB_PASSWORD');
 $DB_NAME = getenv('DB_NAME');
 
+print($DB_SERVER . "\n");
+print($DB_USERNAME . "\n");
+print($DB_NAME . "\n");
+
 $link = mysqli_connect($DB_SERVER, $DB_USERNAME, $DB_PASSWORD, $DB_NAME);
 
 // Check connection
