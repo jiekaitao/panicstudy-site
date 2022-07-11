@@ -1,8 +1,8 @@
 <?php
 
 //WORKING ON UPDATES LINE
-header('Location: https://'.$_SERVER["HTTP_HOST"].'/development');
-exit();
+//header('Location: https://'.$_SERVER["HTTP_HOST"].'/development');
+//exit();
 
 
 if (!isset($_COOKIE['firsttime']))
