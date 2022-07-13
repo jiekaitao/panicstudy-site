@@ -79,8 +79,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <div class="column" style='position: relative; right: 80px;'>
         <div style='margin-left: 50px; text-align: left;'>
     
-
-
         <b style='color: green;'>Welcome to Click-to-Deploy Peer Tutoring!</b>
         <br>
         <br>We will need to ask you a few questions to create both your administrative account and your school's online study club.
@@ -91,33 +89,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <div style='width: 250px;'><hr></div>
 
         <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/admin_reg" method="post">
-        <div class="form-group"><label for="email"><strong>Your Email Address&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="email" placeholder='Ex. example@panicstudy.org' name="email" required></div>
-        <br>
-        <div class="form-group"><label for="password"><strong>Password&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="password" placeholder='Min Length 6 Characters' name="password" minlength="6" required></div>
-        <br>
-        <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="name" placeholder='Ex. John Doe' name="name" required></div>
-        <br>
-        <div class="form-group">
-            <label for="school_name">
-            <strong>Your Job Title&nbsp;<span style='color: red;'>*</span></strong><br>
-            <span style='color: gray;'>Your job title will be seen by other school admins if you decide to opt-into study pacts. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-pacts" target='_blank'> What are study pacts? <i class="fa-solid fa-up-right-from-square"></i></a></span>
-            <br>
-        </label><input class="form-control" type="text" placeholder='Ex. High School Counselor' name="job_title" required></div>
-        <br>
         <div class="form-group"><label for="school_name"><strong>Your School's Name&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="text" placeholder='Ex. Riviera Preparatory Schools' name="school_name" required></div>
-        <br>
-        <div class="form-group"><label for="school_type"><strong>Type of School&nbsp;<span style='color: red;'>*</span></strong></label><br>
-        <select class="minimal" name="school_type" required>
-            <option value=''></option>
-            <option value='0'>Public</option>
-            <option value='1'>Private </option>
-            <option value='2'>Public Charter</option>
-            <option value='3'>Public Magnet</option>
-            <option value='4'>Online Academy</option>
-            <option value='5'>Orphanage</option>
-            <option value='6'>Ukranian Refugee Home / Shelter</option>
-        </select>
-        </div>
         <br>
         <div class="form-group"><label for="school_state"><strong>School State&nbsp;<span style='color: red;'>*</span></strong></label><br>
         <select class="minimal" name="school_state" required>
@@ -134,19 +106,48 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
         </select>
-        </div>
-
-
-
-
-
-
-
-        <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
         <br>
-        <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); ?>
+        <br>
+        <div class="form-group"><label for="school_type"><strong>Type of School&nbsp;<span style='color: red;'>*</span></strong></label><br>
+        <select class="minimal" name="school_type" required>
+            <option value=''></option>
+            <option value='0'>Public</option>
+            <option value='1'>Private </option>
+            <option value='2'>Public Charter</option>
+            <option value='3'>Public Magnet</option>
+            <option value='4'>Online Academy</option>
+            <option value='5'>Orphanage</option>
+            <option value='6'>Ukranian Refugee Home / Shelter</option>
+        </select>
+        </div>
+        <br>
+        <br>
+        <hr>
+        <br>
+        <div id="part2">
+            <div class="form-group"><label for="email"><strong>Your Email Address&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="email" placeholder='Ex. example@panicstudy.org' name="email" required></div>
+            <br>
+            <div class="form-group"><label for="password"><strong>Password&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="password" placeholder='Min Length 6 Characters' name="password" minlength="6" required></div>
+            <br>
+            <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="name" placeholder='Ex. John Doe' name="name" required></div>
+            <br>
+            <div class="form-group">
+                <label for="school_name">
+                <strong>Your Job Title&nbsp;<span style='color: red;'>*</span></strong><br>
+                <span style='color: gray;'>Your job title will be seen by other school admins if you decide to opt-into study pacts. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-pacts" target='_blank'> What are study pacts? <i class="fa-solid fa-up-right-from-square"></i></a></span>
+                <br>
+            </label>
+            <input class="form-control" type="text" placeholder='Ex. High School Counselor' name="job_title" required></div>
+            <br>
+            </div>
 
-        </form>
+
+            <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
+            <br>
+            <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); ?>
+
+            </form>
+            </div>
         </div>
     </div>
     
