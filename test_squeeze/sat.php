@@ -6,6 +6,7 @@ $_SESSION['page'] = "SAT Test Taking";
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/testSqueeze.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/statsData.php");
 
 if(checkLI()) {
 
@@ -32,7 +33,7 @@ if(isset($_GET['step'])) {
   if($_GET['step'] == "up") {
 
     //CHANGE NUMBER OF TRAINING STEPS!
-    if($_SESSION['sat_step'] != 2) {
+    if($_SESSION['sat_step'] != 3) {
       $_SESSION['sat_step'] = $_SESSION['sat_step'] + 1;
     }
     
@@ -54,9 +55,18 @@ if(isset($_GET['step'])) {
 }
 
 
+if(($_SESSION['sat_step'] == 1) && (!isset($_SESSION['test_squeeze_first_time']))) {
+  $_SESSION['test_squeeze_first_time'] = true;
+  //Increment view count
+  updateStat($link, "sat_test_squeeze");
+}
+
+
 $step = $_SESSION['sat_step'];
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+
+$max_step = 3;
 
 ?>
 
@@ -144,7 +154,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">How to Take the SAT?</h2>
-            <p class="lead">You are currently viewing <b style='color: black;'>Step <?php echo htmlspecialchars($step);?> / 2</b> of the training.<br>
+            <i><?php echo htmlspecialchars(getStat($link, "sat_test_squeeze")); ?> views</i>
+            <hr>
+            <br>
+            <br>
+            <p class="lead">You are currently viewing <b style='color: black;'>Step <?php echo htmlspecialchars($step);?> / <?php echo htmlspecialchars($max_step); ?></b> of the training.<br>
         <br>
       <span>You studied the material. But did you study <u>the test?</u> </span>
       <br>
@@ -186,7 +200,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <h2 class="section-title mb-3">Who's Talking?</h2>
             <hr>
             <p class="lead">            
-            My name is Jie Kai Tao (You can call me Jack). At the time of writing this, I am an outgoing high school Junior and I've taken the SAT <b style='color: black;'>6 times.</b>
+            My name is Jie Kai Tao. At the time of writing this, I am an outgoing high school Junior and I've taken the SAT <b style='color: black;'>6 times.</b>
             <br>
             <br>
             I won't share my scores because I find that some people use the superficial numbers as a way to
@@ -215,7 +229,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Serious (Graphing) Calculator Hacks</h2>
-            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 2</b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / <?php echo htmlspecialchars($max_step); ?></b> of the training.<br>
             
         <h5>
         The SAT rewards students who understand the material well; however, when we do come across a tough question, we can use our 
@@ -231,6 +245,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <br>
         If you're a high math scorer (770+), consider using these quick calculator tricks to sanity-check your answer.
         <br>
+        <br>
+        <b>Please note that this is a guide on how to think in terms of calculators, not how to cheat on these specific types of problems.</b>
         </h5>
 
 
@@ -466,6 +482,76 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 
+<?php } elseif($step == 3) { ?>
+
+  <section class="site-section pt-0">
+<br>
+  <div class="container">
+    <div class="row align-items-center">
+          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+            <h2 class="section-title mb-3">Become Unmistakable</h2>
+            <p class="lead">You are currently viewing <b style='color: black;'>Step <?php echo htmlspecialchars($step);?> / <?php echo htmlspecialchars($max_step); ?></b> of the training.<br>
+        <br>
+      <span>You studied the material. But did you study <u>the test?</u> </span>
+      <br>
+      <p>In general, students who come from higher income families are better prepared for the SAT. Usually as a result of greater educational opportunities and conditions: expensive tutors, financial stability, and/or better teachers).
+      <br>
+      <br>
+      <a href='https://www.vox.com/videos/2019/7/12/20690615/sat-score-measures-video' target='_blank'>I suggest you check out this video from Vox to learn more.</a>
+      <br>
+      <br>
+      <br>
+      <span>The SAT is designed to be intensive and time-sensitive. To score high, you need to squeeze every point you can.
+         By the end of reading this 30-minute guide, you will develop a good understanding of the <b style='color: red;'>POINT SQUEEZIFICATION</b> techniques that 
+            high SAT scorers and professionally-tutored students benefit from. <br>
+            <ul>
+              <li>I am NOT going to tell you basic tips such as "pace yourself." </li>
+              <li>I WILL tell you how to take advantage of your calculator like a modern student.</li>
+              <li>I WILL tell you about important test structure information. </li>
+              <li>I WILL help you squeeze out every possible point from your test attempts.</li>
+            </ul>
+            <b>My main focus here
+            concerns everything from the start of your SAT test to the end of your SAT test. </b>
+
+          </span>
+      <br>
+      <br>
+      
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="site-section pt-0">
+<br>
+  <div class="container">
+    <div class="row align-items-center">
+          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+            <h2 class="section-title mb-3">Who's Talking?</h2>
+            <hr>
+            <p class="lead">            
+            My name is Jie Kai Tao. At the time of writing this, I am an outgoing high school Junior and I've taken the SAT <b style='color: black;'>6 times.</b>
+            <br>
+            <br>
+            I won't share my scores because I find that some people use the superficial numbers as a way to
+            check if my tips apply to their current SAT performance. Whether you have a 1060 or a 1560, the concepts and tips I'll 
+            offer to you <b>still apply</b>.
+            <br>
+            <br>
+            Click the "next" button found at the bottom of the page to continue to the "calculator hacks" section.
+            <?php if(checkLI()) { ?>
+            <br>
+            <br>
+            Since you're logged in, I'll save your progress for you.
+            <?php } ?>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <?php } ?>
 
 
@@ -498,7 +584,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     
 
 
-      <?php if($step != 2) { ?>
+      <?php if($step != 3) { ?>
       <div style="position: absolute;"><span style="position: relative; bottom: 35px;"><i>Next</i></span></div>
       <button onclick="window.location.href = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/sat?step=up'" id="step-up-btn" class="step-up-btn btn btn-dark btn-md px-4 border-width-2"><i class="fa-solid fa-arrow-right"></i></button>
 
