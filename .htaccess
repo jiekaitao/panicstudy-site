@@ -39,8 +39,8 @@ SetEnv captcha_key_challenge_v3 "6LcVsFweAAAAAIKQynmynmDBnbvTuzMgTcu07jKs"
 #PRODUCTION ENVIRONMENT USES LOCAL DB ON GCLOUD COMPUTE INSTANCE
 SetEnv DB_HOST "localhost"
 SetEnv DB_NAME "panicstudy"
-SetEnv DB_PASSWORD "Jack0509xyg_f@!"
-SetEnv DB_USER "root"
+SetEnv DB_PASSWORD "oF!lI9N*D^rUf4Lvl4%S3bkI!@OEQmBU6YRNto8kQAhMKWZk0@"
+SetEnv DB_USER "ps_host"
 
 #TEST DATABASE
 #SetEnv DB_HOST "us-cdbr-east-06.cleardb.net"
