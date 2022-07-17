@@ -580,7 +580,9 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
           </p>
         </div>
         <div class="col-md-3 ml-auto">
-          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-educator-program" class="btn btn-warning btn-block btn-lg">Learn More</a>
+          <a href="https://docs.google.com/document/d/1XKVz7mEPLtvhK2morDR9O_p1WVuUm5ihFJIuHVEP7tc/edit?usp=sharing" target='_blank' class="btn btn-warning btn-block btn-lg">
+          Learn More
+        </a>
         </div>
       </div>
     </div>
@@ -645,26 +647,27 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
 
       <div class="row mb-5">
-        <div class="col-md-6 col-lg-4 mb-5">
-          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat"><img src="https://jiekaitao.github.io/assets/ps-img/sep_page.jpeg" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
-          <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat" class="text-black">Student Educator Program</a></h3>
-          <div>Peer Tutoring <span class="mx-2">|</span> SAT, ACT, and Subjects</div>
+        
+        <div class="col-md-6 col-lg-4 mb-6">
+          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat"><img src="https://jiekaitao.github.io/assets/ps-img/index_subject.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
+          <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat" class="text-black">Peer Subject Tutoring</a></h3>
+          <div>Peer Tutoring <span class="mx-2">|</span> Click-To-Deploy</div>
         </div>
-        <div class="col-md-6 col-lg-4 mb-5">
+        <div class="col-md-6 col-lg-4 mb-6">
           <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"><img src="https://jiekaitao.github.io/assets/ps-img/portal_demo.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
           <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="text-black">Visit the Portal</a></h3>
-          <div>Portal <span class="mx-2">|</span> SEP, Clubs, and Management</div>
+          <div>Portal <span class="mx-2">|</span> Peer Tutoring, Class Help Listings, and More!</div>
         </div>
-        <div style='position: absolute;'>
-          <div class="col-md-6 col-lg-4 mb-6" style='position: relative; left: 850px;'>
-            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs"><img src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/clubs_info.gif" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
-            <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs" class="text-black">Clubs</a></h3>
-            <div>Clubs <span class="mx-2">|</span> Online Study Club</div>
+
+          <div class="col-md-6 col-lg-3 mb-6" style='width: 1000px; height: auto;'>
+            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/navigation"><img src="https://jiekaitao.github.io/assets/ps-img/index_sat_training.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
+            <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/navigation" class="text-black">SAT Tips</a></h3>
+            <div>How to <span class="mx-2">|</span> "Cheat" w/ Your Calculator!</div>
           </div>
+
+
+
         </div>
-
-
-
       </div>
   </section>
 

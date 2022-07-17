@@ -147,19 +147,14 @@ $max_step = 3;
 
 
 <?php if($step == 1) { ?>
-
 <section class="site-section pt-0">
-<br>
   <div class="container">
     <div class="row align-items-center">
-          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">How to Take the SAT?</h2>
-            <i><?php echo htmlspecialchars(getStat($link, "sat_test_squeeze")); ?> views</i>
-            <hr>
-            <br>
-            <br>
-            <p class="lead">You are currently viewing <b style='color: black;'>Step <?php echo htmlspecialchars($step);?> / <?php echo htmlspecialchars($max_step); ?></b> of the training.<br>
-        <br>
+      <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+      <h2 class="section-title mb-3">How to Take the SAT?</h2>
+      <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / <?php echo htmlspecialchars($max_step); ?></b> of the training.<br></p>
+      <i>This article has <?php echo htmlspecialchars(getStat($link, "sat_test_squeeze")); ?> unique views.</i>
+      <hr>
       <span>You studied the material. But did you study <u>the test?</u> </span>
       <br>
       <p>In general, students who come from higher income families are better prepared for the SAT. Usually as a result of greater educational opportunities and conditions: expensive tutors, financial stability, and/or better teachers).
@@ -214,6 +209,12 @@ $max_step = 3;
             <br>
             Since you're logged in, I'll save your progress for you.
             <?php } ?>
+            <br>
+            <br>
+            <details>
+              <summary>Why did you take the SAT 6 times?</summary>
+              <div>Ever since I started Panic Study, I felt that retaking the test was something that could improve my understanding of the testing environment. Score improvements are great but I wanted to see <u>how much it takes</u> to improve my score past a certain number. Also, Collegeboard offered to give a free SAT test for taking a free digital SAT. This happened twice for me. Keep a lookout for their emails!</div>
+            </details>
         </p>
       </div>
     </div>
@@ -221,16 +222,13 @@ $max_step = 3;
 </section>
 
 <?php } elseif($step == 2) { ?>
-
-
-  <section class="site-section pt-0">
-<br>
+<section class="site-section pt-0">
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Serious (Graphing) Calculator Hacks</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / <?php echo htmlspecialchars($max_step); ?></b> of the training.<br>
-            
+            <hr>
         <h5>
         The SAT rewards students who understand the material well; however, when we do come across a tough question, we can use our 
         graphing calculators to squeeze out SAT points we would never have recieved. 
@@ -331,9 +329,17 @@ $max_step = 3;
                       </details>
 
                       <details>
-                        <summary>Lemme try some example problems!</summary>
-                        <div>Coming soon</div>
+                        <summary>Give me an example problem!</summary>
+                        <div>
+                          <img src='https://jiekaitao.github.io/assets/ps-img/table_practice_problem.png' style='width: 500px; height: auto; border-radius: 15px;'></img>
+                        <br>
+                        <details>
+                        <summary style='color: black;'>Answer to the example problem</summary>
+                          <div>The answer is letter (D)</div>
+                      </details></div>
                       </details>
+
+
 
 
                       <details>
@@ -485,72 +491,141 @@ $max_step = 3;
 <?php } elseif($step == 3) { ?>
 
   <section class="site-section pt-0">
-<br>
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Become Unmistakable</h2>
             <p class="lead">You are currently viewing <b style='color: black;'>Step <?php echo htmlspecialchars($step);?> / <?php echo htmlspecialchars($max_step); ?></b> of the training.<br>
-        <br>
-      <span>You studied the material. But did you study <u>the test?</u> </span>
-      <br>
-      <p>In general, students who come from higher income families are better prepared for the SAT. Usually as a result of greater educational opportunities and conditions: expensive tutors, financial stability, and/or better teachers).
-      <br>
-      <br>
-      <a href='https://www.vox.com/videos/2019/7/12/20690615/sat-score-measures-video' target='_blank'>I suggest you check out this video from Vox to learn more.</a>
+          <hr>
+          <p class="lead">
+      I will share what works for me but it's <u>extremely</u> important that you recognize the key ideas behind effective studying methods. 
       <br>
       <br>
+      <i>There exists 3 ideas.</i>
       <br>
-      <span>The SAT is designed to be intensive and time-sensitive. To score high, you need to squeeze every point you can.
-         By the end of reading this 30-minute guide, you will develop a good understanding of the <b style='color: red;'>POINT SQUEEZIFICATION</b> techniques that 
-            high SAT scorers and professionally-tutored students benefit from. <br>
-            <ul>
-              <li>I am NOT going to tell you basic tips such as "pace yourself." </li>
-              <li>I WILL tell you how to take advantage of your calculator like a modern student.</li>
-              <li>I WILL tell you about important test structure information. </li>
-              <li>I WILL help you squeeze out every possible point from your test attempts.</li>
-            </ul>
-            <b>My main focus here
-            concerns everything from the start of your SAT test to the end of your SAT test. </b>
-
-          </span>
+      Follow the acronym: <b style='color: red;'>A</b><b style='color: green;'>S</b><b style='color: blue;'>F</b>
       <br>
-      <br>
-      
-
+      <ul style='font-size: larger;'>
+        <li><b style='color: red;'>A</b>ctive studying &mdash; Thinking harder to promote stronger neural connections forming in your brain.</li>
+        <li><b style='color: green;'>S</b>paced repetition &mdash; Spacing out repetitions of past-learnt material to fortify neural connections in your brain. </li>
+        <li><b style='color: blue;'>F</b>eynman Technique &mdash; Do a double take after learning something. Can you teach it to an 8 year-old child? Make sure to attack the unknown concept through multiple angles to diversify the neural pathways in your brain and build a foundation in math concepts rather than an understanding of specific questions.</li>
+      </ul>
+      </p>
       </div>
     </div>
   </div>
 </section>
+
+
+
 
 
 <section class="site-section pt-0">
-<br>
-  <div class="container">
-    <div class="row align-items-center">
+  <div class="container" style='border-style: dashed; border-radius: 35px;'>
+    <div class="row align-items-center" style='margin-top: 15px; margin-left: 15px;'>
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Who's Talking?</h2>
+            <h2 class="section-title mb-3">How Can I Apply These Concepts?</h2>
+            <h5>This is what worked for me. Treat it like an example &mdash; find your own studying style if this doesn't work for you!</h5>
             <hr>
-            <p class="lead">            
-            My name is Jie Kai Tao. At the time of writing this, I am an outgoing high school Junior and I've taken the SAT <b style='color: black;'>6 times.</b>
-            <br>
-            <br>
-            I won't share my scores because I find that some people use the superficial numbers as a way to
-            check if my tips apply to their current SAT performance. Whether you have a 1060 or a 1560, the concepts and tips I'll 
-            offer to you <b>still apply</b>.
-            <br>
-            <br>
-            Click the "next" button found at the bottom of the page to continue to the "calculator hacks" section.
-            <?php if(checkLI()) { ?>
-            <br>
-            <br>
-            Since you're logged in, I'll save your progress for you.
-            <?php } ?>
-        </p>
+
+            <div class="container" style='width: 56em; font-size: larger;'>
+              <div class="row">
+                <div class="column">
+                  <b style='color: purple;'>I hate the SAT...</b> <span style='color: black;'>I used to be stuck within a certain score range. Pain stakingly keeping a log of every question I missed was the key to finally improving.</span>
+                  <br>
+                  <br>
+                  <ol>
+                    <li>
+                      <b>Keep a log of SAT questions that you got wrong and how you got it wrong.</b>
+                      <br>
+                      <br>
+                      <span style='color: blue;'><b>To the Right</b> &mdash; Check out my "spreadsheet of despair" to see an <u>example</u> of how to do this.</span>
+                      <br>
+                      <br>
+                        <span style='color: gray;'>In your log, color code each question for "silly mistakes," "misunderstanding," or "lack of content foundation." Although it may seen time consuming at first, it greatly helps in identifying problem areas.
+                        <br>
+                        <br>
+                        Are you going a bit too fast on algebra problems? Do you need more practice in geometry problems?
+                    </li>
+
+                    <br>
+
+                    <li>
+                        <b>Supplement your log of SAT questions with a notebook of trouble questions!</b>
+                          <br>
+                          <span style='color: gray;'>In my log, I assigned an ID to each question I got wrong. In my notebook, I copied and pasted the question and labeled (in the top right corner of the page) it with the corresponding ID number.</span>
+                    </li>
+
+
+                    <br>
+
+                    <li>
+                        <b>Anki</b>
+                        <br>
+                        <span style='color: gray;'>SAT questions are like physics problems. Practice problems are lead to conceptual understanding. The SAT is not like a psychology or biology test where memory comes primarily from self-testing and flash cards.
+                        <br>
+                        <br>
+                        That being said, Anki is a great open-source tool to create SAT vocab, formulas, and &mdash; if you are really up to it &mdash; previously missed SAT questions. Their spaced repetition algorithm is yet to be beat. There is a steep learning curve but, in my honest opinion, it's 50x better than Mr. Quizlet-likes-to-take-your-money. <a href="https://apps.ankiweb.net/" target='_blank'>Check it out here!<invisible style='opacity: 0;'>ff</invisible></u><i class="fa-solid fa-up-right-from-square"></i></a>
+                      </span>
+                    </li>
+
+                    <br>
+
+                    <li>
+                        <b>SAT Tutoring</b>
+                        <br>
+                        <span style='color: gray;'>
+                        You may be fortunate enough to have a private SAT tutoring. Private tutors will hone in on your content deficiencies like nothing else would but many students don't need SAT tutoring to get a super high score (1550+)
+                        <br>
+                        <br>
+                        Intrinsically motivated students improve their scores by working. Private tutoring is a body of luxurious water laid for students to drink. Khan Academy's free SAT practice, College Panda's books, and CollegeBoard's provided practice tests are also bodies of water set for students to drink.
+                        <br>
+                        <br>
+                        If you don't have a private SAT tutor, you might benefit from volunter peer tutors at your school! After many years of studying this horrible test, I've created a structured peer tutoring program that your school can register & enable in minutes. Tutoring others can also reinforce your thinking by the <u>Feynman technique</u> and get you community service hours! <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat" target='_blank'>Check it out here!<invisible style='opacity: 0;'>ff</invisible></u><i class="fa-solid fa-up-right-from-square"></i></a>
+                      </span>
+                    </li>
+
+                      <br>
+                      <br>
+                      <details>
+                        <summary>FAQ &mdash; Should I use Khan Academy's SAT Practice?</summary>
+                        <div>Fast, convenient, and it tracks your progress. They also provide potential reasons as to why you got a question wrong. (My personal favorite daily practice!)</div>
+                      </details>
+
+                      <details>
+                        <summary>FAQ &mdash; Should I use College Panda's SAT Workbook?</summary>
+                        <div>College Panda's workbook is a bit more rigorous and focused on specific SAT problems you will see. I recommend distributing concepts across days by doing 2-3 problems across 10 pages every day.</div>
+                      </details>
+
+                      <details>
+                        <summary>[Recommended YouTube Channel] Anna's Universe</summary>
+                        <div>Tons of great SAT advice, SAT passage walkthroughs, and more! Anna's Universe greatly helped me on the Reading / Grammar. <a href='https://www.youtube.com/channel/UCheCLPdZVTEXY3CMiFKuGmw' target='_blank'>Check out Anna's youtube channel here!<invisible style='opacity: 0;'>ff</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></a></div>
+                      </details>
+                    </li>
+                  </ol>
+                </div>
+
+
+
+
+                <div class="column">
+                  <img src='https://jiekaitao.github.io/assets/ps-img/sheet_of_despair.png' style='width: 550px; height: auto; border-radius: 15px;'></img>
+                  <br>
+                  <br>
+                  <img src='https://jiekaitao.github.io/assets/ps-img/notebook_of_despair.jpeg' style='width: 550px; height: auto; border-radius: 15px;'></img>
+                </div>
       </div>
     </div>
   </div>
 </section>
+
+
+
+
+
+
+
+
 
 <?php } ?>
 
@@ -598,7 +673,6 @@ $max_step = 3;
 </div>
 </div>
 </section>
-
 <br>
 <br>
 
