@@ -5,7 +5,7 @@ RewriteEngine On
 #php_value post_max_size 20M
 #php_value max_execution_time 300
 #php_value max_input_time 300
-
+php_flag session.cookie_httponly on
 
 # If we receive a forwarded http request from a proxy...
 RewriteCond %{HTTP:X-Forwarded-Proto} =http [OR]
