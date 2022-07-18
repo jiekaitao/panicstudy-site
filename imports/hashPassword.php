@@ -1,6 +1,8 @@
 <?php
 
-function hashPassword($password) { 
+function hashPassword($password, $created_at) { 
+
+    echo($password . "<br>");
     //Create hashed password
     $salts = array();
     for($i = 1; $i < 27; $i++) {
@@ -16,5 +18,5 @@ function hashPassword($password) {
         $i++;
     }
     
-    return $password;
+    return $created_at . $password;
 }

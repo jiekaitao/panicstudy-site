@@ -203,9 +203,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         $_SESSION['psswd_err'] = "min6";
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
-    } else {
-        require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
-        $password = hashPassword($password);
     }
 
     // Validate Name
@@ -255,7 +252,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
             }
             $param_verhash       = $verhash;
             $param_username      = $username;
-            $param_password      = password_hash($password, PASSWORD_DEFAULT); // Creates a password hash
+            $param_password      = "f";
             $param_email         = $email;
             $param_name          = $name;
             $param_domain        = $domain;
@@ -296,6 +293,15 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
                     catch (Exception $e) {
                         echo 'Caught exception: ', $e->getMessage(), "\n";
                     }
+
+
+
+                    //Interpret with salted password & update password to actual password
+                    require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
+                    require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+                    $password = hashPassword($password, getTimeAccountCreated($link, $_SESSION["email"]));
+                    updatePassword($link, $password, $_SESSION["email"]);
+
 
                     $_SESSION["toast_sign_up"] = "true";
                     //$_SESSION["successful_register"] = "true";

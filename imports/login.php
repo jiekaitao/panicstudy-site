@@ -14,7 +14,8 @@ setNull('lastname');
 
 //Interpret with salted password
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
-$password = hashPassword($password);
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+$password = hashPassword($password, getTimeAccountCreated($link, $username));
 
 //Get data vars
 //credentials made it through; re-establish need for captcha next login

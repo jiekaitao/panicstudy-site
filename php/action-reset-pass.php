@@ -17,7 +17,7 @@ if ($_SESSION['verified_hashtime'] != true) {
   $timestamp     = $timee->format('U');
 
   // Prepare a select statement
-  $sql = "SELECT hashtime FROM users WHERE passresethash = ?";
+  $sql = "SELECT hashtime, email FROM users WHERE passresethash = ?";
 
   if ($stmt = mysqli_prepare($link, $sql)) {
 
@@ -35,10 +35,11 @@ if ($_SESSION['verified_hashtime'] != true) {
       mysqli_stmt_store_result($stmt);
 
       if (mysqli_stmt_num_rows($stmt) == 1) {
-        mysqli_stmt_bind_result($stmt, $hashtime);
+        mysqli_stmt_bind_result($stmt, $hashtime, $email);
 
         $_SESSION['hashtime'] = $hashtime;
         $_SESSION['timestamp'] = $timestamp;
+        $_SESSION['email'] = $email;
 
         // Close statement
         mysqli_stmt_close($stmt);
@@ -109,7 +110,7 @@ if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
 
         //Interpret with salted password
         require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
-        $new_password = hashPassword($new_password);
+        $new_password = hashPassword($new_password, getTimeAccountCreated($link, $_SESSION['email']));
 
         // Set parameters
         $param_password = password_hash($new_password, PASSWORD_DEFAULT);
