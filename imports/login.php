@@ -1,6 +1,12 @@
 <?php
 //OD5
 
+if($_SESSION['loginReqSource'] == "head") {
+    $refreshDataOverride = true;
+} else {
+    $refreshDataOverride = false;
+}
+
 if(isset($_SESSION['login_override'])) {
     $username = $_SESSION['email'];
     $suppress_toasts = true;
@@ -12,10 +18,12 @@ setNull('captcha-verified');
 setNull('lastname');
 
 
-//Interpret with salted password
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
-$password = hashPassword($password, getTimeAccountCreated($link, $username));
+if(!$refreshDataOverride) {
+    //Interpret with salted password
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+    $password = saltPassword($_SESSION['password-stored'], getTimeAccountCreated($link, $username));
+}
 
 //Get data vars
 //credentials made it through; re-establish need for captcha next login
@@ -45,7 +53,7 @@ $_SESSION['captcha-verified']=false;
                 // Bind result variables
                 mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email_send, $domain, $created_at, $verhash, $passresethash, $unredeemed_hours, $total_hours, $failed_logins, $last_ip, $adschoice, $admin_type);
                 if(mysqli_stmt_fetch($stmt)){
-                    if($failed_logins >= 5 && $_SESSION['loginReqSource'] != "head" && false) {
+                    if(($failed_logins >= 5) && ($_SESSION['loginReqSource'] != "head")) {
                         if($failed_logins==5) {
                             //send email cautioning that their account was locked
 
@@ -89,7 +97,7 @@ $_SESSION['captcha-verified']=false;
                         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
                         exit();
                     }
-                    if(password_verify($password, $hashed_password)){
+                    if($refreshDataOverride || password_verify($password, $hashed_password)){
 
                         if($status == "unverified") {
                             $_SESSION['red_general'] = "Sorry! You need to verify your account before you can log into your account. Please check your email or spam inbox for a link. Contact jietao@panicstudy.com if you are still having trouble.";
@@ -97,7 +105,6 @@ $_SESSION['captcha-verified']=false;
                             $returnURL = $_SESSION['return-url'];
 
                             if(isset($_SESSION['return-url'])){
-    
                                 header("Location: $returnURL");
                             } else {
                                 header('location: https://'.$_SERVER["HTTP_HOST"].'');
@@ -114,7 +121,6 @@ $_SESSION['captcha-verified']=false;
                         $_SESSION["name"] = $name;
                         $_SESSION["created_at"] = $created_at;  
                         $_SESSION["status"] = $status;   
-                        $_SESSION['password'] = $_SESSION['password-stored'];
                         $_SESSION['domain'] = $domain;
                         $_SESSION['unredeemed_hours'] = $unredeemed_hours;
                         $_SESSION['total_hours'] = $total_hours;
@@ -173,12 +179,9 @@ $_SESSION['captcha-verified']=false;
                         // Close statement
                         mysqli_stmt_close($stmt);
                         
-                        if($_SESSION['loginReqSource'] != "head") {
+                        if(!$refreshDataOverride) {
 
                         $_SESSION['username_chatroom'] = $_SESSION['username'];
-                            
-                        //Reset email support counter
-                        $_SESSION['email_count'] = 0;
 
                         //reset password failures to 0
                         $sql = "UPDATE users SET failed_logins=? WHERE username = ? OR email = ? OR id = ?";
@@ -203,7 +206,6 @@ $_SESSION['captcha-verified']=false;
                         $returnURL = $_SESSION['return-url'];
 
                         if(isset($_SESSION['return-url'])){
-
                             header("Location: $returnURL");
                         } else {
                             header('location: https://'.$_SERVER["HTTP_HOST"].'');
@@ -246,21 +248,5 @@ $_SESSION['captcha-verified']=false;
             exit();
         }
     }
-    
-    // Close statement (commented out to prevent unecessary warning)
-    //mysqli_stmt_close($stmt);
-
-
-//Require_once line would have to be from login to close the sqli_link.
-//This is done because if this import is called from a head, chances are
-//the page below the head will use the link.
-//Example: index.php uses the sqli link to get the top 9 clubs.
-if($_SESSION['loginReqSource'] == "login") {
-
-// Close connection
-mysqli_close($link);
-
-}
-
 
 ?>

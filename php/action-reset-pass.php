@@ -110,7 +110,7 @@ if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
 
         //Interpret with salted password
         require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
-        $new_password = hashPassword($new_password, getTimeAccountCreated($link, $_SESSION['email']));
+        $new_password = saltPassword($new_password, getTimeAccountCreated($link, $_SESSION['email']));
 
         // Set parameters
         $param_password = password_hash($new_password, PASSWORD_DEFAULT);

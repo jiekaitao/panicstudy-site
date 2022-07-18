@@ -120,7 +120,7 @@ $username = genUsername($link, $email);
 
 //salt password
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
-$password = hashPassword($naked_password);
+$password = saltPassword($naked_password);
 
 
 $verhash       = md5(rand(0, 99192));

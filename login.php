@@ -5,28 +5,13 @@ session_start();
 
 $_SESSION['loginReqSource'] = "login";
 
-// Check if the user is logged in, if not then redirect to login page.
-if($_SESSION["loggedin"] == true){
-  header('location: https://'.$_SERVER["HTTP_HOST"].'');
-  exit;
-}
-
-/*function checkCode() {
-  $signup_code = $_GET['code'];
-
-  if($signup_code == "OIHFOIWUH") {
-      return "unverified.student.educator";
-  } else {
-      return null;
-  }
-}
-
-if(isset($_GET['code'])) {
-  $_SESSION['codeSignup'] = checkCode();
-}*/
-
-
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/setNull.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+
+if(checkLI()) {
+  header('location: https://'.$_SERVER["HTTP_HOST"].'');
+}
+
 //Most of these are toasts
 setNull('email_err');
 setNull('reg_err');
