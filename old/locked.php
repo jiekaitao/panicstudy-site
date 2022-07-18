@@ -1,7 +1,7 @@
 <?php 
 session_start();
 
-if($_SESSION['webpass']==getenv('DEV_PASS')) {
+if($_SESSION['webpass']=="passwordLOL") {
     header("Location: index.php");
     
     
