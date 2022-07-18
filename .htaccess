@@ -47,7 +47,7 @@ SetEnv DB_USER "ps_host"
 #SetEnv DB_PASSWORD "Jack0509xyg_f"
 #SetEnv DB_USER "root"
 
-SetEnv SALT1 "341N^";
+SetEnv SALT1 "341N^"
 SetEnv SALT2 "07f2^"
 SetEnv SALT3 "7@K3l"
 SetEnv SALT4 "o4N2!"
