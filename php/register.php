@@ -204,20 +204,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
     } else {
-        //Create hashed password
-        $salts = array();
-        for($i = 1; $i < 27; $i++) {
-
-            $salts[$i] = getenv('SALT_' . $i);
-
-        }
-
-        
-        $i = 1;
-        foreach (range('a', 'z') as $letter) {
-            $password = str_replace($letter, $salts[$i], $password);
-            $i++;
-        }
+        require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
+        $password = hashPassword($password);
     }
 
     // Validate Name

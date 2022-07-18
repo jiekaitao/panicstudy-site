@@ -13,19 +13,8 @@ setNull('lastname');
 
 
 //Interpret with salted password
-$salts = array();
-for($i = 1; $i < 27; $i++) {
-
-    $salts[$i] = getenv('SALT_' . $i);
-
-}
-
-
-$i = 1;
-foreach (range('a', 'z') as $letter) {
-    $password = str_replace($letter, $salts[$i], $password);
-    $i++;
-}
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
+$password = hashPassword($password);
 
 //Get data vars
 //credentials made it through; re-establish need for captcha next login

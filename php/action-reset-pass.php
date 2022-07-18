@@ -108,19 +108,8 @@ if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
         mysqli_stmt_bind_param($stmt, "sss", $param_password, $param_hash, $param_hashloc);
 
         //Interpret with salted password
-        $salts = array();
-        for($i = 1; $i < 27; $i++) {
-
-            $salts[$i] = getenv('SALT_' . $i);
-
-        }
-
-
-        $i = 1;
-        foreach (range('a', 'z') as $letter) {
-            $new_password = str_replace($letter, $salts[$i], $new_password);
-            $i++;
-        }
+        require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
+        $new_password = hashPassword($new_password);
 
         // Set parameters
         $param_password = password_hash($new_password, PASSWORD_DEFAULT);
