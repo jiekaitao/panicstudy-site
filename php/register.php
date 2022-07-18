@@ -206,15 +206,18 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     } else {
         //Create hashed password
         $salts = array();
-        for($i = 1; $i <= 26; $i++) {
-            array_push($salts, getenv('SALT_' . $i));
+        for($i = 1; $i < 27; $i++) {
+
+            $salts[$i] = getenv('SALT_' . $i);
+
         }
+
         
-        $i = 0;
+        $i = 1;
         foreach (range('a', 'z') as $letter) {
+            $password = str_replace($letter, $salts[$i], $password);
             $i++;
-            str_replace($letter, $salts[$i], $password);
-        }        
+        }
     }
 
     // Validate Name
