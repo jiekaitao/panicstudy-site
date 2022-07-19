@@ -2,6 +2,8 @@
 
 function saltPassword($password, $created_at) { 
 
+    $created_at_shortened = substr($created_at, -1);
+
     //Create hashed password
     $salts = array();
     for($i = 1; $i < 27; $i++) {
@@ -17,5 +19,5 @@ function saltPassword($password, $created_at) {
         $i++;
     }
     
-    return ($created_at . $password);
+    return ($created_at_shortened . $password);
 }

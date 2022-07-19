@@ -203,6 +203,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         $_SESSION['psswd_err'] = "min6";
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
+    } elseif (strlen(trim($_SESSION["password-stored"])) > 24) {
+        $_SESSION['psswd_err'] = "max24";
+        header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
+        exit();
     }
 
     // Validate Name
@@ -297,7 +301,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 
                     //Interpret with salted password & update password to actual password
-                    require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
+                    require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
                     require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
                     $password = saltPassword($password, getTimeAccountCreated($link, $_SESSION["email"]));
                     updatePassword($link, password_hash($password, PASSWORD_DEFAULT), $_SESSION["email"]);

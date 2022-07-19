@@ -31,36 +31,39 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     <br>
       <div class="container">
         <div class="row align-items-center">
-          <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
+          <div class="mb-6 mb-lg-0">
           <hr>
-                <center><h3><i class="fa fa-lock fa-4x"></i></h3></center>
+                <center><h3><i class="fa fa-lock fa-4x"></i></h3>
                 <br>
                 <br>
                 <h2 class="text-center">Forgot Password?</h2>
-                <center><p>Please tell us the email that you used to register your account. We will send a email with a link to reset your password, which will secure and recover your account.</p></center>
+<p>Please tell us the email that you used to register your account. We will send a email with a link to reset your password, which will secure and recover your account.</p></center>
 
 
                     <form class="form" method="post" action="./php/send-pass-reset.php">
                     <fieldset>
                         <div class="form-group">
                         <div class="input-group">
+
                             <span class="input-group-addon"><i class="glyphicon glyphicon-envelope color-blue"></i></span>
 
-                            <input id="email" name="email" placeholder="email address" class="form-control" type="email" oninvalid="setCustomValidity('Please double check your email.')" onchange="try{setCustomValidity('')}catch(e){}" required="">
+                            <input id="email" name="email" placeholder="Email Address (Ex. test@panicstudy.com)" class="form-control" type="email" oninvalid="setCustomValidity('Please double check your email.')" onchange="try{setCustomValidity('')}catch(e){}" required="">
                         </div>
                         </div>
                         <div class="form-group">
-                        <input class="btn btn-lg btn-primary btn-block" value="Send Password Reset" type="submit">
+                        <input class="btn btn-lg btn-primary btn-block" style='max-width: 97%;' value="Send Password Reset" type="submit">
                         </div>
                     </fieldset>
                     </form>
+
+<hr>
+</center>
           </div>
         </div>
       </div>
 
 
 
-<hr>
 
 
 <br>

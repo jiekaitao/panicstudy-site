@@ -20,7 +20,7 @@ setNull('lastname');
 
 if(!$refreshDataOverride) {
     //Interpret with salted password
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
     $password = saltPassword($_SESSION['password-stored'], getTimeAccountCreated($link, $username));
 }

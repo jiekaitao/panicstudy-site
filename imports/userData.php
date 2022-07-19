@@ -218,7 +218,8 @@ function getTimeAccountCreated($link, $user_id_OR_EMAIL) {
     $sql = "SELECT created_at FROM users WHERE id = ? OR email = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "is", $param_id, $param_email);
-    $param_email = $param_id = $user_id_OR_EMAIL;
+    $param_email = $user_id_OR_EMAIL;
+    $param_id = $user_id_OR_EMAIL;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_num_rows($stmt) == 1){  
@@ -367,7 +368,8 @@ function updatePassword($link, $newPassword, $user_id_OR_EMAIL) {
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "sis", $param_newPassword, $param_id, $param_email);
     $param_newPassword = $newPassword;
-    $param_id = $param_email = $user_id_OR_EMAIL;
+    $param_id = $user_id_OR_EMAIL;
+    $param_email = $user_id_OR_EMAIL;
 
     if(mysqli_stmt_execute($stmt)){
         return true;

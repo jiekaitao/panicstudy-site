@@ -24,8 +24,6 @@ if ($_SESSION['verified_hashtime'] != true) {
     // Bind variables to the prepared statement as parameters
     mysqli_stmt_bind_param($stmt, "s", $param_hash);
 
-
-
     // Set parameters
     $param_hash = $_SESSION['passresethash_declared'];
 
@@ -100,6 +98,15 @@ if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
 
     // Check input errors before updating the database
     if (empty($new_password_err) && empty($confirm_password_err)) {
+
+
+      //Interpret with salted password
+      require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
+      require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+      $new_password = saltPassword($new_password, getTimeAccountCreated($link, $_SESSION['email']));
+
+      die($new_password);
+
       // Prepare an update statement
       $passresethashnew = md5(rand(0, 99192));
       $sql = "UPDATE users SET password = ?, passresethash = ? WHERE passresethash = ?";
@@ -107,10 +114,6 @@ if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
       if ($stmt = mysqli_prepare($link, $sql)) {
         // Bind variables to the prepared statement as parameters
         mysqli_stmt_bind_param($stmt, "sss", $param_password, $param_hash, $param_hashloc);
-
-        //Interpret with salted password
-        require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
-        $new_password = saltPassword($new_password, getTimeAccountCreated($link, $_SESSION['email']));
 
         // Set parameters
         $param_password = password_hash($new_password, PASSWORD_DEFAULT);

@@ -139,7 +139,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;</strong><br></label><input class="form-control" type="name" placeholder='Ex. Benedict Cumberbatch' name="name" required></div>
             <br>
-            <div class="form-group"><label for="password"><strong>Password&nbsp;</strong><br></label><input class="form-control" type="password" placeholder='Min Length 6 Characters' name="password" required></div>
+            <div class="form-group"><label for="password"><strong>Password&nbsp;</strong><br></label><input class="form-control" type="password" placeholder='Min 6 Characters / Max 24 Characters' name="password" required></div>
             <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
             <br>
             <div class="form-group"><button class="btn btn-primary btn-sm" type="submit" style='width: 150px; height: 50px;' onclick="grecaptcha.execute();">Let's Do This! </button></div>

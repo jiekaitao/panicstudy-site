@@ -119,7 +119,7 @@ function genUsername($link, $email)
 $username = genUsername($link, $email);
 
 //salt password
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/hashPassword.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
 $password = saltPassword($naked_password);
 
 
