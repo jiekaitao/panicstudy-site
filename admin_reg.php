@@ -127,7 +127,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <div id="part2">
             <div class="form-group"><label for="email"><strong>Your Email Address&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="email" placeholder='Ex. example@panicstudy.org' name="email" required></div>
             <br>
-            <div class="form-group"><label for="password"><strong>Password&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="password" placeholder='Min Length 6 Characters' name="password" minlength="6" required></div>
+            <div class="form-group"><label for="password"><strong>Password&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="password" placeholder='Min 6 Characters / Max 24 Characters' name="password" minlength="6" maxlength="24" required></div>
             <br>
             <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="name" placeholder='Ex. John Doe' name="name" required></div>
             <br>
@@ -140,9 +140,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <input class="form-control" type="text" placeholder='Ex. High School Counselor' name="job_title" required></div>
             <br>
             </div>
-
-
-            <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
             <br>
             <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); ?>
 

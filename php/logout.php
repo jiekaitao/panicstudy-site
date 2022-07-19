@@ -14,15 +14,12 @@ $status = $_GET['status'];
 
 if($status == 'passreset') {
     $_SESSION['passresetstatus'] = 'true';
-}
-
-
-session_start();
-if(isset($_GET['reason'])) {
+} elseif(isset($_GET['reason'])) {
     $_SESSION['loggedout_toast'] = "inactivity";
+} else {
+    $_SESSION['loggedout_toast'] = "user";
 }
 
 header('location: https://'.$_SERVER["HTTP_HOST"].'');
-$_SESSION['loggedout_toast'] = "user";
 exit();
 ?>

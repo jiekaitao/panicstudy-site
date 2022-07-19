@@ -17,12 +17,13 @@ mysqli_stmt_store_result($stmt);
 
 if (mysqli_stmt_num_rows($stmt) == 1) {
   mysqli_stmt_bind_result($stmt, $hashtime, $email);
+  mysqli_stmt_fetch($stmt);
   mysqli_stmt_close($stmt);
 } else {
   die('Sorry! Your reset password link is invalid/already used.');
 }
 
-if (!($timestamp - $hashtime <= 1800)) {
+if ($timestamp - $hashtime >= 1800) {
   die('Sorry! Your reset password link has expired (30 minute time limit)');
 }
 
@@ -120,8 +121,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                     </div>
                   </div>
                   <input type='hidden' name='hash' value='<?php echo htmlspecialchars($hash);?>'>
-                  <input type='hidden' name='hashtime' value='<?php echo htmlspecialchars($hash);?>'>
-                  <input type='hidden' name='timestamp' value='<?php echo htmlspecialchars($hash);?>'>
+                  <input type='hidden' name='email' value='<?php echo htmlspecialchars($email);?>'>
                   <div class="form-group">
 
 

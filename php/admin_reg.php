@@ -41,8 +41,14 @@ if (getName($link, $email)) {
     exit();
 }
 
-if (strlen($naked_password) < 6) {
+if (strlen($naked_password) <= 6) {
     $_SESSION['red_general'] = "Sorry! Your password needs to be at least 6 characters long.";
+    header("Location $return_location");
+    exit();
+}
+
+if (strlen($naked_password) >= 24) {
+    $_SESSION['red_general'] = "Sorry! Your password needs to be at most 24 characters long.";
     header("Location $return_location");
     exit();
 }
@@ -118,15 +124,14 @@ function genUsername($link, $email)
 // Keep doing it until a unique username is found
 $username = genUsername($link, $email);
 
-//salt password
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
-$password = saltPassword($naked_password);
-
-
 $verhash       = md5(rand(0, 99192));
 $passresethash = md5(rand(0, 99192));
 $timee         = new Datetime("now");
 $timestamp     = $timee->format('U');
+
+//salt password
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
+$password = saltPassword($naked_password, $timestamp);
 
 $sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash, status, job_title) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 $stmt = mysqli_prepare($link, $sql);
@@ -135,7 +140,7 @@ mysqli_stmt_bind_param($stmt, "ssssssssss", $param_username, $param_password, $p
 
 $param_verhash       = $verhash;
 $param_username      = $username;
-$param_password      = password_hash($password, PASSWORD_DEFAULT); // Creates a password hash
+$param_password      = password_hash($password, PASSWORD_DEFAULT);
 $param_email         = $email;
 $param_name          = $name;
 $param_domain        = $domain;
@@ -148,6 +153,7 @@ $param_job_title = $job_title;
 
 // Attempt to execute the prepared statement
 if (mysqli_stmt_execute($stmt)) {
+
     if (checkdnsrr($domain, "MX")) {
         $_SESSION['captcha-verified'] = false;
         // this is a valid email domain! 
