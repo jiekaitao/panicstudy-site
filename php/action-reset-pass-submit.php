@@ -41,8 +41,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 
 //Interpret with salted password
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
-$new_password = saltPassword($_POST['new_password'], getTimeAccountCreated($link, $_POST['email']));
+$new_password = saltPassword($link, $_POST['new_password'], $_POST['email']);
+die($new_password);
 
 // Prepare an update statement
 $passresethashnew = md5(rand(0, 99192));
@@ -60,21 +60,15 @@ if ($stmt = mysqli_prepare($link, $sql)) {
     mysqli_stmt_execute($stmt);
 
     // Password updated successfully. Destroy the session, and redirect to index
-
-    $_SESSION['passresetstatus'] = 'true';
     mysqli_stmt_close($stmt);
-    $sql = "UPDATE users SET failed_logins = ? WHERE passresethash = ?";
+
+    $sql = "UPDATE users SET failed_logins = 0 WHERE email = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "ss", $param_failed_logins, $param_passresethash);
-    // Set parameters
-    $param_failed_logins = "0";
-    $param_passresethash = $passresethashnew;
+    mysqli_stmt_bind_param($stmt, "s", $param_email);
+    $param_email = $_POST['email'];
     mysqli_stmt_execute($stmt);
-
-    // Close statement
     mysqli_stmt_close($stmt);
-    // Close connection
-    mysqli_close($link);
+
     header('location: https://' . $_SERVER["HTTP_HOST"] . '/php/logout.php?status=passreset');
     exit();
 }

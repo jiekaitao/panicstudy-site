@@ -12,6 +12,7 @@ session_destroy();
 
 $status = $_GET['status'];
 
+session_start();
 if($status == 'passreset') {
     $_SESSION['passresetstatus'] = 'true';
 } elseif(isset($_GET['reason'])) {

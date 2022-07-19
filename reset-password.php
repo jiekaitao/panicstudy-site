@@ -51,7 +51,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                         </div>
                         </div>
                         <div class="form-group">
-                        <input class="btn btn-lg btn-primary btn-block" style='max-width: 97%;' value="Send Password Reset" type="submit">
+                        <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); ?>
                         </div>
                     </fieldset>
                     </form>

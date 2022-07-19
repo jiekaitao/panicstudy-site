@@ -505,7 +505,7 @@ $.toast({
 
 
 
-  <?php if ($_SESSION['passresetstatus'] == 'true') { $_SESSION['passresetstatus'] = null; ?>
+<?php if ($_SESSION['passresetstatus'] == 'true') { $_SESSION['passresetstatus'] = null; ?>
 <script>
     $.toast({
         heading: 'Reminder',
@@ -518,7 +518,7 @@ $.toast({
         loader: true,  // Whether to show loader or not. True by default
     })
 </script>
-  <?php } ?>
+<?php } ?>
 
 <?php if($_SESSION['foundClub'] == "false") { $_SESSION['foundClub'] = "null";
 //Origin: club.php

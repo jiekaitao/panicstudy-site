@@ -1,6 +1,11 @@
 <?php
 
-function saltPassword($password, $created_at) { 
+function saltPassword($link, $password, $email_or_id) { 
+
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
+
+
+    $created_at = getTimeAccountCreated($link, $email_or_id);
 
     if($created_at == "") {
         die("Error 9323x - Sorry! Java specific error. Please contact jietao@panicstudy.com");

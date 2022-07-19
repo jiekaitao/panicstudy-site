@@ -129,10 +129,6 @@ $passresethash = md5(rand(0, 99192));
 $timee         = new Datetime("now");
 $timestamp     = $timee->format('U');
 
-//salt password
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
-$password = saltPassword($naked_password, $timestamp);
-
 $sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash, status, job_title) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 $stmt = mysqli_prepare($link, $sql);
 
@@ -140,7 +136,7 @@ mysqli_stmt_bind_param($stmt, "ssssssssss", $param_username, $param_password, $p
 
 $param_verhash       = $verhash;
 $param_username      = $username;
-$param_password      = password_hash($password, PASSWORD_DEFAULT);
+$param_password      = 'f';
 $param_email         = $email;
 $param_name          = $name;
 $param_domain        = $domain;
@@ -153,6 +149,11 @@ $param_job_title = $job_title;
 
 // Attempt to execute the prepared statement
 if (mysqli_stmt_execute($stmt)) {
+
+    //salt password & insert it
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
+    $password = saltPassword($link, $naked_password, $email);
+    updatePassword($link, $password, $email);
 
     if (checkdnsrr($domain, "MX")) {
         $_SESSION['captcha-verified'] = false;
