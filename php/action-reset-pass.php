@@ -1,175 +1,33 @@
 <?php
-// Initialize the session
 session_start();
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+    
+$hash = $_GET['h']; 
 
-if ($_SESSION['verified_hashtime'] != true) {
+$timee         = new Datetime("now");
+$timestamp     = $timee->format('U');
 
-  // Include config file
-  require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+// Prepare a select statement
+$sql = "SELECT hashtime, email FROM users WHERE passresethash = ?";
+$stmt = mysqli_prepare($link, $sql);
+mysqli_stmt_bind_param($stmt, "s", $param_hash);
+$param_hash = $hash;
+mysqli_stmt_execute($stmt);
+mysqli_stmt_store_result($stmt);
 
-  $_SESSION['passresethash_declared'] = $_GET['h'];
-
-  // Define variables and initialize with empty values
-  $new_password = $confirm_password = "";
-  $new_password_err = $confirm_password_err = "";
-
-  $timee         = new Datetime("now");
-  $timestamp     = $timee->format('U');
-
-  // Prepare a select statement
-  $sql = "SELECT hashtime, email FROM users WHERE passresethash = ?";
-
-  if ($stmt = mysqli_prepare($link, $sql)) {
-
-    // Bind variables to the prepared statement as parameters
-    mysqli_stmt_bind_param($stmt, "s", $param_hash);
-
-    // Set parameters
-    $param_hash = $_SESSION['passresethash_declared'];
-
-    // Attempt to execute the prepared statement
-    if (mysqli_stmt_execute($stmt)) {
-      /* store result */
-      mysqli_stmt_store_result($stmt);
-
-      if (mysqli_stmt_num_rows($stmt) == 1) {
-        mysqli_stmt_bind_result($stmt, $hashtime, $email);
-
-        $_SESSION['hashtime'] = $hashtime;
-        $_SESSION['timestamp'] = $timestamp;
-        $_SESSION['email'] = $email;
-
-        // Close statement
-        mysqli_stmt_close($stmt);
-
-        // Close connection
-        mysqli_close($link);
-      } else {
-        die("Sorry your password reset link is either broken or expired.");
-      }
-    }
-  }
-}
-
-//900 seconds or 15 minutes
-if ($_SESSION['hashtime'] - $_SESSION['timestamp'] <= 900) {
-
-  $_SESSION['verified_hashtime'] = true;
-
-  // Include config file
-  require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
-  $form = 'True';
-
-
-  //Break off, already created form
-
-
-  // Processing form data when form is submitted
-  if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-    // Include config file
-    require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
-    $form = 'True';
-
-
-    // Define variables and initialize with empty values
-    $new_password = $confirm_password = "";
-    $new_password_err = $confirm_password_err = "";
-
-
-    // Validate new password
-    if (empty(trim($_POST["new_password"]))) {
-      $new_password_err = "Please enter the new password.";
-    } elseif (strlen(trim($_POST["new_password"])) < 6) {
-      $new_password_err = "Password must have at least 6 characters.";
-    } else {
-      $new_password = trim($_POST["new_password"]);
-    }
-
-    // Validate confirm password
-    if (empty(trim($_POST["confirm_password"]))) {
-      $confirm_password_err = "Please confirm the password.";
-    } else {
-      $confirm_password = trim($_POST["confirm_password"]);
-      if (empty($new_password_err) && ($new_password != $confirm_password)) {
-        $confirm_password_err = "Password did not match.";
-      }
-    }
-
-    // Check input errors before updating the database
-    if (empty($new_password_err) && empty($confirm_password_err)) {
-
-
-      //Interpret with salted password
-      require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
-      require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
-      $new_password = saltPassword($new_password, getTimeAccountCreated($link, $_SESSION['email']));
-
-      die($new_password);
-
-      // Prepare an update statement
-      $passresethashnew = md5(rand(0, 99192));
-      $sql = "UPDATE users SET password = ?, passresethash = ? WHERE passresethash = ?";
-
-      if ($stmt = mysqli_prepare($link, $sql)) {
-        // Bind variables to the prepared statement as parameters
-        mysqli_stmt_bind_param($stmt, "sss", $param_password, $param_hash, $param_hashloc);
-
-        // Set parameters
-        $param_password = password_hash($new_password, PASSWORD_DEFAULT);
-        $param_hash = $passresethashnew;
-        $param_hashloc = $_SESSION['passresethash_declared'];
-
-        // Attempt to execute the prepared statement
-        if (mysqli_stmt_execute($stmt)) {
-          // Password updated successfully. Destroy the session, and redirect to index
-
-          $_SESSION['passresetstatus'] = 'true';
-          mysqli_stmt_close($stmt);
-          $sql = "UPDATE users SET failed_logins = ? WHERE passresethash = ?";
-          $stmt = mysqli_prepare($link, $sql);
-          mysqli_stmt_bind_param($stmt, "ss", $param_failed_logins, $param_passresethash);
-          // Set parameters
-          $param_failed_logins = "0";
-          $param_passresethash = $passresethashnew;
-          mysqli_stmt_execute($stmt);
-
-          // Close statement
-          mysqli_stmt_close($stmt);
-          // Close connection
-          mysqli_close($link);
-          header('location: https://' . $_SERVER["HTTP_HOST"] . '/php/logout.php?status=passreset');
-          exit();
-        } else {
-
-
-          $_SESSION['php_error'] = 'general';
-          header('location: https://' . $_SERVER["HTTP_HOST"] . '/index.php');
-          exit();
-        }
-      }
-    }
-  }
+if (mysqli_stmt_num_rows($stmt) == 1) {
+  mysqli_stmt_bind_result($stmt, $hashtime, $email);
+  mysqli_stmt_close($stmt);
 } else {
-  // Display an error message if the seession of 15 minutres is expiritesdf
-  $_SESSION['pwdhash-expired'] = "true";
-  header('location: https://' . $_SERVER["HTTP_HOST"] . '');
-  exit();
+  die('Sorry! Your reset password link is invalid/already used.');
 }
 
-
-
+if (!($timestamp - $hashtime <= 1800)) {
+  die('Sorry! Your reset password link has expired (30 minute time limit)');
+}
 
 $displayHeadFoot = false;
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
-
-
-
-
-
-
-
-
 ?>
 
 
@@ -242,212 +100,120 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
   <div class="container">
     <div class="row align-items-center">
       <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-        <?php if ($form == 'True') { ?>
 
           <body>
             <div class="wrapper">
               <br>
               <br>
               <a>Please fill out this form to reset your password</p>
-                <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
-                  <div class="form-group <?php echo (!empty($new_password_err)) ? 'has-error' : ''; ?>">
+                <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/action-reset-pass-submit" method="post">
+                  <div class="form-group">
                     <label>Enter Your New Password</label>
                     <div>
-                      <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" value="<?php echo $new_password; ?>">
-                      <span class="help-block"><?php echo $new_password_err; ?></span>
-                    </div>
-                  </div>
-                  <div class="form-group <?php echo (!empty($confirm_password_err)) ? 'has-error' : ''; ?>">
-                    <label>Please Confirm Your New Password</label>
-                    <div>
-                      <input type="password" name="confirm_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;">
-                      <span class="help-block"><br><?php echo $confirm_password_err; ?></span>
+                      <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" required>
                     </div>
                   </div>
                   <div class="form-group">
-                    <div class="center-component">
-
-                      <button class="colins-submit" style='position: relative; top: 150px; right: 500px;'>
-                        <svg width="196" height="70" viewPort="0 0 196 70" version="1.1" xmlns="http://www.w3.org/2000/svg">
-
-                          <rect class="btn-shape btn-bg" x="3" y="3" width="190" height="64" rx="32" ry="32" fill="#ffffff" fill-opacity="1" stroke="#ccc" stroke-width="4" />
-                          <rect class="btn-shape btn-color" x="3" y="3" width="190" height="64" rx="32" ry="32" fill="#ffffff" fill-opacity="0" stroke="rgb(30,205,151)" stroke-width="4" />
-                          <text class="checkNode" x="96" y="40" font-family="Montserrat" font-size="22" fill-opacity="1" text-anchor="middle" fill="rgb(255,255,255)">
-                            ✔
-                          </text>
-                          <text class="textNode" x="96" y="40" transform="scale(1)" font-family="Montserrat" font-size="16" fill-opacity="1" text-anchor="middle" fill="rgb(30,205,151)">
-                            Submit
-                          </text>
-                        </svg>
-                      </button>
+                    <label>Please Confirm Your New Password</label>
+                    <div>
+                      <input type="password" name="confirm_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" required>
                     </div>
+                  </div>
+                  <input type='hidden' name='hash' value='<?php echo htmlspecialchars($hash);?>'>
+                  <input type='hidden' name='hashtime' value='<?php echo htmlspecialchars($hash);?>'>
+                  <input type='hidden' name='timestamp' value='<?php echo htmlspecialchars($hash);?>'>
+                  <div class="form-group">
+
+
+                    <input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit"> 
+
+
                   </div>
                 </form>
             </div>
           </body>
-        <?php } else {
-          header("Location: https://".$_SERVER["HTTP_HOST"]."/php/send-pass-reset.php");
-        } ?>
         </center>
 
 </section>
 <br>
+
+
+
+
+
+
+
+
+<footer>
+
+
+<?php if($_SESSION['psswd_err']=="min6") { $_SESSION['psswd_err']='null'; ?>
 <script>
-  $(function() {
-
-    //Create variables we will be referencing in our tweens.
-    var white = 'rgb(255,255,255)';
-    var seafoam = 'rgb(30,205,151)';
-    $buttonShapes = $('rect.btn-shape');
-    $buttonColorShape = $('rect.btn-shape.btn-color');
-    $buttonText = $('text.textNode');
-    $buttonCheck = $('text.checkNode');
-
-    //These are the button attributes which we will be tweening
-    //This will be used with GSAP and the function below to tween
-    var buttonProps = {
-      buttonWidth: $buttonShapes.attr('width'),
-      buttonX: $buttonShapes.attr('x'),
-      buttonY: $buttonShapes.attr('y'),
-      textScale: 1,
-      textX: $buttonText.attr('x'),
-      textY: $buttonText.attr('y')
-    };
-
-    //This is the update handler that lets us tween attributes
-    function onUpdateHandler() {
-      $buttonShapes.attr('width', buttonProps.buttonWidth);
-      $buttonShapes.attr('x', buttonProps.buttonX);
-      $buttonShapes.attr('y', buttonProps.buttonY);
-      $buttonText.attr('transform', "scale(" + buttonProps.textScale + ")");
-      $buttonText.attr('x', buttonProps.textX);
-      $buttonText.attr('y', buttonProps.textY);
-    }
-
-    //Finally, create the timelines
-    var hover_tl = new TimelineMax({
-      tweens: [
-        TweenMax.to($buttonText, .15, {
-          fill: white
-        }),
-        TweenMax.to($buttonShapes, .25, {
-          fill: seafoam
-        })
-      ]
-    });
-    hover_tl.stop();
-
-    var tl = new TimelineMax({
-      onComplete: bind_mouseenter
-    });
-    //This is the initial transition, from [submit] to the circle
-    tl.append(new TimelineMax({
-      align: "start",
-      tweens: [
-        TweenMax.to($buttonText, .15, {
-          fillOpacity: 0
-        }),
-        TweenMax.to(buttonProps, .25, {
-          buttonX: (190 - 64) / 2,
-          buttonWidth: 64,
-          onUpdate: onUpdateHandler
-        }),
-        TweenMax.to($buttonShapes, .25, {
-          fill: white
-        })
-      ],
-      onComplete: function() {
-        $buttonColorShape.css({
-          'strokeDasharray': 202,
-          'strokeDashoffset': 202
-        });
-      }
-    }));
-
-    //The loading dasharray offset animation… 
-    tl.append(TweenMax.to($buttonColorShape, 1.2, {
-      strokeDashoffset: 0,
-      ease: Quad.easeIn,
-      onComplete: function() {
-        //Reset these values to their defaults.
-        $buttonColorShape.css({
-          'strokeDasharray': 453,
-          'strokeDashoffset': 0
-        });
-      }
-    }));
-
-    //The Finish - transition to check
-    tl.append(new TimelineMax({
-      align: "start",
-      tweens: [
-        TweenMax.to($buttonShapes, .3, {
-          fill: seafoam
-        }),
-        TweenMax.to($buttonCheck, .15, {
-          fillOpacity: 1
-        }),
-        TweenMax.to(buttonProps, .25, {
-          buttonX: 3,
-          buttonWidth: 190,
-          onUpdate: onUpdateHandler
-        })
-      ]
-    }));
-
-    //The Reset - back to the beginning
-    //For demo only - probably you would want to remove this.
-    tl.append(TweenMax.to($buttonCheck, .1, {
-      delay: 1,
-      fillOpacity: 0
-    }));
-
-    tl.append(new TimelineMax({
-      align: "start",
-      tweens: [
-        TweenMax.to($buttonShapes, .3, {
-          fill: white
-        }),
-        TweenMax.to($buttonText, .3, {
-          fill: seafoam,
-          fillOpacity: 1
-        })
-      ],
-      onComplete: function() {
-        $('.colins-submit').removeClass('is-active');
-      }
-    }));
-    tl.stop();
-
-    //-- On Click, we launch into the cool transition
-    $('.colins-submit').on('click', function(e) {
-      //-- Add this class to indicate state
-      $(e.currentTarget).addClass('is-active');
-      tl.restart();
-      $('.colins-submit').off('mouseenter');
-      $('.colins-submit').off('mouseleave');
-    });
-
-    bind_mouseenter();
-
-    function bind_mouseenter() {
-      $('.colins-submit').on('mouseenter', function(e) {
-        hover_tl.restart();
-        $('.colins-submit').off('mouseenter');
-        bind_mouseleave();
-      });
-    }
-
-    function bind_mouseleave() {
-      $('.colins-submit').on('mouseleave', function(e) {
-        hover_tl.reverse();
-        $('.colins-submit').off('mouseleave');
-        bind_mouseenter();
-      });
-    }
-
-  });
+$.toast({
+    text: "Please use a password with a minimum of 6 characters.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 20000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
 </script>
-<?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>
+<?php } ?>   
+
+<?php if($_SESSION['psswd_err']=="max24") { $_SESSION['psswd_err']='null'; ?>
+<script>
+$.toast({
+    text: "Please use a password with a maximum of 24 characters.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 20000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?> 
+
+<?php if($_SESSION['psswd_err']=="not_matching") { $_SESSION['psswd_err']='null'; ?>
+<script>
+$.toast({
+    text: "Your passwords do not match.", // Text that is to be shown in the toast
+    heading: 'Note', // Optional heading to be shown on the toast
+    icon: 'error', // Type of toast icon
+    showHideTransition: 'slide', // fade, slide or plain
+    allowToastClose: true, // Boolean value true or false
+    hideAfter: 20000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+    stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+    position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+    
+    
+    
+    textAlign: 'left',  // Text alignment i.e. left, right or center
+    loader: true,  // Whether to show loader or not. True by default
+    loaderBg: '#9ec600',  // Background color of the toast loader
+});
+</script>
+<?php } ?> 
+
+<?php 
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
+exit(); 
+?>
+</footer>
 
 </html>

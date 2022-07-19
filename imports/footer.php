@@ -645,7 +645,7 @@ $.toast({
 <script>
 $.toast({
   heading: 'Reminder',
-    text: 'Please click the link sent to your email, to reset your password. (Link expires in 15 minutes)',
+    text: 'Please click the link sent to your email, to reset your password. (Link expires in 30 minutes)',
     icon: 'info',
     showHideTransition: 'fade', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false

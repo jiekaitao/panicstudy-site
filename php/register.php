@@ -199,11 +199,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         $_SESSION['psswd_err'] = "missing";
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
-    } elseif (strlen(trim($_SESSION["password-stored"])) < 6) {
+    } elseif (strlen(trim($_SESSION["password-stored"])) <= 6) {
         $_SESSION['psswd_err'] = "min6";
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
-    } elseif (strlen(trim($_SESSION["password-stored"])) > 24) {
+    } elseif (strlen(trim($_SESSION["password-stored"])) >= 24) {
         $_SESSION['psswd_err'] = "max24";
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();

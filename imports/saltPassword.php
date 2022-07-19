@@ -2,6 +2,10 @@
 
 function saltPassword($password, $created_at) { 
 
+    if($created_at == "") {
+        die("Error 9323x - Sorry! Java specific error. Please contact jietao@panicstudy.com");
+    }
+
     $created_at_shortened = substr($created_at, -1);
 
     //Create hashed password
