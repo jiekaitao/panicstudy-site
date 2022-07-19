@@ -11,13 +11,13 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
   // Validate new password
   if (empty(trim($_POST["new_password"]))) {
     die('empty password field');
-  } elseif (strlen(trim($_POST["new_password"])) <= 6) {
+  } elseif (strlen(trim($_POST["new_password"])) < 6) {
     
     $_SESSION['psswd_err'] = "min6";
     header("Location: $return_location");
     exit();
 
-  } elseif (strlen(trim($_POST["new_password"])) >= 24) {
+  } elseif (strlen(trim($_POST["new_password"])) > 24) {
 
     $_SESSION['psswd_err'] = "max24";
     exit();

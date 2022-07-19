@@ -28,7 +28,6 @@ $url = $_GET['location'];
 $final_url = "https://" . $_SERVER["HTTP_HOST"] . $url;
 
 //V3 recaptcha
-define('SITE_KEY', getenv('captcha_key_v3'));
 define('SECRET_KEY', getenv('captcha_key_challenge_v3'));
 
 $_SESSION['captcha-verified'] = false;
@@ -39,7 +38,7 @@ $_SESSION['captcha-verified'] = false;
 <!DOCTYPE html>
 <html>
 <head>
-  <script src="https://www.google.com/recaptcha/api.js?render=<?php echo SITE_KEY; ?>"></script>
+  <script src="https://www.google.com/recaptcha/api.js?render=<?php echo getenv('captcha_key_v3'); ?>"></script>
 
 </head>
 
@@ -542,7 +541,7 @@ $_SESSION['captcha-verified'] = false;
     grecaptcha.ready(function() {
     // do request for recaptcha token
     // response is promise with passed token
-        grecaptcha.execute('<?php echo SITE_KEY; ?>', {action:'validate_captcha'})
+        grecaptcha.execute('<?php echo getenv('captcha_key_v3'); ?>', {action:'validate_captcha'})
             .then(function(token) {
             // add token value to form
               console.log(token);

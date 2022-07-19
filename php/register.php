@@ -199,11 +199,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
         $_SESSION['psswd_err'] = "missing";
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
-    } elseif (strlen(trim($_SESSION["password-stored"])) <= 6) {
+    } elseif (strlen(trim($_SESSION["password-stored"])) < 6) {
         $_SESSION['psswd_err'] = "min6";
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
-    } elseif (strlen(trim($_SESSION["password-stored"])) >= 24) {
+    } elseif (strlen(trim($_SESSION["password-stored"])) > 24) {
         $_SESSION['psswd_err'] = "max24";
         header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
         exit();
@@ -257,8 +257,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
             $param_verhash       = $verhash;
             $param_username      = $username;
             $param_password      = "f";
-            $param_email         = $email;
-            $param_name          = $name;
+            $param_email         = trim($email);
+            $param_name          = trim($name);
             $param_domain        = $domain;
             $param_created_at    = $timestamp;
             $param_passresethash = $passresethash;
@@ -267,8 +267,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
             // Attempt to execute the prepared statement
             if (mysqli_stmt_execute($stmt)) {
                 $_SESSION["username"] = $username;
-                $_SESSION["email"]    = $email;
-                $_SESSION["name"]     = $name;
+                $_SESSION["email"]    = trim($email);
+                $_SESSION["name"]     = trim($name);
                 $_SESSION["verhash"]  = $verhash;
 
                 

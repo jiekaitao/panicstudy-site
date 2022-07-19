@@ -4,6 +4,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
+
 $return_location = $_SERVER["HTTP_HOST"] . "/admin_reg";
 
 
@@ -17,13 +18,13 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     die("Error 0x - Java form recieved no post data.");
 }
 
-$email = $_POST['email'];
-$naked_password = $_POST['password'];
-$name = $_POST['name'];
-$job_title = $_POST['job_title'];
-$school_name = ucfirst($_POST['school_name']);
-$school_type = $_POST['school_type'];
-$school_state = $_POST['school_state'];
+$email = trim($_POST['email']);
+$naked_password = trim($_POST['password']);
+$name = trim($_POST['name']);
+$job_title = trim($_POST['job_title']);
+$school_name = ucfirst(trim($_POST['school_name']));
+$school_type = trim($_POST['school_type']);
+$school_state = trim($_POST['school_state']);
 
 
 $exploded = explode('@', $email);
@@ -41,13 +42,13 @@ if (getName($link, $email)) {
     exit();
 }
 
-if (strlen($naked_password) <= 6) {
+if (strlen($naked_password) < 6) {
     $_SESSION['red_general'] = "Sorry! Your password needs to be at least 6 characters long.";
     header("Location $return_location");
     exit();
 }
 
-if (strlen($naked_password) >= 24) {
+if (strlen($naked_password) > 24) {
     $_SESSION['red_general'] = "Sorry! Your password needs to be at most 24 characters long.";
     header("Location $return_location");
     exit();
@@ -153,7 +154,7 @@ if (mysqli_stmt_execute($stmt)) {
     //salt password & insert it
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
     $password = saltPassword($link, $naked_password, $email);
-    updatePassword($link, $password, $email);
+    updatePassword($link, password_hash($password, PASSWORD_DEFAULT), $email);
 
     if (checkdnsrr($domain, "MX")) {
         $_SESSION['captcha-verified'] = false;

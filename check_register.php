@@ -265,7 +265,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     grecaptcha.ready(function() {
     // do request for recaptcha token
     // response is promise with passed token
-        grecaptcha.execute('<?php echo SITE_KEY; ?>', {action:'validate_captcha'})
+        grecaptcha.execute('<?php echo getenv('captcha_key_v3'); ?>', {action:'validate_captcha'})
             .then(function(token) {
             // add token value to form
             console.log(token);
