@@ -111,13 +111,13 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                   <div class="form-group">
                     <label>Enter Your New Password</label>
                     <div>
-                      <input type="password" name="new_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" required>
+                      <input type="password" name="new_password" placeholder='Min 6 Characters / Max 24 Characters' class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" minlength="6" maxlength="24" required>
                     </div>
                   </div>
                   <div class="form-group">
                     <label>Please Confirm Your New Password</label>
                     <div>
-                      <input type="password" name="confirm_password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" required>
+                      <input type="password" name="confirm_password" placeholder="Please confirm your password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" minlength="6" maxlength="24" required>
                     </div>
                   </div>
                   <input type='hidden' name='hash' value='<?php echo htmlspecialchars($hash);?>'>
