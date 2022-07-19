@@ -4,6 +4,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-back.php");
 
 $return_location = $_SERVER["HTTP_HOST"] . "/admin_reg";
 

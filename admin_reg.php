@@ -144,7 +144,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             </div>
             <br>
             
-            <input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit" id="captchaProtectedBtn">
+            <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
 
             </form>
             </div>
