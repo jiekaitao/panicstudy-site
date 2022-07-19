@@ -42,7 +42,6 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 //Interpret with salted password
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
 $new_password = saltPassword($link, $_POST['new_password'], $_POST['email']);
-die($new_password);
 
 // Prepare an update statement
 $passresethashnew = md5(rand(0, 99192));
