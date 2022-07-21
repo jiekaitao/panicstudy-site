@@ -33,6 +33,8 @@ if(in_array($school_type, $public_school_types)) {
     die("Error 0x - Public school type selected.");
 }
 
+die('Stopper');
+
 
 /*
 //Validate whether school type is valid

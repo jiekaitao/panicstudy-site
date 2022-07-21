@@ -10,7 +10,7 @@
 ?>
 
   <?php if(!(isset($btn_value))) { ?>
-    <input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit" id="captchaProtectedBtn" disabled="disabled"> 
+    <input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Submit" id="captchaProtectedBtn" onclick="window.onbeforeunload = null;" disabled="disabled"> 
   <?php } else { ?>
     <input type="submit" class="btn btn-primary btn-md text-white" name="submit" value="<?php echo htmlspecialchars($btn_value); ?>" id="captchaProtectedBtn" disabled="disabled"> 
   <?php } ?>

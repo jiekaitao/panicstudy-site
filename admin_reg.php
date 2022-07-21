@@ -156,7 +156,10 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <hr>
         <br>
         <div id="part2" style='opacity: 0.35; pointer-events: none;'>
-            <div class="form-group"><label for="email"><strong>Your Email Address&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="email" placeholder='Ex. example@panicstudy.org' name="email" id="email" required></div>
+            <div class="form-group"><label for="email"><strong>Your Email Address&nbsp;<span style='color: red;'>*</span></strong><br></label>
+            <br>
+            <i style='position: relative; bottom: 8px;'>Please use your school-supplied work email.</i>
+            <input class="form-control" type="email" placeholder='Ex. example@panicstudy.org' name="email" id="email" required></div>
             <br>
 
 
@@ -186,7 +189,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 </label>
                 <br>
                 <br>
-                <h4 style='color: gray;'>student@<h4><input class="form-control" style='max-width: 71%; position: absolute; left: 170px; bottom: 745px;' type="text" name="school_domain_difference_prompt_answer">
+                <h4 style='color: gray;'>student@<h4><input class="form-control" style='max-width: 71%; position: absolute; left: 170px; bottom: 745px;' type="text" name="school_domain_difference_prompt_answer" id='school_domain_difference_prompt_answer'>
                 <br>
                 <hr>
                 <br>
@@ -303,7 +306,7 @@ function checkSchoolType() {
 
     if ( (school_type === '0') || (school_type === '2') || (school_type === '3') ) {
         document.getElementById("school_email_prompt").style.display = "block";
-        document.getElementById("school_email_prompt").required = true;
+        document.getElementById("school_email_prompt_answer").required = true;
 
         school_email_prompt_val = document.getElementById("school_email_prompt_answer").value;
 
@@ -315,8 +318,8 @@ function checkSchoolType() {
 
     } else {
         document.getElementById("school_email_prompt").style.display = "none";
-        document.getElementById("school_email_prompt").required = false;
-        
+        document.getElementById("school_email_prompt_answer").required = false;
+
         document.getElementById("school_code_notice").style.display = "none";
     }
 
@@ -369,10 +372,10 @@ function getEmailDomain() {
     //If the school domains are not the same for student & teacher, then show the school_domain_prompt
     if((school_domain_prompt === 'n') && (checkEmail())) {
         document.getElementById("email_domain_difference_prompt").style.display = "block";
-        document.getElementById("email_domain_difference_prompt").required = true;
+        document.getElementById("school_domain_difference_prompt_answer").required = true;
     } else {
         document.getElementById("email_domain_difference_prompt").style.display = "none";
-        document.getElementById("email_domain_difference_prompt").required = false;
+        document.getElementById("school_domain_difference_prompt_answer").required = false;
     }
 
 }    
