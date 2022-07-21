@@ -43,8 +43,8 @@ if (getName($link, $email)) {
     exit();
 }
 
-if (strlen($naked_password) < 6) {
-    $_SESSION['red_general'] = "Sorry! Your password needs to be at least 6 characters long.";
+if (strlen($naked_password) < 12) {
+    $_SESSION['red_general'] = "Sorry! Your password needs to be at least 12 characters long.";
     header("Location $return_location");
     exit();
 }
@@ -146,8 +146,6 @@ $param_created_at    = $timestamp;
 $param_passresethash = $passresethash;
 $param_status = "unverified";
 $param_job_title = $job_title;
-
-
 
 // Attempt to execute the prepared statement
 if (mysqli_stmt_execute($stmt)) {

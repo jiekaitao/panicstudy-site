@@ -139,7 +139,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;</strong><br></label><input class="form-control" type="name" placeholder='Ex. Benedict Cumberbatch' name="name" required></div>
             <br>
-            <div class="form-group"><label for="password"><strong>Password&nbsp;</strong><br></label><input class="form-control" type="password" placeholder='Min 6 Characters / Max 24 Characters' minlength="6" maxlength="24" name="password" required></div>
+            <div class="form-group"><label for="password"><strong>Password&nbsp;</strong><br></label><input class="form-control" type="password" placeholder='Min 12 Characters / Max 24 Characters' minlength="12" maxlength="24" name="password" required></div>
             <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
             <br>
             <div class="form-group"><button class="btn btn-primary btn-sm" type="submit" style='width: 150px; height: 50px;' onclick="grecaptcha.execute();">Let's Do This! </button></div>
@@ -340,10 +340,10 @@ $.toast({
 </script>
 <?php } ?>   
 
-<?php if($_SESSION['psswd_err']=="min6") { $_SESSION['psswd_err']='null'; ?>
+<?php if($_SESSION['psswd_err']=="min12") { $_SESSION['psswd_err']='null'; ?>
 <script>
 $.toast({
-    text: "Please use a password with a minimum of 6 characters.", // Text that is to be shown in the toast
+    text: "Please use a password with a minimum of 12 characters.", // Text that is to be shown in the toast
     heading: 'Note', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain

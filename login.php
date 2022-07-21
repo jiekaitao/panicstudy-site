@@ -471,7 +471,7 @@ $_SESSION['captcha-verified'] = false;
 			<span>Use your <u style="color: darkred;">school</u> email for registration</span>
       <!--input type="text" placeholder="First & Last Name" name="name" /-->
 			<input type="email" placeholder="School Email" name="email" readonly="" onfocus="this.removeAttribute('readonly');"/>
-			<!--input type="password" id="password" placeholder="Password (min 6 chars)" name="password" minlength="6"/-->
+			<!--input type="password" id="password" placeholder="Password (min 6 chars)" name="password" minlength="12"/-->
       <br>
       <span><u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/admin_reg">I'm a school administrator</a></u><i style='opacity: 0;'>fff</i><i class="fa-solid fa-arrow-pointer"></i> </span>
       <br>
@@ -711,10 +711,10 @@ $.toast({
 </script>
 <?php } ?>   
 
-<?php if($_SESSION['psswd_err']=="min6") { $_SESSION['psswd_err']='null'; ?>
+<?php if($_SESSION['psswd_err']=="min12") { $_SESSION['psswd_err']='null'; ?>
 <script>
 $.toast({
-    text: "Please use a password with a minimum of 6 characters.", // Text that is to be shown in the toast
+    text: "Please use a password with a minimum of 12 characters.", // Text that is to be shown in the toast
     heading: 'Note', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain

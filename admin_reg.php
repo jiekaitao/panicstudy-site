@@ -91,10 +91,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <div style='width: 250px;'><hr></div>
 
         <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/admin_reg" method="post">
-        <div class="form-group"><label for="school_name"><strong>Your School's Name&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="text" placeholder='Ex. Riviera Preparatory Schools' name="school_name" required></div>
+        <div class="form-group"><label for="school_name"><strong>Your School's Name&nbsp;<span style='color: red;'>*</span></strong><br></label>
+        <input class="form-control" type="text" placeholder='Ex. Riviera Preparatory Schools' name="school_name" id="school_name" required>
+        </div>
         <br>
         <div class="form-group"><label for="school_state"><strong>School State&nbsp;<span style='color: red;'>*</span></strong></label><br>
-        <select class="minimal" name="school_state" required>
+        <select class="minimal" name="school_state" id="school_state" required>
         <option value=''></option>
 
 
@@ -111,7 +113,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <br>
         <br>
         <div class="form-group"><label for="school_type"><strong>Type of School&nbsp;<span style='color: red;'>*</span></strong></label><br>
-        <select class="minimal" name="school_type" required>
+        <select class="minimal" name="school_type" id="school_type" required>
             <option value=''></option>
             <option value='0'>Public</option>
             <option value='1'>Private </option>
@@ -123,13 +125,76 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </select>
         </div>
         <br>
+
+        <div class="form-group" id='school_email_prompt' style='display: none;'>
+        <hr>
+        <i>Panic Study verifies your students' identities by verifying their email address. 
+            <br>
+            <br>
+            Ex: schoolID#@students.dadeschools.net is used for all students in the dadeschool district.
+            </i>
+            <label for="school_type">
+            <br>
+            <strong>Does your school use a district-wide email address?&nbsp;<span style='color: red;'>*</span></strong></label><br>
+        <select class="minimal" name='school_email_prompt' id='school_email_prompt_answer' required>
+            <option value=''></option>
+            <option value='y'>Yes (Ex. john@district-wide-email.net) </option>
+            <option value='n'>No (Ex. john@school-wide-email.net)</option>
+        </select>
+        </div>
+
+        <div class="form-group" id='school_code_notice' style='display: none;'>
         <br>
+        <i style='color: blue;'><b>NOTICE</b> We will assign your school a school code. Students who verify 
+        a district-wide email (Ex. user@students.dadeschools.net) will be able to join your school using the school code.</i>
+        <br>
+        </div>
+
+
+
+        
         <hr>
         <br>
-        <div id="part2">
-            <div class="form-group"><label for="email"><strong>Your Email Address&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="email" placeholder='Ex. example@panicstudy.org' name="email" required></div>
+        <div id="part2" style='opacity: 0.35; pointer-events: none;'>
+            <div class="form-group"><label for="email"><strong>Your Email Address&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="email" placeholder='Ex. example@panicstudy.org' name="email" id="email" required></div>
             <br>
-            <div class="form-group"><label for="password"><strong>Password&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="password" placeholder='Min 6 Characters / Max 24 Characters' name="password" minlength="6" maxlength="24" required></div>
+
+
+            <div class="form-group" id="email_prompt">
+                <label for="email">
+                    <strong>Do your students use the same email domain as you? <span style='color: red;'>*</span></strong><br>
+                    <i style='color: gray;'>Ex: student@<span id='email_domain_ex'></span></i>
+                </label>
+                
+                <select class="minimal" name='school_domain_prompt_answer' id='school_domain_prompt_answer' required>
+                    <option value=''></option>
+                    <option value='y'>Yes</option>
+                    <option value='n'>No (My students use a different email domain)</option>
+                </select>
+                <br>
+                <br>
+            </div>
+
+
+            
+
+
+            <div class="form-group" id="email_domain_difference_prompt" style='display: none;'>
+                <hr>
+                <label for="school_domain_prompt">
+                    <strong>Please type what email domain your students use&nbsp; <span style='color: red;'>*</span></strong><br>
+                </label>
+                <br>
+                <br>
+                <h4 style='color: gray;'>student@<h4><input class="form-control" style='max-width: 71%; position: absolute; left: 170px; bottom: 710px;' type="text" placeholder='school.net' name="school_domain_difference_prompt_answer" required>
+                <br>
+                <hr>
+                <br>
+            </div>
+
+
+
+            <div class="form-group"><label for="password"><strong>Password&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="password" placeholder='Min 12 Characters / Max 24 Characters' name="password" minlength="12" maxlength="24" required></div>
             <br>
             <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="name" placeholder='Ex. John Doe' name="name" required></div>
             <br>
@@ -169,8 +234,8 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <li>Your students can register only after you verify your email address. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification" target='_blank'>( ? )</a></li>
             <br>
-            <li>You must have the same email domain <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains" target='_blank'>( ? )</a> as your students.</li>
-            <br>
+            <!--li>You must have the same email domain <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains" target='_blank'>( ? )</a> as your students.</li>
+            <br-->
             <li>Future admins have to sign-up as regular users. You will be able to mark them as "Helper Admins."</li>
             <br>
             <li>Your club must be verified in order to participate in study pacts. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-pacts" target='_blank'>( ? )</a> Please allow up to two business days for us to verify your new study club.</li>
@@ -197,7 +262,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 
-    </div>
+</div>
 </div>
 
 
@@ -205,6 +270,112 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <br>
 
 </center>
+
+<script>
+count = 0;
+
+function getEventType(event) {
+  if(count == 0) {
+    // Enable navigation prompt
+    window.onbeforeunload = function() {
+        return true;
+    };
+  }
+  count++;
+}
+
+document.addEventListener('keypress', getEventType, false); // second
+
+// Enable navigation prompt
+window.onbeforeunload = function() {
+    return true;
+};
+// Remove navigation prompt
+window.onbeforeunload = null;
+
+
+
+
+//Checks if public school is selected and shows/hides the appropriate fields.
+function checkSchoolType() {
+
+    var school_type = document.getElementById("school_type").value;
+
+    if ( (school_type === '0') || (school_type === '2') || (school_type === '3') ) {
+        document.getElementById("school_email_prompt").style.display = "block";
+
+        school_email_prompt_val = document.getElementById("school_email_prompt_answer").value;
+
+        if(school_email_prompt_val === 'y') {
+            document.getElementById("school_code_notice").style.display = "block";
+        } else {
+            document.getElementById("school_code_notice").style.display = "none";
+        }
+
+    } else {
+        document.getElementById("school_email_prompt").style.display = "none";
+    }
+
+}
+
+
+//Checks if all fields are filled out in part 1 and then shows part 2.
+function checkPart1() {
+
+    var school_name = document.getElementById("school_name").value;
+    var school_state = document.getElementById("school_state").value;
+    var school_type = document.getElementById("school_type").value;
+
+
+    if ( (school_name !== '') && (school_state !== '') && (school_type !== '') ) {
+        document.getElementById("part2").style.opacity = "1";
+        document.getElementById("part2").style.pointerEvents = "auto";
+    } else {
+        document.getElementById("part2").style.opacity = "0.35";
+        document.getElementById("part2").style.pointerEvents = "none";
+    }
+
+}
+
+//Check if the email address field is filled out
+function checkEmail() {
+
+    var email = document.getElementById("email").value;
+
+    if((email !== '') && (email.includes("@", 0) && (email.includes(".", email.indexOf("@"))))) {
+        document.getElementById("email_prompt").style.display = "block";
+    } else {
+        document.getElementById("email_prompt").style.display = "none";
+    }
+
+}
+
+//Get email domain from the email address
+function getEmailDomain() {
+
+    var email = document.getElementById("email").value;
+    var email_domain = email.split('@')[1];
+    document.getElementById("email_domain_ex").innerHTML = email_domain;
+
+    //Check if school_domain_prompt is yes
+    var school_domain_prompt = document.getElementById("school_domain_prompt_answer").value;
+    if(school_domain_prompt === 'n') {
+        document.getElementById("email_domain_difference_prompt").style.display = "block";
+    } else {
+        document.getElementById("email_domain_difference_prompt").style.display = "none";
+    }
+
+}    
+
+//Continuously loop function
+setInterval(function() {
+    checkSchoolType();
+    checkPart1();
+    checkEmail();
+    getEmailDomain();
+}, 300);
+
+</script>
 
 <script>
 grecaptcha.ready(function() {

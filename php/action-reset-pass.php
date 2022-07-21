@@ -111,13 +111,13 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                   <div class="form-group">
                     <label>Enter Your New Password</label>
                     <div>
-                      <input type="password" name="new_password" placeholder='Min 6 Characters / Max 24 Characters' class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" minlength="6" maxlength="24" required>
+                      <input type="password" name="new_password" placeholder='Min 12 Characters / Max 24 Characters' class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" minlength="12" maxlength="24" required>
                     </div>
                   </div>
                   <div class="form-group">
                     <label>Please Confirm Your New Password</label>
                     <div>
-                      <input type="password" name="confirm_password" placeholder="Please confirm your password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" minlength="6" maxlength="24" required>
+                      <input type="password" name="confirm_password" placeholder="Please confirm your password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" minlength="12" maxlength="24" required>
                     </div>
                   </div>
                   <input type='hidden' name='hash' value='<?php echo htmlspecialchars($hash);?>'>
@@ -147,10 +147,10 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 <footer>
 
 
-<?php if($_SESSION['psswd_err']=="min6") { $_SESSION['psswd_err']='null'; ?>
+<?php if($_SESSION['psswd_err']=="min12") { $_SESSION['psswd_err']='null'; ?>
 <script>
 $.toast({
-    text: "Please use a password with a minimum of 6 characters.", // Text that is to be shown in the toast
+    text: "Please use a password with a minimum of 12 characters.", // Text that is to be shown in the toast
     heading: 'Note', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain
