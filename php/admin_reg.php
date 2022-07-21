@@ -28,6 +28,27 @@ $school_type = trim($_POST['school_type']);
 $school_state = trim($_POST['school_state']);
 
 
+$public_school_types = [0, 2, 3];
+if(in_array($school_type, $public_school_types)) {
+    die("Error 0x - Public school type selected.");
+}
+
+
+/*
+//Validate whether school type is valid
+if (!in_array($school_type, $school_types)) {
+    die("Error 0x - Invalid school type.");
+}
+
+//Validate whether school state is valid
+if (!in_array($school_state, $school_states)) {
+    die("Error 0x - Invalid school state.");
+}
+*/
+
+
+
+
 $exploded = explode('@', $email);
 $domain = end($exploded);
 
