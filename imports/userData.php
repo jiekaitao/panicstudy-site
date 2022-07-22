@@ -214,6 +214,28 @@ function getDomain($link, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
+
+function getUserClubID($link, $user_id) {
+    $sql = "SELECT club_id FROM users WHERE id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $user_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){  
+        mysqli_stmt_bind_result($stmt, $saved_result);
+        mysqli_stmt_fetch($stmt);     
+        return $saved_result;
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+
+
+
+
 function getTimeAccountCreated($link, $user_id_OR_EMAIL) {
     $sql = "SELECT created_at FROM users WHERE id = ? OR email = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -368,6 +390,24 @@ function updatePassword($link, $newPassword, $user_id_OR_EMAIL) {
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "sis", $param_newPassword, $param_id, $param_email);
     $param_newPassword = $newPassword;
+    $param_id = $user_id_OR_EMAIL;
+    $param_email = $user_id_OR_EMAIL;
+
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+
+function updateUserClubID($link, $newCID, $user_id_OR_EMAIL) {
+    //ASSUMES THAT PASSWORD IS HASHED!
+    $sql = "UPDATE users SET club_id = ? WHERE id = ? OR email = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "iis", $param_newCID, $param_id, $param_email);
+    $param_newCID = $newCID;
     $param_id = $user_id_OR_EMAIL;
     $param_email = $user_id_OR_EMAIL;
 

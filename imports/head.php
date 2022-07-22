@@ -119,13 +119,19 @@ if(!isset($displayHeadFoot)) {
 //REFRESH LOGIN DATA
 if($_SESSION['loggedin']==true) {
 
-$username = $_SESSION['username'];
+  $username = $_SESSION['username'];
 
-//Refresh data
-$_SESSION['loginReqSource'] = "head";
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
+  //Refresh data
+  $_SESSION['loginReqSource'] = "head";
+  include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
+
+  if(!getUserClubID($link, $uid)) {
+    die("Error 9344x - User not associated with any club ID.");
+  }
 
 }
+
+
 
 ?>
 

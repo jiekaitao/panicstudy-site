@@ -136,7 +136,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <label for="school_type">
             <br>
             <strong>Does your school use a district-wide email address?&nbsp;<span style='color: red;'>*</span></strong></label><br>
-        <select class="minimal" name='school_email_prompt' id='school_email_prompt_answer'>
+        <select class="minimal" name='school_email_prompt_answer' id='school_email_prompt_answer'>
             <option value=''></option>
             <option value='y'>Yes (Ex. john@district-wide-email.net) </option>
             <option value='n'>No (Ex. john@school-wide-email.net)</option>

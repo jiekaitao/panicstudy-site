@@ -109,7 +109,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
             $username = $username_naked."#".$random_id; 
 
             if(checkUniqueUsername($link, $username) == false) {
-                $username = genUsername($link);
+                $username = genUsername($link, $email);
             } else {
                 return $username;
             }

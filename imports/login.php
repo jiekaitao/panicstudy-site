@@ -201,6 +201,19 @@ $_SESSION['captcha-verified']=false;
                         if(!isset($suppress_toasts)) {
                             $_SESSION['toast_login'] = "true";
                         }
+
+                        if(($status != "unverified") && !getUserClubID($link, $_SESSION['id'])) {
+                            //The user is validated but not in a club
+
+
+                            //If the user's domain is unique to an existing club, join that club
+                            if()
+                            updateUserClubID($link, getClubID($link, $_SESSION['domain']), $_SESSION['id']);
+
+                            //If the user's domain belongs to a public school club, redirect to school code prompt
+                            header('location: https://'.$_SERVER["HTTP_HOST"].'/school-code-prompt');
+                            exit();
+                        }
                         
                         $returnURL = $_SESSION['return-url'];
 

@@ -27,34 +27,40 @@ $school_name = ucfirst(trim($_POST['school_name']));
 $school_type = trim($_POST['school_type']);
 $school_state = trim($_POST['school_state']);
 
-
+$district_wide_email = 0;
 $public_school_types = [0, 2, 3];
 if(in_array($school_type, $public_school_types)) {
-    die("Error 0x - Public school type selected.");
+    if($_POST['school_email_prompt_answer'] === "y") {
+        $district_wide_email = 1;
+    }
+}
+
+if($_POST['school_domain_prompt_answer'] === "n") {
+    $club_domain = trim($_POST['school_domain_difference_prompt_answer']);
+} else {
+    $exploded = explode('@', $email);
+    $club_domain = end($exploded);
+}
+
+$valid_school_types = range(0,6);
+if(!in_array($school_type, $valid_school_types)) {
+    die("Error 0x - Invalid school type selected.");
+}
+
+$valid_states = range(1,60);
+if(!in_array($school_state, $valid_states)) {
+    die("Error 0x - Invalid state selected.");
+}
+
+//Checks for valid email address
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    die("Error 0x - Invalid email address.");
 }
 
 die('Stopper');
 
 
-/*
-//Validate whether school type is valid
-if (!in_array($school_type, $school_types)) {
-    die("Error 0x - Invalid school type.");
-}
-
-//Validate whether school state is valid
-if (!in_array($school_state, $school_states)) {
-    die("Error 0x - Invalid school state.");
-}
-*/
-
-
-
-
-$exploded = explode('@', $email);
-$domain = end($exploded);
-
-if (getClubID($link, $domain)) {
+if (getClubID($link, $club_domain)) {
     $_SESSION['red_general'] = "Sorry! It seems like a study club already exists with this domain. Are you trying to register as a helper (additional) admin? Please register as a normal user and ask a current admin of your club to mark you as an admin.";
     header("Location $return_location");
     exit();
@@ -139,7 +145,7 @@ function genUsername($link, $email)
     $username = $username_naked . "#" . $random_id;
 
     if (checkUniqueUsername($link, $username) == false) {
-        $username = genUsername($link);
+        $username = genUsername($link, $email);
     } else {
         return $username;
     }
@@ -164,7 +170,7 @@ $param_username      = $username;
 $param_password      = 'f';
 $param_email         = $email;
 $param_name          = $name;
-$param_domain        = $domain;
+$param_domain        = $club_domain;
 $param_created_at    = $timestamp;
 $param_passresethash = $passresethash;
 $param_status = "unverified";
@@ -178,7 +184,7 @@ if (mysqli_stmt_execute($stmt)) {
     $password = saltPassword($link, $naked_password, $email);
     updatePassword($link, password_hash($password, PASSWORD_DEFAULT), $email);
 
-    if (checkdnsrr($domain, "MX")) {
+    if (checkdnsrr($club_domain, "MX")) {
         $_SESSION['captcha-verified'] = false;
         // this is a valid email domain! 
 
@@ -214,21 +220,20 @@ mysqli_stmt_close($stmt);
 
 $uid = getUserIDFromEmail($link, $email);
 
-
-
 // Prepare an insert statement
-$sql = "INSERT INTO clubs (club_school, domain, created_at, created_by, school_state, school_type, logo) VALUES (?, ?, ?, ?, ?, ?, ?)";
+$sql = "INSERT INTO clubs (club_school, domain, created_at, created_by, school_state, school_type, logo, district_wide_email) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
 $stmt = mysqli_prepare($link, $sql);
-mysqli_stmt_bind_param($stmt, "ssiiiis", $ref_school_name, $ref_domain, $ref_time, $ref_uid, $ref_school_state, $ref_school_type, $ref_logo);
+mysqli_stmt_bind_param($stmt, "ssiiiis", $ref_school_name, $ref_domain, $ref_time, $ref_uid, $ref_school_state, $ref_school_type, $ref_logo, $ref_district_wide_email);
 
 $ref_school_name = $school_name;
-$ref_domain = $domain;
+$ref_domain = $club_domain;
 $ref_time = time();
 $ref_uid = $uid;
 $ref_school_state = $school_state;
 $ref_school_type = $school_type;
 $ref_logo = "f";
+$ref_district_wide_email = $district_wide_email;
 
 mysqli_stmt_execute($stmt);
 mysqli_stmt_close($stmt);
