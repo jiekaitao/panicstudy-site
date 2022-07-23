@@ -10,8 +10,12 @@ if($_SERVER["REQUEST_METHOD"] != "POST") {
     die('Error u70Dx.22 - Server request method was not POST');
 }
 
-$emailv = $_POST['email'];
-$job_title = $_POST['job_title'];
+$emailv = trim($_POST['email']);
+$job_title = trim($_POST['job_title']);
+
+if(empty($emailv) || empty($job_title)) {
+    die('Error u70Dx33.22 - One or more fields were empty');
+}
 
 if($_SESSION['status'] != "admin") {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');

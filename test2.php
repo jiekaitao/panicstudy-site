@@ -1,6 +1,7 @@
 <?php
-die('disabled page');
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+
+
 if (isset($_GET['term'])) {
      
    $query = "SELECT name, school_id, state, county FROM public_schools WHERE name LIKE '{$_GET['term']}%' LIMIT 10";
@@ -16,4 +17,23 @@ if (isset($_GET['term'])) {
     //return json res
     echo json_encode($res);
 }
+
+
+
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
+
+
+if (isset($_GET['term'])) {
+
+  $stmt = $pdo->prepare('SELECT name FROM users WHERE domain = ? AND email LIKE ? LIMIT 10');
+  $stmt->execute([$_SESSION['domain'], $_GET['email'].'%']);
+  $res = array();
+  while ($row = $stmt->fetch()) {
+      $res[] = $row['name'];
+      //return json res
+      echo json_encode($res);    
+  }
+
+}
+
 ?>

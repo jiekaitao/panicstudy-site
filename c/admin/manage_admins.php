@@ -172,7 +172,11 @@ $club_id = getClubID($link, $_SESSION['domain']);
                         <b>Helper administrators <u>must be:</u></b>
                         <ul>
                           <li>Registered with your club domain</li>
-                          <li>Enrolled in your school's club</li>
+
+                          <?php if(getDomainSituation($link, $_SESSION['domain']) == 1) { ?>
+                          <li>In your school's club. (School code)</li>
+                          <?php } ?>
+
                           <li>Email Account Verified</li>
                         </ul>
                       </span>
@@ -198,18 +202,19 @@ $club_id = getClubID($link, $_SESSION['domain']);
                       <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/add_admin" method="post">
                         <center>
                           <br>
-                          <label for="email">New Helper Admin's School Email</label>
+                          <label for="email">New Helper Admin's School Email <span style='color: red;'>*</span></label>
                           <input type="email" id="email" name="email" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" example@<?php echo htmlspecialchars($_SESSION['domain']); ?>" required>
                           <br>
-                          <label for="job_title">New Helper Admin's Job Title</label>
-                          <input type="text" id="job_title" name="job_title" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder="Ex. NHS Student Board Member" required>
+                          <br>
+                          <label for="job_title">New Helper Admin's Job Title <span style='color: red;'>*</span></label>
+                          <input type="text" id="job_title" name="job_title" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" Ex. NHS Student Board Member" required>
                           <br>
                           <br>
                           <input type="submit" value="ADD ADMIN" style='height: 40px; width: 80px;' class="label bg-green text-uppercase">
                         </center>
                         </form>
                       <a href="#"><center><label for="modal-btn"><span style='height: 40px; width: 80px;' class="label bg-gray text-uppercase"><span style="position: relative; top: 12px;">CANCEL</span></span></label><center></a>
-                      <hr>
+                      <br>
                     </div>
                   </div>			          		
             </div>      	
@@ -251,6 +256,15 @@ $club_id = getClubID($link, $_SESSION['domain']);
       } 
     }
   }
+</script>
+
+
+<script type="text/javascript">
+  $(function() {
+     $( "#email" ).autocomplete({
+       source: "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/manage_admins_autocomplete.php",
+     });
+  });
 </script>
 
 
