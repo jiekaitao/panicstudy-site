@@ -987,6 +987,7 @@ ACT® is a trademark owned by ACT, which is not affiliated with, and does not en
 </div>
 
 <!-- SCRIPTS -->
+<script src="https://code.jquery.com/jquery-3.6.0.slim.min.js" integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI=" crossorigin="anonymous"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/isotope.pkgd.min.js"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/stickyfill.min.js"></script>

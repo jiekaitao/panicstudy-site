@@ -259,7 +259,7 @@ function genSchoolCode($link)
     $characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     $charactersLength = strlen($characters);
     $randomString = '';
-    for ($i = 0; $i <= 5; $i++) {
+    for ($i = 1; $i <= 5; $i++) {
         $randomString .= $characters[rand(0, $charactersLength - 1)];
     }
 

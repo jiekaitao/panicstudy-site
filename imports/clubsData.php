@@ -75,6 +75,8 @@ $us_state_abbrevs_names = array(
 $us_state_names = array_values($us_state_abbrevs_names);
 array_unshift($us_state_names, "0-index to 1-index conversion Buffer");
 
+$school_types = ['Public', 'Private', 'Public Charter', 'Public Magnet', 'Online Academy', 'Orphanage', 'Ukranian Refugee Home / Shelter'];
+
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 //                                                        clubs table                                           //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
@@ -128,6 +130,29 @@ function getClubID($link, $domain) {
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param_clubid);
     $param_clubid = $domain;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $club_idFunc);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $club_idFunc;
+
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
+function getClubIDfromSchoolCode($link, $school_code) {
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    //Input is rivieraschools.com or 3
+    //Do not put something like jietao@rivieraschools.com
+
+    $sql = "SELECT club_id FROM clubs WHERE school_code = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "s", $param);
+    $param = $school_code;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_num_rows($stmt) == 1) {
@@ -254,6 +279,25 @@ function getDomainFromClubID($link, $club_id) {
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_clubid);
     $param_clubid = $club_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $result;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
+function getDomainFromSchoolCode($link, $school_code) {    
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "SELECT domain FROM clubs WHERE school_code = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "s", $param_code);
+    $param_code = $school_code;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_num_rows($stmt) == 1) {
