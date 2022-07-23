@@ -145,7 +145,7 @@ if($_SESSION['loggedin']==true) {
   $_SESSION['loginReqSource'] = "head";
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
-  $suppress_lack_of_uid = ["SEP Test", "School Code Prompt"];
+  $suppress_lack_of_uid = ["SEP Test", "School Code Prompt", "Confirm School Code"];
 
   if((!getUserClubID($link, $uid)) && (!in_array($_SESSION['page'], $suppress_lack_of_uid))) {
     $_SESSION['red_general'] = "Error. You are not in a study club. Please contact Panic Study. (Something went wrong)";
