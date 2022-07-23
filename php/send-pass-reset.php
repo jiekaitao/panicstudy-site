@@ -5,7 +5,7 @@ session_start();
 
 
 // Include config file
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");
 
 // Define variables and initialize with empty values

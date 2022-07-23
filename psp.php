@@ -4,7 +4,7 @@
     $_SESSION['page'] = 'personal Study Plan';
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 
     if(checkLI()) {

@@ -3,7 +3,7 @@ session_start();
 $_SESSION['page'] = "student Educator Program";
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
 
 ?>
 

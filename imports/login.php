@@ -201,24 +201,6 @@ $_SESSION['captcha-verified']=false;
                         if(!isset($suppress_toasts)) {
                             $_SESSION['toast_login'] = "true";
                         }
-
-                        if(($status != "unverified") && !getUserClubID($link, $_SESSION['id'])) {
-                            //The user is validated but not in a club
-                            
-                            if(getClubsCountWithDomain($link, $_SESSION['domain']) == 1) {
-                                //If the user's domain is unique to an existing club, join that club
-                                updateUserClubID($link, getClubID($link, $_SESSION['domain']), $_SESSION['id']);
-                            } elseif(getClubsCountWithDomain($link, $_SESSION['domain']) > 1) {
-                                //The domain must be associated as a district-wide email address.
-                                //If the user's domain belongs to a public school club, redirect to school code prompt
-                                header('location: https://'.$_SERVER["HTTP_HOST"].'/school-code-prompt');
-                                exit();
-                            } else {
-                                $_SESSION['red_general'] = "Something went wrong. Please contact jietao@rivieraschools.com. Error Code 4849x.445-PS";
-                            }
-                            
-
-                        }
                         
                         $returnURL = $_SESSION['return-url'];
 

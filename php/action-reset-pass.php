@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
     
 $hash = $_GET['h']; 
 
@@ -111,13 +111,13 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                   <div class="form-group">
                     <label>Enter Your New Password</label>
                     <div>
-                      <input type="password" name="new_password" placeholder='Min 12 Characters / Max 24 Characters' class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" minlength="12" maxlength="24" required>
+                      <input type="password" name="new_password" placeholder='Min 8 Characters / Max 24 Characters' class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" minlength="8" maxlength="24" required>
                     </div>
                   </div>
                   <div class="form-group">
                     <label>Please Confirm Your New Password</label>
                     <div>
-                      <input type="password" name="confirm_password" placeholder="Please confirm your password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" minlength="12" maxlength="24" required>
+                      <input type="password" name="confirm_password" placeholder="Please confirm your password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" minlength="8" maxlength="24" required>
                     </div>
                   </div>
                   <input type='hidden' name='hash' value='<?php echo htmlspecialchars($hash);?>'>

@@ -4,7 +4,7 @@
 //session_start();
 
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
@@ -139,7 +139,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <br>
             <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;</strong><br></label><input class="form-control" type="name" placeholder='Ex. Benedict Cumberbatch' name="name" required></div>
             <br>
-            <div class="form-group"><label for="password"><strong>Password&nbsp;</strong><br></label><input class="form-control" type="password" placeholder='Min 12 Characters / Max 24 Characters' minlength="12" maxlength="24" name="password" required></div>
+            <div class="form-group"><label for="password"><strong>Password&nbsp;</strong><br></label><input class="form-control" type="password" placeholder='Min 8 Characters / Max 24 Characters' minlength="8" maxlength="24" name="password" required></div>
             <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
             <br>
             <div class="form-group"><button class="btn btn-primary btn-sm" type="submit" style='width: 150px; height: 50px;' onclick="grecaptcha.execute();">Let's Do This! </button></div>

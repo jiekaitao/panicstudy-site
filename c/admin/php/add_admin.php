@@ -1,16 +1,17 @@
 <?php session_start();
 
 //config inhereted
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 if($_SERVER["REQUEST_METHOD"] != "POST") {
-    die('Error u70Ex. 22 - Server request method was not POST');
+    die('Error u70Dx.22 - Server request method was not POST');
 }
 
 $emailv = $_POST['email'];
+$job_title = $_POST['job_title'];
 
 if($_SESSION['status'] != "admin") {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
@@ -37,29 +38,6 @@ if(getUserStatus($link, getUserIDFromEmail($link, $emailv)) == "unverified") {
     exit();
 }
 
-/*
-DEPRECATED CHECK ENROLLMENT
-ALL REGISTERED MEMBERS ARE REGISTERED UNDER CLUBS
-
-if(!(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain'])))) {
-    $_SESSION['user_added'] = "requester not enrolled in current club";
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
-    exit();
-}
-
-
-if(!(checkEnrollment($link, $_SESSION['id'], getClubID($link, $_SESSION['domain'])))) {
-    $_SESSION['user_added'] = "requester not enrolled in current club";
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
-    exit();
-}
-
-if(!(checkEnrollment($link, getUserIDFromEmail($link, $emailv), getClubID($link, $_SESSION['domain'])))) {
-    $_SESSION['user_added'] = "the new admin is not in the requester's club";
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
-    exit();
-} */
-
 
 if(!(getClubID($link, $_SESSION['domain']) === getClubID($link, getUserDomain($link, getUserIDFromEmail($link, $emailv))))) {
     $_SESSION['user_added'] = "mismatched domain; dissimilar club";
@@ -78,7 +56,7 @@ if(($_SESSION['admin_type'] == "HEAD" || "HELPER")) {
     //HEAD ADMIN PERMS
     if((getUserStatus($link, getUserIDFromEmail($link, $emailv)) == ("member" || "banned"))) {
         //The user is in fact an addable admin
-        if(updateUserStatus($link, "admin", getUserIDFromEmail($link, $emailv))) {
+        if(updateUserStatus($link, "admin", getUserIDFromEmail($link, $emailv)) && updateJobTitle($link, $job_title, getUserIDFromEmail($link, $emailv))) {
             $_SESSION['user_added'] = "done";
             header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
         } else {

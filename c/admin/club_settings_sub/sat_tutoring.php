@@ -14,7 +14,7 @@ if($_SESSION['status'] != "admin") {
 $_SESSION['page'] = 'SAT Settings';
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 $club_id = getClubID($link, $_SESSION['domain']);

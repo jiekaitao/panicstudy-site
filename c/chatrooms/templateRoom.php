@@ -1,6 +1,6 @@
 <?php session_start();
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
  
 $protocol = ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";

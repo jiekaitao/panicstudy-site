@@ -6,7 +6,7 @@ if (!($_SERVER["REQUEST_METHOD"] === "POST")) {
 }
 
 $return_location = "https://". $_SERVER['HTTP_HOST'] ."/php/action-reset-pass?h=".$_POST['hash']."";
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
 
   // Validate new password
   if (empty(trim($_POST["new_password"]))) {

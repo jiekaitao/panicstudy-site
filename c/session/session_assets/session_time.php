@@ -6,7 +6,7 @@ if(!isset($displayBadMessage)) {$displayBadMessage = false;}
 $showLoader = true;
 $displayHeadFoot = false;
 //database config/password info
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");

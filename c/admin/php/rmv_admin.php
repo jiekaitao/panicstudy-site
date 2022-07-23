@@ -1,7 +1,7 @@
 <?php session_start();
 
 //config inhereted
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
@@ -26,7 +26,7 @@ if($_SESSION['admin_type'] == "HEAD") {
     //HEAD ADMIN PERMS
     if((getAdminType($link, $idv) == ("HELPER")) && (getUserStatus($link, $idv))) {
         //The user is in fact a removable (helper) admin
-        if(updateUserStatus($link, "member", $idv)) {
+        if(updateUserStatus($link, "member", $idv) && updateJobTitle($link, "", $idv)) {
             $_SESSION['user_removed'] = "done";
             header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
         } else {
@@ -67,7 +67,7 @@ if($_SESSION['admin_type'] == "HELPER") {
 }
 
 //config inhereted
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");

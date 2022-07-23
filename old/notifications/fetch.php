@@ -1,5 +1,5 @@
 <?php
-include('config.php');
+include('config_mysqli.php');
 
 
 if(isset($_POST['view'])){

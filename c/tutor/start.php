@@ -7,7 +7,7 @@
     //Not needed now b/c head is imported after redirects
 
 
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");

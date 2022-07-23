@@ -15,7 +15,7 @@ $_SESSION['firsttime_msg'] = "y";
 
 //HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
 // Include config file for refreshdata (inherited from imports/login.php)
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 
 if(($_SESSION['page'] != "SEP Test") && (checkLI())) {
@@ -25,6 +25,24 @@ if(($_SESSION['page'] != "SEP Test") && (checkLI())) {
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
+
+
+    if(($_SESSION['status'] != "unverified") && !getUserClubID($link, $_SESSION['id'])) {
+
+      //The user is validated but not in a club
+      require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+      if((getClubsCountWithDomain($link, $_SESSION['domain']) == 1) && (getDomainSituation($link, $_SESSION['domain'])) == 0) {
+          //If the user's domain is unique to an existing club, join that club
+          //The user's club also CANNOT be district-wide.
+          updateUserClubID($link, getClubID($link, $_SESSION['domain']), $_SESSION['id']);
+      } elseif($_SESSION['page'] != "School Code Prompt") {
+          //The domain must be associated as a district-wide email address.
+          //If the user's domain belongs to a public school club, redirect to school code prompt
+          header('location: https://'.$_SERVER["HTTP_HOST"].'/school-code-prompt');
+          exit();
+      }
+
+    }
 
   $uid = $_SESSION['id'];
   $sid = getLastSessionID($link, $uid);
@@ -125,8 +143,10 @@ if($_SESSION['loggedin']==true) {
   $_SESSION['loginReqSource'] = "head";
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
-  if(!getUserClubID($link, $uid)) {
-    die("Error 9344x - User not associated with any club ID.");
+  $suppress_lack_of_uid = ["SEP Test", "School Code Prompt"];
+
+  if((!getUserClubID($link, $uid)) && (!in_array($_SESSION['page'], $suppress_lack_of_uid))) {
+    $_SESSION['red_general'] = "Error. You are not in a study club. Please contact Panic Study. (Something went wrong)";
   }
 
 }

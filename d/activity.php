@@ -1,6 +1,6 @@
 <?php session_start();
  
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");

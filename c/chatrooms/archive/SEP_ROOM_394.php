@@ -1,6 +1,6 @@
 <?php session_start();
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
@@ -15,7 +15,7 @@ AT 12:00 PM WHEN THE SERVER RESETS.
 </div>
 <?php session_start();
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 
@@ -48,7 +48,7 @@ if(getLastSessionID($link, $_SESSION['id']) != $roomNumber) {die("Error 88x.1 - 
 
 TESTTESTjietao#7643testjietao#7643testjietao#7643testjietao#7643testjietao#7643testjietao#7643testjietao#7643testjietao#7643testjietao#7643testjietao#7643testjietao#7643testtesttesttesttesttesttesttest<?php session_start();
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 
@@ -81,7 +81,7 @@ if(getLastSessionID($link, $_SESSION['id']) != $roomNumber) {die("Error 88x.1 - 
 
 jietao#7643 cleared the chat by typing /clear <hr>TEST<?php session_start();
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 
@@ -114,7 +114,7 @@ if(getLastSessionID($link, $_SESSION['id']) != $roomNumber) {die("Error 88x.1 - 
 
 jietao#7643 cleared the chat by typing /clear <hr><?php session_start();
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 
@@ -147,7 +147,7 @@ if(getLastSessionID($link, $_SESSION['id']) != $roomNumber) {die("Error 88x.1 - 
 
 (6:14 PM) jietao#7643 cleared the chat by typing /clear <hr><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:14 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:15 PM)<b> jietao#7643: </b>test</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:15 PM)<b> jietao#7643: </b>This is a test</b></span> <br> </div><?php session_start();
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 
@@ -180,7 +180,7 @@ if(getLastSessionID($link, $_SESSION['id']) != $roomNumber) {die("Error 88x.1 - 
 
 (6:15 PM) jietao#7643 cleared the chat by typing /clear <hr><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>this is a test</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b></b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>ff</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b></b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>ff</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b></b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>ff</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b>f</b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b></b></span> <br> </div><div class='msgln'><span title='User ID: 2804 | Email: jietao@panicstudy.com '>(6:19 PM)<b> jietao#7643: </b></b></span> <br> </div><?php session_start();
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 

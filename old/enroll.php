@@ -2,7 +2,7 @@
 
 die("Deactivated Page");
  
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 // Check if the user is logged in, if not then redirect to login page.
@@ -24,7 +24,7 @@ function getClubIDTwo($link, $domain) {
 }
 
 //database config/password info
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 

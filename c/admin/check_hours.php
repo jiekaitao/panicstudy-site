@@ -12,7 +12,7 @@ $_SESSION['club_hours_count'] = 0;
 
 $_SESSION['page'] = "Check Hours Admin";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 $club_id = getClubID($link, $_SESSION['domain']);

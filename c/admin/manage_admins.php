@@ -13,7 +13,7 @@ if($_SESSION['status'] != "admin") {
 
 $_SESSION['page'] = "Manage Admins";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 $club_id = getClubID($link, $_SESSION['domain']);
@@ -123,14 +123,15 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
             <table id="myTable">
               <tr class="header">
-                <th style="width:40%;">Name</th>
+                <th style="width:30%;">Name</th>
                 <th style="width:30%;">E-Mail</th>
+                <th style="width:20%;">Job Title</th>
                 <th style="width:10%;">Type</th>
                 <th style="width:10%;"></th>
               </tr>
 
               <?php
-                $sql = 'SELECT id, name, admin_type, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'" ORDER BY admin_type ASC';
+                $sql = 'SELECT id, name, admin_type, email, job_title FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'" ORDER BY admin_type ASC';
 
                 $result=mysqli_query($link,$sql);
                 
@@ -140,6 +141,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                 $namev = $row['name'];
                 $type_admin = $row['admin_type'];
                 $emailv = $row['email'];
+                $job_title = $row['job_title'];
 
               ?>
 
@@ -148,6 +150,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                 <td><?php echo htmlspecialchars($namev) ?></td>
                 <td><?php echo htmlspecialchars($emailv) ?></td>
                 <td><?php echo htmlspecialchars($type_admin) ?></td>
+                <td><?php echo htmlspecialchars($job_title) ?></td>
                 <td>
                   <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_admin?id=<?php echo htmlspecialchars($idv); ?>"><span style='height: 40px; width: 80px;<?php if(getAdminType($link, $idv) == "HEAD") { ?> opacity: 0.3;' <?php } else { ?>opacity: 1.0;'<?php } ?> class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
                 </td>
@@ -195,8 +198,11 @@ $club_id = getClubID($link, $_SESSION['domain']);
                       <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/add_admin" method="post">
                         <center>
                           <br>
-                          <label for="fname">New Helper Admin's School Email</label>
-                          <input type="email" id="email" name="email" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" example@<?php echo htmlspecialchars($_SESSION['domain']); ?>">
+                          <label for="email">New Helper Admin's School Email</label>
+                          <input type="email" id="email" name="email" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" example@<?php echo htmlspecialchars($_SESSION['domain']); ?>" required>
+                          <br>
+                          <label for="job_title">New Helper Admin's Job Title</label>
+                          <input type="text" id="job_title" name="job_title" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder="Ex. NHS Student Board Member" required>
                           <br>
                           <br>
                           <input type="submit" value="ADD ADMIN" style='height: 40px; width: 80px;' class="label bg-green text-uppercase">

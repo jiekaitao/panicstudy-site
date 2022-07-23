@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
@@ -197,7 +197,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 
-            <div class="form-group"><label for="password"><strong>Password&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="password" placeholder='Min 12 Characters / Max 24 Characters' name="password" minlength="12" maxlength="24" required></div>
+            <div class="form-group"><label for="password"><strong>Password&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="password" placeholder='Min 8 Characters / Max 24 Characters' name="password" minlength="8" maxlength="24" required></div>
             <br>
             <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="name" placeholder='Ex. John Doe' name="name" required></div>
             <br>
@@ -296,6 +296,17 @@ window.onbeforeunload = function() {
 // Remove navigation prompt
 window.onbeforeunload = null;
 
+
+// Send to ajax to check if domain is taken
+$(document).ready(function() {
+    $('#school_domain_prompt_answer').change(function() {
+        if($(this).val() == 'n') {
+            $('#email_domain_difference_prompt').show();
+        } else {
+            $('#email_domain_difference_prompt').hide();
+        }
+    });
+});
 
 
 

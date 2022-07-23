@@ -1,5 +1,5 @@
 PHP
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 
 Header
 header('Location: https://'.$_SERVER["HTTP_HOST"].'');
@@ -105,6 +105,20 @@ if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
 
 
 
+PDO ROW WHILE LOOP
+$stmt = $pdo->prepare('SELECT name, email FROM users WHERE status="admin" AND domain = ?');
+$stmt->execute([$_SESSION['domain']]);
+while ($row = $stmt->fetch()) {
+
+                ?>
+
+
+    <tr>
+    <td><b><?php echo htmlspecialchars($row['name']) ?></b></td>
+    <td><?php echo htmlspecialchars($row['email']) ?></td>
+    </tr>
+
+<?php } ?>
 
 
 

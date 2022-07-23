@@ -77,7 +77,7 @@ function autoEnrollCreator($link) {
 }
           
   
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 
 
 

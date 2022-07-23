@@ -3,7 +3,7 @@
 //This script can reach data variables externally
 //REMEMBER TO PORT THROUGH $LINK!!!!!!!
 
-//require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+//require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
@@ -80,6 +80,8 @@ array_unshift($us_state_names, "0-index to 1-index conversion Buffer");
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
 function getDomainSituation($link, $domain) {
+    // 1 = domain is district-wide
+    // 0 = domain is not district-wide (most likely private school)
     $sql = "SELECT district_wide_email FROM clubs WHERE domain = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param_clubid);
@@ -87,13 +89,13 @@ function getDomainSituation($link, $domain) {
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $club_idFunc);
+    mysqli_stmt_bind_result($stmt, $district_wide_email);
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
-    return $club_idFunc;
-    } else {
-        //0 or more than 1 row, which is impossible
-        return false;
+    return $district_wide_email;
+    } elseif(mysqli_stmt_num_rows($stmt) > 1) {
+        //More than one rows returned. Domain must be district wide.
+        return 1;
     }
 }
 
@@ -294,6 +296,25 @@ function getClubCreatedBy($link, $domainORclubid) {
     mysqli_stmt_bind_param($stmt, "si", $param_domain, $param_clubid);
     $param_domain = $domainORclubid;
     $param_clubid = $domainORclubid;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $result;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
+function getClubIDfromCreatedBy($link, $created_by_user_id) {    
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "SELECT club_id FROM clubs WHERE created_by = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_user_id);
+    $param_user_id = $created_by_user_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_num_rows($stmt) == 1) {

@@ -13,7 +13,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/educatorData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteeData.php");
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/php/educator-algorithm.php");
 
 

@@ -3,7 +3,7 @@ $step = 0;
 session_start();
 $_SESSION['page'] = "SAT Test Taking";
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/testSqueeze.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/statsData.php");
@@ -562,7 +562,7 @@ $max_step = 3;
                     <li>
                         <b>Anki</b>
                         <br>
-                        <span style='color: gray;'>SAT questions are like physics problems. Practice problems are lead to conceptual understanding. The SAT is not like a psychology or biology test where memory comes primarily from self-testing and flash cards.
+                        <span style='color: gray;'>SAT questions are like physics problems. Practice problems are essential for conceptual understanding. In other words, the SAT is not like a psychology or biology test where memory comes from flash cards.
                         <br>
                         <br>
                         That being said, Anki is a great open-source tool to create SAT vocab, formulas, and &mdash; if you are really up to it &mdash; previously missed SAT questions. Their spaced repetition algorithm is yet to be beat. There is a steep learning curve but, in my honest opinion, it's 50x better than Mr. Quizlet-likes-to-take-your-money. <a href="https://apps.ankiweb.net/" target='_blank'>Check it out here!<invisible style='opacity: 0;'>ff</invisible></u><i class="fa-solid fa-up-right-from-square"></i></a>

@@ -1,7 +1,7 @@
 <?php
 header("Location: index.php");
 session_start();
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 /*
 $sql = "SELECT email FROM users WHERE domain = 'panicstudy.com'";
 

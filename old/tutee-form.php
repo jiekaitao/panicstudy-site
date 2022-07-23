@@ -2,7 +2,7 @@
     session_start();
     $_SESSION['page'] = "tuteeform";
     include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 
 ?>
 
