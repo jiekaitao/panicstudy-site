@@ -134,12 +134,17 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         <br>
         <h5><b>Your school administrator</b> has your school's code.</h5>
         <br>
-        <h5>You need to verify your account <u>before</u> you and your school can log in. <i style='color: darkred;' class="fa-solid fa-inbox"></i></h5>
+        <h5>You can either input it here or search for your school's name. <i style='color: darkred;' class="fa-solid fa-inbox"></i></h5>
+        <br>
+        <br>
 
+        <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/school-code-prompt.php">
 
+          <input type="text" maxlength="5" class="form-control" style='width: 80%;' name="school_code" placeholder="Your school's code is 5 characters long..."></input>
 
+        </form>
 
-
+        <br>
         <br>
         <br>
         <br>

@@ -19,40 +19,45 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 $club_id = getClubID($link, $_SESSION['domain']);
 ?>
 
+<!-- MUST INCLUDE THESE EXTRA CDN IMPORTS FOR AUTOCOMPLETE -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.css" />
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
 
 <style>
-#myInput {
-  background-image: url('/css/searchicon.png'); /* Add a search icon to input */
-  background-position: 10px 12px; /* Position the search icon */
-  background-repeat: no-repeat; /* Do not repeat the icon image */
-  width: 100%; /* Full-width */
-  font-size: 16px; /* Increase font-size */
-  padding: 12px 20px 12px 40px; /* Add some padding */
-  border: 1px solid #ddd; /* Add a grey border */
-  margin-bottom: 12px; /* Add some space below the input */
-}
+  #myInput {
+    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
+    background-position: 10px 12px; /* Position the search icon */
+    background-repeat: no-repeat; /* Do not repeat the icon image */
+    width: 100%; /* Full-width */
+    font-size: 16px; /* Increase font-size */
+    padding: 12px 20px 12px 40px; /* Add some padding */
+    border: 1px solid #ddd; /* Add a grey border */
+    margin-bottom: 12px; /* Add some space below the input */
+  }
 
-#myTable {
-  border-collapse: collapse; /* Collapse borders */
-  width: 100%; /* Full-width */
-  border: 1px solid #ddd; /* Add a grey border */
-  font-size: 18px; /* Increase font-size */
-}
+  #myTable {
+    border-collapse: collapse; /* Collapse borders */
+    width: 100%; /* Full-width */
+    border: 1px solid #ddd; /* Add a grey border */
+    font-size: 18px; /* Increase font-size */
+  }
 
-#myTable th, #myTable td {
-  text-align: left; /* Left-align text */
-  padding: 12px; /* Add padding */
-}
+  #myTable th, #myTable td {
+    text-align: left; /* Left-align text */
+    padding: 12px; /* Add padding */
+  }
 
-#myTable tr {
-  /* Add a bottom border to all table rows */
-  border-bottom: 1px solid #ddd; 
-}
+  #myTable tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd; 
+  }
 
-#myTable tr.header, #myTable tr:hover {
-  /* Add a grey background color to the table header and on hover */
-  background-color: #f1f1f1;
-}
+  #myTable tr.header, #myTable tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+  }
 </style>
 
     <!-- HOME -->
@@ -149,8 +154,9 @@ $club_id = getClubID($link, $_SESSION['domain']);
               <tr>
                 <td><?php echo htmlspecialchars($namev) ?></td>
                 <td><?php echo htmlspecialchars($emailv) ?></td>
-                <td><?php echo htmlspecialchars($type_admin) ?></td>
                 <td><?php echo htmlspecialchars($job_title) ?></td>
+                <td><?php echo htmlspecialchars($type_admin) ?></td>
+              
                 <td>
                   <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_admin?id=<?php echo htmlspecialchars($idv); ?>"><span style='height: 40px; width: 80px;<?php if(getAdminType($link, $idv) == "HEAD") { ?> opacity: 0.3;' <?php } else { ?>opacity: 1.0;'<?php } ?> class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
                 </td>
@@ -204,6 +210,16 @@ $club_id = getClubID($link, $_SESSION['domain']);
                           <br>
                           <label for="email">New Helper Admin's School Email <span style='color: red;'>*</span></label>
                           <input type="email" id="email" name="email" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" example@<?php echo htmlspecialchars($_SESSION['domain']); ?>" required>
+
+                          <script type="text/javascript">
+                          $(function() {
+                            $( "#email" ).autocomplete({
+                              source: "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/manage_admins_autocomplete.php",
+                            });
+                          });
+                        </script>
+
+
                           <br>
                           <br>
                           <label for="job_title">New Helper Admin's Job Title <span style='color: red;'>*</span></label>
@@ -256,15 +272,6 @@ $club_id = getClubID($link, $_SESSION['domain']);
       } 
     }
   }
-</script>
-
-
-<script type="text/javascript">
-  $(function() {
-     $( "#email" ).autocomplete({
-       source: "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/manage_admins_autocomplete.php",
-     });
-  });
 </script>
 
 

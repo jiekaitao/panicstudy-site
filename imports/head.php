@@ -155,8 +155,11 @@ if($_SESSION['loggedin']==true) {
 
 ?>
 
-<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
+<!-- JQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.slim.min.js" integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI=" crossorigin="anonymous"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
+
+
 
 <?php if($_SESSION["page"] == "main") { ?>
   <title>Panic Study | Quick-Deploy Peer Tutoring</title>
