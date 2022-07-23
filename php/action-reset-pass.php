@@ -147,10 +147,10 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 <footer>
 
 
-<?php if($_SESSION['psswd_err']=="min12") { $_SESSION['psswd_err']='null'; ?>
+<?php if($_SESSION['psswd_err']=="min8") { $_SESSION['psswd_err']='null'; ?>
 <script>
 $.toast({
-    text: "Please use a password with a minimum of 12 characters.", // Text that is to be shown in the toast
+    text: "Please use a password with a minimum of 8 characters.", // Text that is to be shown in the toast
     heading: 'Note', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain

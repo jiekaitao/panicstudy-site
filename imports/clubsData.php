@@ -75,63 +75,47 @@ $us_state_abbrevs_names = array(
 $us_state_names = array_values($us_state_abbrevs_names);
 array_unshift($us_state_names, "0-index to 1-index conversion Buffer");
 
-
-
-//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-//                                                     in_clubs table                                           //
-//                                                                                                              //
-//                      Most functions here need a user_id and club_id to cross compare with.                   //
-//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-
-/*
-//DEPRECATED FUNCTION
-function checkEnrollment($link, $user_id, $club_id) {
-    $sql = "SELECT assoc_time FROM in_clubs WHERE user_id = ? AND club_id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "ii", $param_user_id, $param_club_id);
-    $param_user_id = $user_id;
-    $param_club_id = $club_id;
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    mysqli_stmt_bind_result($stmt, $assoc_time);
-    mysqli_stmt_fetch($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){       
-        return true;
-    } else if (mysqli_stmt_num_rows($stmt) == 0) {
-        return false;
-    }
-    mysqli_stmt_close($stmt);
-}
-
-//A derivitive of the above function:
-//DEPRECATED FUNCTION
-function bootNotEnrolled($link, $domain) {
-    if(!checkEnrollment($link, $_SESSION['id'], getClubID($link, $domain))) {
-        $_SESSION['not_enrolled'] = "true";
-        header('Location: https://'.$_SERVER["HTTP_HOST"].'');
-    }
-}
-*/
-
-
-function getRole($link, $user_id, $club_id) {
-    //Gets a user's role in a club (Does not have to necessarily be the user's club)
-    $sql = "SELECT role FROM in_clubs WHERE user_id = ? AND club_id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "ii", $param_user_id, $param_club_id);
-    $param_user_id = $user_id;
-    $param_club_id = $club_id;
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    mysqli_stmt_bind_result($stmt, $in_clubRoleFunc);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $in_clubRoleFunc;
-}
-
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 //                                                        clubs table                                           //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+function getDomainSituation($link, $domain) {
+    $sql = "SELECT district_wide_email FROM clubs WHERE domain = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "s", $param_clubid);
+    $param_clubid = $domain;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $club_idFunc);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $club_idFunc;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
+function getClubsCountWithDomain($link, $domain) {
+    //This counts the number of sessions TAIGHT by a ENTIRE CLUB
+    $sql = "SELECT COUNT(*) FROM clubs WHERE domain = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "s", $param_domain);
+    $param_domain = $domain;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $output);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $output;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
 
 function getClubID($link, $domain) {
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])

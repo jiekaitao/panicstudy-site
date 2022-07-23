@@ -8,7 +8,6 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-back.php");
 
 $return_location = $_SERVER["HTTP_HOST"] . "/admin_reg";
 
-
 if (checkLI()) {
     //User is already logged in and should not be here
     header('location: https://' . $_SERVER["HTTP_HOST"] . '');
@@ -57,14 +56,28 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     die("Error 0x - Invalid email address.");
 }
 
-die('Stopper');
+
 
 
 if (getClubID($link, $club_domain)) {
-    $_SESSION['red_general'] = "Sorry! It seems like a study club already exists with this domain. Are you trying to register as a helper (additional) admin? Please register as a normal user and ask a current admin of your club to mark you as an admin.";
-    header("Location $return_location");
-    exit();
+
+    if(getDomainSituation($link, $club_domain) == 1) {
+        //The club domain is used for a district already
+        if($district_wide_email != 1) {
+            //The user declared that the club domain is not used for a district when the club domain is used for a district
+            //So we can't continue with club creation
+            $_SESSION['red_general'] = "We cannot register the domain, ".$club_domain.", because we identified that it is a district-wide domain and you did not declare that it is used for a district.";
+            header("Location $return_location");
+            exit();
+        }
+    } else {
+        $_SESSION['red_general'] = "Sorry! It seems like a study club already exists with this domain. Are you trying to register as a helper (additional) admin? Please register as a normal user and ask a current admin of your club to mark you as an admin.";
+        header("Location $return_location");
+        exit();
+    }
 }
+
+
 
 if (getName($link, $email)) {
     $_SESSION['red_general'] = "Sorry! It seems like this email is already taken.";
@@ -72,8 +85,8 @@ if (getName($link, $email)) {
     exit();
 }
 
-if (strlen($naked_password) < 12) {
-    $_SESSION['red_general'] = "Sorry! Your password needs to be at least 12 characters long.";
+if (strlen($naked_password) < 8) {
+    $_SESSION['red_general'] = "Sorry! Your password needs to be at least 8 characters long.";
     header("Location $return_location");
     exit();
 }
@@ -84,19 +97,11 @@ if (strlen($naked_password) > 24) {
     exit();
 }
 
-if (empty($email) || empty($naked_password) || empty($name) || empty($job_title) || empty($school_name) || !($school_type >= 0) || empty($school_state)) {
-    //empty() checks for null or 0!
+if (empty($email) || empty($naked_password) || empty($name) || empty($job_title) || empty($school_name) || !($school_type >= 0) || empty($school_state) || empty($club_domain)) {
+    //empty() checks for null or 0 length strings
     die("Error 44x - One or more required forms are empty.");
 }
 
-if (!(($school_type >= 0) && ($school_type <= 6))) {
-    die("Error 55x - School type is left empty");
-}
-
-if (!(($school_state >= 1) && ($school_state <= 50))) {
-    //Note that an ID of 51 (international) is possible but not accessible here.
-    die("Error 56x - School state is left empty");
-}
 
 
 

@@ -11,9 +11,9 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
   // Validate new password
   if (empty(trim($_POST["new_password"]))) {
     die('empty password field');
-  } elseif (strlen(trim($_POST["new_password"])) < 12) {
+  } elseif (strlen(trim($_POST["new_password"])) < 8) {
     
-    $_SESSION['psswd_err'] = "min12";
+    $_SESSION['psswd_err'] = "min8";
     header("Location: $return_location");
     exit();
 
