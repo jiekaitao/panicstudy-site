@@ -146,20 +146,20 @@ if(getSectionFromQuestion($questionv) == "2") {
 <?php if($question_pool[0] == null) { $cancel_other_message = true;
 //Done with all questions! ?>
 
-<div style='text-align: left;border-style: dashed; border-radius: 25px;'>
+    <div style='text-align: left;border-style: dashed; border-radius: 25px;'>
 
-<span style='position: relative; left: 25px;'>
-<br>
-<b>You've gone through all the questions!</b>
-</span>
-<hr>
-<span style='position: relative; left: 25px;'>
-With the remaining time available, please ask your tutees if<br> they would like to go over any material!
-<br>
-<br>
-</span>
+    <span style='position: relative; left: 25px;'>
+    <br>
+    <b>You've gone through all the questions!</b>
+    </span>
+    <hr>
+    <span style='position: relative; left: 25px;'>
+    With the remaining time available, please ask your tutees if<br> they would like to go over any material!
+    <br>
+    <br>
+    </span>
 
-</div>
+    </div>
 
 
 <?php } 
