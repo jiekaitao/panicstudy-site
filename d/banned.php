@@ -25,7 +25,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
             <h1 class="text-white font-weight-bold">Banned Notice</h1>
             <div class="custom-breadcrumbs">
               <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
-              <span class="text-white"><a href="#">Inaccessible Page.</a></span><span class="mx-2 slash">/</span>
+              <span class="text-white"><a href="#">Inaccessible Page</a></span><span class="mx-2 slash">/</span>
               <span class="text-white"><strong>Banned Notice Page</strong></span>
             </div>
           </div>
