@@ -21,8 +21,8 @@ function matchmake_sat($link, $club_id) {
     echo "Function iteration started with club_id ".$club_id."";
     echo "<br>";
     
-    $_SESSION['cid'] = $club_id;
-    $domain = getDomainFromClubID($link, $_SESSION['cid']);
+    $cid = $club_id;
+    $domain = getDomainFromClubID($link, $cid);
 
 
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
@@ -311,7 +311,7 @@ function matchmake_sat($link, $club_id) {
     }
 
 
-        if(addSEPsessionSAT($link, $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating, $_SESSION['cid'], $tutor1, $tutor2)) {
+        if(addSEPsessionSAT($link, $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating, $cid, $tutor1, $tutor2)) {
             //Send email notifying everyone
             $emailList = array();
             $emailList = $finalTutees;
