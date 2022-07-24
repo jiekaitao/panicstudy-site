@@ -19,38 +19,38 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
 <style>
-#myInput {
-  background-image: url('/css/searchicon.png'); /* Add a search icon to input */
-  background-position: 10px 12px; /* Position the search icon */ 
-  background-repeat: no-repeat; /* Do not repeat the icon image */
-  width: 100%; /* Full-width */
-  font-size: 16px; /* Increase font-size */
-  padding: 12px 20px 12px 40px; /* Add some padding */
-  border: 1px solid #ddd; /* Add a grey border */
-  margin-bottom: 12px; /* Add some space below the input */
-}
+  #myInput {
+    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
+    background-position: 10px 12px; /* Position the search icon */ 
+    background-repeat: no-repeat; /* Do not repeat the icon image */
+    width: 100%; /* Full-width */
+    font-size: 16px; /* Increase font-size */
+    padding: 12px 20px 12px 40px; /* Add some padding */
+    border: 1px solid #ddd; /* Add a grey border */
+    margin-bottom: 12px; /* Add some space below the input */
+  }
 
-#myTable {
-  border-collapse: collapse; /* Collapse borders */
-  width: 100%; /* Full-width */
-  border: 1px solid #ddd; /* Add a grey border */
-  font-size: 18px; /* Increase font-size */
-}
+  #myTable {
+    border-collapse: collapse; /* Collapse borders */
+    width: 100%; /* Full-width */
+    border: 1px solid #ddd; /* Add a grey border */
+    font-size: 18px; /* Increase font-size */
+  }
 
-#myTable th, #myTable td {
-  text-align: left; /* Left-align text */
-  padding: 12px; /* Add padding */
-}
+  #myTable th, #myTable td {
+    text-align: left; /* Left-align text */
+    padding: 12px; /* Add padding */
+  }
 
-#myTable tr {
-  /* Add a bottom border to all table rows */
-  border-bottom: 1px solid #ddd; 
-}
+  #myTable tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd; 
+  }
 
-#myTable tr.header, #myTable tr:hover {
-  /* Add a grey background color to the table header and on hover */
-  background-color: #f1f1f1;
-}
+  #myTable tr.header, #myTable tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+  }
 </style>
 
 
@@ -66,7 +66,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
               <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span><span class="mx-2 slash">/</span>
               <span class="text-white"><strong>Manage Club</strong></span>
               
-              <?php if(getClubStatus($link, $_SESSION['domain']) == 2) { 
+              <?php if(getClubStatus($link, $_SESSION['cid']) == 2) { 
                 //If club is validated by panic study, then they have a logo. ?>
                 <div style='position: absolute'>  
                   <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php echo htmlspecialchars(getClubLogo($link, $_SESSION['domain'])); ?>" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid rounded">
@@ -136,17 +136,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                   <td><b>Club Space</b></td>
                   <td>The club space is a chatroom that all account verified students in your club can partake in.
                     This is the bottom left option in the portal. It can be disabled. 
-                    <!--?php if($_SESSION['domain'] == "rivieraschools.com") { ?>
-                      <br>
-                      <hr>
-                      <i>Special note that only Riv Prep can see:</i> <b style='color: blue;'><i>Riviera Schools</i></b> students are not able to access
-                      the chatroom <i>during class time</i>. A program script derived from 
-                      <a href="https://bell.ninja" target="_blank">Bell Ninja</a> is automatically used to determine when
-                      students are in class. The chat is only accessible during 
-                      break time and after school. The chat has a report system that saves chat logs.
-
-                      
-                    <.?php } ?-->
                   </td>
                   
 

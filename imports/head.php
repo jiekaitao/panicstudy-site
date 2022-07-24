@@ -36,7 +36,7 @@ if(($_SESSION['page'] != "SEP Test") && (checkLI())) {
       if((getClubsCountWithDomain($link, $_SESSION['domain']) == 1) && (getDomainSituation($link, $_SESSION['domain'])) == 0) {
           //If the user's domain is unique to an existing club, join that club
           //The user's club also CANNOT be district-wide.
-          updateUserClubID($link, $_SESSION['cid'], $_SESSION['id']);
+          updateUserClubID($link, getClubID($link, $_SESSION['domain']), $_SESSION['id']);
       } elseif(!in_array($_SESSION['page'], $suppress_redirect_to_school_prompt)) {
           //The domain must be associated as a district-wide email address.
           //If the user's domain belongs to a public school club, redirect to school code prompt
@@ -143,12 +143,6 @@ if($_SESSION['loggedin']==true) {
   //Refresh data
   $_SESSION['loginReqSource'] = "head";
   include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
-
-  $suppress_lack_of_uid = ["SEP Test", "School Code Prompt", "Confirm School Code"];
-
-  if((!getUserClubID($link, $uid)) && (!in_array($_SESSION['page'], $suppress_lack_of_uid))) {
-    $_SESSION['red_general'] = "Error. You are not in a study club. Please contact Panic Study. (Something went wrong)";
-  }
 
 }
 

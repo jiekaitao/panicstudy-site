@@ -5,6 +5,7 @@
 
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
@@ -13,7 +14,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 //checkLI("login");
 
-function matchmake_sat($link, $club_id) {
+function matchmake_sat($link, $pdo, $club_id) {
 
     echo "<br>";
     echo "-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-";
@@ -28,14 +29,12 @@ function matchmake_sat($link, $club_id) {
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
     //                                                     GET MATH TUTOR
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-    $stmt = 'SELECT user_id, time_enlisted, enlisted_as FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE domain = "'.$domain.'" AND tutors.status="enlisted" AND tutors.enlisted_as="SAT.MATH" ORDER BY time_enlisted ASC';
-
-    $math_tutors_rows = mysqli_query($link,$stmt);
-    $row_cnt_tutors = mysqli_num_rows($math_tutors_rows);
-
+    $stmt = $pdo->prepare('SELECT user_id, time_enlisted, enlisted_as FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE club_id = ? AND tutors.status="enlisted" AND tutors.enlisted_as="SAT.MATH" ORDER BY time_enlisted ASC');
+    $stmt->execute([$cid]);
+    $row_cnt_tutors = $stmt->fetchColumn(); 
+    $row = $stmt->fetch();
 
     //Fetch the first tutor with oldest enlistment date.
-    $row = mysqli_fetch_assoc($math_tutors_rows);
     $user_id_math_tutor = $row['user_id'];
 
     if($user_id_math_tutor == "") {
@@ -48,13 +47,16 @@ function matchmake_sat($link, $club_id) {
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
     //                                                     GET GRAMMAR TUTOR
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-    $stmt = 'SELECT user_id, time_enlisted, enlisted_as FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE domain = "'.$domain.'" AND tutors.status="enlisted" AND tutors.enlisted_as="SAT.GRAMMAR" ORDER BY time_enlisted ASC';
-
-    $grammar_tutors_rows = mysqli_query($link,$stmt);
-    $row_cnt_tutors = mysqli_num_rows($grammar_tutors_rows) + $row_cnt_tutors;
+    $stmt = $pdo->prepare('SELECT user_id, time_enlisted, enlisted_as FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE club_id = ? AND tutors.status="enlisted" AND tutors.enlisted_as="SAT.GRAMMAR" ORDER BY time_enlisted ASC');
+    $stmt->execute([$cid]);
+    $row_cnt_tutors2 = $stmt->fetchColumn(); 
+    $row = $stmt->fetch();
 
     //Fetch the first tutor with oldest enlistment date.
-    $row = mysqli_fetch_assoc($grammar_tutors_rows);
+    $user_id_math_tutor = $row['user_id'];
+    $row_cnt_tutors = $row_cnt_tutors + $row_cnt_tutors2;
+
+    //Fetch the first tutor with oldest enlistment date.
     $user_id_grammar_tutor = $row['user_id'];
 
     if($user_id_grammar_tutor == "") {
@@ -66,10 +68,11 @@ function matchmake_sat($link, $club_id) {
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
     //                                                     TUTEES
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-    $stmt = 'SELECT user_id, time_enlisted FROM tutees INNER JOIN users ON tutees.user_id = users.id WHERE domain = "'.$domain.'" AND tutees.status="SAT.waiting" ORDER BY time_enlisted ASC';
+    $stmt = $pdo->prepare('SELECT user_id, time_enlisted FROM tutees INNER JOIN users ON tutees.user_id = users.id WHERE club_id = ? AND tutees.status="SAT.waiting" ORDER BY time_enlisted ASC');
 
-    $tutees_rows = mysqli_query($link,$stmt);
-    $row_cnt_tutees = mysqli_num_rows($tutees_rows);
+    $stmt->execute([$cid]);
+    $row_cnt_tutees = $stmt->fetchColumn(); 
+    $row = $stmt->fetch();
 
     if($row_cnt_tutees < 2) {
         return(null);
@@ -95,7 +98,7 @@ function matchmake_sat($link, $club_id) {
 
 
     for($i = 0; $i <= $upper_limit; $i++) {
-        $row = mysqli_fetch_assoc($tutees_rows);
+        $row = $stmt->fetch();
 
         if(!isset($oldest_tutee_enlistment)) {
             $oldest_tutee_enlistment = $row['time_enlisted'];
@@ -424,7 +427,7 @@ $result=mysqli_query($link, $sql);
 while($row=mysqli_fetch_assoc($result)){
 $club_idv = $row['club_id'];
 
-matchmake_sat($link, $club_idv);
+matchmake_sat($link, $pdo, $club_idv);
 
 }
 
