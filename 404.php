@@ -35,7 +35,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <h5>This page may have been removed or changed. Please update your bookmarks accordingly.</h5>
             <br>
 			<br>
-			<img src='https://wallpaper.dog/cute-sad-puppy-wallpapers'>
+			<img src='https://jiekaitao.github.io/assets/ps-img/dog.jpg' style='width: 1000px; height: auto;'>
           </div>
         </div>
       </div>
