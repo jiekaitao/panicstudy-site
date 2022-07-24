@@ -195,10 +195,10 @@ $max_step = 3;
             <h2 class="section-title mb-3">Who's Talking?</h2>
             <hr>
             <p class="lead">            
-            My name is Jie Kai Tao. At the time of writing this, I am an outgoing high school Junior and I've taken the SAT <b style='color: black;'>6 times.</b>
+            I am an outgoing high school Junior and I've taken the SAT <b style='color: black;'>6 times.</b>
             <br>
             <br>
-            I won't share my scores because I find that some people use the superficial numbers as a way to
+            I won't share my scores because some people use the superficial numbers as a way to
             check if my tips apply to their current SAT performance. Whether you have a 1060 or a 1560, the concepts and tips I'll 
             offer to you <b>still apply</b>.
             <br>
@@ -226,7 +226,7 @@ $max_step = 3;
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Serious (Graphing) Calculator Hacks</h2>
+            <h2 class="section-title mb-3">Graphing Calculator Hacks</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / <?php echo htmlspecialchars($max_step); ?></b> of the training.<br>
             <hr>
         <h5>
