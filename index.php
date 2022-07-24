@@ -724,12 +724,16 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
             Help bring peer tutoring to your school and get your school involved!
             <br>
             <br>
+            Here's our <a href='https://discord.gg/286AvPhQaU' style='color: yellow;' target="_blank"><b>Discord Server</b> <i class="fa-solid fa-up-right-from-square"></i></a>
+            <br>
+            Or email us directly: <b>jietao@panicstudy.com</b>
+            <br>
           </p>
           <p class="mb-0">
           </p>
         </div>
         <div class="col-md-6 ml-auto align-self-end">
-          <img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -300px; margin-left: 90px; width: 60%; height: auto;">
+          <img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -475px; margin-left: 90px; width: 60%; height: auto;">
           <br>
           <br>
         </div>
