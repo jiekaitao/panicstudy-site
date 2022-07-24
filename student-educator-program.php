@@ -41,6 +41,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
             <h2 class="section-title mb-3">What is the student educator program?</h2>
             <p class="lead">This click-to-deploy <b>peer tutoring</b> program makes free one-on-one subject and standardized test group tutoring possible! At the moment, we only support same-school tutoring.</p>
             <br>
+            <br>
+            <h5><a href='https://docs.google.com/document/d/1XKVz7mEPLtvhK2morDR9O_p1WVuUm5ihFJIuHVEP7tc/edit?usp=sharing' target='_blank'><b>( CLICK HERE )</b> to see a document with all of our functions and features! <i class="fa-solid fa-up-right-from-square"></i></a></h5>
 
 
             <!--If you'd like to read more about our intentions and the free tutoring services we put out, please <a> click here</a>. <i class="fa-solid fa-up-right-from-square"></i>-->

@@ -23,7 +23,6 @@ function matchmake_sat($link, $pdo, $club_id) {
     echo "<br>";
     
     $cid = $club_id;
-    $domain = getDomainFromClubID($link, $cid);
 
 
     //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
@@ -420,7 +419,7 @@ $enlisted_asv = $row['enlisted_as'];
 
 
 
-$sql = 'SELECT club_id FROM clubs WHERE status = "verified" AND sep_sat = 1';
+$sql = 'SELECT club_id FROM clubs WHERE status > 0 AND sep_sat = 1';
 
 $result=mysqli_query($link, $sql);
 

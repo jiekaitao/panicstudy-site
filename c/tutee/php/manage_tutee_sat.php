@@ -59,25 +59,32 @@ if(getTuteeStatus($link, $uid) == false) {
 
 
 
+function checkValidNumber($phone_num) {
+
+    $number_only = preg_replace("/[^0-9]/", "", $phone_num);
+
+    if(strlen($number_only) == 10) {
+        return true;
+    } else {
+        return false;
+    }
+
+}
+
 if(isset($_POST['phone_num'])) {
 
     if(trim($_POST['phone_num']) != getTuteePhoneNumber($link, $uid)) {
 
-        //Trim only removes whitespace from both sides of string.
-        $newNum = trim($_POST['phone_num']);
-        if(($newNum < 14)) {
+        $phone_num = trim($_POST['phone_num']);
 
-                if (strlen($newNum) > 14) {
-                    $newNum = (substr($newNum, 0, 14));
-                }
-
-                if(updateTuteePhoneNumber($link, $newNum, $uid)) {
-                    $_SESSION['informationUpdated'] = "true";
-                }
-
+        if(checkValidNumber($phone_num)) {
+            if(updateTuteePhoneNumber($link, $phone_num, $uid)) {
+                $_SESSION['informationUpdated'] = "true";
             }
-
+        } else {
+            $_SESSION['red_general'] = "Your updated phone number was invalid. Please check for typos.";
         }
+    }
 }
 
 

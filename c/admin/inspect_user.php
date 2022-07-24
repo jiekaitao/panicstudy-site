@@ -353,8 +353,7 @@ $uidv = $_GET['id'];
                         $tutee_list = getTuteeIDarray($link, $last_session);
                         print('<br>');
                         foreach ($tutee_list as $tutee => $score) {
-                            $namev = getName($link, getUsername($link, $tutee));
-                            print("- " . htmlspecialchars($namev));
+                            print("- " . htmlspecialchars(getName($link, getUsername($link, $tutee))));
                             print('<br>');
                         } ?>
                         </strong>
@@ -500,8 +499,7 @@ $uidv = $_GET['id'];
                                     $tutee_list = getTuteeIDarray($link, $sidvv);
                                     print('<br>');
                                     foreach ($tutee_list as $tutee => $score) {
-                                        $namev = getName($link, getUsername($link, $tutee));
-                                        print("- " . htmlspecialchars($namev));
+                                        print("- " . htmlspecialchars(getName($link, getUsername($link, $tutee))));
                                         print('<br>');
                                     } ?>
                                     </strong>

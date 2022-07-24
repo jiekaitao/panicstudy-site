@@ -32,14 +32,11 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row align-items-center">
           <div class="mb-6 mb-lg-0">
-          <hr>
                 <center><h3><i class="fa fa-lock fa-4x"></i></h3>
                 <br>
                 <br>
                 <h2 class="text-center">Forgot Password?</h2>
-<p>Please tell us the email that you used to register your account. We will send a email with a link to reset your password, which will secure and recover your account.</p></center>
-
-
+                <p>Please tell us the email that you used to register your account. We will send a email with a link to reset your password, which will secure and recover your account.</p></center>
                     <form class="form" method="post" action="./php/send-pass-reset.php">
                     <fieldset>
                         <div class="form-group">
@@ -56,7 +53,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                     </fieldset>
                     </form>
 
-<hr>
+
 </center>
           </div>
         </div>

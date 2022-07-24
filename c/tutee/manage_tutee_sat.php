@@ -340,7 +340,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Sign to get SAT&reg; Tutoring</h2>
+            <h2 class="section-title mb-3">Sign up for free SAT&reg; Tutoring</h2>
             <p class="lead">
               Your school offers free Zoom-based peer SAT&reg; tutoring. <br>
               But there's a bit more <b>(good things)</b> to it that just that.

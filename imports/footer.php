@@ -378,7 +378,7 @@ session_destroy();
 </script>
   <?php } ?>
 
-  <?php if ($_SESSION['matchmake']) { unset($_SESSION['matchmake']);?>
+<?php if ($_SESSION['matchmake']) { unset($_SESSION['matchmake']);?>
 <script>
     $.toast({
         heading: 'Note',
