@@ -65,7 +65,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 </ul>
                 <hr>
             </p>
-      <br>
+        <br>
       <b> Thank you!
       </div>
     </div>

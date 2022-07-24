@@ -1,8 +1,0 @@
-1. How about different types of clubs. Public clubs can be @gmail, etc... (Public, School)
-2. People in clubs can see each other's profiles, including emails, but they have to be friended
-3. After verification, send email to user if there is already a school-specific study club.
-
-- Verify.php
-- Users.php (dynamic)
-- Student-educator-program.php
-- About clubs

@@ -1,113 +1,50 @@
-<?php session_start(); ?>
-<title>Panic Study - Page Not Found (404)</title>
-<!DOCTYPE html>
-<html>
-<head>
-<style>
-    @import url("https://fonts.googleapis.com/css?family=Bevan");
- * {
-	 padding: 0;
-	 margin: 0; 
-	 box-sizing: border-box;
-}
- body {
-	 background: #282828;
-	 overflow: hidden;
-}
- p {
-	 font-family: "Bevan", cursive;
-	 font-size: 130px;
-	 margin: 10vh 0 0;
-	 text-align: center;
-	 letter-spacing: 5px;
-	 background-color: black;
-	 color: transparent;
-	 text-shadow: 2px 2px 3px rgba(255, 255, 255, 0.1);
-	 -webkit-background-clip: text;
-	 -moz-background-clip: text;
-	 background-clip: text;
-}
- p span {
-	 font-size: 1.2em;
-}
- code {
-	 color: #bdbdbd;
-	 text-align: center;
-	 display: block;
-	 font-size: 16px;
-	 margin: 0 30px 25px;
-}
- code span {
-	 color: #f0c674;
-}
- code i {
-	 color: #b5bd68;
-}
- code em {
-	 color: #b294bb;
-	 font-style: unset;
-}
- code b {
-	 color: #81a2be;
-	 font-weight: 500;
-}
- a {
-	 color: #8abeb7;
-	 font-family: monospace;
-	 font-size: 20px;
-	 text-decoration: underline;
-	 margin-top: 10px;
-	 display: inline-block;
-}
- @media screen and (max-width: 880px) {
-	 p {
-		 font-size: 14vw;
-	}
-}
 
-</style>
+<!doctype html>
+<html lang="en">
 
 
+<?php 
+session_start();
+$_SESSION['page'] = "404";
+include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+?>
 
-</head>
-<p>HTTP: <span>404</span></p>
-<center><img src='https://panicstudy.com/images/shutterstock_516703561.png' style='border-radius:25px; width: 250px; opacity: 0.5;'></center>
+    <!-- HOME -->
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7">
+            <h1 class="text-white font-weight-bold">404 <span style='color: orange;'>Page not found</span></h1>
+          </div>
+        </div>
+      </div>
+    </section>
+
 <br>
 <br>
-<code><span>this_page</span>.<em>not_found</em> = true;</code>
-<code><span>if</span> (<b>you_spelt_it_wrong</b>) {<span>please_try_again()</span>;}</code>
-<code><span>else if (<b>we_screwed_up_or_something_blew_up_back_here</b>)</span> {<em>alert</em>(<i>"We're really sorry about that."</i>); <span>window</span>.<em>location</em> = home;}</code>
-
-
-<center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/index.php">Back to home</a></center>
 <br>
-<center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Back to portal</a></center>
+<section class="site-section" id="accordion" style="position: relative; bottom: 100px; <?php if($disabled) { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?> ">
+  <div class="container">
+    <div class="row accordion justify-content-center block__76208">
+      <div class="col-lg-12 ml-auto">
+            <h2 class="section-title mb-3">Sorry,</h2>
+            <p class="lead">We couldn't find the page you were looking for.</p>
+            <br>
+			<h5><b><?php echo htmlspecialchars((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]"); ?></b> is not a valid page.</h5>
+			<br>
+            <h5>This page may have been removed or changed. Please update your bookmarks accordingly.</h5>
+            <br>
+			<br>
+			<img src='https://wallpaper.dog/cute-sad-puppy-wallpapers'>
+          </div>
+        </div>
+      </div>
+    </section>
+    <br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
-
-
-<script>
-    function type(n, t) {
-    var str = document.getElementsByTagName("code")[n].innerHTML.toString();
-    var i = 0;
-
-    document.getElementsByTagName("code")[n].innerHTML = "";
-
-    setTimeout(function() {
-        var se = setInterval(function() {
-            i++;
-            document.getElementsByTagName("code")[n].innerHTML =
-                str.slice(0, i) + "|";
-            if (i == str.length) {
-                clearInterval(se);
-                document.getElementsByTagName("code")[n].innerHTML = str;
-            }
-        }, 10);
-    }, t);
-}
-
-type(0, 0);
-type(1, 60);
-type(2, 130);
-
-    </script>
-</html>
+<?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>
