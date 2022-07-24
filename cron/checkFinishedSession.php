@@ -4,7 +4,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/vendor/autoload.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
+
+
 
 
 //Check if there exists any SUBJECT sessions where the agreed upon time has passed by admin-set session_length (To simplify code, I will assume that this length is 45 minutes) and the session is no older than 30 days. ($time_limit)
@@ -19,30 +21,32 @@ while($row = mysqli_fetch_assoc($result)){
 
     $tutee_survey_hash = $row['tutee_survey_hash'];
     $survey_sent = $row['survey_sent'];
+
     $tutee_email = getEmail($link, $row['id_tutee']);
     $tutee_name = getName($link, getEmail($link, $row['id_tutee']));
-    $tutor_name = getName($link, getEmail($link, $row['id_tutor']));
+
+    $tutor_email = getEmail($link, $row['id_tutor']);
+    $tutor_name = getName($link, $tutor_email);
+
     $subject = getSubject($link, $row['session_id']);
 
     if($survey_sent == 0) {
 
-        $email = new \SendGrid\Mail\Mail();
-        $email->setFrom("no-reply@panicstudy.com", "Panic Study");
-        $email->setSubject("Completed ".$arr_course_name[$subject]." Tutoring Session with ".$tutor_name."");
-        $email->addTo($tutee_email, $tutee_name);
-
-        $email->addContent("text/html", "Dear ".$tutee_name.", <br><br><br>Please fill out this post-session certification statement within 2 days to close the tutoring session: <br><br><br> <a href='https://panicstudy.com/c/tutee/post_session_statement?hash=".$tutee_survey_hash."'>https://panicstudy.com/c/tutee/post_session_statement?hash=".$tutee_survey_hash."</a><br><br> Thank you, Panic Study");
-        $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
-        try {
-            $response = $sendgrid->send($email);
-            print $response->statusCode() . "\n";
-            print_r($response->headers());
-            print $response->body() . "\n";
-        }
-        catch (Exception $e) {
-            echo 'Caught exception: ', $e->getMessage(), "\n";
-        }
-
+        sendEmail(
+            $tutor_email,
+            $tutor_name,
+            "Your session with ".$tutee_name." has finished", 
+            "Hi ".$tutor_name.",<br><br>It looks like the subject tutoring session with ".$tutee_name." has finished. We sent out a certification statement to ".$tutee_name.". <br>Once the session has been certified, you can tutor another session. Please allow up to 24 school-day hours for your tutee to certify that the session was completed successfully. If your tutee is not responding, send an email to us or your tutee. <br><br>Thank you,<br>Panic Study"
+        );
+    
+    
+    
+        sendEmail(
+            $tutee_email,
+            $tutee_name,
+            "Completed ".$arr_course_name[$subject]." Tutoring Session with ".$tutor_name."", 
+            "Dear ".$tutee_name.", <br><br>Please fill out this post-session certification statement within 2 days to close your subject tutoring session with ".$tutor_name.": <br><br><br> <a href='https://".$_SERVER["HTTP_HOST"]."/c/tutee/post_session_statement?hash=".$tutee_survey_hash."'>https://".$_SERVER["HTTP_HOST"]."/c/tutee/post_session_statement?hash=".$tutee_survey_hash."</a><br><br> Thank you, Panic Study"
+        );
 
         $sql2 = "UPDATE sep_sessions SET survey_sent = survey_sent + 1 WHERE session_id = ?";
         $stmt2 = mysqli_prepare($link, $sql2);

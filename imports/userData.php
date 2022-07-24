@@ -34,6 +34,25 @@ function getUserIDFromVerhash($link, $verhash) {
     mysqli_stmt_close($stmt);
 }
 
+
+
+function getUserIDFromPassResetHash($link, $PassResetHash) {
+    $sql = "SELECT id FROM users WHERE passresethash = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "s", $param);
+    $param = $PassResetHash;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){  
+        mysqli_stmt_bind_result($stmt, $saved_result);
+        mysqli_stmt_fetch($stmt);     
+        return $saved_result;
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
 function getTotalHours($link, $user_id) {
     $sql = "SELECT total_hours FROM users WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);

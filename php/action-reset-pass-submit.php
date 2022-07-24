@@ -7,6 +7,10 @@ if (!($_SERVER["REQUEST_METHOD"] === "POST")) {
 
 $return_location = "https://". $_SERVER['HTTP_HOST'] ."/php/action-reset-pass?h=".$_POST['hash']."";
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
+
+$hash = $_POST['hash'];
+$uidv = getUserIDFromPassResetHash($link, $hash);
 
   // Validate new password
   if (empty(trim($_POST["new_password"]))) {
@@ -41,7 +45,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
 
 //Interpret with salted password
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
-$new_password = saltPassword($link, $_POST['new_password'], $_POST['email']);
+$new_password = saltPassword($link, $_POST['new_password'], $uidv);
 
 // Prepare an update statement
 $passresethashnew = md5(rand(0, 99192));

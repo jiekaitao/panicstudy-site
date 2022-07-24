@@ -1,6 +1,7 @@
 <?php 
 session_start();
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
@@ -67,7 +68,7 @@ self-reflected subject rating, then it's alright to pick a tutor with a higher c
 $as = getSEP_subjects_list($link, $_SESSION['cid']);
 
 //Tutors who are currently enlisted as subject tutors
-$arr_enlisted_tutors = getEnlistedTutors($link, $_SESSION['cid'], 3);
+$arr_enlisted_tutors = getEnlistedTutors($pdo, $_SESSION['cid'], 3);
 
 //Combined tutor profile into an availability index (available tutorable subjects)
 $availability_index = array();

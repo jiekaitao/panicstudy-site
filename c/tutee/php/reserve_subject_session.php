@@ -1,6 +1,7 @@
 <?php 
 session_start();
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
@@ -75,7 +76,7 @@ $as = getSEP_subjects_list($link, $_SESSION['cid']);
 
 //Tutors who are currently enlisted as subject tutors
 //This is ALREADY ORGANIZED BY TIME_ENLISTED!!
-$arr_enlisted_tutors = getEnlistedTutors($link, $_SESSION['cid'], 3);
+$arr_enlisted_tutors = getEnlistedTutors($pdo, $_SESSION['cid'], 3);
 
 // Select optimal tutor & double check availability
 $tutors_very_confident = array();

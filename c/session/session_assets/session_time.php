@@ -14,8 +14,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 
 checkLI("login");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-//Check if user is actually in the primary club
-bootNotEnrolled($link, $_SESSION['domain']);
 
 $uid = $_SESSION['id'];
 $sid = getLastSessionID($link, $uid);

@@ -488,7 +488,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 $as = getSEP_subjects_list($link, $_SESSION['cid']);
 
 //Tutors who are currently enlisted as subject tutors
-$arr_enlisted_tutors = getEnlistedTutors($link, $_SESSION['cid'], 3);
+$arr_enlisted_tutors = getEnlistedTutors($pdo, $_SESSION['cid'], 3);
 
 
 //Combined tutor profile into an availability index (available tutorable subjects)

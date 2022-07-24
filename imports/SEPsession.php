@@ -8,7 +8,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 $arr_course_name = ["General Middle School Math (CP / H / Pre-AP)", "Algebra I (CP / H)", "Algebra II (CP / H)", "Geometry (CP / H)", "Trigonometry (CP / H)", "College Algebra (CP)", "Pre-Calculus (CP / H)", "Calculus (H)", "Calculus AB (AP)", "Calculus BC (AP)", "General Middle School Language Arts (CP / H / Pre-AP)", "Literature and Composition (CP / H)", "American Literature (CP / H)", "British Literature (CP / H)", "World Literature (CP / H)", "English Lang and Comp (AP)", "English Lit and Comp (AP)", "Earth and Space Science (MS)", "Life Science (MS)", "Physical Science (CP / H)", "Physics (CP / H)", "Physics I (AP)", "Physics II (AP)", "Physics C: Mechanics (AP)", "Physics C: Electricity and Magnetism (AP)", "Chemistry (CP / H)", "Chemistry (AP)", "Biology (CP / H)", "Biology (AP)", "Environmental Science (CP / H)", "Environmental Science (AP)", "Organic Chemistry (H)", "Human Anatomy and Physiology (H)", "World History (MS / CP / H)", "Civics (MS)", "American History (CP / H)", "World History (CP / H)", "World History (AP)", "US History (CP / H)", "US History (AP)", "U.S. Government (CP / H)", "U.S. Government (AP)", "U.S. Economics (CP / H)", "U.S. Economics (AP)", "European History (AP)", "Human Geography (AP)", "Psychology (AP)"]; 
 
 //General functions
-function getEnlistedTutors($link, $cid, $type) {
+function getEnlistedTutors($pdo, $cid, $type) {
     //Type IDs
     //0 - Not enlisted
     //1 - Enlisted for SAT
@@ -22,15 +22,11 @@ function getEnlistedTutors($link, $cid, $type) {
         $tutor_enlisted_as = "SUBJECT";
     }
 
-
-    $stmt = 'SELECT user_id FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE domain = "'.getClubDomain($link, $cid).'" AND tutors.enlisted_as="'.$tutor_enlisted_as.'" ORDER BY time_enlisted ASC';
-    
-    $tutors_rows = mysqli_query($link,$stmt);
-    $upper_limit = mysqli_num_rows($tutors_rows);
-
     $arr_tutors = array();
-    for($i = 0; $i <= $upper_limit; $i++) {
-        $row = mysqli_fetch_assoc($tutors_rows);
+
+    $stmt = $pdo->prepare('SELECT user_id FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE club_id = ? AND tutors.enlisted_as = ? ORDER BY time_enlisted ASC');
+    $stmt->execute([$cid, $tutor_enlisted_as]);
+    while ($row = $stmt->fetch()) {
         array_push($arr_tutors, $row['user_id']);
     }
 
