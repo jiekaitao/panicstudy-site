@@ -137,8 +137,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         <br>
         <br>
 
-        <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/school-code-prompt.php">
-
           <input type="text" maxlength="5" class="form-control" id="myInput" onkeyup="myFunction()" style='width: 94.8%' name="school_code" placeholder="Your school's code is 5 characters long... (Ex. ABCDP)"></input>
 
           <table id="myTable">
@@ -177,11 +175,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
             <?php } ?>
             </table>
-
-
-
-
-        </form>
 
         <br>
         <hr>

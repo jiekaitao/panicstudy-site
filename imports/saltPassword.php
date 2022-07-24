@@ -7,6 +7,8 @@ function saltPassword($link, $password, $email_or_id) {
 
     $created_at = getTimeAccountCreated($link, $email_or_id);
 
+
+
     if($created_at == "") {
         die("Error 9323x - Sorry! Java specific error. Please contact jietao@panicstudy.com");
     }

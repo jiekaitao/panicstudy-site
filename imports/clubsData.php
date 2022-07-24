@@ -121,11 +121,28 @@ function getClubsCountWithDomain($link, $domain) {
 }
 
 
-function getClubID($link, $domain) {
-    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
-    //Input is rivieraschools.com or 3
-    //Do not put something like jietao@rivieraschools.com
+function getCountClubsWithDomain($link, $domain) {
+    $sql = "SELECT COUNT(*) FROM clubs WHERE domain = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "s", $param);
+    $param = $domain;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $club_idFunc);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $club_idFunc;
 
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
+
+
+function getClubID($link, $domain) {
     $sql = "SELECT club_id FROM clubs WHERE domain = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param_clubid);
@@ -672,14 +689,14 @@ function getSEPmultiplier($link, $club_id) {
 
 //UPDATE FUNCTIONS
 
-function updateClubStatus($link, $newStatus, $club_domain) {
+function updateClubStatus($link, $newStatus, $club_id) {
 
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
-    $sql = "UPDATE clubs SET status = ? WHERE domain = ?";
+    $sql = "UPDATE clubs SET status = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "ss", $param_status, $param_domain);
+    mysqli_stmt_bind_param($stmt, "ss", $param_status, $param_id);
     $param_status = $newStatus;
-    $param_domain = $club_domain;
+    $param_id = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_execute($stmt)){

@@ -145,8 +145,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
         <div class="form-group" id='school_code_notice' style='display: none;'>
         <br>
-        <i style='color: blue;'><b>NOTICE</b> We will assign your school a school code. Students who verify 
-        a district-wide email (Ex. user@students.dadeschools.net) will be able to join your school using the school code.</i>
+        <i style='color: blue;'><b>NOTICE</b> After your students verify their district-wide email, they be prompted to select their school out of a list of schools in your district. We will create a school code for you, which your students can use to find your school faster.</i>
         <br>
         </div>
 

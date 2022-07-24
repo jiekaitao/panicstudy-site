@@ -62,9 +62,9 @@ if (isset($_GET['verhash'])) {
                         mysqli_stmt_execute($stmt);
 
 
-                        if($uid == getClubCreatedBy($link, $domain)) {
+                        if(getClubStatus($link, getClubIDfromCreatedBy($link, getUserIDFromVerhash($link, $hash))) === 0) {
                             //The user who just verified their account is an administrator. Initiate club!
-                            updateClubStatus($link, 1, $domain);
+                            updateClubStatus($link, 1, getClubIDfromCreatedBy($link, getUserIDFromVerhash($link, $hash)));
                             updateUserStatus($link, "admin", $uid);
                             $_SESSION['club_created'] = true;
                         }

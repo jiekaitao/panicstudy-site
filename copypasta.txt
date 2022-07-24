@@ -1,5 +1,6 @@
 PHP
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
 
 Header
 header('Location: https://'.$_SERVER["HTTP_HOST"].'');

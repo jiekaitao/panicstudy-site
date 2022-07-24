@@ -41,11 +41,12 @@ use EmailChecker\EmailChecker;
 
 // Include config file
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 
 
-if(isset($_SESSION['login_override'])) {    
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
-exit();
+if(isset($_SESSION['login_override']) && (getName($link, $_POST['username']))) {    
+    include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
+    exit();
 }
 
 if($_SESSION['captcha-verified'] != true) {
@@ -155,7 +156,13 @@ if($_SESSION['captcha-verified']!=true) {
     //credentials made it through; re-establish need for captcha next login
     $_SESSION['captcha-verified']=false;
 
-    include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
+    if(getName($link, $_POST['username'])) {
+        include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
+    } else {
+        $_SESSION['username_err'] = "no result";
+        header('location: https://'.$_SERVER["HTTP_HOST"].'/login');
+        exit();
+    }
 
     } else {
 

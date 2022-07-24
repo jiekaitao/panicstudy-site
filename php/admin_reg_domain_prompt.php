@@ -55,21 +55,27 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div class="container">
     <div class="row accordion justify-content-center block__76208">
       <div class="col-lg-12 ml-auto">
+        <hr>
+        <br>
             <h2 class="section-title mb-3">Slight Problem... <i style='color: darkred;' class="fa-solid fa-triangle-exclamation"></i></h2>
-            <p class="lead">The email domain, <b><?php echo htmlspecialchars(trim($_SESSION['post-data-admin-reg']['school_name'])); ?></b>, is already on our database as a district-wide domain.</p>
+            <p class="lead">The email domain, <b><?php echo htmlspecialchars(trim($_SESSION['post-data-admin-reg']['club_domain'])); ?></b>, is already on our database as a district-wide domain.</p>
             <br>
             <h5>You indicated that this email domain is <u>not</u> a district-wide domain.</h5>
             <br>
             <h5>Please confirm that the school you are registering is part of a district.</h5>
             <br>
             <br>
-            <h5 style='color: blue;'><b>Note</b> We will generate a school code for your school. Your students will join your club by verifying their district-wide school email and inputting the school code.</h5>
+            <h5 style='color: blue;'><b>Note</b> Your students will have to select your school from a list of schools in the district. To make it easier for your students to find your school, we will create a unique school code.</h5>
             <br>
             <br>
         </div>
         <a class="btn btn-primary btn-md text-white" name="submit" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/admin_reg?h=t">Understood. Let's Continue</a>
         </div>
+        <br>
+        <hr>
       </div>
     </section>
 
-<?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>
+<div style='display: none;'>
+  <?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>
+</div>

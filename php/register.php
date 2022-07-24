@@ -26,7 +26,7 @@ $explode = explode('@', $email);
 $domain = end($explode);
 
 
-if(!getClubID($link, $domain)) {
+if(getCountClubsWithDomain($link, $domain) == 0) {
     //There is no currently existing club with the user's current domain
     die("Error 55x - There exists no club with the user's given email domain.");
 } else {

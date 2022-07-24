@@ -45,6 +45,8 @@ if($_SESSION['post-data-admin-reg']['school_domain_prompt_answer'] === "n") {
     $club_domain = end($exploded);
 }
 
+$_SESSION['post-data-admin-reg']['club_domain'] = $club_domain;
+
 $valid_school_types = range(0,6);
 if(!in_array($school_type, $valid_school_types)) {
     die("Error 0x - Invalid school type selected.");
@@ -63,7 +65,8 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 
 
-if (getClubID($link, $club_domain)) {
+if (getCountClubsWithDomain($link, $club_domain) > 0) {
+    //A club with this domain already exists
 
     if(getDomainSituation($link, $club_domain) == 1) {
         //The club domain is used for a district already
@@ -79,6 +82,7 @@ if (getClubID($link, $club_domain)) {
             }
         }
     } else {
+        //This domain is not registered for a district
         $_SESSION['red_general'] = "Sorry! It seems like a study club already exists with the email domain ".$club_domain.". Are you trying to register as a helper (additional) admin? Please register as a normal user and ask a current admin of your club to mark you as an admin.";
         header("Location: $return_location");
         exit();
@@ -289,8 +293,6 @@ $param_school_code = genSchoolCode($link);
 
 mysqli_stmt_execute($stmt);
 mysqli_stmt_close($stmt);
-
-
 ?>
 
 
