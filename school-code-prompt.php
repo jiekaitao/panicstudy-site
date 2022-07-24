@@ -20,7 +20,7 @@ if (($_SESSION['status'] != "unverified") && !getUserClubID($link, $_SESSION['id
   if ((getClubsCountWithDomain($link, $_SESSION['domain']) == 1) && (getDomainSituation($link, $_SESSION['domain'])) == 0) {
     //If the user's domain is unique to an existing club, join that club
     //The user's club also CANNOT be district-wide.
-    updateUserClubID($link, getClubID($link, $_SESSION['domain']), $_SESSION['id']);
+    updateUserClubID($link, $_SESSION['cid'], $_SESSION['id']);
   }
 } else {
   //The user is validated and already in a club

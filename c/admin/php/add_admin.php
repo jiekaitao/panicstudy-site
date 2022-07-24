@@ -6,11 +6,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
-if($_SERVER["REQUEST_METHOD"] != "POST") {
+if($_SERVER["REQUEST_METHOD"] !== "POST") {
     die('Error u70Dx.22 - Server request method was not POST');
 }
 
 $emailv = trim($_POST['email']);
+$uidv = getUserIDFromEmail($link, $emailv);
 $job_title = trim($_POST['job_title']);
 
 if(empty($emailv) || empty($job_title)) {
@@ -27,7 +28,7 @@ if($_SESSION['email'] == $emailv) {
     exit();
 }
 
-if(getDomain($link, getUserIDFromEmail($link, $emailv)) == false) {
+if(getDomain($link, $uidv) == false) {
     //Check if the user is actually registered
     $_SESSION['user_added'] = "no; user is not even registerd";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
@@ -35,7 +36,7 @@ if(getDomain($link, getUserIDFromEmail($link, $emailv)) == false) {
 }
 
 
-if(getUserStatus($link, getUserIDFromEmail($link, $emailv)) == "unverified") {
+if(getUserStatus($link, $uidv) == "unverified") {
     //Check if the user is verified
     $_SESSION['user_added'] = "no; user is not verified";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
@@ -43,16 +44,16 @@ if(getUserStatus($link, getUserIDFromEmail($link, $emailv)) == "unverified") {
 }
 
 
-if(!(getClubID($link, $_SESSION['domain']) === getClubID($link, getUserDomain($link, getUserIDFromEmail($link, $emailv))))) {
+if($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
     $_SESSION['user_added'] = "mismatched domain; dissimilar club";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
     exit();
 }
 
-if(getAdminType($link, getUserIDFromEmail($link, $emailv)) == "HEAD") {
+if(getAdminType($link, $uidv) == "HEAD") {
     //Change the admin type from the default HEAD to HELPER because whoever made this website is a total doofus.
-    if(!updateAdminType($link, "HELPER", getUserIDFromEmail($link, $emailv))) {
-        die("Error 20d8x.2 - The update admin type function failed. USER_ID_REQ" . getUserIDFromEmail($link, $emailv));
+    if(!updateAdminType($link, "HELPER", $uidv)) {
+        die("Error 20d8x.2 - The update admin type function failed. USER_ID_REQ " . $uidv);
     }
 }
 

@@ -13,7 +13,7 @@ if($_SERVER["REQUEST_METHOD"] != "POST"){
 
 
 $domain = $_SESSION['domain'];
-$club_id = getClubID($link, $domain);
+$club_id = $_SESSION['cid'];
 
 
 

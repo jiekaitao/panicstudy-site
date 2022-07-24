@@ -27,7 +27,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 //Tutee ID
 $tuteeID = $_SESSION['id']; 
 //Tutee Club ID (Get through query)
-$tuteeCID = getClubID($link, $_SESSION['domain']);
+$tuteeCID = $_SESSION['cid'];
 
 //The standard register page for Panicstudy does not gather the grade level, gender, or learning styles.
 //If this page was loaded from the form, then update the values.

@@ -8,11 +8,11 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 $idv = $_GET['id'];
 
-if(!(getClubID($link, $_SESSION['domain']) == getClubID($link, getUserDomain($link, $idv)))) {
+if($_SESSION['cid'] !== getUserClubID($link, $idv)) {
     die("Error 92px.22 - User requested to remove is NOT in requester's club");
 }
 
-if($_SESSION['id'] == $_GET['id']) {
+if($_SESSION['id'] == $idv) {
     $_SESSION['user_removed'] = "self";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
     exit();
@@ -24,7 +24,7 @@ if($_SESSION['status'] != "admin") {
 
 if($_SESSION['admin_type'] == "HEAD") {
     //HEAD ADMIN PERMS
-    if((getAdminType($link, $idv) == ("HELPER")) && (getUserStatus($link, $idv))) {
+    if((getAdminType($link, $idv) == "HELPER") && (getUserStatus($link, $idv))) {
         //The user is in fact a removable (helper) admin
         if(updateUserStatus($link, "member", $idv) && updateJobTitle($link, "", $idv)) {
             $_SESSION['user_removed'] = "done";
@@ -42,7 +42,7 @@ if($_SESSION['admin_type'] == "HEAD") {
 
 if($_SESSION['admin_type'] == "HELPER") {
     //HEAD ADMIN PERMS
-    if((getAdminType($link, $idv) == ("HELPER")) && (getUserStatus($link, $idv))) {
+    if((getAdminType($link, $idv) == "HELPER") && (getUserStatus($link, $idv))) {
         //The user is in fact a helper admin
         if(updateUserStatus($link, "member", $idv)) {
             $_SESSION['user_removed'] = "done";
@@ -66,8 +66,3 @@ if($_SESSION['admin_type'] == "HELPER") {
     }
 }
 
-//config inhereted
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
-
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");

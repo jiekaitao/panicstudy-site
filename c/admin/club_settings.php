@@ -15,8 +15,6 @@ $_SESSION['page'] = "Manage Club";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-
-$club_id = getClubID($link, $_SESSION['domain']);
 ?>
 
 
@@ -157,7 +155,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                     <center>
                       <!-- Rounded switch -->
                       <label class="switch">
-                        <?php if(getClubSpaceBool($link, $_SESSION['domain'])) { ?>
+                        <?php if(getClubSpaceBool($link, $_SESSION['cid'])) { ?>
                         <input type="checkbox" name="enable_clubspace" value="y" checked>
                         <?php } else { ?>
                         <input type="checkbox" name="enable_clubspace" value="y">
@@ -188,7 +186,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                       <label for="bio">
                         <strong>Sticky Note Text</strong><br></label>
                         
-                        <textarea rows="5" cols="33" name="sticky_note" maxlength="500" placeholder="This will show up on the main page for your students. (Max length of 500 characters)"><?php echo htmlspecialchars(getClubStickyNote($link, $_SESSION['domain'])); ?></textarea>
+                        <textarea rows="5" cols="33" name="sticky_note" maxlength="500" placeholder="This will show up on the main page for your students. (Max length of 500 characters)"><?php echo htmlspecialchars(getClubStickyNote($link, $_SESSION['cid'])); ?></textarea>
 
                     </center>
 
@@ -215,7 +213,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                       <!-- Rounded switch -->
 
                       <label class="switch">
-                        <?php if(getSEPsatBool($link, $_SESSION['domain'])) { ?>
+                        <?php if(getSEPsatBool($link, $_SESSION['cid'])) { ?>
                         <input type="checkbox" name="enable_SAT" value="y" checked>
                         <?php } else { ?>
                         <input type="checkbox" name="enable_SAT" value="y">
@@ -274,7 +272,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                       <!-- Rounded switch -->
 
                       <label class="switch">
-                        <?php if(getSEPsubjectBool($link, $_SESSION['domain'])) { ?>
+                        <?php if(getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
                         <input type="checkbox" name="enable_subject" value="y" checked>
                         <?php } else { ?>
                         <input type="checkbox" name="enable_subject" value="y">
@@ -305,7 +303,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                   
                   <td>
                     <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length" placeholder="Session Time Length" value="<?php echo htmlspecialchars(getSEPsessionLength($link, getClubID($link, $_SESSION['domain']))); ?>">
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length" placeholder="Session Time Length" value="<?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?>">
                       <br>
                     </center>
                   </td>
@@ -313,8 +311,8 @@ $club_id = getClubID($link, $_SESSION['domain']);
 
 
 
-              <?php $timeOutput = (getSEPmultiplier($link, $club_id) * getSEPsessionLength($link, $club_id));
-                    $timeDifference = ($timeOutput - getSEPsessionLength($link, $club_id));?>
+              <?php $timeOutput = (getSEPmultiplier($link, $_SESSION['cid']) * getSEPsessionLength($link, $_SESSION['cid']));
+                    $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?>
               <tr style='background-color: white;'>
                   <td><b>Community Service Time Multiplier</b></td>
                   <td>Multiply the amount of time awarded per peer tutoring session <b>with a decimal multiplier</b>. We <b>strongly</b> recommend a <b style='color: blueviolet'>1.4</b>x multiplier for this value because 
@@ -322,7 +320,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                   of their tutees in the post-session survey.-->
                   <hr>
                   With your current multiplier, peer tutors are recieving <b style='color: black'><?php echo htmlspecialchars($timeOutput); ?></b> minutes of community service for every 
-                  <?php echo htmlspecialchars(getSEPsessionLength($link, $club_id)); ?>-minute session tutored.
+                  <?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?>-minute session tutored.
                   <br>
                   <br>
                   This means that the current time multiplier is adding <b style='color: black'><?php echo htmlspecialchars($timeDifference); ?></b> minutes of community service, which
@@ -334,7 +332,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                   
                   <td>
                     <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="time_multiplier" placeholder="Time Multiplier" value="<?php echo htmlspecialchars(getSEPmultiplier($link, $club_id)); ?>">
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="time_multiplier" placeholder="Time Multiplier" value="<?php echo htmlspecialchars(getSEPmultiplier($link, $_SESSION['cid'])); ?>">
                       <br>
                     </center>
                   </td>

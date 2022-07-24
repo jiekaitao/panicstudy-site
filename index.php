@@ -105,7 +105,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
 
 
-    <?php if ((getClubStickyNote($link, $_SESSION['domain']) != "") && (checkLI())) { ?>
+    <?php if ((getClubStickyNote($link, $_SESSION['cid']) != "") && (checkLI())) { ?>
       <div style='position: relative; left: -50px; bottom: 350px;'>
         <div class="content-card" style='position: absolute;'>
           <div class="card-big-shadow">
@@ -115,7 +115,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
                 <hr>
                 <h4 class="title" style="color: brown;">Sent from your clubs' admins.</h4>
                 <hr>
-                <p class="description" style='width: 180px'><?php echo htmlspecialchars(getClubStickyNote($link, $_SESSION['domain'])); ?></p>
+                <p class="description" style='width: 180px'><?php echo htmlspecialchars(getClubStickyNote($link, $_SESSION['cid'])); ?></p>
               </div>
             </div>
           </div>

@@ -24,7 +24,7 @@ $lastURLcomponentExplodedAgain = explode('.', $roomNumber);
 //55.php
 $roomNumber = $lastURLcomponentExplodedAgain[0];
 
-if(getClubID($link, $_SESSION['domain']) != $roomNumber) {die("Error 88x.1 - Attempted security breach?");} ?>
+if($_SESSION['cid'] != $roomNumber) {die("Error 88x.1 - Attempted security breach?");} ?>
 
 
 <center><div class='msgln'><b>Panic Study!</b><br></div><div class='msgln' style="color: red;">Do not share sensitive or forbidden content.<br></div><div class='msgln' style="color: gray;">Clubspace Chatroom<br>Do not use during class!</div><hr><br><br><br></center>

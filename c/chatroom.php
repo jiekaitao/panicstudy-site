@@ -11,7 +11,7 @@ checkLI("login");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
-if(getClubSpaceBool($link, $_SESSION['domain'])==0) {
+if(getClubSpaceBool($link, $_SESSION['cid'])==0) {
 	$_SESSION['admin_disabled'] = "yep :(";
 	header('Location: https://'.$_SERVER["HTTP_HOST"].'/portal');
 	exit();

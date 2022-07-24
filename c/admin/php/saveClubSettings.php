@@ -13,19 +13,7 @@ if($_SERVER["REQUEST_METHOD"] != "POST"){
 
 
 $domain = $_SESSION['domain'];
-$club_id = getClubID($link, $domain);
-
-
-
-
-
-
-
-
-
-
-
-
+$club_id = $_SESSION['cid'];
 
 if($_POST['enable_clubspace'] == "y") {
     $newBool = 1;
@@ -33,7 +21,7 @@ if($_POST['enable_clubspace'] == "y") {
     $newBool = 0;
 }
 
-$oldBool = getClubSpaceBool($link, $_SESSION['domain']);
+$oldBool = getClubSpaceBool($link, $_SESSION['cid']);
 if($newBool != $oldBool) {
 
     if(updateClubSpace($link, $newBool, $club_id)) {
@@ -58,7 +46,7 @@ if($_POST['enable_SAT'] == "y") {
     $newBool = 0;
 }
 
-$oldBool = getSEPsatBool($link, $_SESSION['domain']);
+$oldBool = getSEPsatBool($link, $_SESSION['cid']);
 if($newBool != $oldBool) {
 
     if(updateSEPsatBool($link, $newBool, $club_id)) {
@@ -84,7 +72,7 @@ if($_POST['enable_subject'] == "y") {
     $newBool = 0;
 }
 
-$oldBool = getSEPsubjectBool($link, $_SESSION['domain']);
+$oldBool = getSEPsubjectBool($link, $_SESSION['cid']);
 if($newBool != $oldBool) {
 
     if(updateSEPsubjectBool($link, $newBool, $club_id)) {
@@ -112,7 +100,7 @@ if($newBool != $oldBool) {
 
 if(isset($_POST['sticky_note'])) {
 
-    if(trim($_POST['sticky_note']) != getClubStickyNote($link, $_SESSION['domain'])) {
+    if(trim($_POST['sticky_note']) != getClubStickyNote($link, $_SESSION['cid'])) {
 
         //Trim only removes whitespace from both sides of string.
         $newNote = trim($_POST['sticky_note']);
@@ -158,7 +146,7 @@ if(isset($_POST['sticky_note'])) {
             //Trim only removes whitespace from both sides of string.
             $newMultiplier = trim($_POST['time_multiplier']);
     
-            if(updateSEPtimeMultiplier($link, $newMultiplier, $domain)) {
+            if(updateSEPtimeMultiplier($link, $newMultiplier, $club_id)) {
                 $_SESSION['informationUpdated'] = "true";
             }
     

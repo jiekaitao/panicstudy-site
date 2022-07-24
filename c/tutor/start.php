@@ -11,7 +11,7 @@
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
-    $club_id = getClubID($link, $_SESSION['domain']);
+    $club_id = $_SESSION['cid'];
 
     if(!checkLI()) {
       $_SESSION['NotLoggedIn'] = "true";
@@ -35,7 +35,7 @@
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Becoming an SEP Peer Tutor </h1>
+        <h1 class="text-white font-weight-bold">Becoming an SAT / ACT Peer Tutor </h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
         <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">Student Educator Program (SEP)</a></span><span class="mx-2 slash">/</span>
@@ -60,7 +60,7 @@
       </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Student Educator Program (Getting Started as a Tutor)</h2>
-            <p class="lead">Becoming a peer SAT/ACT tutor is an incredible opportunity to challenge yourself. <br>
+            <p class="lead">Becoming a peer SAT/ACT tutor is an opportunity to challenge yourself. <br>
         <p>But first - a few things...</p>
         <br>
         <ul>
@@ -70,8 +70,8 @@
           <br>
           <li>Your study club's administrator has set the following minimums for peer tutors:
             <ul>
-              <li><b>SAT Math Score</b> for SAT&reg; math tutors: <span style='color: blue;'><b><?php echo htmlspecialchars(getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))); ?></b></span></li>
-              <li><b>SAT Reading Score</b> for SAT&reg; grammar tutors: <span style='color: blue;'><b><?php echo htmlspecialchars(getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))); ?></b></span></li>
+              <li><b>SAT Math Score</b> for SAT&reg; math tutors: <span style='color: blue;'><b><?php echo htmlspecialchars(getClubSATmathMinimum($link, $_SESSION['cid'])); ?></b></span></li>
+              <li><b>SAT Reading Score</b> for SAT&reg; grammar tutors: <span style='color: blue;'><b><?php echo htmlspecialchars(getClubSATrandgMinimum($link, $_SESSION['cid'])); ?></b></span></li>
             </ul>
           </li>
 
@@ -89,7 +89,7 @@
 
              <br>
 
-          <li>Each tutoring session lasts <b><?php echo htmlspecialchars(getSEPsessionLength($link, getClubID($link, $_SESSION['domain']))); ?></b> minutes, as set by your school's admin. </li>
+          <li>Each tutoring session lasts <b><?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?></b> minutes, as set by your school's admin. </li>
 
           <br>
 

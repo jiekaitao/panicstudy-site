@@ -36,7 +36,7 @@ if(($_SESSION['page'] != "SEP Test") && (checkLI())) {
       if((getClubsCountWithDomain($link, $_SESSION['domain']) == 1) && (getDomainSituation($link, $_SESSION['domain'])) == 0) {
           //If the user's domain is unique to an existing club, join that club
           //The user's club also CANNOT be district-wide.
-          updateUserClubID($link, getClubID($link, $_SESSION['domain']), $_SESSION['id']);
+          updateUserClubID($link, $_SESSION['cid'], $_SESSION['id']);
       } elseif(!in_array($_SESSION['page'], $suppress_redirect_to_school_prompt)) {
           //The domain must be associated as a district-wide email address.
           //If the user's domain belongs to a public school club, redirect to school code prompt
@@ -1240,9 +1240,7 @@ if($_SESSION['loggedin']==true) {
 <!-- MAIN CSS -->
 <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/style.css">    
 
-
-
-  <!-- SNACK BARS -->
+<!-- SNACK BARS -->
 
   </head>
   <body id="top">

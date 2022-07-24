@@ -459,7 +459,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                   <td>Please write your combined SAT&reg; math calculator and math no calculator sections score. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
                       for the section that you will tutor. Please remember that your school's administrators may verify these scores on their end.
                       <hr>
-                      <?php if(getTutorSATmathScore($link, $uid) >= getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))) { ?>
+                      <?php if(getTutorSATmathScore($link, $uid) >= getClubSATmathMinimum($link, $_SESSION['cid'])) { ?>
                         <b style='color: green;'>You meet the SAT&reg; Math minimum to tutor SAT&reg; math at your school.</b>
                       <?php }  else { ?>
                         <b style='color: chocolate;'>You do not meet the SAT&reg; Math minimum to tutor SAT&reg; math at your school.</b>
@@ -479,7 +479,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                   <td>Please write your combined SAT&reg; reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
                       for the section that you will tutor. Please remember that your school's administrators may verify these scores on their end.
                     <hr>
-                    <?php if(getTutorRandgScore($link, $uid) >= getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))) { ?>
+                    <?php if(getTutorRandgScore($link, $uid) >= getClubSATrandgMinimum($link, $_SESSION['cid'])) { ?>
                       <b style='color: green;'>You meet the SAT&reg; Reading & Writing minimum to tutor SAT&reg; grammar at your school.</b>
                     <?php }  else { ?>
                       <b style='color: chocolate;'>You do not meet the SAT&reg; Reading & Writing minimum to tutor SAT&reg; grammar at your school.</b>

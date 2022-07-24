@@ -205,17 +205,12 @@ function getClubSessionsTaughtCount($link, $tutor_clubid) {
 }
 
 
-function getClubTotalHours($link, $clubid) {
+function getClubTotalHours($pdo, $clubid) {
     $club_hours_count = 0;
 
-    $domain = getClubDomain($link, $clubid);
-    //Get total hours from a club
-    //$sql = 'SELECT total_hours FROM users WHERE status="member" AND domain = "'.$domain.'" ORDER BY total_hours DESC';
-    $sql = 'SELECT total_hours FROM users WHERE domain = "'.$domain.'" ORDER BY total_hours DESC';
-
-    $result=mysqli_query($link,$sql);
-
-    while($row=mysqli_fetch_assoc($result)){
+    $stmt = $pdo->prepare('SELECT total_hours FROM users WHERE club_id = ? ORDER BY total_hours DESC');
+    $stmt->execute([$clubid]);
+    while ($row = $stmt->fetch()) {
 
         $total_hoursv = $row['total_hours'];
         $club_hours_count = $club_hours_count + $total_hoursv;
@@ -227,15 +222,11 @@ function getClubTotalHours($link, $clubid) {
 }
 
 
-function getClubStickyNote($link, $domain) {
-    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
-    //Input is rivieraschools.com or 3
-    //Do not put something like jietao@rivieraschools.com
-
-    $sql = "SELECT sticky_note FROM clubs WHERE domain = ?";
+function getClubStickyNote($link, $club_id) {
+    $sql = "SELECT sticky_note FROM clubs WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "s", $param_clubdomain);
-    $param_clubdomain = $domain;
+    mysqli_stmt_bind_param($stmt, "i", $param);
+    $param = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_num_rows($stmt) == 1) {
@@ -710,14 +701,14 @@ function updateClubStatus($link, $newStatus, $club_id) {
 
 
 
-function updateSEPsessionLength($link, $newLength, $club_domain) {
+function updateSEPsessionLength($link, $newLength, $club_id) {
 
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
-    $sql = "UPDATE clubs SET sep_session_length = ? WHERE domain = ?";
+    $sql = "UPDATE clubs SET sep_session_length = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "is", $param_length, $param_domain);
+    mysqli_stmt_bind_param($stmt, "is", $param_length, $param_cid);
     $param_length = $newLength;
-    $param_domain = $club_domain;
+    $param_cid = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_execute($stmt)){
@@ -730,14 +721,14 @@ function updateSEPsessionLength($link, $newLength, $club_domain) {
 }
 
 
-function updateSEPtimeMultiplier($link, $newMultiplier, $club_domain) {
+function updateSEPtimeMultiplier($link, $newMultiplier, $club_id) {
 
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
-    $sql = "UPDATE clubs SET sep_time_multiplier = ? WHERE domain = ?";
+    $sql = "UPDATE clubs SET sep_time_multiplier = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "ds", $param_multiplier, $param_domain);
+    mysqli_stmt_bind_param($stmt, "ds", $param_multiplier, $param_cid);
     $param_multiplier = $newMultiplier;
-    $param_domain = $club_domain;
+    $param_cid = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_execute($stmt)){

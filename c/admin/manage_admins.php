@@ -14,9 +14,8 @@ if($_SESSION['status'] != "admin") {
 $_SESSION['page'] = "Manage Admins";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-
-$club_id = getClubID($link, $_SESSION['domain']);
 ?>
 
 <!-- MUST INCLUDE THESE EXTRA CDN IMPORTS FOR AUTOCOMPLETE -->
@@ -136,12 +135,11 @@ $club_id = getClubID($link, $_SESSION['domain']);
               </tr>
 
               <?php
-                $sql = 'SELECT id, name, admin_type, email, job_title FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'" ORDER BY admin_type ASC';
 
-                $result=mysqli_query($link,$sql);
-                
-                while($row=mysqli_fetch_assoc($result)){
-                
+                $stmt = $pdo->prepare('SELECT id, name, admin_type, email, job_title FROM users WHERE status="admin" AND club_id = ? ORDER BY admin_type ASC');
+                $stmt->execute([$_SESSION['cid']]);
+                while ($row = $stmt->fetch()) {
+                                
                 $idv = $row['id'];
                 $namev = $row['name'];
                 $type_admin = $row['admin_type'];
@@ -180,7 +178,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                           <li>Registered with your club domain</li>
 
                           <?php if(getDomainSituation($link, $_SESSION['domain']) == 1) { ?>
-                          <li>In your school's club. (School code)</li>
+                            <li>In your school's club. (School code)</li>
                           <?php } ?>
 
                           <li>Email Account Verified</li>

@@ -17,7 +17,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
-$club_id = getClubID($link, $_SESSION['domain']);
+$club_id = $_SESSION['cid'];
 
 
 ?>
@@ -185,7 +185,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                   
                   <td>
                     <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_math_min" placeholder="Minimum SAT&reg; Math Score" value="<?php echo htmlspecialchars(getClubSATmathMinimum($link, getClubID($link, $_SESSION['domain']))); ?>">
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_math_min" placeholder="Minimum SAT&reg; Math Score" value="<?php echo htmlspecialchars(getClubSATmathMinimum($link, $_SESSION['cid'])); ?>">
                       <br>
                     </center>
                   </td>
@@ -200,7 +200,7 @@ $club_id = getClubID($link, $_SESSION['domain']);
                   
                   <td>
                     <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_randg_min" placeholder="Minimum SAT&reg; Reading and Grammar Score" value="<?php echo htmlspecialchars(getClubSATrandgMinimum($link, getClubID($link, $_SESSION['domain']))); ?>">
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_randg_min" placeholder="Minimum SAT&reg; Reading and Grammar Score" value="<?php echo htmlspecialchars(getClubSATrandgMinimum($link, $_SESSION['cid'])); ?>">
                       <br>
                     </center>
                   </td>
