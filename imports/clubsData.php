@@ -573,11 +573,11 @@ function getAdminAccountID($link, $domain) {
 
 function getClubUserCount($link, $club_id) {
 
-    $sql = "SELECT COUNT(*) FROM users WHERE domain = ? AND status = 'member'";
+    $sql = "SELECT COUNT(*) FROM users WHERE club_id = ? AND status = 'member'";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "s", $param_domain);
+    mysqli_stmt_bind_param($stmt, "i", $param);
     
-    $param_domain = getDomainFromClubID($link, $club_id);
+    $param = $club_id;
     
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);

@@ -7,7 +7,6 @@
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
-    $cid = getClubID($link, $_SESSION['domain']);
     $uid = $_SESSION['id'];
 
     if(!checkLI()) {

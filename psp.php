@@ -8,7 +8,6 @@
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 
     if(checkLI()) {
-      $cid = getClubID($link, $_SESSION['domain']);
       $uid = $_SESSION['id'];
     }
 

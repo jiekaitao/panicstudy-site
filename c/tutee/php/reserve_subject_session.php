@@ -11,9 +11,8 @@ checkLI("login");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutee/reserve_subject_session?subject_id=".$_SESSION['subject_id']."";
 
-$cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $cid);
+$session_length = getSEPsessionLength($link, $_SESSION['cid']);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
@@ -37,7 +36,7 @@ if($tutor_code > 0) {
     header("Location: " . $return_location);
 } 
 
-if(!getSEPsubjectBool($link, $cid)) {
+if(!getSEPsubjectBool($link, $_SESSION['cid'])) {
     die("Error 993x.34 - Sorry. Your club admin has disabled subject tutoring.");
 }
 
@@ -72,11 +71,11 @@ self-reflected subject rating, then it's alright to pick a tutor with a lower co
 
 //$as is array subjects
 //$tp is tutor profile
-$as = getSEP_subjects_list($link, $cid);
+$as = getSEP_subjects_list($link, $_SESSION['cid']);
 
 //Tutors who are currently enlisted as subject tutors
 //This is ALREADY ORGANIZED BY TIME_ENLISTED!!
-$arr_enlisted_tutors = getEnlistedTutors($link, $cid, 3);
+$arr_enlisted_tutors = getEnlistedTutors($link, $_SESSION['cid'], 3);
 
 // Select optimal tutor & double check availability
 $tutors_very_confident = array();
@@ -183,7 +182,7 @@ if(!(isset($_POST['description']))) {
 }
 
 //If either subject_desc or subject_file is "none," then the tutee did not upload a that tidbit of info.
-addSEPsessionSUBJECT($link, $final_tutor, $uid, time(), $cid, $subject_desc, $uploadPath, $_SESSION['subject_id']);
+addSEPsessionSUBJECT($link, $final_tutor, $uid, time(), $_SESSION['cid'], $subject_desc, $uploadPath, $_SESSION['subject_id']);
 
 
 //Get the new session's ID WHERE the tutor has been inserted LATEST

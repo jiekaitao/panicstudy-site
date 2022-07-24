@@ -10,7 +10,6 @@ if (checkLI()) {
   $scenario = 1;
 
   $uid = $_SESSION['id'];
-  $cid = getClubID($link, $_SESSION['domain']);
 
 } else {
   $scenario = 0;

@@ -25,6 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 $email = trim($_SESSION['post-data-admin-reg']['email']);
 $naked_password = trim($_SESSION['post-data-admin-reg']['password']);
 $name = trim($_SESSION['post-data-admin-reg']['name']);
+$name = ucwords($name);
 $job_title = trim($_SESSION['post-data-admin-reg']['job_title']);
 $school_name = ucfirst(trim($_SESSION['post-data-admin-reg']['school_name']));
 $school_type = trim($_SESSION['post-data-admin-reg']['school_type']);

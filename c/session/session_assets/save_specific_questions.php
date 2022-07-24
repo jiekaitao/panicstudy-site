@@ -12,7 +12,6 @@ checkLI("login");
 
 
 $domain = $_SESSION['domain'];
-$cid = getClubID($link, $domain);
 $uid = $_SESSION['id'];
 
 if(getTuteeStatus($link, $uid) == false) {

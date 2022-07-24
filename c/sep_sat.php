@@ -12,7 +12,6 @@
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
-    $cid = getClubID($link, $_SESSION['domain']);
 
     $user_id = $_SESSION['id'];
 
@@ -259,7 +258,7 @@
 
 
 
-<?php if(!getSEPsatBool($link, $cid)) { ?>
+<?php if(!getSEPsatBool($link, $_SESSION['cid'])) { ?>
 
 <center>
 
@@ -342,7 +341,7 @@
 
 
         <div
-            <?php if(!getSEPsatBool($link, $cid)) { ?>
+            <?php if(!getSEPsatBool($link, $_SESSION['cid'])) { ?>
               style='pointer-events: none; opacity: 0.3'
             <?php } ?>>
         <?php if(getTuteeStatus($link, $user_id) == "STANDBY") { ?>
@@ -423,7 +422,7 @@ if(getTutorTrainingStatus($link, $uid) == 2) {
             <h3>Tutor</h3>
 
             <div
-            <?php if(!getSEPsatBool($link, $cid)) { ?>
+            <?php if(!getSEPsatBool($link, $_SESSION['cid'])) { ?>
               style='pointer-events: none; opacity: 0.3'
             <?php } ?>>
 

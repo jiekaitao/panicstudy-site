@@ -15,7 +15,6 @@ $username = $_SESSION['username'];
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
 
 $uid = $_SESSION['id'];
-$cid = getClubID($link, getDomain($link, $uid));
 
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");

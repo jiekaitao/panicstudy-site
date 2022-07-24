@@ -10,9 +10,8 @@ checkLI("login");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutor/manage_tutor_subject";
 
-$cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $cid);
+$session_length = getSEPsessionLength($link, $_SESSION['cid']);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
@@ -30,7 +29,7 @@ if(($tutor_code != 3) && ($tutor_code > 0)) {
     header("Location: " . $return_location);
 } 
 
-if(!getSEPsubjectBool($link, $cid)) {
+if(!getSEPsubjectBool($link, $_SESSION['cid'])) {
     die("Error 993x.34 - Sorry. Your club admin has disabled subject tutoring.");
 }
 
@@ -70,7 +69,7 @@ if(isset($_POST['phone_num'])) {
 $arr_tp = array();
 
 //Subjects allowed by study club admins
-$arr_as = getSEP_subjects_list($link, $cid);
+$arr_as = getSEP_subjects_list($link, $_SESSION['cid']);
 
 for($i = 0; $i <= 46; $i++) {
 

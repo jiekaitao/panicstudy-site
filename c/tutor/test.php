@@ -27,9 +27,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 
 
-$cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $cid);
+$session_length = getSEPsessionLength($link, $_SESSION['cid']);
 
 $const_step = getTrainingStep($link, $uid);
 

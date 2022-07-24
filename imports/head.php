@@ -48,7 +48,6 @@ if(($_SESSION['page'] != "SEP Test") && (checkLI())) {
 
   $uid = $_SESSION['id'];
   $sid = getLastSessionID($link, $uid);
-  $cid = getClubID($link, $_SESSION['domain']);
 
   $const_step = getTrainingStep($link, $_SESSION['id']);
     if(($const_step == 7) && (getTutorTrainingStatus($link, $_SESSION['id']) == 1)) {

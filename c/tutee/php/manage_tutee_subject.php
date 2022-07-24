@@ -10,9 +10,8 @@ checkLI("login");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutee/manage_tutee_subject";
 
-$cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $cid);
+$session_length = getSEPsessionLength($link, $_SESSION['cid']);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
@@ -30,7 +29,7 @@ if(($tutee_code != 3) && ($tutee_code > 0)) {
     header("Location: " . $return_location);
 } 
 
-if(!getSEPsubjectBool($link, $cid)) {
+if(!getSEPsubjectBool($link, $_SESSION['cid'])) {
     die("Error 993x.34 - Sorry. Your club admin has disabled subject tutoring.");
 }
 

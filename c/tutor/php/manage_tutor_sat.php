@@ -9,9 +9,8 @@ checkLI("login");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutor/manage_tutor_sat";
 
-$cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $cid);
+$session_length = getSEPsessionLength($link, $_SESSION['cid']);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
@@ -28,7 +27,7 @@ if(($tutor_code != 1) && ($tutor_code > 0)) {
     header("Location: " . $return_location);
 } 
 
-if(!getSEPsatBool($link, $cid)) {
+if(!getSEPsatBool($link, $_SESSION['cid'])) {
     die("Error 993x.34 - Sorry. Your club admin has disabled SAT tutoring.");
 }
 
@@ -150,13 +149,13 @@ if((getTutorSATmathScore($link, $uid) != "") && (getTutorRandgScore($link, $uid)
             updateTutorEnlistedAs($link, "NULL", $uid);
             updateTutorStatus($link, "standby", $uid);
         } elseif($eas == "SAT.MATH") {
-            if(getTutorSATmathScore($link, $uid) >= getClubSATmathMinimum($link, $cid)) {
+            if(getTutorSATmathScore($link, $uid) >= getClubSATmathMinimum($link, $_SESSION['cid'])) {
                 updateTutorEnlistedTime($link, $uid);
                 updateTutorEnlistedAs($link, "SAT.MATH", $uid);
                 updateTutorStatus($link, "enlisted", $uid);
             } else {$_SESSION['sat_math'] = "not high enough";}
         } elseif($eas == "SAT.GRAMMAR") {
-            if(getTutorRandgScore($link, $uid) >= getClubSATrandgMinimum($link, $cid)) {
+            if(getTutorRandgScore($link, $uid) >= getClubSATrandgMinimum($link, $_SESSION['cid'])) {
                 updateTutorEnlistedTime($link, $uid);
                 updateTutorEnlistedAs($link, "SAT.GRAMMAR", $uid);
                 updateTutorStatus($link, "enlisted", $uid);

@@ -14,7 +14,6 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
 $uid = $_SESSION['id'];
-$cid = getClubID($link, $_SESSION['domain']);
 $sid = getLastSessionID($link, $uid);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
@@ -587,7 +586,7 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
       </div>
     </a>
 
-    <?php if (getClubSpaceBool($link, $cid) == true) { ?>
+    <?php if (getClubSpaceBool($link, $_SESSION['cid']) == true) { ?>
       <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom" style='opacity: 0.95; height: 50%;'>
         <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
         <div class="cardf__content">

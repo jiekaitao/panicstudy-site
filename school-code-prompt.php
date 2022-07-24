@@ -133,7 +133,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         <p class="lead">It looks like your email domain is used across your school district. Please select your school.</p>
         <br>
         <h5>If you're having trouble finding your school, please ask <b>your school administrator</b> for your school's code.</h5>
-        <h5>You can either input it here or search for your school's name. <i class="fa-solid fa-magnifying-glass"></i> </h5>
+        <h5>You can either search for your school using your school's code. <i class="fa-solid fa-magnifying-glass"></i> </h5>
         <br>
         <br>
 

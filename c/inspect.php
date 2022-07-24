@@ -20,19 +20,19 @@ require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
-$clubid = getClubID($link, $_SESSION['domain']);
+$uid = $_SESSION['id'];
 
 
 
-$totalClubHours = getClubTotalHours($link, $clubid);
-$countSessions = getClubSessionsTaughtCount($link, $clubid);
-$clubDomain = getClubDomain($link, $clubid);
-$clubState = ucfirst(strtolower($us_state_names[getClubState($link, $clubid)]));
-$memberCount = getClubUserCount($link, $clubid);
-$clubSchool = getClubSchool($link, $clubid);
+$totalClubHours = getClubTotalHours($link, $_SESSION['cid']);
+$countSessions = getClubSessionsTaughtCount($link, $_SESSION['cid']);
+$clubDomain = getClubDomain($link, $_SESSION['cid']);
+$clubState = ucfirst(strtolower($us_state_names[getClubState($link, $_SESSION['cid'])]));
+$memberCount = getClubUserCount($link, $_SESSION['cid']);
+$clubSchool = getClubSchool($link, $_SESSION['cid']);
 
 
-$created_at_unparsed = intval(getClubFoundingDate($link, $clubid));
+$created_at_unparsed = intval(getClubFoundingDate($link, $_SESSION['cid']));
 $date = new DateTime();
 $date->setTimestamp($created_at);
 $yearFounded = $date->format('Y');
@@ -114,7 +114,7 @@ $yearFounded = $date->format('Y');
     <div class="container">
     <div class="row">
         <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Club Inspect | <?php echo htmlspecialchars(getClubSchool($link, $_SESSION['domain'])); ?></h1>
+        <h1 class="text-white font-weight-bold">Club Inspect | <?php echo htmlspecialchars(getClubSchool($link, $_SESSION['cid'])); ?></h1>
         <div class="custom-breadcrumbs">
             <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a> 
             <span class="mx-2 slash">/</span>
@@ -156,7 +156,7 @@ $yearFounded = $date->format('Y');
               <tr style='background-color: white;'>
                 <td><?php echo ucfirst(htmlspecialchars($clubSchool)) ?></td>
                 <td><?php echo htmlspecialchars($clubState) ?></td>
-                <td><?php echo htmlspecialchars($clubid) ?></td>
+                <td><?php echo htmlspecialchars($_SESSION['cid']) ?></td>
                 <td><?php echo htmlspecialchars($memberCount) ?></td>
                 <td><?php echo htmlspecialchars($yearFounded) ?></td>
               </tr>
@@ -183,9 +183,9 @@ $yearFounded = $date->format('Y');
               <?php
 
                 if($_SESSION['status'] != "admin") {
-                  $sql = 'SELECT name, total_hours FROM users WHERE status="member" AND domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
+                  $sql = 'SELECT name, total_hours FROM users WHERE status="member" AND club_id = "'.$_SESSION['cid'].'" ORDER BY total_hours DESC';
                 } else {
-                  $sql = 'SELECT name, total_hours FROM users WHERE domain = "'.$_SESSION['domain'].'" ORDER BY total_hours DESC';
+                  $sql = 'SELECT name, total_hours FROM users WHERE club_id = "'.$_SESSION['cid'].'" ORDER BY total_hours DESC';
                 }
 
 

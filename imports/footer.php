@@ -3,9 +3,6 @@
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
 
-
-
-
 <?php if(isset($_SESSION['club_created'])) { 
 ?>
 <script>
@@ -33,7 +30,7 @@ unset($_SESSION['club_created']);
 ?>
 <script>
 $.toast({
-    text: "<?php echo htmlspecialchars($_SESSION['post_output']); ?>", // Text that is to be shown in the toast
+    text: "<?php echo htmlspecialchars($_SESSION['green_general']); ?>", // Text that is to be shown in the toast
     heading: 'Success', // Optional heading to be shown on the toast
     icon: 'success', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain

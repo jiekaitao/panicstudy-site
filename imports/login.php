@@ -30,7 +30,7 @@ $_SESSION['captcha-verified']=false;
 
 //Get data vars
     // Prepare a select statement
-    $sql = "SELECT id, username, password, name, created_at, status, email, domain, created_at, verhash, passresethash, unredeemed_hours, total_hours, failed_logins, last_ip, adschoice, admin_type FROM users WHERE username = ? OR email = ? OR id = ?";
+    $sql = "SELECT id, username, password, name, created_at, status, email, domain, created_at, verhash, passresethash, unredeemed_hours, total_hours, failed_logins, last_ip, adschoice, admin_type, club_id FROM users WHERE username = ? OR email = ? OR id = ?";
 
     if($stmt = mysqli_prepare($link, $sql)){
         // Bind variables to the prepared statement as parameters
@@ -50,7 +50,7 @@ $_SESSION['captcha-verified']=false;
             // Check if username exists, if yes then verify password
             if(mysqli_stmt_num_rows($stmt) == 1){                    
                 // Bind result variables
-                mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email_send, $domain, $created_at, $verhash, $passresethash, $unredeemed_hours, $total_hours, $failed_logins, $last_ip, $adschoice, $admin_type);
+                mysqli_stmt_bind_result($stmt, $id, $username, $hashed_password, $name, $created_at, $status, $email_send, $domain, $created_at, $verhash, $passresethash, $unredeemed_hours, $total_hours, $failed_logins, $last_ip, $adschoice, $admin_type, $club_id);
                 if(mysqli_stmt_fetch($stmt)){
                     if(($failed_logins >= 5) && ($_SESSION['loginReqSource'] != "head")) {
                         if($failed_logins==5) {
@@ -124,6 +124,8 @@ $_SESSION['captcha-verified']=false;
                         $_SESSION['unredeemed_hours'] = $unredeemed_hours;
                         $_SESSION['total_hours'] = $total_hours;
                         $_SESSION['admin_type'] = $admin_type;
+                        $_SESSION['cid'] = $club_id;
+
 
                         $_SESSION['chatName'] = $_SESSION['username'];
 

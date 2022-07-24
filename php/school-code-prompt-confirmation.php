@@ -40,7 +40,6 @@ if (($_SESSION['status'] != "unverified") && !getUserClubID($link, $_SESSION['id
 
 if ($_SESSION['status'] == "admin") {
   // If this is the admin's first time logging in, auto update the clubID to the admin's account and redirect.
-  $cid = getClubIDfromCreatedBy($link, $_SESSION['id']);
   updateUserClubID($link, $cid, $_SESSION['id']);
   header('Location: https://' . $_SERVER["HTTP_HOST"] . '/');
   exit();

@@ -10,9 +10,8 @@ checkLI("login");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutee/manage_tutee_subject";
 
-$cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $cid);
+$session_length = getSEPsessionLength($link, $_SESSION['cid']);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
@@ -38,7 +37,7 @@ if($tutor_code > 0) {
     header("Location: " . $return_location);
 } 
 
-if(!getSEPsubjectBool($link, $cid)) {
+if(!getSEPsubjectBool($link, $_SESSION['cid'])) {
     die("Error 993x.34 - Sorry. Your club admin has disabled subject tutoring.");
 }
 
@@ -65,10 +64,10 @@ self-reflected subject rating, then it's alright to pick a tutor with a higher c
 
 //$as is array subjects
 //$tp is tutor profile
-$as = getSEP_subjects_list($link, $cid);
+$as = getSEP_subjects_list($link, $_SESSION['cid']);
 
 //Tutors who are currently enlisted as subject tutors
-$arr_enlisted_tutors = getEnlistedTutors($link, $cid, 3);
+$arr_enlisted_tutors = getEnlistedTutors($link, $_SESSION['cid'], 3);
 
 //Combined tutor profile into an availability index (available tutorable subjects)
 $availability_index = array();
@@ -135,7 +134,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
              </p>
 
         <ul>
-            <li>The session will last <b style='color: red;'><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> minutes</b>. </li>
+            <li>The session will last <b style='color: red;'><?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?> minutes</b>. </li>
             <li>You and your tutor will coordinate through the <u>on-site chat</u> for a good time and location. (Virtual or Physical)</li>
             <li>You will need to <i>upload a document for your tutor to look at <b>and/or</b> describe the topic</i> you would like tutoring in. You have to provide at least one; this will help gauge where you are at in the course.</li>
        </ul>

@@ -9,7 +9,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
-$cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
 
 if(!checkLI()) {
@@ -243,7 +242,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Student Educator Program <br>(Subject Tutoring)</h2>
-            <?php if(getSEPsubjectBool($link, $cid)) { ?>
+            <?php if(getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
                 <p class="lead">Your school has subject tutoring enabled.<br>
               <?php } else { ?>
                 <p class="lead">Your school has disabled subject tutoring.<br>
@@ -267,7 +266,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <br>
 
 
-<?php if(!getSEPsubjectBool($link, $cid)) { ?>
+<?php if(!getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
 
 <center>
 
@@ -350,7 +349,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <h3>Start</h3>
 
         <div
-            <?php if(!getSEPsubjectBool($link, $cid)) { ?>
+            <?php if(!getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
               style='pointer-events: none; opacity: 0.3'
             <?php } ?>>
 
@@ -408,7 +407,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <h3>Tutor</h3>
 
             <div
-            <?php if(!getSEPsubjectBool($link, $cid)) { ?>
+            <?php if(!getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
               style='pointer-events: none; opacity: 0.3'
             <?php } ?>>
 

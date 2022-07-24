@@ -10,12 +10,9 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 checkLI("login");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-//Check if user is actually in the primary club
-bootNotEnrolled($link, $_SESSION['domain']);
 
 $domain = $_SESSION['domain'];
 $uid = $_SESSION['id'];
-$cid = getClubID($link, $domain);
 $sid = getLastSessionID($link, $uid);
 
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);

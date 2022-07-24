@@ -11,14 +11,13 @@ checkLI("login");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/sep_subject";
 
-$cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $cid);
+$session_length = getSEPsessionLength($link, $_SESSION['cid']);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
 //If subject tutoring is disabled, then boot the user back to the info page
-if(!getSEPsubjectBool($link, $cid)) {
+if(!getSEPsubjectBool($link, $_SESSION['cid'])) {
   header('Location: '.$return_location.'');
   exit();
 }
@@ -543,7 +542,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               //$as is array subjects
               //$tp is tutor profile
               //$bp is bypass when $array_subjects is null b/c the clubsData function returns "ALL"
-              $as = getSEP_subjects_list($link, $cid);
+              $as = getSEP_subjects_list($link, $_SESSION['cid']);
               $tp = getTutorProfile($link, $uid);
                 
               ?>
@@ -1547,7 +1546,7 @@ window.onbeforeunload = null;
 <script>
     $.toast({
         heading: 'Notice',
-        text: "Sorry. You do not meet your school's SAT&reg; math minimum of <?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?> to enlist as a math tutor.",
+        text: "Sorry. You do not meet your school's SAT&reg; math minimum of <?php echo htmlspecialchars(getClubSATmathMinimum($link, $_SESSION['cid'])); ?> to enlist as a math tutor.",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -1564,7 +1563,7 @@ window.onbeforeunload = null;
 <script>
     $.toast({
         heading: 'Notice',
-        text: "Sorry. You do not meet your school's SAT&reg; reading & writing minimum of <?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?> to enlist as a grammar tutor.",
+        text: "Sorry. You do not meet your school's SAT&reg; reading & writing minimum of <?php echo htmlspecialchars(getClubSATrandgMinimum($link, $_SESSION['cid'])); ?> to enlist as a grammar tutor.",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false

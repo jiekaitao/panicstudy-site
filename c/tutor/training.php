@@ -7,10 +7,11 @@ checkLI("login");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 
-$cid = getClubID($link, $_SESSION['domain']);
+
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $cid);
+$session_length = getSEPsessionLength($link, $_SESSION['cid']);
 
 $l = getTutorTrainingStatus($link, $uid);
 if($l == 2) {
@@ -207,15 +208,14 @@ tr:nth-child(even) {
         <br>
         <ul>
             <li>We sacrificed sleep and eye moisture making this project but the site is nothing without  
-                you, our peer tutors. This site has many purposes centering around direct community involvement. 
+                you, our peer tutors. 
                 <br>
                 <hr>
                 <i><b>You are what drives this endeavor, not us. <i class="fa-solid fa-heart"></i></b></i>
                 <hr>
                 <br>
       </ul>
-      <span> Now onto the training... This 30-minute training will consist of <b>6 parts</b>. You can <u>leave and continue at any time</u> by repeating the same
-          steps you took to get here. Your progress will be saved.
+      <span> Now onto the training... This 30-minute training will consist of <b>6 parts</b>. You can <u>leave and continue at any time</u>. Your progress will be saved.
         <br>
       <br>
       Of the six parts to this training, this the longest. You don't have to heavily digest anything on this page as we will
@@ -227,8 +227,8 @@ tr:nth-child(even) {
 
 
 
-<?php $timeOutput = (getSEPmultiplier($link, $cid) * getSEPsessionLength($link, $cid));
-$timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
+<?php $timeOutput = (getSEPmultiplier($link, $_SESSION['cid']) * getSEPsessionLength($link, $_SESSION['cid']));
+$timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?>
 
 <section class="site-section pt-0">
 <br>
@@ -250,9 +250,9 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
         <ul>About your <b>hours...</b>
             <br>
             <br>
-            <li>Each tutoring session lasts <b style='color: black;'><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> minutes</b> for the <u>tutees</u>. </li>
+            <li>Each tutoring session lasts <b style='color: black;'><?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?> minutes</b> for the <u>tutees</u>. </li>
             <li><b>You</b>, on the other hand will be reviewing each tutee's <b>personal study plans (PSPs)</b> and the hard questions found in the question pool.</li>
-            <li>Your admins have set a <b style='color: darkblue;'><u>time multiplier</u></b> of <b style='color: darkblue;'><u><?php echo htmlspecialchars(getSEPmultiplier($link, $cid)); ?></u></b>
+            <li>Your admins have set a <b style='color: darkblue;'><u>time multiplier</u></b> of <b style='color: darkblue;'><u><?php echo htmlspecialchars(getSEPmultiplier($link, $_SESSION['cid'])); ?></u></b>
             that adds on <b><?php echo htmlspecialchars($timeDifference); ?> minutes</b> of community service time to each session to account for the time
             spent before the meetings.
 
@@ -440,8 +440,8 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $cid));?>
         <ul>
             <li><i><b>REMINDER:</b> Your study club's administrator has set the following minimums for tutors. Please make sure you meet these minimums and can effectively tutor your peers.</i>
                 <ul>   
-                    <li>SAT Math: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?></b></li>
-                    <li>SAT Reading / Grammar: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?></b></li>
+                    <li>SAT Math: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATmathMinimum($link, $_SESSION['cid'])); ?></b></li>
+                    <li>SAT Reading / Grammar: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATrandgMinimum($link, $_SESSION['cid'])); ?></b></li>
                 </ul>
             </li>
         </ul>

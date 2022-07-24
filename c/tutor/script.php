@@ -11,10 +11,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 
-$cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
 $sid = getLastSessionID($link, $uid);
-$session_length = getSEPsessionLength($link, $cid);
+$session_length = getSEPsessionLength($link, $_SESSION['cid']);
 
 
 $displayHeadFoot = false;
@@ -107,7 +106,7 @@ $grammarTutor = getName($link, getEmail($link, getSessionGrammarTutor($link, $si
         <h3 style="line-height: 2.2">
             <ol>
                 <li>Welcome to our group SAT&reg; tutoring session!</li>
-                <li>This fast-paced session will last <b style='color: blue;'><?php echo htmlspecialchars(getSEPsessionLength($link, $cid)); ?> minutes.</b></li>
+                <li>This fast-paced session will last <b style='color: blue;'><?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?> minutes.</b></li>
                 <li>My name is <b><?php echo htmlspecialchars(getName($link, $_SESSION['email'])); ?></b>, and I will be your 
                 <?php if($whoami = "math") { $otherTutor = $mathTutor; $otherTutorSubject = "math";?>
                     

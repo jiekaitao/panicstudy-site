@@ -29,8 +29,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     
     endSEPsessionSUBJECT($link, $sid);
 
-    $cid = getClubID($link, $_SESSION['domain']);
-
     $page_type = "posted";
 
 } else {

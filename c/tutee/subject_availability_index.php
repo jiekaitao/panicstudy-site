@@ -12,9 +12,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/sep_subject";
 
-$cid = getClubID($link, $_SESSION['domain']);
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $cid);
+$session_length = getSEPsessionLength($link, $_SESSION['cid']);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 $tuteeStatus = getTuteeStatus($link, $uid); 
@@ -22,7 +21,7 @@ $tuteeStatus = getTuteeStatus($link, $uid);
 if(!getTuteePhoneNumber($link, $uid)) { die("Error 443x - Tutee did not input phone number"); }
 
 //If subject tutoring is disabled, then boot the user back to the info page
-if(!getSEPsubjectBool($link, $cid)) {
+if(!getSEPsubjectBool($link, $_SESSION['cid'])) {
   header('Location: '.$return_location.'');
   exit();
 }
@@ -384,10 +383,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <?php
 //$as is array subjects
 //$tp is tutor profile
-$as = getSEP_subjects_list($link, $cid);
+$as = getSEP_subjects_list($link, $_SESSION['cid']);
 
 //Tutors who are currently enlisted as subject tutors
-$arr_enlisted_tutors = getEnlistedTutors($link, $cid, 3);
+$arr_enlisted_tutors = getEnlistedTutors($link, $_SESSION['cid'], 3);
 
 
 //Combined tutor profile into an availability index (available tutorable subjects)
@@ -545,7 +544,7 @@ function displayTable() {
 <script>
     $.toast({
         heading: 'Notice',
-        text: "Sorry. You do not meet your school's SAT&reg; math minimum of <?php echo htmlspecialchars(getClubSATmathMinimum($link, $cid)); ?> to enlist as a math tutor.",
+        text: "Sorry. You do not meet your school's SAT&reg; math minimum of <?php echo htmlspecialchars(getClubSATmathMinimum($link, $_SESSION['cid'])); ?> to enlist as a math tutor.",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -562,7 +561,7 @@ function displayTable() {
 <script>
     $.toast({
         heading: 'Notice',
-        text: "Sorry. You do not meet your school's SAT&reg; reading & writing minimum of <?php echo htmlspecialchars(getClubSATrandgMinimum($link, $cid)); ?> to enlist as a grammar tutor.",
+        text: "Sorry. You do not meet your school's SAT&reg; reading & writing minimum of <?php echo htmlspecialchars(getClubSATrandgMinimum($link, $_SESSION['cid'])); ?> to enlist as a grammar tutor.",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false

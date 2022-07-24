@@ -15,7 +15,6 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 $domain = $_SESSION['domain'];
 $uid = $_SESSION['id'];
-$cid = getClubID($link, $domain);
 $sid = getLastSessionID($link, $uid);
 
 if(getTutorEnlistedAs($link, $uid) == "SAT.MATH") {

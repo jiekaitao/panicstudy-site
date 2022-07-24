@@ -291,7 +291,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
                         <table id="myTable">
                             <tr class="header">
-                                <th style="width:100%;">Schools You Can Join With a "<?php echo htmlspecialchars($domain); ?>" E-Mail</th>
+                                <th style="width:100%; text-align: center;">Schools</th>
                             </tr>
 
 
@@ -309,7 +309,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
                                 <tr>
-                                    <td><center><?php echo htmlspecialchars($school_name) ?></center></td>
+                                    <td style='background-color: white;'><center><?php echo htmlspecialchars($school_name) ?></center></td>
 
                                 </tr>
 
@@ -339,12 +339,11 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                             <hr>
                             <b>We hope that you join us in spreading free accessible peer tutoring to schools across the country! Thank you.</b>
                             <br>
+                            <br>
+                            <br>
+                            <br>
+                            <br>
                         </div>
-
-
-
-                        <?php if ($clubImg) { ?><img src="<?php echo $clubImgSrc; ?>" style='border-radius: 15px; width: 400px; height: auto; position: relative;'><br><?php } ?>
-                        <?php if (!$clubImg) { ?><img src="https://jiekaitao.github.io/assets/ps-img/front-page-logo.png" style='border-radius: 15px; width: 400px; height: auto; position: relative;'><br><?php } ?>
                     </div>
 
 
@@ -376,11 +375,6 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
                 <?php } ?>
-
-
-
-
-
 
 
 

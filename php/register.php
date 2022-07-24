@@ -21,6 +21,8 @@ if($_SESSION['captcha-verified']!=true) {
     $password = $_SESSION["password-stored"];
 }
 
+$name = ucwords($name);
+
 // split on @ and return last value of array (the domain)
 $explode = explode('@', $email);
 $domain = end($explode);

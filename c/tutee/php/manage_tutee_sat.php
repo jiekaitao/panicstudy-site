@@ -10,7 +10,6 @@ $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutor/manage_tutor_sat";
 
 $domain = $_SESSION['domain'];
 $uid = $_SESSION['id'];
-$cid = getClubID($link, $domain);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
@@ -26,7 +25,7 @@ if(($tutee_code != 1) && ($tutee_code > 0)) {
     header("Location: " . $return_location);
 } 
 
-if(!getSEPsatBool($link, $cid)) {
+if(!getSEPsatBool($link, $_SESSION['cid'])) {
     die("Error 993x.34 - Sorry. Your club admin has disabled SAT tutoring.");
 }
 
