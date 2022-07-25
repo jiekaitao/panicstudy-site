@@ -133,9 +133,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
             </div>
 
               <tr style='background-color: white;'>
-                  <td><b>Club Space</b></td>
-                  <td>The club space is a chatroom that all account verified students in your club can partake in.
-                    This is the bottom left option in the portal. It can be disabled. 
+                  <td><b>Club Space </b></td>
+                  <td>The club space is a chatroom that members of your school's study club can use. 
+                    <?php if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$_SESSION['cid'].'')) { ?> Messages are archived and can be viewed <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/ROOM_<?php echo htmlspecialchars(strval($_SESSION['cid'])); ?>">here</a>. <?php } ?>
+                    <!--You can restrict writing rights to only administrators and use this space as a bulletin board.-->
                   </td>
                   
 
@@ -156,9 +157,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
                   </td>
               </tr>
-
-
-
+                  
 
 
 
