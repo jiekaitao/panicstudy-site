@@ -24,6 +24,8 @@ function formQuestionPool($link, $id_tutee_array) {
     //Find duplicate questions, prioritize them.
     $duplicateQuestions = array();
 
+    $total_score = 0;
+
         foreach($id_tutee_array as $tutee_id => $tutee_score) {
 
             $due_questionsv = getPSPdueQuestions($link, $tutee_id);
@@ -32,18 +34,39 @@ function formQuestionPool($link, $id_tutee_array) {
 
                     //Add one instance of this thingy (suppress warnings of not dupplicate)
                     @array_push($duplicateQuestions, $array["Q"]);
+                    $tutee_math_score = getTuteeSATmathScore($link, $tutee_id);
+                    $total_score += $tutee_math_score;
 
             }
 
             next($id_tutee_array);
         } 
-
-    arsort($duplicateQuestions);
     
+    arsort($duplicateQuestions);
+
     //removes all questions with one instance
-    if (($key = array_search(1, $duplicateQuestions)) !== false) {
-        unset($duplicateQuestions[$key]);
+    $duplicateQuestionsCount = array_count_values($duplicateQuestions);
+
+    foreach($duplicateQuestionsCount as $key => $value) {
+        if($value === 1) {
+            echo "Single question: " . $key . " found " . $value . " times<br>";
+            if (($key = array_search($key, $duplicateQuestions)) !== false) {
+                unset($duplicateQuestions[$key]);
+            }
+        }
     }
+
+    // Calculate difficulty factor for the session
+    $average_score = $total_score / count($id_tutee_array);
+    
+    // Difficulty factor goes from 1 to 5.
+    $difficulty_factor = round($average_score / 80) - 5;
+    
+    if($difficulty_factor === 0) {
+        $difficulty_factor = 1;
+    }
+
+
 
     $question_pool = $duplicateQuestions;
     $question_pool_MATH = array();
@@ -52,6 +75,7 @@ function formQuestionPool($link, $id_tutee_array) {
 
     //Add 30 random math questions and 30 random grammar questions
     $rand_factor = rand(1,4);
+
 
         if($rand_factor == 1) {
             //cluster tests (1-3)
@@ -76,19 +100,58 @@ function formQuestionPool($link, $id_tutee_array) {
             for($xm = 1; $xm < 6; $xm++) {
                 $m_section = rand(3,4);
 
-                if($m_section == 3) {
+                if($m_section === 3) {
+                    //We don't arrange the grid in the same way as section 4 because there are only 4 grid in questions.
                     $m_question = rand(8,20);
-                } elseif($m_section == 4) {
+                } elseif($m_section === 4) {
                     //Questions 1-38 but 
                     $choose_grid_or_write = rand(1,2);
 
-                    if($choose_grid_or_write == 1) { 
+                    if($choose_grid_or_write === 1) { 
+
                         //Grid (omit the first 6 questions because they are too easy)
-                        //Later on, put in a "difficulty" factor that increases the minimum question # depending on SAT&reg; group score
-                        $m_question = rand(7,30);
+                        //The difficulty factor is calculated from the tutees' average score.
+
+                        //A factor of 5 means the lowest question is 25
+                        //A factor of 4 means the lowest question is 24
+                        //A factor of 3 means the lowest question is 23
+                        //A factor of 2 means the lowest question is 22
+                        //A factor of 1 means the lowest question is 15
+
+                        if($difficulty_factor === 1) {
+                            $m_question = rand(15,30);
+                        } elseif($difficulty_factor === 2) {
+                            $m_question = rand(22,30);
+                        } elseif($difficulty_factor === 3) {
+                            $m_question = rand(23,30);
+                        } elseif($difficulty_factor === 4) {
+                            $m_question = rand(24,30);
+                        } elseif($difficulty_factor === 5) {
+                            $m_question = rand(25,30);
+                        }
+
                     } else {
+
                         //write-in
-                        $m_question = rand(31,38);
+                        //A factor of 5 means the lowest question is 36
+                        //A factor of 4 means the lowest question is 34
+                        //A factor of 3 means the lowest question is 34
+                        //A factor of 2 means the lowest question is 32
+                        //A factor of 1 means the lowest question is 31
+
+
+                        if($difficulty_factor === 1) {
+                            $m_question = rand(31,38);
+                        } elseif($difficulty_factor === 2) {
+                            $m_question = rand(32,38);
+                        } elseif($difficulty_factor === 3) {
+                            $m_question = rand(34,38);
+                        } elseif($difficulty_factor === 4) {
+                            $m_question = rand(34,38);
+                        } elseif($difficulty_factor === 5) {
+                            $m_question = rand(36,38);
+                        }
+
                     }
                 }
 
@@ -126,8 +189,8 @@ function formQuestionPool($link, $id_tutee_array) {
         $saqv = getPSPsaqs($link, $id_tutee);
         if($saqv != "") {
             foreach($saqv as $saq) {
-            array_unshift($question_pool, $saq);
-        }
+                array_unshift($question_pool, $saq);
+            }
         }
     }
 

@@ -932,7 +932,7 @@ $.toast({
       <ul class="list-unstyled">
         <!--li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/credits">Team / Credits</a></li-->
         <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Contact / Team</a></li>
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Privacy / ToS</a></li>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Security / ToS</a></li>
         <li><a href="https://docs.google.com/document/d/1N9s3vZPfFu_bweETUvg3QBxASg4VYnuV0xgWdKip3Co/edit?usp=sharing" target='_blank'>Image Credits</a></li><br><br>
         <!--li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/version_history">Version History</a><br><br></li-->
       <p>support@panicstudy.com</p><br>

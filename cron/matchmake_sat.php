@@ -120,21 +120,21 @@ function matchmake_sat($link, $pdo, $club_id) {
     }
 
 
-    //SORT THE 8-OLDEST TUTEES BY SCORE, GET 4 LOWEST SCORING TUTEES
+    //SORT THE 8-OLDEST TUTEES BY SCORE, GET LOWEST SCORING TUTEES
     asort($potentialTutees);
 
     $finalTutees = $potentialTutees;
     if(count($potentialTutees) > 6) {
 
         if($tuteeTutorRatio < 0.4) {
-            //Suboptimal ratio, there >5 tutees for every two tutors. Must adjust by increasing tutees per session to 6.
+            //Optimal-ish (Time-overrideable) ratio, there >5 tutees for every two tutors. Must adjust by increasing tutees per session to 6.
             $subtractionValue = 7;
         } elseif($tuteeTutorRatio == 0.4) {
             //Optimal ratio, there 5 tutees for every two tutors. (5 tutees per room)
             $subtractionValue = 6;
         }
         elseif(($tuteeTutorRatio < 0.4) && ($tuteeTutorRatio < 1)) {
-            //Suboptimal ratio, there <5 tutees for every two tutors. Must adjust by decreasing tutees per session to 4.
+            //Optimal-ish (Time-overrideable) ratio, there <5 tutees for every two tutors. Must adjust by decreasing tutees per session to 4.
             $subtractionValue = 5;
         } elseif($tuteeTutorRatio >= 1.0) {
             //Suboptimal ratio, there are more tutors than tutees. This is an extrenuous circumstance that would allow 2 tutees for 2 tutors.
@@ -209,49 +209,47 @@ function matchmake_sat($link, $pdo, $club_id) {
     
 
     function checkOverridable($link, $arr_tutees) {
+
         $i = 0;
         $combined_time_stamps = 0;
+
         foreach($arr_tutees as $tutee) {
             $i++;
-            $combined_time_stamps = $combined_time_stamps + getTuteeTimeEnlisted($link, $tutee);
+            $combined_time_stamps += getTuteeTimeEnlisted($link, $tutee);
         }
+
         $average_time_stamp = $combined_time_stamps / $i;
 
         if($average_time_stamp <= (time() - 86400)) {
-            return true;
             echo "<br> The minimum tutee requirement is overridable. Too much wait time. Continuing... <br>";
+            return true;
         } else {
-            return false;
             echo "<br> The minimum tutee requirement not overridable. <br>";
+            return false;
         }
+
     }
 
 
 
 
-    if(count($finalTutees) < 2) {
+    if(count($finalTutees) <= 1) {
         //Too few tutees. DO NOT continue with tutoring
         //This is NOT overridable
         $proceedWithTutoring = false;
-    }
-
-    if(count($finalTutees) < 5) {
+    } elseif(count($finalTutees) <= 3) {
         //Too few tutees. DO NOT continue with tutoring
-        //This IS overridable IF avg waiting time is > 24 hours.
-        $proceedWithTutoring = false;
+        //This IS overridable - Sessions can have 2 or 3 tutees if the average waiting time is > 24 hours.
+        $proceedWithTutoring = checkOverridable($link, $finalTutees);
 
-        if(checkOverridable($link, $finalTutees)) {
-            //The average waiting time is more than a day.
-            $proceedWithTutoring = true;
-        }
-    }
-
-
-    if(count($finalTutees) > 6) {
+    } elseif(count($finalTutees) >= 7) {
         //Too many tutees. DO NOT continue with tutoring
         //This shouldn't happen b/c the finalTutees array has already been trimmed and should not contain 7 or more tutees.
         $proceedWithTutoring = false;
         //die("Error 988x.45 - Please report this bug to support@panicstudy.com");
+    } else {
+        //This is a good case (4 to 6 tutees). Continue with tutoring.
+        $proceedWithTutoring = true;
     }
 
     if(!isset($user_id_grammar_tutor)) {
