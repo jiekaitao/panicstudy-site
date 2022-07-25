@@ -45,7 +45,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
             <br>
 
             <div class="fade-in" style='animation-delay: 2.4s;'>
-              <p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></q></a></p>
+              <p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></a></p>
+              <!--p style='position: relative; margin-top: -15px;'>Do you see a pricing page? No. We're free to use.</a></p-->
 
               <div class="container bootstrap snippets bootdeys">
                 <div class="row">

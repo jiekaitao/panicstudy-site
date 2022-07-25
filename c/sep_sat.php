@@ -399,7 +399,7 @@ if(getTutorTrainingStatus($link, $uid) == 2) {
 }
 ?>
 
-<div class="container" style='position: relative; left: 105px; bottom: 150px; width: 1200px;'>
+<div class="container" style='position: relative; left: 105px; <?php if(!$passedTutorQuiz) { ?>bottom: 250px;<?php } else { ?>bottom 150px;<?php } ?> width: 1200px;'>
   <div class="row align-items-center">
     <div style='position: absolute;'>
       <div class="card" style='width: 850px;'>
@@ -408,7 +408,6 @@ if(getTutorTrainingStatus($link, $uid) == 2) {
         </div>
         <div class="contentBx" style='background-color: #1e1e63;'>
         <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
-
           <?php if(!$passedTutorQuiz) { ?>
           <h2>Become an SAT/ACT Tutor</h2>
           <?php } else { ?>
