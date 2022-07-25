@@ -153,7 +153,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <br>
                                 <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;</strong><br></label><input class="form-control" type="name" placeholder='Ex. Benedict Cumberbatch' name="name" required></div>
                                 <br>
-                                <div class="form-group"><label for="password"><strong>Password&nbsp;</strong><br></label><input class="form-control" type="password" placeholder='Min 8 Characters / Max 24 Characters' minlength="8" maxlength="24" name="password" required></div>
+                                <div class="form-group"><label for="password"><strong>Password&nbsp;</strong><br></label><input class="form-control" type="password" id='password' placeholder='Min 8 Characters / Max 24 Characters' minlength="8" maxlength="24" name="password" required></div>
+                                <i class="fa-solid fa-eye-slash" id="togglePassword" style="position: relative; left: 260px; bottom: 50px; cursor: pointer;"></i>
                                 <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
                                 <br>
                                 <div class="form-group"><button class="btn btn-primary btn-sm" type="submit" style='width: 150px; height: 50px;' onclick="grecaptcha.execute();">Let's Do This! </button></div>
@@ -455,6 +456,34 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
 <script>
+
+const togglePassword = document.querySelector('#togglePassword');
+const password = document.querySelector('#password');
+
+// 0 = Crossed Out 
+// 1 = Opened
+$eye_status = 0;
+togglePassword.addEventListener('click', function (e) {
+    // toggle the type attribute
+    const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+    password.setAttribute('type', type);
+    // toggle the eye / eye slash icon
+    if($eye_status === 0) {
+        document.getElementById("togglePassword").classList.remove('fa-eye');
+        document.getElementById("togglePassword").classList.add('fa-eye-slash');
+        $eye_status = 1;
+    } else {
+        document.getElementById("togglePassword").classList.remove('fa-eye-slash');
+        document.getElementById("togglePassword").classList.add('fa-eye');
+        $eye_status = 0;
+    }
+});
+
+
+
+
+
+
     grecaptcha.ready(function() {
         // do request for recaptcha token
         // response is promise with passed token

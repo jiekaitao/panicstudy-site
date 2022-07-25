@@ -22,6 +22,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 ?>
 <style>
+    .show_password {
+        margin-left: -30px;
+        cursor: pointer;
+    }
+
+
     table {
       font-family: arial, sans-serif;
       border-collapse: collapse;
@@ -196,7 +202,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 
-            <div class="form-group"><label for="password"><strong>Password&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="password" placeholder='Min 8 Characters / Max 24 Characters' name="password" minlength="8" maxlength="24" required></div>
+            <div class="form-group"><label for="password"><strong>Password&nbsp;<span style='color: red;'>*</span></strong><br></label>
+            <input class="form-control" type="password" placeholder='Min 8 Characters / Max 24 Characters' id='password' name="password" minlength="8" maxlength="24" required>
+            <i class="fa-solid fa-eye-slash" id="togglePassword" style="position: relative; left: 525px; bottom: 32.5px; cursor: pointer;"></i>
+            </div>
+
+            
             <br>
             <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;<span style='color: red;'>*</span></strong><br></label><input class="form-control" type="name" placeholder='Ex. John Doe' name="name" required></div>
             <br>
@@ -274,6 +285,29 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 </center>
 
 <script>
+
+const togglePassword = document.querySelector('#togglePassword');
+const password = document.querySelector('#password');
+
+// 0 = Crossed Out 
+// 1 = Opened
+$eye_status = 0;
+togglePassword.addEventListener('click', function (e) {
+    // toggle the type attribute
+    const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+    password.setAttribute('type', type);
+    // toggle the eye / eye slash icon
+    if($eye_status === 0) {
+        document.getElementById("togglePassword").classList.remove('fa-eye');
+        document.getElementById("togglePassword").classList.add('fa-eye-slash');
+        $eye_status = 1;
+    } else {
+        document.getElementById("togglePassword").classList.remove('fa-eye-slash');
+        document.getElementById("togglePassword").classList.add('fa-eye');
+        $eye_status = 0;
+    }
+});
+
 count = 0;
 
 function getEventType(event) {
