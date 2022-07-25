@@ -399,7 +399,7 @@ if(getTutorTrainingStatus($link, $uid) == 2) {
 }
 ?>
 
-<div class="container" style='position: relative; left: 105px; <?php if(!$passedTutorQuiz) { ?>bottom: 250px;<?php } else { ?>bottom 150px;<?php } ?> width: 1200px;'>
+<div class="container" style='position: relative; left: 105px; <?php if(!$passedTutorQuiz) { ?>bottom: 250px;<?php } else { ?>bottom: 150px;<?php } ?> width: 1200px;'>
   <div class="row align-items-center">
     <div style='position: absolute;'>
       <div class="card" style='width: 850px;'>
