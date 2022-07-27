@@ -21,12 +21,6 @@ if(!getSEPsatBool($link, $_SESSION['cid'])) {
   header('Location: '.$return_location.'');
   exit();
 }
-//If the user's tutor status is neither on standby or enlisted then they may be banned. They should not be on this page.
-$logic = getTutorStatus($link, $uid);
-if(!(($logic == "standby") || ($logic == "enlisted"))) {
-  header('Location: '.$return_location.'');
-  exit();
-}
 
 if(getTutorTrainingStatus($link, $uid) != 2) {
   $_SESSION['red_general'] = "Sorry, you can't tutor SAT yet because you didn't complete the mandatory SAT/ACT tutor training.";
