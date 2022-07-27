@@ -219,26 +219,8 @@ print_r(getGrammarQuestionsFromPool($question_pool));
 <footer>
 <script>
 
-  //Instead of refreshing the entire page, try to refresh only a specific number inside of a div 
-  //the css should be on this page, not on the other page.
-  //Putting it on the other page causes visual glitches every time it reloads 
-  //Maybe make it so that the questions only appear for the user's respective subjetc.
-
-  //Make the left column an iframe or just reload the entire page
-
-  //Count to 6 tutees counts even when just changing colors
-
-/*$("document").ready(function(){
-  refresh_box();
-});
-
-function refresh_box() {
-  $("#modify_tutee_psp_box").load("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/modify-tutee-psp");
-}*/
-
-
-
-
+var w = $(window).width() / 2;
+ $('#modify_tutee_psp_box').css('width', w);
 
 </script>
 </footer>
@@ -271,7 +253,7 @@ function refresh_box() {
 
   <script>
   $.toast({
-  text: "<b>YOU ARE TUTOR #1</b> <a target='_blank' href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/script'> Please email missing tutees!", // Text that is to be shown in the toast
+  text: "<b>YOU ARE TUTOR #1</b> Please email / call missing tutees while your tutor counterpart is reading the script.", // Text that is to be shown in the toast
   heading: 'Note', // Optional heading to be shown on the toast
   icon: 'error', // Type of toast icon
   showHideTransition: 'slide', // fade, slide or plain
