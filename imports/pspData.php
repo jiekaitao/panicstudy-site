@@ -35,6 +35,22 @@ function getDifficultyFactor($link, $sid) {
 }
 
 
+function updateDifficultyFactor($link, $difficulty_factor, $sid) {
+    $sql = "UPDATE tutees SET psp = ? WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "ii", $param_psp, $param_user_id);
+    $param_factor = $difficulty_factor;
+    $param_user_id = $uid;
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+
+
 
 function formQuestionPool($link, $id_tutee_array) {
 
