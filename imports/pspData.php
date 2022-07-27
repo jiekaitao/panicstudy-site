@@ -36,11 +36,11 @@ function getDifficultyFactor($link, $sid) {
 
 
 function updateDifficultyFactor($link, $difficulty_factor, $sid) {
-    $sql = "UPDATE tutees SET psp = ? WHERE session_id = ?";
+    $sql = "UPDATE question_pools SET difficulty_factor = ? WHERE session_id = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "ii", $param_psp, $param_user_id);
+    mysqli_stmt_bind_param($stmt, "ii", $param_factor, $param_sid);
     $param_factor = $difficulty_factor;
-    $param_user_id = $uid;
+    $param_sid = $sid;
     if(mysqli_stmt_execute($stmt)){
         return true;
     } else {
