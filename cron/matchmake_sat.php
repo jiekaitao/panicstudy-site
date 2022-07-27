@@ -425,7 +425,7 @@ $result=mysqli_query($link, $sql);
 while($row=mysqli_fetch_assoc($result)){
 
     $club_idv = $row['club_id'];
-    matchmake_sat($link, $pdo, 10);
+    matchmake_sat($link, $pdo, $club_idv);
 
 }
 
