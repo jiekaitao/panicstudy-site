@@ -358,7 +358,7 @@ if($row_cnt > 0) { ?>
 
                             <span class="badge badge-success">COMPLETED <i class="fa-solid fa-check"></i></span>
                             <br> <!-- sprintf('%.2f', $num); -->
-                            <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(round(((getHoursAwarded($link, $sidv) / 60) . 'f'), 2)); ?> hrs.</b></span>
+                            <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(round(((getHoursAwarded($link, $sidv) / 60)), 2)); ?> hrs.</b></span>
 
                         <?php } elseif (getSEPsessionStatus($link, $sidv) == "active") { ?>
 
