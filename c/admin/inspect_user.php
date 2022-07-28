@@ -349,6 +349,22 @@ $uidv = $_GET['id'];
 
 
                         <?php if($session_typevv != "SUBJECT") { ?>
+
+                        <u><strong style='color: darkcyan;'>Math Tutor</strong></u> <?php
+                        print(getName($link, getEmail($link, getSessionMathTutor($link, $last_session))));
+                        ?>
+                        </strong>
+
+                        <br>
+                        <br>
+
+                        <u><strong style='color: darkcyan;'>Grammar Tutor</strong></u> <?php
+                        print(getName($link, getEmail($link, getSessionGrammarTutor($link, $last_session))));
+                        ?>
+                        </strong>
+
+
+
                         <u><strong style='color: darkcyan;'>Tutees</strong></u> <?php
                         $tutee_list = getTuteeIDarray($link, $last_session);
                         print('<br>');
@@ -357,6 +373,8 @@ $uidv = $_GET['id'];
                             print('<br>');
                         } ?>
                         </strong>
+
+
 
                         <?php } else { ?>
 
