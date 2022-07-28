@@ -1,5 +1,5 @@
 <?php session_start();
-$_SESSION['page'] = "SEP PSP Manager";
+$_SESSION['page'] = "PSP Manager";
 
 //database config/password info
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
@@ -25,8 +25,8 @@ if(getTutorEnlistedAs($link, $uid) == "SAT.GRAMMAR") {
   $tutor_subject = "Grammar";
 }
 
-//check if active tutor or tutee
-if(!(getTutorStatus($link, $uid) == "tutoring" || getTuteeStatus($link, $uid) == "SAT.active")) {
+//check if active tutor
+if(!(getTutorStatus($link, $uid) == "tutoring")) {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
     exit();
 }
