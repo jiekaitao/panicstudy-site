@@ -412,7 +412,7 @@ $uidv = $_GET['id'];
 
 
             <br>
-            <a target="_blank" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=<?php echo htmlspecialchars($_GET['id']); ?>&open=blank">View All Tutoring Sessions (Full Screen) <i class="fa-solid fa-up-right-from-square"></i></a>
+            <a target="_blank" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=<?php echo htmlspecialchars($_GET['id']); ?>&open=blank">View All Tutoring Sessions (Full Screen) <invisible style='opacity: 0;'>f</invisible><i class="fa-solid fa-up-right-from-square"></i></a>
             <br>
             <br>
 
