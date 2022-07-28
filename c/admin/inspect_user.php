@@ -360,9 +360,9 @@ $uidv = $_GET['id'];
                         <u><strong style='color: darkblue;'>Grammar Tutor</strong></u> <br> <?php
                         print(getName($link, getEmail($link, getSessionGrammarTutor($link, $last_session))));
                         ?>
-                        </strong>
+                        </strong-->
 
-                        <br-->
+                        <br>
 
 
                         <u><strong style='color: darkcyan;'>Tutees</strong></u> <?php
