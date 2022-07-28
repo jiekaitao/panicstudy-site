@@ -47,7 +47,7 @@ $arr_course_name = ["General Middle School Math (CP / H / Pre-AP)", "Algebra I (
         return($array_data);
     
     }
-} 
+} */
 
 
 function updateDifficultyFactor($link, $difficulty_factor, $sid) {
@@ -62,7 +62,7 @@ function updateDifficultyFactor($link, $difficulty_factor, $sid) {
         return false;
     }
     mysqli_stmt_close($stmt);
-} */
+} 
 
 
 

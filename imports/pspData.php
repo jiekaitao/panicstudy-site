@@ -37,6 +37,8 @@ function formQuestionPool($link, $id_tutee_array) {
 
             }
 
+            $sid = getLastSessionID($link, $tutee_id);
+
             next($id_tutee_array);
         } 
     
@@ -51,6 +53,8 @@ function formQuestionPool($link, $id_tutee_array) {
     if($difficulty_factor === 0) {
         $difficulty_factor = 1;
     }
+
+    updateDifficultyFactor($link, $difficulty_factor, $sid);
 
     //removes all questions with one instance
     $duplicateQuestionsCount = array_count_values($duplicateQuestions);
