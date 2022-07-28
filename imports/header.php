@@ -368,9 +368,9 @@ if($headerMode == 1) {
                   checkPortal($headerMode);
                 ?>
                 
-                <a href="portal" style='visibility: hidden;'> .</a>
+              <a href="portal" style='visibility: hidden;'> .</a>
               <div class="dropdownf" style="float:right;">    
-              <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" <?php if($_SESSION['status']=="admin") { ?>style='background-color: #C41E3A; border-color: #8A2232'<?php } else { ?>style='background-color: royalblue; border-color: #3454B4'<?php } ?>><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php echo htmlspecialchars($displayUN); ?> </a>
+              <a href="#" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" <?php if($_SESSION['status']=="admin") { ?>style='background-color: #C41E3A; border-color: #8A2232'<?php } else { ?>style='background-color: royalblue; border-color: #3454B4'<?php } ?>><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php echo htmlspecialchars($displayUN); ?> </a>
               <div class="dropdownf-content">
                 <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/account"><span><b>Manage Account</b></span></a><hr>
@@ -461,7 +461,7 @@ if($headerMode == 2) {
               <?php if($_SESSION['loggedin']==true) { ?>
               <div style='position: relative; right: 20px;'>
               </div>
-              <li class="d-lg-none"><a href="./d/settings">Manage Account</a></li>
+              <li class="d-lg-none"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/settings">Manage Account</a></li>
               <?php } else { ?>
               <li class="d-lg-none"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Log In</a></li>
               <?php } ?>
