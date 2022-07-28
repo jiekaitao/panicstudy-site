@@ -44,15 +44,18 @@ function formQuestionPool($link, $id_tutee_array) {
     
     arsort($duplicateQuestions);
 
+    global $difficulty_factor;
+
     // Calculate difficulty factor for the session
     $average_score = $total_score / count($id_tutee_array);
 
     // Difficulty factor goes from 1 to 5.
-    $difficulty_factor = round($average_score / 80) - 5;
+    $difficulty_factor = (int)round($average_score / 80) - 5;
     
     if($difficulty_factor === 0) {
         $difficulty_factor = 1;
     }
+
 
     updateDifficultyFactor($link, $difficulty_factor, $sid);
 
@@ -94,21 +97,47 @@ function formQuestionPool($link, $id_tutee_array) {
         
 
         if($x_test_lower_bound != 7) {$upper_bound_factor = 2;} else {$upper_bound_factor = 3;}
+
         $upper_bound = $x_test_lower_bound + $upper_bound_factor;
 
         for($x_test = $x_test_lower_bound; $x_test <= $upper_bound; $x_test++) {
 
-            for($xm = 1; $xm < 6; $xm++) {
+            //For each test in the range, add 14 math questions to the pool
+            //This gives a few extra questions to the grammar tutor as grammar is faster.
+            for($xm = 1; $xm <= 5; $xm++) {
+
                 $m_section = rand(3,4);
 
                 if($m_section === 3) {
-                    //We don't arrange the grid in the same way as section 4 because there are only 4 grid in questions.
-                    $m_question = rand(8,20);
+
+                    $choose_grid_or_write = rand(1,2);
+
+                    if($choose_grid_or_write === 1) {
+
+                        if($difficulty_factor === 1) {
+                            $m_question = rand(3,15);
+                        } elseif($difficulty_factor === 2) {
+                            $m_question = rand(10,20);
+                        } elseif($difficulty_factor === 3) {
+                            $m_question = rand(12,20);
+                        } elseif($difficulty_factor === 4) {
+                            $m_question = rand(13,20);
+                        } elseif($difficulty_factor === 5) {
+                            $m_question = rand(15,20);
+                        }
+
+                    } else { 
+                        //Question 16 is usually easy
+                        $m_question = rand(17,20);
+
+                    }
+
+
                 } elseif($m_section === 4) {
                     //Questions 1-38 but 
                     $choose_grid_or_write = rand(1,2);
 
-                    if($choose_grid_or_write === 1) { 
+                    if($choose_grid_or_write === 1) {
 
                         //Grid (omit the first 6 questions because they are too easy)
                         //The difficulty factor is calculated from the tutees' average score.
@@ -160,12 +189,15 @@ function formQuestionPool($link, $id_tutee_array) {
                 array_push($question_pool_MATH, $question_str_m);
             }
 
-            for($xg = 1; $xg < 6; $xg++) {
+
+            //For each test in the range, add 15 grammar questions to the pool
+            for($xg = 1; $xg <= 6; $xg++) {
                 $g_question = rand(1,44);
 
                 $question_str_g = $x_test . ".2." . $g_question;
                 array_push($question_pool_GRAMMAR, $question_str_g);
             }
+
         }
         
 
