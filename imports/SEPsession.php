@@ -19,7 +19,6 @@ function calculateDifficultyFactor($link, $id_tutee_array) {
 
     } 
 
-
     // Calculate difficulty factor for the session
     $average_score = $total_score / count($id_tutee_array);
 
@@ -33,7 +32,7 @@ function calculateDifficultyFactor($link, $id_tutee_array) {
     return($difficulty_factor);
 }
 
-function getDifficultyFactor($link, $sid) {
+/* function getDifficultyFactor($link, $sid) {
     $sql = "SELECT difficulty_factor FROM sep_sessions WHERE session_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_sid);
@@ -63,7 +62,7 @@ function updateDifficultyFactor($link, $difficulty_factor, $sid) {
         return false;
     }
     mysqli_stmt_close($stmt);
-}
+} */
 
 
 

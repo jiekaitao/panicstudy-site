@@ -17,7 +17,9 @@ function getQuestionPool($link, $sid) {
     }
 }
 
-function formQuestionPool($link, $id_tutee_array, $difficulty_factor) {
+function formQuestionPool($link, $id_tutee_array) {
+
+    $total_score = 0;
 
     //Find duplicate questions, prioritize them.
     $duplicateQuestions = array();
@@ -25,6 +27,8 @@ function formQuestionPool($link, $id_tutee_array, $difficulty_factor) {
         foreach($id_tutee_array as $tutee_id => $tutee_score) {
 
             $due_questionsv = getPSPdueQuestions($link, $tutee_id);
+            $tutee_math_score = getTuteeSATmathScore($link, $tutee_id);
+            $total_score += $tutee_math_score;
 
             foreach($due_questionsv as $array) {
 
@@ -37,6 +41,16 @@ function formQuestionPool($link, $id_tutee_array, $difficulty_factor) {
         } 
     
     arsort($duplicateQuestions);
+
+    // Calculate difficulty factor for the session
+    $average_score = $total_score / count($id_tutee_array);
+
+    // Difficulty factor goes from 1 to 5.
+    $difficulty_factor = round($average_score / 80) - 5;
+    
+    if($difficulty_factor === 0) {
+        $difficulty_factor = 1;
+    }
 
     //removes all questions with one instance
     $duplicateQuestionsCount = array_count_values($duplicateQuestions);
