@@ -7,6 +7,66 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 $arr_course_name = ["General Middle School Math (CP / H / Pre-AP)", "Algebra I (CP / H)", "Algebra II (CP / H)", "Geometry (CP / H)", "Trigonometry (CP / H)", "College Algebra (CP)", "Pre-Calculus (CP / H)", "Calculus (H)", "Calculus AB (AP)", "Calculus BC (AP)", "General Middle School Language Arts (CP / H / Pre-AP)", "Literature and Composition (CP / H)", "American Literature (CP / H)", "British Literature (CP / H)", "World Literature (CP / H)", "English Lang and Comp (AP)", "English Lit and Comp (AP)", "Earth and Space Science (MS)", "Life Science (MS)", "Physical Science (CP / H)", "Physics (CP / H)", "Physics I (AP)", "Physics II (AP)", "Physics C: Mechanics (AP)", "Physics C: Electricity and Magnetism (AP)", "Chemistry (CP / H)", "Chemistry (AP)", "Biology (CP / H)", "Biology (AP)", "Environmental Science (CP / H)", "Environmental Science (AP)", "Organic Chemistry (H)", "Human Anatomy and Physiology (H)", "World History (MS / CP / H)", "Civics (MS)", "American History (CP / H)", "World History (CP / H)", "World History (AP)", "US History (CP / H)", "US History (AP)", "U.S. Government (CP / H)", "U.S. Government (AP)", "U.S. Economics (CP / H)", "U.S. Economics (AP)", "European History (AP)", "Human Geography (AP)", "Psychology (AP)"]; 
 
+
+function calculateDifficultyFactor($link, $id_tutee_array) {
+
+    $total_score = 0;
+
+    foreach($id_tutee_array as $tutee_id => $tutee_score) {
+
+        $tutee_math_score = getTuteeSATmathScore($link, $tutee_id);
+        $total_score += $tutee_math_score;
+
+    } 
+
+
+    // Calculate difficulty factor for the session
+    $average_score = $total_score / count($id_tutee_array);
+
+    // Difficulty factor goes from 1 to 5.
+    $difficulty_factor = round($average_score / 80) - 5;
+    
+    if($difficulty_factor === 0) {
+        $difficulty_factor = 1;
+    }
+
+    return($difficulty_factor);
+}
+
+function getDifficultyFactor($link, $sid) {
+    $sql = "SELECT difficulty_factor FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_sid);
+    $param_sid = $sid;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){
+        $array_data = json_decode($result, true);
+
+        return($array_data);
+    
+    }
+}
+
+
+function updateDifficultyFactor($link, $difficulty_factor, $sid) {
+    $sql = "UPDATE sep_sessions SET difficulty_factor = ? WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "ii", $param_factor, $param_sid);
+    $param_factor = $difficulty_factor;
+    $param_sid = $sid;
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+
+
 //General functions
 function getEnlistedTutors($pdo, $cid, $type) {
     //Type IDs
