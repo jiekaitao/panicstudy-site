@@ -491,14 +491,11 @@ $uidv = $_GET['id'];
 
                 <ul class="job-listings" style='width: 80%;'>
                     <?php
-                    $sql = 'SELECT session_id FROM sep_sessions WHERE id_tutor_math="' . (int)$uidv . '" OR id_tutor_grammar="' . (int)$uidv . '" OR id_tutor = "'. (int)$uidv .'" ORDER BY time_stamp DESC';
 
-                    $result = mysqli_query($link, $sql);
-                    $num_rows = mysqli_num_rows($result);
-
-                    $i = 0;
-                    while ($row = mysqli_fetch_assoc($result)) {
-                    $i++;
+                    $stmt = $pdo->prepare('SELECT session_id FROM sep_sessions WHERE id_tutor_math = ? OR id_tutor_grammar = ? OR id_tutor = ? ORDER BY time_stamp DESC');
+                    $stmt->execute([$uidv, $uidv, $uidv]);
+                    $num_rows = $stmt->rowCount(); 
+                    while ($row = $stmt->fetch()) {
 
                     $sidvv = $row['session_id'];
                     $session_typevv = getSessionType($link, $sidvv);
@@ -593,7 +590,7 @@ $uidv = $_GET['id'];
                                     <br>
                                     <h5><b>Initial SAT/ACT Tutor Online Training + Quiz</b></h5>
                                     <br>
-                                    <i>The training includes information such as proper SAT tutoring techniques (Ex. active studying, spaced repetition, and the Feynman technique). This 30-min credit is only awarded after <?php echo htmlspecialchars($namev); ?> tutors at least one SAT or ACT group session.</i>
+                                    <i>The training includes information such as proper SAT tutoring techniques (Ex. active studying, spaced repetition, and the Feynman technique). This 30-min credit is only awarded after <?php echo htmlspecialchars($name); ?> tutors at least one SAT or ACT group session.</i>
                                 </div>
                                 <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
                                 </div>
