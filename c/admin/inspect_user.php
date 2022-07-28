@@ -350,14 +350,14 @@ $uidv = $_GET['id'];
 
                         <?php if($session_typevv != "SUBJECT") { ?>
 
-                        <u><strong style='color: cornflowerblue;'>Math Tutor</strong></u> <?php
+                        <u><strong style='color: cornflowerblue;'>Math Tutor</strong></u> <br> <?php
                         print(getName($link, getEmail($link, getSessionMathTutor($link, $last_session))));
                         ?>
                         </strong>
 
                         <br>
 
-                        <u><strong style='color: cornflowerblue;'>Grammar Tutor</strong></u> <?php
+                        <u><strong style='color: cornflowerblue;'>Grammar Tutor</strong></u> <br> <?php
                         print(getName($link, getEmail($link, getSessionGrammarTutor($link, $last_session))));
                         ?>
                         </strong>
