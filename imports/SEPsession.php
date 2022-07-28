@@ -8,7 +8,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 $arr_course_name = ["General Middle School Math (CP / H / Pre-AP)", "Algebra I (CP / H)", "Algebra II (CP / H)", "Geometry (CP / H)", "Trigonometry (CP / H)", "College Algebra (CP)", "Pre-Calculus (CP / H)", "Calculus (H)", "Calculus AB (AP)", "Calculus BC (AP)", "General Middle School Language Arts (CP / H / Pre-AP)", "Literature and Composition (CP / H)", "American Literature (CP / H)", "British Literature (CP / H)", "World Literature (CP / H)", "English Lang and Comp (AP)", "English Lit and Comp (AP)", "Earth and Space Science (MS)", "Life Science (MS)", "Physical Science (CP / H)", "Physics (CP / H)", "Physics I (AP)", "Physics II (AP)", "Physics C: Mechanics (AP)", "Physics C: Electricity and Magnetism (AP)", "Chemistry (CP / H)", "Chemistry (AP)", "Biology (CP / H)", "Biology (AP)", "Environmental Science (CP / H)", "Environmental Science (AP)", "Organic Chemistry (H)", "Human Anatomy and Physiology (H)", "World History (MS / CP / H)", "Civics (MS)", "American History (CP / H)", "World History (CP / H)", "World History (AP)", "US History (CP / H)", "US History (AP)", "U.S. Government (CP / H)", "U.S. Government (AP)", "U.S. Economics (CP / H)", "U.S. Economics (AP)", "European History (AP)", "Human Geography (AP)", "Psychology (AP)"]; 
 
 
-function calculateDifficultyFactor($link, $id_tutee_array) {
+/*function calculateDifficultyFactor($link, $id_tutee_array) {
 
     $total_score = 0;
 
@@ -32,7 +32,7 @@ function calculateDifficultyFactor($link, $id_tutee_array) {
     return($difficulty_factor);
 }
 
-/* function getDifficultyFactor($link, $sid) {
+ function getDifficultyFactor($link, $sid) {
     $sql = "SELECT difficulty_factor FROM sep_sessions WHERE session_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_sid);
@@ -47,7 +47,7 @@ function calculateDifficultyFactor($link, $id_tutee_array) {
         return($array_data);
     
     }
-}
+} 
 
 
 function updateDifficultyFactor($link, $difficulty_factor, $sid) {
