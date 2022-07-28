@@ -313,6 +313,11 @@ function matchmake_sat($link, $pdo, $club_id) {
 
 
         if(addSEPsessionSAT($link, $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating, $cid, $tutor1, $tutor2)) {
+            //Calculate difficulty factor session
+            $sid = getLastSessionID($link, $user_id_grammar_tutor);
+            $difficulty_factor = calculateDifficultyFactor($link, $finalTutees);
+            updateDifficultyFactor($link, $difficulty_factor, $sid);
+
             //Send email notifying everyone
             $emailList = array();
             $emailList = $finalTutees;

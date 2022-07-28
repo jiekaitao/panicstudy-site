@@ -38,7 +38,10 @@ $id_tutee_array = getTuteeIDarray($link, $sid);
 
 if(($question_pool = getQuestionPool($link, $sid)) == "") {
 
-  $question_pool = formQuestionPool($link, $id_tutee_array);
+  $difficulty_factor = getDifficultyFactor($link, $sid);
+  $question_pool = formQuestionPool($link, $id_tutee_array, $difficulty_factor);
+
+  
   updateQuestionPool($link, json_encode($question_pool), $sid);
 
 }

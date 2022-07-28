@@ -17,6 +17,31 @@ function getQuestionPool($link, $sid) {
     }
 }
 
+function calculateDifficultyFactor($link, $id_tutee_array) {
+
+    $total_score = 0;
+
+    foreach($id_tutee_array as $tutee_id => $tutee_score) {
+
+        $tutee_math_score = getTuteeSATmathScore($link, $tutee_id);
+        $total_score += $tutee_math_score;
+
+    } 
+
+
+    // Calculate difficulty factor for the session
+    $average_score = $total_score / count($id_tutee_array);
+
+    // Difficulty factor goes from 1 to 5.
+    $difficulty_factor = round($average_score / 80) - 5;
+    
+    if($difficulty_factor === 0) {
+        $difficulty_factor = 1;
+    }
+
+    return($difficulty_factor);
+}
+
 function getDifficultyFactor($link, $sid) {
     $sql = "SELECT difficulty_factor FROM question_pools WHERE session_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -52,12 +77,10 @@ function updateDifficultyFactor($link, $difficulty_factor, $sid) {
 
 
 
-function formQuestionPool($link, $id_tutee_array) {
+function formQuestionPool($link, $id_tutee_array, $difficulty_factor) {
 
     //Find duplicate questions, prioritize them.
     $duplicateQuestions = array();
-
-    $total_score = 0;
 
         foreach($id_tutee_array as $tutee_id => $tutee_score) {
 
@@ -65,10 +88,8 @@ function formQuestionPool($link, $id_tutee_array) {
 
             foreach($due_questionsv as $array) {
 
-                    //Add one instance of this thingy (suppress warnings of not dupplicate)
-                    @array_push($duplicateQuestions, $array["Q"]);
-                    $tutee_math_score = getTuteeSATmathScore($link, $tutee_id);
-                    $total_score += $tutee_math_score;
+                //Add one instance of this thingy (suppress warnings of not dupplicate)
+                @array_push($duplicateQuestions, $array["Q"]);
 
             }
 
@@ -88,17 +109,6 @@ function formQuestionPool($link, $id_tutee_array) {
             }
         }
     }
-
-    // Calculate difficulty factor for the session
-    $average_score = $total_score / count($id_tutee_array);
-    
-    // Difficulty factor goes from 1 to 5.
-    $difficulty_factor = round($average_score / 80) - 5;
-    
-    if($difficulty_factor === 0) {
-        $difficulty_factor = 1;
-    }
-
 
 
     $question_pool = $duplicateQuestions;
