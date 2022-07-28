@@ -378,6 +378,8 @@ $uidv = $_GET['id'];
 
                         <?php } else { ?>
 
+                        <br>
+
                         <u><strong style='color: darkcyan;'>Tutee</strong></u> <?php
                         $tutee = getTuteeID($link, $last_session);
                         $namev = getName($link, getUsername($link, $tutee));
@@ -511,6 +513,7 @@ $uidv = $_GET['id'];
                                     $formattedDate = date("F j, Y", getAgreedTime($link, $sidvv));
                                     echo htmlspecialchars($formattedDate); ?></h2>
 
+                                    <br>
 
                                     <?php if($session_typevv != "SUBJECT") { ?>
                                     <u><strong style='color: darkcyan;'>Tutees</strong></u> <?php
@@ -523,6 +526,8 @@ $uidv = $_GET['id'];
                                     </strong>
 
                                     <?php } else { ?>
+
+                                    <br>
 
                                     <u><strong style='color: darkcyan;'>Tutee</strong></u> <?php
                                     $tutee = getTuteeID($link, $sidvv);
