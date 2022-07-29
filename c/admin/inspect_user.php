@@ -13,11 +13,13 @@ $showLoader = true;
 
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_pdo.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/SEPsession.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
+
+$uidv = $_GET['id'];
 
 if(!checkLI()) {
     die("<b>Sorry!</b> You were signed out to prevent someone else from using your account. (Inactivity)");
@@ -28,16 +30,14 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 //Two checks: For admin and for shared clubID
 if ($_SESSION['status'] != "admin") {
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'');
-    exit();
+    die("<b>Error 39rjcxx3</b> You are not an admin.");
 }
 
-if ($_SESSION['cid'] !== getUserClubID($link, $_GET['id'])) {
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'');
-    exit();
+if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
+    die("<b>Error 993x3c</b> CID mismatch");
 }
 
-$uidv = $_GET['id'];
+
 
 
 ?>

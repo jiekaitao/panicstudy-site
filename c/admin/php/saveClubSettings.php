@@ -15,16 +15,25 @@ if($_SERVER["REQUEST_METHOD"] != "POST"){
 $domain = $_SESSION['domain'];
 $club_id = $_SESSION['cid'];
 
-if($_POST['enable_clubspace'] == "y") {
-    $newBool = 1;
-} else {
-    $newBool = 0;
-}
-
+if($_POST['enable_clubspace'] == "y") { $newBool = 1; } else { $newBool = 0; }
 $oldBool = getClubSpaceBool($link, $_SESSION['cid']);
 if($newBool != $oldBool) {
 
     if(updateClubSpace($link, $newBool, $club_id)) {
+        $_SESSION['informationUpdated'] = "true";
+    }
+
+}
+
+
+
+
+
+if($_POST['enable_class_help'] == "y") { $newBool = 1; } else { $newBool = 0; }
+$oldBool = getClassHelpBool($link, $_SESSION['cid']);
+if($newBool != $oldBool) {
+
+    if(updateClassHelpBool($link, $newBool, $club_id)) {
         $_SESSION['informationUpdated'] = "true";
     }
 

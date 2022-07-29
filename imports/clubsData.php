@@ -440,25 +440,23 @@ function getClubState($link, $domainORclubid) {
     }
 }
 
-/*function getClubType($link, $domainORclubid) {    
-    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
-    $sql = "SELECT type FROM clubs WHERE domain = ? OR club_id = ?";
+function getClassHelpBool($link, $club_id) {    
+    $sql = "SELECT class_help FROM clubs WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "si", $param_domain, $param_clubid);
-    $param_domain = $domainORclubid;
-    $param_clubid = $domainORclubid;
+    mysqli_stmt_bind_param($stmt, "i", $param_clubid);
+    $param_clubid = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $club_typeFunc);
+    mysqli_stmt_bind_result($stmt, $output);
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
-    return $club_typeFunc;
+    return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
-}*/
+}
 
 function getClubSpaceBool($link, $domainORclubid) {    
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
@@ -760,6 +758,23 @@ function updateClubNote($link, $newNote, $club_id) {
 //Table has boolean value, which is actualy "tiny int"
 function updateClubSpace($link, $bool, $club_id) {
     $sql = "UPDATE clubs SET club_space = ? WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "ii", $param_bool, $param_clubid);
+    $param_bool = $bool;
+    $param_clubid = $club_id;
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+
+
+//Table has boolean value, which is actualy "tiny int"
+function updateClassHelpBool($link, $bool, $club_id) {
+    $sql = "UPDATE clubs SET class_help = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_bool, $param_clubid);
     $param_bool = $bool;

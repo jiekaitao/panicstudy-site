@@ -189,7 +189,7 @@ function checkSubjectTutoringMisc() { ?>
 
 
 
-function checkClubMisc() { ?>
+function checkClubMisc($link) { ?>
 
 
   <li class="has-children">   
@@ -197,6 +197,7 @@ function checkClubMisc() { ?>
   if (
   
   $_SESSION['page']=='Introspect' || 
+  $_SESSION['page']=='class Help Listings' || 
   $_SESSION['page']=='clubspace') { ?>
   
   <a href="#" class="active">Club</a><?php } else { ?>
@@ -205,7 +206,15 @@ function checkClubMisc() { ?>
 
   <ul class="dropdown">
       <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/inspect">Inspect My Club</a></li>
-      <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom">Visit My Club Space</a></li>
+
+      <?php if(getClubSpaceBool($link, $_SESSION['cid'])) { ?>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom">Visit My Club Space</a></li>
+      <?php } ?>
+      
+      <?php if(getClassHelpBool($link, $_SESSION['cid'])) { ?>
+        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/classhelp">Class Help Listings</a></li>
+      <?php } ?>
+      
     </ul>
 </li>
 
@@ -449,7 +458,7 @@ if($headerMode == 2) {
 
             checkSubjectTutoringMisc();
 
-            checkClubmisc(); 
+            checkClubmisc($link); 
 
 
             if($_SESSION['status']=="admin") {

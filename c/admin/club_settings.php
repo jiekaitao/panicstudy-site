@@ -157,6 +157,38 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
                   </td>
               </tr>
+
+
+
+
+
+
+              <tr style='background-color: white;'>
+                  <td><b>Class Help Listings</b></td>
+                  <td>Club admins can create class help listings. <br>(Eg. Help with lab cleanup) 
+                  <br>
+                  <br>
+                  Class help listings are displayed by time-priority. (Oldest listings are displayed first)
+                  </td>
+                  
+
+                  <td>
+                    <div class="custom-control custom-checkbox">
+                    <center>
+                      <!-- Rounded switch -->
+                      <label class="switch">
+                        <?php if(getClassHelpBool($link, $_SESSION['cid'])) { ?>
+                        <input type="checkbox" name="enable_class_help" value="y" checked>
+                        <?php } else { ?>
+                        <input type="checkbox" name="enable_class_help" value="y">
+                        <?php } ?>
+                        <span class="slider round"></span>
+                      </label>
+                      <br>
+                    </center>
+
+                  </td>
+              </tr>
                   
 
 
