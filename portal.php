@@ -20,7 +20,6 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
 ?>
 
-<!-- Portal Page Style (May be imported starting with 1.5a) -->
 <style>
   ::-webkit-scrollbar {
     display: none !important;
@@ -596,7 +595,7 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
       </a>
     <?php } else { ?>
 
-      <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom" style='opacity: 0; height: 50%; pointer-events: none;'>
+      <a class="cardf grid-container" href="#" style='opacity: 0; height: 50%; pointer-events: none;'>
         <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
         <div class="cardf__content">
           <p class="cardf__category">Clubs</p>
@@ -606,6 +605,8 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
     <?php } ?>
 
+
+    <?php if (getClassHelpBool($link, $_SESSION['cid']) == true) { ?>
     <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/classhelp" style='opacity: 0.95; height: 50%;'>
       <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
       <div class="cardf__content">
@@ -613,6 +614,20 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
         <h3 class="cardf__heading">View<span style='opacity: 0'>f</span>Class Help<span style='opacity: 0'>f</span>Listings</h3>
       </div>
     </a>
+
+    <?php } else { ?>
+
+    <a class="cardf grid-container" href="#" style='opacity: 0; height: 50%; pointer-events: none;'>
+    <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
+      <div class="cardf__content">
+        <p class="cardf__category">Clubs</p>
+        <h3 class="cardf__heading">View<span style='opacity: 0'>f</span>Class Help<span style='opacity: 0'>f</span>Listings</h3>
+      </div>
+    </a>
+
+    <?php } ?>
+
+
 
 
     <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/inspect" style='opacity: 0.95; height: 50%;'>
@@ -656,13 +671,40 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
 
 
-<?php if ($_SESSION['admin_disabled'] == "yep :(") {
+<?php if ($_SESSION['admin_disabled'] == "chatroom") {
   $_SESSION['admin_disabled'] = "null";
   //Origin: chatroom.php
 ?>
   <script>
     $.toast({
-      text: "Sorry! Your club's administrators has disabled this chatroom.", // Text that is to be shown in the toast
+      text: "Sorry! Your club's administrators have disabled the clubspace.", // Text that is to be shown in the toast
+      heading: 'Error', // Optional heading to be shown on the toast
+      icon: 'error', // Type of toast icon
+      showHideTransition: 'slide', // fade, slide or plain
+      allowToastClose: true, // Boolean value true or false
+      hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+      stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+      position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+
+
+
+      textAlign: 'left', // Text alignment i.e. left, right or center
+      loader: true, // Whether to show loader or not. True by default
+      loaderBg: '#9ec600', // Background color of the toast loader
+    });
+  </script>
+<?php } ?>
+
+
+
+
+<?php if ($_SESSION['admin_disabled'] == "chatroom") {
+  $_SESSION['admin_disabled'] = "null";
+  //Origin: chatroom.php
+?>
+  <script>
+    $.toast({
+      text: "Sorry! Your club's administrators have disabled class help listings.", // Text that is to be shown in the toast
       heading: 'Error', // Optional heading to be shown on the toast
       icon: 'error', // Type of toast icon
       showHideTransition: 'slide', // fade, slide or plain

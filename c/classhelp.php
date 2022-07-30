@@ -1,244 +1,396 @@
-<?php 
-
+<?php
 session_start();
 $_SESSION['page'] = "class Help Listings";
 
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 // Check if the user is logged in, if not then redirect to login page.
 checkLI("login");
 
 //database config/password info
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_pdo.php");
 
-//Check if user is banned
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkBanned.php");
-
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 //sendgrind (emails)
-require $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
+require $_SERVER['DOCUMENT_ROOT'] . '/vendor/autoload.php';
 
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+if (getClassHelpBool($link, $_SESSION['cid']) == 0) {
+  $_SESSION['admin_disabled'] = "class help";
+  header('Location: https://' . $_SERVER["HTTP_HOST"] . '/portal');
+  exit();
+}
+
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 $uid = $_SESSION['id'];
 
-
-
-$totalClubHours = getClubTotalHours($link, $_SESSION['cid']);
-$countSessions = getClubSessionsTaughtCount($link, $_SESSION['cid']);
-$clubDomain = getClubDomain($link, $_SESSION['cid']);
-$clubState = ucfirst(strtolower($us_state_names[getClubState($link, $_SESSION['cid'])]));
-$memberCount = getClubUserCount($link, $_SESSION['cid']);
-$clubSchool = getClubSchool($link, $_SESSION['cid']);
-
-
-$created_at_unparsed = intval(getClubFoundingDate($link, $_SESSION['cid']));
-$date = new DateTime();
-$date->setTimestamp($created_at);
-$yearFounded = $date->format('Y');
-
-
-
 ?>
 
 
 
-<head>
-    <style>
-        #myInput {
-        background-image: url('/css/searchicon.png'); /* Add a search icon to input */
-        background-position: 10px 12px; /* Position the search icon */
-        background-repeat: no-repeat; /* Do not repeat the icon image */
-        width: 100%; /* Full-width */
-        font-size: 16px; /* Increase font-size */
-        padding: 12px 20px 12px 40px; /* Add some padding */
-        border: 1px solid #ddd; /* Add a grey border */
-        margin-bottom: 12px; /* Add some space below the input */
-        }
 
-        #myTable {
-        border-collapse: collapse; /* Collapse borders */
-        width: 100%; /* Full-width */
-        border: 1px solid #ddd; /* Add a grey border */
-        font-size: 18px; /* Increase font-size */
-        }
+<style>
+  table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
 
-        #myTable th, #myTable td {
-        text-align: left; /* Left-align text */
-        padding: 12px; /* Add padding */
-        }
+  td,
+  th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
 
-        #myTable tr {
-        /* Add a bottom border to all table rows */
-        border-bottom: 1px solid #ddd; 
-        }
+  tr:nth-child(even) {
+    background-color: #dddddd;
+  }
 
-        #myTable tr.header, #myTable tr:hover {
-        /* Add a grey background color to the table header and on hover */
-        background-color: #f1f1f1;
-        }
+  .pane {
+    display: inline-block;
+    overflow-y: scroll;
+    max-height: 600px;
+    width: 1170px;
+  }
 
 
+  select {
+
+    /* styling */
+    background-color: white;
+    border: thin solid black;
+    border-radius: 4px;
+    display: inline-block;
+    font: inherit;
+    line-height: 1.5em;
+    padding: 0.5em 3.5em 0.5em 1em;
+
+    /* reset */
+
+    margin: 0;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+  }
+
+
+  /* arrows */
+
+  select.classic {
+    background-image:
+      linear-gradient(45deg, transparent 50%, green 50%),
+      linear-gradient(135deg, green 50%, transparent 50%),
+      linear-gradient(to right, lime, lime);
+    background-position:
+      calc(100% - 20px) calc(1em + 2px),
+      calc(100% - 15px) calc(1em + 2px),
+      100% 0;
+    background-size:
+      5px 5px,
+      5px 5px,
+      2.5em 2.5em;
+    background-repeat: no-repeat;
+  }
+
+  select.classic:focus {
+    background-image:
+      linear-gradient(45deg, white 50%, transparent 50%),
+      linear-gradient(135deg, transparent 50%, white 50%),
+      linear-gradient(to right, gray, gray);
+    background-position:
+      calc(100% - 15px) 1em,
+      calc(100% - 20px) 1em,
+      100% 0;
+    background-size:
+      5px 5px,
+      5px 5px,
+      2.5em 2.5em;
+    background-repeat: no-repeat;
+    border-color: grey;
+    outline: 0;
+  }
 
 
 
-        table {
-          font-family: arial, sans-serif;
-          border-collapse: collapse;
-          width: 100%;
-        }
 
-        td, th {
-          border: 1px solid #dddddd;
-          text-align: left;
-          padding: 8px;
-        }
+  select.round {
+    background-image:
+      linear-gradient(45deg, transparent 50%, gray 50%),
+      linear-gradient(135deg, gray 50%, transparent 50%),
+      radial-gradient(#ddd 70%, transparent 72%);
+    background-position:
+      calc(100% - 20px) calc(1em + 2px),
+      calc(100% - 15px) calc(1em + 2px),
+      calc(100% - .5em) .5em;
+    background-size:
+      5px 5px,
+      5px 5px,
+      1.5em 1.5em;
+    background-repeat: no-repeat;
+  }
 
-        tr:nth-child(even) {
-          background-color: #dddddd;
-        }
+  select.round:focus {
+    background-image:
+      linear-gradient(45deg, white 50%, transparent 50%),
+      linear-gradient(135deg, transparent 50%, white 50%),
+      radial-gradient(gray 70%, transparent 72%);
+    background-position:
+      calc(100% - 15px) 1em,
+      calc(100% - 20px) 1em,
+      calc(100% - .5em) .5em;
+    background-size:
+      5px 5px,
+      5px 5px,
+      1.5em 1.5em;
+    background-repeat: no-repeat;
+    border-color: green;
+    outline: 0;
+  }
 
-        .pane {
-          display: inline-block;
-          overflow-y: scroll;
-          max-height: 600px;
-          width: 1170px;
-        }
+
+
+
+
+  select.minimal {
+    background-image:
+      linear-gradient(45deg, transparent 50%, gray 50%),
+      linear-gradient(135deg, gray 50%, transparent 50%),
+      linear-gradient(to right, #ccc, #ccc);
+    background-position:
+      calc(100% - 20px) calc(1em + 2px),
+      calc(100% - 15px) calc(1em + 2px),
+      calc(100% - 2.5em) 0.5em;
+    background-size:
+      5px 5px,
+      5px 5px,
+      1px 1.5em;
+    background-repeat: no-repeat;
+  }
+
+  select.minimal:focus {
+    background-image:
+      linear-gradient(45deg, green 50%, transparent 50%),
+      linear-gradient(135deg, transparent 50%, green 50%),
+      linear-gradient(to right, #ccc, #ccc);
+    background-position:
+      calc(100% - 15px) 1em,
+      calc(100% - 20px) 1em,
+      calc(100% - 2.5em) 0.5em;
+    background-size:
+      5px 5px,
+      5px 5px,
+      1px 1.5em;
+    background-repeat: no-repeat;
+    border-color: green;
+    outline: 0;
+  }
+
+
+  select:-moz-focusring {
+    color: transparent;
+    text-shadow: 0 0 0 #000;
+  }
+
+
+
+  #myInput {
+    background-image: url('/css/searchicon.png');
+    /* Add a search icon to input */
+    background-position: 10px 12px;
+    /* Position the search icon */
+    background-repeat: no-repeat;
+    /* Do not repeat the icon image */
+    width: 100%;
+    /* Full-width */
+    font-size: 16px;
+    /* Increase font-size */
+    padding: 12px 20px 12px 40px;
+    /* Add some padding */
+    border: 1px solid #ddd;
+    /* Add a grey border */
+    margin-bottom: 12px;
+    /* Add some space below the input */
+  }
+
+  #myTable {
+    border-collapse: collapse;
+    /* Collapse borders */
+    width: 100%;
+    /* Full-width */
+    border: 1px solid #ddd;
+    /* Add a grey border */
+    font-size: 18px;
+    /* Increase font-size */
+  }
+
+  #myTable th,
+  #myTable td {
+    text-align: left;
+    /* Left-align text */
+    padding: 12px;
+    /* Add padding */
+  }
+
+  #myTable tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd;
+  }
+
+  #myTable tr.header,
+  #myTable tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+  }
+
+  table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  td,
+  th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
+
+  tr:nth-child(even) {
+    background-color: #dddddd;
+  }
+
+
+  .pane {
+    display: inline-block;
+    overflow-y: scroll;
+    max-height: 900px;
+    width: 1170px;
+  }
 </style>
-</head>
 
-    
+
+
 
 <!-- HOME -->
 <section class="section-hero overlay inner-page bg-image" style="background-image: url('/images/portal-bottom-row-bg.jpeg');" id="home-section">
-    <div class="container">
+  <div class="container">
     <div class="row">
-        <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Club Inspect | <?php echo htmlspecialchars(getClubSchool($link, $_SESSION['cid'])); ?></h1>
+      <div class="col-md-7">
+        <h1 class="text-white font-weight-bold">Class Help Listings</h1>
         <div class="custom-breadcrumbs">
-            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a> 
-            <span class="mx-2 slash">/</span>
-            <span class="text-white"><strong>Club Inspect</strong></span>
+          <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a>
+          <span class="mx-2 slash">/</span>
+          <span class="text-white"><strong>Class Help Listings</strong></span>
         </div>
-        </div>
+      </div>
     </div>
-    </div>
+  </div>
 </section>
-</head>
 
 
+<?php if ($_SESSION['status'] === "admin") { ?>
+<br>
+<br>
+<br>
+  <div class="container" style='border-radius: 15px; border-style: dashed; border-width: 1px;'>
+    <div style='margin: 15px;'>
+      <h5><b><i class="fa-solid fa-person-circle-check"></i> <span style='opacity: 0;'>fff</span> Administrators</b></h5>
+      <br>
+      <details>
+      <summary>        
+
+        <b>Click here</b> to expand the class help request form
+
+      </summary>
+      <div>
+      <br>
+      <form action="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/admin/php/class_help_submit" method="post">
+        <div class="form-group">
+          <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
+          <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Class Name" value="<?php echo htmlspecialchars($_SESSION['name']); ?>" maxlength="50" required>
+        </div>
+        <div class="form-group">
+          <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
+          <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" maxlength="100" required>
+        </div>
+        <div class="form-group">
+          <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
+          <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" required>
+        </div>
+        <div class="form-group">
+          <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
+          <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500"  required>
+        </div>
+        <!--Select number of volunteers in form -->
+        <div class="form-group">
+          <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
+          <select class="form-control" style='width: 10%;' id="ch_volunteer_count" name="ch_volunteer_count" required>
+            <option value="">(Select)</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+          </select>
+          <br>
+
+        <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); ?>
+      </div>
+    </div>
+  </div>
+</div>
+<?php } ?>
 
 
-<body>
 <section class="site-section" id="accordion">
-      <div class="container">
-        
-        <div class="row accordion justify-content-center block__76208">
-          <div class="col-lg-12 ml-auto">
-            <br>
-            <br>
-            <b>Your Club's Information</b>
-            <br>
-            <p>More customization coming soon.</p>
+  <div class="container">
+    <b>Class Help Listings</b>
+    <br>
+    <p>Teachers can request for class help. If you reserve a session, the teacher will be notified. You can only reserve a maximum of three sessions at a time.</p>
 
-            <table>
-              <tr class="header">
-                <th style="width:40%;">Club School</th>
-                <th style="width:30%;">Club State</th>
-                <th style="width:20%;">Club ID</th>
-                <th style="width:10%;">Member Count</th>
-                <th style="width:10%;">Year Founded</th>
-              </tr>
+    <input type="text" style='width: 97.5%;' id="myInput" onkeyup="displayTable()" placeholder="Search for teachers..">
+    <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc;'>
+      <table id="myTable">
+        <tr class="header">
+          <th style="width:17.5%;">Teacher</th>
+          <th style="width:23%;">Description</th>
+          <th style="width:12.5%;">Location</th>
+          <th style="width:15.5%;">Time</th>
+          <th style="width:10%;">Spots</th>
+          <th style="width:21.5%;">Reserve</th>
+        </tr>
 
 
+        <?php for($i = 1; $i < 50; $i++) { ?>
+
+        <tr style='background-color: white;'>
+          <td>Teacher</td>
+          <td>Test description i need help with cleanup</td>
+          <td>Room 55</td>
+          <td>3:30 After Lunch</td>
+          <td>4/5 Taken</td>
+          <td>
+            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/reserve_class_help?req_id=<?php echo $req_id; ?>"><center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: green;"><span style='color: white;'>Reserve</span></button></center></a>
+          </td>
+        </tr>
+
+        <?php } ?>
 
 
-              <tr style='background-color: white;'>
-                <td><?php echo ucfirst(htmlspecialchars($clubSchool)) ?></td>
-                <td><?php echo htmlspecialchars($clubState) ?></td>
-                <td><?php echo htmlspecialchars($_SESSION['cid']) ?></td>
-                <td><?php echo htmlspecialchars($memberCount) ?></td>
-                <td><?php echo htmlspecialchars($yearFounded) ?></td>
-              </tr>
-
-            </table>
-
-
-          <br>
-          <hr>
-          <br>
-
-          <b>Student Tutoring Leader Board</b>
-            <br>
-            <p>Who has the most hours in your club? <?php if($_SESSION['status'] == "admin") { ?><i>You are currently logged in as an admin for your club so you can see the hours of other admins.</i><?php } ?></p>
-            <input type="text" style='width: 94.75%;' id="myInput" onkeyup="displayTable()" placeholder="Search for names..">
-
-
-            <table id="myTable">
-              <tr class="header">
-                <th style="width:50%;">Name</th>
-                <th style="width:50%;">Hours Tutored</th>
-              </tr>
-
-              <?php
-
-                if($_SESSION['status'] != "admin") {
-                  $sql = 'SELECT name, total_hours FROM users WHERE status="member" AND club_id = "'.$_SESSION['cid'].'" ORDER BY total_hours DESC';
-                } else {
-                  $sql = 'SELECT name, total_hours FROM users WHERE club_id = "'.$_SESSION['cid'].'" ORDER BY total_hours DESC';
-                }
-
-
-                $result=mysqli_query($link,$sql);
-                
-                while($row=mysqli_fetch_assoc($result)){
-                
-                $namev = $row['name'];
-                $total_hoursv = $row['total_hours'];
-                
-                
-
-              ?>
-
-
-              <tr>
-                <td><?php echo htmlspecialchars($namev) ?></td>
-                <td><?php echo htmlspecialchars(round($total_hoursv/60, 2)); ?></td>
-              </tr>
-
-            <?php } ?>
-
-            </table>
-
-            
-
-
-            <br>
-            <hr>
-            <br>
-            <b>Student Educator Program (SEP)</b>
-            <br>
-            <p>Listed below all of the Student Educator Program statistics for your club. </p>
-            <br>
-            <table>
-              <tr class="header">
-                <th style="width:50%;">Total Hours Tutored by Your Club</th>
-                <th style="width:50%;">Total Tutoring Sessions</th>
-              </tr>
-
-              <tr>
-                <td><?php echo htmlspecialchars(round($totalClubHours/60, 2)); ?></td>
-                <td><?php echo htmlspecialchars($countSessions); ?></td>
-              </tr>
-            </table>
-        <br>
-
-
-        </div>
-
-        
+      </table>
     </div>
-    </div>
+
+  </div>
+  <br>
 </section>
 
 
@@ -247,48 +399,34 @@ $yearFounded = $date->format('Y');
 
 
 
-<script>
-function displayTable() {
-  // Declare variables 
-  var input, filter, table, tr, td, i, txtValue;
-  input = document.getElementById("myInput");
-  filter = input.value.toUpperCase();
-  table = document.getElementById("myTable");
-  tr = table.getElementsByTagName("tr");
 
-  // Loop through all table rows, and hide those who don't match the search query
-  for (i = 0; i < tr.length; i++) {
-    td = tr[i].getElementsByTagName("td")[0];
-    if (td) {
-      txtValue = td.textContent || td.innerText;
-      if (txtValue.toUpperCase().indexOf(filter) > -1) {
-        tr[i].style.display = "";
-      } else {
-        tr[i].style.display = "none";
+<script>
+  function displayTable() {
+    // Declare variables 
+    var input, filter, table, tr, td, i, txtValue;
+    input = document.getElementById("myInput");
+    filter = input.value.toUpperCase();
+    table = document.getElementById("myTable");
+    tr = table.getElementsByTagName("tr");
+
+    // Loop through all table rows, and hide those who don't match the search query
+    for (i = 0; i < tr.length; i++) {
+      td = tr[i].getElementsByTagName("td")[0];
+      if (td) {
+        txtValue = td.textContent || td.innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+          tr[i].style.display = "";
+        } else {
+          tr[i].style.display = "none";
+        }
       }
-    } 
+    }
   }
-}
 </script>
 
 
-<?php if($_SESSION['directFullerViewForOwnClub'] == "true") { 
-$_SESSION['directFullerViewForOwnClub']="null";
-?>
-<script>
-    $.toast({
-    heading: 'Reminder',
-        text: "It seems that you are trying to inspect your own club. We redirected to your club's introspection page, which has more information accessibile to you. Alternatively, you can <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/club'>go back.",
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    });
-</script>
-<?php } 
 
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); 
+<?php
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
 ?>

@@ -23,36 +23,13 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </div>
     </section>
     
-    <section class="site-section pb-0">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-6 mb-5 mb-lg-0">
-            <a data-fancybox data-ratio="2" href="#" class="block__96788">
-              <!--span class="play-icon"><span class="icon-play"></span></span-->
-              <img src="images/password-protect.png" alt="Image" class="img-fluid img-shadow" style='height: 300px;'>
-            </a>
-          </div>
-          <div class="col-lg-5 ml-auto">
-            <h2 class="section-title mb-3">Data Security and Terms</h2>
-            <p class="lead">We take extensive measures to protect your data and information. We promise to never sell any of your data. We acknowledge that your business is our privilege, not our right.</p>
-            <p>All sensitive data is salted and GPU-hashed through PBKDF2 with 100k iterations.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 <hr>
     <section class="site-section pt-0">
       <div class="container" style='position: relative; margin-left: 9px;'>
-        <br>
-        <br>
-        <br>
-        <br>
         <div style="text-align: left; right: 100px; margin-left: 15px;">
 <h1>Terms and Conditions</h1>
 
 <p><b>Last updated:</b> July 24, 2022</p>
-
-<p style="color: red;">PANIC STUDY RESERVES THE RIGHT TO DISMISS ANY ACCOUNT FOR MISCONDUCT.</p>
 
 <p>Thank you for your consideration! Please read these terms and conditions carefully before signing up for a Panic Study account.</p>
 
@@ -61,11 +38,11 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <p>By signing up and using any chat or forums services on Panic Study, you assume full responsibility</p>
 <p>and full liability in the event that a misdemeanor is taken in offense by your school’s administrators.</p>
 <br>
-<h1>Advertising</h1>
+<!--h1>Advertising</h1>
 <h2>Panic Study's Endeavors</h2>
 <p>As of 7/24/2022, this website costs $35 a month to run. In order to alleviate the costs of running this web app,
-Panic Study installed ads. If we supersede this goal of $35, any remaining funds go to a targeted charitable organization.<br>
-  foundation. <br><br>
+Panic Study might  ads. If we supersede this goal of $35, any remaining funds go to a targeted charitable organization.<br>
+  foundation. <br><br-->
 
     <h1>Acknowledgement</h1>
     <p>These are the Terms and Conditions governing the use of this Service and the agreement that operates between You and Panic Study. These Terms and Conditions set out the rights and obligations of all users regarding the use of our services.</p>

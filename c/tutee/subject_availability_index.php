@@ -214,73 +214,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   text-shadow: 0 0 0 #000;
   }
 
-</style>
 
 
-    <!-- HOME -->
-    <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg');" id="home-section">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">Reserve a Subject Tutoring Session (Selection)</h1>
-            <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">This page was opened in a separate tab. To cancel your session reservation, <span style='color: lightblue;'>close this page.</span></a>
-            
-
-
-              <?php $settings_type = "subject tutee"; ?>
-
-              <?php if($tutor_code > 100) { $blocksettings = true; ?>
-              <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutor.</span>
-              <?php } ?>
-
-              <?php if($tutee_code > 100) { $blocksettings = true; ?>
-              <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutee.</span>
-              <?php } ?>
-
-              <?php if($tutor_code == 1) { $blocksettings = true; ?>
-              <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as an SAT tutor.</span>
-              <?php } ?>
-
-              <?php if($tutor_code == 2) { $blocksettings = true; ?>
-              <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as an ACT tutor.</span>
-              <?php } ?>
-
-              <?php if($tutor_code == 3) { $blocksettings = true; ?>
-              <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as a subject tutor.</span>
-              <?php } ?>
-
-              <?php if($tutee_code == 1) { $blocksettings = true; ?>
-              <br>
-              <span class="mx-2 slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get SAT tutoring.</span>
-              <?php } ?>
-
-              <?php if($tutee_code == 2) { $blocksettings = true; ?>
-              <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get ACT tutoring.</span>
-              <?php } ?>
-
-              <?php /* if($tutee_code == 3) { $blocksettings = true; ?>
-              <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get subject tutoring.</span>
-              <?php } */ ?>
-
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-<br>
-<br>
-<br>
-
-
-<style>
     #myInput {
     background-image: url('/css/searchicon.png'); /* Add a search icon to input */
     background-position: 10px 12px; /* Position the search icon */
@@ -371,7 +306,74 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       max-height: 900px;
       width: 1170px;
     }
+
 </style>
+
+
+    <!-- HOME -->
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg');" id="home-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7">
+            <h1 class="text-white font-weight-bold">Reserve a Subject Tutoring Session (Selection)</h1>
+            <div class="custom-breadcrumbs">
+            <span class="mx-2 slash">This page was opened in a separate tab. To cancel your session reservation, <span style='color: lightblue;'>close this page.</span></a>
+            
+
+
+              <?php $settings_type = "subject tutee"; ?>
+
+              <?php if($tutor_code > 100) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutor.</span>
+              <?php } ?>
+
+              <?php if($tutee_code > 100) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutee.</span>
+              <?php } ?>
+
+              <?php if($tutor_code == 1) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as an SAT tutor.</span>
+              <?php } ?>
+
+              <?php if($tutor_code == 2) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as an ACT tutor.</span>
+              <?php } ?>
+
+              <?php if($tutor_code == 3) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as a subject tutor.</span>
+              <?php } ?>
+
+              <?php if($tutee_code == 1) { $blocksettings = true; ?>
+              <br>
+              <span class="mx-2 slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get SAT tutoring.</span>
+              <?php } ?>
+
+              <?php if($tutee_code == 2) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get ACT tutoring.</span>
+              <?php } ?>
+
+              <?php /* if($tutee_code == 3) { $blocksettings = true; ?>
+              <br>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get subject tutoring.</span>
+              <?php } */ ?>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<br>
+<br>
+<br>
+
+
+
 </section>
 
 <section class="site-section" id="accordion" style="position: relative; bottom: 100px; <?php if($blocksettings) { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?> ">
@@ -419,7 +421,7 @@ foreach($arr_enlisted_tutors as $tutor) {
 <b>Reserve a Tutoring Session</b>
 <br>
 <p>To reserve a session, search for the subject you would like tutoring in. There may not be availability for the subject or the subject may be disabled by your school's administrators.</p>
-            <input type="text" style='width: 94.75%;' id="myInput2" onkeyup="displayTable()" placeholder="Search for courses..">
+            <input type="text" style='width: 97.5%;' id="myInput2" onkeyup="displayTable()" placeholder="Search for courses..">
 
             <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc'>
             <table id="myTable2">
@@ -475,10 +477,10 @@ foreach($arr_enlisted_tutors as $tutor) {
 
                     <center>
                     <?php if($availability_index[$i] == 1) { ?>
-                        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/reserve_subject_session?subject_id=<?php echo $i; ?>"><center><button type="button" class="btn btn-danger" style="max-height: 80px; width: 120px; position: relative; background-color: green;">Reserve Tutoring Session</button></center></a>
+                        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/reserve_subject_session?subject_id=<?php echo $i; ?>"><center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: green;"><span style='color: white;'>Reserve Tutoring Session</span></button></center></a>
                     <?php } else { ?> 
                         <div style='pointer-events: none;'>
-                            <a href="#"><center><button type="button" class="btn btn-danger" style="max-height: 80px; width: 120px; position: relative; background-color: black; cursor: not-allowed;">Unavailable</button></center></a>
+                            <a href="#"><center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: black; cursor: not-allowed;"><span style='color: white;'>Unavailable</span></button></center></a>
                         </div>
                     <?php } ?>
 

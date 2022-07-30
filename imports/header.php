@@ -30,6 +30,7 @@ function getHeaderMode() {
   $_SESSION['page']=='Manage Admins' ||
   $_SESSION['page']=='Manage Club' ||
   $_SESSION['page']=='SAT/ACT Tutoring' ||
+  $_SESSION['page']=='class Help Listings' ||
   $_SESSION['page']=='Subject Tutoring' ||
   $_SESSION['page']=='Getting Started as an SAT/ACT Tutor' ||
   $_SESSION['page']=='Check Hours Admin') { 
@@ -100,6 +101,7 @@ function checkMisc() {
   $_SESSION['page']=='login' || 
   $_SESSION['page']=='captcha' || 
   $_SESSION['page']=='terms' || 
+  $_SESSION['page']=='security' || 
   $_SESSION['page']=='manage-clubs' || 
   $_SESSION['page']=='verification' || 
   $_SESSION['page']=='inviting' || 
