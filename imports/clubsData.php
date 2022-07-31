@@ -161,6 +161,25 @@ function getClubID($link, $domain) {
     }
 }
 
+
+function getClubIDfromUserID($link, $uid) {
+    $sql = "SELECT club_id FROM users WHERE id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param);
+    $param = $uid;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $result;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
 function getClubIDfromSchoolCode($link, $school_code) {
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     //Input is rivieraschools.com or 3
@@ -445,6 +464,44 @@ function getClassHelpBool($link, $club_id) {
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_clubid);
     $param_clubid = $club_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $output);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $output;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
+
+function getClassHelpListingClubID($link, $request_id) {    
+    $sql = "SELECT club_id FROM class_help_requests WHERE request_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param);
+    $param = $request_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $output);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $output;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
+
+function getClassHelpNotifySetting($link, $request_id) {    
+    $sql = "SELECT notify_new_signup FROM class_help_requests WHERE request_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param);
+    $param = $request_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if(mysqli_stmt_num_rows($stmt) == 1) {

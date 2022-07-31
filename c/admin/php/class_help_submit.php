@@ -34,12 +34,47 @@ foreach($check_isset as $var) {
 
 $ch_teacher_name = substr($ch_teacher_name,0,50);
 $ch_request_location = substr($ch_request_location,0,100);
-$ch_request_time = substr($ch_teacher_name,0,100);
-$ch_request_description = substr($ch_teacher_name,0,500);
+$ch_request_time = substr($ch_request_time,0,100);
+$ch_request_description = substr($ch_request_description,0,500);
 $ch_volunteer_count = intval($ch_volunteer_count);
 
-if(!in_array($ch_volunteer_count, range(1, 10))) {
+if(!in_array($ch_volunteer_count, range(1, 100))) {
     $_SESSION['red_general'] = "Volunteer count not in range of 1-10.";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/classhelp');
 }
+
+
+if($_POST['notify_me'] === 'y') {
+    $notify_me = 1;
+} else {
+    $notify_me = 1;
+}
+
+
+$sql = "INSERT INTO class_help_requests (teacher_name, description, location, time, spots, club_id, requester_id, notify_new_signup) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+$stmt = mysqli_prepare($link, $sql);
+mysqli_stmt_bind_param($stmt, "ssssiiii", $pteacher_name, $pdescription, $plocation, $ptime, $pspots, $pclub_id, $prequester_id, $pnotify);
+
+$pteacher_name = $ch_teacher_name;
+$plocation = $ch_request_location;
+$pdescription = $ch_request_description;
+$ptime = $ch_request_time;
+$pspots = $ch_volunteer_count;
+$pclub_id = $cid;
+$prequester_id = $_SESSION['id'];
+$pnotify = $notify_me;
+
+if(mysqli_stmt_execute($stmt)){
+    $_SESSION['green_general'] = "Class help request submitted.";
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/classhelp');
+    exit();
+} else {
+    $_SESSION['red_general'] = "Error submitting class help request.";
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/classhelp');
+    exit();
+}
+
+
+
+
 

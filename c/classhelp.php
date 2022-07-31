@@ -11,6 +11,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_pdo.php");
 
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/classHelp.php");
 
 //sendgrind (emails)
 require $_SERVER['DOCUMENT_ROOT'] . '/vendor/autoload.php';
@@ -293,61 +294,95 @@ $uid = $_SESSION['id'];
 
 
 <?php if ($_SESSION['status'] === "admin") { ?>
-<br>
-<br>
-<br>
+  <br>
+  <br>
+  <br>
   <div class="container" style='border-radius: 15px; border-style: dashed; border-width: 1px;'>
     <div style='margin: 15px;'>
       <h5><b><i class="fa-solid fa-person-circle-check"></i> <span style='opacity: 0;'>fff</span> Administrators</b></h5>
+
       <br>
+
       <details>
-      <summary>        
+        <summary>
 
-        <b>Click here</b> to expand the class help request form
+          <b>Click here</b> to expand the class help request form
 
-      </summary>
-      <div>
+        </summary>
+        <div>
+          <br>
+          <form action="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/admin/php/class_help_submit" method="post">
+            <div class="form-group">
+              <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
+              <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Class Name" value="<?php echo htmlspecialchars($_SESSION['name']); ?>" maxlength="50" required>
+            </div>
+            <div class="form-group">
+              <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
+              <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" maxlength="100" required>
+            </div>
+            <div class="form-group">
+              <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
+              <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" required>
+            </div>
+            <div class="form-group">
+              <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
+              <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500" required>
+            </div>
+            <!--Select number of volunteers in form -->
+            <div class="form-group">
+              <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
+              <select class="form-control" style='width: 10%;' id="ch_volunteer_count" name="ch_volunteer_count" required>
+                <option value="">(Select)</option>
+
+                <?php for ($i = 1; $i <= 50; $i++) { ?>
+                  <option value="<?php echo htmlspecialchars($i); ?>"><?php echo htmlspecialchars($i); ?></option>
+                <?php } ?>
+
+              </select>
+            </div>
+
+
+            <div class="form-group">
+              <label for="ch_volunteer_count">Email me when someone signs up to help me</label>
+              <div class="custom-control custom-checkbox">
+
+                <!-- Rounded switch -->
+                <label class="switch" style='position: relative; right: 22.5px;'>
+                  <input type="checkbox" name="notify_me" value="y" checked>
+                  <span class="slider round"></span>
+                </label>
+                <br>
+              </div>
+            </div>
+
+                <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
+                <hr>
+              </div>
+      </details>
+
       <br>
-      <form action="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/admin/php/class_help_submit" method="post">
-        <div class="form-group">
-          <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
-          <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Class Name" value="<?php echo htmlspecialchars($_SESSION['name']); ?>" maxlength="50" required>
-        </div>
-        <div class="form-group">
-          <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
-          <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" maxlength="100" required>
-        </div>
-        <div class="form-group">
-          <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
-          <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" required>
-        </div>
-        <div class="form-group">
-          <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
-          <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500"  required>
-        </div>
-        <!--Select number of volunteers in form -->
-        <div class="form-group">
-          <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
-          <select class="form-control" style='width: 10%;' id="ch_volunteer_count" name="ch_volunteer_count" required>
-            <option value="">(Select)</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-            <option value="7">7</option>
-            <option value="8">8</option>
-            <option value="9">9</option>
-            <option value="10">10</option>
-          </select>
+
+      <details>
+        <summary>
+
+          <b>Click here</b> to view and edit your active requests
+
+        </summary>
+        <div>
           <br>
 
-        <?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-front.php"); ?>
-      </div>
+
+          <hr>
+        </div>
+
+        <br>
+
+
+
+
+
     </div>
   </div>
-</div>
 <?php } ?>
 
 
@@ -366,24 +401,66 @@ $uid = $_SESSION['id'];
           <th style="width:12.5%;">Location</th>
           <th style="width:15.5%;">Time</th>
           <th style="width:10%;">Spots</th>
-          <th style="width:21.5%;">Reserve</th>
+          <th style="width:21.5%;"></th>
         </tr>
 
 
-        <?php for($i = 1; $i < 50; $i++) { ?>
+        <?php
 
-        <tr style='background-color: white;'>
-          <td>Teacher</td>
-          <td>Test description i need help with cleanup</td>
-          <td>Room 55</td>
-          <td>3:30 After Lunch</td>
-          <td>4/5 Taken</td>
-          <td>
-            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/reserve_class_help?req_id=<?php echo $req_id; ?>"><center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: green;"><span style='color: white;'>Reserve</span></button></center></a>
-          </td>
-        </tr>
+        $reqIDsThatTheUserIsSignedUpIn = getReqIDsSignedUp($link, $pdo, $uid);
 
-        <?php } ?>
+        $stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots FROM class_help_requests WHERE club_id=?');
+        $stmt->execute([$_SESSION['cid']]);
+        $number_of_rows = $stmt->rowCount();
+
+        if ($number_of_rows > 0) {
+          while ($row = $stmt->fetch()) {
+
+            $array_students = @getClassHelpStudentIds($link, $row['request_id']);
+
+            if (empty($array_students)) {
+              $countSignedUp = 0;
+            } else {
+              $countSignedUp = sizeof($array_students);
+            }
+        ?>
+
+            <tr style='background-color: white;'>
+              <td><?php echo htmlspecialchars($row['teacher_name']); ?></td>
+              <td><?php echo htmlspecialchars($row['description']); ?></td>
+              <td><?php echo htmlspecialchars($row['location']); ?></td>
+              <td><?php echo htmlspecialchars($row['time']); ?></td>
+              <td><?php echo htmlspecialchars(strval($row['spots'] - $countSignedUp)); ?> / <?php echo htmlspecialchars($row['spots']); ?> Available</td>
+
+              <?php if (in_array($row['request_id'], $reqIDsThatTheUserIsSignedUpIn)) { ?>
+
+                <td>
+                  <a href="#">
+                    <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkgray;" disabled><span style='color: white;'>Already Signed Up</span></button></center>
+                  </a>
+                </td>
+
+              <?php } elseif ($row['spots'] - $countSignedUp === 0) { ?>
+                <td>
+                  <a href="#">
+                    <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkgray;" disabled><span style='color: white;'>Sign Up</span></button></center>
+                  </a>
+                </td>
+              <?php } else { ?>
+                <td>
+                  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/reserve_class_help?req_id=<?php echo htmlspecialchars($row['request_id']); ?>">
+                    <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: green;"><span style='color: white;'>Sign Up</span></button></center>
+                  </a>
+                </td>
+              <?php } ?>
+
+            </tr>
+          <?php } ?>
+
+
+        <?php } else {
+          echo "<tr><td colspan='6'><center>No class help requests available...</center></td></tr>";
+        } ?>
 
 
       </table>

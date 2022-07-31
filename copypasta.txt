@@ -111,16 +111,18 @@ $stmt = $pdo->prepare('SELECT name, email FROM users WHERE status="admin" AND do
 $stmt->execute([$_SESSION['domain']]);
 //$number_of_rows = $stmt->rowCount(); 
 while ($row = $stmt->fetch()) {
-
-                ?>
-
+?>
 
     <tr>
     <td><b><?php echo htmlspecialchars($row['name']) ?></b></td>
     <td><?php echo htmlspecialchars($row['email']) ?></td>
     </tr>
 
-<?php } ?>
+<?php } 
+
+$stmt->closeCursor();
+
+?>
 
 
 
