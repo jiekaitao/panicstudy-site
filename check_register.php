@@ -128,7 +128,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
 
-                <div class="column" style='position: relative; right: 140px;'>
+                <div class="column" style='position: relative; right: 80px;'>
                     <div style='margin-left: 50px;'>
 
                         <?php if ($clubSummaryInfo == 1) { //Non-district (non-public) school 
@@ -174,7 +174,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
                 <?php if ($clubSummaryInfo == 1) { //Non-district (non-public) school 
                 ?>
-                    <div class="column" style='position: relative; left: 170px;'>
+                    <div class="column" style='position: relative; left: 80px;'>
 
                         <?php
                         $created_at = intval(getClubFoundingDate($link, $domain));
@@ -197,7 +197,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                     </div>
                 <?php } else { ?>
 
-                    <div class="column" style='position: relative; left: 170px;'>
+                    <div class="column" style='position: relative; left: 80px;'>
 
                         <hr>
                         <h5>Registered Schools in Your District</h5>
