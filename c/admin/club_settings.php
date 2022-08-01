@@ -19,6 +19,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
 <style>
+
+  .wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 2 both;animation:wobble-hor-bottom .6s 2 both}
+  @-webkit-keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}@keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}
+
+
+
+
   #myInput {
     background-image: url('/css/searchicon.png'); /* Add a search icon to input */
     background-position: 10px 12px; /* Position the search icon */ 
@@ -51,6 +58,26 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     /* Add a grey background color to the table header and on hover */
     background-color: #f1f1f1;
   }
+
+
+
+
+  table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  td, th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
+
+  tr:nth-child(even) {
+    background-color: #dddddd;
+  }
+
 </style>
 
 
@@ -78,23 +105,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
         </div>
       </div>
 
-      <style>
-        table {
-          font-family: arial, sans-serif;
-          border-collapse: collapse;
-          width: 100%;
-        }
 
-        td, th {
-          border: 1px solid #dddddd;
-          text-align: left;
-          padding: 8px;
-        }
-
-        tr:nth-child(even) {
-          background-color: #dddddd;
-        }
-      </style>
     </section>
 
     <section class="site-section" id="accordion">
@@ -116,7 +127,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
             <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveClubSettings" method="post">
             <!-- Special pencil button -->
             <div style='position: absolute;'>
-            <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
+            <button class="continue-application" id='submit_button' type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
                 <div>
                     <div class="pencil"></div>
                     <div class="folder">
@@ -141,7 +152,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                   
 
                   <td>
-                    <div class="custom-control custom-checkbox">
+                    <div class="custom-control custom-checkbox" id='setting1'>
                     <center>
                       <!-- Rounded switch -->
                       <label class="switch">
@@ -173,7 +184,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                   
 
                   <td>
-                    <div class="custom-control custom-checkbox">
+                    <div class="custom-control custom-checkbox" id='setting2'>
                     <center>
                       <!-- Rounded switch -->
                       <label class="switch">
@@ -206,7 +217,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                       <label for="bio">
                         <strong>Sticky Note Text</strong><br></label>
                         
-                        <textarea rows="5" cols="33" name="sticky_note" maxlength="500" placeholder="This will show up on the main page for your students. (Max length of 500 characters)"><?php echo htmlspecialchars(getClubStickyNote($link, $_SESSION['cid'])); ?></textarea>
+                        <textarea rows="5" cols="33" name="sticky_note" maxlength="500" placeholder="This will show up on the front page for your students. (Max length of 500 characters)"><?php echo htmlspecialchars(getClubStickyNote($link, $_SESSION['cid'])); ?></textarea>
 
                     </center>
 
@@ -232,7 +243,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                     <center>
                       <!-- Rounded switch -->
 
-                      <label class="switch">
+                      <label class="switch" id='setting3'>
                         <?php if(getSEPsatBool($link, $_SESSION['cid'])) { ?>
                         <input type="checkbox" name="enable_SAT" value="y" checked>
                         <?php } else { ?>
@@ -268,7 +279,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                   <td>
                     <center>
                       <!-- Rounded switch -->
-                      <label class="switch" style='opacity: 0.3;'>
+                      <label class="switch" style='opacity: 0.3;' id='setting4'>
                         <input type="checkbox" disabled>
                         <span class="slider round" style='cursor: not-allowed;'></span>
                       </label>
@@ -291,7 +302,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                     <center>
                       <!-- Rounded switch -->
 
-                      <label class="switch">
+                      <label class="switch" id='setting5'>
                         <?php if(getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
                         <input type="checkbox" name="enable_subject" value="y" checked>
                         <?php } else { ?>
@@ -410,6 +421,19 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 count = 0;
 
+<?php 
+
+for($i = 1; $i <= 5; $i++) { ?>
+
+  const <?php echo 'setting'.$i; ?> = document.getElementById('<?php echo 'setting'.$i; ?>');
+
+  <?php echo 'setting'.$i; ?>.addEventListener("click", () => {
+    getEventType();
+  });
+
+<?php } ?>
+
+
 function getEventType(event) {
   if(count == 0) {
 
@@ -417,6 +441,9 @@ function getEventType(event) {
     window.onbeforeunload = function() {
         return true;
     };
+
+    var button = document.getElementById("submit_button");
+    button.classList.add("wobble-hor-bottom");
 
     $.toast({
         heading: 'Reminder',
@@ -428,11 +455,6 @@ function getEventType(event) {
         textAlign: 'left',  // Text alignment i.e. left, right or center
         loader: true,  // Whether to show loader or not. True by default
     })
-
-
-
-
-
 
   }
   count++;

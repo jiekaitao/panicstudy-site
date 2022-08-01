@@ -42,6 +42,14 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 <style>
+
+
+  .wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 2 both;animation:wobble-hor-bottom .6s 2 both}
+  @-webkit-keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}@keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}
+
+
+
+
     .btn {
     content: "";
     position: absolute;
@@ -213,6 +221,56 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   text-shadow: 0 0 0 #000;
   }
 
+
+  #myInput {
+    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
+    background-position: 10px 12px; /* Position the search icon */
+    background-repeat: no-repeat; /* Do not repeat the icon image */
+    width: 100%; /* Full-width */
+    font-size: 16px; /* Increase font-size */
+    padding: 12px 20px 12px 40px; /* Add some padding */
+    border: 1px solid #ddd; /* Add a grey border */
+    margin-bottom: 12px; /* Add some space below the input */
+    }
+
+    #myTable {
+    border-collapse: collapse; /* Collapse borders */
+    width: 100%; /* Full-width */
+    border: 1px solid #ddd; /* Add a grey border */
+    font-size: 18px; /* Increase font-size */
+    }
+
+    #myTable th, #myTable td {
+    text-align: left; /* Left-align text */
+    padding: 12px; /* Add padding */
+    }
+
+    #myTable tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd; 
+    }
+
+    #myTable tr.header, #myTable tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+    }
+
+    table {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    td, th {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 8px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #dddddd;
+    }
+
 </style>
 
 
@@ -280,58 +338,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <br>
 <br>
 <br>
-
-
-<style>
-    #myInput {
-    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
-    background-position: 10px 12px; /* Position the search icon */
-    background-repeat: no-repeat; /* Do not repeat the icon image */
-    width: 100%; /* Full-width */
-    font-size: 16px; /* Increase font-size */
-    padding: 12px 20px 12px 40px; /* Add some padding */
-    border: 1px solid #ddd; /* Add a grey border */
-    margin-bottom: 12px; /* Add some space below the input */
-    }
-
-    #myTable {
-    border-collapse: collapse; /* Collapse borders */
-    width: 100%; /* Full-width */
-    border: 1px solid #ddd; /* Add a grey border */
-    font-size: 18px; /* Increase font-size */
-    }
-
-    #myTable th, #myTable td {
-    text-align: left; /* Left-align text */
-    padding: 12px; /* Add padding */
-    }
-
-    #myTable tr {
-    /* Add a bottom border to all table rows */
-    border-bottom: 1px solid #ddd; 
-    }
-
-    #myTable tr.header, #myTable tr:hover {
-    /* Add a grey background color to the table header and on hover */
-    background-color: #f1f1f1;
-    }
-
-    table {
-        font-family: arial, sans-serif;
-        border-collapse: collapse;
-        width: 100%;
-    }
-
-    td, th {
-        border: 1px solid #dddddd;
-        text-align: left;
-        padding: 8px;
-    }
-
-    tr:nth-child(even) {
-        background-color: #dddddd;
-    }
-</style>
 </section>
 
 
@@ -431,7 +437,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/manage_tutee_sat.php" method="post">
         <!-- Special pencil button -->
         <div style='position: absolute;'>
-        <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
+        <button class="continue-application" id='submit_button' type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
             <div>
                 <div class="pencil"></div>
                 <div class="folder">
@@ -503,14 +509,21 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 </select>
                 <br><br-->
 
-                
-                <div style='text-align: right; width: 375px;'>
-                <label style='position: relative; right: 20px;' for="radio1"><b><span style='color: red;'><i class="fa-solid fa-xmark"></i></span> I don't want tutoring at the moment</b></label>
-                <input type="radio" id="radio1" style='transform: scale(2);' name="tutee_status" value="STANDBY" <?php if ($tuteeStatus == "STANDBY") { ?>selected<?php } ?> required>
+                <hr>
+                <div style='text-align: left; width: 375px;' id='setting1'>
 
-                <label style='position: relative; right: 20px;' for="radio1"><b><span style='color: green;'><i class="fa-solid fa-check"></i></span> I'm looking for SAT&reg; tutoring.</b></label>
-                <input type="radio" id="radio2" style='transform: scale(2);' name="tutee_status" value="STANDBY" <?php if ($tuteeStatus == ("SAT.waiting")) { ?>selected<?php } ?> required>
-                </div>
+                <label style='position: relative; left: 75px; top: 2.5px;' for="radio1"><b>I'm looking for SAT&reg; tutoring.</b></label>
+                <input type="radio" id="radio2" style='transform: scale(2);  position: relative; right: 220px;' name="tutee_status" value="STANDBY" <?php if ($tuteeStatus == ("SAT.waiting")) { ?>checked="checked"<?php } ?> required>
+
+                <hr>
+                
+
+                <label style='position: relative; left: 76px; top: 5px;' for="radio1"><b>I'm not looking for tutoring.</b></label>
+                <input type="radio" id="radio1" style='transform: scale(2); position: relative; right: 199px;' name="tutee_status" value="STANDBY" <?php if ($tuteeStatus == "STANDBY") { ?>checked="checked"<?php } ?> required>
+
+              </div>
+
+                <hr>
 
                   <br>
                 </center>
@@ -607,6 +620,21 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <script>
 
 <?php if(!$blocksettings) { ?>
+
+
+  <?php for($i = 1; $i <= 1; $i++) { ?>
+
+  const <?php echo 'setting'.$i; ?> = document.getElementById('<?php echo 'setting'.$i; ?>');
+
+  <?php echo 'setting'.$i; ?>.addEventListener("click", () => {
+  getEventType();
+  });
+
+  <?php } ?>
+
+
+
+
   count = 0;
 
   function getEventType(event) {
@@ -616,6 +644,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       window.onbeforeunload = function() {
           return true;
       };
+
+      var button = document.getElementById("submit_button");
+      button.classList.add("wobble-hor-bottom");
 
       $.toast({
           heading: 'Reminder',
