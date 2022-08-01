@@ -239,18 +239,17 @@
         </a>
       </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Student Educator Program <br>(SAT / ACT)</h2>
-            <p class="lead">Your school has the student educator program active.<br>
+            <h2 class="section-title mb-3">SAT / ACT Peer Tutoring</h2>
         <p>Become a peer tutor to get community service hours signed by your school.</p>
         <br>
         <ul>
             <li>Work through hard <b>SAT&reg; Grammar/Math</b> (Calc | No Calc) problems with your tutor(s)!</li>
             <li><b>Flexible scheduling</b> for both tutors and tutees. Use our on-site chatrooms to arrange a good time. </li>
             <li>To ensure the session quality, we use a <b>matching algorithm</b> to balance tutors and tutees.</li>
-            <li>Add on and address questions in your <b>personal study plan</b>!</li>
+            <li>Tutors edit and go over past-missed questions stored in your <b><a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/psp' target='_blank'>personal study plan <i class="fa-solid fa-up-right-from-square"></i></a></b></li>
       </ul>
       <br>
-      <b> Hover over the cards for more options. </b>
+      <b style='color: red;'> Hover over the cards for more options. </b>
       <hr>
       </div>
     </div>
@@ -334,7 +333,7 @@
     </div>
     <div class="contentBx">
     <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
-      <h2>SAT&reg; Tutoring</h2>
+      <h2>Get SAT&reg; Tutoring</h2>
       <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
       <div class="size">
         <h3>START</h3>
@@ -370,7 +369,7 @@
     </div>
     <div class="contentBx">
     <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
-      <h2>ACT&reg; Tutoring</h2>
+      <h2>Get ACT&reg; Tutoring</h2>
       <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
       <div class="size">
         <h3>Section</h3>

@@ -335,7 +335,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 </section>
 
 
-<section class="site-section pt-0">
+<!--section class="site-section pt-0">
 <br>
   <div class="container">
     <div class="row align-items-center">
@@ -402,7 +402,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div style='color: red;'>The two peer tutors in your group session will see an <b>average SAT&reg; score</b> of all the tutees in the session. <br>Your study club's admins (usually your school's faculty) will be able to see your exact scores.</div>
 </details>
   </div>
-</section>
+</section-->
 
 
 
@@ -423,9 +423,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
         <table id="myTable">
           <tr class="header">
-            <th style="width:30%;">Setting</th>
-            <th style="width:30%;">Description</th>
-            <th style="width:40%;">Value</th>
+            <th style="width:40%;">Setting</th>
+            <th style="width:40%;">Description</th>
+            <th style="width:30%;">Value</th>
           </tr>
 
         <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/manage_tutee_sat.php" method="post">
@@ -502,13 +502,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                   <option>No wrapper</option>
                 </select>
                 <br><br-->
-                <select class="minimal" name="tutee_status">
-                  <option value='STANDBY' <?php if ($tuteeStatus == "STANDBY") { ?>selected<?php } ?>><b>I don't want tutoring at the moment.</b></option>
-                  <option value='STANDBY'></option>
-                  <option value='SAT.waiting' <?php if ($tuteeStatus == ("SAT.waiting")) { ?>selected<?php } ?>>I'm looking for SAT&reg; tutoring.</option>
-                </select>
+
                 
-                <div style='text-align: right;'>
+                <div style='text-align: right; width: 375px;'>
                 <label style='position: relative; right: 20px;' for="radio1"><b><span style='color: red;'><i class="fa-solid fa-xmark"></i></span> I don't want tutoring at the moment</b></label>
                 <input type="radio" id="radio1" style='transform: scale(2);' name="tutee_status" value="STANDBY" <?php if ($tuteeStatus == "STANDBY") { ?>selected<?php } ?> required>
 
