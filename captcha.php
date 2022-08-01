@@ -343,7 +343,7 @@ if($_SESSION['captcha_req']==true) {
 
 
 
-<form method="post" action="./php/captcha.php">
+<form method="post" id='captchaForm' action="./php/captcha.php">
 
 <?php if(!empty($statusMsg)){ ?>
 	<p class="status-msg <?php echo $status; ?>"><?php echo $statusMsg; ?></p>
@@ -351,7 +351,7 @@ if($_SESSION['captcha_req']==true) {
 
 <!-- Google reCAPTCHA box -->
 <div class='slide-in-elliptic-top-fwd'>
-	<div class="g-recaptcha" data-sitekey="6LfGplweAAAAAJvUg8NZnItn-abu_0k3AHw6ncE6"></div>
+	<div class="g-recaptcha" data-callback="autoContinue" data-sitekey="6LfGplweAAAAAJvUg8NZnItn-abu_0k3AHw6ncE6"></div>
 	<br>
 	<input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
 	<i style='font-size: 0.6em;' onclick="window.location.href='https://panicstudy.com/captcha-help'" class="learn-more">Learn More</i>
@@ -367,6 +367,11 @@ if($_SESSION['captcha_req']==true) {
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
 <script>
+
+function autoContinue() {
+	document.getElementById("captchaForm").submit();
+}
+
 setTimeout(function(){
 	alert("Error: Verification session expired (120s). Please retry action.");
 	window.location.replace("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout");
