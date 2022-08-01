@@ -23,8 +23,7 @@ if(!getSEPsatBool($link, $_SESSION['cid'])) {
 }
 
 if(getTutorTrainingStatus($link, $uid) != 2) {
-  $_SESSION['red_general'] = "Sorry, you can't tutor SAT yet because you didn't complete the mandatory SAT/ACT tutor training.";
-  header('Location: '.$return_location.'');
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/start');
   exit();
 }
 $displayHeadFoot = false;
@@ -451,8 +450,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                       <hr>
                       
 
-                      <label style='position: relative; left: 76px; top: 5px;' for="radio1"><b>I'm not looking for tutoring.</b></label>
-                      <input type="radio" id="radio1" style='transform: scale(2); position: relative; right: 199px;' name="enlisted_as" value="NULL" <?php if (getTutorEnlistedAs($link, $uid) == "NULL") { ?>checked="checked"<?php } ?> required>
+                      <label style='position: relative; left: 76px; top: 5px;' for="radio1"><b>I'm not looking to tutor SAT.</b></label>
+                      <input type="radio" id="radio1" style='transform: scale(2); position: relative; right: 203px;' name="enlisted_as" value="NULL" <?php if (getTutorEnlistedAs($link, $uid) == "NULL") { ?>checked="checked"<?php } ?> required>
 
                     </div>
                     <hr>

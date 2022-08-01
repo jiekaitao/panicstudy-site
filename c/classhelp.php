@@ -52,6 +52,7 @@ $uid = $_SESSION['id'];
   .pane {
     display: inline-block;
     overflow-y: scroll;
+    overflow-x: hidden;
     max-height: 600px;
     width: 1170px;
   }
@@ -355,27 +356,12 @@ $uid = $_SESSION['id'];
               </div>
             </div>
 
-                <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
-                <hr>
-              </div>
+            <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
+            <hr>
+        </div>
       </details>
 
       <br>
-
-      <details>
-        <summary>
-
-          <b>Click here</b> to view and edit your active requests
-
-        </summary>
-        <div>
-          <br>
-
-
-          <hr>
-        </div>
-
-        <br>
 
 
 
@@ -406,12 +392,52 @@ $uid = $_SESSION['id'];
 
 
         <?php
-
+        $number_of_rows = 0;
         $reqIDsThatTheUserIsSignedUpIn = getReqIDsSignedUp($link, $pdo, $uid);
 
-        $stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots FROM class_help_requests WHERE club_id=?');
-        $stmt->execute([$_SESSION['cid']]);
-        $number_of_rows = $stmt->rowCount();
+        if ($_SESSION['status'] === 'admin') {
+
+          $stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots, requester_id FROM class_help_requests WHERE club_id=? AND requester_id = ?');
+          $stmt->execute([$_SESSION['cid'], $_SESSION['id']]);
+          $number_of_rows = $stmt->rowCount();
+
+          if ($number_of_rows > 0) {
+            while ($row = $stmt->fetch()) {
+
+              $array_students = @getClassHelpStudentIds($link, $row['request_id']);
+
+              if (empty($array_students)) {
+                $countSignedUp = 0;
+              } else {
+                $countSignedUp = sizeof($array_students);
+              }
+        ?>
+
+              <tr style='background-color: white;'>
+                <td><b><?php echo htmlspecialchars($row['teacher_name']); ?></b></td>
+                <td><?php echo htmlspecialchars($row['description']); ?></td>
+                <td><?php echo htmlspecialchars($row['location']); ?></td>
+                <td><?php echo htmlspecialchars($row['time']); ?></td>
+                <td><?php echo htmlspecialchars(strval($row['spots'] - $countSignedUp)); ?> / <?php echo htmlspecialchars($row['spots']); ?> Available</td>
+
+                <?php if ($row['requester_id'] === $_SESSION['id']) { ?>
+                  <td>
+                    <a href="#">
+                      <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: #1354bd;"><span style='color: white;'>Edit Session</span></button></center>
+                    </a>
+                  </td>
+                <?php } ?>
+
+              </tr>
+            <?php } ?>
+
+          <?php }
+        }
+
+
+        $stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots, requester_id FROM class_help_requests WHERE club_id=? AND requester_id != ?');
+        $stmt->execute([$_SESSION['cid'], $_SESSION['id']]);
+        $number_of_rows = $number_of_rows + $stmt->rowCount();
 
         if ($number_of_rows > 0) {
           while ($row = $stmt->fetch()) {
@@ -423,7 +449,7 @@ $uid = $_SESSION['id'];
             } else {
               $countSignedUp = sizeof($array_students);
             }
-        ?>
+          ?>
 
             <tr style='background-color: white;'>
               <td><?php echo htmlspecialchars($row['teacher_name']); ?></td>
@@ -446,6 +472,12 @@ $uid = $_SESSION['id'];
                     <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkgray;" disabled><span style='color: white;'>Sign Up</span></button></center>
                   </a>
                 </td>
+              <?php } elseif ($row['requester_id'] === $_SESSION['id']) { ?>
+                <td>
+                  <a href="#">
+                    <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: #1354bd;"><span style='color: white;'>Edit Session</span></button></center>
+                  </a>
+                </td>
               <?php } else { ?>
                 <td>
                   <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/reserve_class_help?req_id=<?php echo htmlspecialchars($row['request_id']); ?>">
@@ -458,7 +490,14 @@ $uid = $_SESSION['id'];
           <?php } ?>
 
 
-        <?php } else {
+
+
+
+
+
+
+
+        <?php } elseif($number_of_rows === 0) {
           echo "<tr><td colspan='6'><center>No class help requests available...</center></td></tr>";
         } ?>
 
