@@ -66,14 +66,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     background-color: #dddddd;
     }
 
-    .pane {
-    display: inline-block;
-    overflow-y: scroll;
-    max-height: 600px;
-    width: 1170px;
-    }
-
-
     select {
 
   /* styling */
@@ -249,7 +241,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     .pane {
       display: inline-block;
       overflow-y: scroll;
-      max-height: 900px;
+      max-height: 600px;
       width: 1170px;
     }
 
@@ -1185,6 +1177,52 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <?php if($as[32] == 1) { ?>
               <tr>
                 <td>Human Anatomy and Physiology (H)</td> 
+                <td></td>
+                <td>
+                <select class="minimal" name="32">
+                      <option value='32.2' <?php if ($tp[32] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
+                      <option value='32.1' <?php if ($tp[32] == "1") { ?>selected<?php } ?>>Yes - Confident</option>
+                      <option value='32.0' <?php if ($tp[32] == "0") { ?>selected<?php } ?>>No</option>
+                </select>
+                </td>
+              </tr>
+              <?php } ?>
+
+
+              <?php if($as[32] == 1) { ?>
+              <tr>
+                <td>Human Anatomy and Physiology (H)</td> 
+                <td></td>
+                <td>
+                <select class="minimal" name="32">
+                      <option value='32.2' <?php if ($tp[32] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
+                      <option value='32.1' <?php if ($tp[32] == "1") { ?>selected<?php } ?>>Yes - Confident</option>
+                      <option value='32.0' <?php if ($tp[32] == "0") { ?>selected<?php } ?>>No</option>
+                </select>
+                </td>
+              </tr>
+              <?php } ?>
+
+
+              <?php if($as[47] == 1) { ?>
+              <tr>
+                <td>Computer Science A (AP)</td> 
+                <td></td>
+                <td>
+                <select class="minimal" name="32">
+                      <option value='32.2' <?php if ($tp[32] == "2") { ?>selected<?php } ?>>Yes - Very Confident</option>
+                      <option value='32.1' <?php if ($tp[32] == "1") { ?>selected<?php } ?>>Yes - Confident</option>
+                      <option value='32.0' <?php if ($tp[32] == "0") { ?>selected<?php } ?>>No</option>
+                </select>
+                </td>
+              </tr>
+              <?php } ?>
+
+
+
+              <?php if($as[48] == 1) { ?>
+              <tr>
+                <td>Computer Science Principles (AP)</td> 
                 <td></td>
                 <td>
                 <select class="minimal" name="32">

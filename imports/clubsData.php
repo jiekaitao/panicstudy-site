@@ -936,7 +936,7 @@ function getSEP_subjects_list($link, $club_id) {
     if($result == null) {
         //If the subjects list is null, then the club has ALL subjects available for tutors to select.
         $return = array();
-        for($i = 0; $i <= 46; $i++) {
+        for($i = 0; $i <= 48; $i++) {
             array_push($return, 1);
         }
         return $return;
