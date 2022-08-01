@@ -44,7 +44,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <style>
 
 
-  .wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 2 both;animation:wobble-hor-bottom .6s 2 both}
+  .wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 1 both;animation:wobble-hor-bottom .6s 1 both}
   @-webkit-keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}@keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}
 
 
@@ -512,17 +512,16 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <hr>
                 <div style='text-align: left; width: 375px;' id='setting1'>
 
-                <label style='position: relative; left: 75px; top: 2.5px;' for="radio1"><b>I'm looking for SAT&reg; tutoring.</b></label>
-                <input type="radio" id="radio2" style='transform: scale(2);  position: relative; right: 220px;' name="tutee_status" value="STANDBY" <?php if ($tuteeStatus == ("SAT.waiting")) { ?>checked="checked"<?php } ?> required>
+                  <label style='position: relative; left: 75px; top: 2.5px;' for="radio1"><b>I'm looking for SAT&reg; tutoring.</b></label>
+                  <input type="radio" id="radio2" style='transform: scale(2);  position: relative; right: 220px;' name="tutee_status" value="SAT.waiting" <?php if ($tuteeStatus == ("SAT.waiting")) { ?>checked="checked"<?php } ?> required>
 
-                <hr>
-                
+                  <hr>
+                  
 
-                <label style='position: relative; left: 76px; top: 5px;' for="radio1"><b>I'm not looking for tutoring.</b></label>
-                <input type="radio" id="radio1" style='transform: scale(2); position: relative; right: 199px;' name="tutee_status" value="STANDBY" <?php if ($tuteeStatus == "STANDBY") { ?>checked="checked"<?php } ?> required>
+                  <label style='position: relative; left: 76px; top: 5px;' for="radio1"><b>I'm not looking for tutoring.</b></label>
+                  <input type="radio" id="radio1" style='transform: scale(2); position: relative; right: 199px;' name="tutee_status" value="STANDBY" <?php if ($tuteeStatus == "STANDBY") { ?>checked="checked"<?php } ?> required>
 
-              </div>
-
+                </div>
                 <hr>
 
                   <br>

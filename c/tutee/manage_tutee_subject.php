@@ -42,7 +42,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 <style>
 
-.wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 2 both;animation:wobble-hor-bottom .6s 2 both}
+.wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 1 both;animation:wobble-hor-bottom .6s 1 both}
 @-webkit-keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}@keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}
 
 
@@ -664,16 +664,6 @@ foreach($arr_enlisted_tutors as $tutor) {
 <script>
 
 <?php if(!$blocksettings) { ?>
-
-  <?php for($i = 1; $i <= 1; $i++) { ?>
-
-  const <?php echo 'setting'.$i; ?> = document.getElementById('<?php echo 'setting'.$i; ?>');
-
-  <?php echo 'setting'.$i; ?>.addEventListener("click", () => {
-  getEventType();
-  });
-
-  <?php } ?>
 
 
   count = 0;

@@ -37,7 +37,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 <style>
 
-  .wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 2 both;animation:wobble-hor-bottom .6s 2 both}
+  .wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 1 both;animation:wobble-hor-bottom .6s 1 both}
   @-webkit-keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}@keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}
 
 
@@ -465,11 +465,27 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                       <option>No wrapper</option>
                     </select>
                     <br><br-->
-                    <select class="minimal" name="enlisted_as" id='setting1'>
+                    <!--select class="minimal" name="enlisted_as" id='setting1'>
                       <option value='NULL' <?php if (getTutorEnlistedAs($link, $uid) == "NULL") { ?>selected<?php } ?>><b>Standby</b></option>
                       <option value='NULL'></option>
                       <option value='SUBJECT' <?php if (getTutorEnlistedAs($link, $uid) == "SUBJECT") { ?>selected<?php } ?>>Subject Tutor</option>
-                    </select>
+                    </select-->
+
+                    <hr>
+                    <div style='text-align: left; width: 375px;' id='setting1'>
+
+                      <label style='position: relative; left: 75px; top: 2.5px;' for="radio1"><b>I'm looking to tutor subjects.</b></label>
+                      <input type="radio" id="radio2" style='transform: scale(2);  position: relative; right: 220px;' name="enlisted_as" value="SUBJECT" <?php if (getTutorEnlistedAs($link, $uid) == "SUBJECT") { ?>checked="checked"<?php } ?> required>
+
+                      <hr>
+                      
+
+                      <label style='position: relative; left: 76px; top: 5px;' for="radio1"><b>I'm not looking to tutor subjects.</b></label>
+                      <input type="radio" id="radio1" style='transform: scale(2); position: relative; right: 252px;' name="enlisted_as" value="NULL" <?php if (getTutorEnlistedAs($link, $uid) == "NULL") { ?>checked="checked"<?php } ?> required>
+
+                    </div>
+                    <hr>
+
                       <br>
                     </center>
                   </td>
@@ -524,7 +540,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                   
                   <td>
 
-                      (See below)
+                      <div style='position: relative; left: 25px;'>(See below)</div>
 
                   </td>
               </tr>
