@@ -423,9 +423,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
         <table id="myTable">
           <tr class="header">
-            <th style="width:40%;">Setting</th>
-            <th style="width:40%;">Description</th>
-            <th style="width:20%;">Value</th>
+            <th style="width:30%;">Setting</th>
+            <th style="width:30%;">Description</th>
+            <th style="width:40%;">Value</th>
           </tr>
 
         <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/manage_tutee_sat.php" method="post">
@@ -507,6 +507,15 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                   <option value='STANDBY'></option>
                   <option value='SAT.waiting' <?php if ($tuteeStatus == ("SAT.waiting")) { ?>selected<?php } ?>>I'm looking for SAT&reg; tutoring.</option>
                 </select>
+                
+                <div style='text-align: right;'>
+                <label style='position: relative; right: 20px;' for="radio1"><b><span style='color: red;'><i class="fa-solid fa-xmark"></i></span> I don't want tutoring at the moment</b></label>
+                <input type="radio" id="radio1" style='transform: scale(2);' name="tutee_status" value="STANDBY" <?php if ($tuteeStatus == "STANDBY") { ?>selected<?php } ?> required>
+
+                <label style='position: relative; right: 20px;' for="radio1"><b><span style='color: green;'><i class="fa-solid fa-check"></i></span> I'm looking for SAT&reg; tutoring.</b></label>
+                <input type="radio" id="radio2" style='transform: scale(2);' name="tutee_status" value="STANDBY" <?php if ($tuteeStatus == ("SAT.waiting")) { ?>selected<?php } ?> required>
+                </div>
+
                   <br>
                 </center>
               </td>
