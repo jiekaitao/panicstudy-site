@@ -357,7 +357,6 @@ $uid = $_SESSION['id'];
             </div>
 
             <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
-            <hr>
         </div>
       </details>
 
@@ -423,7 +422,7 @@ $uid = $_SESSION['id'];
                 <?php if ($row['requester_id'] === $_SESSION['id']) { ?>
                   <td>
                     <a href="#">
-                      <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: #1354bd;"><span style='color: white;'>Edit Session</span></button></center>
+                      <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: #1354bd;"><span style='color: white;'>Edit Listing</span></button></center>
                     </a>
                   </td>
                 <?php } ?>
@@ -470,12 +469,6 @@ $uid = $_SESSION['id'];
                 <td>
                   <a href="#">
                     <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkgray;" disabled><span style='color: white;'>No Spots Remaining</span></button></center>
-                  </a>
-                </td>
-              <?php } elseif ($row['requester_id'] === $_SESSION['id']) { ?>
-                <td>
-                  <a href="#">
-                    <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: #1354bd;"><span style='color: white;'>Edit Session</span></button></center>
                   </a>
                 </td>
               <?php } else { ?>
