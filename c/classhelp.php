@@ -462,14 +462,14 @@ $uid = $_SESSION['id'];
 
                 <td>
                   <a href="#">
-                    <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkgray;" disabled><span style='color: white;'>Already Signed Up</span></button></center>
+                    <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: red;"><span style='color: white;'>Cancel Sign Up</span></button></center>
                   </a>
                 </td>
 
               <?php } elseif ($row['spots'] - $countSignedUp === 0) { ?>
                 <td>
                   <a href="#">
-                    <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkgray;" disabled><span style='color: white;'>Sign Up</span></button></center>
+                    <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkgray;" disabled><span style='color: white;'>No Spots Remaining</span></button></center>
                   </a>
                 </td>
               <?php } elseif ($row['requester_id'] === $_SESSION['id']) { ?>
