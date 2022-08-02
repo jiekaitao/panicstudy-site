@@ -6,6 +6,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/classHelp.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 
 checkLI("login");
 
@@ -60,7 +61,7 @@ $stmt->execute([json_encode($array_students), $req_id]);
 $row = $stmt->fetch();
 $stmt->closeCursor();
 
-$stmt = $pdo->prepare("SELECT teacher_name FROM class_help_requests WHERE request_id = ?");
+$stmt = $pdo->prepare("SELECT teacher_name, requester_id FROM class_help_requests WHERE request_id = ?");
 $stmt->execute([$req_id]);
 $row = $stmt->fetch();
 $stmt->closeCursor();
@@ -69,9 +70,21 @@ $stmt->closeCursor();
 if(getClassHelpNotifySetting($link, $req_id) === 1) {
     $_SESSION['green_general'] = 'You have successfully signed up for this class help session. The teacher has been notified via email.';
     //SEND TEACHER EMAIL
+
+    $subject = "".$_SESSION['name']." has signed up for your class help session.";
+    $message = "
+    ".$_SESSION['name']." has signed up for your class help session.
+    <br>
+    <br>
+    Please visit <a href='https://".$_SERVER["HTTP_HOST"]."/c/classhelp_edit?req_id=".$req_id."'>https://".$_SERVER["HTTP_HOST"]."/c/classhelp</a> to view your signed-up students.
+    ";
+    sendEmail(getEmail($link, $row['requester_id']), $row['teacher_name'], $subject, $message);
+
 } else {
-    $_SESSION['green_general'] = 'You have successfully signed up for this class help session. ';
-    $_SESSION['blue_general'] = 'The teacher has been notified via email because the teacher has disabled class help notifications.';
+
+    $_SESSION['green_general'] = 'You have successfully signed up for this class help session.';
+    $_SESSION['blue_general'] = 'The teacher has NOT been notified via email because the teacher has disabled class help notifications.';
+
 }
 
 
@@ -79,7 +92,7 @@ if(getClassHelpNotifySetting($link, $req_id) === 1) {
 $subject = "Class Help Session Sign-up w/ ".$row['teacher_name']."";
 $message = "
 You have successfully signed up for a class help session with ".$row['teacher_name'].".
-<br><br>Please visit <a href='https://".$_SERVER["HTTP_HOST"]."/c/classhelp'>https://".$_SERVER["HTTP_HOST"]."/c/classhelp</a> to view or edit your sign-up.
+<br><br>Please visit <a href='https://".$_SERVER["HTTP_HOST"]."/c/classhelp'>https://".$_SERVER["HTTP_HOST"]."/c/classhelp</a> to view or retract your sign-up.
 ";
 sendEmail($_SESSION['email'], $_SESSION['name'], $subject, $message);
 

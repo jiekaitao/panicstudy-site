@@ -1,5 +1,49 @@
 <?php 
 
+function getClassHelpElement($link, $pdo, $req_id) {
+
+    $stmt = $pdo->prepare('SELECT teacher_name, description, location, time, spots, requester_id FROM class_help_requests WHERE request_id = ?');
+    $stmt->execute([$req_id]);
+    $row = $stmt->fetch();
+
+    $array_students = @getClassHelpStudentIds($link, $req_id);
+
+    ?>
+
+
+        <div class="container" style='border-radius: 15px; border-style: dashed; border-width: 1px;'>
+            <div style='margin: 15px;'>
+                <b>Class Help Request ID</b><br> <?php echo htmlspecialchars($req_id); ?><br><br>
+                <b>Teacher's Name</b><br> <?php echo htmlspecialchars($row['teacher_name']); ?><br><br>
+                <b>Description</b><br> <?php echo htmlspecialchars($row['description']); ?><br><br>
+                <b>Location</b><br> <?php echo htmlspecialchars($row['location']); ?><br><br>
+                <b>Time</b><br> <?php echo htmlspecialchars($row['time']); ?><br><br>
+                <b>Spots Remaining</b><br> <?php echo htmlspecialchars(($row['spots'] - count($array_students)) . '/' . $row['spots']); ?><br><br>
+                <hr>
+                <b style='color: black;'>Students Signed Up</b>
+                <ol>
+
+        <?php foreach ($array_students as $uid => $timestamp) {
+            $stmt = $pdo->prepare('SELECT name FROM users WHERE id = ?');
+            $stmt->execute([$uid]);
+            $row = $stmt->fetch();
+            $stmt->closeCursor();
+            ?>
+
+                <li><?php echo htmlspecialchars($row['name']); ?></li>
+
+        <?php
+            }
+        ?>
+
+
+            </ol>
+        </div>
+    </div>
+
+
+<?php } 
+
 function getClassHelpStudentIds($link, $req_id) {
     $sql = "SELECT student_ids FROM class_help_requests WHERE request_id = ?";
     $stmt = mysqli_prepare($link, $sql);

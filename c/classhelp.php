@@ -344,7 +344,7 @@ $uid = $_SESSION['id'];
 
 
             <div class="form-group">
-              <label for="ch_volunteer_count">Email me when someone signs up to help me</label>
+              <label for="ch_volunteer_count">Email me when someone signs up to help me or cancels their sign-up</label>
               <div class="custom-control custom-checkbox">
 
                 <!-- Rounded switch -->
@@ -461,7 +461,7 @@ $uid = $_SESSION['id'];
               <?php if (in_array($row['request_id'], $reqIDsThatTheUserIsSignedUpIn)) { ?>
 
                 <td>
-                  <a href="#">
+                  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/classhelp_cancel?req_id=<?php echo $row['request_id']; ?>">
                     <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: red;"><span style='color: white;'>Cancel Sign Up</span></button></center>
                   </a>
                 </td>
