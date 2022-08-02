@@ -43,6 +43,12 @@ if(getClassHelpListingClubID($link, $req_id) !== $_SESSION['cid']) {
     exit();
 }
 
+if(getClassHelpRequesterID($link, $req_id) === $_SESSION['id']) {
+  $_SESSION['red_general'] = 'Error 948x4t4t3rv3 - Signing up for own class help listing.';
+  header("Location: $return_location");
+  exit();
+}
+
 if($countSignedUp >= $spots) {
     $_SESSION['red_general'] = 'Sorry, there are no more spots for this class help session.';
     header("Location: $return_location");
@@ -238,7 +244,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg');" id="home-section">
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('/images/portal-bottom-row-bg.jpeg');" id="home-section">
     <div class="container">
     <div class="row">
         <div class="col-md-7">

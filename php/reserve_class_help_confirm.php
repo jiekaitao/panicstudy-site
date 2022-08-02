@@ -39,6 +39,12 @@ if(array_key_exists($uid, $array_students)){
     exit();
 }
 
+if(getClassHelpRequesterID($link, $req_id) === $_SESSION['id']) {
+    $_SESSION['red_general'] = 'Error 948x4t4t3rv3 - Signing up for own class help listing.';
+    header("Location: $return_location");
+    exit();
+  }
+
 if(getClassHelpListingClubID($link, $req_id) !== $_SESSION['cid']) {
     $_SESSION['red_general'] = 'Error 848x4t3mv3 - Club ID Mismatch.';
     header("Location: $return_location");
@@ -76,7 +82,7 @@ if(getClassHelpNotifySetting($link, $req_id) === 1) {
     ".$_SESSION['name']." has signed up for your class help session.
     <br>
     <br>
-    Please visit <a href='https://".$_SERVER["HTTP_HOST"]."/c/classhelp_edit?req_id=".$req_id."'>https://".$_SERVER["HTTP_HOST"]."/c/classhelp</a> to view your signed-up students.
+    Please visit <a href='https://".$_SERVER["HTTP_HOST"]."/c/classhelp_edit?req_id=".$req_id."'>https://panicstudy.local/c/classhelp_edit?req_id=7</a> to view your signed-up students.
     ";
     sendEmail(getEmail($link, $row['requester_id']), $row['teacher_name'], $subject, $message);
 

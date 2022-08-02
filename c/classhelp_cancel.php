@@ -57,9 +57,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_SESSION['green_general'] = 'You have successfully cancelled your class help session. The teacher has been notified.';
         //SEND TEACHER EMAIL
     
-        $subject = "".$_SESSION['name']." has signed up for your class help session.";
+        $subject = "".$_SESSION['name']." has Cancelled Their Signup for Your Class Help Listing";
         $message = "
-        ".$_SESSION['name']." has signed up for your class help session.
+        ".$_SESSION['name']." has cancelled their signup for your class help session.
+        <br>
+        Reason: ".$reason."
         <br>
         <br>
         Please visit <a href='https://".$_SERVER["HTTP_HOST"]."/c/classhelp_edit?req_id=".$req_id."'>https://".$_SERVER["HTTP_HOST"]."/c/classhelp</a> to view your signed-up students.
