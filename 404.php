@@ -38,6 +38,8 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <br>
 			<img src='https://jiekaitao.github.io/assets/ps-img/dog.jpg' style='display: block; margin-left: auto; margin-right: auto; width: 50%; width: 800px; height: auto; border-radius: 15px;'>
       <br>
+      <img src='https://jiekaitao.github.io/assets/ps-img/bear_coding.png' style='display: block; margin-left: auto; margin-right: auto; width: 50%; width: 800px; height: auto; border-radius: 15px;'>
+      <br>
       <hr>
           </div>
         </div>
