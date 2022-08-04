@@ -256,7 +256,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <li>To ensure the session quality, we use a <b>matching algorithm</b> to balance tutors and tutees.</li>
       </ul>
       <br>
-      <b> Hover over the cards for more options. </b>
+      <b style='color: red;'> Hover over the cards for more options. </b>
       <hr>
       </div>
     </div>

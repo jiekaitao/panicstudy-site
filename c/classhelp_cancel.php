@@ -30,7 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit();
     }
 
-    if (empty($reason)) {
+    if (empty($reason) && (getClassHelpNotifySetting($link, $req_id) === 1)) {
         $_SESSION['red_general'] = 'Please enter a reason for cancelling.';
         header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp_cancel?req_id=" . $req_id);
         exit();
@@ -137,7 +137,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                 <div class="column">
 
 
-                    <b>To confirm that you'd like to cancel your class help sign up, please supply a reason and click "cancel" below.</b>
+                    <b>To confirm that you'd like to cancel your class help sign up, please <?php if(getClassHelpNotifySetting($link, $_GET['req_id']) === 1) { ?>supply a reason and <?php } ?>click "cancel" below.</b>
                     <br>
                     <form method="post" action="<?php echo $_SERVER['PHP_SELF']; ?>">
 
@@ -148,8 +148,11 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
                         <div class="row form-group">
                             <div class="col-md-12">
-                                <input type="text" id="reason" name="reason" class="form-control" placeholder="Please type your reason here..." maxlength="500" required>
-                                <br>
+                                <?php if(getClassHelpNotifySetting($link, $_GET['req_id']) === 1) { ?>
+                                    <input type="text" id="reason" name="reason" class="form-control" placeholder="Please type your reason here..." maxlength="500" required>
+                                    <br>
+                                <?php } ?>
+                                
                                 <?php
                                 $btn_value = "Cancel";
                                 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
