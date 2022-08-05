@@ -421,7 +421,7 @@ $uid = $_SESSION['id'];
 
                 <?php if ($row['requester_id'] === $_SESSION['id']) { ?>
                   <td>
-                    <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/classhelp_edit?req_id=<?php echo $row['request_id']; ?>' target='_blank'>
+                    <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/classhelp_edit?req_id=<?php echo $row['request_id']; ?>'>
                       <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: #1354bd;"><span style='color: white;'>Edit Listing</span></button></center>
                     </a>
                   </td>
