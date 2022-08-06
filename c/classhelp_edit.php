@@ -24,7 +24,7 @@ $stmt->execute([$_SESSION['id'], $req_id]);
 $row = $stmt->fetch();
 $stmt->closeCursor();
 
-if($row['status'] === 3) {
+if ($row['status'] === 3) {
     toast("Sorry! This class help listing has ended", "red");
     header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp");
     exit();
@@ -43,64 +43,162 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
 <style>
+    .wobble-hor-bottom {
+        -webkit-animation: wobble-hor-bottom .6s 1 both;
+        animation: wobble-hor-bottom .6s 1 both
+    }
 
-  .wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 1 both;animation:wobble-hor-bottom .6s 1 both}
-  @-webkit-keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}@keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}
+    @-webkit-keyframes wobble-hor-bottom {
+
+        0%,
+        100% {
+            -webkit-transform: translateX(0);
+            transform: translateX(0);
+            -webkit-transform-origin: 50% 50%;
+            transform-origin: 50% 50%
+        }
+
+        15% {
+            -webkit-transform: translateX(-30px) rotate(-6deg);
+            transform: translateX(-30px) rotate(-6deg)
+        }
+
+        30% {
+            -webkit-transform: translateX(15px) rotate(6deg);
+            transform: translateX(15px) rotate(6deg)
+        }
+
+        45% {
+            -webkit-transform: translateX(-15px) rotate(-3.6deg);
+            transform: translateX(-15px) rotate(-3.6deg)
+        }
+
+        60% {
+            -webkit-transform: translateX(9px) rotate(2.4deg);
+            transform: translateX(9px) rotate(2.4deg)
+        }
+
+        75% {
+            -webkit-transform: translateX(-6px) rotate(-1.2deg);
+            transform: translateX(-6px) rotate(-1.2deg)
+        }
+    }
+
+    @keyframes wobble-hor-bottom {
+
+        0%,
+        100% {
+            -webkit-transform: translateX(0);
+            transform: translateX(0);
+            -webkit-transform-origin: 50% 50%;
+            transform-origin: 50% 50%
+        }
+
+        15% {
+            -webkit-transform: translateX(-30px) rotate(-6deg);
+            transform: translateX(-30px) rotate(-6deg)
+        }
+
+        30% {
+            -webkit-transform: translateX(15px) rotate(6deg);
+            transform: translateX(15px) rotate(6deg)
+        }
+
+        45% {
+            -webkit-transform: translateX(-15px) rotate(-3.6deg);
+            transform: translateX(-15px) rotate(-3.6deg)
+        }
+
+        60% {
+            -webkit-transform: translateX(9px) rotate(2.4deg);
+            transform: translateX(9px) rotate(2.4deg)
+        }
+
+        75% {
+            -webkit-transform: translateX(-6px) rotate(-1.2deg);
+            transform: translateX(-6px) rotate(-1.2deg)
+        }
+    }
 
 
 
 
-  #myInput {
-    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
-    background-position: 10px 12px; /* Position the search icon */ 
-    background-repeat: no-repeat; /* Do not repeat the icon image */
-    width: 100%; /* Full-width */
-    font-size: 16px; /* Increase font-size */
-    padding: 12px 20px 12px 40px; /* Add some padding */
-    border: 1px solid #ddd; /* Add a grey border */
-    margin-bottom: 12px; /* Add some space below the input */
-  }
+    #myInput {
+        background-image: url('/css/searchicon.png');
+        /* Add a search icon to input */
+        background-position: 10px 12px;
+        /* Position the search icon */
+        background-repeat: no-repeat;
+        /* Do not repeat the icon image */
+        width: 100%;
+        /* Full-width */
+        font-size: 16px;
+        /* Increase font-size */
+        padding: 12px 20px 12px 40px;
+        /* Add some padding */
+        border: 1px solid #ddd;
+        /* Add a grey border */
+        margin-bottom: 12px;
+        /* Add some space below the input */
+    }
 
-  #myTable {
-    border-collapse: collapse; /* Collapse borders */
-    width: 100%; /* Full-width */
-    border: 1px solid #ddd; /* Add a grey border */
-    font-size: 18px; /* Increase font-size */
-  }
+    #myTable {
+        border-collapse: collapse;
+        /* Collapse borders */
+        width: 100%;
+        /* Full-width */
+        border: 1px solid #ddd;
+        /* Add a grey border */
+        font-size: 18px;
+        /* Increase font-size */
+    }
 
-  #myTable th, #myTable td {
-    text-align: left; /* Left-align text */
-    padding: 12px; /* Add padding */
-  }
+    #myTable th,
+    #myTable td {
+        text-align: left;
+        /* Left-align text */
+        padding: 12px;
+        /* Add padding */
+    }
 
-  #myTable tr {
-    /* Add a bottom border to all table rows */
-    border-bottom: 1px solid #ddd; 
-  }
+    #myTable tr {
+        /* Add a bottom border to all table rows */
+        border-bottom: 1px solid #ddd;
+    }
 
-  #myTable tr.header, #myTable tr:hover {
-    /* Add a grey background color to the table header and on hover */
-    background-color: #f1f1f1;
-  }
+    #myTable tr.header,
+    #myTable tr:hover {
+        /* Add a grey background color to the table header and on hover */
+        background-color: #f1f1f1;
+    }
 
 
 
 
-  table {
-    font-family: arial, sans-serif;
-    border-collapse: collapse;
-    width: 100%;
-  }
+    table {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+    }
 
-  td, th {
-    border: 1px solid #dddddd;
-    text-align: left;
-    padding: 8px;
-  }
+    td,
+    th {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 8px;
+    }
 
-  tr:nth-child(even) {
-    background-color: #dddddd;
-  }
+    tr:nth-child(even) {
+        background-color: #dddddd;
+    }
+
+    .column {
+        flex: 33.33%;
+    }
+
+    .row {
+        display: flex;
+    }
 
 </style>
 
@@ -130,11 +228,11 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         <div class="row">
             <div class="col-lg-6 mb-5 mb-lg-0">
                 <div class="column">
-                <span><i class="fa-solid fa-triangle-exclamation" style='color: orange;'></i> Please <u>remember</u> to save the listing's settings!</span>
-                <br>
-                <br>
-                <br>
-                <br>
+                    <span><i class="fa-solid fa-triangle-exclamation" style='color: orange;'></i> Please <u>remember</u> to save the listing's settings!</span>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
                     <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveClubSettings" method="post">
                         <!-- Special pencil button -->
                         <div style='position: absolute;'>
@@ -157,53 +255,53 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
                         <form action="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/admin/php/class_help_submit" method="post">
-                        <div class="form-group">
-                        <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
-                        <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Teacher's Name" value="<?php say($row['teacher_name']); ?>" maxlength="50" required>
-                        </div>
-                        <div class="form-group">
-                        <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
-                        <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" value="<?php say($row['location']); ?>" maxlength="100" required>
-                        </div>
-                        <div class="form-group">
-                        <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
-                        <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" value="<?php say($row['time']); ?>" required>
-                        </div>
-                        <div class="form-group">
-                        <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
-                        <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500" value="<?php say($row['description']); ?>" required>
-                        </div>
-                        <!--Select number of volunteers in form -->
-                        <div class="form-group">
-                        <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
-                        <select class="form-control" style='width: 10%;' id="setting1" name="ch_volunteer_count" required>
+                            <div class="form-group">
+                                <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
+                                <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Teacher's Name" value="<?php say($row['teacher_name']); ?>" maxlength="50" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
+                                <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" value="<?php say($row['location']); ?>" maxlength="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
+                                <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" value="<?php say($row['time']); ?>" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
+                                <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500" value="<?php say($row['description']); ?>" required>
+                            </div>
+                            <!--Select number of volunteers in form -->
+                            <div class="form-group">
+                                <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
+                                <select class="form-control" style='width: 10%;' id="setting1" name="ch_volunteer_count" required>
 
-                            <?php for ($i = 1; $i <= 50; $i++) { ?>
+                                    <?php for ($i = 1; $i <= 50; $i++) { ?>
 
-                                <option value="<?php echo htmlspecialchars($i); ?>" <?php if($row['spots'] === $i) { ?>selected<?php } ?>><?php echo htmlspecialchars($i); ?></option>
-                            
-                            <?php } ?>
+                                        <option value="<?php echo htmlspecialchars($i); ?>" <?php if ($row['spots'] === $i) { ?>selected<?php } ?>><?php echo htmlspecialchars($i); ?></option>
 
-                        </select>
-                        </div>
+                                    <?php } ?>
+
+                                </select>
+                            </div>
 
 
-                        <div class="form-group">
-                        <label for="ch_volunteer_count">Email me when someone signs up to help me or cancels their sign-up</label>
-                        <div class="custom-control custom-checkbox">
+                            <div class="form-group">
+                                <label for="ch_volunteer_count">Email me when someone signs up to help me or cancels their sign-up</label>
+                                <div class="custom-control custom-checkbox">
 
-                            <!-- Rounded switch -->
-                            <label class="switch" style='position: relative; right: 22.5px;'>
-                            <input type="checkbox" name="notify_me" id='setting2' value="y" checked>
-                            <span class="slider round"></span>
-                            </label>
-                            <br>
-                        </div>
-                        </div>
+                                    <!-- Rounded switch -->
+                                    <label class="switch" style='position: relative; right: 22.5px;'>
+                                        <input type="checkbox" name="notify_me" id='setting2' value="y" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <br>
+                                </div>
+                            </div>
 
-                        <input type='hidden' name='req_id' value='<?php echo htmlspecialchars($_GET['req_id']); ?>'>
-                                
-                        <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
+                            <input type='hidden' name='req_id' value='<?php echo htmlspecialchars($_GET['req_id']); ?>'>
+
+                            <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
                         </form>
 
 
@@ -222,6 +320,23 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                 <br>
                 <br>
 
+
+                <br>
+                <br>
+                <br>
+                <br>
+
+
+
+
+            </div>
+
+
+
+            <div class="column" style='position: absolute; left: 1080px; top: 0px; width: 300px;'>
+                <br>
+                <br>
+                <br>
                 <div class="row form-group">
                     <div class="col-md-12">
 
@@ -230,17 +345,17 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                             <br>
 
                             <i>You can pause and unpause your listing.
+                                <br>
+                                <br>Pausing your listing will hide it from students but enlisted students will keep their spots.</i>
                             <br>
-                            <br>Pausing your listing will hide it from students but enlisted students will keep their spots.</i>
                             <br>
-                            <br>
-                            <?php if($row['status'] === 1) { ?>
+                            <?php if ($row['status'] === 1) { ?>
 
                                 <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/admin/php/pause_class_help_listing?req_id=<?php echo $_GET['req_id']; ?>'>
                                     <button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkblue;"><span style='color: white;'>Unpause Listing</span></button>
                                 </a>
 
-                            <?php } elseif($row['status'] === 0) { ?>
+                            <?php } elseif ($row['status'] === 0) { ?>
 
                                 <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/admin/php/pause_class_help_listing?req_id=<?php echo $_GET['req_id']; ?>'>
                                     <button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkblue;"><span style='color: white;'>Pause Listing</span></button>
@@ -265,25 +380,21 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                             <br>
                         </div>
 
-
-                        <br>
-                        <br>
-                        <br>
-                        <br>
-
-
-
-
-                    </div>
-
-
-
-                    <div class="column" style='position: absolute; left: 780px; top: 0px; width: 300px;'>
-                        <?php getClassHelpElement($link, $pdo, $_GET['req_id']); ?>
                     </div>
 
 
                 </div>
+            </div>
+
+
+
+
+
+
+            <div class="column" style='position: absolute; left: 1080px; top: 0px; width: 300px;'>
+
+
+
             </div>
         </div>
 </section>
@@ -311,57 +422,57 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 <br>
 
 <script>
-count = 0;
+    count = 0;
 
-<?php 
+    <?php
 
-for($i = 1; $i <= 5; $i++) { ?>
+    for ($i = 1; $i <= 5; $i++) { ?>
 
-  const <?php echo 'setting'.$i; ?> = document.getElementById('<?php echo 'setting'.$i; ?>');
+        const <?php echo 'setting' . $i; ?> = document.getElementById('<?php echo 'setting' . $i; ?>');
 
-  <?php echo 'setting'.$i; ?>.addEventListener("click", () => {
-    getEventType();
-  });
+        <?php echo 'setting' . $i; ?>.addEventListener("click", () => {
+            getEventType();
+        });
 
-<?php } ?>
+    <?php } ?>
 
 
-function getEventType(event) {
-  if(count == 0) {
+    function getEventType(event) {
+        if (count == 0) {
+
+            // Enable navigation prompt
+            window.onbeforeunload = function() {
+                return true;
+            };
+
+            var button = document.getElementById("submit_button");
+            button.classList.add("wobble-hor-bottom");
+
+            $.toast({
+                heading: 'Reminder',
+                text: 'Please remember to save your settings using the "save" button at the top.',
+                icon: 'info',
+                showHideTransition: 'fade', // fade, slide or plain
+                allowToastClose: true, // Boolean value true or false
+                hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+                textAlign: 'left', // Text alignment i.e. left, right or center
+                loader: true, // Whether to show loader or not. True by default
+            })
+
+        }
+        count++;
+    }
+
+
+    document.addEventListener('keypress', getEventType, false); // second
+
 
     // Enable navigation prompt
     window.onbeforeunload = function() {
         return true;
     };
-
-    var button = document.getElementById("submit_button");
-    button.classList.add("wobble-hor-bottom");
-
-    $.toast({
-        heading: 'Reminder',
-        text: 'Please remember to save your settings using the "save" button at the top.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-
-  }
-  count++;
-}
-
-
-document.addEventListener('keypress', getEventType, false); // second
-
-
-// Enable navigation prompt
-window.onbeforeunload = function() {
-    return true;
-};
-// Remove navigation prompt
-window.onbeforeunload = null;
+    // Remove navigation prompt
+    window.onbeforeunload = null;
 </script>
 
 

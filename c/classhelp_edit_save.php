@@ -18,14 +18,19 @@ $uid = $_SESSION['id'];
 
 $stmt = $pdo->prepare('SELECT * FROM class_help_requests WHERE club_id=? AND request_id = ?');
 $stmt->execute([$_SESSION['cid'], $req_id]);
-$row = $stmt->fetch();
+$row_stored = $stmt->fetch();
 $stmt->closeCursor();
 
 //teacher_name, description, location, time, spots, notify_new_signup
-$ch_teacher_name = substr(trim($row['teacher_name']), 0, 50);
-$ch_description = substr(trim($row['description']), 0, 500);
-$ch_location = substr(trim($row['location']), 0, 50);
-$ch_time = substr(trim($row['time']), 0, 50);
+$ch_teacher_name = substr(trim($_POST['teacher_name']), 0, 50);
+$ch_description = substr(trim($_POST['description']), 0, 500);
+$ch_location = substr(trim($_POST['location']), 0, 50);
+$ch_time = substr(trim($_POST['time']), 0, 50);
+
+//check if any of the fields are empty
+if(empty($ch_teacher_name) || empty($ch_description) || empty($ch_location) || empty($ch_time)) {
+    toast("Error 3523x532 - One or more fields are empty", "red");
+}
 
 
 $ch_spots = $row['spots'];
