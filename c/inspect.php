@@ -216,9 +216,9 @@ $yearFounded = $date->format('Y');
             <br>
             <hr>
             <br>
-            <b>Student Educator Program (SEP)</b>
+            <b>Tutoring Statistics</b>
             <br>
-            <p>Listed below all of the Student Educator Program statistics for your club. </p>
+            <p>Listed below all of the tutoring statistics for your club. </p>
             <br>
             <table>
               <tr class="header">

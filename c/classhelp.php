@@ -315,7 +315,7 @@ $uid = $_SESSION['id'];
           <form action="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/admin/php/class_help_submit" method="post">
             <div class="form-group">
               <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
-              <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Class Name" value="<?php echo htmlspecialchars($_SESSION['name']); ?>" maxlength="50" required>
+              <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Ex. Mister Schoifet" value="<?php echo htmlspecialchars($_SESSION['name']); ?>" maxlength="50" required>
             </div>
             <div class="form-group">
               <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
@@ -398,7 +398,7 @@ $uid = $_SESSION['id'];
 
         if ($_SESSION['status'] === 'admin') {
 
-          $stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots, requester_id FROM class_help_requests WHERE club_id=? AND requester_id = ?');
+          $stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots, requester_id, status FROM class_help_requests WHERE (club_id=? AND requester_id = ?) AND (status=0 OR status=1)');
           $stmt->execute([$_SESSION['cid'], $_SESSION['id']]);
           $number_of_rows = $stmt->rowCount();
 
@@ -414,7 +414,7 @@ $uid = $_SESSION['id'];
               }
         ?>
 
-              <tr style='background-color: white;'>
+              <tr style='background-color: white;<?php if($row['status'] == 1) { ?> color: lightgray;'<?php } ?>>
                 <td><b><?php echo htmlspecialchars($row['teacher_name']); ?></b></td>
                 <td><?php echo htmlspecialchars($row['description']); ?></td>
                 <td><?php echo htmlspecialchars($row['location']); ?></td>
@@ -423,8 +423,18 @@ $uid = $_SESSION['id'];
 
                 <?php if ($row['requester_id'] === $_SESSION['id']) { ?>
                   <td>
-                    <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/classhelp_edit?req_id=<?php echo $row['request_id']; ?>'>
-                      <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: #1354bd;"><span style='color: white;'>Edit Listing</span></button></center>
+                      <center>
+                      <?php if($row['status'] == 1) { ?>
+                        <br>
+                        <i style='color: black;'>You <b>paused</b> this listing.</i>
+                        <br>
+                        <br>
+                        <?php } ?>
+                      <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/classhelp_edit?req_id=<?php echo $row['request_id']; ?>'>
+                        <button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: #1354bd;"><span style='color: white;'>Edit Listing</span></button>
+                        <br>
+                        <br>
+                      </center>
                     </a>
                   </td>
                 <?php } ?>
@@ -436,7 +446,7 @@ $uid = $_SESSION['id'];
         }
 
 
-        $stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots, requester_id FROM class_help_requests WHERE club_id=? AND requester_id != ?');
+        $stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots, requester_id FROM class_help_requests WHERE club_id=? AND requester_id != ? AND status=0');
         $stmt->execute([$_SESSION['cid'], $_SESSION['id']]);
         $number_of_rows = $number_of_rows + $stmt->rowCount();
 

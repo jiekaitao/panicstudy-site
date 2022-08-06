@@ -13,14 +13,14 @@ function getClassHelpElement($link, $pdo, $req_id) {
 
         <div class="container" style='border-radius: 15px; border-style: dashed; border-width: 1px;'>
             <div style='margin: 15px;'>
-                <b>Class Help Request ID</b><br> <?php echo htmlspecialchars($req_id); ?><br><br>
-                <b>Teacher's Name</b><br> <?php echo htmlspecialchars($row['teacher_name']); ?><br><br>
-                <b>Description</b><br> <?php echo htmlspecialchars($row['description']); ?><br><br>
-                <b>Location</b><br> <?php echo htmlspecialchars($row['location']); ?><br><br>
-                <b>Time</b><br> <?php echo htmlspecialchars($row['time']); ?><br><br>
+                <b>Class Help Request ID</b><br> <?php say($req_id); ?><br><br>
+                <b>Teacher's Name</b><br> <?php say($row['teacher_name']); ?><br><br>
+                <b>Description</b><br> <?php say($row['description']); ?><br><br>
+                <b>Location</b><br> <?php say($row['location']); ?><br><br>
+                <b>Time</b><br> <?php say($row['time']); ?><br><br>
 
-                <?php if(!empty($array_students)) { ?>
-                    <b>Spots Remaining</b><br> <?php echo htmlspecialchars(($row['spots'] - count($array_students)) . '/' . $row['spots']); ?><br><br>
+                <?php if(($_SESSION['page'] !== "Edit Class Help") && (!empty($array_students))) { ?>
+                    <b>Spots Remaining</b><br> <?php say(($row['spots'] - count($array_students)) . '/' . $row['spots']); ?><br><br>
                     <hr>
                     <b style='color: black;'>Students Signed Up</b>
                     <ol>
@@ -32,14 +32,14 @@ function getClassHelpElement($link, $pdo, $req_id) {
                     $stmt->closeCursor();
                     ?>
 
-                        <li><?php echo htmlspecialchars($row['name']); ?></li>
+                        <li><?php say($row['name']); ?></li>
 
                 <?php
                     }
                 ?>
 
                 <?php } else { ?>
-                    <b>Spots Remaining</b><br> <?php echo htmlspecialchars($row['spots'] . '/' . $row['spots']); ?><br><br>
+                    <b>Spots Remaining</b><br> <?php say($row['spots'] . '/' . $row['spots']); ?><br><br>
                 <?php } ?>
 
 

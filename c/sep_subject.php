@@ -221,7 +221,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <h1 class="text-white font-weight-bold">Subjects Peer Tutoring</h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
-          <span class="text-white"><strong>Subject Peer Tutoring (Student Educator Program)</strong></span>
+          <span class="text-white"><strong>Subject Peer Tutoring</strong></span>
         </div>
       </div>
     </div>
@@ -241,7 +241,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </a>
       </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Student Educator Program <br>(Subject Tutoring)</h2>
+            <h2 class="section-title mb-3">Subject Tutoring</h2>
             <?php if(getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
                 <p class="lead">Your school has subject tutoring enabled.<br>
               <?php } else { ?>

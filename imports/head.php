@@ -1375,7 +1375,7 @@ $.toast({
 
 $.toast({
     heading: 'Suggested',
-    text: 'Click on the portal button at the top right to visit your club space or check out the Student Educator Program (SEP), a peer education program that is offered in your club.',
+    text: 'Click on the portal button at the top right to visit your club space or check out the peer tutoring programs that are offered in your school\'s online study club.',
     icon: 'info',
     showHideTransition: 'fade', // fade, slide or plain
     allowToastClose: true, // Boolean value true or false

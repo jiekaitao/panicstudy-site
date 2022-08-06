@@ -139,7 +139,7 @@ if(getTutorPhoneNumber($link, $uid) != "") {
 
             } else {
 
-                toast('Sorry! You must select at least one subject to tutor. You were automatically put on standby.', 'red');
+                toast('Sorry! You must indicate that you can tutor (scroll down) at least one subject before enlisting as a subject tutor. You were automatically put on standby.', 'red');
                 //Put tutor on standby
                 updateTutorEnlistedTime($link, $uid);
                 updateTutorEnlistedAs($link, "NULL", $uid);

@@ -59,7 +59,7 @@
         </a>
       </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Student Educator Program (Getting Started as a Tutor)</h2>
+            <h2 class="section-title mb-3">Getting Started as a Tutor</h2>
             <p class="lead">Becoming a peer SAT/ACT tutor is an opportunity to challenge yourself. <br>
         <p>But first - a few things...</p>
         <br>

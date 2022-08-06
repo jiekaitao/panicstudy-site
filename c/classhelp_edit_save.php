@@ -10,72 +10,58 @@ checkLI("login");
 
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") { die("Error 9362x2 - Data not posted"); }
-    $req_id = $_POST['req_id'];
-    $reason = (substr(trim($_POST['reason']), 0, 500));
-    $uid = $_SESSION['id'];
-
-    //Check if user was actually in the class help session
-    $reqIDsSignedUp = getReqIDsSignedUp($link, $pdo, $uid);
-
-    if (!in_array($req_id, $reqIDsSignedUp)) {
-        $_SESSION['red_general'] = 'You were not signed up for this class help session.';
-        header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp");
-        exit();
-    }
-
-    //Check empty
-    if (empty($req_id)) {
-        $_SESSION['red_general'] = 'Error 48u5y98x';
-        header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp");
-        exit();
-    }
-
-    if (empty($reason) && (getClassHelpNotifySetting($link, $req_id) === 1)) {
-        $_SESSION['red_general'] = 'Please enter a reason for cancelling.';
-        header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp_cancel?req_id=" . $req_id);
-        exit();
-    }
+$req_id = $_POST['req_id'];
+$reason = (substr(trim($_POST['reason']), 0, 500));
+$uid = $_SESSION['id'];
 
 
-    $stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots, requester_id, student_ids FROM class_help_requests WHERE club_id=? AND request_id = ?');
-    $stmt->execute([$_SESSION['cid'], $req_id]);
+
+$stmt = $pdo->prepare('SELECT * FROM class_help_requests WHERE club_id=? AND request_id = ?');
+$stmt->execute([$_SESSION['cid'], $req_id]);
+$row = $stmt->fetch();
+$stmt->closeCursor();
+
+//teacher_name, description, location, time, spots, notify_new_signup
+$ch_teacher_name = substr(trim($row['teacher_name']), 0, 50);
+$ch_description = substr(trim($row['description']), 0, 500);
+$ch_location = substr(trim($row['location']), 0, 50);
+$ch_time = substr(trim($row['time']), 0, 50);
+
+
+$ch_spots = $row['spots'];
+//Check if ch_spots is between 1 and 50
+if($ch_spots < 1 || $ch_spots > 50) {
+
+    $stmt = $pdo->prepare('SELECT spots FROM class_help_requests WHERE (req_id = ? AND requester_id = ?)');
+    $stmt->execute([$req_id, $_SESSION['id']]);
     $row = $stmt->fetch();
+    $ch_spots = $row['spots'];
     $stmt->closeCursor();
 
-    //Remove user from requester_id array
-    $student_ids = json_decode($row['student_ids'], true);
-    unset($student_ids[$uid]);
-    $student_ids = json_encode($student_ids);
+    toast("Error 3523x532 - Sorry! That is an illegal spots value.", "red");
 
+}
 
-    $stmt = $pdo->prepare('UPDATE class_help_requests SET student_ids = ? WHERE request_id = ?');
-    $stmt->execute([$new_student_ids, $req_id]);
+//Check if ch_notify_new_signup is between 0 and 1
+$ch_notify_new_signup = $row['notify_new_signup'];
+if(!($ch_notify_new_signup === 0 || $ch_notify_new_signup === 1)) {
+    $stmt = $pdo->prepare('SELECT notify_new_signup FROM class_help_requests WHERE (req_id = ? AND requester_id = ?)');
+    $stmt->execute([$req_id, $_SESSION['id']]);
+    $row = $stmt->fetch();
+    $ch_notify_new_signup = $row['notify_new_signup'];
     $stmt->closeCursor();
 
+    toast("Error 3523x533 - Sorry! That is an illegal notify_new_signup value.", "red");
+}
 
-    if(getClassHelpNotifySetting($link, $req_id) === 1) {
-        $_SESSION['green_general'] = 'You have successfully cancelled your class help session. The teacher has been notified.';
-        //SEND TEACHER EMAIL
-    
-        $subject = "".$_SESSION['name']." has Cancelled Their Signup for Your Class Help Listing";
-        $message = "
-        ".$_SESSION['name']." has cancelled their signup for your class help session.
-        <br>
-        Reason: ".$reason."
-        <br>
-        <br>
-        Please visit <a href='https://".$_SERVER["HTTP_HOST"]."/c/classhelp_edit?req_id=".$req_id."'>https://".$_SERVER["HTTP_HOST"]."/c/classhelp</a> to view your signed-up students.
-        ";
-        sendEmail(getEmail($link, $row['requester_id']), $row['teacher_name'], $subject, $message);
-    
-    } else {
-    
-        $_SESSION['green_general'] = 'You have successfully signed up for this class help session.';
-        $_SESSION['blue_general'] = 'The teacher has NOT been notified via email because the teacher has disabled class help notifications.';
-    
-    }
 
-    header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp");
-    exit();
+
+$stmt = $pdo->prepare('UPDATE class_help_requests SET teacher_name = ?, description = ?, location = ?, time = ?, spots = ?, notify_new_signup = ? WHERE (request_id = ? AND requester_id = ?)');
+$stmt->execute([$ch_teacher_name, $ch_description, $ch_location, $ch_time, $ch_spots, $ch_notify_new_signup, $req_id, $_SESSION['id']]);
+$stmt->closeCursor();
+
+
+header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp");
+exit();
 
 

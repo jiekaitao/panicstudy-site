@@ -55,4 +55,8 @@ function toast($message, $color) {
     @session_start();
     $_SESSION['messages'][rand()] = array($message => $color);
 }
+
+function say($message) {
+    echo htmlspecialchars($message);
+}
 ?>

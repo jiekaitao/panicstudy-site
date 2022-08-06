@@ -289,7 +289,7 @@
         <h1 class="text-white font-weight-bold">Personal Study Plan</h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Portal</a> <span class="mx-2 slash">/</span>
-          <span class="text-white"><strong>Student Educator Program (SEP)</strong></span>
+          <span class="text-white"><strong>Personal Study Plan (PSP)</strong></span>
           <br>
           <hr style="display: block; height: 1px;
     border: 0; border-top: 1px solid #ccc;

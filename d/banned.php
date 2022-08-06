@@ -51,7 +51,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
                 most resources, you will no longer be able to participate in the following programs:
                 <br>
                 <ul>
-                    <li>Student Educator Program</li>
+                    <li>Tutoring Program</li>
                     <li>Club Chatroom</li>
                     <li>Forum Contributions</li>
                 </ul>

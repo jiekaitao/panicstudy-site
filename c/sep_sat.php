@@ -218,7 +218,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         <h1 class="text-white font-weight-bold">SAT / ACT Peer Tutoring</h1>
         <div class="custom-breadcrumbs">
           <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
-          <span class="text-white"><strong>SAT&reg; / ACT&reg; Peer Tutoring (Student Educator Program)</strong></span>
+          <span class="text-white"><strong>SAT&reg; / ACT&reg; Peer Tutoring</strong></span>
         </div>
       </div>
     </div>

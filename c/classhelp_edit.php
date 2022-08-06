@@ -1,5 +1,6 @@
 <?php
 session_start();
+$_SESSION['page'] = "Edit Class Help";
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_pdo.php");
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/classHelp.php");
@@ -12,20 +13,24 @@ checkLI("login");
 $req_id = $_GET['req_id'];
 
 if ($_SESSION['status'] !== 'admin') {
-    $_SESSION['red_general'] = 'Error 3426x345 - You do not have permission to access this page.';
+    toast("Error 3426x345 - You do not have permission to access this page.", "red");
     header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp");
     exit();
 }
 
 //Where requester ID is equal to the user's ID. (Only visible to requester)
-$stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots, requester_id, student_ids FROM class_help_requests WHERE requester_id=? AND request_id = ?');
+$stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots, requester_id, student_ids, status FROM class_help_requests WHERE requester_id=? AND request_id = ?');
 $stmt->execute([$_SESSION['id'], $req_id]);
 $row = $stmt->fetch();
 $stmt->closeCursor();
 
+if($row['status'] === 3) {
+    toast("Sorry! This class help listing has ended", "red");
+    header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp");
+    exit();
+}
 
 
-$_SESSION['page'] = "Cancel Class Help";
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 ?>
@@ -124,11 +129,12 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
     <div class="container">
         <div class="row">
             <div class="col-lg-6 mb-5 mb-lg-0">
-
                 <div class="column">
-
+                <span><i class="fa-solid fa-triangle-exclamation" style='color: orange;'></i> Please <u>remember</u> to save the listing's settings!</span>
                 <br>
-
+                <br>
+                <br>
+                <br>
                     <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveClubSettings" method="post">
                         <!-- Special pencil button -->
                         <div style='position: absolute;'>
@@ -144,39 +150,37 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                         <div class="paper"></div>
                                     </div>
                                 </div>
-                                Save Settings
+                                Save Listing
                             </button>
+                            <br>
                         </div>
 
-                        <br>
 
                         <form action="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/admin/php/class_help_submit" method="post">
                         <div class="form-group">
                         <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
-                        <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Class Name" value="<?php echo htmlspecialchars($_SESSION['name']); ?>" maxlength="50" required>
+                        <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Teacher's Name" value="<?php say($row['teacher_name']); ?>" maxlength="50" required>
                         </div>
                         <div class="form-group">
                         <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
-                        <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" maxlength="100" required>
+                        <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" value="<?php say($row['location']); ?>" maxlength="100" required>
                         </div>
                         <div class="form-group">
                         <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
-                        <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" required>
+                        <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" value="<?php say($row['time']); ?>" required>
                         </div>
                         <div class="form-group">
                         <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
-                        <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500" required>
+                        <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500" value="<?php say($row['description']); ?>" required>
                         </div>
                         <!--Select number of volunteers in form -->
                         <div class="form-group">
                         <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
                         <select class="form-control" style='width: 10%;' id="setting1" name="ch_volunteer_count" required>
-                            <option value="">(Select)</option>
 
                             <?php for ($i = 1; $i <= 50; $i++) { ?>
 
-                            
-                            <option value="<?php echo htmlspecialchars($i); ?>"><?php echo htmlspecialchars($i); ?></option>
+                                <option value="<?php echo htmlspecialchars($i); ?>" <?php if($row['spots'] === $i) { ?>selected<?php } ?>><?php echo htmlspecialchars($i); ?></option>
                             
                             <?php } ?>
 
@@ -197,7 +201,10 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                         </div>
                         </div>
 
+                        <input type='hidden' name='req_id' value='<?php echo htmlspecialchars($_GET['req_id']); ?>'>
+                                
                         <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
+                        </form>
 
 
                 </div>
@@ -222,13 +229,24 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
                             <br>
 
-                            <i>You can pause or unpause your listing.
-                                <br>Pausing your listing will hide it from students.</i>
+                            <i>You can pause and unpause your listing.
+                            <br>
+                            <br>Pausing your listing will hide it from students but enlisted students will keep their spots.</i>
                             <br>
                             <br>
-                            <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/admin/php/pause_class_help_listing?req_id=<?php echo $_GET['req_id']; ?>'>
-                                <button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkblue;"><span style='color: white;'>Pause Listing</span></button>
-                            </a>
+                            <?php if($row['status'] === 1) { ?>
+
+                                <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/admin/php/pause_class_help_listing?req_id=<?php echo $_GET['req_id']; ?>'>
+                                    <button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkblue;"><span style='color: white;'>Unpause Listing</span></button>
+                                </a>
+
+                            <?php } elseif($row['status'] === 0) { ?>
+
+                                <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/admin/php/pause_class_help_listing?req_id=<?php echo $_GET['req_id']; ?>'>
+                                    <button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkblue;"><span style='color: white;'>Pause Listing</span></button>
+                                </a>
+
+                            <?php } ?>
 
                             <br>
                             <br>
