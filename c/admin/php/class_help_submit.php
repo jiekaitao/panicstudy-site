@@ -6,6 +6,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
 
+if (getClassHelpBool($link, $_SESSION['cid']) == 0) {
+    $_SESSION['admin_disabled'] = "class help";
+    header('Location: https://' . $_SERVER["HTTP_HOST"] . '/portal');
+    exit();
+  }
+  
+
 if($_SESSION['status'] !== 'admin') {
     $_SESSION['red_general'] = "You must be logged in as an admin to access this page.";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/classhelp');
@@ -51,9 +58,9 @@ if($_POST['notify_me'] === 'y') {
 }
 
 
-$sql = "INSERT INTO class_help_requests (teacher_name, description, location, time, spots, club_id, requester_id, notify_new_signup) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+$sql = "INSERT INTO class_help_requests (teacher_name, description, location, time, spots, club_id, requester_id, notify_new_signup, time_stamp) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 $stmt = mysqli_prepare($link, $sql);
-mysqli_stmt_bind_param($stmt, "ssssiiii", $pteacher_name, $pdescription, $plocation, $ptime, $pspots, $pclub_id, $prequester_id, $pnotify);
+mysqli_stmt_bind_param($stmt, "ssssiiiii", $pteacher_name, $pdescription, $plocation, $ptime, $pspots, $pclub_id, $prequester_id, $pnotify, $ptime);
 
 $pteacher_name = $ch_teacher_name;
 $plocation = $ch_request_location;
@@ -63,6 +70,7 @@ $pspots = $ch_volunteer_count;
 $pclub_id = $cid;
 $prequester_id = $_SESSION['id'];
 $pnotify = $notify_me;
+$ptime = time();
 
 if(mysqli_stmt_execute($stmt)){
     $_SESSION['green_general'] = "Class help request submitted.";

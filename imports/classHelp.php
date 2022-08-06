@@ -20,7 +20,7 @@ function getClassHelpElement($link, $pdo, $req_id) {
                 <b>Time</b><br> <?php say($row['time']); ?><br><br>
 
                 <?php if(($_SESSION['page'] !== "Edit Class Help") && (!empty($array_students))) { ?>
-                    <b>Spots Remaining</b><br> <?php say(($row['spots'] - count($array_students)) . '/' . $row['spots']); ?><br><br>
+                    <b>Spots Remaining</b><br> <?php say(max((($row['spots'] - count($array_students)) . '/' . $row['spots'])), 0); ?><br><br>
                     <hr>
                     <b style='color: black;'>Students Signed Up</b>
                     <ol>
@@ -39,7 +39,7 @@ function getClassHelpElement($link, $pdo, $req_id) {
                 ?>
 
                 <?php } else { ?>
-                    <b>Spots Remaining</b><br> <?php say($row['spots'] . '/' . $row['spots']); ?><br><br>
+                    <b>Spots Remaining</b><br> <?php say(max($row['spots'] . '/' . $row['spots']), 0); ?><br><br>
                 <?php } ?>
 
 

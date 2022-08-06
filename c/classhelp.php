@@ -13,9 +13,6 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_pdo.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/classHelp.php");
 
-//sendgrind (emails)
-require $_SERVER['DOCUMENT_ROOT'] . '/vendor/autoload.php';
-
 if (getClassHelpBool($link, $_SESSION['cid']) == 0) {
   $_SESSION['admin_disabled'] = "class help";
   header('Location: https://' . $_SERVER["HTTP_HOST"] . '/portal');
@@ -419,7 +416,7 @@ $uid = $_SESSION['id'];
                 <td><?php echo htmlspecialchars($row['description']); ?></td>
                 <td><?php echo htmlspecialchars($row['location']); ?></td>
                 <td><?php echo htmlspecialchars($row['time']); ?></td>
-                <td><?php echo htmlspecialchars(strval($row['spots'] - $countSignedUp)); ?> / <?php echo htmlspecialchars($row['spots']); ?> Available</td>
+                <td><?php say(max(strval($row['spots'] - $countSignedUp)), 0); ?> / <?php echo htmlspecialchars($row['spots']); ?> Available</td>
 
                 <?php if ($row['requester_id'] === $_SESSION['id']) { ?>
                   <td>
@@ -446,7 +443,7 @@ $uid = $_SESSION['id'];
         }
 
 
-        $stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots, requester_id FROM class_help_requests WHERE club_id=? AND requester_id != ? AND status=0');
+        $stmt = $pdo->prepare('SELECT request_id, teacher_name, description, location, time, spots, requester_id FROM class_help_requests WHERE club_id=? AND requester_id != ? AND status=0 ORDER BY time_stamp ASC');
         $stmt->execute([$_SESSION['cid'], $_SESSION['id']]);
         $number_of_rows = $number_of_rows + $stmt->rowCount();
 
@@ -467,7 +464,11 @@ $uid = $_SESSION['id'];
               <td><?php echo htmlspecialchars($row['description']); ?></td>
               <td><?php echo htmlspecialchars($row['location']); ?></td>
               <td><?php echo htmlspecialchars($row['time']); ?></td>
-              <td><?php echo htmlspecialchars(strval($row['spots'] - $countSignedUp)); ?> / <?php echo htmlspecialchars($row['spots']); ?> Available</td>
+
+
+
+              <td><?php say(max(strval($row['spots'] - $countSignedUp)), 0); ?> / <?php echo htmlspecialchars($row['spots']); ?> Available</td>
+
 
               <?php if (in_array($row['request_id'], $reqIDsThatTheUserIsSignedUpIn)) { ?>
 
@@ -477,7 +478,7 @@ $uid = $_SESSION['id'];
                   </a>
                 </td>
 
-              <?php } elseif ($row['spots'] - $countSignedUp === 0) { ?>
+              <?php } elseif ($row['spots'] - $countSignedUp <= 0) { ?>
                 <td>
                   <a href="#">
                     <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkgray;" disabled><span style='color: white;'>No Spots Remaining</span></button></center>
