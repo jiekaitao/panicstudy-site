@@ -328,22 +328,22 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
               <tr style='background-color: white;'>
-                  <td><b>Tutoring Session Length</b></td>
-                  <td>The session lengths for Zoom tutoring <b>in minutes</b>. We recommend <b style='color: blueviolet'>45</b> minutes for this value.
-              </td>
+                <td><b>Tutoring Session Length</b></td>
+                <td>The session lengths for Zoom tutoring <b>in minutes</b>. We recommend <b style='color: blueviolet'>45</b> minutes for this value.
+                </td>
                   
-                  <td>
-                    <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length" placeholder="Session Time Length" value="<?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?>">
-                      <br>
-                    </center>
-                  </td>
+                <td>
+                  <center>
+                    <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length" placeholder="Session Time Length" value="<?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?>">
+                    <br>
+                  </center>
+                </td>
               </tr>
 
 
 
               <?php $timeOutput = (getSEPmultiplier($link, $_SESSION['cid']) * getSEPsessionLength($link, $_SESSION['cid']));
-                    $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?>
+                    $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid'])); ?>
               <tr style='background-color: white;'>
                   <td><b>Community Service Time Multiplier</b></td>
                   <td>Multiply the amount of time awarded per peer tutoring session <b>with a decimal multiplier</b>. We <b>strongly</b> recommend a <b style='color: blueviolet'>1.4</b>x multiplier for this value because 
@@ -406,7 +406,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     </div>
   </section>
 
-<section class="site-section bg-light">
+<!--section class="site-section bg-light">
 <div class="container">
 <div class="row mb-5">
 <div class="col-12 text-center" data-aos="fade">
@@ -414,7 +414,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 </div>
 </div>
 </div>
-</section>
+</section-->
 
 
 <script>
@@ -423,7 +423,7 @@ count = 0;
 
 <?php 
 
-for($i = 1; $i <= 5; $i++) { ?>
+for($i = 1; $i <= 1; $i++) { ?>
 
   const <?php echo 'setting'.$i; ?> = document.getElementById('<?php echo 'setting'.$i; ?>');
 
@@ -464,8 +464,6 @@ function getEventType(event) {
 document.addEventListener('keypress', getEventType, false); // second
 
 
-
-
 // Enable navigation prompt
 window.onbeforeunload = function() {
     return true;
@@ -489,7 +487,7 @@ icon: 'success', // Type of toast icon
 showHideTransition: 'slide', // fade, slide or plain
 allowToastClose: true, // Boolean value true or false
 hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
 position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
 textAlign: 'left',  // Text alignment i.e. left, right or center
 loader: true,  // Whether to show loader or not. True by default

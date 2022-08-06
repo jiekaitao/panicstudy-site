@@ -209,7 +209,7 @@ $countSessions = getClubSessionsTaughtCount($link, $_SESSION['cid']);
       </div>
     </section>
 
-<section class="site-section bg-light">
+<!--section class="site-section bg-light">
 <div class="container">
 <div class="row mb-5">
 <div class="col-12 text-center" data-aos="fade">
@@ -217,7 +217,7 @@ $countSessions = getClubSessionsTaughtCount($link, $_SESSION['cid']);
 </div>
 </div>
 </div>
-</section>
+</section-->
 
 <script>
 

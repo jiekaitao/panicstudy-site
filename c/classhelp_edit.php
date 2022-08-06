@@ -11,7 +11,7 @@ checkLI("login");
 
 $req_id = $_GET['req_id'];
 
-if($_SESSION['status'] !== 'admin') {
+if ($_SESSION['status'] !== 'admin') {
     $_SESSION['red_general'] = 'Error 3426x345 - You do not have permission to access this page.';
     header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp");
     exit();
@@ -38,13 +38,65 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
 <style>
-    .row {
-        display: flex;
-    }
 
-    .column {
-        flex: 50%;
-    }
+  .wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 1 both;animation:wobble-hor-bottom .6s 1 both}
+  @-webkit-keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}@keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}
+
+
+
+
+  #myInput {
+    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
+    background-position: 10px 12px; /* Position the search icon */ 
+    background-repeat: no-repeat; /* Do not repeat the icon image */
+    width: 100%; /* Full-width */
+    font-size: 16px; /* Increase font-size */
+    padding: 12px 20px 12px 40px; /* Add some padding */
+    border: 1px solid #ddd; /* Add a grey border */
+    margin-bottom: 12px; /* Add some space below the input */
+  }
+
+  #myTable {
+    border-collapse: collapse; /* Collapse borders */
+    width: 100%; /* Full-width */
+    border: 1px solid #ddd; /* Add a grey border */
+    font-size: 18px; /* Increase font-size */
+  }
+
+  #myTable th, #myTable td {
+    text-align: left; /* Left-align text */
+    padding: 12px; /* Add padding */
+  }
+
+  #myTable tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd; 
+  }
+
+  #myTable tr.header, #myTable tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+  }
+
+
+
+
+  table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  td, th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
+
+  tr:nth-child(even) {
+    background-color: #dddddd;
+  }
+
 </style>
 
 
@@ -68,12 +120,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
 
-
-
-
-
-
-
 <section class="site-section" id="next-section" style='position: relative; bottom: 100px;'>
     <div class="container">
         <div class="row">
@@ -81,41 +127,147 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
                 <div class="column">
 
+                <br>
 
-                    <b>Editing Your Class Help Listing</b>
-                    <br>
-                    <form method="post" action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/classhelp_edit_save.php">
-
-
-                        <input type='hidden' name='req_id' value='<?php echo $_GET['req_id']; ?>'>
+                    <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveClubSettings" method="post">
+                        <!-- Special pencil button -->
+                        <div style='position: absolute;'>
+                            <button class="continue-application" id='submit_button' type="submit" style="position: relative; bottom: 70px;" onclick="window.onbeforeunload = null;">
+                                <div>
+                                    <div class="pencil"></div>
+                                    <div class="folder">
+                                        <div class="top">
+                                            <svg viewBox="0 0 24 27">
+                                                <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="paper"></div>
+                                    </div>
+                                </div>
+                                Save Settings
+                            </button>
+                        </div>
 
                         <br>
 
-                        <div class="row form-group">
-                            <div class="col-md-12">
-                                <?php if(getClassHelpNotifySetting($link, $_GET['req_id']) === 1) { ?>
-                                    <input type="text" id="reason" name="reason" class="form-control" placeholder="Please type your reason here..." maxlength="500" required>
-                                    <br>
-                                <?php } ?>
-                                
-                                
-                                <input class="btn btn-primary btn-md text-white" name="cancel" value="<?php echo htmlspecialchars($btn_value); ?>" id="captchaProtectedBtn" disabled="disabled"> 
-                                <br>
-                                <br>
-                            </div>
+                        <form action="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/admin/php/class_help_submit" method="post">
+                        <div class="form-group">
+                        <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
+                        <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Class Name" value="<?php echo htmlspecialchars($_SESSION['name']); ?>" maxlength="50" required>
                         </div>
-                    </form>
+                        <div class="form-group">
+                        <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
+                        <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" maxlength="100" required>
+                        </div>
+                        <div class="form-group">
+                        <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
+                        <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" required>
+                        </div>
+                        <div class="form-group">
+                        <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
+                        <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500" required>
+                        </div>
+                        <!--Select number of volunteers in form -->
+                        <div class="form-group">
+                        <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
+                        <select class="form-control" style='width: 10%;' id="setting1" name="ch_volunteer_count" required>
+                            <option value="">(Select)</option>
+
+                            <?php for ($i = 1; $i <= 50; $i++) { ?>
+
+                            
+                            <option value="<?php echo htmlspecialchars($i); ?>"><?php echo htmlspecialchars($i); ?></option>
+                            
+                            <?php } ?>
+
+                        </select>
+                        </div>
+
+
+                        <div class="form-group">
+                        <label for="ch_volunteer_count">Email me when someone signs up to help me or cancels their sign-up</label>
+                        <div class="custom-control custom-checkbox">
+
+                            <!-- Rounded switch -->
+                            <label class="switch" style='position: relative; right: 22.5px;'>
+                            <input type="checkbox" name="notify_me" id='setting2' value="y" checked>
+                            <span class="slider round"></span>
+                            </label>
+                            <br>
+                        </div>
+                        </div>
+
+                        <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
+
 
                 </div>
 
-                <div class="column" style='position: absolute; left: 780px; top: 0px; width: 300px;'>
-                  <?php getClassHelpElement($link, $pdo, $_GET['req_id']); ?>
+
+
+
+
+
+
+
+
+
+
+                <br>
+                <br>
+
+                <div class="row form-group">
+                    <div class="col-md-12">
+
+                        <div style='padding: 15px; border: 1px dashed #ccc; border-radius: 15px;'>
+
+                            <br>
+
+                            <i>You can pause or unpause your listing.
+                                <br>Pausing your listing will hide it from students.</i>
+                            <br>
+                            <br>
+                            <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/admin/php/pause_class_help_listing?req_id=<?php echo $_GET['req_id']; ?>'>
+                                <button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkblue;"><span style='color: white;'>Pause Listing</span></button>
+                            </a>
+
+                            <br>
+                            <br>
+                            <hr>
+                            <br>
+
+                            <i>Closing the listing is irreversible.</i>
+                            <br>
+                            <br>
+                            <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/admin/php/close_class_help_listing?req_id=<?php echo $_GET['req_id']; ?>'>
+                                <button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: red;"><span style='color: white;'>Close Listing</span></button>
+                            </a>
+
+
+                            <br>
+                            <br>
+                        </div>
+
+
+                        <br>
+                        <br>
+                        <br>
+                        <br>
+
+
+
+
+                    </div>
+
+
+
+                    <div class="column" style='position: absolute; left: 780px; top: 0px; width: 300px;'>
+                        <?php getClassHelpElement($link, $pdo, $_GET['req_id']); ?>
+                    </div>
+
+
                 </div>
-
-
             </div>
         </div>
-    </div>
 </section>
 
 <br>
@@ -139,5 +291,61 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 <br>
 <br>
 <br>
+
+<script>
+count = 0;
+
+<?php 
+
+for($i = 1; $i <= 5; $i++) { ?>
+
+  const <?php echo 'setting'.$i; ?> = document.getElementById('<?php echo 'setting'.$i; ?>');
+
+  <?php echo 'setting'.$i; ?>.addEventListener("click", () => {
+    getEventType();
+  });
+
+<?php } ?>
+
+
+function getEventType(event) {
+  if(count == 0) {
+
+    // Enable navigation prompt
+    window.onbeforeunload = function() {
+        return true;
+    };
+
+    var button = document.getElementById("submit_button");
+    button.classList.add("wobble-hor-bottom");
+
+    $.toast({
+        heading: 'Reminder',
+        text: 'Please remember to save your settings using the "save" button at the top.',
+        icon: 'info',
+        showHideTransition: 'fade', // fade, slide or plain
+        allowToastClose: true, // Boolean value true or false
+        hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+        textAlign: 'left',  // Text alignment i.e. left, right or center
+        loader: true,  // Whether to show loader or not. True by default
+    })
+
+  }
+  count++;
+}
+
+
+document.addEventListener('keypress', getEventType, false); // second
+
+
+// Enable navigation prompt
+window.onbeforeunload = function() {
+    return true;
+};
+// Remove navigation prompt
+window.onbeforeunload = null;
+</script>
+
+
 
 <?php include($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>

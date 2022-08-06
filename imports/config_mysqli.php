@@ -48,4 +48,11 @@ if ($_SESSION['debugLine'] == true) {
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 }
 */
+
+
+
+function toast($message, $color) {
+    @session_start();
+    $_SESSION['messages'][rand()] = array($message => $color);
+}
 ?>

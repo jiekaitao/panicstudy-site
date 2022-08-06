@@ -18,23 +18,29 @@ function getClassHelpElement($link, $pdo, $req_id) {
                 <b>Description</b><br> <?php echo htmlspecialchars($row['description']); ?><br><br>
                 <b>Location</b><br> <?php echo htmlspecialchars($row['location']); ?><br><br>
                 <b>Time</b><br> <?php echo htmlspecialchars($row['time']); ?><br><br>
-                <b>Spots Remaining</b><br> <?php echo htmlspecialchars(($row['spots'] - count($array_students)) . '/' . $row['spots']); ?><br><br>
-                <hr>
-                <b style='color: black;'>Students Signed Up</b>
-                <ol>
 
-        <?php foreach ($array_students as $uid => $timestamp) {
-            $stmt = $pdo->prepare('SELECT name FROM users WHERE id = ?');
-            $stmt->execute([$uid]);
-            $row = $stmt->fetch();
-            $stmt->closeCursor();
-            ?>
+                <?php if(!empty($array_students)) { ?>
+                    <b>Spots Remaining</b><br> <?php echo htmlspecialchars(($row['spots'] - count($array_students)) . '/' . $row['spots']); ?><br><br>
+                    <hr>
+                    <b style='color: black;'>Students Signed Up</b>
+                    <ol>
 
-                <li><?php echo htmlspecialchars($row['name']); ?></li>
+                    <?php foreach ($array_students as $uid => $timestamp) {
+                    $stmt = $pdo->prepare('SELECT name FROM users WHERE id = ?');
+                    $stmt->execute([$uid]);
+                    $row = $stmt->fetch();
+                    $stmt->closeCursor();
+                    ?>
 
-        <?php
-            }
-        ?>
+                        <li><?php echo htmlspecialchars($row['name']); ?></li>
+
+                <?php
+                    }
+                ?>
+
+                <?php } else { ?>
+                    <b>Spots Remaining</b><br> <?php echo htmlspecialchars($row['spots'] . '/' . $row['spots']); ?><br><br>
+                <?php } ?>
 
 
             </ol>

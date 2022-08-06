@@ -67,7 +67,7 @@ if(isset($_POST['phone_num'])) {
                 $_SESSION['informationUpdated'] = "true";
             }
         } else {
-            $_SESSION['red_general'] = "Your updated phone number was invalid. Please check for typos.";
+            toast('Your updated phone number was invalid. Please check for typos.', 'red'); 
         }
     }
 }
@@ -82,21 +82,38 @@ $arr_tp = array();
 //Subjects allowed by study club admins
 $arr_as = getSEP_subjects_list($link, $_SESSION['cid']);
 
+$has_at_least_one_course = 0;
 for($i = 0; $i <= 46; $i++) {
 
     if($_POST[$i] == ''.$i.'.0') {array_push($arr_tp, 0);}
-    if($_POST[$i] == ''.$i.'.1') {array_push($arr_tp, 1);}
-    if($_POST[$i] == ''.$i.'.2') {array_push($arr_tp, 2);}
+    if($_POST[$i] == ''.$i.'.1') {array_push($arr_tp, 1); $has_at_least_one_course = 1;}
+    if($_POST[$i] == ''.$i.'.2') {array_push($arr_tp, 2); $has_at_least_one_course = 1;}
 
     if((null == $_POST[$i]) || !isset($_POST[$i])) {array_push($arr_tp, 0);}
 
 }
 
+
+
+    
+
 if($arr_tp != getTutorProfile($link, $uid)) {
+
     $arr_tp_json = json_encode($arr_tp);
     updateTutorProfile($link, $arr_tp_json, $uid);
-    $_SESSION['informationUpdated'] = "true";
+    toast('Successfully updated your tutoring profile', 'green'); 
+
+    if($has_at_least_one_course !== 1) {
+        //Put tutor on standby
+        updateTutorEnlistedTime($link, $uid);
+        updateTutorEnlistedAs($link, "NULL", $uid);
+        updateTutorStatus($link, "standby", $uid);
+    }
+
 }
+
+
+
 
 
 if(getTutorPhoneNumber($link, $uid) != "") {
@@ -105,18 +122,32 @@ if(getTutorPhoneNumber($link, $uid) != "") {
         $eas = $_POST['enlisted_as'];
         
         if($eas == "NULL") {
+
             //Put tutor on standby
             updateTutorEnlistedTime($link, $uid);
             updateTutorEnlistedAs($link, "NULL", $uid);
             updateTutorStatus($link, "standby", $uid);
-        } elseif($eas == "SUBJECT") {
-            updateTutorEnlistedTime($link, $uid);
-            updateTutorEnlistedAs($link, "SUBJECT", $uid);
-            updateTutorStatus($link, "enlisted", $uid);
-            //matchmake_subject($link);
+            toast('Successfully put yourself on standby. You will can no longer be matched into a tutoring session.', 'green');
+
+        } elseif($eas === "SUBJECT") {
+            if($has_at_least_one_course === 1) {
+
+                updateTutorEnlistedTime($link, $uid);
+                updateTutorEnlistedAs($link, "SUBJECT", $uid);
+                updateTutorStatus($link, "enlisted", $uid);
+                toast('Successfully enlisted as a subject tutor. You can now be matched into a tutoring session.', 'green');
+
+            } else {
+
+                toast('Sorry! You must select at least one subject to tutor. You were automatically put on standby.', 'red');
+                //Put tutor on standby
+                updateTutorEnlistedTime($link, $uid);
+                updateTutorEnlistedAs($link, "NULL", $uid);
+                updateTutorStatus($link, "standby", $uid);
+            
+            }
         }
 
-        $_SESSION['informationUpdated'] = "true";
     }
 }
 

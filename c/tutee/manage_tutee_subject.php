@@ -42,8 +42,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 <style>
 
-.wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 1 both;animation:wobble-hor-bottom .6s 1 both}
-@-webkit-keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}@keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}
+  .wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 1 both;animation:wobble-hor-bottom .6s 1 both}
+  @-webkit-keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}@keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}
 
 
 
@@ -531,8 +531,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
         <tr style='background-color: white;<?php if(!getTuteePhoneNumber($link, $uid)) { ?> opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?>'>
           <td><b>Reserve a Session</b></td>
-          <td>To reserve a session, access the subject availability index and select the subject you would like tutoring in.</td>
-          <td><center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/subject_availability_index" target="_blank">Availability Index<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></a></center></td>
+          <td>To reserve a session, access the subject availability index to view and select available subjects you would like tutoring in.</td>
+          <td><center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/subject_availability_index"><b> ( CLICK )</b><br>Availability Index</a></center></td>
         </tr>
 
 
@@ -758,7 +758,7 @@ icon: 'success', // Type of toast icon
 showHideTransition: 'slide', // fade, slide or plain
 allowToastClose: true, // Boolean value true or false
 hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-stack: 5, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
 position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
 textAlign: 'left',  // Text alignment i.e. left, right or center
 loader: true,  // Whether to show loader or not. True by default
