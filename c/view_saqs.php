@@ -140,7 +140,7 @@ foreach($finalarray as $array) {
     This questions will be done with you in your next tutoring session.
     <br>
     <br>
-    <h1><u>Question # <?php echo htmlspecialchars($array); ?></u></h1>
+    <h1><u>Question # <?php say($array); ?></u></h1>
 </div>
 </div>
 </li>
@@ -211,7 +211,7 @@ foreach($finalarray as $array) {
 <script>
     $.toast({
         heading: 'Note',
-        text: `<?php echo htmlspecialchars($_SESSION['duplicate_questions']); ?>`,
+        text: `<?php say($_SESSION['duplicate_questions']); ?>`,
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false

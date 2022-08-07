@@ -349,15 +349,15 @@
               
               <ul class="quiz-results">
                   <li class="quiz-results__item quiz-results__item--views">
-                      <span class="quiz-results__number quiz-results__number--views"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('all_math');"><?php echo htmlspecialchars(sizeof($psp_total_math_questions)); ?></button></span>
+                      <span class="quiz-results__number quiz-results__number--views"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('all_math');"><?php say(sizeof($psp_total_math_questions)); ?></button></span>
                       <div class="quiz-results__label">Total Questions</div>
                   </li>
                   <li class="quiz-results__item quiz-results__item--finishes">
-                      <span class="quiz-results__number quiz-results__number--finishes"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('archived_math');"><?php echo htmlspecialchars(sizeof(getPSPQuestionsByColor("P", $psp_total_math_questions))); ?></button></span>
+                      <span class="quiz-results__number quiz-results__number--finishes"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('archived_math');"><?php say(sizeof(getPSPQuestionsByColor("P", $psp_total_math_questions))); ?></button></span>
                       <div class="quiz-results__label">Archived Questions</div>
                   </li>
                   <li class="quiz-results__item quiz-results__item--average-score">
-                      <span class="quiz-results__number quiz-results__number--average-score"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('due_math');"><?php echo htmlspecialchars(sizeof($psp_due_math_questions)); ?></button></span>
+                      <span class="quiz-results__number quiz-results__number--average-score"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('due_math');"><?php say(sizeof($psp_due_math_questions)); ?></button></span>
                       <div class="quiz-results__label">Due Questions</div>
                   </li>
               </ul>
@@ -388,15 +388,15 @@
               
             <ul class="quiz-results">
                   <li class="quiz-results__item quiz-results__item--views">
-                      <span class="quiz-results__number quiz-results__number--views"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('all_grammar');"><?php echo htmlspecialchars(sizeof($psp_total_grammar_questions)); ?></button></span>
+                      <span class="quiz-results__number quiz-results__number--views"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('all_grammar');"><?php say(sizeof($psp_total_grammar_questions)); ?></button></span>
                       <div class="quiz-results__label">Total Questions</div>
                   </li>
                   <li class="quiz-results__item quiz-results__item--finishes">
-                      <span class="quiz-results__number quiz-results__number--finishes"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('archived_grammar');"><?php echo htmlspecialchars(sizeof(getPSPQuestionsByColor("P", $psp_total_grammar_questions))); ?></button></span>
+                      <span class="quiz-results__number quiz-results__number--finishes"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('archived_grammar');"><?php say(sizeof(getPSPQuestionsByColor("P", $psp_total_grammar_questions))); ?></button></span>
                       <div class="quiz-results__label">Archived Questions</div>
                   </li>
                   <li class="quiz-results__item quiz-results__item--average-score">
-                      <span class="quiz-results__number quiz-results__number--average-score"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('due_grammar');"><?php echo htmlspecialchars(sizeof($psp_due_grammar_questions)); ?></button></span>
+                      <span class="quiz-results__number quiz-results__number--average-score"><button class="buttonlink" style='text-decoration: none; color: black;' onclick="displayiframe('due_grammar');"><?php say(sizeof($psp_due_grammar_questions)); ?></button></span>
                       <div class="quiz-results__label">Due Questions</div>
                   </li>
               </ul>

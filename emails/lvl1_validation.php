@@ -177,7 +177,7 @@ strong{font-weight:bold;}
 
 
                                              <tr style='border-collapse:collapse;'> 
-                                              <td align='center' style='padding:0;Margin:0;padding-top:5px;padding-bottom:5px;font-size:0;'><img src='<?php echo htmlspecialchars($clubImgSrc); ?>' width='250'></td> 
+                                              <td align='center' style='padding:0;Margin:0;padding-top:5px;padding-bottom:5px;font-size:0;'><img src='<?php say($clubImgSrc); ?>' width='250'></td> 
                                              </tr> 
 
 

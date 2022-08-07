@@ -102,7 +102,7 @@ if(sizeof($finalarray) == 0) { ?>
 <br>
 <br>
 <br>
-<b style='color: darkblue;'>You do not have any <?php echo htmlspecialchars($type_t); ?> questions.</b>
+<b style='color: darkblue;'>You do not have any <?php say($type_t); ?> questions.</b>
 </h2>
 <center>
 <?php 
@@ -180,13 +180,13 @@ if(sizeof($finalarray) == 0) { ?>
 <div class="container">
 <div class="row align-items-center">
 <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-<!--h2 class="section-title mb-3">Viewing <?php echo htmlspecialchars($type_t); ?></h2>
+<!--h2 class="section-title mb-3">Viewing <?php say($type_t); ?></h2>
 
 <hr-->
 
 <div class="container">
 <div class="panel panel-primary">
-<div class="panel-heading"><?php echo htmlspecialchars($type_t); ?></div>
+<div class="panel-heading"><?php say($type_t); ?></div>
 <div class="panel-body">
 <div class="row">
 <div class='col-md-6'>
@@ -227,25 +227,25 @@ if($array["S"] == "G") {
 
   <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4" style='padding: 58px;'>
     <div class="job-listing-position custom-width w-250 mb-3 mb-sm-0">
-      <h2><u>Question # <?php echo htmlspecialchars($array['Q']); ?></u></h2>
-      <strong style='color: #1e1e63;'>Last Modified <?php echo htmlspecialchars(date('m/d/Y', $array["LT"])); ?></strong><br>
+      <h2><u>Question # <?php say($array['Q']); ?></u></h2>
+      <strong style='color: #1e1e63;'>Last Modified <?php say(date('m/d/Y', $array["LT"])); ?></strong><br>
 
       <span style='color: #1e1e63;'>Due Date <?php 
       if($due_date != 0) {
-      echo htmlspecialchars(date('m/d/Y', $due_date)); 
+      say(date('m/d/Y', $due_date)); 
       } else {
-        echo htmlspecialchars("Archived"); 
+        say("Archived"); 
       }
       ?></span><br>
 
-      <span style='color: black;'>Last Modified By: <?php echo htmlspecialchars(getName($link, getEmail($link, $array['UB']))); ?></span><br>
+      <span style='color: black;'>Last Modified By: <?php say(getName($link, getEmail($link, $array['UB']))); ?></span><br>
 
     </div>
 
     <div class="job-listing-meta">
       <h5>Comprehension Color</h5>
 
-      <span class="badge badge-danger" style='background-color: <?php echo htmlspecialchars($color); ?>'><?php echo htmlspecialchars($status_t); ?></span>
+      <span class="badge badge-danger" style='background-color: <?php say($color); ?>'><?php say($status_t); ?></span>
     </div>
 
   </div>

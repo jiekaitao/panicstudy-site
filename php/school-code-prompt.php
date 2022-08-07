@@ -140,18 +140,18 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
     <div class="row accordion justify-content-center block__76208">
       <div class="col-lg-12 ml-auto">
         <h2 class="section-title mb-3">Please confirm your selection</h2>
-        <p class="lead">To cancel this selection and go back, <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/school-code-prompt"><b><u>click here</u></b></a></p>
+        <p class="lead">To cancel this selection and go back, <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/school-code-prompt"><b><u>click here</u></b></a></p>
         <br>
-        <h5><b>School Name:</b> <?php echo htmlspecialchars(getClubSchool($link, getClubIDfromSchoolCode($link, $school_code))); ?></h5>
-        <h5><b>School's Head Admin:</b> <?php echo htmlspecialchars(getName($link, getEmail($link, getClubCreatedBy($link, getClubIDfromSchoolCode($link, $school_code))))); ?></h5>
-        <h5><b>School's Head Admin's Email:</b> <?php echo htmlspecialchars(getEmail($link, getClubCreatedBy($link, getClubIDfromSchoolCode($link, $school_code)))); ?></h5>
+        <h5><b>School Name:</b> <?php say(getClubSchool($link, getClubIDfromSchoolCode($link, $school_code))); ?></h5>
+        <h5><b>School's Head Admin:</b> <?php say(getName($link, getEmail($link, getClubCreatedBy($link, getClubIDfromSchoolCode($link, $school_code))))); ?></h5>
+        <h5><b>School's Head Admin's Email:</b> <?php say(getEmail($link, getClubCreatedBy($link, getClubIDfromSchoolCode($link, $school_code)))); ?></h5>
         <br>
-        <h5><b>School Code:</b> <?php echo htmlspecialchars($school_code); ?></h5>
+        <h5><b>School Code:</b> <?php say($school_code); ?></h5>
         <br>
         <br>
         <hr>
         <center><i>Click the button below to confirm your school.</i></center>
-        <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/school-code-prompt-confirmation?school_code=<?php echo htmlspecialchars($school_code); ?>"><span style='background-color: green; height: 60px; width: 680px; opacity: 1.0;' class="label text-uppercase"><span style="position: relative; top: 12px; font-size: 1.5em;">I understand this selection is irreversable<br>I belong to the school I selected.</span></span></center></a>
+        <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/school-code-prompt-confirmation?school_code=<?php say($school_code); ?>"><span style='background-color: green; height: 60px; width: 680px; opacity: 1.0;' class="label text-uppercase"><span style="position: relative; top: 12px; font-size: 1.5em;">I understand this selection is irreversable<br>I belong to the school I selected.</span></span></center></a>
         <br>
         <hr>
         <br>

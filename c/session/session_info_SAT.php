@@ -142,7 +142,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">SAT Tutoring Session Information</h1>
         <div class="custom-breadcrumbs">
-        <span class="mx-2 slash">To return to the portal,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
+        <span class="mx-2 slash">To return to the portal,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
         </div>
       </div>
     </div>
@@ -225,9 +225,9 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
 
 
             <tr style='background-color: white;'>
-                <td><?php echo htmlspecialchars(getName($link, getEmail($link, getSessionMathTutor($link, $sid)))); ?></td>
-                <td><?php echo htmlspecialchars(getName($link, getEmail($link, getSessionGrammarTutor($link, $sid)))); ?></td>
-                <td><?php echo htmlspecialchars($sid); ?></td>
+                <td><?php say(getName($link, getEmail($link, getSessionMathTutor($link, $sid)))); ?></td>
+                <td><?php say(getName($link, getEmail($link, getSessionGrammarTutor($link, $sid)))); ?></td>
+                <td><?php say($sid); ?></td>
             </tr>
 
         </table>
@@ -253,11 +253,11 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
           if(($agreed_time = getAgreedTime($link, $sid)) == null) { 
           echo "<span><span style='color: black;'>n/a</span> (Not set yet)</span>";
            } else {
-          echo htmlspecialchars(date("F j, Y, g:i a", $agreed_time)); 
+          say(date("F j, Y, g:i a", $agreed_time)); 
           }
           ?></td>
-          <td><?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?> Minutes</td>
-          <td><b style='color: blue;'><?php echo htmlspecialchars(sizeof($id_tutee_array)); ?></b></td>
+          <td><?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?> Minutes</td>
+          <td><b style='color: blue;'><?php say(sizeof($id_tutee_array)); ?></b></td>
         </tr>
     </table>
 
@@ -277,7 +277,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
             </tr>
 
             <tr style='background-color: aliceblue;'>
-            <td><?php echo htmlspecialchars(getAverageSATscore($link, $sid)); ?></td>
+            <td><?php say(getAverageSATscore($link, $sid)); ?></td>
             </tr>
 
             <tr style='background-color: white;'>
@@ -289,7 +289,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
             ?>
 
             <tr style='background-color: aliceblue;'>
-                <th style="width:100%;"><?php echo htmlspecialchars(getName($link, getUsername($link, $id_tutee_key))); ?></th>
+                <th style="width:100%;"><?php say(getName($link, getUsername($link, $id_tutee_key))); ?></th>
             </tr>
             
             <?php next($id_tutee_array);
@@ -330,8 +330,8 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
 
         ?>
             <tr style='background-color:antiquewhite;'>
-                <td><b><?php echo htmlspecialchars($namev) ?></b></td>
-                <td><?php echo htmlspecialchars($emailv) ?></td>
+                <td><b><?php say($namev) ?></b></td>
+                <td><?php say($emailv) ?></td>
               </tr>
 
             <?php } ?>

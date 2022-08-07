@@ -70,8 +70,8 @@
           <br>
           <li>Your study club's administrator has set the following minimums for peer tutors:
             <ul>
-              <li><b>SAT Math Score</b> for SAT&reg; math tutors: <span style='color: blue;'><b><?php echo htmlspecialchars(getClubSATmathMinimum($link, $_SESSION['cid'])); ?></b></span></li>
-              <li><b>SAT Reading Score</b> for SAT&reg; grammar tutors: <span style='color: blue;'><b><?php echo htmlspecialchars(getClubSATrandgMinimum($link, $_SESSION['cid'])); ?></b></span></li>
+              <li><b>SAT Math Score</b> for SAT&reg; math tutors: <span style='color: blue;'><b><?php say(getClubSATmathMinimum($link, $_SESSION['cid'])); ?></b></span></li>
+              <li><b>SAT Reading Score</b> for SAT&reg; grammar tutors: <span style='color: blue;'><b><?php say(getClubSATrandgMinimum($link, $_SESSION['cid'])); ?></b></span></li>
             </ul>
           </li>
 
@@ -89,7 +89,7 @@
 
              <br>
 
-          <li>Each tutoring session lasts <b><?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?></b> minutes, as set by your school's admin. </li>
+          <li>Each tutoring session lasts <b><?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?></b> minutes, as set by your school's admin. </li>
 
           <br>
 
@@ -184,7 +184,7 @@
     <h3>Training Status</h3>
     <br>
     <br>
-    <p>You are currently on step <b style="color: red;"><?php echo htmlspecialchars(getTrainingStep($link, $_SESSION['id'])); ?></b> / <b>6</b> of the training.
+    <p>You are currently on step <b style="color: red;"><?php say(getTrainingStep($link, $_SESSION['id'])); ?></b> / <b>6</b> of the training.
       <br>
       <br>
       Reminder: You will get credit for training time <b>after</b> you tutor your first session.
@@ -206,7 +206,7 @@
 
 
   <div class="progress-bar green stripes">
-      <span style="width: <?php echo htmlspecialchars($ratio); ?>%"></span>
+      <span style="width: <?php say($ratio); ?>%"></span>
   </div>
 
 

@@ -37,7 +37,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <br>
 <center>
 <?php if(isset($_SESSION['hours_temp_var'])) { ?>
-  <h3>User <?php echo htmlspecialchars($_SESSION['username_temp_var_external']);?> has <?php echo htmlspecialchars(round($_SESSION['hours_temp_var']/60, 2));?> hours. </h3>
+  <h3>User <?php say($_SESSION['username_temp_var_external']);?> has <?php say(round($_SESSION['hours_temp_var']/60, 2));?> hours. </h3>
 
 <?php
 }
@@ -45,7 +45,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <br>
 <br>
 <h5> Please enter the respective username: </h5>
-<input type="text" style='width: 50%' class="form-control" name="username" value="<?php echo htmlspecialchars($username); ?>" required>
+<input type="text" style='width: 50%' class="form-control" name="username" value="<?php say($username); ?>" required>
 <br>
 <br>
 <br>
@@ -73,7 +73,7 @@ unset($_SESSION['check-hours-toast']);
 ?>
 <script>
 $.toast({
-    text: "Sorry, user <?php echo htmlspecialchars($_SESSION['username_temp_var_external']); ?> has either had too many requests or does not exist.", // Text that is to be shown in the toast
+    text: "Sorry, user <?php say($_SESSION['username_temp_var_external']); ?> has either had too many requests or does not exist.", // Text that is to be shown in the toast
     heading: 'Error', // Optional heading to be shown on the toast
     icon: 'error', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain

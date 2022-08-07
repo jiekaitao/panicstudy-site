@@ -79,7 +79,7 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.
         <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Club Space</h1>
         <div class="custom-breadcrumbs">
-            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a> 
+            <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a> 
             <span class="mx-2 slash">/</span>
             <span class="text-white"><strong>Club Space</strong></span>
         </div>
@@ -274,7 +274,7 @@ input { font:12px arial; }
 <!--form name="message" action="">
 
     <input name="usermsg" type="text" id="usermsg" size="63" />
-	<input name="clubid" type="hidden" value="<?php echo htmlspecialchars($clubid); ?>" id="clubid"/>
+	<input name="clubid" type="hidden" value="<?php say($clubid); ?>" id="clubid"/>
     <input name="submitmsg" type="submit"  id="submitmsg" value="Send" />
 
 </form-->
@@ -293,7 +293,7 @@ $(document).ready(function(){
 	$("#submitmsg").click(function(){	
 		var clientmsg = $("#usermsg").val();
 		var clubid = $("#clubid").val();
-		$.post('https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/message.php', {text: clientmsg, clubid: clubid});
+		$.post('https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/message.php', {text: clientmsg, clubid: clubid});
         $("#usermsg").attr("value", "");
 		$("#clubid").attr("value", "");
 		return false;
@@ -314,7 +314,7 @@ $(document).ready(function(){
 	//If user submits the form
 	$("#submitmsg").click(function(){	
 		var clientmsg = $("#usermsg").val();
-		$.post('https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/message_simplified.php', {text: clientmsg});				
+		$.post('https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/message_simplified.php', {text: clientmsg});				
 		$("#usermsg").attr("value", "");
 		return false;
 	});
@@ -331,7 +331,7 @@ $(document).ready(function(){
 
 		var oldscrollHeight = $("#chatbox").attr("scrollHeight") - 20;
 		$.ajax({
-			url: 'https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/ROOM_<?php echo htmlspecialchars($clubid); ?>.php',
+			url: 'https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/chatrooms/ROOM_<?php say($clubid); ?>.php',
 			cache: false,
 			success: function(php){		
 				$("#chatbox").html(php); //Insert chat log into the #chatbox div				

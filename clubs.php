@@ -35,7 +35,7 @@ if (checkLI()) {
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Study Clubs </h1>
         <div class="custom-breadcrumbs">
-          <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Home</a> <span class="mx-2 slash">/</span>
+          <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><strong>Clubs</strong></span>
         </div>
       </div>
@@ -60,7 +60,7 @@ if (checkLI()) {
           <?php if ($_SESSION['loggedin']!=true) { ?>
           <i>(Ex. example@<b>domain.com</b>)</i><?php } else { ?>
 
-          <i>(Ex. example@<b><?php echo htmlspecialchars($_SESSION['domain']); ?></b>)</i> <?php } ?>
+          <i>(Ex. example@<b><?php say($_SESSION['domain']); ?></b>)</i> <?php } ?>
         </p>
         <p>So what exactly are they used for? </p>
         <br>
@@ -96,7 +96,7 @@ if($scenario == 0) {
               <div class="col-lg-6 mb-5 mb-lg-0">
                 <center>
                 <i class="fas fa-user-lock fa-5x" style='position: absolute; margin-top: 150px;'></i>
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 220px;'>Please <b>login</b>.</a>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php say(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-dark btn-md px-4 border-width-2" style='position: absolute; margin-top: 220px;'>Please <b>login</b>.</a>
               </center>
               </div>
               </div>

@@ -82,7 +82,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <h2 class="section-title mb-3">What are domains?</h2>
             <p class="lead"><b>Domains</b> are names that computers translate into addresses. These addresses are used by computers to connect the network itself.</a></p>
             <br>
-            <p>To increase the number of people in your study club, you need to invite schoolmates with the same email domain as you. <?php if ($_SESSION['loggedin']!=true) {?><i>(Ex. example@<b>domain.com</b>)</i><?php } else { ?><i>(Ex. example@<b><?php echo htmlspecialchars($_SESSION['domain']); ?></b>)</i> <?php } ?>. </p>
+            <p>To increase the number of people in your study club, you need to invite schoolmates with the same email domain as you. <?php if ($_SESSION['loggedin']!=true) {?><i>(Ex. example@<b>domain.com</b>)</i><?php } else { ?><i>(Ex. example@<b><?php say($_SESSION['domain']); ?></b>)</i> <?php } ?>. </p>
             <br>
             <p>If you need any more clarification, please do not hesitate to <a href='contact'>contact.</a>
             <br>

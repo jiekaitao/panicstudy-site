@@ -275,7 +275,7 @@ function checkSetActive($redirect, $page, $name, $enabled = true) {
 
   if($enabled == false) { ?>
     <li>
-    <a href="#" style='opacity: 0.15;' class='disabled'> <?php echo htmlspecialchars($name); ?> </a>
+    <a href="#" style='opacity: 0.15;' class='disabled'> <?php say($name); ?> </a>
   </li>
   
   <?php 
@@ -286,19 +286,19 @@ function checkSetActive($redirect, $page, $name, $enabled = true) {
     if($_SESSION['page']==$page ) { ?>
 
       <li>
-        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" class="active" 
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php say($redirect); ?>" class="active" 
         <?php if($_SESSION['page']=="covid-19"){ ?> style='color: #E2B96F;' <?php } ?>
         >
-        <?php echo htmlspecialchars($name); ?></a>
+        <?php say($name); ?></a>
 
       </li> <?php } else { ?>
 
       <li>
-        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php echo htmlspecialchars($redirect); ?>" 
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/<?php say($redirect); ?>" 
         <?php if($page=="covid-19") { ?> 
         style='color: #CC8400;'<?php } ?>
         >
-        <?php echo htmlspecialchars($name); ?></a> 
+        <?php say($name); ?></a> 
       </li>
 
     <?php }
@@ -343,7 +343,7 @@ if($headerMode == 1) {
                 
                 
                 <ul class="dropdown">
-                    <?php if(!checkLI()) { ?><li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li><?php } ?>
+                    <?php if(!checkLI()) { ?><li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php say(urlencode($_SERVER['REQUEST_URI']));?>">Login/Signup</a></li><?php } ?>
                     <li><a href="portal">Portal</a></li>
                     <li><a href="check-hours">Check Hours</a></li>
                     <!--li><a href="club">Inspect Club</a></li-->
@@ -381,7 +381,7 @@ if($headerMode == 1) {
                 
               <a href="portal" style='visibility: hidden;'> .</a>
               <div class="dropdownf" style="float:right;">    
-              <a href="#" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" <?php if($_SESSION['status']=="admin") { ?>style='background-color: #C41E3A; border-color: #8A2232'<?php } else { ?>style='background-color: royalblue; border-color: #3454B4'<?php } ?>><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php echo htmlspecialchars($displayUN); ?> </a>
+              <a href="#" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" <?php if($_SESSION['status']=="admin") { ?>style='background-color: #C41E3A; border-color: #8A2232'<?php } else { ?>style='background-color: royalblue; border-color: #3454B4'<?php } ?>><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php say($displayUN); ?> </a>
               <div class="dropdownf-content">
                 <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
                 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/account"><span><b>Manage Account</b></span></a><hr>
@@ -392,7 +392,7 @@ if($headerMode == 1) {
                   if($_SESSION['status']=="admin") { ?>
 
                     <hr>
-                    <p style='text-align: left; position: relative; left: 10px;'>You are currently logged in as an administrative account for the study club belonging to <?php echo htmlspecialchars($_SESSION['domain']); ?>.</p>
+                    <p style='text-align: left; position: relative; left: 10px;'>You are currently logged in as an administrative account for the study club belonging to <?php say($_SESSION['domain']); ?>.</p>
                     <hr>
 
                   <?php } ?>
@@ -407,7 +407,7 @@ if($headerMode == 1) {
             </div>
                 <?php } else { ?>
                 <?php checkPortal($headerMode); ?>
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php say(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
               <?php } ?>
               </div>
               <a href="#" class="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"><span class="icon-menu h3 m-0 p-0 mt-2"></span></a>
@@ -474,7 +474,7 @@ if($headerMode == 2) {
               </div>
               <li class="d-lg-none"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/settings">Manage Account</a></li>
               <?php } else { ?>
-              <li class="d-lg-none"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>">Log In</a></li>
+              <li class="d-lg-none"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php say(urlencode($_SERVER['REQUEST_URI']));?>">Log In</a></li>
               <?php } ?>
             </ul>
           </nav>
@@ -490,7 +490,7 @@ if($headerMode == 2) {
               
               <a href="portal" style='visibility: hidden;'> .</a>
             <div class="dropdownf" style="float:right;">    
-            <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" <?php if($_SESSION['status']=="admin") { ?>style='background-color: #C41E3A; border-color: #8A2232'<?php } else { ?>style='background-color: royalblue; border-color: #3454B4'<?php } ?>><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php echo htmlspecialchars($displayUN); ?> </a>
+            <a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" <?php if($_SESSION['status']=="admin") { ?>style='background-color: #C41E3A; border-color: #8A2232'<?php } else { ?>style='background-color: royalblue; border-color: #3454B4'<?php } ?>><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php say($displayUN); ?> </a>
             <div class="dropdownf-content">
               <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
               <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/account"><span><b>Manage Account</b></span></a><hr>
@@ -501,7 +501,7 @@ if($headerMode == 2) {
                 if($_SESSION['status']=="admin") { ?>
 
                   <hr>
-                  <p style='text-align: left; position: relative; left: 10px;'>You are currently logged in as an administrative account for the study club belonging to <?php echo htmlspecialchars($_SESSION['domain']); ?>.</p>
+                  <p style='text-align: left; position: relative; left: 10px;'>You are currently logged in as an administrative account for the study club belonging to <?php say($_SESSION['domain']); ?>.</p>
                   <hr>
 
                 <?php } ?>
@@ -516,7 +516,7 @@ if($headerMode == 2) {
           </div>
               <?php } else { ?>
               <?php checkPortal($headerMode); ?>
-              <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php echo htmlspecialchars(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
+              <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php say(urlencode($_SERVER['REQUEST_URI']));?>" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
             <?php } ?>
             </div>
             <a href="#" class="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"><span class="icon-menu h3 m-0 p-0 mt-2"></span></a>

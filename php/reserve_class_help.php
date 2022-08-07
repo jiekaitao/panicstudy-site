@@ -275,7 +275,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <h4>Please Confirm your Sign Up</h4>
             <form method="post" action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/reserve_class_help_confirm">
 
-              <input type='hidden' name='req_id' value='<?php echo htmlspecialchars($req_id); ?>'>
+              <input type='hidden' name='req_id' value='<?php say($req_id); ?>'>
 
               <br>
 
@@ -305,11 +305,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 }
                 ?>
                 
-                <h5><b>Location:</b> <?php echo htmlspecialchars($row['location']); ?></h5><br>
-                <h5><b>Time:</b> <?php echo htmlspecialchars($row['time']); ?></h5><br>
-                <h5><b>Description:</b> <?php echo htmlspecialchars($row['description']); ?></h5><br>
-                <h5><b>Teacher:</b> <?php echo htmlspecialchars($row['teacher_name']); ?></h5><br>
-                <h5><b>Spots Remaining: <span style='color: green;'><?php echo htmlspecialchars(strval($row['spots'] - $countSignedUp)); ?></span></b> / <?php echo htmlspecialchars($row['spots']); ?></h3><br>
+                <h5><b>Location:</b> <?php say($row['location']); ?></h5><br>
+                <h5><b>Time:</b> <?php say($row['time']); ?></h5><br>
+                <h5><b>Description:</b> <?php say($row['description']); ?></h5><br>
+                <h5><b>Teacher:</b> <?php say($row['teacher_name']); ?></h5><br>
+                <h5><b>Spots Remaining: <span style='color: green;'><?php say(strval($row['spots'] - $countSignedUp)); ?></span></b> / <?php say($row['spots']); ?></h3><br>
                 
                 <?php if(!empty($row['student_ids'])) { ?>
                     <h3><b>Other Helpers Already Signed-Up:</b> 

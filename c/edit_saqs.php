@@ -156,16 +156,16 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <?php for($n = 1; $n < 6; $n++) { ?>
 
 
-            <b>Question Slot <?php echo htmlspecialchars($n); ?></b><br>
-            <select name="q<?php echo htmlspecialchars($n); ?>-1">
+            <b>Question Slot <?php say($n); ?></b><br>
+            <select name="q<?php say($n); ?>-1">
               <option value="null"> </option>
               <?php for($i = 1; $i < 11; $i++) { ?>
-              <option value="<?php echo htmlspecialchars($i); ?>"><?php echo htmlspecialchars($i); ?></option>
+              <option value="<?php say($i); ?>"><?php say($i); ?></option>
               <?php } ?>
             </select>
             .
 
-            <select name="q<?php echo htmlspecialchars($n); ?>-2">
+            <select name="q<?php say($n); ?>-2">
               <option value="null"> </option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -173,10 +173,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             </select>
             .
 
-            <select name="q<?php echo htmlspecialchars($n); ?>-3">
+            <select name="q<?php say($n); ?>-3">
               <option value="null"> </option>
               <?php for($i = 1; $i < 59; $i++) { ?>
-              <option value="<?php echo htmlspecialchars($i); ?>"><?php echo htmlspecialchars($i); ?></option>
+              <option value="<?php say($i); ?>"><?php say($i); ?></option>
               <?php } ?>
             </select>
 
@@ -232,7 +232,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 <script>
     $.toast({
         heading: 'Note',
-        text: `<?php echo htmlspecialchars($_SESSION['duplicate_questions']); ?>`,
+        text: `<?php say($_SESSION['duplicate_questions']); ?>`,
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false

@@ -57,7 +57,7 @@ if(getSectionFromQuestion($current_question) == 2) {
     <br>
     <br>
     </center>
-    <span class="label <?php echo $bg_color; ?> text-uppercase" style='transform: scale(2.0); position: relative; left: 62px;'><?php echo htmlspecialchars($current_question); ?></span>
+    <span class="label <?php echo $bg_color; ?> text-uppercase" style='transform: scale(2.0); position: relative; left: 62px;'><?php say($current_question); ?></span>
     <br>
     <br>
     <br>

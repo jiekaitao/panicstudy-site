@@ -133,7 +133,7 @@ $max_step = 3;
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">SAT Squeezify Training</h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">To return to the test training navigation page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/test_squeeze/navigation"><b><u>click here</u></b>.</a>
+            <span class="mx-2 slash">To return to the test training navigation page,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/test_squeeze/navigation"><b><u>click here</u></b>.</a>
             </div>
           </div>
         </div>
@@ -152,8 +152,8 @@ $max_step = 3;
     <div class="row align-items-center">
       <div class="mr-auto order-md-1  mb-5 mb-lg-0">
       <h2 class="section-title mb-3">How to Take the SAT?</h2>
-      <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / <?php echo htmlspecialchars($max_step); ?></b> of the training.<br></p>
-      <i>This article has <?php echo htmlspecialchars(getStat($link, "sat_test_squeeze")); ?> unique views.</i>
+      <p class="lead">You are currently viewing <b style='color: red;'>Step <?php say($step);?> / <?php say($max_step); ?></b> of the training.<br></p>
+      <i>This article has <?php say(getStat($link, "sat_test_squeeze")); ?> unique views.</i>
       <hr>
       <span>You studied the material. But did you study <u>the test?</u> </span>
       <br>
@@ -227,7 +227,7 @@ $max_step = 3;
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Graphing Calculator Hacks</h2>
-            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / <?php echo htmlspecialchars($max_step); ?></b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php say($step);?> / <?php say($max_step); ?></b> of the training.<br>
             <hr>
         <h5>
         The SAT rewards students who understand the material well; however, when we do come across a tough question, we can use our 
@@ -495,7 +495,7 @@ $max_step = 3;
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Become Unmistakable</h2>
-            <p class="lead">You are currently viewing <b style='color: black;'>Step <?php echo htmlspecialchars($step);?> / <?php echo htmlspecialchars($max_step); ?></b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: black;'>Step <?php say($step);?> / <?php say($max_step); ?></b> of the training.<br>
           <hr>
           <p class="lead">
       I will share what works for me but it's <u>extremely</u> important that you recognize the key ideas behind effective studying methods. 

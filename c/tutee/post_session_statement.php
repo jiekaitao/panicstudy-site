@@ -319,10 +319,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row">
           <div class="col-lg-6 mb-5 mb-lg-0">
-              <b>You completed a tutoring session!</b> Please <!-- rate your tutor and -->certify that the session was completed to close the session. <!--i>Session ID: <?php echo htmlspecialchars(strval($sid)); ?></i-->
+              <b>You completed a tutoring session!</b> Please <!-- rate your tutor and -->certify that the session was completed to close the session. <!--i>Session ID: <?php say(strval($sid)); ?></i-->
               <br>
               <!--div class="container groove" style='margin-top: 15px;'>
-                <b>Session Status:</b> <b style='color: black;'><?php echo htmlspecialchars(strtoupper(getSEPsessionStatus($link, $sid))); ?></b>
+                <b>Session Status:</b> <b style='color: black;'><?php say(strtoupper(getSEPsessionStatus($link, $sid))); ?></b>
               </div-->
             <form method="post" action="<?php echo $_SERVER['PHP_SELF'];?>">
 

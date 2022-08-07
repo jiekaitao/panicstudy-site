@@ -88,7 +88,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Panic Study - Reset Password</h1>
         <div class="custom-breadcrumbs">
-          <span class="mx-2 slash">To return to the main page, </span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>"><b><u>click here</u></b>.</a>
+          <span class="mx-2 slash">To return to the main page, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>"><b><u>click here</u></b>.</a>
         </div>
       </div>
     </div>
@@ -120,8 +120,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                       <input type="password" name="confirm_password" placeholder="Please confirm your password" class="form-control" style="border: groove; border-radius: 8px; padding: 8px;" minlength="8" maxlength="24" required>
                     </div>
                   </div>
-                  <input type='hidden' name='hash' value='<?php echo htmlspecialchars($hash);?>'>
-                  <input type='hidden' name='email' value='<?php echo htmlspecialchars($email);?>'>
+                  <input type='hidden' name='hash' value='<?php say($hash);?>'>
+                  <input type='hidden' name='email' value='<?php say($email);?>'>
                   <div class="form-group">
 
 

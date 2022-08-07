@@ -114,9 +114,9 @@ $yearFounded = $date->format('Y');
     <div class="container">
     <div class="row">
         <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Club Inspect | <?php echo htmlspecialchars(getClubSchool($link, $_SESSION['cid'])); ?></h1>
+        <h1 class="text-white font-weight-bold">Club Inspect | <?php say(getClubSchool($link, $_SESSION['cid'])); ?></h1>
         <div class="custom-breadcrumbs">
-            <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a> 
+            <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a> 
             <span class="mx-2 slash">/</span>
             <span class="text-white"><strong>Club Inspect</strong></span>
         </div>
@@ -155,10 +155,10 @@ $yearFounded = $date->format('Y');
 
               <tr style='background-color: white;'>
                 <td><?php echo ucfirst(htmlspecialchars($clubSchool)) ?></td>
-                <td><?php echo htmlspecialchars($clubState) ?></td>
-                <td><?php echo htmlspecialchars($_SESSION['cid']) ?></td>
-                <td><?php echo htmlspecialchars($memberCount) ?></td>
-                <td><?php echo htmlspecialchars($yearFounded) ?></td>
+                <td><?php say($clubState) ?></td>
+                <td><?php say($_SESSION['cid']) ?></td>
+                <td><?php say($memberCount) ?></td>
+                <td><?php say($yearFounded) ?></td>
               </tr>
 
             </table>
@@ -202,8 +202,8 @@ $yearFounded = $date->format('Y');
 
 
               <tr>
-                <td><?php echo htmlspecialchars($namev) ?></td>
-                <td><?php echo htmlspecialchars(round($total_hoursv/60, 2)); ?></td>
+                <td><?php say($namev) ?></td>
+                <td><?php say(round($total_hoursv/60, 2)); ?></td>
               </tr>
 
             <?php } ?>
@@ -227,8 +227,8 @@ $yearFounded = $date->format('Y');
               </tr>
 
               <tr>
-                <td><?php echo htmlspecialchars(round($totalClubHours/60, 2)); ?></td>
-                <td><?php echo htmlspecialchars($countSessions); ?></td>
+                <td><?php say(round($totalClubHours/60, 2)); ?></td>
+                <td><?php say($countSessions); ?></td>
               </tr>
             </table>
         <br>

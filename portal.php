@@ -372,8 +372,8 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
               <hr style="display: block; height: 1px;
         border: 0; border-top: 1px solid #ccc;
         margin: 1em 0; padding: 0; position: relative; top: 7px;">
-              <?php echo htmlspecialchars($formattedDate); ?><br>
-              <?php echo htmlspecialchars($formattedTime); ?>
+              <?php say($formattedDate); ?><br>
+              <?php say($formattedTime); ?>
 
             </div>
           <?php } ?>
@@ -472,7 +472,7 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
               <!-- SEP Upcoming Tutor Session -->
 
 
-              <h1 style='color: white;'>Waiting For <?php echo htmlspecialchars($type); ?> Session...</i>
+              <h1 style='color: white;'>Waiting For <?php say($type); ?> Session...</i>
 
 
                 <div style='position: relative; bottom: 18px;'>
@@ -486,7 +486,7 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
                     Please hang tight, it may take some time depending on demand/supply.
                     <br>
                     <br>
-                    <u><a href="<?php echo htmlspecialchars($url); ?>">Manage <?php echo htmlspecialchars($type); ?> Settings <invisible style='opacity: 0;'>f</invisible></u><i class="fa-solid fa-up-right-from-square"></i>
+                    <u><a href="<?php say($url); ?>">Manage <?php say($type); ?> Settings <invisible style='opacity: 0;'>f</invisible></u><i class="fa-solid fa-up-right-from-square"></i>
             </a></u>
             </p>
     </div>

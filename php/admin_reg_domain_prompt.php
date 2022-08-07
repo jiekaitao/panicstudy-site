@@ -41,7 +41,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Problem With Your Email Domain</h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">If you'd like to <u style='color: orange;'>cancel</u> your club creation and account registration, </span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/login" style='color: darkred;'><b><u>click here</u></b>.</a>
+            <span class="mx-2 slash">If you'd like to <u style='color: orange;'>cancel</u> your club creation and account registration, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/login" style='color: darkred;'><b><u>click here</u></b>.</a>
             </div>
           </div>
         </div>
@@ -58,7 +58,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <hr>
         <br>
             <h2 class="section-title mb-3">Slight Problem... <i style='color: darkred;' class="fa-solid fa-triangle-exclamation"></i></h2>
-            <p class="lead">The email domain, <b><?php echo htmlspecialchars(trim($_SESSION['post-data-admin-reg']['club_domain'])); ?></b>, is already on our database as a district-wide domain.</p>
+            <p class="lead">The email domain, <b><?php say(trim($_SESSION['post-data-admin-reg']['club_domain'])); ?></b>, is already on our database as a district-wide domain.</p>
             <br>
             <h5>You indicated that this email domain is <u>not</u> a district-wide domain.</h5>
             <br>

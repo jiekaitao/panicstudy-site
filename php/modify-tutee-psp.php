@@ -186,24 +186,24 @@ if($tutoring_this_question) { ?>
         $namev = getName($link, getEmail($link, $tutee));
     ?>
 
-        <center><!--div style='color: blue; margin-right: 250px;' id="updatePSP-<?php echo htmlspecialchars($tutee); ?>"></div-->
-        <div class="border" style='color: black;' id='updatePSP-<?php echo htmlspecialchars($tutee); ?>-div'>
+        <center><!--div style='color: blue; margin-right: 250px;' id="updatePSP-<?php say($tutee); ?>"></div-->
+        <div class="border" style='color: black;' id='updatePSP-<?php say($tutee); ?>-div'>
             
             <br>
-            <div style='position: relative; left: 180px;'>Tutee #<b><?php echo $c; ?> </b><span style='text-align: left; margin: 25px; position: relative; right: 350px;'><b><?php echo htmlspecialchars(getName($link, getEmail($link, $tutee))); ?></b></span></div>
+            <div style='position: relative; left: 180px;'>Tutee #<b><?php echo $c; ?> </b><span style='text-align: left; margin: 25px; position: relative; right: 350px;'><b><?php say(getName($link, getEmail($link, $tutee))); ?></b></span></div>
             <hr>
             <br>
 
-            <div id="updatePSPButtons-<?php echo htmlspecialchars($tutee); ?>">
-                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'red', '<?php echo $_SESSION['SEP_current']; ?>', '<?php echo htmlspecialchars($namev); ?>')" class="sr-red-bg" style='border: double;'><span style='opacity: 0;'>f</span>Wrong<span style='opacity: 0;'>f</span></button>
-                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'yellow', '<?php echo $_SESSION['SEP_current']; ?>', '<?php echo htmlspecialchars($namev); ?>')" class="sr-yellow-bg" style='border: solid;'><span style='opacity: 0;'>fff</span>Fair<span style='opacity: 0;'>fff</span></button>
-                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'green', '<?php echo $_SESSION['SEP_current']; ?>', '<?php echo htmlspecialchars($namev); ?>')" class="sr-green-bg" style='border: solid;'><span style='opacity: 0;'>fff</span>Good<span style='opacity: 0;'>fff</span></button>
-                <button type="button" onclick="updatePSP(<?php echo htmlspecialchars($tutee)?>, 'purple', '<?php echo $_SESSION['SEP_current']; ?>', '<?php echo htmlspecialchars($namev); ?>')" class="sr-purple-bg" style='border: solid;'><span style='opacity: 0;'>ff</span>Perfect<span style='opacity: 0;'>ff</span></button>
+            <div id="updatePSPButtons-<?php say($tutee); ?>">
+                <button type="button" onclick="updatePSP(<?php say($tutee)?>, 'red', '<?php echo $_SESSION['SEP_current']; ?>', '<?php say($namev); ?>')" class="sr-red-bg" style='border: double;'><span style='opacity: 0;'>f</span>Wrong<span style='opacity: 0;'>f</span></button>
+                <button type="button" onclick="updatePSP(<?php say($tutee)?>, 'yellow', '<?php echo $_SESSION['SEP_current']; ?>', '<?php say($namev); ?>')" class="sr-yellow-bg" style='border: solid;'><span style='opacity: 0;'>fff</span>Fair<span style='opacity: 0;'>fff</span></button>
+                <button type="button" onclick="updatePSP(<?php say($tutee)?>, 'green', '<?php echo $_SESSION['SEP_current']; ?>', '<?php say($namev); ?>')" class="sr-green-bg" style='border: solid;'><span style='opacity: 0;'>fff</span>Good<span style='opacity: 0;'>fff</span></button>
+                <button type="button" onclick="updatePSP(<?php say($tutee)?>, 'purple', '<?php echo $_SESSION['SEP_current']; ?>', '<?php say($namev); ?>')" class="sr-purple-bg" style='border: solid;'><span style='opacity: 0;'>ff</span>Perfect<span style='opacity: 0;'>ff</span></button>
             </div>
 
             <br>
             <hr>
-            <!--div style='color: blue; margin-right: 250px;' id="updatePSP-<?php echo htmlspecialchars($tutee); ?>"></div-->
+            <!--div style='color: blue; margin-right: 250px;' id="updatePSP-<?php say($tutee); ?>"></div-->
 
             <br>
 
@@ -267,7 +267,7 @@ function insert(id, question, color) {
 }
 
 var count = 0;
-var countMax = <?php echo htmlspecialchars(sizeof($tutee_array)); ?>;
+var countMax = <?php say(sizeof($tutee_array)); ?>;
 function updatePSP(tutee, color, question, name) {
     //document.getElementById("updatePSP-"+tutee+"").innerHTML = "Successfully Marked "+color+" for "+name+".";
 

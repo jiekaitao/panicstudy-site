@@ -18,7 +18,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">SAT Practice Tests </h1>
             <div class="custom-breadcrumbs">
-              <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Home</a> <span class="mx-2 slash">/</span>
+              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>">Home</a> <span class="mx-2 slash">/</span>
               <span class="text-white"><strong>SAT Practice Tests</strong></span>
             </div>
           </div>
@@ -42,15 +42,15 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                 
                 <?php if($i == 2) { ?>
 
-                    <li><a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-sat-practice-test-2.pdf' target="_blank">Practice Test <?php echo htmlspecialchars($i); ?></a> <span style='font-size: 12px;'>(HubSpot)</span> || <a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-scoring-sat-practice-test-2.pdf' target="_blank">Scoring Guide</li>
+                    <li><a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-sat-practice-test-2.pdf' target="_blank">Practice Test <?php say($i); ?></a> <span style='font-size: 12px;'>(HubSpot)</span> || <a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-scoring-sat-practice-test-2.pdf' target="_blank">Scoring Guide</li>
                     <br>
                 <?php } elseif($i == 4) { ?>
 
-                    <li><a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-sat-practice-test-4.pdf' target="_blank">Practice Test <?php echo htmlspecialchars($i); ?></a> <span style='font-size: 12px;'>(HubSpot)</span> || <a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-scoring-sat-practice-test-4.pdf'  target="_blank">Scoring Guide</li>
+                    <li><a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-sat-practice-test-4.pdf' target="_blank">Practice Test <?php say($i); ?></a> <span style='font-size: 12px;'>(HubSpot)</span> || <a href='https://cdn2.hubspot.net/hubfs/360031/PrepScholar-scoring-sat-practice-test-4.pdf'  target="_blank">Scoring Guide</li>
                     <br>
                 <?php } else { ?>
                     
-                    <li><a href='https://satsuite.collegeboard.org/media/pdf/sat-practice-test-<?php echo htmlspecialchars($i); ?>.pdf' target="_blank">Practice Test <?php echo htmlspecialchars($i); ?></a> <span style='font-size: 12px;'>(CollegeBoard)</span> || <a href='https://satsuite.collegeboard.org/media/pdf/scoring-sat-practice-test-<?php echo htmlspecialchars($i); ?>.pdf' target="_blank">Scoring Guide</li>
+                    <li><a href='https://satsuite.collegeboard.org/media/pdf/sat-practice-test-<?php say($i); ?>.pdf' target="_blank">Practice Test <?php say($i); ?></a> <span style='font-size: 12px;'>(CollegeBoard)</span> || <a href='https://satsuite.collegeboard.org/media/pdf/scoring-sat-practice-test-<?php say($i); ?>.pdf' target="_blank">Scoring Guide</li>
                     <br>
                 
                 <?php } ?>

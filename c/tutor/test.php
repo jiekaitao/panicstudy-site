@@ -312,7 +312,7 @@ document.addEventListener("click", function (event) { // This way of handling is
 });
 // Handle "quiz-play-again-btn" Click (Not a dynamically created element => No need to handle it the same way as ".quiz-ans-btn")
 document.querySelector("#quiz-play-again-btn").addEventListener("click", function(){
-  link = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/finish_test?avgTime='+timeTaken+'&correct='+statsCorrect+'&sessionkey=<?php echo htmlspecialchars($sessionkey); ?>';
+  link = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/finish_test?avgTime='+timeTaken+'&correct='+statsCorrect+'&sessionkey=<?php say($sessionkey); ?>';
   window.location.replace(link);
 
   document.querySelector("#quiz-play-again-btn").classList.remove("infinite", "pulse");
@@ -420,7 +420,7 @@ function nextQuestion(questions) {
       setTimeout(() => { 
         document.querySelector("#quiz-play-again-btn").classList.remove("flipInX");
         document.querySelector("#quiz-play-again-btn").classList.add("infinite", "pulse"); 
-        link = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/finish_test?avgTime='+timeTaken+'&correct='+statsCorrect+'&sessionkey=<?php echo htmlspecialchars($sessionkey); ?>';
+        link = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/finish_test?avgTime='+timeTaken+'&correct='+statsCorrect+'&sessionkey=<?php say($sessionkey); ?>';
         window.location.replace(link);
       }, 1000);   
     }    

@@ -30,7 +30,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
             <h2 class="section-title mb-3">Sorry...</h2>
             <p class="lead">We couldn't find the page you were looking for.</p>
             <br>
-			<h5><b><?php echo htmlspecialchars((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]"); ?></b> is not a valid page.</h5>
+			<h5><b><?php say((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]"); ?></b> is not a valid page.</h5>
 			<br>
             <h5>This page may have been removed or changed. Please update your bookmarks accordingly.</h5>
             <br>

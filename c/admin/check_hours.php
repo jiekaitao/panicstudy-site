@@ -76,7 +76,7 @@ $countSessions = getClubSessionsTaughtCount($link, $_SESSION['cid']);
               <?php if(getClubStatus($link, $_SESSION['domain']) == 2) { 
                 //If club is validated by panic study, then they have a logo. ?>
                 <div style='position: absolute'>  
-                  <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php echo htmlspecialchars(getClubLogo($link, $_SESSION['domain'])); ?>" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid rounded">
+                  <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php say(getClubLogo($link, $_SESSION['domain'])); ?>" alt="<?php say($club_name_temp); ?>" class="img-fluid rounded">
                 </div>
               <?php } ?>
             
@@ -162,11 +162,11 @@ $countSessions = getClubSessionsTaughtCount($link, $_SESSION['cid']);
 
               <tr>
                 <td>
-                  <button class="buttonlink" onclick="displayiframe(<?php echo htmlspecialchars($idv) ?>);"><?php echo htmlspecialchars($namev) ?></button>
+                  <button class="buttonlink" onclick="displayiframe(<?php say($idv) ?>);"><?php say($namev) ?></button>
                 </td>
-                <td><?php echo htmlspecialchars($emailv) ?></td>
-                <td><?php echo htmlspecialchars($total_hoursv) ?></td>
-                <td><?php echo htmlspecialchars($idv) ?></td>
+                <td><?php say($emailv) ?></td>
+                <td><?php say($total_hoursv) ?></td>
+                <td><?php say($idv) ?></td>
               </tr>
 
             <?php } ?>
@@ -190,8 +190,8 @@ $countSessions = getClubSessionsTaughtCount($link, $_SESSION['cid']);
               </tr>
 
               <tr>
-                <td><?php echo htmlspecialchars(round($totalClubHours/60, 2)); ?></td>
-                <td><?php echo htmlspecialchars($countSessions); ?></td>
+                <td><?php say(round($totalClubHours/60, 2)); ?></td>
+                <td><?php say($countSessions); ?></td>
               </tr>
             </table>
 

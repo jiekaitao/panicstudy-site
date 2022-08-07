@@ -164,12 +164,12 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
               <tr>
-                <td><b><?php echo htmlspecialchars($school_code) ?></b></td>
-                <td><?php echo htmlspecialchars($school_name) ?></td>
-                <td><?php echo htmlspecialchars($school_types[$school_type_id]) ?></td>
+                <td><b><?php say($school_code) ?></b></td>
+                <td><?php say($school_name) ?></td>
+                <td><?php say($school_types[$school_type_id]) ?></td>
               
                 <td>
-                  <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/school-code-prompt?school_code=<?php echo htmlspecialchars($school_code); ?>"><span style='background-color: green; height: 40px; width: 80px; opacity: 1.0;' class="label text-uppercase"><span style="position: relative; top: 12px;">SELECT</span></span></center></a>
+                  <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/school-code-prompt?school_code=<?php say($school_code); ?>"><span style='background-color: green; height: 40px; width: 80px; opacity: 1.0;' class="label text-uppercase"><span style="position: relative; top: 12px;">SELECT</span></span></center></a>
                 </td>
               </tr>
 
@@ -207,9 +207,9 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
                   <tr>
-                    <td><b><?php echo htmlspecialchars($row['name']) ?></b></td>
-                    <td><?php echo htmlspecialchars($row['email']) ?></td>
-                    <td><?php echo htmlspecialchars($row['job_title']) ?></td>
+                    <td><b><?php say($row['name']) ?></b></td>
+                    <td><?php say($row['email']) ?></td>
+                    <td><?php say($row['job_title']) ?></td>
                   </tr>
 
                 <?php } ?>

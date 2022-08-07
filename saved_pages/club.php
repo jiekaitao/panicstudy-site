@@ -78,7 +78,7 @@ if (strlen($clubdomain) > 26) {
     <div class="row">
       <div class="col-md-7">
       <?php if($clubdomain != "null") { ?>
-        <h1 class="text-white font-weight-bold">Club Inspector <?php if($displayClub == "valid") { echo htmlspecialchars("| " . $clubdomainDisplay); } ?></h1>
+        <h1 class="text-white font-weight-bold">Club Inspector <?php if($displayClub == "valid") { say("| " . $clubdomainDisplay); } ?></h1>
         <div class="custom-breadcrumbs">
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
           <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span><span class="mx-2 slash">/</span>
@@ -109,14 +109,14 @@ if (strlen($clubdomain) > 26) {
           <div class="col-lg-8 mb-4 mb-lg-0">
             <div class="d-flex align-items-center">
               <div class="border p-2 d-inline-block mr-3 rounded">
-                <img src="<?php echo htmlspecialchars($clubImgSrc); ?>" style='width: 250px; height: auto;' alt="Image">
+                <img src="<?php say($clubImgSrc); ?>" style='width: 250px; height: auto;' alt="Image">
               </div>
               <div>
-                <h2><?php echo htmlspecialchars($club_name); ?></h2>
+                <h2><?php say($club_name); ?></h2>
                 <div>
                   <span class="ml-0 mr-2 mb-2"><?php if($type == "school") { ?> <a href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/clubtypes">School Club</a> <?php } elseif($type == "public") { ?><a href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/clubtypes">Public Study Club</a><?php } ?></span>
                   <span class="m-2"><?php if($type == "public") { ?><span class="icon-room mr-2"></span><?php } ?><?php if($type == "school") { ?><span class="icon-room mr-2"></span>
-                  <?php echo htmlspecialchars($school_state); ?></span>
+                  <?php say($school_state); ?></span>
                   <?php } ?>
                   <!--span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-primary">Full Time</span></span-->
                 </div>
@@ -142,7 +142,7 @@ if (strlen($clubdomain) > 26) {
               <!--figure class="mb-5"><img src="images/job_single_img_1.jpg" alt="Image" class="img-fluid rounded"></figure-->
               <h3 class="h5 d-flex align-items-center mb-4 text-primary"><span class="icon-align-left mr-3"></span>Club Description</h3>
               <p>
-                  <?php echo htmlspecialchars($club_name); ?> was founded by the fine students at <?php echo htmlspecialchars($school_name); ?>. This school is located in <?php echo htmlspecialchars($school_state); ?>.
+                  <?php say($club_name); ?> was founded by the fine students at <?php say($school_name); ?>. This school is located in <?php say($school_state); ?>.
                 </p>
             </div>
             <!--div class="mb-5">
@@ -193,8 +193,8 @@ if (strlen($clubdomain) > 26) {
               <h3 class="text-primary  mt-3 h5 pl-3 mb-3 ">Club Summary</h3>
               <ul class="list-unstyled pl-3 mb-0">
 
-                <li class="mb-2"><strong class="text-black">Year Founded:</strong> <?php echo htmlspecialchars($date->format('Y') . "\n"); ?></li>
-                <li class="mb-2"><strong class="text-black">Enrolled Count:</strong> <?php echo htmlspecialchars(getClubUserCount($link, getClubID($link, $clubdomain))); ?></li>
+                <li class="mb-2"><strong class="text-black">Year Founded:</strong> <?php say($date->format('Y') . "\n"); ?></li>
+                <li class="mb-2"><strong class="text-black">Enrolled Count:</strong> <?php say(getClubUserCount($link, getClubID($link, $clubdomain))); ?></li>
                 <!--li class="mb-2"><strong class="text-black">Employment Status:</strong> Full-time</li>
                 <li class="mb-2"><strong class="text-black">Experience:</strong> 2 to 3 year(s)</li>
                 <li class="mb-2"><strong class="text-black">Job Location:</strong> New ork City</li>
@@ -406,7 +406,7 @@ if (strlen($clubdomain) > 26) {
         <div class="row">
           <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
             <h2 class="text-white" style="color: orange;">Invalid Club!</h2>
-            <p class="mb-5 lead text-white">The fine students at "<?php echo htmlspecialchars($clubdomain) ?>" has not formed a study club yet!</p>
+            <p class="mb-5 lead text-white">The fine students at "<?php say($clubdomain) ?>" has not formed a study club yet!</p>
           </div>
         </div>
       </div>
@@ -432,7 +432,7 @@ if (strlen($clubdomain) > 26) {
 <div class="main-frame">
     </div>
     <br>
-    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+    <form method="post" action="<?php say($_SERVER["PHP_SELF"]); ?>">
       <hr>
       <br>
       <center><h4 class="classes-text">Search For a New Club!</h4></center>

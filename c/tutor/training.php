@@ -140,7 +140,7 @@ tr:nth-child(even) {
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">SAT/ACT Tutor Training <?php if($completedTraining) {?> (Reviewing) <?php } ?></h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">To return to the tutor start page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/tutor/start"><b><u>click here</u></b>.</a>
+            <span class="mx-2 slash">To return to the tutor start page,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/tutor/start"><b><u>click here</u></b>.</a>
         
 
             <?php if(!$completedTraining) { ?>
@@ -149,9 +149,9 @@ tr:nth-child(even) {
                     <?php
                         $ratio = ($const_step / 0.06);
                     ?>
-                    <i style='position: relative; top: 50px; left: 180px; color: white;'>Training Progress ( <?php echo htmlspecialchars((int)$ratio); ?>% )</i>
+                    <i style='position: relative; top: 50px; left: 180px; color: white;'>Training Progress ( <?php say((int)$ratio); ?>% )</i>
                     <div class="progress-bar green stripes">
-                        <span style="width: <?php echo htmlspecialchars($ratio); ?>%"></span>
+                        <span style="width: <?php say($ratio); ?>%"></span>
                     </div>
                 </div>
             </div>
@@ -202,7 +202,7 @@ tr:nth-child(even) {
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Welcome to the SAT/ACT Peer Tutor Training!</h2>
-            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php say($step);?> / 6</b> of the training.<br>
             
         <p>We would like to start off with a personal thank you for your interest. </p>
         <br>
@@ -250,13 +250,13 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
         <ul>About your <b>hours...</b>
             <br>
             <br>
-            <li>Each tutoring session lasts <b style='color: black;'><?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?> minutes</b> for the <u>tutees</u>. </li>
+            <li>Each tutoring session lasts <b style='color: black;'><?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?> minutes</b> for the <u>tutees</u>. </li>
             <li><b>You</b>, on the other hand will be reviewing each tutee's <b>personal study plans (PSPs)</b> and the hard questions found in the question pool.</li>
-            <li>Your admins have set a <b style='color: darkblue;'><u>time multiplier</u></b> of <b style='color: darkblue;'><u><?php echo htmlspecialchars(getSEPmultiplier($link, $_SESSION['cid'])); ?></u></b>
-            that adds on <b><?php echo htmlspecialchars($timeDifference); ?> minutes</b> of community service time to each session to account for the time
+            <li>Your admins have set a <b style='color: darkblue;'><u>time multiplier</u></b> of <b style='color: darkblue;'><u><?php say(getSEPmultiplier($link, $_SESSION['cid'])); ?></u></b>
+            that adds on <b><?php say($timeDifference); ?> minutes</b> of community service time to each session to account for the time
             spent before the meetings.
 
-            <li><b style='color: darkslategrey;'>So all in all, you will recieve a total of <u><?php echo htmlspecialchars($timeOutput); ?> minutes</u> for each session tutored. </b>
+            <li><b style='color: darkslategrey;'>So all in all, you will recieve a total of <u><?php say($timeOutput); ?> minutes</u> for each session tutored. </b>
             </i>
             </i>
         </ul>
@@ -286,8 +286,8 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
 
         ?>
             <tr>
-                <td><b><?php echo htmlspecialchars($namev) ?></b></td>
-                <td><?php echo htmlspecialchars($emailv) ?></td>
+                <td><b><?php say($namev) ?></b></td>
+                <td><?php say($emailv) ?></td>
               </tr>
 
             <?php } ?>
@@ -348,7 +348,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
             <h2 class="section-title mb-3">1.3 - Overview of the Tutoring Sessions</h2>
             <hr>
             <p class="lead">            
-        As set by your study club's school admin, every tutoring session will last <b style='color: darkslategray;'><?php echo htmlspecialchars($session_length); ?></b> minutes.</p>
+        As set by your study club's school admin, every tutoring session will last <b style='color: darkslategray;'><?php say($session_length); ?></b> minutes.</p>
         <p>
         <br>
                     
@@ -440,8 +440,8 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
         <ul>
             <li><i><b>REMINDER:</b> Your study club's administrator has set the following minimums for tutors. Please make sure you meet these minimums and can effectively tutor your peers.</i>
                 <ul>   
-                    <li>SAT Math: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATmathMinimum($link, $_SESSION['cid'])); ?></b></li>
-                    <li>SAT Reading / Grammar: <b style='color: blue;'><?php echo htmlspecialchars(getClubSATrandgMinimum($link, $_SESSION['cid'])); ?></b></li>
+                    <li>SAT Math: <b style='color: blue;'><?php say(getClubSATmathMinimum($link, $_SESSION['cid'])); ?></b></li>
+                    <li>SAT Reading / Grammar: <b style='color: blue;'><?php say(getClubSATrandgMinimum($link, $_SESSION['cid'])); ?></b></li>
                 </ul>
             </li>
         </ul>
@@ -495,7 +495,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">We are a third there! Take a deep breath...</h2>
-            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php say($step);?> / 6</b> of the training.<br>
             
         <p>In this part, we will dive deeper into the <b>effective and ineffective</b> methods of tutoring</p>
       </div>
@@ -668,7 +668,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">I can see the light...</h2>
-            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php say($step);?> / 6</b> of the training.<br>
             
         <p>In this third part of the training, we will look over <b>the arranging of meetings</b>.</p>
         <br>
@@ -815,7 +815,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Secrecy is the Best Policy</h2>
-            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php say($step);?> / 6</b> of the training.<br>
             
         <p>In our fourth part of the training, we need to discuss the importance of <b>sensitivity and secrecy</b>.</p>
         <br>
@@ -947,7 +947,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Personalised Study Plans? Sounds fancy.</h2>
-            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php say($step);?> / 6</b> of the training.<br>
             
         <p>In this part, we will fully go into the <b>personal study plans</b> you'll have to modify.</p>
         <br>
@@ -1147,7 +1147,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Step 6!<br> It feels like Friday but when you have an SAT&reg; test tomorrow morning...</h2>
-            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php echo htmlspecialchars($step);?> / 6</b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php say($step);?> / 6</b> of the training.<br>
             
         <p>In this part, we will <!--talk a bit more about the post-session progress surveys.--> review for the quiz.</p>
     </div>
@@ -1405,7 +1405,7 @@ $_SESSION['training_step_toast']="null";
 ?>
 <script>
 $.toast({
-    text: "You made it to step <?php echo htmlspecialchars($step); ?> of the training!", // Text that is to be shown in the toast
+    text: "You made it to step <?php say($step); ?> of the training!", // Text that is to be shown in the toast
     heading: 'Success', // Optional heading to be shown on the toast
     icon: 'success', // Type of toast icon
     showHideTransition: 'slide', // fade, slide or plain

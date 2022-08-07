@@ -96,7 +96,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
               <?php if(getClubStatus($link, $_SESSION['cid']) == 2) { 
                 //If club is validated by panic study, then they have a logo. ?>
                 <div style='position: absolute'>  
-                  <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php echo htmlspecialchars(getClubLogo($link, $_SESSION['domain'])); ?>" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid rounded">
+                  <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php say(getClubLogo($link, $_SESSION['domain'])); ?>" alt="<?php say($club_name_temp); ?>" class="img-fluid rounded">
                 </div>
               <?php } ?>
             
@@ -146,7 +146,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
               <tr style='background-color: white;'>
                   <td><b>Club Space </b></td>
                   <td>The club space is a chatroom that members of your school's study club can use. <b>Recommended for small organizations only.</b>
-                    <?php if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$_SESSION['cid'].'')) { ?> Messages are archived and can be viewed <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/ROOM_<?php echo htmlspecialchars(strval($_SESSION['cid'])); ?>">here</a>. <?php } ?>
+                    <?php if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$_SESSION['cid'].'')) { ?> Messages are archived and can be viewed <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/ROOM_<?php say(strval($_SESSION['cid'])); ?>">here</a>. <?php } ?>
                     <!--You can restrict writing rights to only administrators and use this space as a bulletin board.-->
                   </td>
                   
@@ -217,7 +217,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                       <label for="bio">
                         <strong>Sticky Note Text</strong><br></label>
                         
-                        <textarea rows="5" cols="33" name="sticky_note" maxlength="500" placeholder="This will show up on the front page for your students. (Max length of 500 characters)"><?php echo htmlspecialchars(getClubStickyNote($link, $_SESSION['cid'])); ?></textarea>
+                        <textarea rows="5" cols="33" name="sticky_note" maxlength="500" placeholder="This will show up on the front page for your students. (Max length of 500 characters)"><?php say(getClubStickyNote($link, $_SESSION['cid'])); ?></textarea>
 
                     </center>
 
@@ -334,7 +334,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                   
                 <td>
                   <center>
-                    <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length" placeholder="Session Time Length" value="<?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?>">
+                    <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length" placeholder="Session Time Length" value="<?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?>">
                     <br>
                   </center>
                 </td>
@@ -350,11 +350,11 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                   tutors are <u>required</u> to plan the meeting and pre-emptively review the personal study plans or classwork/homework of each peer tutee.<!--, and summarize the progress
                   of their tutees in the post-session survey.-->
                   <hr>
-                  With your current multiplier, peer tutors are recieving <b style='color: black'><?php echo htmlspecialchars($timeOutput); ?></b> minutes of community service for every 
-                  <?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?>-minute session tutored.
+                  With your current multiplier, peer tutors are recieving <b style='color: black'><?php say($timeOutput); ?></b> minutes of community service for every 
+                  <?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?>-minute session tutored.
                   <br>
                   <br>
-                  This means that the current time multiplier is adding <b style='color: black'><?php echo htmlspecialchars($timeDifference); ?></b> minutes of community service, which
+                  This means that the current time multiplier is adding <b style='color: black'><?php say($timeDifference); ?></b> minutes of community service, which
                   accounts for the estimated amount of time spent planning, reviewing, and communicating for the tutoring sessions.
                   <br>
                   <br>
@@ -363,7 +363,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                   
                   <td>
                     <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="time_multiplier" placeholder="Time Multiplier" value="<?php echo htmlspecialchars(getSEPmultiplier($link, $_SESSION['cid'])); ?>">
+                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="time_multiplier" placeholder="Time Multiplier" value="<?php say(getSEPmultiplier($link, $_SESSION['cid'])); ?>">
                       <br>
                     </center>
                   </td>

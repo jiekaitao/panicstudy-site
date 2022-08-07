@@ -251,7 +251,7 @@ if($zoom_info != "") {
         <h2 class="title">Step 1</h2>
         <span class="date">Initial Creation</span>
         <div class="content">
-          Session had been created at <b><?php echo htmlspecialchars(date("F j, Y, g:i a", $session_creation_time)); ?></b>
+          Session had been created at <b><?php say(date("F j, Y, g:i a", $session_creation_time)); ?></b>
         </div>
       </div>
     </li>
@@ -261,7 +261,7 @@ if($zoom_info != "") {
         <h2 class="title">Step 2</h2>
         <span class="date">Agreed Meeting Time
         <hr>
-        <?php if($agreedSessionTime != "") { ?> The agreed time has been set to <b><?php echo htmlspecialchars(date("F j, Y, g:i a", $agreedSessionTime)); ?></b><?php } else { ?><b style='color: red;'>The meeting time has not been set yet.</b> <?php } ?>
+        <?php if($agreedSessionTime != "") { ?> The agreed time has been set to <b><?php say(date("F j, Y, g:i a", $agreedSessionTime)); ?></b><?php } else { ?><b style='color: red;'>The meeting time has not been set yet.</b> <?php } ?>
         <hr>
         </span>
         <div class="content">

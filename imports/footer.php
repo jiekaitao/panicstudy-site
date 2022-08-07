@@ -12,7 +12,7 @@
 
           <script>
             $.toast({
-              text: "<?php echo htmlspecialchars($message); ?>", // Text that is to be shown in the toast
+              text: "<?php say($message); ?>", // Text that is to be shown in the toast
               heading: 'Note', // Optional heading to be shown on the toast
               icon: 'error', // Type of toast icon
               showHideTransition: 'slide', // fade, slide or plain
@@ -34,7 +34,7 @@
 
           <script>
             $.toast({
-              text: "<?php echo htmlspecialchars($message); ?>", // Text that is to be shown in the toast
+              text: "<?php say($message); ?>", // Text that is to be shown in the toast
               heading: 'Success', // Optional heading to be shown on the toast
               icon: 'success', // Type of toast icon
               showHideTransition: 'slide', // fade, slide or plain
@@ -54,7 +54,7 @@
         <script>
           $.toast({
             heading: 'Note', // Optional heading to be shown on the toast
-            text: "<?php echo htmlspecialchars($message); ?>", // Text that is to be shown in the toast
+            text: "<?php say($message); ?>", // Text that is to be shown in the toast
             icon: 'info',
             showHideTransition: 'fade', // fade, slide or plain
             allowToastClose: true, // Boolean value true or false
@@ -100,7 +100,7 @@
   ?>
     <script>
       $.toast({
-        text: "<?php echo htmlspecialchars($_SESSION['green_general']); ?>", // Text that is to be shown in the toast
+        text: "<?php say($_SESSION['green_general']); ?>", // Text that is to be shown in the toast
         heading: 'Success', // Optional heading to be shown on the toast
         icon: 'success', // Type of toast icon
         showHideTransition: 'slide', // fade, slide or plain
@@ -125,7 +125,7 @@
   ?>
     <script>
       $.toast({
-        text: "<?php echo htmlspecialchars($_SESSION['red_general']); ?>", // Text that is to be shown in the toast
+        text: "<?php say($_SESSION['red_general']); ?>", // Text that is to be shown in the toast
         heading: 'Note', // Optional heading to be shown on the toast
         icon: 'error', // Type of toast icon
         showHideTransition: 'slide', // fade, slide or plain
@@ -153,7 +153,7 @@
     <script>
       $.toast({
         heading: 'Note', // Optional heading to be shown on the toast
-        text: "<?php echo htmlspecialchars($_SESSION['blue_general']); ?>", // Text that is to be shown in the toast
+        text: "<?php say($_SESSION['blue_general']); ?>", // Text that is to be shown in the toast
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -239,7 +239,7 @@
   ?>
     <script>
       $.toast({
-        text: "<?php echo htmlspecialchars($_SESSION['post_output']); ?>", // Text that is to be shown in the toast
+        text: "<?php say($_SESSION['post_output']); ?>", // Text that is to be shown in the toast
         heading: 'Note', // Optional heading to be shown on the toast
         icon: 'error', // Type of toast icon
         showHideTransition: 'slide', // fade, slide or plain
@@ -332,7 +332,7 @@
       <?php if ($_SESSION['status'] == "unverified") { ?>
         $.toast({
           heading: 'Reminder',
-          text: 'Please click the link sent to your email, <?php echo htmlspecialchars($_SESSION['email']) ?>, to verify your account.',
+          text: 'Please click the link sent to your email, <?php say($_SESSION['email']) ?>, to verify your account.',
           icon: 'info',
           showHideTransition: 'fade', // fade, slide or plain
           allowToastClose: true, // Boolean value true or false
@@ -536,7 +536,7 @@
     <script>
       $.toast({
         heading: 'Reminder',
-        text: 'Request Submitted. More information regarding your support request can be found in your email, <?php echo htmlspecialchars($_SESSION['email']); ?>',
+        text: 'Request Submitted. More information regarding your support request can be found in your email, <?php say($_SESSION['email']); ?>',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -741,7 +741,7 @@
   ?>
     <script>
       $.toast({
-        text: "Sorry! It seems like there is already a club with the domain <?php echo htmlspecialchars($_SESSION['domain']); ?>", // Text that is to be shown in the toast
+        text: "Sorry! It seems like there is already a club with the domain <?php say($_SESSION['domain']); ?>", // Text that is to be shown in the toast
         heading: 'Note', // Optional heading to be shown on the toast
         icon: 'error', // Type of toast icon
         showHideTransition: 'slide', // fade, slide or plain
@@ -926,7 +926,7 @@
   ?>
     <script>
       $.toast({
-        text: "<?php echo htmlspecialchars($sqlErrMsg); ?>", // Text that is to be shown in the toast
+        text: "<?php say($sqlErrMsg); ?>", // Text that is to be shown in the toast
         heading: 'SQL Error', // Optional heading to be shown on the toast
         icon: 'error', // Type of toast icon
         showHideTransition: 'slide', // fade, slide or plain

@@ -128,14 +128,14 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Sign up to get tutoring in <u style='color: blue;'><?php echo htmlspecialchars($arr_course_name[$_SESSION['subject_id']]); ?></u></h2>
+            <h2 class="section-title mb-3">Sign up to get tutoring in <u style='color: blue;'><?php say($arr_course_name[$_SESSION['subject_id']]); ?></u></h2>
             <p class="lead">
               A few things to note: <br>
 
              </p>
 
         <ul>
-            <li>The session will last <b style='color: red;'><?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?> minutes</b>. </li>
+            <li>The session will last <b style='color: red;'><?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?> minutes</b>. </li>
             <li>You and your tutor will coordinate through the <u>on-site chat</u> for a good time and location. (Virtual or Physical)</li>
             <li>You will need to <i>upload a document for your tutor to look at <b>and/or</b> describe the topic</i> you would like tutoring in. You have to provide at least one; this will help gauge where you are at in the course.</li>
        </ul>
@@ -165,7 +165,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <p style='font-size: smaller; position: relative; top: 15px;'>.pdf files <u>only</u>. Maximum size 5 MB</p>
                 <label for="file"><b>Worksheet to go over <i class="fa-solid fa-file"></i></b></label><br>
                 <input name="fileToUpload" id="b" type="file" id="fileToUpload" style='position: relative; left: 50px;'>
-                <input name="subject_id" type="hidden" value="<?php echo htmlspecialchars($_SESSION['subject_id']); ?>">
+                <input name="subject_id" type="hidden" value="<?php say($_SESSION['subject_id']); ?>">
             
 
 

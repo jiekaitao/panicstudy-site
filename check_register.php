@@ -94,7 +94,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             <div class="col-md-7">
                 <h1 class="text-white font-weight-bold">Account Registration</h1>
                 <div class="custom-breadcrumbs">
-                    <span class="mx-2 slash">To return to the login/registration page, </span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/login"><b><u>click here</u></b>.</a>
+                    <span class="mx-2 slash">To return to the login/registration page, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/login"><b><u>click here</u></b>.</a>
                 </div>
             </div>
         </div>
@@ -185,8 +185,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                             <h3 class="text-primary  mt-3 h5 pl-3 mb-3">Club Summary</h3>
                             <ul class="list-unstyled pl-3 mb-0">
 
-                                <li class="mb-2"><strong class="text-black">Year Founded:</strong> <?php echo htmlspecialchars($date->format('Y') . "\n"); ?></li>
-                                <li class="mb-2"><strong class="text-black">Member Count:</strong> <?php echo htmlspecialchars(getClubUserCount($link, getClubID($link, $domain))); ?></li>
+                                <li class="mb-2"><strong class="text-black">Year Founded:</strong> <?php say($date->format('Y') . "\n"); ?></li>
+                                <li class="mb-2"><strong class="text-black">Member Count:</strong> <?php say(getClubUserCount($link, getClubID($link, $domain))); ?></li>
                             </ul>
                         </div>
 
@@ -310,7 +310,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
                                 <tr>
-                                    <td style='background-color: white;'><center><?php echo htmlspecialchars($school_name) ?></center></td>
+                                    <td style='background-color: white;'><center><?php say($school_name) ?></center></td>
 
                                 </tr>
 
@@ -404,7 +404,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                         <h2 class="section-title mb-3">We need your help...</h2>
                         <p class="lead"><b>Panic Study Ambassadors</b> are high school students who light the path to quality peer tutoring for their schools and communities.</a></p>
                         <br>
-                        <p>Given your email domain, "<b style='color: blue;'><?php echo htmlspecialchars($domain); ?></b>", it seems that your school has not created a study club with us yet.
+                        <p>Given your email domain, "<b style='color: blue;'><?php say($domain); ?></b>", it seems that your school has not created a study club with us yet.
                             <br>
                             <br> This is where <i>you</i> come in!
                         </p>

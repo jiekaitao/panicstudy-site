@@ -10,7 +10,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 checkLI("login");
 
 
-if (getClassHelpBool($link, $_SESSION['cid']) == 0) {
+if (getClassHelpBool($link, $_SESSION['cid']) === 0) {
     $_SESSION['admin_disabled'] = "class help";
     header('Location: https://' . $_SERVER["HTTP_HOST"] . '/portal');
     exit();
@@ -240,7 +240,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                     <br>
                     <br>
                     <br>
-                    <form action="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/classhelp_edit_save" method="post">
+                    <form action="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/classhelp_edit_save" method="post">
                         <!-- Special pencil button -->
                         <div style='position: absolute;'>
                             <button class="continue-application" id='submit_button' type="submit" style="position: relative; bottom: 70px;" onclick="window.onbeforeunload = null;">
@@ -285,7 +285,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
                                     <?php for ($i = 1; $i <= 50; $i++) { ?>
 
-                                        <option value="<?php echo htmlspecialchars($i); ?>" <?php if ($row['spots'] === $i) { ?>selected<?php } ?>><?php echo htmlspecialchars($i); ?></option>
+                                        <option value="<?php say($i); ?>" <?php if ($row['spots'] === $i) { ?>selected<?php } ?>><?php say($i); ?></option>
 
                                     <?php } ?>
 
@@ -306,7 +306,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 </div>
                             </div>
 
-                            <input type='hidden' name='req_id' value='<?php echo htmlspecialchars($_GET['req_id']); ?>'>
+                            <input type='hidden' name='req_id' value='<?php say($_GET['req_id']); ?>'>
 
                         </form>
 
@@ -374,11 +374,13 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <br>
                                 <hr>
                                 <br>
-
-                                <i>Closing the listing is irreversible.</i>
+                                <!-- Check a disclaimer button to unlock button -->
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="customCheck1" name="customCheck1">
+                                    <label class="custom-control-label" for="customCheck1"><i style='color: gray;'>I understand that closing my listing is irreversible.</i></label>
+                                </div>
                                 <br>
-                                <br>
-                                <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/admin/php/close_class_help_listing?req_id=<?php echo $_GET['req_id']; ?>'>
+                                <a id='close_listing' href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/admin/php/close_class_help_listing?req_id=<?php echo $_GET['req_id']; ?>'>
                                     <button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: red;"><span style='color: white;'>Close Listing</span></button>
                                 </a>
 
@@ -420,6 +422,21 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 <br>
 
 <script>
+
+    //Enable disable close button based on checkbox
+    $('#customCheck1').change(function() {
+        if ($(this).is(':checked')) {
+            $('#close_listing').css('opacity', '1');
+            $('#close_listing').css('pointer-events', 'auto');
+        } else {
+            //Make close_listing button unclickable
+            $('#close_listing').css('opacity', '0.3');
+            $('#close_listing').css('pointer-events', 'none');
+        }
+    }).change();
+
+
+
     count = 0;
 
     <?php

@@ -308,15 +308,15 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
         $last_session = getLastSessionID($link, $uidv, true);
         ?>
 
-        <h5 style='color: black;'>Name</h5> <?php echo htmlspecialchars($name); ?>
+        <h5 style='color: black;'>Name</h5> <?php say($name); ?>
         <hr style='position: relative; right: 50px;'>
-        <h5 style='color: black;'>Unredeemed Hours</h5> <b><?php echo htmlspecialchars(round(($unredeemed_hours / 60), 2)); ?></b>
+        <h5 style='color: black;'>Unredeemed Hours</h5> <b><?php say(round(($unredeemed_hours / 60), 2)); ?></b>
         <hr style='position: relative; right: 50px;'>
-        <h5 style='color: black;'>Total Hours</h5> <?php echo htmlspecialchars(round(($total_hours / 60), 2)); ?>
+        <h5 style='color: black;'>Total Hours</h5> <?php say(round(($total_hours / 60), 2)); ?>
         <br>
 
         <div style='position: absolute; right:0;'>
-            <button type="button" onclick="markRedeemed(<?php echo htmlspecialchars($uidv); ?>)" class="buttonv" id="markRedeemedButton" style='<?php if (getUnredeemedHours($link, $uidv) == 0) { ?> display: none; <?php } ?> position: relative; right: 90px; bottom: 144px;'>
+            <button type="button" onclick="markRedeemed(<?php say($uidv); ?>)" class="buttonv" id="markRedeemedButton" style='<?php if (getUnredeemedHours($link, $uidv) == 0) { ?> display: none; <?php } ?> position: relative; right: 90px; bottom: 144px;'>
                 <span class="buttonv_text" id="printPageOmit" style='color: white;'>Mark All as Signed/Redeemed</span>
             </button>
         </div>
@@ -330,7 +330,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
 
             <?php if (getAgreedTime($link, $last_session) == null) { ?>
                 <br>
-                <i><?php echo htmlspecialchars($name); ?></i> has never tutored in either SAT, ACT, or Subject tutoring programs.
+                <i><?php say($name); ?></i> has never tutored in either SAT, ACT, or Subject tutoring programs.
                 <br>
                 <br>
             <?php } else { ?>
@@ -350,10 +350,10 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                 <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
                     <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
                         <br>
-                        <h5>Session ID: <?php echo htmlspecialchars($last_session); ?></h5>
+                        <h5>Session ID: <?php say($last_session); ?></h5>
                         <h2>Agreed Upon Date: <?php
                         $formattedDate = date("F j, Y", getAgreedTime($link, $last_session));
-                        echo htmlspecialchars($formattedDate); ?></h2>
+                        say($formattedDate); ?></h2>
 
 
                         <?php if($session_typevv != "SUBJECT") { ?>
@@ -408,7 +408,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
 
                             <span class="badge badge-success">COMPLETED <i class="fa-solid fa-check"></i></span>
                             <br>
-                            <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(round(((getHoursAwarded($link, $last_session) / 60)), 2)); ?> hrs.</b></span>
+                            <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php say(round(((getHoursAwarded($link, $last_session) / 60)), 2)); ?> hrs.</b></span>
 
                         <?php } elseif (getSEPsessionStatus($link, $last_session) == "active") { ?>
 
@@ -417,16 +417,16 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                         <?php } ?>
                         <hr>
                         <span class="badge badge-info" style='background-color: darkslategray;'>
-                            Session Type - <?php echo htmlspecialchars($session_typevv); ?>
+                            Session Type - <?php say($session_typevv); ?>
                             <?php if($session_typevv == "SUBJECT") { 
                                 echo '<br>';
                                 echo '<br>';
                                 $subject_idv = getSubject($link, $last_session);
                                 $course_name = $arr_course_name[$subject_idv];
                                 if(strlen($course_name) >= 23) { ?>
-                                    <span style='font-size: 0.75em;'><?php echo htmlspecialchars($course_name); ?></span>
+                                    <span style='font-size: 0.75em;'><?php say($course_name); ?></span>
                                 <?php } else { ?>
-                                    <span><?php echo htmlspecialchars($course_name); ?></span>
+                                    <span><?php say($course_name); ?></span>
                                 <?php } ?>
                             <?php } ?>
                         </span>
@@ -440,7 +440,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
 
 
             <br>
-            <a target="_blank" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=<?php echo htmlspecialchars($_GET['id']); ?>&open=blank">View All Tutoring Sessions (Full Screen) <invisible style='opacity: 0;'>f</invisible><i class="fa-solid fa-up-right-from-square"></i></a>
+            <a target="_blank" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/inspect_user?id=<?php say($_GET['id']); ?>&open=blank">View All Tutoring Sessions (Full Screen) <invisible style='opacity: 0;'>f</invisible><i class="fa-solid fa-up-right-from-square"></i></a>
             <br>
             <br>
 
@@ -492,7 +492,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
 
             <?php if (getAgreedTime($link, $last_session) == null) { ?>
                 <br>
-                <i><?php echo htmlspecialchars($name); ?></i> has never tutored in either SAT, ACT, or Subject tutoring programs.
+                <i><?php say($name); ?></i> has never tutored in either SAT, ACT, or Subject tutoring programs.
                 <br>
                 <br>
             <?php } else { ?>
@@ -513,10 +513,10 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
                                 <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
                                     <br>
-                                    <h5>Session ID: <?php echo htmlspecialchars($sidvv); ?></h5>
+                                    <h5>Session ID: <?php say($sidvv); ?></h5>
                                     <h2>Agreed Upon Date: <?php
                                     $formattedDate = date("F j, Y", getAgreedTime($link, $sidvv));
-                                    echo htmlspecialchars($formattedDate); ?></h2>
+                                    say($formattedDate); ?></h2>
 
                                     <br>
 
@@ -554,7 +554,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
 
                                         <span class="badge badge-success">COMPLETED <i class="fa-solid fa-check"></i></span>
                                         <br>
-                                        <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(round(((getHoursAwarded($link, $sidvv) / 60)), 2)); ?> hrs.</b></span>
+                                        <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php say(round(((getHoursAwarded($link, $sidvv) / 60)), 2)); ?> hrs.</b></span>
 
                                     <?php } elseif (getSEPsessionStatus($link, $sidvv) == "active") { ?>
 
@@ -563,23 +563,23 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                                     <?php } ?>
                                     <hr>
                                     <span class="badge badge-info" style='background-color: darkslategray;'>
-                                        Session Type - <?php echo htmlspecialchars($session_typevv); ?>
+                                        Session Type - <?php say($session_typevv); ?>
                                         <?php if($session_typevv == "SUBJECT") { 
                                             echo '<br>';
                                             echo '<br>';
                                             $subject_idv = getSubject($link, $sidvv);
                                             $course_name = $arr_course_name[$subject_idv];
                                             if(strlen($course_name) >= 23) { ?>
-                                                <span style='font-size: 0.75em;'><?php echo htmlspecialchars($course_name); ?></span>
+                                                <span style='font-size: 0.75em;'><?php say($course_name); ?></span>
                                             <?php } else { ?>
-                                                <span><?php echo htmlspecialchars($course_name); ?></span>
+                                                <span><?php say($course_name); ?></span>
                                             <?php } ?>
                                         <?php } ?>
                                     </span>
                                 </div>
                             </div>
                             <br>
-                            <!--i style='position: relative; left: 25px;'>Tutoring Session <?php echo htmlspecialchars($i); ?> / <?php echo htmlspecialchars($num_rows); ?></i-->
+                            <!--i style='position: relative; left: 25px;'>Tutoring Session <?php say($i); ?> / <?php say($num_rows); ?></i-->
                             <br>
                         </li>
 
@@ -598,7 +598,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                                     <br>
                                     <h5><b>Initial SAT/ACT Tutor Online Training + Quiz</b></h5>
                                     <br>
-                                    <i>The training includes information such as proper SAT tutoring techniques (Ex. active studying, spaced repetition, and the Feynman technique). This 30-min credit is only awarded after <?php echo htmlspecialchars($name); ?> tutors at least one SAT or ACT group session.</i>
+                                    <i>The training includes information such as proper SAT tutoring techniques (Ex. active studying, spaced repetition, and the Feynman technique). This 30-min credit is only awarded after <?php say($name); ?> tutors at least one SAT or ACT group session.</i>
                                 </div>
                                 <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
                                 </div>
@@ -649,7 +649,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
             <br>
             <br>
             <br>
-            <i id="printPageOmit" style='position: relative; bottom: 50px;'>This link is <b>not</b> shareable. Only you, <?php echo htmlspecialchars($_SESSION['name']) ?>, can see this as a logged-in administrative user.</i>
+            <i id="printPageOmit" style='position: relative; bottom: 50px;'>This link is <b>not</b> shareable. Only you, <?php say($_SESSION['name']) ?>, can see this as a logged-in administrative user.</i>
             <button id='printPageOmit' onclick="window.print();return false;" class="print-button j-button" style='position: relative; bottom: 25px; transform:scale(0.75);'><span class="print-icon"></span></button>
             <!--p id='printPageOmit' style='position: relative; top: 100px; text-align: left;'>Disclaimer: Panic Study is NOT (yet) a 501(c) and cannot sign for community service hours. The service hours you see here are signed by the tutor's school's counselors.</p>
             <br style='position: relative; top: 100px;'>
@@ -724,7 +724,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
     <script>
         $.toast({
             heading: 'Notice',
-            text: 'Successfully unmarked the hours for <?php echo htmlspecialchars(getName($link, getEmail($link, $_SESSION['redeemed_hours_id']))); ?>.',
+            text: 'Successfully unmarked the hours for <?php say(getName($link, getEmail($link, $_SESSION['redeemed_hours_id']))); ?>.',
             icon: 'info',
             showHideTransition: 'fade', // fade, slide or plain
             allowToastClose: true, // Boolean value true or false
@@ -739,7 +739,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
     $_SESSION['redeemed_hours'] = null; ?>
     <script>
         $.toast({
-            text: "Successfully marked all hours for <?php echo htmlspecialchars(getName($link, getEmail($link, $_SESSION['redeemed_hours_id']))); ?> as redeemed/signed. If you would like to undo this action, <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/unredeem_hours'>click here", // Text that is to be shown in the toast
+            text: "Successfully marked all hours for <?php say(getName($link, getEmail($link, $_SESSION['redeemed_hours_id']))); ?> as redeemed/signed. If you would like to undo this action, <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/unredeem_hours'>click here", // Text that is to be shown in the toast
             heading: 'Success', // Optional heading to be shown on the toast
             icon: 'success', // Type of toast icon
             showHideTransition: 'slide', // fade, slide or plain

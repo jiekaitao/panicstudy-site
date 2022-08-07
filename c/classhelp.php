@@ -281,7 +281,7 @@ $uid = $_SESSION['id'];
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Class Help Listings</h1>
         <div class="custom-breadcrumbs">
-          <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a>
+          <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a>
           <span class="mx-2 slash">/</span>
           <span class="text-white"><strong>Class Help Listings</strong></span>
         </div>
@@ -309,10 +309,10 @@ $uid = $_SESSION['id'];
         </summary>
         <div>
           <br>
-          <form action="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/admin/php/class_help_submit" method="post">
+          <form action="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/admin/php/class_help_submit" method="post">
             <div class="form-group">
               <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
-              <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Ex. Mister Schoifet" value="<?php echo htmlspecialchars($_SESSION['name']); ?>" maxlength="50" required>
+              <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Ex. Mister Schoifet" value="<?php say($_SESSION['name']); ?>" maxlength="50" required>
             </div>
             <div class="form-group">
               <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
@@ -333,7 +333,7 @@ $uid = $_SESSION['id'];
                 <option value="">(Select)</option>
 
                 <?php for ($i = 1; $i <= 50; $i++) { ?>
-                  <option value="<?php echo htmlspecialchars($i); ?>"><?php echo htmlspecialchars($i); ?></option>
+                  <option value="<?php say($i); ?>"><?php say($i); ?></option>
                 <?php } ?>
 
               </select>
@@ -411,22 +411,22 @@ $uid = $_SESSION['id'];
               }
         ?>
 
-              <tr style='background-color: white;<?php if($row['status'] == 1) { ?> color: lightgray;'<?php } ?>>
-                <td><b><?php echo htmlspecialchars($row['teacher_name']); ?></b></td>
-                <td><?php echo htmlspecialchars($row['description']); ?></td>
-                <td><?php echo htmlspecialchars($row['location']); ?></td>
-                <td><?php echo htmlspecialchars($row['time']); ?></td>
-                <td><?php say(max(strval($row['spots'] - $countSignedUp)), 0); ?> / <?php echo htmlspecialchars($row['spots']); ?> Available</td>
+              <tr style='background-color: white;<?php if($row['status'] === 1) { ?> color: lightgray;<?php } ?>'>
+                <td><b><?php say($row['teacher_name']); ?></b></td>
+                <td><?php say($row['description']); ?></td>
+                <td><?php say($row['location']); ?></td>
+                <td><?php say($row['time']); ?></td>
+                <td><?php say(max(strval($row['spots'] - $countSignedUp), 0)); ?> / <?php say($row['spots']); ?> Available</td>
 
                 <?php if ($row['requester_id'] === $_SESSION['id']) { ?>
                   <td>
                       <center>
-                      <?php if($row['status'] == 1) { ?>
+                      <?php if($row['status'] === 1) { ?>
                         <br>
                         <i style='color: black;'>You <b>paused</b> this listing.</i>
                         <br>
                         <br>
-                        <?php } ?>
+                      <?php } ?>
                       <a href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/classhelp_edit?req_id=<?php echo $row['request_id']; ?>'>
                         <button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: #1354bd;"><span style='color: white;'>Edit Listing</span></button>
                         <br>
@@ -460,14 +460,14 @@ $uid = $_SESSION['id'];
           ?>
 
             <tr style='background-color: white;'>
-              <td><?php echo htmlspecialchars($row['teacher_name']); ?></td>
-              <td><?php echo htmlspecialchars($row['description']); ?></td>
-              <td><?php echo htmlspecialchars($row['location']); ?></td>
-              <td><?php echo htmlspecialchars($row['time']); ?></td>
+              <td><?php say($row['teacher_name']); ?></td>
+              <td><?php say($row['description']); ?></td>
+              <td><?php say($row['location']); ?></td>
+              <td><?php say($row['time']); ?></td>
 
 
 
-              <td><?php say(max(strval($row['spots'] - $countSignedUp)), 0); ?> / <?php echo htmlspecialchars($row['spots']); ?> Available</td>
+              <td><?php say(max(strval($row['spots'] - $countSignedUp), 0)); ?> / <?php say($row['spots']); ?> Available</td>
 
 
               <?php if (in_array($row['request_id'], $reqIDsThatTheUserIsSignedUpIn)) { ?>
@@ -486,7 +486,7 @@ $uid = $_SESSION['id'];
                 </td>
               <?php } else { ?>
                 <td>
-                  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/reserve_class_help?req_id=<?php echo htmlspecialchars($row['request_id']); ?>">
+                  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/reserve_class_help?req_id=<?php say($row['request_id']); ?>">
                     <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: green;"><span style='color: white;'>Sign Up</span></button></center>
                   </a>
                 </td>

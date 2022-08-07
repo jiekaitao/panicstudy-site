@@ -160,7 +160,7 @@ if($_SESSION['loggedin']==true) {
 <?php if($_SESSION["page"] == "main") { ?>
   <title>Panic Study | Quick-Deploy Peer Tutoring</title>
 <?php } else { ?>
-  <title>Panic Study &mdash; <?php echo htmlspecialchars(ucfirst($_SESSION["page"])); ?></title>
+  <title>Panic Study &mdash; <?php say(ucfirst($_SESSION["page"])); ?></title>
 <?php } ?>
   <!--script src="https://apis.google.com/js/platform.js" async defer></script-->
     <meta charset="utf-8">

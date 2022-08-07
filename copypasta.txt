@@ -17,7 +17,7 @@ https://jiekaitao.github.io/assets/ps-img/front-page-logo.png
 POST
 if($_SERVER["REQUEST_METHOD"] == "POST"){ }
 
-<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>”
+<?php say($_SERVER['PHP_SELF']); ?>”
 
 
 MEME
@@ -115,8 +115,8 @@ while ($row = $stmt->fetch()) {
 ?>
 
     <tr>
-    <td><b><?php echo htmlspecialchars($row['name']) ?></b></td>
-    <td><?php echo htmlspecialchars($row['email']) ?></td>
+    <td><b><?php say($row['name']) ?></b></td>
+    <td><?php say($row['email']) ?></td>
     </tr>
 
 <?php } 
@@ -264,14 +264,14 @@ View all enlisted tutors
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4" style='padding: 58px;'>
               <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2><u><?php echo htmlspecialchars(getName($link, getUsername($link, $user_idv))); ?></u></h2>
-                <strong style='color: #1e1e63;'>Date Enlisted: <?php echo htmlspecialchars(date('m/d/Y', $time_enlistedv)); ?></strong>
+                <h2><u><?php say(getName($link, getUsername($link, $user_idv))); ?></u></h2>
+                <strong style='color: #1e1e63;'>Date Enlisted: <?php say(date('m/d/Y', $time_enlistedv)); ?></strong>
               </div>
 
               <div class="job-listing-meta">
                 <h5>Enlisted As:</h5>
 
-                <span class="badge badge-danger" style='background-color: <?php echo htmlspecialchars($enlisted_asv_color) ?>;'><?php echo htmlspecialchars($enlisted_asv_translated) ?></span>
+                <span class="badge badge-danger" style='background-color: <?php say($enlisted_asv_color) ?>;'><?php say($enlisted_asv_translated) ?></span>
                 <br>
                 <br>
                 <span class="badge badge-danger" style='background-color: <?php if($statusv == "tutoring") { ?>gray<?php } else { ?>green<?php } ?>;'><?php if($statusv == "tutoring") { ?>Currently Tutoring<?php } else { ?> Available <?php } ?></span>

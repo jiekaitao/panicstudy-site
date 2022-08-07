@@ -46,7 +46,7 @@ $uid = $_SESSION['id'];
                 <div style='max-width: 500px;'>
                   <ul>
                       <li style='text-align: left;'>The portal has some more options for you. </li>
-                      <li style='text-align: left;'>You will communicate with your tutor, <b style='color: blue;'><?php echo htmlspecialchars(getName($link, getUsername($link, getTutorID($link, getLastSessionID($link, $uid))))); ?></b>, through the on-site chat.</li>
+                      <li style='text-align: left;'>You will communicate with your tutor, <b style='color: blue;'><?php say(getName($link, getUsername($link, getTutorID($link, getLastSessionID($link, $uid))))); ?></b>, through the on-site chat.</li>
                   </ul>
 
                   <br>

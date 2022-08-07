@@ -28,7 +28,7 @@ $roomNumber = $lastURLcomponentExplodedAgain[0];
 if(getLastSessionID($link, $_SESSION['id']) != $roomNumber) {die("Error 88x.1 - Attempted security breach?");} ?>
 
 
-<center><div class='msgln'><b>Tutoring Group Session Chatroom</b><br></div><div class='msgln' style="color: gray;">SEP Session ID: <b><?php echo htmlspecialchars(getLastSessionID($link, $_SESSION['id'])); ?></b></div><hr><br><br><br></center>
+<center><div class='msgln'><b>Tutoring Group Session Chatroom</b><br></div><div class='msgln' style="color: gray;">SEP Session ID: <b><?php say(getLastSessionID($link, $_SESSION['id'])); ?></b></div><hr><br><br><br></center>
 
 
 <div class='msgln'>Use /clear when the chat gets crowded. <br><br></div><div class='msgln'><span class='label bg-green text-uppercase'>tutee</span> <span title='User ID: 3239'>(1:20 AM)<b> test11#3925: </b>hjn</b></span> <br> </div>

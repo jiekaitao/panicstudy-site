@@ -284,8 +284,8 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
               ?>
                 <tr style='background-color:antiquewhite;'>
-                  <td><b><?php echo htmlspecialchars($namev) ?></b></td>
-                  <td><?php echo htmlspecialchars($emailv) ?></td>
+                  <td><b><?php say($namev) ?></b></td>
+                  <td><?php say($emailv) ?></td>
                 </tr>
 
               <?php } ?>

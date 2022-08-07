@@ -43,7 +43,7 @@ $grammarTutor = getName($link, getEmail($link, getSessionGrammarTutor($link, $si
         <div class="col-md-7">
         <h1 class="text-white font-weight-bold">SEP - Tutor Script</h1>
         <div class="custom-breadcrumbs">
-        <span class="mx-2 slash">To return to the tutor's manage session page,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SAT"><b><u>click here</u></b>.</a>
+        <span class="mx-2 slash">To return to the tutor's manage session page,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SAT"><b><u>click here</u></b>.</a>
         </div>
         </div>
     </div>
@@ -106,19 +106,19 @@ $grammarTutor = getName($link, getEmail($link, getSessionGrammarTutor($link, $si
         <h3 style="line-height: 2.2">
             <ol>
                 <li>Welcome to our group SAT&reg; tutoring session!</li>
-                <li>This fast-paced session will last <b style='color: blue;'><?php echo htmlspecialchars(getSEPsessionLength($link, $_SESSION['cid'])); ?> minutes.</b></li>
-                <li>My name is <b><?php echo htmlspecialchars(getName($link, $_SESSION['email'])); ?></b>, and I will be your 
+                <li>This fast-paced session will last <b style='color: blue;'><?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?> minutes.</b></li>
+                <li>My name is <b><?php say(getName($link, $_SESSION['email'])); ?></b>, and I will be your 
                 <?php if($whoami = "math") { $otherTutor = $mathTutor; $otherTutorSubject = "math";?>
                     
                     SAT&reg; math tutor for this session and my tutor counterpart here, 
-                    <b><?php echo htmlspecialchars($grammarTutor); ?></b> will be 
+                    <b><?php say($grammarTutor); ?></b> will be 
                     your SAT&reg; grammar tutor for this session.
 
 
                 <?php } else { $otherTutor = $grammarTutor; $otherTutorSubject = "grammar";?>
 
                     SAT&reg; grammar tutor for this session and my tutor counterpart here, 
-                    <b><?php echo htmlspecialchars($mathTutor); ?></b> will be 
+                    <b><?php say($mathTutor); ?></b> will be 
                     your SAT&reg; math tutor for this session.
                 
                 <?php } ?> 
@@ -133,7 +133,7 @@ $grammarTutor = getName($link, getEmail($link, getSessionGrammarTutor($link, $si
                     PSPs.
                 </li>
                 <hr>
-                <li><?php echo htmlspecialchars($otherTutor); ?> and I will take turns sharing our screens
+                <li><?php say($otherTutor); ?> and I will take turns sharing our screens
                 containing a math or grammar question.</li>
                 <li>We will give you about two minutes per question for you to actively work through it.</li>
                 <li>If you need help on the question, please wait for us to finish explaining the question's answer. Then, feel free to unmute and ask for clarification.</li>
@@ -142,7 +142,7 @@ $grammarTutor = getName($link, getEmail($link, getSessionGrammarTutor($link, $si
                 <li>We will then tie up the answer's explanation. We ask that you take active notes on our explanations!</li>
                 <li>These things are done because they are statistically proven to be the most effective methods of studying for
                     academic subjects such as the SAT.</li>
-                <!--li><?php echo htmlspecialchars($otherTutor); ?> will now share his screen and begin with a <?php echo htmlspecialchars($otherTutorSubject); ?> subject. Take it away, <?php echo htmlspecialchars($otherTutor); ?>!</li-->
+                <!--li><?php say($otherTutor); ?> will now share his screen and begin with a <?php say($otherTutorSubject); ?> subject. Take it away, <?php say($otherTutor); ?>!</li-->
                 <li>Now that we got that out of the way, let's begin!</li>
                 
             </li>

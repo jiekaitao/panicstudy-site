@@ -19,7 +19,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Contact Us</h1>
             <div class="custom-breadcrumbs">
-              <a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>">Home</a> <span class="mx-2 slash">/</span>
+              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>">Home</a> <span class="mx-2 slash">/</span>
               <span class="text-white"><strong>Contact Us</strong></span>
             </div>
           </div>
@@ -137,7 +137,7 @@ mysqli_stmt_close($stmt);
                 </div>
                 <div class="col-md-6">
                   <label class="text-black" for="null">Name</label>
-                  <input type="text" id="lname" class="form-control" value="<?php echo htmlspecialchars($_SESSION['name']); ?>" disabled>
+                  <input type="text" id="lname" class="form-control" value="<?php say($_SESSION['name']); ?>" disabled>
                 </div>
               </div>
 
@@ -145,7 +145,7 @@ mysqli_stmt_close($stmt);
                 
                 <div class="col-md-12">
                   <label class="text-black" for="null">Email</label> 
-                  <input type="text" id="null" class="form-control" value="<?php echo htmlspecialchars($_SESSION['email']); ?>" disabled>
+                  <input type="text" id="null" class="form-control" value="<?php say($_SESSION['email']); ?>" disabled>
                 </div>
               </div>
 

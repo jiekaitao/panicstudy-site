@@ -85,7 +85,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
                       <hr>
                       <h4 class="title" style="color: brown;">Continue Training</h4>
                       <hr>
-                      <p class="description" style='width: 180px'>You are currently on step <b><?php echo htmlspecialchars(getTrainingStep($link, $_SESSION['id'])); ?></b> of the training
+                      <p class="description" style='width: 180px'>You are currently on step <b><?php say(getTrainingStep($link, $_SESSION['id'])); ?></b> of the training
                         <br>
                         <br>
                         <u><b><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training" style='color: blue'>Click here</b></u> </a> to continue!
@@ -116,7 +116,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
                 <hr>
                 <h4 class="title" style="color: brown;">Sent from your clubs' admins.</h4>
                 <hr>
-                <p class="description" style='width: 180px'><?php echo htmlspecialchars(getClubStickyNote($link, $_SESSION['cid'])); ?></p>
+                <p class="description" style='width: 180px'><?php say(getClubStickyNote($link, $_SESSION['cid'])); ?></p>
               </div>
             </div>
           </div>
@@ -315,7 +315,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
             }
 
             ?>
-            <h2 class="section-title mb-2">There are currently <?php echo htmlspecialchars($row_cnt); ?> study clubs</h2>
+            <h2 class="section-title mb-2">There are currently <?php say($row_cnt); ?> study clubs</h2>
           </div>
         </div>
 
@@ -350,23 +350,23 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
 
             <?php if (getClubLogo($link, $domain_temp) == "f") { ?>
-              <img src="images/school-png.png" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid">
+              <img src="images/school-png.png" alt="<?php say($club_name_temp); ?>" class="img-fluid">
               <?php } else { ?>
-                <img src="<?php echo htmlspecialchars(getClubLogo($link, $domain_temp)); ?>" alt="<?php echo htmlspecialchars($club_school_temp); ?>" class="img-fluid">
+                <img src="<?php say(getClubLogo($link, $domain_temp)); ?>" alt="<?php say($club_school_temp); ?>" class="img-fluid">
               <?php } ?>
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
               <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2><?php echo htmlspecialchars($club_school_temp) ?></h2>
+                <h2><?php say($club_school_temp) ?></h2>
                 <strong>Year Joined</strong> <?php echo gmdate("Y", $created_at); ?>
               </div>
               <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <?php if ($school_state == 51) { ?><i class="fa-solid fa-globe"></i> <?php } else { ?><span class="icon-room"></span><?php } ?> <?php echo htmlspecialchars(ucfirst(strtolower($statev))); ?>
+                <?php if ($school_state == 51) { ?><i class="fa-solid fa-globe"></i> <?php } else { ?><span class="icon-room"></span><?php } ?> <?php say(ucfirst(strtolower($statev))); ?>
               </div>
               <div class="job-listing-meta">
-                <?php if ($status_temp != "unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span> <?php } else { ?>
-                <span class="badge badge-danger">VERIFIED ✖ <span style='font-size: 8px;'>( ID: <?php echo htmlspecialchars($club_ascending_id) ?> )</span></span><?php } ?>
+                <?php if ($status_temp != "unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php say($club_ascending_id) ?> )</span></span> <?php } else { ?>
+                <span class="badge badge-danger">VERIFIED ✖ <span style='font-size: 8px;'>( ID: <?php say($club_ascending_id) ?> )</span></span><?php } ?>
               </div>
             </div>
 
@@ -531,7 +531,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
         <div class="row pagination-wrap">
           <div class="col-md-6 text-center text-md-left mb-4 mb-md-0">
-            <span>Showing 1-3 Of <?php echo htmlspecialchars($row_cnt); ?> Online Study Clubs</span>
+            <span>Showing 1-3 Of <?php say($row_cnt); ?> Online Study Clubs</span>
           </div>
           <div class="col-md-6 text-center text-md-right">
             <div class="custom-pagination ml-auto">

@@ -121,7 +121,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             <div class="panel-body">
                 <div class="row">
                     <div class='col-md-6'>
-                    <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="post" autocomplete="off">
+                    <form action="<?php say($_SERVER['PHP_SELF']); ?>" method="post" autocomplete="off">
                     <div class="form-group">
                         <label class="control-label">Meeting Physical Location / Zoom Information (Link)</label>
                         <div class='input-group date'>
@@ -146,7 +146,7 @@ Library at school
 
                             "
 
-                            ><?php echo htmlspecialchars(getZoomInfo($link, $sid)); ?></textarea>
+                            ><?php say(getZoomInfo($link, $sid)); ?></textarea>
                             </span>
                         </div>
                     </div>

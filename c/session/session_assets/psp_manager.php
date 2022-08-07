@@ -67,7 +67,7 @@ print_r(getGrammarQuestionsFromPool($question_pool));
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">PSP Manager / Question Pool</h1>
         <div class="custom-breadcrumbs">
-        <span class="mx-2 slash">To return to the session manager,</span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SAT"><b><u>click here</u></b>.</a>
+        <span class="mx-2 slash">To return to the session manager,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SAT"><b><u>click here</u></b>.</a>
         </div>
       </div>
     </div>
@@ -122,7 +122,7 @@ print_r(getGrammarQuestionsFromPool($question_pool));
         
         <h3>PSP Editor</h3>
         <br>
-        <h5>You are edting the <?php echo htmlspecialchars($tutor_subject); ?> portion of your tutees' PSPs.</h5>
+        <h5>You are edting the <?php say($tutor_subject); ?> portion of your tutees' PSPs.</h5>
         <hr>
         <br>
         <br>
@@ -206,7 +206,7 @@ print_r(getGrammarQuestionsFromPool($question_pool));
     <br>
     Debug:
     <hr>
-    <?php echo htmlspecialchars(print_r($question_pool)); ?>
+    <?php say(print_r($question_pool)); ?>
     <br>
     <br>
     <br>

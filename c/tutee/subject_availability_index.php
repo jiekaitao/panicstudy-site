@@ -325,42 +325,42 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
               <?php if($tutor_code > 100) { $blocksettings = true; ?>
               <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutor.</span>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php say($settings_type);?> settings right now because you are reserved for a tutoring session as a tutor.</span>
               <?php } ?>
 
               <?php if($tutee_code > 100) { $blocksettings = true; ?>
               <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are reserved for a tutoring session as a tutee.</span>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php say($settings_type);?> settings right now because you are reserved for a tutoring session as a tutee.</span>
               <?php } ?>
 
               <?php if($tutor_code == 1) { $blocksettings = true; ?>
               <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as an SAT tutor.</span>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php say($settings_type);?> settings right now because you are enlisted as an SAT tutor.</span>
               <?php } ?>
 
               <?php if($tutor_code == 2) { $blocksettings = true; ?>
               <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as an ACT tutor.</span>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php say($settings_type);?> settings right now because you are enlisted as an ACT tutor.</span>
               <?php } ?>
 
               <?php if($tutor_code == 3) { $blocksettings = true; ?>
               <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are enlisted as a subject tutor.</span>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php say($settings_type);?> settings right now because you are enlisted as a subject tutor.</span>
               <?php } ?>
 
               <?php if($tutee_code == 1) { $blocksettings = true; ?>
               <br>
-              <span class="mx-2 slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get SAT tutoring.</span>
+              <span class="mx-2 slash" style='color: orange;'>You cannot modify your <?php say($settings_type);?> settings right now because you are signed up to get SAT tutoring.</span>
               <?php } ?>
 
               <?php if($tutee_code == 2) { $blocksettings = true; ?>
               <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get ACT tutoring.</span>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php say($settings_type);?> settings right now because you are signed up to get ACT tutoring.</span>
               <?php } ?>
 
               <?php /* if($tutee_code == 3) { $blocksettings = true; ?>
               <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php echo htmlspecialchars($settings_type);?> settings right now because you are signed up to get subject tutoring.</span>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php say($settings_type);?> settings right now because you are signed up to get subject tutoring.</span>
               <?php } */ ?>
 
             </div>
@@ -471,7 +471,7 @@ foreach($arr_enlisted_tutors as $tutor) {
 
 
                 <tr <?php if($availability_index[$i] == 0) {?>style='opacity: 0.55; pointer-events: none;'<?php } ?>>
-                    <td><?php echo htmlspecialchars($arr_course_name[$i]); ?></td> 
+                    <td><?php say($arr_course_name[$i]); ?></td> 
                     <td><?php echo $availability_msg[$i]; ?></td>
                     <td>
 
@@ -544,7 +544,7 @@ function displayTable() {
 <script>
     $.toast({
         heading: 'Notice',
-        text: "Sorry. You do not meet your school's SAT&reg; math minimum of <?php echo htmlspecialchars(getClubSATmathMinimum($link, $_SESSION['cid'])); ?> to enlist as a math tutor.",
+        text: "Sorry. You do not meet your school's SAT&reg; math minimum of <?php say(getClubSATmathMinimum($link, $_SESSION['cid'])); ?> to enlist as a math tutor.",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -561,7 +561,7 @@ function displayTable() {
 <script>
     $.toast({
         heading: 'Notice',
-        text: "Sorry. You do not meet your school's SAT&reg; reading & writing minimum of <?php echo htmlspecialchars(getClubSATrandgMinimum($link, $_SESSION['cid'])); ?> to enlist as a grammar tutor.",
+        text: "Sorry. You do not meet your school's SAT&reg; reading & writing minimum of <?php say(getClubSATrandgMinimum($link, $_SESSION['cid'])); ?> to enlist as a grammar tutor.",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false

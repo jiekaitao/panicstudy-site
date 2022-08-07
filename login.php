@@ -500,7 +500,7 @@ $_SESSION['captcha-verified'] = false;
 			<input type="password" id="password" placeholder="Password" name="password" />
       <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/reset-password">Forgot your password?</a>
       <?php $_SESSION['return-url'] = $final_url; ?>
-      <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php // echo htmlspecialchars($final_url); ?>" />
+      <input style='visibility: hidden; height: 1px;' type="text" placeholder="final_url" name="final_url" value="<?php // say($final_url); ?>" />
       
       <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response-login" />
 

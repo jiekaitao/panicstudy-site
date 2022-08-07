@@ -48,7 +48,7 @@ $question_pool = getQuestionPool($link, $sid);
     <b>Viewing All Math and Grammar Questions
         <br>
         <br>
-        Tutoring Sesssion <span style='color: black;'>( ID: <?php echo htmlspecialchars($sid); ?> )</span></b>
+        Tutoring Sesssion <span style='color: black;'>( ID: <?php say($sid); ?> )</span></b>
     <br>
     <br>
     <span class="label bg-grammarpspcolor text-uppercase">Grammar Question</span> <br><br>
@@ -75,7 +75,7 @@ if(getSectionFromQuestion($questionv) == "2") {
 }
 ?>
 
-<span class="label <?php echo htmlspecialchars($color_class); ?> text-uppercase" style='opacity: 0.<?php echo htmlspecialchars(1000-($n*10)); ?>; transform: scale(2.0);'><?php echo htmlspecialchars($questionv); ?></span>
+<span class="label <?php say($color_class); ?> text-uppercase" style='opacity: 0.<?php say(1000-($n*10)); ?>; transform: scale(2.0);'><?php say($questionv); ?></span>
 
 <hr>
 

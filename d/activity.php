@@ -270,7 +270,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Account Activity</h1>
         <div class="custom-breadcrumbs">
-        <span class="mx-2 slash">To return to the main page, </span><a href="https://<?php echo htmlspecialchars($_SERVER["HTTP_HOST"]); ?>/"><b><u>click here</u></b>.</a>
+        <span class="mx-2 slash">To return to the main page, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/"><b><u>click here</u></b>.</a>
         </div>
         </div>
     </div>
@@ -296,9 +296,9 @@ $row_cnt = mysqli_num_rows($result);
 <p class="lead">Your Activity</p>
 <hr>
 <br>
-<b>Account Created</b> <?php echo htmlspecialchars(date('Y-m-d', getTimeAccountCreated($link, $uid))); ?>
+<b>Account Created</b> <?php say(date('Y-m-d', getTimeAccountCreated($link, $uid))); ?>
 <br>
-<b>Number of Sessions Tutored</b> <?php echo htmlspecialchars($row_cnt); ?>
+<b>Number of Sessions Tutored</b> <?php say($row_cnt); ?>
 <br>
 <b>Total Service Hours</b> <?php echo (round((getTotalHours($link, $uid) / 60), 2)); ?>
 <br>
@@ -319,10 +319,10 @@ if($row_cnt > 0) { ?>
                 <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
                     <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
                         <br>
-                        <h5>Session ID: <?php echo htmlspecialchars($sidv); ?></h5>
+                        <h5>Session ID: <?php say($sidv); ?></h5>
                         <h2>Agreed Upon Date: <?php
                         $formattedDate = date("F j, Y", getAgreedTime($link, $sidv));
-                        echo htmlspecialchars($formattedDate); ?></h2>
+                        say($formattedDate); ?></h2>
 
 
                         <?php if($session_typev != "SUBJECT") { ?>
@@ -358,7 +358,7 @@ if($row_cnt > 0) { ?>
 
                             <span class="badge badge-success">COMPLETED <i class="fa-solid fa-check"></i></span>
                             <br> <!-- sprintf('%.2f', $num); -->
-                            <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php echo htmlspecialchars(round(((getHoursAwarded($link, $sidv) / 60)), 2)); ?> hrs.</b></span>
+                            <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php say(round(((getHoursAwarded($link, $sidv) / 60)), 2)); ?> hrs.</b></span>
 
                         <?php } elseif (getSEPsessionStatus($link, $sidv) == "active") { ?>
 
@@ -367,16 +367,16 @@ if($row_cnt > 0) { ?>
                         <?php } ?>
                         <hr>
                         <span class="badge badge-info" style='background-color: darkslategray;'>
-                            Session Type - <?php echo htmlspecialchars($session_typev); ?>
+                            Session Type - <?php say($session_typev); ?>
                             <?php if($session_typev == "SUBJECT") { 
                                 echo '<br>';
                                 echo '<br>';
                                 $subject_idv = getSubject($link, $sidv);
                                 $course_name = $arr_course_name[$subject_idv];
                                 if(strlen($course_name) >= 23) { ?>
-                                    <span style='font-size: 0.75em;'><?php echo htmlspecialchars($course_name); ?></span>
+                                    <span style='font-size: 0.75em;'><?php say($course_name); ?></span>
                                 <?php } else { ?>
-                                    <span><?php echo htmlspecialchars($course_name); ?></span>
+                                    <span><?php say($course_name); ?></span>
                                 <?php } ?>
                             <?php } ?>
                         </span>
@@ -397,7 +397,7 @@ if($row_cnt > 0) { ?>
                         <br>
                         <h5><b>Initial SAT/ACT Tutor Online Training + Quiz</b></h5>
                         <br>
-                        <i>The training includes information such as proper SAT tutoring techniques (Ex. active studying, spaced repetition, and the Feynman technique). This 30-min credit is only awarded after <?php echo htmlspecialchars($namev); ?> tutors at least one SAT or ACT group session.</i>
+                        <i>The training includes information such as proper SAT tutoring techniques (Ex. active studying, spaced repetition, and the Feynman technique). This 30-min credit is only awarded after <?php say($namev); ?> tutors at least one SAT or ACT group session.</i>
                     </div>
                     <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
                     </div>

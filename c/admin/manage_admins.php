@@ -75,7 +75,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
               <?php if(getClubStatus($link, $_SESSION['domain']) == 2) { 
                 //If club is validated by panic study, then they have a logo. ?>
                 <div style='position: absolute'>  
-                  <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php echo htmlspecialchars(getClubLogo($link, $_SESSION['domain'])); ?>" alt="<?php echo htmlspecialchars($club_name_temp); ?>" class="img-fluid rounded">
+                  <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php say(getClubLogo($link, $_SESSION['domain'])); ?>" alt="<?php say($club_name_temp); ?>" class="img-fluid rounded">
                 </div>
               <?php } ?>
 
@@ -150,13 +150,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
               <tr>
-                <td><?php echo htmlspecialchars($namev) ?></td>
-                <td><?php echo htmlspecialchars($emailv) ?></td>
-                <td><?php echo htmlspecialchars($job_title) ?></td>
-                <td><?php echo htmlspecialchars($type_admin) ?></td>
+                <td><?php say($namev) ?></td>
+                <td><?php say($emailv) ?></td>
+                <td><?php say($job_title) ?></td>
+                <td><?php say($type_admin) ?></td>
               
                 <td>
-                  <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_admin?id=<?php echo htmlspecialchars($idv); ?>"><span style='height: 40px; width: 80px;<?php if(getAdminType($link, $idv) == "HEAD") { ?> opacity: 0.3;' <?php } else { ?>opacity: 1.0;'<?php } ?> class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
+                  <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_admin?id=<?php say($idv); ?>"><span style='height: 40px; width: 80px;<?php if(getAdminType($link, $idv) == "HEAD") { ?> opacity: 0.3;' <?php } else { ?>opacity: 1.0;'<?php } ?> class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
                 </td>
               </tr>
 
@@ -207,7 +207,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                         <center>
                           <br>
                           <label for="email">New Helper Admin's School Email <span style='color: red;'>*</span></label>
-                          <input type="email" id="email" name="email" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" example@<?php echo htmlspecialchars($_SESSION['domain']); ?>" required>
+                          <input type="email" id="email" name="email" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" example@<?php say($_SESSION['domain']); ?>" required>
 
                           <script type="text/javascript">
                           $(function() {

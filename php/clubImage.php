@@ -16,4 +16,4 @@ if(getClubLogo($link, $_GET['domain']) == 'f') {
 
 
 
-<img src="<?php echo htmlspecialchars($clubImgSrc); ?>"></img>
+<img src="<?php say($clubImgSrc); ?>"></img>
