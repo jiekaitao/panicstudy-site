@@ -15,7 +15,7 @@ if (getClassHelpBool($link, $_SESSION['cid']) === 0) {
     header('Location: https://' . $_SERVER["HTTP_HOST"] . '/portal');
     exit();
 }
-  
+
 
 
 $req_id = $_GET['req_id'];
@@ -261,54 +261,54 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                         </div>
 
 
-                        
-                            <div class="form-group">
-                                <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
-                                <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Teacher's Name" value="<?php say($row['teacher_name']); ?>" maxlength="50" required>
+
+                        <div class="form-group">
+                            <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
+                            <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Teacher's Name" value="<?php say($row['teacher_name']); ?>" maxlength="50" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
+                            <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" value="<?php say($row['location']); ?>" maxlength="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
+                            <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" value="<?php say($row['time']); ?>" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
+                            <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500" value="<?php say($row['description']); ?>" required>
+                        </div>
+                        <!--Select number of volunteers in form -->
+                        <div class="form-group">
+                            <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
+                            <select class="form-control" style='width: 10%;' id="setting1" name="ch_volunteer_count" required>
+
+                                <?php for ($i = 1; $i <= 50; $i++) { ?>
+
+                                    <option value="<?php say($i); ?>" <?php if ($row['spots'] === $i) { ?>selected<?php } ?>><?php say($i); ?></option>
+
+                                <?php } ?>
+
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="ch_volunteer_count">Email me when someone signs up to help me or cancels their sign-up</label>
+                            <div class="custom-control custom-checkbox">
+
+                                <!-- Rounded switch -->
+                                <label class="switch" style='position: relative; right: 22.5px;'>
+                                    <input type="checkbox" name="notify_me" id='setting2' value="y" <?php if ($row['notify_new_signup'] === 1) { ?>checked<?php } ?>>
+                                    <span class="slider round"></span>
+                                </label>
+                                <br>
                             </div>
-                            <div class="form-group">
-                                <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
-                                <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" value="<?php say($row['location']); ?>" maxlength="100" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
-                                <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" value="<?php say($row['time']); ?>" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
-                                <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500" value="<?php say($row['description']); ?>" required>
-                            </div>
-                            <!--Select number of volunteers in form -->
-                            <div class="form-group">
-                                <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
-                                <select class="form-control" style='width: 10%;' id="setting1" name="ch_volunteer_count" required>
+                        </div>
 
-                                    <?php for ($i = 1; $i <= 50; $i++) { ?>
+                        <input type='hidden' name='req_id' value='<?php say($_GET['req_id']); ?>'>
 
-                                        <option value="<?php say($i); ?>" <?php if ($row['spots'] === $i) { ?>selected<?php } ?>><?php say($i); ?></option>
-
-                                    <?php } ?>
-
-                                </select>
-                            </div>
-
-
-                            <div class="form-group">
-                                <label for="ch_volunteer_count">Email me when someone signs up to help me or cancels their sign-up</label>
-                                <div class="custom-control custom-checkbox">
-
-                                    <!-- Rounded switch -->
-                                    <label class="switch" style='position: relative; right: 22.5px;'>
-                                        <input type="checkbox" name="notify_me" id='setting2' value="y" <?php if($row['notify_new_signup'] === 1) {?>checked<?php } ?>>
-                                        <span class="slider round"></span>
-                                    </label>
-                                    <br>
-                                </div>
-                            </div>
-
-                            <input type='hidden' name='req_id' value='<?php say($_GET['req_id']); ?>'>
-
-                        </form>
+                    </form>
 
 
                 </div>
@@ -339,8 +339,8 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
             <div class='row'>
-            <div class="column" style='width: 300px; position: relative; left: 175px;'>
-                
+                <div class="column" style='width: 300px; position: relative; left: 175px;'>
+
                     <br>
                     <br>
                     <br>
@@ -396,6 +396,55 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                 </div>
             </div>
 
+
+
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+
+
+            <input type="text" style='width: 94.75%;' id="myInput" onkeyup="myFunction()" placeholder="Search for names..">
+
+<table id="myTable">
+  <tr class="header">
+    <th style="width:30%;">Name</th>
+    <th style="width:30%;">E-Mail</th>
+    <th style="width:20%;">Job Title</th>
+    <th style="width:10%;">Type</th>
+    <th style="width:10%;"></th>
+  </tr>
+
+  <?php
+
+    $stmt = $pdo->prepare('SELECT id, name, admin_type, email, job_title FROM users WHERE status="admin" AND club_id = ? ORDER BY admin_type ASC');
+    $stmt->execute([$_SESSION['cid']]);
+    while ($row = $stmt->fetch()) {
+                    
+    $idv = $row['id'];
+    $namev = $row['name'];
+    $type_admin = $row['admin_type'];
+    $emailv = $row['email'];
+    $job_title = $row['job_title'];
+
+  ?>
+
+
+  <tr>
+    <td><?php say($namev) ?></td>
+    <td><?php say($emailv) ?></td>
+    <td><?php say($job_title) ?></td>
+    <td><?php say($type_admin) ?></td>
+  
+    <td>
+      <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_admin?id=<?php say($idv); ?>"><span style='height: 40px; width: 80px;<?php if(getAdminType($link, $idv) == "HEAD") { ?> opacity: 0.3;' <?php } else { ?>opacity: 1.0;'<?php } ?> class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
+    </td>
+  </tr>
+
+<?php } ?>
+</table>
+
         </div>
 </section>
 
@@ -422,7 +471,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 <br>
 
 <script>
-
     //Enable disable close button based on checkbox
     $('#customCheck1').change(function() {
         if ($(this).is(':checked')) {
