@@ -60,7 +60,7 @@ function getClassHelpStudentIds($link, $req_id) {
     mysqli_stmt_bind_result($stmt, $result);
     mysqli_stmt_fetch($stmt);
     if(mysqli_stmt_num_rows($stmt) == 1){
-        $array_data = json_decode($result, true);
+        $array_data = @json_decode($result, true);
 
         return($array_data);
     

@@ -397,74 +397,52 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             </div>
 
 
+            <div class='container' style='position: relative; bottom: 150px;'>
+                <br>
+                <br>
+                <hr>
+                <br>
+                <h5 style='text-align: center;'><b>Remove a Helper</b></h5>
+                <br>
+                <input type="text" style='width: 94.75%;' id="myInput" onkeyup="myFunction()" placeholder="Search for names..">
 
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
+                <table id="myTable">
+                    <tr class="header">
+                        <th style="width:30%;">Name</th>
+                        <th style="width:30%;">E-Mail</th>
+                        <th style="width:30%;">Date Signed-Up</th>
+                        <th style="width:10%;"></th>
+                    </tr>
 
+                    <?php
 
-            <input type="text" style='width: 94.75%;' id="myInput" onkeyup="myFunction()" placeholder="Search for names..">
+                    $student_ids = getClassHelpStudentIds($link, $req_id);
+                    if (!empty($student_ids)) {
+                        foreach ($student_ids as $uidv => $timestamp) {
+                            $stmt = $pdo->prepare('SELECT name, email FROM users WHERE id = ?');
+                            $stmt->execute([$uidv]);
+                            $row = $stmt->fetch();
+                    ?>
+                            <tr style='background-color: white;'>
+                                <td><?php say($row['name']); ?></td>
+                                <td><?php say($row['email']); ?></td>
+                                <td><?php say(gmdate("m/d/Y", $timestamp)) ?></td>
 
-<table id="myTable">
-  <tr class="header">
-    <th style="width:30%;">Name</th>
-    <th style="width:30%;">E-Mail</th>
-    <th style="width:20%;">Job Title</th>
-    <th style="width:10%;">Type</th>
-    <th style="width:10%;"></th>
-  </tr>
+                                <td>
+                                    <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/classhelp_remove_signup?req_id=<?php say($req_id); ?>&uidv=<?php say($uidv); ?>"><span style='height: 40px; width: 80px;<?php if (getAdminType($link, $idv) == "HEAD") { ?> opacity: 0.3;' <?php } else { ?>opacity: 1.0;'<?php } ?> class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
+                                </td>
+                            </tr>
 
-  <?php
+                    <?php }
+                    } else { 
+                        echo "<tr><td colspan='6'><center>No one is signed up for your listing...</center></td></tr>";
+                    } ?>
+                </table>
 
-    $stmt = $pdo->prepare('SELECT id, name, admin_type, email, job_title FROM users WHERE status="admin" AND club_id = ? ORDER BY admin_type ASC');
-    $stmt->execute([$_SESSION['cid']]);
-    while ($row = $stmt->fetch()) {
-                    
-    $idv = $row['id'];
-    $namev = $row['name'];
-    $type_admin = $row['admin_type'];
-    $emailv = $row['email'];
-    $job_title = $row['job_title'];
-
-  ?>
-
-
-  <tr>
-    <td><?php say($namev) ?></td>
-    <td><?php say($emailv) ?></td>
-    <td><?php say($job_title) ?></td>
-    <td><?php say($type_admin) ?></td>
-  
-    <td>
-      <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_admin?id=<?php say($idv); ?>"><span style='height: 40px; width: 80px;<?php if(getAdminType($link, $idv) == "HEAD") { ?> opacity: 0.3;' <?php } else { ?>opacity: 1.0;'<?php } ?> class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
-    </td>
-  </tr>
-
-<?php } ?>
-</table>
-
+            </div>
         </div>
 </section>
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
 <br>
 <br>
 <br>
