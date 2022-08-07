@@ -60,7 +60,7 @@ if($_POST['notify_me'] === 'y') {
 
 $sql = "INSERT INTO class_help_requests (teacher_name, description, location, time, spots, club_id, requester_id, notify_new_signup, time_stamp) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 $stmt = mysqli_prepare($link, $sql);
-mysqli_stmt_bind_param($stmt, "ssssiiiii", $pteacher_name, $pdescription, $plocation, $ptime, $pspots, $pclub_id, $prequester_id, $pnotify, $ptime);
+mysqli_stmt_bind_param($stmt, "ssssiiiii", $pteacher_name, $pdescription, $plocation, $ptime, $pspots, $pclub_id, $prequester_id, $pnotify, $ptime_stamp);
 
 $pteacher_name = $ch_teacher_name;
 $plocation = $ch_request_location;
@@ -70,7 +70,7 @@ $pspots = $ch_volunteer_count;
 $pclub_id = $cid;
 $prequester_id = $_SESSION['id'];
 $pnotify = $notify_me;
-$ptime = time();
+$ptime_stamp = time();
 
 if(mysqli_stmt_execute($stmt)){
     $_SESSION['green_general'] = "Class help request submitted.";
