@@ -110,7 +110,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 
           <tr>
             <td>
-              <button class="buttonlink" onclick="displayiframe('zoom_info');">Modify Zoom Info or Indicate Physical Location</button>
+              <button class="buttonlink" onclick="displayiframe('zoom_info');">Modify Virtual Meeting Info or Indicate Physical Location</button>
             </td>
           </tr>
 

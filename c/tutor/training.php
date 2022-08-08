@@ -371,8 +371,8 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
         <b style='color: red;'>Four to six</b> tutees will be matched to the two of you. These are email-verified students from your school.</p>
         <br>
         <ol><i style='color: darkolivegreen;'><u>What will happen when you get matched with your session group?</u></i>
-            <li>You and your group <b>coordinate a good time</b> to meet up on <b>Zoom</b> (I know... It probably hurt seeing that word again.) with your group through our on-site <u>session group chat</u>. </li>
-            <li>Either you or the other <b>peer tutor</b> will create a Zoom meeting room and paste it into the "Zoom Info" box.</li>
+            <li>You and your group <b>coordinate a good time</b> to meet up in person or virtually with your group through our on-site <u>session group chat</u>. </li>
+            <li>Either you or the other <b>peer tutor</b> will create a virtual meeting room and paste it into the "Meeting Info" box.</li>
             <li>You will review the <b>personalised study plans</b> of the 4-6 peer tutees matched to your group through our on-site
                 inspector. </li>
             <li>You will prepare the previously missed test questions that are due for <b style='color: darkslategrey;'>spaced repetition</b>. Make sure you review
@@ -386,7 +386,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
             <li>There is a short script that you will read. This script reminds tutees when they can interject to ask questions.</li> 
             <li>Tutors will start reviewing questions, starting with the questions that the tutees requested to see. </li>
             <li>The questions will be screen-shared for the tutees to attempt/reattempt. </li>
-            <li>The tutees will then send their answers to the tutees through the private text-chat box in Zoom. </li>
+            <li>The tutees will then send their answers to the tutees through the private text-chat box in the virtual meeting chat. </li>
             <li>The math and grammar tutor will alternate between questions in the following manner:
               <ul>
                 <li><b>The math tutor</b> will be explaining a math question while the <b>grammar tutor</b>
@@ -672,9 +672,6 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
             
         <p>In this third part of the training, we will look over <b>the arranging of meetings</b>.</p>
         <br>
-      <span>This part is one of the shorter ones but pay close attention because signing up for a tutoring session
-        and not being able to find the Zoom link is kinda embarrasing. 
-        <br>
       </div>
     </div>
   </div>
@@ -720,21 +717,21 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">3.2 - Creating the Zoom Links</h2>
+            <h2 class="section-title mb-3">3.2 - Creating the Virtual Meeting Link</h2>
             <hr>
             <p class="lead">            
         Please use the following formatting:
         </p>
         <hr>
         <ul>
-            <li><b style='color: darkslategrey;'>Topic</b> - <span style='color: black;'>"SAT Tutoring w/ {First Name of Either Tutor} and {First Name of Other Tutor}"</span></li>
+            <li><b style='color: darkslategrey;'>Topic</b> - <span style='color: black;'>Anything reasonable</span></li>
             <li><b style='color: darkslategrey;'>Meeting ID</b> - <span style='color: black;'>Generated (Don't use personal meeting ID)</span></li>
             <li><b style='color: darkslategrey;'>Waiting Room</b> - <span style='color: black;'>Enabled</span></li>
             <li><b style='color: darkslategrey;'>Video Options</b> - <span style='color: black;'>We <b>recommend</b> that you disable it at first
             and then enable it once everyone is in the meeting. We'll leave this up to you!</span></li>
-            <li><b style='color: darkslategrey;'>Record Meeting</b> - <span style='color: black;'>We advise you to <u>not</u> record your meetings but 
+            <!--li><b style='color: darkslategrey;'>Record Meeting</b> - <span style='color: black;'>We advise you to <u>not</u> record your meetings but 
             should you come across a tutee that has misbehaved before (as will be noted in his/her PSP), then, for reporting purposes, you may
-            record the meeting. Just make sure that you <u>verbally disclose</u> what you are doing. </li>
+            record the meeting. Just make sure that you <u>verbally disclose</u> what you are doing. </li-->
         </ul>
         <hr>
 
@@ -758,8 +755,8 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">3.3 - Copy Pasta</h2>
             <hr>
-            <p class="lead">Now copy and paste the <u>entirety</u> of the Zoom link into the <b>Zoom Meeting Link Box</b>, found
-            next to the <u>session group chat.</u> <br>
+            <p class="lead">Now copy and paste the <u>entirety</u> of the virtual meeting link into the <b>Modify Virtual Meeting Info or Indicate Physical Location</b> box, found
+            <u>in the session editor.</u> <br>
 
             <li>This will notify everyone in your session that a Zoom link has been created.</li>
             <li><b>Make sure you hit "save!</b>"</li>
@@ -1190,7 +1187,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
                 <ul>   
                   <li><b>Community Service Hours</b> - You will recieve the session's time multiplied by your admin's time multiplier.</li>
                   <li><b>General Meeting Details</b> - There will always be a math tutor and a grammar tutor alternating between sharing questions from their
-                  question pools. There will be 4-6 tutees (of similar SAT/ACT scores) in the Zoom room. Please be reliable! Double-check your schedules and only
+                  question pools. There will be 2-6 tutees (of similar SAT/ACT scores) in the tutoring session. Please be reliable! Double-check your schedules and only
                   cancel when there is an emergency. We have to manually replace absent tutors in the database and this takes 
                   a while!</li>
                   <li><b>Tutoring</b> - You will need to do the following before, during, and after you tutor each session: 

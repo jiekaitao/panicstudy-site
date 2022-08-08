@@ -200,11 +200,11 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
             <div class="col-lg-6 mb-5 mb-lg-0">
               <br>
               <center>
-                <h3>Zoom Meeting Link / Physical Location</h3>
+                <h3>Virtual Meeting Link / Physical Location</h3>
                 <br>
                 <br>
                 <p><?php if ($zoom_info != "") { ?><?php echo nl2br($zoom_info); ?>
-                <?php } else { ?><span style='color: red;'>Your peer tutor has not uploaded the Zoom link or physical location yet.</span><?php } ?></p>
+                <?php } else { ?><span style='color: red;'>Your peer tutor has not uploaded the virtual meeting link or physical location yet.</span><?php } ?></p>
 
                 <br>
                 <br>
@@ -219,7 +219,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
                 <hr>
                 <br>
                 <ol>
-                  <li>Please wait up to 24 hours since the session creation for your tutors to upload the Zoom meeting link or physical location.</li>
+                  <li>Please wait up to 24 hours since the session creation for your tutors to upload the virtual meeting link or physical location.</li>
                   <br>
                   <li>Use the session chat to discuss day, time, and location.</li>
                   <br>

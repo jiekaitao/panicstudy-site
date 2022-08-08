@@ -41,7 +41,7 @@ $stmt = $pdo->prepare('UPDATE class_help_requests SET student_ids = ? WHERE requ
 $stmt->execute([json_encode($student_ids), $req_id]);
 $stmt->closeCursor();
 
-toast("Successfully removed student from class help listing", "green");
+toast("Successfully removed ".getName($link, $uidv)." from class help listing", "green");
 
 
 header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp_edit.php?req_id=" . $req_id);

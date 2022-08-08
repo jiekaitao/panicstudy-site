@@ -117,13 +117,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
         <div class="container">
         <div class="panel panel-primary">
-            <div class="panel-heading">Modify Meeting Location / Zoom Info</div>
+            <div class="panel-heading">Modify Meeting Location / Virtual Meeting Info</div>
             <div class="panel-body">
                 <div class="row">
                     <div class='col-md-6'>
                     <form action="<?php say($_SERVER['PHP_SELF']); ?>" method="post" autocomplete="off">
                     <div class="form-group">
-                        <label class="control-label">Meeting Physical Location / Zoom Information (Link)</label>
+                        <label class="control-label">Meeting Physical Location / Virtual Meeting Information (Link)</label>
                         <div class='input-group date'>
                             <textarea rows="16" cols="250" maxlength="500" name='zoom_info' class="form-control" placeholder="
 Your meeting info should look like this:

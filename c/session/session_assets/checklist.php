@@ -276,14 +276,14 @@ if($zoom_info != "") {
     <li class="timeline-milestone <?php if($step < 2) { ?>is-current<?php } else { ?>is-completed <?php } ?>">
       <div class="timeline-action is-expandable expanded">
         <h2 class="title">Step 3</h2>
-        <span class="date">Upload Zoom Meeting Information / Physical Meeting Location
+        <span class="date">Upload Virtual Meeting Information / Physical Meeting Location
         <hr>
-        <?php if($zoom_info != "") { ?>The Zoom information has been uploaded.</b><?php } else { ?><b style='color: red;'>The Zoom link has not been uploaded yet.</b> <?php } ?>
+        <?php if($zoom_info != "") { ?>The virtual meeting information has been uploaded.</b><?php } else { ?><b style='color: red;'>The meeting information has not been uploaded yet.</b> <?php } ?>
         <hr>
         </span>
         <div class="content">
           <ul class="file-list">
-            <li>Either you or your tutor counterpart (if applicable) must create a Zoom meeting and upload the join link.</li>
+            <li>Either you or your tutor counterpart (if applicable) must create a virtual meeting and upload the join link.</li>
           </ul>
         </div>
       </div>

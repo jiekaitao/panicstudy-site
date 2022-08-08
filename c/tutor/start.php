@@ -84,7 +84,7 @@
 
             <br>
 
-          <li>Because this program involves planning <b>personal study plans for student tutees</b>, you will need a good understanding of how to
+          <li>Because this program involves planning <b>personal study plans for student tutees</b>, you may need a good understanding of how to
              use certain <b>online services</b> like Google Drive, Google Sheets, and Zoom. </li>
 
              <br>

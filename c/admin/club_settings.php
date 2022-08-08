@@ -329,7 +329,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
               <tr style='background-color: white;'>
                 <td><b>Tutoring Session Length</b></td>
-                <td>The session lengths for Zoom tutoring <b>in minutes</b>. We recommend <b style='color: blueviolet'>45</b> minutes for this value.
+                <td>The session lengths for peer tutoring <b>in minutes</b>. We recommend <b style='color: blueviolet'>40</b> minutes for this value. (Zoom's free maximum meeting time)
                 </td>
                   
                 <td>
