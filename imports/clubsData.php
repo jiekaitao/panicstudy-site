@@ -3,7 +3,7 @@
 //This script can reach data variables externally
 //REMEMBER TO PORT THROUGH $LINK!!!!!!!
 
-//require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+//require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
@@ -645,7 +645,7 @@ function getSessionLength($pdo, $club_id, $type) {
 
     if($type === "SAT") {
         $type_modifier = "SAT";
-    } elseif($type === "SUBJECT") {
+    } elseif($type === "subject") {
         $type_modifier = "subject";
     } elseif($type === "ACT") {
         $type_modifier = "ACT";
@@ -654,7 +654,7 @@ function getSessionLength($pdo, $club_id, $type) {
         return false;
     }
 
-    $stmt = $pdo->prepare('SELECT sep_session_length_'.$type_modifier.' FROM users WHERE club_id = ?');
+    $stmt = $pdo->prepare('SELECT sep_session_length_'.$type_modifier.' FROM clubs WHERE club_id = ?');
     $stmt->execute([$club_id]);
     $row = $stmt->fetch();
 
@@ -756,22 +756,26 @@ function updateClubStatus($link, $newStatus, $club_id) {
 
 
 
-function updateSEPsessionLength($link, $newLength, $club_id) {
+function updateSessionLength($pdo, $club_id, $newLength, $type) {
 
-    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
-    $sql = "UPDATE clubs SET sep_session_length = ? WHERE club_id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "is", $param_length, $param_cid);
-    $param_length = $newLength;
-    $param_cid = $club_id;
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_execute($stmt)){
+
+    if($type === "SAT") {
+        $type_modifier = "SAT";
+    } elseif($type === "subject") {
+        $type_modifier = "subject";
+    } elseif($type === "ACT") {
+        $type_modifier = "ACT";
+    } else {
+        //Improper type
+        return false;
+    }
+
+    $stmt = $pdo->prepare('UPDATE clubs SET sep_session_length_'.$type_modifier.' = ? WHERE club_id = ?');
+    if($stmt->execute([intval($newLength), $club_id])) {
         return true;
     } else {
         return false;
     }
-    mysqli_stmt_close($stmt);
 
 }
 

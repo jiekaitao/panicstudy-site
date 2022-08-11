@@ -2,7 +2,7 @@
 
 function checkAdsEnabled($user_id) {
 
-include($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+include($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 //check if user is an ad supporter
 

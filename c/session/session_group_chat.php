@@ -4,7 +4,7 @@ $_SESSION['page'] = "Session Group Chat";
 $_SESSION['username_chatroom'] = $_SESSION['username'];
 
 //database config/password info
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");

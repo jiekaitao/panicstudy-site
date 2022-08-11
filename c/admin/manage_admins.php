@@ -13,8 +13,7 @@ if($_SESSION['status'] != "admin") {
 
 $_SESSION['page'] = "Manage Admins";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 ?>
 

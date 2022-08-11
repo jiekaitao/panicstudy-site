@@ -28,7 +28,7 @@ function findandReplace($new_status, $new_updated_by, $new_session_added, $quest
 
 
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");

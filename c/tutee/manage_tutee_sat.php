@@ -4,7 +4,7 @@ session_start();
 $_SESSION['page'] = "SAT Tutee Sign Up";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
@@ -12,7 +12,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/sep_sat";
 
 $uid = $_SESSION['id'];
-$session_length = getSessionLength($link, $_SESSION['cid'], "SAT");
+$session_length = getSessionLength($pdo, $_SESSION['cid'], "SAT");
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 

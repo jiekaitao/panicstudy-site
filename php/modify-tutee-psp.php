@@ -7,7 +7,7 @@ if(isset($_GET['p'])) {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/php/modify-tutee-psp');
 }
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");

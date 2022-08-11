@@ -7,8 +7,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 checkLI("login");
 
 //database config/password info
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_pdo.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/classHelp.php");

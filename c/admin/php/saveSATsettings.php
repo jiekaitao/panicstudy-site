@@ -1,6 +1,6 @@
 <?php session_start();
 
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
@@ -19,12 +19,12 @@ $club_id = $_SESSION['cid'];
 
 if(isset($_POST['session_length_SAT'])) {
 
-    if(trim($_POST['session_length_SAT']) != getSessionLength($link, $club_id, "SAT")) {
+    if(trim($_POST['session_length_SAT']) !== getSessionLength($pdo, $club_id, "SAT")) {
 
         //Trim only removes whitespace from both sides of string.
-        $newLength = trim($_POST['session_length']);
+        $newLength = trim($_POST['session_length_SAT']);
 
-        if(updateSEPsessionLength($link, $newLength, $club_id)) {
+        if(updateSessionLength($pdo, $club_id, $newLength, "SAT")) {
             $_SESSION['informationUpdated'] = "true";
         }
 

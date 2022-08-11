@@ -22,13 +22,13 @@ $_SESSION['sessionkey'] = $sessionkey;
 
 
 
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 
 
 $uid = $_SESSION['id'];
-$session_length = getSessionLength($link, $_SESSION['cid'], "SAT");
+$session_length = getSessionLength($pdo, $_SESSION['cid'], "SAT");
 
 $const_step = getTrainingStep($link, $uid);
 

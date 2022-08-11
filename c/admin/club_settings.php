@@ -13,7 +13,7 @@ if($_SESSION['status'] != "admin") {
 
 $_SESSION['page'] = "Manage Club";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 ?>
 
@@ -338,8 +338,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
 
-              <?php $timeOutput = (getSEPmultiplier($link, $_SESSION['cid']) * getSessionLength($link, $_SESSION['cid'], "SAT"));
-                    $timeDifference = ($timeOutput - getSessionLength($link, $_SESSION['cid'], "SAT")); ?>
+              <?php $timeOutput = (getSEPmultiplier($link, $_SESSION['cid']) * getSessionLength($pdo, $_SESSION['cid'], "SAT"));
+                    $timeDifference = ($timeOutput - getSessionLength($pdo, $_SESSION['cid'], "SAT")); ?>
               <tr style='background-color: white;'>
                   <td><b>Community Service Time Multiplier</b></td>
                   <td>Multiply the amount of time awarded per peer tutoring session <b>with a decimal multiplier</b>. We <b>strongly</b> recommend a <b style='color: blueviolet'>1.4</b>x multiplier for this value because 
@@ -347,7 +347,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                   of their tutees in the post-session survey.-->
                   <hr>
                   For example, with your current multiplier, peer tutors are recieving <b style='color: black'><?php say($timeOutput); ?></b> minutes of community service for every 
-                  <?php say(getSessionLength($link, $_SESSION['cid'], "SAT")); ?>-minute SAT session tutored.
+                  <?php say(getSessionLength($pdo, $_SESSION['cid'], "SAT")); ?>-minute SAT session tutored.
                   <br>
                   <br>
                   This means that the current time multiplier is adding <b style='color: black'><?php say($timeDifference); ?></b> minutes of community service, which

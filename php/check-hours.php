@@ -6,7 +6,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");
 
 // Include config file
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 session_start();
 
 

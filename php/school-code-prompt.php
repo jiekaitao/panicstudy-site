@@ -1,7 +1,6 @@
 <?php
 session_start();
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_pdo.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");

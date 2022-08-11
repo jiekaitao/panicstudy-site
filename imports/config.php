@@ -3,8 +3,7 @@
 date_default_timezone_set('America/New_York');
 $timezone = 'America/New_York';
 
-/* Database credentials. Assuming you are running MySQL
-server with default setting (user 'root' with no password) */
+// Config for mySQLi (Deprecated)
 
 $DB_SERVER = getenv('DB_HOST');
 $DB_USERNAME = getenv('DB_USER');
@@ -24,32 +23,28 @@ if($_SERVER['HTTP_HOST'] != "panicstudy.com") {
     mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 }
 
-/*
-define('DB_SERVER', getenv('DB_HOST'));
-define('DB_USERNAME', getenv('DB_USER'));
-define('DB_PASSWORD', getenv('DB_PASSWORD'));
-define('DB_NAME', getenv('DB_NAME'));
 
+// Config for PDO, which stands for PHP Data Objects
 
-$link = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
+$host = getenv('DB_HOST');
+$user   = getenv('DB_USER');
+$pass = getenv('DB_PASSWORD');
+$db = getenv('DB_NAME');
+$charset = 'utf8mb4';
 
-// Check connection
-if($link === false){
-    die("ERROR: Could not connect. " . mysqli_connect_error());
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
+try {
+     $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (\PDOException $e) {
+     throw new \PDOException($e->getMessage(), (int)$e->getCode());
 }
 
- 
-if($_SERVER['HTTP_HOST'] != "panicstudy.com") {
-    $_SESSION['debugLine'] = true;
-}
-
-
-if ($_SESSION['debugLine'] == true) {
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-}
-*/
-
-
+// End config for PDO
 
 function toast($message, $color) {
     @session_start();

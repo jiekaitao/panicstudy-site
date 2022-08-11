@@ -3,7 +3,7 @@
 //This script can reach data variables externally
 //REMEMBER TO PORT THROUGH $LINK!!!!!!!
 
-//require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+//require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 function countSessionTypes($link, $user_id, $type_verbose) {

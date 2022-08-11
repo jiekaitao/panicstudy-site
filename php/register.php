@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
@@ -94,7 +94,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
 
 
         // Include config file
-        require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+        require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
         $name     = $_SESSION["name-stored"];
         $email    = $_SESSION["email-stored"];

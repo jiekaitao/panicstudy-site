@@ -7,7 +7,7 @@ session_start();
 //Not needed now b/c head is imported after redirects
 
 
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tutorsData.php");

@@ -3,7 +3,7 @@ die('disabled page (did you mean /clubs.php?)');
 session_start();
 $_SESSION["page"] = "Search Club";
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");  

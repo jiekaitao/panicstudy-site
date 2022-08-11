@@ -1,7 +1,6 @@
 <?php
 session_start();
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_pdo.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/classHelp.php");
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/sendEmail.php");
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");

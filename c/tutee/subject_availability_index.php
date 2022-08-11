@@ -4,8 +4,7 @@ session_start();
 $_SESSION['page'] = "Subject Tutee Sign Up";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
@@ -14,7 +13,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/sep_subject";
 
 $uid = $_SESSION['id'];
-$session_length = getSessionLength($link, $_SESSION['cid'], "subject");
+$session_length = getSessionLength($pdo, $_SESSION['cid'], "subject");
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 $tuteeStatus = getTuteeStatus($link, $uid); 

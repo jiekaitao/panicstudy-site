@@ -2,7 +2,7 @@
     session_start();
     $_SESSION['page'] = "ambassador";
     include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 ?>
 

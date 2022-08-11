@@ -1,7 +1,6 @@
 <?php 
 session_start();
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/classHelp.php");

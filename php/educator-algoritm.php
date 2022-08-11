@@ -1,7 +1,7 @@
 <?php
 //Do not need because importing from nhs-form-data.php
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/educatorData.php");
-//require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+//require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 
 

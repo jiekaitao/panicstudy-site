@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
     
 $hash = $_GET['h']; 
 

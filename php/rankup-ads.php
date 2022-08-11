@@ -7,7 +7,7 @@ session_start();
 if($_SESSION["loggedin"] == true) {
 
         // Include config file
-        require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+        require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 
         $sql = "SELECT user_id FROM supporters WHERE user_id = ?";

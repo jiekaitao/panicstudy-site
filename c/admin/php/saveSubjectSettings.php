@@ -1,6 +1,6 @@
 <?php session_start();
 
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
@@ -71,6 +71,21 @@ if(trim($_POST['sat_randg_min']) != getClubSATrandgMinimum($link, $club_id)) {
 
         } else {
             $_SESSION['sat_score'] = "bad range";
+        }
+
+    }
+}
+
+
+if(isset($_POST['session_length_subject'])) {
+
+    if(trim($_POST['session_length_subject']) !== getSessionLength($pdo, $club_id, "subject")) {
+
+        //Trim only removes whitespace from both sides of string.
+        $newLength = trim($_POST['session_length_subject']);
+
+        if(updateSessionLength($pdo, $club_id, $newLength, "subject")) {
+            $_SESSION['informationUpdated'] = "true";
         }
 
     }

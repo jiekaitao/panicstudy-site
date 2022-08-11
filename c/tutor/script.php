@@ -5,7 +5,7 @@ session_start();
 $_SESSION['page'] = "SEP - Tutor Script";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 checkLI("login");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
@@ -14,7 +14,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 
 $uid = $_SESSION['id'];
 $sid = getLastSessionID($link, $uid);
-$session_length = getSessionLength($link, $_SESSION['cid'], "SAT");
+$session_length = getSessionLength($pdo, $_SESSION['cid'], "SAT");
 
 
 $displayHeadFoot = false;
@@ -107,7 +107,7 @@ $grammarTutor = getName($link, getEmail($link, getSessionGrammarTutor($link, $si
         <h3 style="line-height: 2.2">
             <ol>
                 <li>Welcome to our group SAT&reg; tutoring session!</li>
-                <li>This fast-paced session will last <b style='color: blue;'><?php say(getSessionLength($link, $_SESSION['cid'], "SAT")); ?> minutes.</b></li>
+                <li>This fast-paced session will last <b style='color: blue;'><?php say(getSessionLength($pdo, $_SESSION['cid'], "SAT")); ?> minutes.</b></li>
                 <li>My name is <b><?php say(getName($link, $_SESSION['email'])); ?></b>, and I will be your 
                 <?php if($whoami = "math") { $otherTutor = $mathTutor; $otherTutorSubject = "math";?>
                     

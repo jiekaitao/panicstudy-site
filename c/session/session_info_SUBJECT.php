@@ -53,7 +53,7 @@ function linkify($value, $protocols = array('http', 'mail'), array $attributes =
 }
 
 //database config/password info
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
@@ -257,7 +257,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
               say(date("F j, Y, g:i a", $agreed_time));
             }
             ?></td>
-        <td><?php say(getSessionLength($link, $_SESSION['cid'], "subject")); ?> Minutes</td>
+        <td><?php say(getSessionLength($pdo, $_SESSION['cid'], "subject")); ?> Minutes</td>
         <td><b><?php say(getName($link, getUsername($link, $id_tutee))); ?></b></td>
         <td><b><?php say(getName($link, getUsername($link, $id_tutor))); ?></b></td>
       </tr>

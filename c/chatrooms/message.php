@@ -1,7 +1,7 @@
 <?
 session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 
 // Check if the user is logged in, if not then redirect to login page.

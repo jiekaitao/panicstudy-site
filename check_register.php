@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_mysqli.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
@@ -298,7 +298,6 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
                             <?php
-                            require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config_pdo.php");
                             $stmt = $pdo->prepare('SELECT club_school FROM clubs WHERE status>=1 AND domain = ?');
                             $stmt->execute(['panicstudy.com']);
                             while ($row = $stmt->fetch()) {

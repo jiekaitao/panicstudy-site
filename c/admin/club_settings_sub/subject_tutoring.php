@@ -14,7 +14,7 @@ if($_SESSION['status'] != "admin") {
 $_SESSION['page'] = 'Subject Tutoring Settings';
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config_mysqli.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 $club_id = $_SESSION['cid'];
@@ -212,7 +212,7 @@ $club_id = $_SESSION['cid'];
                   
                 <td>
                   <center>
-                    <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length_subject" placeholder="Session Time Length" value="<?php say(getSessionLength($link, $_SESSION['cid'], "subject")); ?>">
+                    <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length_subject" placeholder="Session Time Length" value="<?php say(getSessionLength($pdo, $_SESSION['cid'], "subject")); ?>">
                     <br>
                   </center>
                 </td>
