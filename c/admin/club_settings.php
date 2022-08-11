@@ -231,8 +231,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
             </tr>
 
             <tr style='background-color: white;'>
-                  <td><b>Authorized Student Tutors</b></td>
-                  <td>As the club admin, you need to authorize who in your study club can tutor. (Ex. You can allow only NHS members to tutor.)
+                  <td><b>Whitelist Student Tutors</b></td>
+                  <td>As the club admin, you can choose who in your study club can tutor. (Ex. You can allow only NHS members to tutor.)
               </td>
                   
                   <td>
