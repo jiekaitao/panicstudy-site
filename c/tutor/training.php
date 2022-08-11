@@ -352,28 +352,28 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
         <p>
         <br>
                     
-        <p>After you complete this training, you will be able to find a button to <b style='color: darkgreen'>Enlist</b>.</p>
-        <ul>
-            <li>You will be able to select the <b>topic</b> <u>( SAT&reg; / ACT&reg; / Subjects )</u> and the subtopics (Eg. Math, Grammar, or Physics)
+        <p>After you complete this training, you will be able to find a button to <b style='color: darkgreen'>Enlist</b> as an SAT / ACT tutor.</p>
+        <!--ul>
+            <li>You will be able to select the <b>topic</b> <u>( SAT&reg; / ACT&reg; / Subjects )</u>
         </ul>
-        <span>After you <b>enlist</b> yourself on the available tutor index, you have to play the waiting game.</span>
+        <span>After you <b>enlist</b> yourself on the available tutor index.</span-->
         <br>
-        <span><b>Our matching algorithm</b> will find the best partner tutor to tutor tutees. (More about the algorithm in <b>1.4</b>)</span>
+        <span>The <b>matching algorithm</b> will find the best partner tutor to tutor tutees. (More about the algorithm in <b>1.4</b>)</span>
         <br>
         <br>
         <b style='color: red;'>You and another</b> peer tutor will be in the session. The two of you will be responsible for the respective SAT&reg; sub-section you each enlisted for. There will always
-        be one math tutor and one grammar tutor. You will be randomly assigned numbers. 
+        be one math tutor and one grammar tutor. <!--You will be randomly assigned numbers. 
         
         (Tutor 1 checks if everyone is there and quickly email any missing tutors. Tutor 2 
-        will read a short script. This short script can be found in the checklist of the session manager.)
+        will read a short script. This short script can be found in the checklist of the session manager.)-->
         <br>
         <br>
-        <b style='color: red;'>Four to six</b> tutees will be matched to the two of you. These are email-verified students from your school.</p>
+        <b style='color: red;'>Two to six</b> tutees will be matched to the two of you. These are email-verified students from your school.</p>
         <br>
         <ol><i style='color: darkolivegreen;'><u>What will happen when you get matched with your session group?</u></i>
             <li>You and your group <b>coordinate a good time</b> to meet up in person or virtually with your group through our on-site <u>session group chat</u>. </li>
             <li>Either you or the other <b>peer tutor</b> will create a virtual meeting room and paste it into the "Meeting Info" box.</li>
-            <li>You will review the <b>personalised study plans</b> of the 4-6 peer tutees matched to your group through our on-site
+            <li>You will review the <b>personalised study plans</b> of the 2-6 peer tutees matched to your group through our on-site
                 inspector. </li>
             <li>You will prepare the previously missed test questions that are due for <b style='color: darkslategrey;'>spaced repetition</b>. Make sure you review
                 them so you can explain them well!</li>
@@ -582,7 +582,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">2.3 - <u><b style='color: darkslategrey;'>S</b></u>paced Repetition</h2>
             <hr>
-            <p class="lead">As a tutor, you have to continuously update the <b>personal study plan (PSP)</b> of your tutees.<br>
+            <p class="lead">As a tutor, you'll continuously update the <b>personal study plan (PSP)</b> of your tutees.<br>
                 <ul> 
                   <li><b style='color: purple;'>Past Questions</b> are questions that your tutee got wrong in past
                   tutoring sessions or homeworks. You need to have your tutees redo these questions to strengthen their memory.</li>
@@ -1087,18 +1087,21 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
                   If the tutee has never seen this question before and they got it right, the system will automatically archive it for them.
                   </li>
                 </ul></li>
-              <li>If they almost got the question right (eg. did all the math to find the final position x<sub>f</sub> but forgot to subtract the initial position x<sub>i</sub> to find ∆x), mark it as a <b style='color: orange;'>yellow</b>. (Review in 4 days)</li>
+              <li>If they almost got the question right (eg. did all the math to find the final position of an object "x<sub>f</sub>" but forgot to subtract the initial position "x<sub>i</sub>" to find "∆x"), mark it as a <b style='color: orange;'>yellow</b>. (Review in 4 days)</li>
               <li>If they got the question completely wrong, mark it as a <b style='color: red;'>red</b>. (Review in 2 days.)</li>
             </ul>
 
             </li>
             <li>
-            There will always be <b>~25 math questions and ~25 grammar questions</b> in the pool.
+            There will always be <b>~15 math questions and ~15 grammar questions</b> in the pool.
             We will throw in filler questions that vary in difficulty.
-            Some questions we throw in are notoriously difficult for Panic Study users
-            but provide the most insight. As you may know, the SAT&reg; math section goes from easy to medium to hard questions.
-            We suggest that you <u>take a look at the math questions with high numbers</u> so you can explain them effectively. 
-            Every tutee can ask to specifically review up to five math/grammar questions. These will be automatically added to the question pool and prioritized for you.
+            Some questions we throw in are notoriously difficult but provide the most insight. As you may know, the SAT&reg; math sections increase in difficulty as the test progresses.
+            We suggest that you <u>take a look at the math questions with high question numbers</u> so you can explain them effectively. 
+            <br>
+            <br>
+            In the beginning of your sessions, tutees can ask for help on specific questions <b><u>NOT</u></b> on the question pool. 
+            Please go over them before you start going through the question pool. Make sure you still have enough time to go over the questions in the question pool!
+            <!--Every tutee can ask to specifically review up to five math/grammar questions. These will be automatically added to the question pool and prioritized for you.-->
 
             If you don't get through all of them,
             don't worry. These questions will be postponed for their next tutoring session.</li>
@@ -1111,7 +1114,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
             </li>
       </ul>
 
-      <span><b><i>Phew!</i></b> Did you catch all that? That was a lot.</span>
+      <!--span><b><i>Phew!</i></b> Did you catch all that? That was a lot.</span-->
 
 
       </div>
@@ -1197,8 +1200,8 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
                       email when this occurs. </li>
                       <li><b>Arrange the meeting</b> by contacting your group via the session group chat.</li>
                       <li><b>Introduce yourselves</b> with your names, grade level, and school.</li>
-                      <li><b>Tutor 1</b> will take make efforts to email anyone who is late. </li>
-                      <li><b>Tutor 2</b> will read the short script sent via email in the meantime.</li>
+                      <!--li><b>Tutor 1</b> will take make efforts to email anyone who is late. </li>
+                      <li><b>Tutor 2</b> will read the short script sent via email in the meantime.</li-->
                       <li><b>When the tutoring starts</b>, you and your partner tutor will alternate between
                       tutoring and updating your tutees' PSPs.</li>
                       <li><b>When you are the active tutor</b>, share your screen containing the SAT/ACT question

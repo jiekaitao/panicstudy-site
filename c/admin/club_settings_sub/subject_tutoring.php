@@ -156,7 +156,7 @@ $club_id = $_SESSION['cid'];
                 <th style="width:20%;">Value</th>
               </tr>
 
-            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveSATsettings.php" method="post">
+            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveSubjectSettings.php" method="post">
             <!--input type="hidden" id="postType" name="postType" value="SAT"-->
 
             <!-- Special pencil button -->
@@ -177,21 +177,7 @@ $club_id = $_SESSION['cid'];
             </button>
             </div>
 
-              <tr style='background-color: white;'>
-                  <td><b>Authorized Student Tutors</b></td>
-                  <td>As the club admin, you need to authorize who in your study club can <u>subject</u> tutor.
-              </td>
-                  
-                  <td>
-                    <center>
-                        <i style='font-size: 75%;'>(As of now, all study club members can tutor. We will be adding this feature soon.)</i>
-                      <br>
-                    </center>
-                  </td>
-              </tr>
-
-
-              <tr style='background-color: white;'>
+              <!--tr style='background-color: white;'>
                   <td><b>Require Document Sharing</b></td>
                   <td>Have your tutees share specific classwork/homework documents with your tutors. Tutors can use the document to teach and pre-emptively refreshen themselves on the tutoring topic.
               </td>
@@ -202,7 +188,7 @@ $club_id = $_SESSION['cid'];
                       <br>
                     </center>
                   </td>
-              </tr>
+              </tr-->
 
 
               <tr style='background-color: white;'>
@@ -216,6 +202,20 @@ $club_id = $_SESSION['cid'];
                       <br>
                     </center>
                   </td>
+              </tr>
+
+
+              <tr style='background-color: white;'>
+                <td><b>Tutoring Session Length</b></td>
+                <td>The session lengths for subject peer tutoring <b>in minutes</b>. We recommend <b style='color: blueviolet'>40</b> minutes for this value. (Zoom's free maximum meeting time)
+                </td>
+                  
+                <td>
+                  <center>
+                    <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length_subject" placeholder="Session Time Length" value="<?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?>">
+                    <br>
+                  </center>
+                </td>
               </tr>
 
 

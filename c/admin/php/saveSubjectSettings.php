@@ -17,11 +17,6 @@ $club_id = $_SESSION['cid'];
 
 
 
-
-
-
-
-
 if(isset($_POST['sat_math_min'])) {
 
 if(trim($_POST['sat_math_min']) != getClubSATmathMinimum($link, $club_id)) {

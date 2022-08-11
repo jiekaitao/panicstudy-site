@@ -126,24 +126,6 @@ if(isset($_POST['sticky_note'])) {
 
     }
 } 
-
-
-
-    if(isset($_POST['session_length'])) {
-
-        if(trim($_POST['session_length']) != getSEPsessionLength($link, $club_id)) {
-    
-            //Trim only removes whitespace from both sides of string.
-            $newLength = trim($_POST['session_length']);
-    
-            if(updateSEPsessionLength($link, $newLength, $club_id)) {
-                $_SESSION['informationUpdated'] = "true";
-            }
-    
-        }
-    } 
-    
-    
     
     
     

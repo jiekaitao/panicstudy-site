@@ -191,10 +191,6 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
         <br>
         <br>
 
-
-
-
-
         <div class="container groove" style='margin-top: 15px; border-radius: 25px;'>
           <div class="row" style='margin-top: 45px;'>
             <div class="col-lg-6 mb-5 mb-lg-0">
@@ -223,7 +219,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
                   <br>
                   <li>Use the session chat to discuss day, time, and location.</li>
                   <br>
-                  <li>If that doesn't work, then email us at support@panicstudy.com</li>
+                  <li>If that doesn't work, then email your school admins.</li>
                 </ol>
                 <br>
                 <br>

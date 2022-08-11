@@ -66,7 +66,7 @@
          "category":"5.2",
          "type":"boolean",
          "difficulty":"hard",
-         "question":"You pull up question 5.4.28, a question that Larry previously got right. In the virtual meeting chat, Larry private messages you the correct answer. You give him a chance to use the Feynman technique by asking him to explain his answer. He explained it perfectly. You noticed that Sarah messaged you an answer that was off by a single decimal place. What colors do you mark for these tutees in their PSPs?",
+         "question":"You screen-share up question 5.4.28. In the virtual meeting chat, Larry private messages you the correct answer. You give him a chance to use the Feynman technique by asking him to explain his answer. He explained it perfectly. You noticed that Sarah messaged you an answer that was off by a single decimal place. What colors do you mark for these tutees in their PSPs?",
          "correct_answer":"Purple for Larry, Yellow for Sarah",
          "incorrect_answers":[
             "Green for Larry, Yellow for Sarah",

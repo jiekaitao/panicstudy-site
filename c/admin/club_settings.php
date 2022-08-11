@@ -226,15 +226,28 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
               <tr style='background-color: lightgray'>
                 <td></td>
-                <td><b>SEP Settings</b></td>
+                <td><b>Tutoring Settings</b></td>
                 <td></td>
             </tr>
+
+            <tr style='background-color: white;'>
+                  <td><b>Authorized Student Tutors</b></td>
+                  <td>As the club admin, you need to authorize who in your study club can tutor. (Ex. You can allow only NHS members to tutor.)
+              </td>
+                  
+                  <td>
+                    <center>
+                        <i style='font-size: 75%;'>(As of now, all study club members can tutor. We will be adding this feature soon.)</i>
+                      <br>
+                    </center>
+                  </td>
+              </tr>
 
               <tr style='background-color: white;'>
                   <td><b>Enable Group SAT&reg; Tutoring Sessions</b></td>
                   <td>
-                    Groups of 4-6 tutees are matched with one math tutor and one grammar tutor.
-                    Every question the group goes over is automatically logged in every tutee's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/psp" target="_blank">personal study plan</a>
+                    Groups of 2-6 tutees are matched with one math tutor and one grammar tutor.
+                    Every question the group goes over is automatically logged in every tutee's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/psp" target="_blank">personal study plan</a>.
 
                   </td>
                   
@@ -266,9 +279,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
               </tr>
 
 
-              <tr style='background-color: white;'>
+              <!--tr style='background-color: white;'>
                   <td><b>Enable Group ACT&reg; Tutoring Sessions</b></td>
-                  <td>Groups of 4-6 tutees are matched with one math tutor and one grammar tutor.
+                  <td>Groups of 2-6 tutees are matched with one math tutor and one grammar tutor.
                     Every question the group goes over is automatically logged in every tutee's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/psp" target="_blank">personal study plan</a>
                     
                   <br>
@@ -278,7 +291,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                   
                   <td>
                     <center>
-                      <!-- Rounded switch -->
                       <label class="switch" style='opacity: 0.3;' id='setting4'>
                         <input type="checkbox" disabled>
                         <span class="slider round" style='cursor: not-allowed;'></span>
@@ -286,7 +298,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                       <br>
                     </center>
                   </td>
-              </tr>
+              </tr-->
 
 
 
@@ -322,22 +334,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
                     </center>
                   </td>
-              </tr>
-
-
-
-
-              <tr style='background-color: white;'>
-                <td><b>Tutoring Session Length</b></td>
-                <td>The session lengths for peer tutoring <b>in minutes</b>. We recommend <b style='color: blueviolet'>40</b> minutes for this value. (Zoom's free maximum meeting time)
-                </td>
-                  
-                <td>
-                  <center>
-                    <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length" placeholder="Session Time Length" value="<?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?>">
-                    <br>
-                  </center>
-                </td>
               </tr>
 
 

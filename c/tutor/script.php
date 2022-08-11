@@ -1,5 +1,6 @@
 <?php 
 $step = 0;
+die('Error 345qrqc - Disabled page');
 session_start();
 $_SESSION['page'] = "SEP - Tutor Script";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");

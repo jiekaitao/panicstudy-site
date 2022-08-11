@@ -208,6 +208,21 @@ $club_id = $_SESSION['cid'];
 
 
 
+              <tr style='background-color: white;'>
+                <td><b>Tutoring Session Length</b></td>
+                <td>The session lengths for subject peer tutoring <b>in minutes</b>. We recommend <b style='color: blueviolet'>40</b> minutes for this value. (Zoom's free maximum meeting time)
+                </td>
+                  
+                <td>
+                  <center>
+                    <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length_SAT" placeholder="Session Time Length" value="<?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?>">
+                    <br>
+                  </center>
+                </td>
+              </tr>
+
+
+
 
 
 

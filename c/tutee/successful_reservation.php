@@ -18,7 +18,7 @@ $uid = $_SESSION['id'];
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Successful Reservation <i class="fa-solid fa-check" style='color: lime;'></i></h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">This page was opened in a separate tab. To get back to where you left off, <span style='color: lightblue;'>close this page.</span></a>
+            <span class="mx-2 slash">You've made a reservation. To communicate with your tutor, <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject"><b><u>click here.</b></u></a>
             </div>
           </div>
         </div>

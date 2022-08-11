@@ -294,7 +294,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
               <?php if($tutee_code > 100) { $blocksettings = true; ?>
               <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php say($settings_type);?> settings right now because you are reserved for a tutoring session as a tutee.</span>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php say($settings_type);?> settings right now because you are reserved for a tutoring session as a tutee of a different type.</span>
               <?php } ?>
 
               <?php if($tutor_code == 1) { $blocksettings = true; ?>

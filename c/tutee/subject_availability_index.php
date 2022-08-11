@@ -317,7 +317,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Reserve a Subject Tutoring Session (Selection)</h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">This page was opened in a separate tab. To cancel your session reservation, <span style='color: lightblue;'>close this page.</span></a>
+            <span class="mx-2 slash">To cancel your session reservation, <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject"><b><u>click here.</b></u></a>
             
 
 
@@ -330,7 +330,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
               <?php if($tutee_code > 100) { $blocksettings = true; ?>
               <br>
-              <span class="slash" style='color: orange;'>You cannot modify your <?php say($settings_type);?> settings right now because you are reserved for a tutoring session as a tutee.</span>
+              <span class="slash" style='color: orange;'>You cannot modify your <?php say($settings_type);?> settings right now because you are reserved for a tutoring session as a tutee of a different type.</span>
               <?php } ?>
 
               <?php if($tutor_code == 1) { $blocksettings = true; ?>
