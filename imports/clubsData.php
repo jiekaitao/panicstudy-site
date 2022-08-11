@@ -643,11 +643,22 @@ function getClubUserCount($link, $club_id) {
 
 function getSessionLength($pdo, $club_id, $type) {
 
-    $stmt = $pdo->prepare('SELECT name, email FROM users WHERE status="admin" AND domain = ?');
-    $stmt->execute([$_SESSION['domain']]);
+    if($type === "SAT") {
+        $type_modifier = "SAT";
+    } elseif($type === "SUBJECT") {
+        $type_modifier = "subject";
+    } elseif($type === "ACT") {
+        $type_modifier = "ACT";
+    } else {
+        //Improper type
+        return false;
+    }
+
+    $stmt = $pdo->prepare('SELECT sep_session_length_'.$type_modifier.' FROM users WHERE club_id = ?');
+    $stmt->execute([$club_id]);
     $row = $stmt->fetch();
 
-    return $row['']
+    return $row['sep_session_length_'.$type_modifier];
 
 }
 

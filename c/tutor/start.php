@@ -89,7 +89,7 @@
 
              <br>
 
-          <li>Each tutoring session lasts <b><?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?></b> minutes, as set by your school's admin. </li>
+          <li>Each tutoring session lasts <b><?php say(getSessionLength($link, $_SESSION['cid'], "SAT")); ?></b> minutes, as set by your school's admin. </li>
 
           <br>
 

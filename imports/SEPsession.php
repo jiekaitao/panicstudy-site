@@ -904,7 +904,7 @@ function endSEPsessionSAT($link, $session_id) {
         $totalHours = getTotalHours($link, $tutor);
         $unredeemedHours = getUnredeemedHours($link, $tutor);
 
-        $newHours = getSEPsessionLength($link, $cid)*(getSEPmultiplier($link, $cid));
+        $newHours = getSessionLength($link, $_SESSION['cid'], "SAT") * (getSEPmultiplier($link, $cid));
         $new_totalHours = $totalHours + $newHours;
         $new_unredeemedHours = $unredeemedHours + $newHours;
 
@@ -999,7 +999,7 @@ function endSEPsessionSUBJECT($link, $session_id) {
     $totalHours = getTotalHours($link, $tutor_id);
     $unredeemedHours = getUnredeemedHours($link, $tutor_id);
 
-    $newHours = getSEPsessionLength($link, $cid)*(getSEPmultiplier($link, $cid));
+    $newHours = getSessionLength($link, $_SESSION['cid'], "subject") * (getSEPmultiplier($link, $cid));
     $new_totalHours = $totalHours + $newHours;
     $new_unredeemedHours = $unredeemedHours + $newHours;
 

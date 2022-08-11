@@ -215,7 +215,7 @@ $club_id = $_SESSION['cid'];
                   
                 <td>
                   <center>
-                    <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length_SAT" placeholder="Session Time Length" value="<?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?>">
+                    <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length_SAT" placeholder="Session Time Length" value="<?php say(getSessionLength($link, $_SESSION['cid'], "SAT")); ?>">
                     <br>
                   </center>
                 </td>

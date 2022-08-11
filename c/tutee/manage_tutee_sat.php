@@ -12,7 +12,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/sep_sat";
 
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $_SESSION['cid']);
+$session_length = getSessionLength($link, $_SESSION['cid'], "SAT");
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 

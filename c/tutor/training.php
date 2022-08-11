@@ -11,8 +11,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 
 
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $_SESSION['cid']);
-
+$session_length = getSessionLength($link, $_SESSION['cid'], "SAT");
 $l = getTutorTrainingStatus($link, $uid);
 if($l == 2) {
   $completedTraining = true;
@@ -227,8 +226,8 @@ tr:nth-child(even) {
 
 
 
-<?php $timeOutput = (getSEPmultiplier($link, $_SESSION['cid']) * getSEPsessionLength($link, $_SESSION['cid']));
-$timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?>
+<?php $timeOutput = (getSEPmultiplier($link, $_SESSION['cid']) * getSessionLength($link, $_SESSION['cid'], "SAT"));
+$timeDifference = ($timeOutput - getSessionLength($link, $_SESSION['cid'], "SAT")); ?>
 
 <section class="site-section pt-0">
 <br>
@@ -250,7 +249,7 @@ $timeDifference = ($timeOutput - getSEPsessionLength($link, $_SESSION['cid']));?
         <ul>About your <b>hours...</b>
             <br>
             <br>
-            <li>Each tutoring session lasts <b style='color: black;'><?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?> minutes</b> for the <u>tutees</u>. </li>
+            <li>Each tutoring session lasts <b style='color: black;'><?php say(getSessionLength($link, $_SESSION['cid'], "SAT")); ?> minutes</b> for the <u>tutees</u>. </li>
             <li><b>You</b>, on the other hand will be reviewing each tutee's <b>personal study plans (PSPs)</b> and the hard questions found in the question pool.</li>
             <li>Your admins have set a <b style='color: darkblue;'><u>time multiplier</u></b> of <b style='color: darkblue;'><u><?php say(getSEPmultiplier($link, $_SESSION['cid'])); ?></u></b>
             that adds on <b><?php say($timeDifference); ?> minutes</b> of community service time to each session to account for the time

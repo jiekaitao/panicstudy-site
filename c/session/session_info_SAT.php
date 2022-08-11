@@ -256,7 +256,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
           say(date("F j, Y, g:i a", $agreed_time)); 
           }
           ?></td>
-          <td><?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?> Minutes</td>
+          <td><?php say(getSessionLength($link, $_SESSION['cid'], "SAT")); ?> Minutes</td>
           <td><b style='color: blue;'><?php say(sizeof($id_tutee_array)); ?></b></td>
         </tr>
     </table>

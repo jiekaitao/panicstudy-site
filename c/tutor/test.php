@@ -28,7 +28,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 
 
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $_SESSION['cid']);
+$session_length = getSessionLength($link, $_SESSION['cid'], "SAT");
 
 $const_step = getTrainingStep($link, $uid);
 

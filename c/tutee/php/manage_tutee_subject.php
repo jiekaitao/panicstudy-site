@@ -11,7 +11,7 @@ checkLI("login");
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutee/manage_tutee_subject";
 
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $_SESSION['cid']);
+$session_length = getSessionLength($link, $_SESSION['cid'], "subject");
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 

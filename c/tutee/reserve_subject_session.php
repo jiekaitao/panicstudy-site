@@ -12,7 +12,7 @@ checkLI("login");
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutee/manage_tutee_subject";
 
 $uid = $_SESSION['id'];
-$session_length = getSEPsessionLength($link, $_SESSION['cid']);
+$session_length = getSessionLength($link, $_SESSION['cid'], "subject");
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
@@ -135,7 +135,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
              </p>
 
         <ul>
-            <li>The session will last <b style='color: red;'><?php say(getSEPsessionLength($link, $_SESSION['cid'])); ?> minutes</b>. </li>
+            <li>The session will last <b style='color: red;'><?php say(getSessionLength($link, $_SESSION['cid'], "subject")); ?> minutes</b>. </li>
             <li>You and your tutor will coordinate through the <u>on-site chat</u> for a good time and location. (Virtual or Physical)</li>
             <li>You will need to <i>upload a document for your tutor to look at <b>and/or</b> describe the topic</i> you would like tutoring in. You have to provide at least one; this will help gauge where you are at in the course.</li>
        </ul>
