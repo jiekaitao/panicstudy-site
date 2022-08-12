@@ -236,9 +236,41 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
               </td>
                   
                   <td>
+                    <br>
                     <center>
-                        <i style='font-size: 75%;'>(As of now, all study club members can tutor. We will be adding this feature soon.)</i>
-                      <br>
+                    <label class="switch" id='setting3'>
+                        <?php if(getWhiteListBool($link, $_SESSION['cid'])) { ?>
+                        <input type="checkbox" id="enable_whitelist" name="enable_whitelist" value="y" checked>
+                        <?php } else { ?>
+                        <input type="checkbox" id="enable_whitelist" name="enable_whitelist" value="y">
+                        <?php } ?>
+                        <span class="slider round"></span>
+                      </label>
+
+                    <br>
+                    <div id='show_whitelist'>
+
+                      <?php if(getWhiteListBool($link, $_SESSION['cid'])) { ?>
+
+                      <hr>
+                        <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/manage_whitelist" target="_blank">Manage Whitelist<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
+                      <hr>
+
+                      <?php } else { ?> 
+
+                      <hr>
+                        <i style='color: red; font-size: 0.8em;'>Please save your settings to access the whitelist</i>
+                      <hr>
+
+                      <?php } ?>
+
+
+
+                    </div>
+
+
+
+
                     </center>
                   </td>
               </tr>
@@ -264,9 +296,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
                         <?php } ?>
                         <span class="slider round"></span>
                       </label>
-
-
-
 
                     <br>
                     <hr>
@@ -414,6 +443,27 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
 <script>
+
+
+//Check if the email address field is filled out
+function checkWhitelist() {
+
+  //if enable_whitelist is checked
+  if(document.getElementById('enable_whitelist').checked) {
+    document.getElementById("show_whitelist").style.display = "block";
+    //document.getElementById("show_whitelist").style.pointerEvents = "auto";
+  } else {     
+    document.getElementById("show_whitelist").style.display = "none";
+    //document.getElementById("show_whitelist").style.pointerEvents = "none";
+  }
+
+}
+
+setInterval(function() {
+  checkWhitelist();
+}, 100);
+
+
 
 count = 0;
 

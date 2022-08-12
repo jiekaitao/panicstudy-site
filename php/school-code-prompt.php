@@ -142,8 +142,8 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         <p class="lead">To cancel this selection and go back, <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/school-code-prompt"><b><u>click here</u></b></a></p>
         <br>
         <h5><b>School Name:</b> <?php say(getClubSchool($link, getClubIDfromSchoolCode($link, $school_code))); ?></h5>
-        <h5><b>School's Head Admin:</b> <?php say(getName($link, getEmail($link, getClubCreatedBy($link, getClubIDfromSchoolCode($link, $school_code))))); ?></h5>
-        <h5><b>School's Head Admin's Email:</b> <?php say(getEmail($link, getClubCreatedBy($link, getClubIDfromSchoolCode($link, $school_code)))); ?></h5>
+        <h5><b>School's Head Admin:</b> <?php say(getName($link, getEmail($pdo, getClubCreatedBy($link, getClubIDfromSchoolCode($link, $school_code))))); ?></h5>
+        <h5><b>School's Head Admin's Email:</b> <?php say(getEmail($pdo, getClubCreatedBy($link, getClubIDfromSchoolCode($link, $school_code)))); ?></h5>
         <br>
         <h5><b>School Code:</b> <?php say($school_code); ?></h5>
         <br>

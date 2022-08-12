@@ -146,21 +146,13 @@ function getUsername($link, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function getEmail($link, $user_id) {
-    $sql = "SELECT email FROM users WHERE id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "i", $param_id);
-    $param_id = $user_id;
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
-        mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
-        return $saved_result;
-    } else if (mysqli_stmt_num_rows($stmt) == 0) {
-        return false;
-    }
-    mysqli_stmt_close($stmt);
+function getEmail($pdo, $user_id) {
+    $stmt = $pdo->prepare('SELECT email FROM users WHERE id = ?');
+    $stmt->execute([$user_id]);
+    $row = $stmt->fetch();
+    $stmt->closeCursor();
+    
+    return $row['email'];
 }
 
 function getUserDomain($link, $user_id) {

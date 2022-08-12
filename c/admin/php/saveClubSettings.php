@@ -45,6 +45,20 @@ if($newBool != $oldBool) {
 
 
 
+if($_POST['enable_whitelist'] == "y") {
+    $newBool = 1;
+} else {
+    $newBool = 0;
+}
+
+$oldBool = getWhiteListBool($link, $_SESSION['cid']);
+if($newBool != $oldBool) {
+
+    if(updateWhiteListBool($link, $newBool, $club_id)) {
+        $_SESSION['informationUpdated'] = "true";
+    }
+
+}
 
 
 

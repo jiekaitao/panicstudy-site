@@ -7,7 +7,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 // Check if the user is logged in, if not then redirect to login page.
 checkLI("login");
 
-if($_SESSION['status'] != "admin") {
+if($_SESSION['status'] !== "admin") {
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
 }
 

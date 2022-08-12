@@ -320,7 +320,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
         <br>
 
         <div style='position: absolute; right:0;'>
-            <button type="button" onclick="markRedeemed(<?php say($uidv); ?>)" class="buttonv" id="markRedeemedButton" style='<?php if (getUnredeemedHours($link, $uidv) == 0) { ?> display: none; <?php } ?> position: relative; right: 90px; bottom: 144px;'>
+            <button type="button" onclick="markRedeemed(<?php say($uidv); ?>)" class="buttonv" id="markRedeemedButton" style='<?php if (getUnredeemedHours($link, $uidv) == 0) { ?> display: none; <?php } ?> position: relative; right: 180px; bottom: 329px;'>
                 <span class="buttonv_text" id="printPageOmit" style='color: white;'>Mark All as Signed/Redeemed</span>
             </button>
         </div>
@@ -370,14 +370,14 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                         <?php if($session_typevv != "SUBJECT") { ?>
 
                         <!--u><strong style='color: darkblue;'>Math Tutor</strong></u> <br> <?php
-                        print(getName($link, getEmail($link, getSessionMathTutor($link, $last_session))));
+                        print(getName($link, getEmail($pdo, getSessionMathTutor($link, $last_session))));
                         ?>
                         </strong>
 
                         <br>
 
                         <u><strong style='color: darkblue;'>Grammar Tutor</strong></u> <br> <?php
-                        print(getName($link, getEmail($link, getSessionGrammarTutor($link, $last_session))));
+                        print(getName($link, getEmail($pdo, getSessionGrammarTutor($link, $last_session))));
                         ?>
                         </strong-->
 
@@ -742,7 +742,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
     <script>
         $.toast({
             heading: 'Notice',
-            text: 'Successfully unmarked the hours for <?php say(getName($link, getEmail($link, $_SESSION['redeemed_hours_id']))); ?>.',
+            text: 'Successfully unmarked the hours for <?php say(getName($link, getEmail($pdo, $_SESSION['redeemed_hours_id']))); ?>.',
             icon: 'info',
             showHideTransition: 'fade', // fade, slide or plain
             allowToastClose: true, // Boolean value true or false
@@ -757,7 +757,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
     $_SESSION['redeemed_hours'] = null; ?>
     <script>
         $.toast({
-            text: "Successfully marked all hours for <?php say(getName($link, getEmail($link, $_SESSION['redeemed_hours_id']))); ?> as redeemed/signed. If you would like to undo this action, <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/unredeem_hours'>click here", // Text that is to be shown in the toast
+            text: "Successfully marked all hours for <?php say(getName($link, getEmail($pdo, $_SESSION['redeemed_hours_id']))); ?> as redeemed/signed. If you would like to undo this action, <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/unredeem_hours'>click here", // Text that is to be shown in the toast
             heading: 'Success', // Optional heading to be shown on the toast
             icon: 'success', // Type of toast icon
             showHideTransition: 'slide', // fade, slide or plain

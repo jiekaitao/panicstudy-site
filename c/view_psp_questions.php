@@ -238,7 +238,7 @@ if($array["S"] == "G") {
       }
       ?></span><br>
 
-      <span style='color: black;'>Last Modified By: <?php say(getName($link, getEmail($link, $array['UB']))); ?></span><br>
+      <span style='color: black;'>Last Modified By: <?php say(getName($link, getEmail($pdo, $array['UB']))); ?></span><br>
 
     </div>
 

@@ -272,11 +272,11 @@ function getTotalSessionsTutored($pdo, $uid, $type) {
 
 
 //SAT
-function addSEPsessionSAT($link, $id_tutor_math, $id_tutor_grammar, $id_tutee, $time_stamp, $math_tutor_rating, $grammar_tutor_rating, $club_id, $tutor1, $tutor2, $type = "SAT") {
+function addSEPsessionSAT($link, $id_tutor_math, $id_tutor_grammar, $id_tutee, $time_stamp, $math_tutor_rating, $grammar_tutor_rating, $club_id, $tutor1, $tutor2, $session_length, $type = "SAT",) {
 
-    $sql = "INSERT INTO sep_sessions (type, id_tutor_math, id_tutor_grammar, id_tutee, time_stamp, math_tutor_rating, grammar_tutor_rating, club_id, tutor1, tutor2) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    $sql = "INSERT INTO sep_sessions (type, id_tutor_math, id_tutor_grammar, id_tutee, time_stamp, math_tutor_rating, grammar_tutor_rating, club_id, tutor1, tutor2, length) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "siisissiii", $ptype, $pid_tutor_math, $pid_tutor_grammar, $pid_tutee, $ptime_stamp, $pmath_tutor_rating, $pgrammar_tutor_rating, $pclub_id, $ptutor1, $ptutor2);
+    mysqli_stmt_bind_param($stmt, "siisissiiii", $ptype, $pid_tutor_math, $pid_tutor_grammar, $pid_tutee, $ptime_stamp, $pmath_tutor_rating, $pgrammar_tutor_rating, $pclub_id, $ptutor1, $ptutor2, $psession_length);
     $ptype = $type;
     $pid_tutor_math = $id_tutor_math;
     $pid_tutor_grammar = $id_tutor_grammar;
@@ -288,6 +288,7 @@ function addSEPsessionSAT($link, $id_tutor_math, $id_tutor_grammar, $id_tutee, $
     $pgrammar_tutor_rating = $grammar_tutor_rating;
     $ptutor1 = $tutor1;
     $ptutor2 = $tutor2;
+    $psession_length = $session_length;
 
     
     if(mysqli_stmt_execute($stmt)){
@@ -317,6 +318,11 @@ function addSEPsessionSUBJECT($link, $id_tutor, $id_tutee, $time_stamp, $club_id
 }
   
   
+function updateAgreedLength($pdo, $length, $session_id) {
+    $stmt = $pdo->prepare('UPDATE sep_sessions SET length = ? WHERE session_id = ?');
+    $stmt->execute([$length, $session_id]);
+    $stmt->closeCursor();
+}
 
 
 
@@ -741,6 +747,28 @@ function getAgreedTime($link, $session_id) {
     mysqli_stmt_close($stmt);
 }
 
+
+
+
+function getAgreedLength($link, $session_id) {
+    $sql = "SELECT length FROM sep_sessions WHERE session_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $param_id);
+    $param_id = $session_id;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $result);
+    mysqli_stmt_fetch($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1){       
+        return $result;
+    } else if (mysqli_stmt_num_rows($stmt) == 0) {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+
+
 function getZoomInfo($link, $session_id) {
     $sql = "SELECT zoom_info FROM sep_sessions WHERE session_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -974,7 +1002,7 @@ function endSEPsessionSAT($link, $session_id) {
         $email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/finishSEPsessionSAT.php");
 
         foreach($everyone as $person) {
-            $emailv = getEmail($link, $person);
+            $emailv = getEmail($pdo, $person);
 
             $email = new \SendGrid\Mail\Mail();
             $email->setFrom("no-reply@panicstudy.com", "Panic Study");
@@ -1056,7 +1084,7 @@ function endSEPsessionSUBJECT($link, $session_id) {
             //Document root required .php extension
             $email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/finishSEPsessionSUBJECT.php");
 
-            $emailv = getEmail($link, $person);
+            $emailv = getEmail($pdo, $person);
             
             $email = new \SendGrid\Mail\Mail();
             $email->setFrom("no-reply@panicstudy.com", "Panic Study");

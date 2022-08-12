@@ -557,6 +557,29 @@ function getSEPsatBool($link, $domainORclubid) {
 }
 
 
+function getWhiteListBool($link, $domain_or_clubid) {    
+    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
+    $sql = "SELECT tutor_whitelist FROM clubs WHERE domain = ? OR club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "si", $param_domain, $param_clubid);
+    $param_domain = $domain_or_clubid;
+    $param_clubid = $domain_or_clubid;
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    if(mysqli_stmt_num_rows($stmt) == 1) {
+    mysqli_stmt_bind_result($stmt, $output);
+    mysqli_stmt_fetch($stmt);
+    mysqli_stmt_close($stmt);
+    return $output;
+    } else {
+        //0 or more than 1 row, which is impossible
+        return false;
+    }
+}
+
+
+
+
 function getSEPsubjectBool($link, $domainORclubid) { 
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT sep_subject FROM clubs WHERE domain = ? OR club_id = ?";
@@ -872,6 +895,23 @@ function updateSEPsatBool($link, $bool, $club_id) {
     mysqli_stmt_close($stmt);
 }
 
+function updateWhiteListBool($link, $bool, $club_id) {
+    $sql = "UPDATE clubs SET tutor_whitelist = ? WHERE club_id = ?";
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, "ii", $param_bool, $param_clubid);
+    $param_bool = $bool;
+    $param_clubid = $club_id;
+
+    if(mysqli_stmt_execute($stmt)){
+        return true;
+    } else {
+        return false;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+
+
 
 
 //Table has boolean value, which is actualy "tiny int"
@@ -954,6 +994,24 @@ function getSEP_subjects_list($link, $club_id) {
         }
 
     }
+}
+
+
+function getWhitelistedTutors($pdo, $club_id) {
+
+    $list = array();
+
+    $stmt = $pdo->prepare('SELECT id FROM users WHERE tutor_access=1 AND club_id = ?');
+    $stmt->execute([$club_id]);
+    while ($row = $stmt->fetch()) {
+        array_push($list, $row['id']);
+    }
+
+    $stmt->closeCursor();
+
+    return $list;
+
+
 }
 
 

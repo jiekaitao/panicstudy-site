@@ -260,13 +260,24 @@ if($zoom_info != "") {
       <div class="timeline-action is-expandable expanded">
         <h2 class="title">Step 2</h2>
         <span class="date">Agreed Meeting Time
+
+        <?php if(getSessionType($link, getLastSessionID($link, $uid, true)) === "SUBJECT") { ?>
+          <br>
+          <br>
+          <b>Note:</b> Since you are tutoring a one-on-one session, you must also supply the session length.
+        <?php } ?>
+
+
         <hr>
         <?php if($agreedSessionTime != "") { ?> The agreed time has been set to <b><?php say(date("F j, Y, g:i a", $agreedSessionTime)); ?></b><?php } else { ?><b style='color: red;'>The meeting time has not been set yet.</b> <?php } ?>
         <hr>
         </span>
         <div class="content">
           <ul class="file-list">
-            <li>Arrange a <b>good time</b> with <u>all</u> of your tutees and your tutor counterpart via the session group chat. Then, click the "Manage Meeting Time" setting to open it in the session editor.</li>
+            
+            <li>Arrange a <b>good time</b> with <u>all</u> of your tutees and your tutor counterpart via the session group chat. Then, click the "Manage Meeting Time" setting to open it in the session editor.
+            </li>
+
           </ul>
         </div>
       </div>

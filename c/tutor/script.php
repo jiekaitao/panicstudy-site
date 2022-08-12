@@ -23,8 +23,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 if(getSessionMathTutor($link, $sid) == $_SESSION['id']) {$whoami = "math";} else {$whoami = "grammar";}
 
-$mathTutor = getName($link, getEmail($link, getSessionMathTutor($link, $sid)));
-$grammarTutor = getName($link, getEmail($link, getSessionGrammarTutor($link, $sid)));
+$mathTutor = getName($link, getEmail($pdo, getSessionMathTutor($link, $sid)));
+$grammarTutor = getName($link, getEmail($pdo, getSessionGrammarTutor($link, $sid)));
 
 
 ?>

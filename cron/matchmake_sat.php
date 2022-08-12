@@ -311,10 +311,7 @@ function matchmake_sat($link, $pdo, $club_id) {
     }
 
 
-        if(addSEPsessionSAT($link, $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating, $cid, $tutor1, $tutor2)) {
-            //Calculate difficulty factor session
-            $sid = getLastSessionID($link, $user_id_grammar_tutor);
-
+        if(addSEPsessionSAT($link, $user_id_math_tutor, $user_id_grammar_tutor, $finalTuteesJSON, time(), $math_tutor_rating, $grammar_tutor_rating, $cid, $tutor1, $tutor2, getSessionLength($pdo, $club_id, "SAT"), "SAT")) {
             //Send email notifying everyone
             $emailList = array();
             $emailList = $finalTutees;
@@ -349,7 +346,7 @@ function matchmake_sat($link, $pdo, $club_id) {
 
                 if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
 
-                    $emailv = getEmail($link, $recipient);
+                    $emailv = getEmail($pdo, $recipient);
                     
                     $email = new \SendGrid\Mail\Mail();
                     $email->setFrom("no-reply@panicstudy.com", "Panic Study");

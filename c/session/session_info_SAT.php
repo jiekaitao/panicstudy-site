@@ -225,8 +225,8 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
 
 
             <tr style='background-color: white;'>
-                <td><?php say(getName($link, getEmail($link, getSessionMathTutor($link, $sid)))); ?></td>
-                <td><?php say(getName($link, getEmail($link, getSessionGrammarTutor($link, $sid)))); ?></td>
+                <td><?php say(getName($link, getEmail($pdo, getSessionMathTutor($link, $sid)))); ?></td>
+                <td><?php say(getName($link, getEmail($pdo, getSessionGrammarTutor($link, $sid)))); ?></td>
                 <td><?php say($sid); ?></td>
             </tr>
 

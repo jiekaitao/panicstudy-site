@@ -81,7 +81,7 @@ if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
         //Document root required .php extension
         $email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/finishSEPsessionSAT.php");
 
-        $emailv = getEmail($link, $person);
+        $emailv = getEmail($pdo, $person);
         
         $email = new \SendGrid\Mail\Mail();
         $email->setFrom("no-reply@panicstudy.com", "Panic Study");

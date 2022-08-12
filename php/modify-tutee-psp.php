@@ -183,14 +183,14 @@ if($tutoring_this_question) { ?>
     $c = 0;
     foreach($tutee_array as $tutee => $score) { 
         $c++;
-        $namev = getName($link, getEmail($link, $tutee));
+        $namev = getName($link, getEmail($pdo, $tutee));
     ?>
 
         <center><!--div style='color: blue; margin-right: 250px;' id="updatePSP-<?php say($tutee); ?>"></div-->
         <div class="border" style='color: black;' id='updatePSP-<?php say($tutee); ?>-div'>
             
             <br>
-            <div style='position: relative; left: 180px;'>Tutee #<b><?php echo $c; ?> </b><span style='text-align: left; margin: 25px; position: relative; right: 350px;'><b><?php say(getName($link, getEmail($link, $tutee))); ?></b></span></div>
+            <div style='position: relative; left: 180px;'>Tutee #<b><?php echo $c; ?> </b><span style='text-align: left; margin: 25px; position: relative; right: 350px;'><b><?php say(getName($link, getEmail($pdo, $tutee))); ?></b></span></div>
             <hr>
             <br>
 

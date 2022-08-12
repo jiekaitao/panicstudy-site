@@ -23,7 +23,7 @@ if(getTutorStatus($link, $uid) != "tutoring") {
 }
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){ 
-    $str = $_POST['time_str'];
+    $str = $_POST['length_str'];
     
     $date = new DateTime($str, new DateTimeZone($timezone));
     $timestamp = $date->format('U');
@@ -134,15 +134,15 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
         <div class="container">
         <div class="panel panel-primary">
-            <div class="panel-heading">Schedule a Time</div>
+            <div class="panel-heading">Modify Session Time</div>
             <div class="panel-body">
                 <div class="row">
                     <div class='col-md-6'>
                     <form action="<?php say($_SERVER['PHP_SELF']); ?>" method="post" autocomplete="off">
                     <div class="form-group">
-                        <label class="control-label">Agreed Session Time (New York Time Zone)</label>
+                        <label class="control-label">Modify Session Time</label>
                         <div class='input-group date' id='datetimepicker1'>
-                            <input type='text' name='time_str' class="form-control" />
+                            <input type='text' name='length_str' class="form-control" placeholder='Please use the date/time picker button on the right' />
                             <span class="input-group-addon">
                             <span class="glyphicon glyphicon-calendar"></span>
                             </span>
