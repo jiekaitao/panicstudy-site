@@ -305,6 +305,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
         $name = getName($link, getUsername($link, $uidv));
 
         $last_session = getLastSessionID($link, $uidv, true);
+
         ?>
 
         <h5 style='color: black;'>Name</h5> <?php say($name); ?>
@@ -312,6 +313,10 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
         <h5 style='color: black;'>Unredeemed Hours</h5> <b><?php say(round(($unredeemed_hours / 60), 2)); ?></b>
         <hr style='position: relative; right: 50px;'>
         <h5 style='color: black;'>Total Hours</h5> <?php say(round(($total_hours / 60), 2)); ?>
+        <hr style='position: relative; right: 50px;'>
+        <h5 style='color: black;'>Total SAT Sessions</h5> <?php say(getTotalSessionsTutored($pdo, $uidv, "SAT")); ?>
+        <hr style='position: relative; right: 50px;'>
+        <h5 style='color: black;'>Total Subject Sessions</h5> <?php say(getTotalSessionsTutored($pdo, $uidv, "subject")); ?>
         <br>
 
         <div style='position: absolute; right:0;'>
@@ -327,7 +332,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
         <?php
         if ($open != "blank") { ?>
 
-            <?php if (getAgreedTime($link, $last_session) == null) { ?>
+            <?php if (getTotalSessionsTutored($pdo, $uidv, "all") === 0) { ?>
                 <br>
                 <i><?php say($name); ?></i> has never tutored in either SAT, ACT, or Subject tutoring programs.
                 <br>
@@ -351,7 +356,14 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                         <br>
                         <h5>Session ID: <?php say($last_session); ?></h5>
                         <h2>Agreed Upon Date: <?php
-                        $formattedDate = date("F j, Y", getAgreedTime($link, $last_session));
+                        $agreed_upon_date = getAgreedTime($link, $last_session);
+                        
+                        if($agreed_upon_date !== 0) {
+                            $formattedDate = date("F j, Y", $agreed_upon_date);
+                        } else {
+                            $formattedDate = "Not Set Yet";
+                        }
+                        
                         say($formattedDate); ?></h2>
 
 
@@ -489,7 +501,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
             <br>
             Viewing ALL Tutoring Sessions<br><br>
 
-            <?php if (getAgreedTime($link, $last_session) == null) { ?>
+            <?php if (getTotalSessionsTutored($pdo, $uidv, "all") === 0) { ?>
                 <br>
                 <i><?php say($name); ?></i> has never tutored in either SAT, ACT, or Subject tutoring programs.
                 <br>
@@ -514,7 +526,14 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                                     <br>
                                     <h5>Session ID: <?php say($sidvv); ?></h5>
                                     <h2>Agreed Upon Date: <?php
-                                    $formattedDate = date("F j, Y", getAgreedTime($link, $sidvv));
+                                    $agreed_upon_date = getAgreedTime($link, $sidvv);
+                                    
+                                    if($agreed_upon_date !== 0) {
+                                        $formattedDate = date("F j, Y", $agreed_upon_date);
+                                    } else {
+                                        $formattedDate = "Not Set Yet";
+                                    }
+                                    
                                     say($formattedDate); ?></h2>
 
                                     <br>
@@ -597,7 +616,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                                     <br>
                                     <h5><b>Initial SAT/ACT Tutor Online Training + Quiz</b></h5>
                                     <br>
-                                    <i>The training includes information such as proper SAT tutoring techniques (Ex. active studying, spaced repetition, and the Feynman technique). This 30-min credit is only awarded after <?php say($name); ?> tutors at least one SAT or ACT group session.</i>
+                                    <i>The training goes over proper SAT tutoring techniques (Ex. active studying, spaced repetition, and the Feynman technique). This 30-min credit is only awarded after <?php say($name); ?> tutors at least one SAT or ACT group session.</i>
                                 </div>
                                 <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
                                 </div>

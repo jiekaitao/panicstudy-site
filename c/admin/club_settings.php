@@ -419,7 +419,7 @@ count = 0;
 
 <?php 
 
-for($i = 1; $i <= 1; $i++) { ?>
+for($i = 1; $i <= 2; $i++) { ?>
 
   const <?php echo 'setting'.$i; ?> = document.getElementById('<?php echo 'setting'.$i; ?>');
 

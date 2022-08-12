@@ -97,6 +97,42 @@ function getEnlistedTutors($pdo, $cid, $type) {
 
 
 
+function getTotalSessionsTutored($pdo, $uid, $type) {
+
+    $count = 0;
+    if($type === "all") {
+
+        $types = ["SAT", "ACT", "SUBJECT"];
+        foreach($types as $type) {
+            $stmt = $pdo->prepare('SELECT COUNT(*) FROM sep_sessions WHERE (id_tutor_math = ? OR id_tutor_grammar = ? OR id_tutor = ?) AND type = ?');
+            $stmt->execute([$uid, $uid, $uid, $type]);
+            $row = $stmt->fetch();
+            $stmt->closeCursor();
+            $count += $row['COUNT(*)'];
+        }
+
+    } else {
+
+        //Make $type fully uppercase
+        $type = strtoupper($type);
+
+        $stmt = $pdo->prepare('SELECT COUNT(*) FROM sep_sessions WHERE (id_tutor_math = ? OR id_tutor_grammar = ? OR id_tutor = ?) AND type = ?');
+        $stmt->execute([$uid, $uid, $uid, $type]);
+        $row = $stmt->fetch();
+
+        $count = $row['COUNT(*)'];
+
+    }
+
+    if(empty($row)) {
+        return 0;
+    } else {
+        return $count;
+    }
+    
+}
+
+
 
 
 
@@ -381,7 +417,6 @@ function updateZoomInfo($link, $new_zoom_info, $session_id) {
 }
 
 
-
 function updateSEPsessionStatus($link, $new_status, $session_id) {
 
 
@@ -441,6 +476,7 @@ function getLastSessionID($link, $user_id, $override = false) {
     }
 
     if(($tutor_code > 100) || $override) {
+        //Override means find the last session regardless of active or finished
         $sql = "SELECT last_sep_session_id FROM tutors WHERE user_id = ?";
         $stmt = mysqli_prepare($link, $sql);
         mysqli_stmt_bind_param($stmt, "i", $param_user_id);
@@ -697,10 +733,10 @@ function getAgreedTime($link, $session_id) {
     mysqli_stmt_store_result($stmt);
     mysqli_stmt_bind_result($stmt, $result);
     mysqli_stmt_fetch($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){       
+    if(empty($result)){
+        return 0;
+    } else {
         return $result;
-    } else if (mysqli_stmt_num_rows($stmt) == 0) {
-        return false;
     }
     mysqli_stmt_close($stmt);
 }

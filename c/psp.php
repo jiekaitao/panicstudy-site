@@ -418,7 +418,7 @@
       <br>
       <br>
 
-      <li id="dash-item--2" class="dash-item dash-item--published">
+      <!--li id="dash-item--2" class="dash-item dash-item--published">
           <div class="dash-item__header">
               <h3 class="dash-item__title"><a href="#">Pending Specifically Asked Questions (SAQs)</a></h3>
               <hr>
@@ -444,7 +444,7 @@
               
               
           </div>
-      </li>
+      </li-->
               </center>
 
       
@@ -456,7 +456,7 @@
 <br>
 <br>
 <br>
-<div class="container">
+<!--div class="container">
 <div class="row align-items-center">
 <div class="mr-auto order-md-1 mb-5 mb-lg-0">
 <h2 class="section-title mb-3">My Personal Study Plan (PSP)</h2>
@@ -483,7 +483,7 @@
 
 </div>
 </div>
-</div>
+</div-->
 </section>
 
 
@@ -548,11 +548,11 @@ function displayiframe(psp_question_type) {
 
   $.toast({
       heading: 'Note',
-      text: `Loading... Please allow up to 7 seconds.`,
+      text: `Loading... Please allow up to 3 seconds.`,
       icon: 'info',
       showHideTransition: 'fade', // fade, slide or plain
       allowToastClose: true, // Boolean value true or false
-      hideAfter: 5000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+      hideAfter: 3000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
       textAlign: 'left',  // Text alignment i.e. left, right or center
       loader: true,  // Whether to show loader or not. True by default
   })

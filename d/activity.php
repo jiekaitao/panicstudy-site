@@ -321,7 +321,14 @@ if($row_cnt > 0) { ?>
                         <br>
                         <h5>Session ID: <?php say($sidv); ?></h5>
                         <h2>Agreed Upon Date: <?php
-                        $formattedDate = date("F j, Y", getAgreedTime($link, $sidv));
+                        $agreed_upon_date = getAgreedTime($link, $sidv);
+                        
+                        if($agreed_upon_date !== 0) {
+                            $formattedDate = date("F j, Y", $agreed_upon_date);
+                        } else {
+                            $formattedDate = "Not Set Yet";
+                        }
+                        
                         say($formattedDate); ?></h2>
 
 
@@ -397,7 +404,7 @@ if($row_cnt > 0) { ?>
                         <br>
                         <h5><b>Initial SAT/ACT Tutor Online Training + Quiz</b></h5>
                         <br>
-                        <i>The training includes information such as proper SAT tutoring techniques (Ex. active studying, spaced repetition, and the Feynman technique). This 30-min credit is only awarded after <?php say($namev); ?> tutors at least one SAT or ACT group session.</i>
+                        <i>The training goes over proper SAT tutoring techniques (Ex. active studying, spaced repetition, and the Feynman technique). This 30-min credit is only awarded after <?php say($namev); ?> tutors at least one SAT or ACT group session.</i>
                     </div>
                     <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
                     </div>
