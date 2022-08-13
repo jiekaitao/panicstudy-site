@@ -249,7 +249,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Confirm Class Help Sign Up</h1>
         <div class="custom-breadcrumbs">
-        <span class="mx-2 slash">To cancel this sign up and go to the class help listings, <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/classhelp"><b>click here.</b></a></u>
+        To cancel this sign up and go to the class help listings, <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/classhelp"><b>click here.</b></a></u>
         </div>
         </div>
     </div>

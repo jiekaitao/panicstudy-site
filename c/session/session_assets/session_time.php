@@ -38,12 +38,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     }
 
 }
-
-
-
 ?>
-
-
 
 <style>
     body {
@@ -144,7 +139,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                         <div class='input-group date' id='datetimepicker1'>
                             <input type='text' name='length_str' class="form-control" placeholder='Please use the date/time picker button on the right' />
                             <span class="input-group-addon">
-                            <span class="glyphicon glyphicon-calendar"></span>
+                            <span class="glyphicon glyphicon-calendar" style='color: black;'></span>
                             </span>
                         </div>
                     </div>
@@ -159,7 +154,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 <hr>
                 <b style='color: red;'>Sorry. There seems to be an issue with what you typed. Please use the date and time picker by clicking the calendar icon.</b>
                 <br>
-                <b style='color: crimson;'>Please make sure that the session is within 7 business and not in the past.</b>
+                <b style='color: crimson;'>Please also make sure that the session is within 7 business days and not in the past.</b>
                 <br>
 
 

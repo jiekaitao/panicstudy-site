@@ -55,8 +55,8 @@
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Manage Club</h1>
         <div class="custom-breadcrumbs">
-        <a href="https://<?php echo $_SERVER['DOCUMENT_ROOT']; ?>">Home</a> <span class="mx-2 slash">/</span>
-          <span class="text-white"><a href="#">Misc.</a></span><span class="mx-2 slash">/</span>
+        <a href="https://<?php echo $_SERVER['DOCUMENT_ROOT']; ?>">Home</a> /</span>
+          <span class="text-white"><a href="#">Misc.</a></span>/</span>
           <span class="text-white"><strong>Manage Club</strong></span>
         </div>
       </div>

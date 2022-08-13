@@ -270,7 +270,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Account Activity</h1>
         <div class="custom-breadcrumbs">
-        <span class="mx-2 slash">To return to the main page, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/"><b><u>click here</u></b>.</a>
+        To return to the main page, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/"><b><u>click here</u></b>.</a>
         </div>
         </div>
     </div>

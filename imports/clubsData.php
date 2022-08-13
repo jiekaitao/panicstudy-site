@@ -9,66 +9,66 @@
 
 
 $us_state_abbrevs_names = array(
-	'AL'=>'ALABAMA',
-	'AK'=>'ALASKA',
-	'AS'=>'AMERICAN SAMOA',
-	'AZ'=>'ARIZONA',
-	'AR'=>'ARKANSAS',
-	'CA'=>'CALIFORNIA',
-	'CO'=>'COLORADO',
-	'CT'=>'CONNECTICUT',
-	'DE'=>'DELAWARE',
-	'DC'=>'DISTRICT OF COLUMBIA',
-	'FM'=>'FEDERATED STATES OF MICRONESIA',
-	'FL'=>'FLORIDA',
-	'GA'=>'GEORGIA',
-	'GU'=>'GUAM GU',
-	'HI'=>'HAWAII',
-	'ID'=>'IDAHO',
-	'IL'=>'ILLINOIS',
-	'IN'=>'INDIANA',
-	'IA'=>'IOWA',
-	'KS'=>'KANSAS',
-	'KY'=>'KENTUCKY',
-	'LA'=>'LOUISIANA',
-	'ME'=>'MAINE',
-	'MH'=>'MARSHALL ISLANDS',
-	'MD'=>'MARYLAND',
-	'MA'=>'MASSACHUSETTS',
-	'MI'=>'MICHIGAN',
-	'MN'=>'MINNESOTA',
-	'MS'=>'MISSISSIPPI',
-	'MO'=>'MISSOURI',
-	'MT'=>'MONTANA',
-	'NE'=>'NEBRASKA',
-	'NV'=>'NEVADA',
-	'NH'=>'NEW HAMPSHIRE',
-	'NJ'=>'NEW JERSEY',
-	'NM'=>'NEW MEXICO',
-	'NY'=>'NEW YORK',
-	'NC'=>'NORTH CAROLINA',
-	'ND'=>'NORTH DAKOTA',
-	'MP'=>'NORTHERN MARIANA ISLANDS',
-	'OH'=>'OHIO',
-	'OK'=>'OKLAHOMA',
-	'OR'=>'OREGON',
-	'PW'=>'PALAU',
-	'PA'=>'PENNSYLVANIA',
-	'PR'=>'PUERTO RICO',
-	'RI'=>'RHODE ISLAND',
-	'SC'=>'SOUTH CAROLINA',
-	'SD'=>'SOUTH DAKOTA',
-	'TN'=>'TENNESSEE',
-	'TX'=>'TEXAS',
-	'UT'=>'UTAH',
-	'VT'=>'VERMONT',
-	'VI'=>'VIRGIN ISLANDS',
-	'VA'=>'VIRGINIA',
-	'WA'=>'WASHINGTON',
-	'WV'=>'WEST VIRGINIA',
-	'WI'=>'WISCONSIN',
-	'WY'=>'WYOMING',
-    'INT'=>'INTERNATIONAL'
+    'AL' => 'ALABAMA',
+    'AK' => 'ALASKA',
+    'AS' => 'AMERICAN SAMOA',
+    'AZ' => 'ARIZONA',
+    'AR' => 'ARKANSAS',
+    'CA' => 'CALIFORNIA',
+    'CO' => 'COLORADO',
+    'CT' => 'CONNECTICUT',
+    'DE' => 'DELAWARE',
+    'DC' => 'DISTRICT OF COLUMBIA',
+    'FM' => 'FEDERATED STATES OF MICRONESIA',
+    'FL' => 'FLORIDA',
+    'GA' => 'GEORGIA',
+    'GU' => 'GUAM GU',
+    'HI' => 'HAWAII',
+    'ID' => 'IDAHO',
+    'IL' => 'ILLINOIS',
+    'IN' => 'INDIANA',
+    'IA' => 'IOWA',
+    'KS' => 'KANSAS',
+    'KY' => 'KENTUCKY',
+    'LA' => 'LOUISIANA',
+    'ME' => 'MAINE',
+    'MH' => 'MARSHALL ISLANDS',
+    'MD' => 'MARYLAND',
+    'MA' => 'MASSACHUSETTS',
+    'MI' => 'MICHIGAN',
+    'MN' => 'MINNESOTA',
+    'MS' => 'MISSISSIPPI',
+    'MO' => 'MISSOURI',
+    'MT' => 'MONTANA',
+    'NE' => 'NEBRASKA',
+    'NV' => 'NEVADA',
+    'NH' => 'NEW HAMPSHIRE',
+    'NJ' => 'NEW JERSEY',
+    'NM' => 'NEW MEXICO',
+    'NY' => 'NEW YORK',
+    'NC' => 'NORTH CAROLINA',
+    'ND' => 'NORTH DAKOTA',
+    'MP' => 'NORTHERN MARIANA ISLANDS',
+    'OH' => 'OHIO',
+    'OK' => 'OKLAHOMA',
+    'OR' => 'OREGON',
+    'PW' => 'PALAU',
+    'PA' => 'PENNSYLVANIA',
+    'PR' => 'PUERTO RICO',
+    'RI' => 'RHODE ISLAND',
+    'SC' => 'SOUTH CAROLINA',
+    'SD' => 'SOUTH DAKOTA',
+    'TN' => 'TENNESSEE',
+    'TX' => 'TEXAS',
+    'UT' => 'UTAH',
+    'VT' => 'VERMONT',
+    'VI' => 'VIRGIN ISLANDS',
+    'VA' => 'VIRGINIA',
+    'WA' => 'WASHINGTON',
+    'WV' => 'WEST VIRGINIA',
+    'WI' => 'WISCONSIN',
+    'WY' => 'WYOMING',
+    'INT' => 'INTERNATIONAL'
 );
 
 
@@ -81,7 +81,8 @@ $school_types = ['Public', 'Private', 'Public Charter', 'Public Magnet', 'Online
 //                                                        clubs table                                           //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
-function getDomainSituation($link, $domain) {
+function getDomainSituation($link, $domain)
+{
     // 1 = domain is district-wide
     // 0 = domain is not district-wide (most likely private school)
     $sql = "SELECT district_wide_email FROM clubs WHERE domain = ?";
@@ -90,18 +91,19 @@ function getDomainSituation($link, $domain) {
     $param_clubid = $domain;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $district_wide_email);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $district_wide_email;
-    } elseif(mysqli_stmt_num_rows($stmt) > 1) {
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $district_wide_email);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $district_wide_email;
+    } elseif (mysqli_stmt_num_rows($stmt) > 1) {
         //More than one rows returned. Domain must be district wide.
         return 1;
     }
 }
 
-function getClubsCountWithDomain($link, $domain) {
+function getClubsCountWithDomain($link, $domain)
+{
     //This counts the number of sessions TAIGHT by a ENTIRE CLUB
     $sql = "SELECT COUNT(*) FROM clubs WHERE domain = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -109,11 +111,11 @@ function getClubsCountWithDomain($link, $domain) {
     $param_domain = $domain;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -121,19 +123,19 @@ function getClubsCountWithDomain($link, $domain) {
 }
 
 
-function getCountClubsWithDomain($link, $domain) {
+function getCountClubsWithDomain($link, $domain)
+{
     $sql = "SELECT COUNT(*) FROM clubs WHERE domain = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param);
     $param = $domain;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $club_idFunc);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $club_idFunc;
-
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $club_idFunc);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $club_idFunc;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -142,19 +144,19 @@ function getCountClubsWithDomain($link, $domain) {
 
 
 
-function getClubID($link, $domain) {
+function getClubID($link, $domain)
+{
     $sql = "SELECT club_id FROM clubs WHERE domain = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param_clubid);
     $param_clubid = $domain;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $club_idFunc);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $club_idFunc;
-
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $club_idFunc);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $club_idFunc;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -162,25 +164,27 @@ function getClubID($link, $domain) {
 }
 
 
-function getClubIDfromUserID($link, $uid) {
+function getClubIDfromUserID($link, $uid)
+{
     $sql = "SELECT club_id FROM users WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param);
     $param = $uid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $result);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $result;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $result);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $result;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
 }
 
-function getClubIDfromSchoolCode($link, $school_code) {
+function getClubIDfromSchoolCode($link, $school_code)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     //Input is rivieraschools.com or 3
     //Do not put something like jietao@rivieraschools.com
@@ -191,12 +195,11 @@ function getClubIDfromSchoolCode($link, $school_code) {
     $param = $school_code;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $club_idFunc);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $club_idFunc;
-
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $club_idFunc);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $club_idFunc;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -204,7 +207,8 @@ function getClubIDfromSchoolCode($link, $school_code) {
 }
 
 
-function getClubSessionsTaughtCount($link, $tutor_clubid) {
+function getClubSessionsTaughtCount($link, $tutor_clubid)
+{
     //This counts the number of sessions TAIGHT by a ENTIRE CLUB
     $sql = "SELECT COUNT(*) FROM sep_sessions WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -212,11 +216,11 @@ function getClubSessionsTaughtCount($link, $tutor_clubid) {
     $param_clubid = $tutor_clubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -224,7 +228,8 @@ function getClubSessionsTaughtCount($link, $tutor_clubid) {
 }
 
 
-function getClubTotalHours($pdo, $clubid) {
+function getClubTotalHours($pdo, $clubid)
+{
     $club_hours_count = 0;
 
     $stmt = $pdo->prepare('SELECT total_hours FROM users WHERE club_id = ? ORDER BY total_hours DESC');
@@ -233,26 +238,25 @@ function getClubTotalHours($pdo, $clubid) {
 
         $total_hoursv = $row['total_hours'];
         $club_hours_count = $club_hours_count + $total_hoursv;
-
     }
 
     return $club_hours_count;
-
 }
 
 
-function getClubStickyNote($link, $club_id) {
+function getClubStickyNote($link, $club_id)
+{
     $sql = "SELECT sticky_note FROM clubs WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param);
     $param = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $saved_data);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $saved_data;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $saved_data);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $saved_data;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -260,7 +264,8 @@ function getClubStickyNote($link, $club_id) {
 }
 
 
-function getClubDomain($link, $clubid) {
+function getClubDomain($link, $clubid)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT domain FROM clubs WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -268,18 +273,19 @@ function getClubDomain($link, $clubid) {
     $param_clubid = $clubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $result);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $result;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $result);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $result;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
 }
 
-function getClubSchool($link, $domainORclubid) {    
+function getClubSchool($link, $domainORclubid)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT club_school FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -288,11 +294,11 @@ function getClubSchool($link, $domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $club_schoolFunc);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $club_schoolFunc;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $club_schoolFunc);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $club_schoolFunc;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -300,7 +306,8 @@ function getClubSchool($link, $domainORclubid) {
 }
 
 
-function getDomainFromClubID($link, $club_id) {    
+function getDomainFromClubID($link, $club_id)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT domain FROM clubs WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -308,18 +315,19 @@ function getDomainFromClubID($link, $club_id) {
     $param_clubid = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $result);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $result;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $result);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $result;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
 }
 
-function getDomainFromSchoolCode($link, $school_code) {    
+function getDomainFromSchoolCode($link, $school_code)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT domain FROM clubs WHERE school_code = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -327,18 +335,19 @@ function getDomainFromSchoolCode($link, $school_code) {
     $param_code = $school_code;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $result);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $result;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $result);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $result;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
 }
 
-function getClubFoundingDate($link, $domainORclubid) {    
+function getClubFoundingDate($link, $domainORclubid)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT created_at FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -347,12 +356,12 @@ function getClubFoundingDate($link, $domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $club_dateFunc);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $club_dateFunc;
-    //returns UNIX time of founding
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $club_dateFunc);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $club_dateFunc;
+        //returns UNIX time of founding
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -360,7 +369,8 @@ function getClubFoundingDate($link, $domainORclubid) {
 }
 
 
-function getClubCreatedBy($link, $domainORclubid) {    
+function getClubCreatedBy($link, $domainORclubid)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT created_by FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -369,18 +379,19 @@ function getClubCreatedBy($link, $domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $result);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $result;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $result);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $result;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
 }
 
-function getClubIDfromCreatedBy($link, $created_by_user_id) {    
+function getClubIDfromCreatedBy($link, $created_by_user_id)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT club_id FROM clubs WHERE created_by = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -388,18 +399,19 @@ function getClubIDfromCreatedBy($link, $created_by_user_id) {
     $param_user_id = $created_by_user_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $result);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $result;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $result);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $result;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
 }
 
-function getClubLogo($link, $domainORclubid) {    
+function getClubLogo($link, $domainORclubid)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT logo FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -408,18 +420,19 @@ function getClubLogo($link, $domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $club_logoFunc);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $club_logoFunc;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $club_logoFunc);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $club_logoFunc;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
 }
 
-function getClubStatus($link, $domainORclubid) {    
+function getClubStatus($link, $domainORclubid)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT status FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -428,18 +441,19 @@ function getClubStatus($link, $domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $club_statusFunc);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $club_statusFunc;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $club_statusFunc);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $club_statusFunc;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
 }
 
-function getClubState($link, $domainORclubid) {    
+function getClubState($link, $domainORclubid)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT school_state FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -448,29 +462,30 @@ function getClubState($link, $domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $club_stateFunc);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $club_stateFunc;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $club_stateFunc);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $club_stateFunc;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
 }
 
-function getClassHelpBool($link, $club_id) {    
+function getClassHelpBool($link, $club_id)
+{
     $sql = "SELECT class_help FROM clubs WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_clubid);
     $param_clubid = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -478,18 +493,19 @@ function getClassHelpBool($link, $club_id) {
 }
 
 
-function getClassHelpListingClubID($link, $request_id) {    
+function getClassHelpListingClubID($link, $request_id)
+{
     $sql = "SELECT club_id FROM class_help_requests WHERE request_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param);
     $param = $request_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -497,25 +513,27 @@ function getClassHelpListingClubID($link, $request_id) {
 }
 
 
-function getClassHelpNotifySetting($link, $request_id) {    
+function getClassHelpNotifySetting($link, $request_id)
+{
     $sql = "SELECT notify_new_signup FROM class_help_requests WHERE request_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param);
     $param = $request_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
 }
 
-function getClubSpaceBool($link, $domainORclubid) {    
+function getClubSpaceBool($link, $domainORclubid)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT club_space FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -524,11 +542,11 @@ function getClubSpaceBool($link, $domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -536,7 +554,8 @@ function getClubSpaceBool($link, $domainORclubid) {
 }
 
 
-function getSEPsatBool($link, $domainORclubid) {    
+function getSEPsatBool($link, $domainORclubid)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT sep_sat FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -545,11 +564,11 @@ function getSEPsatBool($link, $domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -557,7 +576,8 @@ function getSEPsatBool($link, $domainORclubid) {
 }
 
 
-function getWhiteListBool($link, $domain_or_clubid) {    
+function getWhiteListBool($link, $domain_or_clubid)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT tutor_whitelist FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -566,11 +586,11 @@ function getWhiteListBool($link, $domain_or_clubid) {
     $param_clubid = $domain_or_clubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -580,7 +600,8 @@ function getWhiteListBool($link, $domain_or_clubid) {
 
 
 
-function getSEPsubjectBool($link, $domainORclubid) { 
+function getSEPsubjectBool($link, $domainORclubid)
+{
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT sep_subject FROM clubs WHERE domain = ? OR club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -589,11 +610,11 @@ function getSEPsubjectBool($link, $domainORclubid) {
     $param_clubid = $domainORclubid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
@@ -601,7 +622,8 @@ function getSEPsubjectBool($link, $domainORclubid) {
 }
 
 
-function checkAdminAccount($link, $domain) {    
+function checkAdminAccount($link, $domain)
+{
     //ONLY INPUT IS DOMAIN
     $sql = "SELECT status FROM users WHERE domain = ? AND status = 'admin'";
     $stmt = mysqli_prepare($link, $sql);
@@ -609,10 +631,10 @@ function checkAdminAccount($link, $domain) {
     $param_domain = $domain;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) >= 1) {
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return true;
+    if (mysqli_stmt_num_rows($stmt) >= 1) {
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return true;
     } else {
         //0 rows
         return false;
@@ -620,7 +642,8 @@ function checkAdminAccount($link, $domain) {
 }
 
 
-function getAdminAccountID($link, $domain) {    
+function getAdminAccountID($link, $domain)
+{
     //ONLY INPUT IS DOMAIN
     $sql = "SELECT id FROM users WHERE domain = ? AND status = 'admin' AND admin_type = 'HEAD'";
     $stmt = mysqli_prepare($link, $sql);
@@ -628,11 +651,11 @@ function getAdminAccountID($link, $domain) {
     $param_domain = $domain;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) >= 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) >= 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 rows
         return false;
@@ -640,55 +663,56 @@ function getAdminAccountID($link, $domain) {
 }
 
 
-function getClubUserCount($link, $club_id) {
+function getClubUserCount($link, $club_id)
+{
 
     $sql = "SELECT COUNT(*) FROM users WHERE club_id = ? AND status = 'member'";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param);
-    
+
     $param = $club_id;
-    
+
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $users_count);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $users_count;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $users_count);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $users_count;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
-
 }
 
 
 
-function getSessionLength($pdo, $club_id, $type) {
+function getSessionLength($pdo, $club_id, $type)
+{
 
-    if($type === "SAT") {
+    if ($type === "SAT") {
         $type_modifier = "SAT";
-    } elseif($type === "subject") {
+    } elseif ($type === "subject") {
         $type_modifier = "subject";
-    } elseif($type === "ACT") {
+    } elseif ($type === "ACT") {
         $type_modifier = "ACT";
     } else {
         //Improper type
         return false;
     }
 
-    $stmt = $pdo->prepare('SELECT sep_session_length_'.$type_modifier.' FROM clubs WHERE club_id = ?');
+    $stmt = $pdo->prepare('SELECT sep_session_length_' . $type_modifier . ' FROM clubs WHERE club_id = ?');
     $stmt->execute([$club_id]);
     $row = $stmt->fetch();
 
-    return $row['sep_session_length_'.$type_modifier];
-
+    return $row['sep_session_length_' . $type_modifier];
 }
 
 
 
 
-function getClubSATmathMinimum($link, $club_id) {
+function getClubSATmathMinimum($link, $club_id)
+{
 
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT sep_sat_math_min FROM clubs WHERE club_id = ?";
@@ -697,20 +721,20 @@ function getClubSATmathMinimum($link, $club_id) {
     $param_clubid = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
-
 }
 
 
-function getClubSATrandgMinimum($link, $club_id) {
+function getClubSATrandgMinimum($link, $club_id)
+{
 
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT sep_sat_randg_min FROM clubs WHERE club_id = ?";
@@ -719,20 +743,20 @@ function getClubSATrandgMinimum($link, $club_id) {
     $param_clubid = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
-
 }
 
 
-function getSEPmultiplier($link, $club_id) {
+function getSEPmultiplier($link, $club_id)
+{
 
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "SELECT sep_time_multiplier FROM clubs WHERE club_id = ?";
@@ -741,16 +765,15 @@ function getSEPmultiplier($link, $club_id) {
     $param_clubid = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
-
 }
 
 
@@ -758,7 +781,8 @@ function getSEPmultiplier($link, $club_id) {
 
 //UPDATE FUNCTIONS
 
-function updateClubStatus($link, $newStatus, $club_id) {
+function updateClubStatus($link, $newStatus, $club_id)
+{
 
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "UPDATE clubs SET status = ? WHERE club_id = ?";
@@ -768,42 +792,42 @@ function updateClubStatus($link, $newStatus, $club_id) {
     $param_id = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
     }
     mysqli_stmt_close($stmt);
-
 }
 
 
 
-function updateSessionLength($pdo, $club_id, $newLength, $type) {
+function updateSessionLength($pdo, $club_id, $newLength, $type)
+{
 
 
-    if($type === "SAT") {
+    if ($type === "SAT") {
         $type_modifier = "SAT";
-    } elseif($type === "subject") {
+    } elseif ($type === "subject") {
         $type_modifier = "subject";
-    } elseif($type === "ACT") {
+    } elseif ($type === "ACT") {
         $type_modifier = "ACT";
     } else {
         //Improper type
         return false;
     }
 
-    $stmt = $pdo->prepare('UPDATE clubs SET sep_session_length_'.$type_modifier.' = ? WHERE club_id = ?');
-    if($stmt->execute([intval($newLength), $club_id])) {
+    $stmt = $pdo->prepare('UPDATE clubs SET sep_session_length_' . $type_modifier . ' = ? WHERE club_id = ?');
+    if ($stmt->execute([intval($newLength), $club_id])) {
         return true;
     } else {
         return false;
     }
-
 }
 
 
-function updateSEPtimeMultiplier($link, $newMultiplier, $club_id) {
+function updateSEPtimeMultiplier($link, $newMultiplier, $club_id)
+{
 
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "UPDATE clubs SET sep_time_multiplier = ? WHERE club_id = ?";
@@ -813,25 +837,25 @@ function updateSEPtimeMultiplier($link, $newMultiplier, $club_id) {
     $param_cid = $club_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
     }
     mysqli_stmt_close($stmt);
-
 }
 
 
 
 
-function updateClubNote($link, $newNote, $club_id) {
+function updateClubNote($link, $newNote, $club_id)
+{
     $sql = "UPDATE clubs SET sticky_note = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "si", $param_stickynote, $param_clubid);
     $param_stickynote = $newNote;
     $param_clubid = $club_id;
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -840,13 +864,14 @@ function updateClubNote($link, $newNote, $club_id) {
 }
 
 //Table has boolean value, which is actualy "tiny int"
-function updateClubSpace($link, $bool, $club_id) {
+function updateClubSpace($link, $bool, $club_id)
+{
     $sql = "UPDATE clubs SET club_space = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_bool, $param_clubid);
     $param_bool = $bool;
     $param_clubid = $club_id;
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -857,13 +882,14 @@ function updateClubSpace($link, $bool, $club_id) {
 
 
 //Table has boolean value, which is actualy "tiny int"
-function updateClassHelpBool($link, $bool, $club_id) {
+function updateClassHelpBool($link, $bool, $club_id)
+{
     $sql = "UPDATE clubs SET class_help = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_bool, $param_clubid);
     $param_bool = $bool;
     $param_clubid = $club_id;
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -876,7 +902,8 @@ function updateClassHelpBool($link, $bool, $club_id) {
 
 
 //Table has boolean value, which is actualy "tiny int"
-function updateSEPsatBool($link, $bool, $club_id) {
+function updateSEPsatBool($link, $bool, $club_id)
+{
     $sql = "UPDATE clubs SET sep_sat = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_bool, $param_clubid);
@@ -884,10 +911,10 @@ function updateSEPsatBool($link, $bool, $club_id) {
     $param_clubid = $club_id;
 
     //If SEP SAT is disabled, remove anyone who is enlisted and de-enlist them (tutors and tutees)
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+    require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/SEPsession.php");
     deEnlist($link, $club_id, "SAT");
 
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -895,14 +922,15 @@ function updateSEPsatBool($link, $bool, $club_id) {
     mysqli_stmt_close($stmt);
 }
 
-function updateWhiteListBool($link, $bool, $club_id) {
+function updateWhiteListBool($link, $bool, $club_id)
+{
     $sql = "UPDATE clubs SET tutor_whitelist = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_bool, $param_clubid);
     $param_bool = $bool;
     $param_clubid = $club_id;
 
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -915,7 +943,8 @@ function updateWhiteListBool($link, $bool, $club_id) {
 
 
 //Table has boolean value, which is actualy "tiny int"
-function updateSEPsubjectBool($link, $bool, $club_id) {
+function updateSEPsubjectBool($link, $bool, $club_id)
+{
     $sql = "UPDATE clubs SET sep_subject = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_bool, $param_clubid);
@@ -923,10 +952,10 @@ function updateSEPsubjectBool($link, $bool, $club_id) {
     $param_clubid = $club_id;
 
     //If SEP SAT is disabled, remove anyone who is enlisted as SAT tutor and de-enlist them (tutors and tutees)
-    require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+    require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/SEPsession.php");
     deEnlist($link, $club_id, "subjects");
 
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -937,13 +966,14 @@ function updateSEPsubjectBool($link, $bool, $club_id) {
 
 
 //Table has boolean value, which is actualy "tiny int"
-function updateSATmathMinimum($link, $newMinimum, $club_id) {
+function updateSATmathMinimum($link, $newMinimum, $club_id)
+{
     $sql = "UPDATE clubs SET sep_sat_math_min = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_minumum, $param_clubid);
     $param_minumum = $newMinimum;
     $param_clubid = $club_id;
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -952,13 +982,14 @@ function updateSATmathMinimum($link, $newMinimum, $club_id) {
 }
 
 //Table has boolean value, which is actualy "tiny int"
-function updateSATrandgMinimum($link, $newMinimum, $club_id) {
+function updateSATrandgMinimum($link, $newMinimum, $club_id)
+{
     $sql = "UPDATE clubs SET sep_sat_randg_min = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ii", $param_minumum, $param_clubid);
     $param_minumum = $newMinimum;
     $param_clubid = $club_id;
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -968,7 +999,8 @@ function updateSATrandgMinimum($link, $newMinimum, $club_id) {
 
 
 
-function getSEP_subjects_list($link, $club_id) {
+function getSEP_subjects_list($link, $club_id)
+{
     $sql = "SELECT sep_subjects_list FROM clubs WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_cid);
@@ -977,27 +1009,116 @@ function getSEP_subjects_list($link, $club_id) {
     mysqli_stmt_store_result($stmt);
     mysqli_stmt_bind_result($stmt, $result);
     mysqli_stmt_fetch($stmt);
-    if($result == null) {
+    if ($result == null) {
         //If the subjects list is null, then the club has ALL subjects available for tutors to select.
         $return = array();
-        for($i = 0; $i <= 48; $i++) {
+        for ($i = 0; $i <= 48; $i++) {
             array_push($return, 1);
         }
         return $return;
     } else {
 
-        if(mysqli_stmt_num_rows($stmt) == 1){
+        if (mysqli_stmt_num_rows($stmt) == 1) {
 
             $array_data = json_decode($result, true);
-            return($array_data);
-        
+            return ($array_data);
         }
-
     }
 }
 
+function showAdminsTable($pdo, $club_id)
+{ ?>
+    <style>
+        #adminsTable {
+            border-collapse: collapse;
+            /* Collapse borders */
+            width: 100%;
+            /* Full-width */
+            border: 1px solid #ddd;
+            /* Add a grey border */
+            font-size: 18px;
+            /* Increase font-size */
+        }
 
-function getWhitelistedTutors($pdo, $club_id) {
+        #adminsTable th,
+        #adminsTable td {
+            text-align: left;
+            /* Left-align text */
+            padding: 12px;
+            /* Add padding */
+        }
+
+        #adminsTable tr {
+            /* Add a bottom border to all table rows */
+            border-bottom: 1px solid #ddd;
+        }
+
+        #adminsTable tr.header,
+        #adminsTable tr:hover {
+            /* Add a grey background color to the table header and on hover */
+            background-color: #f1f1f1;
+        }
+
+
+        table {
+            font-family: arial, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td,
+        th {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #dddddd;
+        }
+    </style>
+
+
+    <details>
+        <summary>Chart Spoiler [Your Club's Admins]</summary>
+        <div>
+
+            <table id="adminsTable">
+
+                <tr class="header">
+                    <th style="width:33%;">Name</th>
+                    <th style="width:33%;">Position</th>
+                    <th style="width:34%;">E-Mail</th>
+                </tr>
+
+                <?php
+
+                $stmt = $pdo->prepare('SELECT email, name, job_title FROM users WHERE status="admin" AND club_id = ?');
+                $stmt->execute([$club_id]);
+                while ($row = $stmt->fetch()) {
+                ?>
+                    <tr style='background-color:antiquewhite;'>
+                        <td><b><?php say($row['name']) ?></b></td>
+                        <td><?php say($row['job_title']) ?></td>
+                        <td><?php say($row['email']) ?></td>
+                    </tr>
+
+                <?php }
+
+                $stmt->closeCursor();
+
+                ?>
+
+            </table>
+        </div>
+    </details>
+
+<?php
+}
+
+
+function getWhitelistedTutors($pdo, $club_id)
+{
 
     $list = array();
 
@@ -1010,8 +1131,6 @@ function getWhitelistedTutors($pdo, $club_id) {
     $stmt->closeCursor();
 
     return $list;
-
-
 }
 
 

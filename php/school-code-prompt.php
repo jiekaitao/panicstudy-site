@@ -59,7 +59,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Confirm Your Selection</h1>
         <div class="custom-breadcrumbs">
-          <span class="mx-2 slash">This page will auto-redirect you once you fill out the form.</span>
+          This page will auto-redirect you once you fill out the form.</span>
         </div>
       </div>
     </div>

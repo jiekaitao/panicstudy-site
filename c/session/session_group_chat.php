@@ -222,7 +222,7 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$ses
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">SEP Session Group Chat</h1>
         <div class="custom-breadcrumbs">
-        <span class="mx-2 slash">To return to the portal,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
+        To return to the portal,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
         </div>
       </div>
     </div>

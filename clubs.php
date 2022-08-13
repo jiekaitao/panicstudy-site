@@ -35,7 +35,7 @@ if (checkLI()) {
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Study Clubs </h1>
         <div class="custom-breadcrumbs">
-          <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>">Home</a> <span class="mx-2 slash">/</span>
+          <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>">Home</a> /</span>
           <span class="text-white"><strong>Clubs</strong></span>
         </div>
       </div>

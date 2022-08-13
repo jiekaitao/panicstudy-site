@@ -101,7 +101,7 @@ $club_id = $_SESSION['cid'];
             <div class="col-md-7">
                 <h1 class="text-white font-weight-bold">Whitelisting Tutors</h1>
                 <div class="custom-breadcrumbs">
-                    <span class="mx-2 slash">This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
+                    This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
                 </div>
             </div>
         </div>

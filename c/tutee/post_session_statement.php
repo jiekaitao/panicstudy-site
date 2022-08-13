@@ -27,7 +27,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         die("Error 31.2x - Session is not closable (may be already closed)");
     }
     
-    endSEPsessionSUBJECT($link, $sid);
+    endSEPsessionSUBJECT($pdo, $link, $sid);
 
     $page_type = "posted";
 
@@ -246,7 +246,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Subject Tutoring End Session</h1>
         <div class="custom-breadcrumbs">
-        <span class="mx-2 slash">This page was opened in a separate tab. Please <span style='color: lightblue;'>close this page</span> after you fill out the form.</a>
+        This page was opened in a separate tab. Please <span style='color: lightblue;'>close this page</span> after you fill out the form.</a>
         </div>
         </div>
     </div>
@@ -319,7 +319,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row">
           <div class="col-lg-6 mb-5 mb-lg-0">
-              <b>You completed a tutoring session!</b> Please <!-- rate your tutor and -->certify that the session was completed to close the session. <!--i>Session ID: <?php say(strval($sid)); ?></i-->
+              <b>You completed a subject tutoring session!</b> 
+              <br>
+              Please <!-- rate your tutor and -->certify that the session was completed to close the session. <!--i>Session ID: <?php say(strval($sid)); ?></i-->
               <br>
               <!--div class="container groove" style='margin-top: 15px;'>
                 <b>Session Status:</b> <b style='color: black;'><?php say(strtoupper(getSEPsessionStatus($link, $sid))); ?></b>
@@ -344,10 +346,20 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
               <input type='hidden' name='hash' value='<?php echo $hash; ?>'>
 
-              <br>
-
               <div class="row form-group">
                 <div class="col-md-12">
+                <?php
+                  $agreedTime = getAgreedTime($link, $sid);
+                  $agreedLength = getAgreedLength($link, $sid);
+
+                  $agreedLengthSeconds = $agreedLength * 60; 
+                  $endTime = $agreedTime + $agreedLengthSeconds;
+                  ?>
+                
+                <br>
+                The session took place on <b style='color: darkblue;'><?php say(date("m/d/y", $agreedTime)); ?></b> and lasted from <b style='color: darkblue;'><?php say(date("g:i a", $agreedTime)); ?> to <?php say(date("g:i a", $endTime)); ?></b>.</span>
+                <br>
+                <br>
                 <i>"The session was completed successfully and I would like to close the session."</i><hr>
                 <input style='width: 150px;' type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Confirm"> 
                 <br>
@@ -373,8 +385,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <b>Session Status:</b> <b style='color: green;'>Closed</b>
               </div-->
               You are now free to sign up for another SAT/ACT/Subject tutoring session.
-
-  
           </div>
         </div>
       </div>

@@ -139,7 +139,7 @@ tr:nth-child(even) {
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">SAT/ACT Tutor Training <?php if($completedTraining) {?> (Reviewing) <?php } ?></h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">To return to the tutor start page,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/tutor/start"><b><u>click here</u></b>.</a>
+            To return to the tutor start page,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/tutor/start"><b><u>click here</u></b>.</a>
         
 
             <?php if(!$completedTraining) { ?>

@@ -19,7 +19,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Contact Us</h1>
             <div class="custom-breadcrumbs">
-              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>">Home</a> <span class="mx-2 slash">/</span>
+              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>">Home</a> /</span>
               <span class="text-white"><strong>Contact Us</strong></span>
             </div>
           </div>

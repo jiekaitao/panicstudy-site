@@ -117,7 +117,7 @@ $yearFounded = $date->format('Y');
         <h1 class="text-white font-weight-bold">Club Inspect | <?php say(getClubSchool($link, $_SESSION['cid'])); ?></h1>
         <div class="custom-breadcrumbs">
             <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a> 
-            <span class="mx-2 slash">/</span>
+            /</span>
             <span class="text-white"><strong>Club Inspect</strong></span>
         </div>
         </div>

@@ -41,7 +41,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Problem With Your Email Domain</h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">If you'd like to <u style='color: orange;'>cancel</u> your club creation and account registration, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/login" style='color: darkred;'><b><u>click here</u></b>.</a>
+            If you'd like to <u style='color: orange;'>cancel</u> your club creation and account registration, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/login" style='color: darkred;'><b><u>click here</u></b>.</a>
             </div>
           </div>
         </div>

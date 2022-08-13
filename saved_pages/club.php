@@ -80,15 +80,15 @@ if (strlen($clubdomain) > 26) {
       <?php if($clubdomain != "null") { ?>
         <h1 class="text-white font-weight-bold">Club Inspector <?php if($displayClub == "valid") { say("| " . $clubdomainDisplay); } ?></h1>
         <div class="custom-breadcrumbs">
-        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
-          <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span><span class="mx-2 slash">/</span>
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> /</span>
+          <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span>/</span>
           <span class="text-white"><strong>Club Inspector</strong></span>
         </div>
         <?php } else { ?>
         <h1 class="text-white font-weight-bold">Club Search</h1>
         <div class="custom-breadcrumbs">
-        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
-          <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span><span class="mx-2 slash">/</span>
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> /</span>
+          <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Clubs</a></span>/</span>
           <span class="text-white"><strong>Clubs Search</strong></span>
         </div>
         <?php } ?>

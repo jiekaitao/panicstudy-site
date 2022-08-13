@@ -12,11 +12,6 @@ if($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 $emailv = trim($_POST['email']);
 
-if($_SESSION['cid'] !== getUserClubID($link, getUserIDFromEmail($link, $emailv))) {
-    die("Error 92px45cg.22 - User requested to remove is NOT in requester's club");
-}
-
-
 if(empty($emailv)) {
     die('Error u70Dx433.22 - Email field empty');
 }
@@ -24,6 +19,12 @@ if(empty($emailv)) {
 if($_SESSION['status'] !== "admin") {
     toast("Error u70Dx433.23 - User is not an admin", "red");
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+    exit();
+}
+
+if($_SESSION['cid'] !== getUserClubID($link, getUserIDFromEmail($link, $emailv))) {
+    toast("Sorry! We couldn't find a registered user in your club with the email ".$emailv."", "red");
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/club_settings_sub/manage_whitelist');
     exit();
 }
 

@@ -294,7 +294,12 @@ if($zoom_info != "") {
         </span>
         <div class="content">
           <ul class="file-list">
-            <li>Either you or your tutor counterpart (if applicable) must create a virtual meeting and upload the join link.</li>
+            <li>
+            <?php if(getSessionType($link, getLastSessionID($link, $uid, true)) === "SUBJECT") { ?>
+                You
+              <?php } else { ?>
+                Either you or your tutor counterpart 
+              <?php } ?>must create a virtual meeting and upload the join link.</li>
           </ul>
         </div>
       </div>

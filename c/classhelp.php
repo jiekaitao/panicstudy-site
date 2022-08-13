@@ -281,7 +281,7 @@ $uid = $_SESSION['id'];
         <h1 class="text-white font-weight-bold">Class Help Listings</h1>
         <div class="custom-breadcrumbs">
           <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal">Portal</a>
-          <span class="mx-2 slash">/</span>
+          /</span>
           <span class="text-white"><strong>Class Help Listings</strong></span>
         </div>
       </div>

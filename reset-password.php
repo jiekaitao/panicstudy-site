@@ -17,7 +17,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Password Reset</h1>
             <div class="custom-breadcrumbs">
-              <a href="#">Accounts</a> <span class="mx-2 slash">/</span>
+              <a href="#">Accounts</a> /</span>
               <span class="text-white"><strong>Reset Password</strong></span>
             </div>
           </div>

@@ -36,7 +36,7 @@ while($row = mysqli_fetch_assoc($result)){
             $tutor_email,
             $tutor_name,
             "Your session with ".$tutee_name." has finished", 
-            "Hi ".$tutor_name.",<br><br>It looks like the subject tutoring session with ".$tutee_name." has finished. We sent out a certification statement to ".$tutee_name.". <br>Once the session has been certified, you can tutor another session. Please allow up to 24 school-day hours for your tutee to certify that the session was completed successfully. If your tutee is not responding, send an email to us or your tutee. <br><br>Thank you,<br>Panic Study"
+            "Hi ".$tutor_name.",<br><br>It looks like the subject tutoring session with ".$tutee_name." has finished. We sent out a certification statement form to ".$tutee_name.". <br>Once the session has been certified, you can tutor another session. Please allow up to 24 school-day hours for your tutee to certify that the session was completed successfully. If your tutee is not responding, send an email to us or your tutee. <br><br>Thank you,<br>Panic Study"
         );
     
     

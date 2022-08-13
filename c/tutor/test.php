@@ -178,7 +178,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">SEP Tutor Test </h1>
             <div class="custom-breadcrumbs">
-            <span class="mx-2 slash">You must finish the test to do anything on the site. <b>Good luck</b></a>
+            You must finish the test to do anything on the site. <b>Good luck</b></a>
             </div>
           </div>
         </div>

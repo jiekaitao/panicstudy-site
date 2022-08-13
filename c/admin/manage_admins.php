@@ -81,8 +81,8 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Manage Admins</h1>
         <div class="custom-breadcrumbs">
-          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> <span class="mx-2 slash">/</span>
-          <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span><span class="mx-2 slash">/</span>
+          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> /</span>
+          <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span>/</span>
           <span class="text-white"><strong>Manage Admins</strong></span>
 
 

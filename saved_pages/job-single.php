@@ -97,8 +97,8 @@
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Product Designer</h1>
             <div class="custom-breadcrumbs">
-              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>">Home</a> <span class="mx-2 slash">/</span>
-              <a href="#">Job</a> <span class="mx-2 slash">/</span>
+              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>">Home</a> /</span>
+              <a href="#">Job</a> /</span>
               <span class="text-white"><strong>Product Designer</strong></span>
             </div>
           </div>

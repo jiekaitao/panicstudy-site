@@ -110,20 +110,20 @@ if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
 PDO ROW WHILE LOOP
 $stmt = $pdo->prepare('SELECT name, email FROM users WHERE status="admin" AND domain = ?');
 $stmt->execute([$_SESSION['domain']]);
-//$number_of_rows = $stmt->rowCount(); 
+$number_of_rows = $stmt->rowCount(); 
 while ($row = $stmt->fetch()) {
-?>
 
-    <tr>
-    <td><b><?php say($row['name']) ?></b></td>
-    <td><?php say($row['email']) ?></td>
-    </tr>
-
-<?php } 
+} 
 
 $stmt->closeCursor();
 
-?>
+
+
+
+
+
+IF TUTOR IS WHITELISTED
+if ((getWhiteListBool($link, $_SESSION['cid']) === 1) && in_array($_SESSION['id'], getWhitelistedTutors($pdo, $_SESSION['cid'])) || (getWhiteListBool($link, $_SESSION['domain']) === 0)) {
 
 
 
@@ -198,97 +198,3 @@ $stmt->closeCursor();
 
 
 
-
-
-
-
-
-
-
-View all enlisted tutors
-
-
-<section class="site-section">
-      <div class="container">
-
-<details>
-  <summary>        
-
-    List Spoiler [Currently Enlisted/Active Tutors From Your Club]
-
-  </summary>
-  <div>
-
-
-
-        <!--div class="row mb-5 justify-content-center">
-          <div class="col-md-7 text-center">
-            <h2 class="section-title mb-2">Currently Enlisted/Active Tutors</h2>
-          </div>
-        </div-->
-
-        <ul class="job-listings mb-5">
-
-
-          <?php
-            $sql = 'SELECT user_id, time_enlisted, enlisted_as FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE domain = "'.$domain.'" AND tutors.status="enlisted" OR tutors.status="tutoring" ORDER BY time_enlisted DESC';
-
-            $result=mysqli_query($link,$sql);
-            
-            while($row=mysqli_fetch_assoc($result)){
-            
-            $user_idv = $row['user_id'];
-            $time_enlistedv = $row['time_enlisted'];
-            $enlisted_asv = $row['enlisted_as'];
-            $statusv = getTutorStatus($link, $user_idv);
-
-
-            if($enlisted_asv == "SAT.MATH") {
-              $enlisted_asv_translated = "SAT Math Tutor";
-              $enlisted_asv_color = "#1e1e63";
-            } elseif($enlisted_asv == "SAT.GRAMMAR") {
-              $enlisted_asv_translated = "SAT Grammar Tutor";
-              $enlisted_asv_color = "#3a3a94";
-            } elseif($enlisted_asv == "NULL") {
-              $enlisted_asv_translated = "NULL (Please report this bug)";
-              $enlisted_asv_color = "red";
-            } else {
-              //Break and continue because this tutor is not enlisted as an SAT or ACT tutor. (Probably a subject tutor)
-              continue;
-            }
-            
-
-
-            ?>
-            <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-
-            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4" style='padding: 58px;'>
-              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2><u><?php say(getName($link, getUsername($link, $user_idv))); ?></u></h2>
-                <strong style='color: #1e1e63;'>Date Enlisted: <?php say(date('m/d/Y', $time_enlistedv)); ?></strong>
-              </div>
-
-              <div class="job-listing-meta">
-                <h5>Enlisted As:</h5>
-
-                <span class="badge badge-danger" style='background-color: <?php say($enlisted_asv_color) ?>;'><?php say($enlisted_asv_translated) ?></span>
-                <br>
-                <br>
-                <span class="badge badge-danger" style='background-color: <?php if($statusv == "tutoring") { ?>gray<?php } else { ?>green<?php } ?>;'><?php if($statusv == "tutoring") { ?>Currently Tutoring<?php } else { ?> Available <?php } ?></span>
-              </div>
-
-            </div>
-
-          </li>
-
-
-          <?php
-            
-            }
-          ?>
-
-
-        </ul>
-</section>
-</details>
-</div>

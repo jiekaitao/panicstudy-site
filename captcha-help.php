@@ -16,8 +16,8 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Captcha</h1>
             <div class="custom-breadcrumbs">
-              <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> <span class="mx-2 slash">/</span>
-              <span class="text-white"><a href="#">Misc.</a></span><span class="mx-2 slash">/</span>
+              <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> /</span>
+              <span class="text-white"><a href="#">Misc.</a></span>/</span>
               <span class="text-white"><strong>Captcha</strong></span>
             </div>
           </div>

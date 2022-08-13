@@ -1041,7 +1041,7 @@ function endSEPsessionSAT($link, $session_id) {
 
 
 
-function endSEPsessionSUBJECT($link, $session_id) {
+function endSEPsessionSUBJECT($pdo, $link, $session_id) {
 
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
