@@ -5,6 +5,8 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+
 
 $idv = $_GET['id'];
 
@@ -28,6 +30,11 @@ if($row['tutor_access'] === 1) {
     $stmt->execute([$idv]);
     $row = $stmt->fetch();
     $stmt->closeCursor();
+
+    if(getTutorStatus($link, $idv) === "enlisted") {
+        updateTutorStatus($link, "standby", $idv);
+        updateTutorEnlistedAs($link, "NULL", $idv);
+    }
     
     toast("Successfully revoked tutoring access for " . getName($link, $idv), "green");
 } else {

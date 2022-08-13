@@ -5,6 +5,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
 
 if($_SERVER["REQUEST_METHOD"] !== "POST") {
     die('Error u70Dx.22 - Server request method was not POST');
@@ -38,6 +39,23 @@ if($row['tutor_access'] === 0) {
     $stmt->execute([$emailv, $_SESSION['cid']]);
     $row = $stmt->fetch();
     $stmt->closeCursor();
+
+    sendEmail(
+        $pdo, 
+        $emailv,
+        getName($link, $emailv),
+        "Tutoring Access Granted", 
+        "
+        You have been granted tutoring access by your club administrators. 
+        You can now tutor everything from SAT to Middle School Math to Physics C for service hours.
+        <br>
+        <hr>
+        Check out <a href='https://".$_SERVER["HTTP_HOST"]."/c/sep_subject'>https://".$_SERVER["HTTP_HOST"]."/c/sep_subject</a> and scroll down to the \"Enlist/Standby as a Subject Tutor\" section to subject tutor.
+        <br>
+        <br>
+        Check out <a href='https://".$_SERVER["HTTP_HOST"]."/c/sep_sat'>https://".$_SERVER["HTTP_HOST"]."/c/sep_sat</a> and scroll down to the \"Enlist/Standby as a Subject Tutor\" section to SAT tutor.
+        "
+    );
 
     toast("Successfully granted tutoring access for " . $emailv, "green");
 } else {

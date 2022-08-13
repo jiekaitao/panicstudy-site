@@ -83,7 +83,7 @@ if(getClassHelpNotifySetting($link, $req_id) === 1) {
     <br>
     Please visit <a href='https://".$_SERVER["HTTP_HOST"]."/c/classhelp_edit?req_id=".$req_id."'>https://panicstudy.local/c/classhelp_edit?req_id=7</a> to view your signed-up students.
     ";
-    sendEmail(getEmail($pdo, $row['requester_id']), $row['teacher_name'], $subject, $message);
+    sendEmail($pdo, getEmail($pdo, $row['requester_id']), $row['teacher_name'], $subject, $message);
 
 } else {
 
@@ -99,7 +99,7 @@ $message = "
 You have successfully signed up for a class help session with ".$row['teacher_name'].".
 <br><br>Please visit <a href='https://".$_SERVER["HTTP_HOST"]."/c/classhelp'>https://".$_SERVER["HTTP_HOST"]."/c/classhelp</a> to view or retract your sign-up.
 ";
-sendEmail($_SESSION['email'], $_SESSION['name'], $subject, $message);
+sendEmail($pdo, $_SESSION['email'], $_SESSION['name'], $subject, $message);
 
 
 

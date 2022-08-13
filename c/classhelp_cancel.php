@@ -65,7 +65,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <br>
         Please visit <a href='https://".$_SERVER["HTTP_HOST"]."/c/classhelp_edit?req_id=".$req_id."'>https://".$_SERVER["HTTP_HOST"]."/c/classhelp</a> to view your signed-up students.
         ";
-        sendEmail(getEmail($pdo, $row['requester_id']), $row['teacher_name'], $subject, $message);
+        sendEmail($pdo, getEmail($pdo, $row['requester_id']), $row['teacher_name'], $subject, $message);
     
     } else {
     

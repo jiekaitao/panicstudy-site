@@ -32,7 +32,7 @@ while($row = mysqli_fetch_assoc($result)){
 
     if($survey_sent == 0) {
 
-        sendEmail(
+        sendEmail($pdo, 
             $tutor_email,
             $tutor_name,
             "Your session with ".$tutee_name." has finished", 
@@ -41,7 +41,7 @@ while($row = mysqli_fetch_assoc($result)){
     
     
     
-        sendEmail(
+        sendEmail($pdo, 
             $tutee_email,
             $tutee_name,
             "Completed ".$arr_course_name[$subject]." Tutoring Session with ".$tutor_name."", 
