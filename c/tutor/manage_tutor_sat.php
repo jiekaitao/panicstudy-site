@@ -26,6 +26,15 @@ if(getTutorTrainingStatus($link, $uid) != 2) {
   header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/tutor/start');
   exit();
 }
+
+if (!(getWhiteListBool($link, $_SESSION['cid']) === 1) && in_array($_SESSION['id'], getWhitelistedTutors($pdo, $_SESSION['cid'])) || (getWhiteListBool($link, $_SESSION['domain']) === 0)) {
+  toast("Sorry! You don't have tutoring access", "error");
+  header('Location: '.$return_location.'');
+  exit();
+}
+
+
+
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 

@@ -205,7 +205,7 @@ $club_id = $_SESSION['cid'];
               </tr>
 
 
-              <tr style='background-color: white;'>
+              <!--tr style='background-color: white;'>
                 <td><b>Tutoring Session Length</b></td>
                 <td>The session lengths for subject peer tutoring <b>in minutes</b>. We recommend <b style='color: blueviolet'>40</b> minutes for this value. (Zoom's free maximum meeting time)
                 </td>
@@ -216,7 +216,7 @@ $club_id = $_SESSION['cid'];
                     <br>
                   </center>
                 </td>
-              </tr>
+              </tr-->
 
 
 

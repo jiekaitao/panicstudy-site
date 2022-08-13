@@ -66,16 +66,16 @@ $countSessions = getClubSessionsTaughtCount($link, $_SESSION['cid']);
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">Check Club's Hours (Admin Access)</h1>
+            <h1 class="text-white font-weight-bold">Check Club's Hours</h1>
             <div class="custom-breadcrumbs">
             <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> /</span>
               <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span>/</span>
               <span class="text-white"><strong>Check Hours</strong></span>
               
-              <?php if(getClubStatus($link, $_SESSION['domain']) == 2) { 
+              <?php if(getClubStatus($link, $_SESSION['cid']) == 2) { 
                 //If club is validated by panic study, then they have a logo. ?>
                 <div style='position: absolute'>  
-                  <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php say(getClubLogo($link, $_SESSION['domain'])); ?>" alt="<?php say($club_name_temp); ?>" class="img-fluid rounded">
+                  <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php say(getClubLogo($link, $_SESSION['cid'])); ?>" alt="<?php say($club_name_temp); ?>" class="img-fluid rounded">
                 </div>
               <?php } ?>
             

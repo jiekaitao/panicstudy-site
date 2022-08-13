@@ -19,7 +19,7 @@ if($link === false){
 }
 
  
-if($_SERVER['HTTP_HOST'] != "panicstudy.com") {
+if($_SERVER['HTTP_HOST'] !== "panicstudy.com") {
     mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 }
 

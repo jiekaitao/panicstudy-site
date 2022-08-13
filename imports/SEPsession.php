@@ -1063,7 +1063,7 @@ function endSEPsessionSUBJECT($pdo, $link, $session_id) {
     $totalHours = getTotalHours($link, $tutor_id);
     $unredeemedHours = getUnredeemedHours($link, $tutor_id);
 
-    $newHours = getSessionLength($pdo, $_SESSION['cid'], "subject") * (getSEPmultiplier($link, $cid));
+    $newHours = getAgreedLength($link, $sid) * (getSEPmultiplier($link, $cid));
     $new_totalHours = $totalHours + $newHours;
     $new_unredeemedHours = $unredeemedHours + $newHours;
 

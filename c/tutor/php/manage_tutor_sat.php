@@ -39,6 +39,13 @@ if ($_SERVER['REQUEST_METHOD'] != 'POST') {
 ////////////////// END TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
 
 
+if (!((getWhiteListBool($link, $_SESSION['cid']) === 1) && (in_array($_SESSION['id'], getWhitelistedTutors($pdo, $_SESSION['cid']))) || (getWhiteListBool($link, $_SESSION['cid']) === 0))) {
+    toast("Sorry! You don't have tutoring access", "error");
+    header('Location: '.$return_location.'');
+    exit();
+}
+
+
 
 if(getTutorTrainingStatus($link, $uid) != 2) {
   $_SESSION['red_general'] = "Sorry, you can't tutor SAT yet because you didn't complete the mandatory SAT/ACT tutor training.";

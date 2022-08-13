@@ -784,7 +784,6 @@ function getSEPmultiplier($link, $club_id)
 function updateClubStatus($link, $newStatus, $club_id)
 {
 
-    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "UPDATE clubs SET status = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ss", $param_status, $param_id);
@@ -829,7 +828,6 @@ function updateSessionLength($pdo, $club_id, $newLength, $type)
 function updateSEPtimeMultiplier($link, $newMultiplier, $club_id)
 {
 
-    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
     $sql = "UPDATE clubs SET sep_time_multiplier = ? WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ds", $param_multiplier, $param_cid);
