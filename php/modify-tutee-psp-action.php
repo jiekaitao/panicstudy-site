@@ -124,6 +124,9 @@ foreach($arr as $input_arr) {
             if(($array['S'] == "G") && ($color == "green")) {
                 //if green before, and green now, then archive
                 $new_status = "P";
+            } elseif(($array['S'] == "Y") && ($color == "green")) {
+                //if yellow before, and green now, then archive
+                $new_status = "P";
             }
 
             $mode = "replace";

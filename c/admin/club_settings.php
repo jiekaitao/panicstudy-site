@@ -376,7 +376,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                 <center>
                   <!-- Rounded switch -->
 
-                  <label class="switch" id='setting3'>
+                  <label class="switch" id='setting4'>
                     <?php if (getSEPsatBool($link, $_SESSION['cid'])) { ?>
                       <input type="checkbox" id="enable_sat" name="enable_SAT" value="y" checked>
                     <?php } else { ?>
@@ -609,7 +609,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
   <?php
 
-  for ($i = 1; $i <= 2; $i++) { ?>
+  for ($i = 1; $i <= 5; $i++) { ?>
 
     const <?php echo 'setting' . $i; ?> = document.getElementById('<?php echo 'setting' . $i; ?>');
 
@@ -750,4 +750,9 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
     })
   </script>
 <?php } ?>
+
+
+
+
+
 <?php include($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>

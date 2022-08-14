@@ -596,7 +596,7 @@ $timeDifference = ($timeOutput - getSessionLength($pdo, $_SESSION['cid'], "SAT")
                       <li>If the tutee had some trouble, for example, then the "Fair" option should be selected. This would push the due
                         date for the question to be in <b>4 days</b>.</li>
                       <li>If the tutee answered it on their first try and did not have any trouble then the "Good" option should be selected. 
-                        This would push the due date for the question to be in <b>7 days</b>. </li>
+                        This would push the due date for the question to be in <b>30 days</b>. </li>
                       <li>If, two sessions later, the tutee answered it again on their first try and you select "Good," then the 
                         question will be <b style='color: midnightblue;'>archived</b>. (<i>More information about these options will come in step 5.</i>)</li>
                         <li>Questions that are <b style='color: midnightblue;'>archived</b> will no longer be in the circulation of 
@@ -1077,10 +1077,12 @@ $timeDifference = ($timeOutput - getSessionLength($pdo, $_SESSION['cid'], "SAT")
 
             <ul>
             <!--li>If a tutee got the question right <u>and</u> you picked on them to explain their answer <u>and</u> that tutee explained it <u>perfectly</u> using the Feynman Technique, mark it <b style='color: purple;'>purple</b>. (Archive question)</li-->
-              <li>If they got the question right, mark it as a <b style='color: green;'>green</b>. (Review in 7 days.)
+              <li>If they got the question right, mark it as a <b style='color: green;'>green</b>. (Review in 30 days.)
                 <ul>
                   <li>
-                  Two consecutive greens across two sessions will archive the question for that tutee. (The system will do this for you)
+                  Two consecutive greens across two sessions will archive the question for that tutee. (The system will archive the question for you.)
+                  <br>
+                  Similarly, a yellow followed by a green will archive the question for that tutee. (The system will archive the question for you.)
                   </li>
                   <li>
                   If the tutee has never seen this question before and they got it right, the system will automatically archive it for them.

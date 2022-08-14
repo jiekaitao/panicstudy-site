@@ -584,9 +584,9 @@ function getPSPdueQuestions($link, $uid) {
                 }
 
                 if($color == "G") {
-                    //Green Question. Review if has been 168 hours (7 days)
+                    //Green Question. Review if has been 30 days
                     //Append the question and its associated info
-                    if((time() - $lastTime) >= 604800) {
+                    if((time() - $lastTime) >= 2592000) {
                         array_push($return_array, $array);
                     }
                 }
