@@ -601,7 +601,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
     checkWhitelist();
     checkSAT();
     checkSubject();
-  }, 100);
+  }, 300);
 
 
 
