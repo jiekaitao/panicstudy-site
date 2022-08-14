@@ -390,7 +390,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
                   <div id='show_sat'>
 
-                    <?php if (getWhiteListBool($link, $_SESSION['cid'])) { ?>
+                    <?php if (getSEPsatBool($link, $_SESSION['cid'])) { ?>
 
                       <hr>
                       <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/sat_tutoring" target="_blank">SAT Tutoring Settings<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
@@ -462,7 +462,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
                   <div id='show_subject'>
 
-                    <?php if (getWhiteListBool($link, $_SESSION['cid'])) { ?>
+                    <?php if (getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
 
                       <hr>
                       <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/subject_tutoring" target="_blank">Subject Tutoring Settings<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
