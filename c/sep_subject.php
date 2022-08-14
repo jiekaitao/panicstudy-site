@@ -1,6 +1,4 @@
 <?php
-$setting_bypass = false;
-
 session_start();
 
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
@@ -340,18 +338,11 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
               <div class="contentBx" style='background-color: #1e1e63;'>
                 <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
 
-                <?php
-
-                if ($setting_bypass) { ?>
                   <h2>Enlist/Standby as a Subject Tutor</h2>
-                <?php } else { ?>
-                  <h2>Become a Subject Tutor</h2>
-                <?php } ?>
 
                 <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
                 <div class="size">
 
-                  <?php if ($setting_bypass) { ?>
                     <h3>Tutor</h3>
 
                     <div <?php if (!getSEPsubjectBool($link, $_SESSION['cid'])) { ?> style='pointer-events: none; opacity: 0.3' <?php } ?>>
@@ -368,20 +359,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                       <?php } ?>
 
                     </div>
-
-
-                    <!--span style='width: 204px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Review Training</span-->
-
-                  <?php } else {
-                    //Neither club bypass (admin disabled tutor whitelisting) nor tutor has access is true 
-                  ?>
-
-                    <h3>Peer Tutor Permissions</h3>
-
-                    <span style='width: 708px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Find Out More</span>
-
-                  <?php } ?>
-
                 </div>
               </div>
             </div>
