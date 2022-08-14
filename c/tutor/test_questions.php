@@ -31,7 +31,7 @@
          "type":"multiple",
          "difficulty":"easy",
          "question":"What does the acronym, ASF, stand for?",
-         "correct_answer":"Active Participation, Spaced Repetition, and Feynman Technique",
+         "correct_answer":"Active Studying, Spaced Repetition, and Feynman Technique",
          "incorrect_answers":[
             "Active Studying, Spaced Repetition, and Feynman Technique",
             "Automatic Participation, Single Speaker, Fair Points",

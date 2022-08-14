@@ -561,9 +561,9 @@ $timeDifference = ($timeOutput - getSessionLength($pdo, $_SESSION['cid'], "SAT")
             <br>
                 <ul>   
                   <li><b>Neural connections</b> are a big component to memory.</li>
-                  <li><b>Active participation</b> increases neural activity, which increases the likelihood for stronger neural
+                  <li><b>Active Studying</b> increases neural activity, which increases the likelihood for stronger neural
                   connections to form.</li>
-                  <li><b>Active participation</b> also increases focus.</i></li>
+                  <li><b>Active Studying</b> also increases focus.</i></li>
                   <li>Better neural connections = better SAT&reg; scores, no?</li>
                 </ul>
             </li>
@@ -1214,7 +1214,7 @@ $timeDifference = ($timeOutput - getSessionLength($pdo, $_SESSION['cid'], "SAT")
                       <li><b>When you are the active tutor</b>, share your screen containing the SAT/ACT question
                              that is highlighted from the question pool. Give your tutees some time to answer the question.
                              Your tutees will private chat you their answer. Pick someone who got the question right to explain
-                             his/her thought process. (Promoting active participation and the Feynman technique.)  </li>
+                             his/her thought process. (Promoting Active Studying and the Feynman technique.)  </li>
                       <li><b>When you are not the active tutor</b>, rate your tutee's ability to solve the previous question you administered.</li>
                       <!--li><b>When the session ends</b>, fill out the post-session progress surveys for each tutee.</li-->
                     </ol>
