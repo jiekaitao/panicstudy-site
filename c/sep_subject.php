@@ -324,9 +324,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
       <br>
       <br>
       <br>
-      <br>
-      <br>
-      <br>
 
       <div class="container" style='position: relative; left: 105px; width: 1200px;'>
         <div class="row align-items-center">
