@@ -324,6 +324,9 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
       <br>
       <br>
       <br>
+      <br>
+      <br>
+      <br>
 
       <div class="container" style='position: relative; left: 105px; width: 1200px;'>
         <div class="row align-items-center">
@@ -360,14 +363,13 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
               </div>
             </div>
 
-            <?php if ($setting_bypass) { ?>
+
               <hr>
               <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring (SAT / ACT / Subject)<br>
               <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
               <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
               <i>Hover over the card that pertains to you. Click on "Manage Settings" to enlist / standby.</i>
               <hr>
-            <?php } ?>
 
 
           </div>
