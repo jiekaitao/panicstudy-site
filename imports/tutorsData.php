@@ -173,19 +173,30 @@ function getTutorProfile($link, $user_id) {
     mysqli_stmt_store_result($stmt);
     mysqli_stmt_bind_result($stmt, $result);
     mysqli_stmt_fetch($stmt);
-    if($result == null) {
-        //If the subjects list is null, then the club has ALL subjects available for tutors to select.
-        return null;
+    if(empty($result)) {
+
+        require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+        require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
+
+        $array_data = array();
+
+        $subjectsCount = sizeof(getSEP_subjects_list($link, getClubIDfromUserID($link, $user_id)));
+        for($i = 0; $i < $subjectsCount; $i++) {
+            array_push($array_data, 0);
+        }
+
     } else {
 
         if(mysqli_stmt_num_rows($stmt) == 1){
 
             $array_data = json_decode($result, true);
-            return($array_data);
         
         }
 
     }
+
+    return($array_data);
+
 }
 
 

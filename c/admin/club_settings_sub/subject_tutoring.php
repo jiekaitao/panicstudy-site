@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en">
 
-<?php 
+<?php
 session_start();
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 // Check if the user is logged in, if not then redirect to login page.
 checkLI("login");
 
-if($_SESSION['status'] != "admin") {
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+if ($_SESSION['status'] != "admin") {
+  header('Location: https://' . $_SERVER["HTTP_HOST"] . '');
 }
 
 $_SESSION['page'] = 'Subject Tutoring Settings';
 $displayHeadFoot = false;
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 $club_id = $_SESSION['cid'];
 
@@ -30,72 +30,302 @@ $club_id = $_SESSION['cid'];
 
 
 <style>
-#myInput {
-  background-image: url('/css/searchicon.png'); /* Add a search icon to input */
-  background-position: 10px 12px; /* Position the search icon */
-  background-repeat: no-repeat; /* Do not repeat the icon image */
-  width: 100%; /* Full-width */
-  font-size: 16px; /* Increase font-size */
-  padding: 12px 20px 12px 40px; /* Add some padding */
-  border: 1px solid #ddd; /* Add a grey border */
-  margin-bottom: 12px; /* Add some space below the input */
-}
 
-#myTable {
-  border-collapse: collapse; /* Collapse borders */
-  width: 100%; /* Full-width */
-  border: 1px solid #ddd; /* Add a grey border */
-  font-size: 18px; /* Increase font-size */
-}
+  .wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 1 both;animation:wobble-hor-bottom .6s 1 both}
+  @-webkit-keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}@keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}
 
-#myTable th, #myTable td {
-  text-align: left; /* Left-align text */
-  padding: 12px; /* Add padding */
-}
 
-#myTable tr {
-  /* Add a bottom border to all table rows */
-  border-bottom: 1px solid #ddd; 
-}
 
-#myTable tr.header, #myTable tr:hover {
-  /* Add a grey background color to the table header and on hover */
-  background-color: #f1f1f1;
-}
+    .btn {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    /*Other styles*/
+    }
+
+    table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+    }
+
+    td, th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+    }
+
+    tr:nth-child(even) {
+    background-color: #dddddd;
+    }
+
+    select {
+
+  /* styling */
+  background-color: white;
+  border: thin solid black;
+  border-radius: 4px;
+  display: inline-block;
+  font: inherit;
+  line-height: 1.5em;
+  padding: 0.5em 3.5em 0.5em 1em;
+
+  /* reset */
+
+  margin: 0;      
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  }
+
+
+  /* arrows */
+
+  select.classic {
+  background-image:
+    linear-gradient(45deg, transparent 50%, green 50%),
+    linear-gradient(135deg, green 50%, transparent 50%),
+    linear-gradient(to right, lime, lime);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    100% 0;
+  background-size:
+    5px 5px,
+    5px 5px,
+    2.5em 2.5em;
+  background-repeat: no-repeat;
+  }
+
+  select.classic:focus {
+  background-image:
+    linear-gradient(45deg, white 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, white 50%),
+    linear-gradient(to right, gray, gray);
+  background-position:
+    calc(100% - 15px) 1em,
+    calc(100% - 20px) 1em,
+    100% 0;
+  background-size:
+    5px 5px,
+    5px 5px,
+    2.5em 2.5em;
+  background-repeat: no-repeat;
+  border-color: grey;
+  outline: 0;
+  }
+
+
+
+
+  select.round {
+  background-image:
+    linear-gradient(45deg, transparent 50%, gray 50%),
+    linear-gradient(135deg, gray 50%, transparent 50%),
+    radial-gradient(#ddd 70%, transparent 72%);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    calc(100% - .5em) .5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1.5em 1.5em;
+  background-repeat: no-repeat;
+  }
+
+  select.round:focus {
+  background-image:
+    linear-gradient(45deg, white 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, white 50%),
+    radial-gradient(gray 70%, transparent 72%);
+  background-position:
+    calc(100% - 15px) 1em,
+    calc(100% - 20px) 1em,
+    calc(100% - .5em) .5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1.5em 1.5em;
+  background-repeat: no-repeat;
+  border-color: green;
+  outline: 0;
+  }
+
+
+
+
+
+  select.minimal {
+  background-image:
+    linear-gradient(45deg, transparent 50%, gray 50%),
+    linear-gradient(135deg, gray 50%, transparent 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    calc(100% - 2.5em) 0.5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+  background-repeat: no-repeat;
+  }
+
+  select.minimal:focus {
+  background-image:
+    linear-gradient(45deg, green 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, green 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 15px) 1em,
+    calc(100% - 20px) 1em,
+    calc(100% - 2.5em) 0.5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+  background-repeat: no-repeat;
+  border-color: green;
+  outline: 0;
+  }
+
+
+  select:-moz-focusring {
+  color: transparent;
+  text-shadow: 0 0 0 #000;
+  }
+
+  #myInput2 {
+    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
+    background-position: 10px 12px; /* Position the search icon */
+    background-repeat: no-repeat; /* Do not repeat the icon image */
+    width: 100%; /* Full-width */
+    font-size: 16px; /* Increase font-size */
+    padding: 12px 20px 12px 40px; /* Add some padding */
+    border: 1px solid #ddd; /* Add a grey border */
+    margin-bottom: 12px; /* Add some space below the input */
+    }
+
+    #myTable2 {
+    border-collapse: collapse; /* Collapse borders */
+    width: 100%; /* Full-width */
+    border: 1px solid #ddd; /* Add a grey border */
+    font-size: 18px; /* Increase font-size */
+    }
+
+    #myTable2 th, #myTable2 td {
+    text-align: left; /* Left-align text */
+    padding: 12px; /* Add padding */
+    }
+
+    #myTable2 tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd; 
+    }
+
+    #myTable2 tr.header, #myTable2 tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+    }
+
+    .pane {
+      display: inline-block;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      max-height: 600px;
+      width: 1170px;
+    }
+
+    #myInput {
+    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
+    background-position: 10px 12px; /* Position the search icon */
+    background-repeat: no-repeat; /* Do not repeat the icon image */
+    width: 100%; /* Full-width */
+    font-size: 16px; /* Increase font-size */
+    padding: 12px 20px 12px 40px; /* Add some padding */
+    border: 1px solid #ddd; /* Add a grey border */
+    margin-bottom: 12px; /* Add some space below the input */
+    }
+
+    #myTable {
+    border-collapse: collapse; /* Collapse borders */
+    width: 100%; /* Full-width */
+    border: 1px solid #ddd; /* Add a grey border */
+    font-size: 18px; /* Increase font-size */
+    }
+
+    #myTable th, #myTable td {
+    text-align: left; /* Left-align text */
+    padding: 12px; /* Add padding */
+    }
+
+    #myTable tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd; 
+    }
+
+    #myTable tr.header, #myTable tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+    }
+
+    table {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    td, th {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 8px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #dddddd;
+    }
+
+
+
 </style>
 
 
 <!-- HOME -->
 <section class="section-hero overlay inner-page bg-image" style="background-color: darkblue;" id="home-section">
-    <div class="container">
+  <div class="container">
     <div class="row">
-        <div class="col-md-7">
+      <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Subject Tutoring Settings</h1>
         <div class="custom-breadcrumbs">
-        This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
+          This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
         </div>
-        </div>
+      </div>
     </div>
-    </div>
+  </div>
 </section>
 
-      <style>
-        table {
-          font-family: arial, sans-serif;
-          border-collapse: collapse;
-          width: 100%;
-        }
+<style>
+  table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
 
-        td, th {
-          border: 1px solid #dddddd;
-          text-align: left;
-          padding: 8px;
-        }
+  td,
+  th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
 
-        tr:nth-child(even) {
-          background-color: #dddddd;
-        }
-      </style>
+  tr:nth-child(even) {
+    background-color: #dddddd;
+  }
+</style>
 
 
 
@@ -118,104 +348,127 @@ $club_id = $_SESSION['cid'];
 <br>
 <br>
 <section class="site-section" id="accordion" style='position: relative; bottom: 200px;'>
-      <div class="container">
-        
-        <div class="row accordion justify-content-center block__76208">
-          <div class="col-lg-12 ml-auto">
-            <b>Managing one-on-one Subject Tutoring Sessions</b>
-            <br>
-            <p>Panic Study is still in a developmental phase. Please let us know what settings you think should be added! We are learning as we go. </p>
+  <div class="container">
 
-            <table id="myTable">
-              <tr class="header">
-                <th style="width:40%;">Setting</th>
-                <th style="width:40%;">Description</th>
-                <th style="width:20%;">Value</th>
-              </tr>
+    <div class="row accordion justify-content-center block__76208">
+      <div class="col-lg-12 ml-auto">
+        <b>Managing Your School's Tutorable Subjects</b>
+        <br>
+        <p>Please note that removing a subject when a student is tutoring that subject will <u>not cancel</u> the tutoring session.</p>
 
-            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveSubjectSettings.php" method="post">
-            <!--input type="hidden" id="postType" name="postType" value="SAT"-->
+        <table id="myTable">
+
+          <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveSubjectSettings.php" method="post">
 
             <!-- Special pencil button -->
             <div style='position: absolute;'>
-            <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;">
+              <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;">
                 <div>
-                    <div class="pencil"></div>
-                    <div class="folder">
-                        <div class="top">
-                            <svg viewBox="0 0 24 27">
-                                <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
-                            </svg>
-                        </div>
-                        <div class="paper"></div>
+                  <div class="pencil"></div>
+                  <div class="folder">
+                    <div class="top">
+                      <svg viewBox="0 0 24 27">
+                        <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
+                      </svg>
                     </div>
+                    <div class="paper"></div>
+                  </div>
                 </div>
                 Save Settings
-            </button>
+              </button>
             </div>
 
-              <!--tr style='background-color: white;'>
-                  <td><b>Require Document Sharing</b></td>
-                  <td>Have your tutees share specific classwork/homework documents with your tutors. Tutors can use the document to teach and pre-emptively refreshen themselves on the tutoring topic.
-              </td>
-                  
-                  <td>
-                    <center>
-                    <i style='font-size: 75%;'>(As of now, tutees are mandated to share either what topic they are learning and/or a worksheet to go over with the tutor.)</i>
-                      <br>
-                    </center>
-                  </td>
-              </tr-->
+        <!--input type="text" style='width: 94.75%;' id="myInput2" onkeyup="displayTable()" placeholder="Search for courses.."-->
 
+        <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc' id='setting2'>
+          <table id="myTable2">
+            <tr class="header">
+              <th style="width:40%;">Course Name <span style='color: red;'>*</span></th>
+              <th style="width:40%;">Description</th>
+              <th style="width:20%;"></th>
+            </tr>
+
+
+            <?php
+            //$as is array subjects
+            $as = getSEP_subjects_list($link, $_SESSION['cid']);
+
+            $i = 0;
+            foreach ($as as $subject_arr) { 
+              if($subject_arr['A'] == 1) { ?>
 
               <tr style='background-color: white;'>
-                  <td><b>Change Subjects List</b></td>
-                  <td>This is the list of subjects that tutors can tutor in your school.
-              </td>
-                  
-                  <td>
-                    <center>
-                    <i style='font-size: 75%;'>(As of now, you cannot change the subject list. We will add more customizability soon. This is our first priority!)</i>
-                      <br>
-                    </center>
-                  </td>
+                <td><input type='text' style='margin: 15px; border-radius: 5px; border-width: 1px; width: 350px;' id="myInput1" name='<?php say($i.".S") ?>' value='<?php say($subject_arr['S']); ?>' placeholder='Ex. Algebra I (CP / H) (Required)'></td>
+                <td><textarea type='text' cols='50' style='margin: 15px; border-radius: 5px; border-width: 1px;' name='<?php say($i.".D") ?>' placeholder='Ex. Recommended good understanding of Algebra II. (Required)'><?php say($subject_arr['D']); ?></textarea></td>
+                <td><button type="button" class="btn" style="max-height: 80px; width: 120px; background-color: darkblue;"><span style='color: white;'>Unpause Listing</span></button></td>
               </tr>
 
+            <?php $i++;
+              }
+            }  ?>
 
-              <!--tr style='background-color: white;'>
-                <td><b>Tutoring Session Length</b></td>
-                <td>The session lengths for subject peer tutoring <b>in minutes</b>. We recommend <b style='color: blueviolet'>40</b> minutes for this value. (Zoom's free maximum meeting time)
-                </td>
-                  
-                <td>
+
+          </form>
+          </table>
+
+
+          <br>
+        <div class="section full-height">
+          <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn" />
+          <label for="modal-btn" style='width: 100.5%; background-color: #2cbe4e;'>ADD SUBJECT ( <i class="fa fa-plus"></i> )</label>
+          <div class="modal">
+            <div class="modal-wrap">
+              <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn" />
+              <div style='position: relative; top: 25px'>
+                <center>
+                  <h3>Add a Tutor</h3>
+                </center>
+                <span style='position: relative; left: 20px;'>
+                  <br>
+                  <center><b style='position: relative; right: 20px;'>IMPORTANT</b></center>
+                  <ul>
+                    <li>Tutors WILL be notified by email ONLY if
+                      <br>they are registered and email-verified.
+                    </li>
+                  </ul>
+                </span>
+                <hr>
+
+                <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/add_subject" method="post">
                   <center>
-                    <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="session_length_subject" placeholder="Session Time Length" value="<?php say(getSessionLength($pdo, $_SESSION['cid'], "subject")); ?>">
                     <br>
+                    <label for="subject">Subject Name & Levels <span style='color: red;'>*</span></label>
+                    <input type="text" id="subject" name="subject" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" Ex. Physics (CP / H)" maxlength='100' required>
+                    <br>
+                    <br>
+                    <label for="description">Subject Description / Recommendations <span style='color: red;'>*</span></label>
+                    <textarea type="text" id="description"  rows='4' name="description" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder='Ex. Recommended 93+ in Physics H or a 4+ in AP Physics. Must have a good understanding of kinematic equations and vector mathematics.' maxlength='500' required></textarea>
+                    <br>
+                    <br>
+                    <input type="submit" value="ADD SUBJECT" style='height: 40px; width: 120px;' class="label bg-green text-uppercase">
                   </center>
-                </td>
-              </tr-->
+                </form>
+                <a href="#">
+                  <center><label for="modal-btn"><span style='height: 40px; width: 80px;' class="label bg-gray text-uppercase"><span style="position: relative; top: 12px;">CANCEL</span></span></label>
+                </a>
+                <br>
+                <br>
+              </div>
+            </div>
+          </div>
 
-
-
-
-
-
-
-
-
-
-              </form>
-            </table>
 
           </div>
 
-          <br>
         </div>
 
-        
+        <br>
       </div>
+
+
     </div>
-  </section>
+  </div>
+</section>
 
 
 
@@ -225,44 +478,70 @@ $club_id = $_SESSION['cid'];
 
 
 <script>
-    count = 0;
-
-function getEventType(event) {
-  if(count == 0) {
 
 
-    $.toast({
+/*
+function displayTable() {
+    // Declare variables 
+    var input, filter, table, tr, td, i, txtValue;
+    input = document.getElementById("myInput2");
+    filter = input.value.toUpperCase();
+    table = document.getElementById("myTable2");
+    tr = table.getElementsByTagName("tr");
+
+    // Loop through all table rows, and hide those who don't match the search query
+    for (i = 0; i < tr.length; i++) {
+      td = tr[i].getElementsByTagName("td")[0];
+      if (td) {
+        txtValue = td.textContent || td.innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+          tr[i].style.display = "";
+        } else {
+          tr[i].style.display = "none";
+        }
+      } 
+    }
+  }*/
+
+  
+  count = 0;
+
+  function getEventType(event) {
+    if (count == 0) {
+
+
+      $.toast({
         heading: 'Reminder',
         text: 'Please remember to save your settings using the "save" button at the top.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
         hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
+        textAlign: 'left', // Text alignment i.e. left, right or center
+        loader: true, // Whether to show loader or not. True by default
+      })
 
 
 
 
 
 
+    }
+    count++;
   }
-  count++;
-}
 
 
-document.addEventListener('keypress', getEventType, false); // second
+  document.addEventListener('keypress', getEventType, false); // second
 
 
 
 
-// Enable navigation prompt
-window.onbeforeunload = function() {
+  // Enable navigation prompt
+  window.onbeforeunload = function() {
     return true;
-};
-// Remove navigation prompt
-window.onbeforeunload = null;
+  };
+  // Remove navigation prompt
+  window.onbeforeunload = null;
 </script>
 
 
@@ -270,25 +549,25 @@ window.onbeforeunload = null;
 
 
 
-<?php if($_SESSION['informationUpdated']=="true") { 
-$_SESSION['informationUpdated']="null";
-//Origin: saveclubsettings.php
+<?php if ($_SESSION['informationUpdated'] == "true") {
+  $_SESSION['informationUpdated'] = "null";
+  //Origin: saveclubsettings.php
 ?>
-<script>
-$.toast({
-text: "Information Updated", // Text that is to be shown in the toast
-heading: 'Success!', // Optional heading to be shown on the toast
-icon: 'success', // Type of toast icon
-showHideTransition: 'slide', // fade, slide or plain
-allowToastClose: true, // Boolean value true or false
-hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-textAlign: 'left',  // Text alignment i.e. left, right or center
-loader: true,  // Whether to show loader or not. True by default
-loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
+  <script>
+    $.toast({
+      text: "Information Updated", // Text that is to be shown in the toast
+      heading: 'Success!', // Optional heading to be shown on the toast
+      icon: 'success', // Type of toast icon
+      showHideTransition: 'slide', // fade, slide or plain
+      allowToastClose: true, // Boolean value true or false
+      hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+      stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+      position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+      textAlign: 'left', // Text alignment i.e. left, right or center
+      loader: true, // Whether to show loader or not. True by default
+      loaderBg: '#9ec600', // Background color of the toast loader
+    });
+  </script>
 <?php } ?>
 
 
@@ -301,4 +580,4 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 
 
 
-<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); ?>
+<?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>

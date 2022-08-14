@@ -164,7 +164,7 @@ $club_id = $_SESSION['cid'];
       <div class="col-lg-12 ml-auto">
         <b>Managing Group SAT&reg; Sessions</b>
         <br>
-        <p>Panic Study is still in a developmental phase. Please let us know what settings you think should be added! We are learning as we go. </p>
+        <p>Anything missing? Please let us know what settings you think should be added. </p>
 
         <table id="myTable">
           <tr class="header">

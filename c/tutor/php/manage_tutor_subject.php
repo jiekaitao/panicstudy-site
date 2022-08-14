@@ -5,7 +5,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/matchmake_sat.php");
 checkLI("login");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutor/manage_tutor_subject";
@@ -88,17 +87,25 @@ $arr_tp = array();
 $arr_as = getSEP_subjects_list($link, $_SESSION['cid']);
 
 $has_at_least_one_course = 0;
-for($i = 0; $i <= 46; $i++) {
 
-    if($_POST[$i] == ''.$i.'.0') {array_push($arr_tp, 0);}
-    if($_POST[$i] == ''.$i.'.1') {array_push($arr_tp, 1); $has_at_least_one_course = 1;}
-    if($_POST[$i] == ''.$i.'.2') {array_push($arr_tp, 2); $has_at_least_one_course = 1;}
+$i = 0;
+foreach($arr_as as $subject_arr) { 
 
-    if((null == $_POST[$i]) || !isset($_POST[$i])) {array_push($arr_tp, 0);}
+    if($subject_arr['A'] == 1) {
+
+        if($_POST[$i] == '0') {array_push($arr_tp, 0);}
+        if($_POST[$i] == '1') {array_push($arr_tp, 1); $has_at_least_one_course = 1;}
+        if($_POST[$i] == '2') {array_push($arr_tp, 2); $has_at_least_one_course = 1;}
+
+        if((null === $_POST[$i]) || !isset($_POST[$i])) {array_push($arr_tp, 0);}
+
+        $i++;
+
+    } else {
+        array_push($arr_tp, 0);
+    }
 
 }
-
-
 
     
 

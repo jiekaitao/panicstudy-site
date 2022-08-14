@@ -7,7 +7,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 checkLI("login");
 
 if ($_SESSION['status'] !== "admin") {
-    header('Location: https://' . $_SERVER["HTTP_HOST"] . '');
+  header('Location: https://' . $_SERVER["HTTP_HOST"] . '');
 }
 
 
@@ -21,71 +21,71 @@ $club_id = $_SESSION['cid'];
 ?>
 
 <style>
-    #myInput {
-        background-image: url('/css/searchicon.png');
-        /* Add a search icon to input */
-        background-position: 10px 12px;
-        /* Position the search icon */
-        background-repeat: no-repeat;
-        /* Do not repeat the icon image */
-        width: 100%;
-        /* Full-width */
-        font-size: 16px;
-        /* Increase font-size */
-        padding: 12px 20px 12px 40px;
-        /* Add some padding */
-        border: 1px solid #ddd;
-        /* Add a grey border */
-        margin-bottom: 12px;
-        /* Add some space below the input */
-    }
+  #myInput {
+    background-image: url('/css/searchicon.png');
+    /* Add a search icon to input */
+    background-position: 10px 12px;
+    /* Position the search icon */
+    background-repeat: no-repeat;
+    /* Do not repeat the icon image */
+    width: 100%;
+    /* Full-width */
+    font-size: 16px;
+    /* Increase font-size */
+    padding: 12px 20px 12px 40px;
+    /* Add some padding */
+    border: 1px solid #ddd;
+    /* Add a grey border */
+    margin-bottom: 12px;
+    /* Add some space below the input */
+  }
 
-    #myTable {
-        border-collapse: collapse;
-        /* Collapse borders */
-        width: 100%;
-        /* Full-width */
-        border: 1px solid #ddd;
-        /* Add a grey border */
-        font-size: 18px;
-        /* Increase font-size */
-    }
+  #myTable {
+    border-collapse: collapse;
+    /* Collapse borders */
+    width: 100%;
+    /* Full-width */
+    border: 1px solid #ddd;
+    /* Add a grey border */
+    font-size: 18px;
+    /* Increase font-size */
+  }
 
-    #myTable th,
-    #myTable td {
-        text-align: left;
-        /* Left-align text */
-        padding: 12px;
-        /* Add padding */
-    }
+  #myTable th,
+  #myTable td {
+    text-align: left;
+    /* Left-align text */
+    padding: 12px;
+    /* Add padding */
+  }
 
-    #myTable tr {
-        /* Add a bottom border to all table rows */
-        border-bottom: 1px solid #ddd;
-    }
+  #myTable tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd;
+  }
 
-    #myTable tr.header,
-    #myTable tr:hover {
-        /* Add a grey background color to the table header and on hover */
-        background-color: #f1f1f1;
-    }
+  #myTable tr.header,
+  #myTable tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+  }
 
-    table {
-        font-family: arial, sans-serif;
-        border-collapse: collapse;
-        width: 100%;
-    }
+  table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
 
-    td,
-    th {
-        border: 1px solid #dddddd;
-        text-align: left;
-        padding: 8px;
-    }
+  td,
+  th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
 
-    tr:nth-child(even) {
-        background-color: #dddddd;
-    }
+  tr:nth-child(even) {
+    background-color: #dddddd;
+  }
 </style>
 
 
@@ -96,16 +96,16 @@ $club_id = $_SESSION['cid'];
 
 <!-- HOME -->
 <section class="section-hero overlay inner-page bg-image" style="background-color:lightslategray;" id="home-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-7">
-                <h1 class="text-white font-weight-bold">Whitelisting Tutors</h1>
-                <div class="custom-breadcrumbs">
-                    This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
-                </div>
-            </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-7">
+        <h1 class="text-white font-weight-bold">Whitelisting Tutors</h1>
+        <div class="custom-breadcrumbs">
+          This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
         </div>
+      </div>
     </div>
+  </div>
 </section>
 
 
@@ -141,27 +141,23 @@ $club_id = $_SESSION['cid'];
           <?php
           $whitelist = getWhitelistedTutors($pdo, $club_id);
 
-          if(!empty($whitelist)) {
-            foreach($whitelist as $tutor) { ?>
+          if (!empty($whitelist)) {
+            foreach ($whitelist as $tutor) { ?>
 
-                <tr>
-                    <td><?php say(getName($link, $tutor)); ?></td>
-                    <td><?php say(getEmail($pdo, $tutor)); ?></td>
+              <tr>
+                <td><?php say(getName($link, $tutor)); ?></td>
+                <td><?php say(getEmail($pdo, $tutor)); ?></td>
 
                 <td>
-                    <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_tutor?id=<?php say($tutor); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
+                  <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_tutor?id=<?php say($tutor); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
                 </td>
-                </tr>
+              </tr>
 
-            <?php } 
-          } else { 
+          <?php }
+          } else {
 
-          echo "<tr><td colspan='6'><center>No Tutors Whitelisted</center></td></tr>";
-
-
-
-
-        } ?>
+            echo "<tr><td colspan='6'><center>No Tutors Whitelisted</center></td></tr>";
+          } ?>
         </table>
         <br>
         <div class="section full-height">
@@ -175,11 +171,12 @@ $club_id = $_SESSION['cid'];
                   <h3>Add a Tutor</h3>
                 </center>
                 <span style='position: relative; left: 20px;'>
-                <br>
+                  <br>
                   <center><b style='position: relative; right: 20px;'>IMPORTANT</b></center>
                   <ul>
-                    <li>Tutors WILL be notified by email ONLY if 
-                        <br>they are registered and email-verified.</li>
+                    <li>Tutors WILL be notified by email ONLY if
+                      <br>they are registered and email-verified.
+                    </li>
                   </ul>
                 </span>
                 <hr>
@@ -204,7 +201,6 @@ $club_id = $_SESSION['cid'];
                 </form>
                 <a href="#">
                   <center><label for="modal-btn"><span style='height: 40px; width: 80px;' class="label bg-gray text-uppercase"><span style="position: relative; top: 12px;">CANCEL</span></span></label>
-                    <center>
                 </a>
                 <br>
               </div>

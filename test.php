@@ -1,37 +1,26 @@
 <?php
 session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
 
-?>
+$subject = [
+    [
+        "S" => "Algebra",
+        "D" => "Description",
+        "A" => "1"
+    ],
+    [
+        "S" => "Algebra II",
+        "D" => "Description II",
+        "A" => "1"
+    ]
+];
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<?php showAdminsTable($pdo, $_SESSION['cid']); ?>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-
-
-
-
-
-
-<?php
-
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");
+$stmt = $pdo->prepare('UPDATE clubs SET sep_subjects_list = ?');
+$stmt->execute([json_encode($subject)]);
+$number_of_rows = $stmt->rowCount(); 
+$row = $stmt->fetch();
+$stmt->closeCursor();
 
 

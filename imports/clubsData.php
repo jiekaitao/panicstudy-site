@@ -1008,18 +1008,16 @@ function getSEP_subjects_list($link, $club_id)
     mysqli_stmt_bind_result($stmt, $result);
     mysqli_stmt_fetch($stmt);
     if ($result == null) {
-        //If the subjects list is null, then the club has ALL subjects available for tutors to select.
-        $return = array();
-        for ($i = 0; $i <= 48; $i++) {
-            array_push($return, 1);
-        }
-        return $return;
+        //The subject array cannot be null
+        //There msut be at least one tutorable subject in order for the school to enable subject tutoring.
+        return false;
     } else {
 
         if (mysqli_stmt_num_rows($stmt) == 1) {
 
             $array_data = json_decode($result, true);
             return ($array_data);
+            
         }
     }
 }
