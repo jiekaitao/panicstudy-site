@@ -472,13 +472,19 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
   <?php } else { ?>
 
     <div style='position: relative; bottom: 380px;'>
-      <hr>
-      <b>How can I tutor?</b>
+        <hr>
+        <b>How can I tutor?</b>
+        <br>
+        At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admin to learn more.
+        <br>
+        <br>
+        <?php showAdminsTable($pdo, $_SESSION['cid']); ?>
+        <hr>
+      </div>
       <br>
-      At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admin to learn more.
-      <hr>
-    </div>
-
+      <br>
+      <br>
+      <br>
   <?php } ?>
 
   </div>

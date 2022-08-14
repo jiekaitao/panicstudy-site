@@ -272,7 +272,7 @@ function getTotalSessionsTutored($pdo, $uid, $type) {
 
 
 //SAT
-function addSEPsessionSAT($link, $id_tutor_math, $id_tutor_grammar, $id_tutee, $time_stamp, $math_tutor_rating, $grammar_tutor_rating, $club_id, $tutor1, $tutor2, $session_length, $type = "SAT",) {
+function addSEPsessionSAT($link, $id_tutor_math, $id_tutor_grammar, $id_tutee, $time_stamp, $math_tutor_rating, $grammar_tutor_rating, $club_id, $tutor1, $tutor2, $session_length, $type = "SAT") {
 
     $sql = "INSERT INTO sep_sessions (type, id_tutor_math, id_tutor_grammar, id_tutee, time_stamp, math_tutor_rating, grammar_tutor_rating, club_id, tutor1, tutor2, length) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($link, $sql);

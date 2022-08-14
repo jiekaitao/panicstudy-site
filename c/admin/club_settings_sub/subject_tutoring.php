@@ -115,30 +115,7 @@ $club_id = $_SESSION['cid'];
 <br>
 <br>
 <br>
-
-
-<!--section class="site-section" id="accordion" style="position: relative; bottom: 100px; opacity: 0.3; pointer-events: none; cursor: not-allowed;">
-  <div class="container">
-            <p class="lead">Panic Study offers SAT&reg; peer tutoring but next up on our bucket list is the Endgame program! </p>
-            <br>
-            <br>
-            <h5>The <b style='color: purple;'>endgame program</b> will provide selective one-on-one peer tutoring for socio-economically disadvantaged students who 
-                  already have a high SAT/ACT score and want to get to above a 1500 SAT&reg; score or a 34 ACT&reg; score.</h5>
-            <br>
-            <h5>Because our supply of eligible peer tutors is low, an <u>application</u> into the program will be required.</h5>
-            <br>
-            <h5>Participants will be considered a part of the international <b>Panic Study Endgame Academy</b>.
-                They will recieve their own <b>panicstudy.org</b> email address.</h5>
-            <br>
-            <h5>This program will be ready by <b>August 2022</b> and we are extremely excited for it!</h5>
-        <br>
-        <hr>
-      </div>
-    </section-->
-
-
-
-    <br>
+<br>
 <br>
 <section class="site-section" id="accordion" style='position: relative; bottom: 200px;'>
       <div class="container">

@@ -44,7 +44,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 ?>
 <br>
 <br>
-<h5> Please enter the respective username: </h5>
+<h5> Please enter a username: </h5>
 <input type="text" style='width: 50%' class="form-control" name="username" value="<?php say($username); ?>" required>
 <br>
 <br>

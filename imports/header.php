@@ -116,7 +116,7 @@ function checkMisc() {
   $_SESSION['page']=='tuteeform' ||
   $_SESSION['page']=='personal Study Plan' ||
   $_SESSION['page']=='version history' ||
-  $_SESSION['page']=='endgame' ||
+  //$_SESSION['page']=='endgame' ||
   $_SESSION['page']=='commands') { ?>
   
   <a href="#" class="active">Misc.</a><?php } else { ?>
@@ -354,8 +354,8 @@ if($headerMode == 1) {
                     <li><hr></li>
                     <li><a href="verification">Email Verification</a></li>
                     <li><a href="psp">Personal Study Plans</a></li>
-                    <li><a href="student-educator-program">Student Educator Program</a></li>
-                    <li><a href="endgame">Endgame Program</a></li>
+                    <!--li><a href="student-educator-program">Student Educator Program</a></li>
+                    <li><a href="endgame">Endgame Program</a></li-->
                     <li><a href="about-domains">About Email Domains</a></li>
                     <li><a href="sat_practice_tests">SAT Practice Tests</a></li>
                     <!--li><a href="faq">Frequently Asked Questions (FAQ)</a></li-->

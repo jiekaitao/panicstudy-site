@@ -1,5 +1,4 @@
 <?php
-$tutorAuthorized = true;
 $setting_bypass = false;
 
 session_start();
@@ -343,7 +342,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
                 <?php
 
-                if (($tutorAuthorized) || ($setting_bypass)) { ?>
+                if ($setting_bypass) { ?>
                   <h2>Enlist/Standby as a Subject Tutor</h2>
                 <?php } else { ?>
                   <h2>Become a Subject Tutor</h2>
@@ -352,7 +351,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                 <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
                 <div class="size">
 
-                  <?php if ($tutorAuthorized || $setting_bypass) { ?>
+                  <?php if ($setting_bypass) { ?>
                     <h3>Tutor</h3>
 
                     <div <?php if (!getSEPsubjectBool($link, $_SESSION['cid'])) { ?> style='pointer-events: none; opacity: 0.3' <?php } ?>>
@@ -387,7 +386,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
               </div>
             </div>
 
-            <?php if ($tutorAuthorized || $setting_bypass) { ?>
+            <?php if ($setting_bypass) { ?>
               <hr>
               <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring (SAT / ACT / Subject)<br>
               <b style='color: tomato'>&#11044;</b> - On Standby<br><br>

@@ -49,7 +49,7 @@ if($row['tutor_access'] === 0) {
         You have been granted tutoring access by your club administrators. 
         You can now tutor everything from SAT to Middle School Math to Physics C for service hours.
         <br>
-        <hr>
+        <br>
         Check out <a href='https://".$_SERVER["HTTP_HOST"]."/c/sep_subject'>https://".$_SERVER["HTTP_HOST"]."/c/sep_subject</a> and scroll down to the \"Enlist/Standby as a Subject Tutor\" section to subject tutor.
         <br>
         <br>

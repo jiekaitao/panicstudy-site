@@ -1,4 +1,4 @@
-
+<?php die('Disabled Page'); ?>
 <!doctype html>
 <html lang="en">
 

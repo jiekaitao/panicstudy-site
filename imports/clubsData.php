@@ -1095,7 +1095,7 @@ function showAdminsTable($pdo, $club_id)
                 $stmt->execute([$club_id]);
                 while ($row = $stmt->fetch()) {
                 ?>
-                    <tr style='background-color:antiquewhite;'>
+                    <tr style='background-color: lightgray;'>
                         <td><b><?php say($row['name']) ?></b></td>
                         <td><?php say($row['job_title']) ?></td>
                         <td><?php say($row['email']) ?></td>

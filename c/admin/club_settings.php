@@ -1,60 +1,149 @@
 <!doctype html>
 <html lang="en">
 
-<?php 
+<?php
 session_start();
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 // Check if the user is logged in, if not then redirect to login page.
 checkLI("login");
 
-if($_SESSION['status'] != "admin") {
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+if ($_SESSION['status'] != "admin") {
+  header('Location: https://' . $_SERVER["HTTP_HOST"] . '');
 }
 
 $_SESSION['page'] = "Manage Club";
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 ?>
 
 
 <style>
+  .wobble-hor-bottom {
+    -webkit-animation: wobble-hor-bottom .6s 1 both;
+    animation: wobble-hor-bottom .6s 1 both
+  }
 
-  .wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 1 both;animation:wobble-hor-bottom .6s 1 both}
-  @-webkit-keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}@keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}
+  @-webkit-keyframes wobble-hor-bottom {
+
+    0%,
+    100% {
+      -webkit-transform: translateX(0);
+      transform: translateX(0);
+      -webkit-transform-origin: 50% 50%;
+      transform-origin: 50% 50%
+    }
+
+    15% {
+      -webkit-transform: translateX(-30px) rotate(-6deg);
+      transform: translateX(-30px) rotate(-6deg)
+    }
+
+    30% {
+      -webkit-transform: translateX(15px) rotate(6deg);
+      transform: translateX(15px) rotate(6deg)
+    }
+
+    45% {
+      -webkit-transform: translateX(-15px) rotate(-3.6deg);
+      transform: translateX(-15px) rotate(-3.6deg)
+    }
+
+    60% {
+      -webkit-transform: translateX(9px) rotate(2.4deg);
+      transform: translateX(9px) rotate(2.4deg)
+    }
+
+    75% {
+      -webkit-transform: translateX(-6px) rotate(-1.2deg);
+      transform: translateX(-6px) rotate(-1.2deg)
+    }
+  }
+
+  @keyframes wobble-hor-bottom {
+
+    0%,
+    100% {
+      -webkit-transform: translateX(0);
+      transform: translateX(0);
+      -webkit-transform-origin: 50% 50%;
+      transform-origin: 50% 50%
+    }
+
+    15% {
+      -webkit-transform: translateX(-30px) rotate(-6deg);
+      transform: translateX(-30px) rotate(-6deg)
+    }
+
+    30% {
+      -webkit-transform: translateX(15px) rotate(6deg);
+      transform: translateX(15px) rotate(6deg)
+    }
+
+    45% {
+      -webkit-transform: translateX(-15px) rotate(-3.6deg);
+      transform: translateX(-15px) rotate(-3.6deg)
+    }
+
+    60% {
+      -webkit-transform: translateX(9px) rotate(2.4deg);
+      transform: translateX(9px) rotate(2.4deg)
+    }
+
+    75% {
+      -webkit-transform: translateX(-6px) rotate(-1.2deg);
+      transform: translateX(-6px) rotate(-1.2deg)
+    }
+  }
 
 
 
 
   #myInput {
-    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
-    background-position: 10px 12px; /* Position the search icon */ 
-    background-repeat: no-repeat; /* Do not repeat the icon image */
-    width: 100%; /* Full-width */
-    font-size: 16px; /* Increase font-size */
-    padding: 12px 20px 12px 40px; /* Add some padding */
-    border: 1px solid #ddd; /* Add a grey border */
-    margin-bottom: 12px; /* Add some space below the input */
+    background-image: url('/css/searchicon.png');
+    /* Add a search icon to input */
+    background-position: 10px 12px;
+    /* Position the search icon */
+    background-repeat: no-repeat;
+    /* Do not repeat the icon image */
+    width: 100%;
+    /* Full-width */
+    font-size: 16px;
+    /* Increase font-size */
+    padding: 12px 20px 12px 40px;
+    /* Add some padding */
+    border: 1px solid #ddd;
+    /* Add a grey border */
+    margin-bottom: 12px;
+    /* Add some space below the input */
   }
 
   #myTable {
-    border-collapse: collapse; /* Collapse borders */
-    width: 100%; /* Full-width */
-    border: 1px solid #ddd; /* Add a grey border */
-    font-size: 18px; /* Increase font-size */
+    border-collapse: collapse;
+    /* Collapse borders */
+    width: 100%;
+    /* Full-width */
+    border: 1px solid #ddd;
+    /* Add a grey border */
+    font-size: 18px;
+    /* Increase font-size */
   }
 
-  #myTable th, #myTable td {
-    text-align: left; /* Left-align text */
-    padding: 12px; /* Add padding */
+  #myTable th,
+  #myTable td {
+    text-align: left;
+    /* Left-align text */
+    padding: 12px;
+    /* Add padding */
   }
 
   #myTable tr {
     /* Add a bottom border to all table rows */
-    border-bottom: 1px solid #ddd; 
+    border-bottom: 1px solid #ddd;
   }
 
-  #myTable tr.header, #myTable tr:hover {
+  #myTable tr.header,
+  #myTable tr:hover {
     /* Add a grey background color to the table header and on hover */
     background-color: #f1f1f1;
   }
@@ -68,7 +157,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
     width: 100%;
   }
 
-  td, th {
+  td,
+  th {
     border: 1px solid #dddddd;
     text-align: left;
     padding: 8px;
@@ -77,238 +167,251 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
   tr:nth-child(even) {
     background-color: #dddddd;
   }
-
 </style>
 
 
-    <!-- HOME -->
-    <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/dark_bg.jpg');" id="home-section">
-    <span style='position: absolute; right: 15px; bottom: 0;'>Credit: Prairat Fhunta (Unsplash)</span>
-      <div class="container">
-        <div class="row">
-          <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">Manage School Study Club</h1>
-            <div class="custom-breadcrumbs">
-            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> /</span>
-              <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span>/</span>
-              <span class="text-white"><strong>Manage Club</strong></span>
-              
-              <?php if(getClubStatus($link, $_SESSION['cid']) == 2) { 
-                //If club is validated by panic study, then they have a logo. ?>
-                <div style='position: absolute'>  
-                  <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php say(getClubLogo($link, $_SESSION['cid'])); ?>" alt="<?php say($club_name_temp); ?>" class="img-fluid rounded">
-                </div>
-              <?php } ?>
-            
+<!-- HOME -->
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/dark_bg.jpg');" id="home-section">
+  <span style='position: absolute; right: 15px; bottom: 0;'>Credit: Prairat Fhunta (Unsplash)</span>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-7">
+        <h1 class="text-white font-weight-bold">Manage School Study Club</h1>
+        <div class="custom-breadcrumbs">
+          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> /</span>
+          <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span>/</span>
+          <span class="text-white"><strong>Manage Club</strong></span>
+
+          <?php if (getClubStatus($link, $_SESSION['cid']) == 2) {
+            //If club is validated by panic study, then they have a logo. 
+          ?>
+            <div style='position: absolute'>
+              <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php say(getClubLogo($link, $_SESSION['cid'])); ?>" alt="<?php say($club_name_temp); ?>" class="img-fluid rounded">
             </div>
-          </div>
+          <?php } ?>
+
         </div>
       </div>
+    </div>
+  </div>
 
 
-    </section>
+</section>
 
-    <section class="site-section" id="accordion">
-      <div class="container">
-        
-        <div class="row accordion justify-content-center block__76208">
-          <div class="col-lg-12 ml-auto">
-            <b>Managing School's Study Club</b>
-            <br>
-            <p>More settings are added on a weekly basis. (The website has a major update every Saturday at 12:00 AM) </p>
+<section class="site-section" id="accordion">
+  <div class="container">
 
-            <table id="myTable">
-              <tr class="header">
-                <th style="width:40%;">Setting</th>
-                <th style="width:40%;">Description</th>
-                <th style="width:20%;">Enable?</th>
-              </tr>
+    <div class="row accordion justify-content-center block__76208">
+      <div class="col-lg-12 ml-auto">
+        <b>Managing School's Study Club</b>
+        <br>
+        <p>More settings are added on a weekly basis. (The website has a major update every Saturday at 12:00 AM) </p>
 
-            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveClubSettings" method="post">
+        <table id="myTable">
+          <tr class="header">
+            <th style="width:40%;">Setting</th>
+            <th style="width:40%;">Description</th>
+            <th style="width:20%;">Enable?</th>
+          </tr>
+
+          <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveClubSettings" method="post">
             <!-- Special pencil button -->
             <div style='position: absolute;'>
-            <button class="continue-application" id='submit_button' type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
+              <button class="continue-application" id='submit_button' type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
                 <div>
-                    <div class="pencil"></div>
-                    <div class="folder">
-                        <div class="top">
-                            <svg viewBox="0 0 24 27">
-                                <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
-                            </svg>
-                        </div>
-                        <div class="paper"></div>
+                  <div class="pencil"></div>
+                  <div class="folder">
+                    <div class="top">
+                      <svg viewBox="0 0 24 27">
+                        <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
+                      </svg>
                     </div>
+                    <div class="paper"></div>
+                  </div>
                 </div>
                 Save Settings
-            </button>
+              </button>
             </div>
 
-              <tr style='background-color: white;'>
-                  <td><b>Club Space </b></td>
-                  <td>The club space is a chatroom that members of your school's study club can use. <b>Recommended for small organizations only.</b>
-                    <?php if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$_SESSION['cid'].'')) { ?> Messages are archived and can be viewed <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/ROOM_<?php say(strval($_SESSION['cid'])); ?>">here</a>. <?php } ?>
-                    <!--You can restrict writing rights to only administrators and use this space as a bulletin board.-->
-                  </td>
-                  
+            <tr style='background-color: white;'>
+              <td><b>Club Space </b></td>
+              <td>The club space is a chatroom that members of your school's study club can use. <b>Recommended for small organizations only.</b>
+                <?php if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/c/chatrooms/archive/ROOM_' . $_SESSION['cid'] . '')) { ?> Messages are archived and can be viewed <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/ROOM_<?php say(strval($_SESSION['cid'])); ?>">here</a>. <?php } ?>
+                <!--You can restrict writing rights to only administrators and use this space as a bulletin board.-->
+              </td>
 
-                  <td>
-                    <div class="custom-control custom-checkbox" id='setting1'>
-                    <center>
-                      <!-- Rounded switch -->
-                      <label class="switch">
-                        <?php if(getClubSpaceBool($link, $_SESSION['cid'])) { ?>
+
+              <td>
+                <div class="custom-control custom-checkbox" id='setting1'>
+                  <center>
+                    <!-- Rounded switch -->
+                    <label class="switch">
+                      <?php if (getClubSpaceBool($link, $_SESSION['cid'])) { ?>
                         <input type="checkbox" name="enable_clubspace" value="y" checked>
-                        <?php } else { ?>
+                      <?php } else { ?>
                         <input type="checkbox" name="enable_clubspace" value="y">
-                        <?php } ?>
-                        <span class="slider round"></span>
-                      </label>
-                      <br>
-                    </center>
+                      <?php } ?>
+                      <span class="slider round"></span>
+                    </label>
+                    <br>
+                  </center>
 
-                  </td>
-              </tr>
-
-
+              </td>
+            </tr>
 
 
 
 
-              <tr style='background-color: white;'>
-                  <td><b>Class Help Listings</b></td>
-                  <td>Club admins can create class help listings. <br>(Eg. Help with lab cleanup) 
-                  <br>
-                  <br>
-                  Class help listings are displayed by time-priority. (Oldest listings are displayed first)
-                  </td>
-                  
 
-                  <td>
-                    <div class="custom-control custom-checkbox" id='setting2'>
-                    <center>
-                      <!-- Rounded switch -->
-                      <label class="switch">
-                        <?php if(getClassHelpBool($link, $_SESSION['cid'])) { ?>
+
+            <tr style='background-color: white;'>
+              <td><b>Class Help Listings</b></td>
+              <td>Club admins can create class help listings. <br>(Eg. Help with lab cleanup)
+                <br>
+                <br>
+                Class help listings are displayed by time-priority. (Oldest listings are displayed first)
+              </td>
+
+
+              <td>
+                <div class="custom-control custom-checkbox" id='setting2'>
+                  <center>
+                    <!-- Rounded switch -->
+                    <label class="switch">
+                      <?php if (getClassHelpBool($link, $_SESSION['cid'])) { ?>
                         <input type="checkbox" name="enable_class_help" value="y" checked>
-                        <?php } else { ?>
+                      <?php } else { ?>
                         <input type="checkbox" name="enable_class_help" value="y">
-                        <?php } ?>
-                        <span class="slider round"></span>
-                      </label>
-                      <br>
-                    </center>
+                      <?php } ?>
+                      <span class="slider round"></span>
+                    </label>
+                    <br>
+                  </center>
 
-                  </td>
-              </tr>
-                  
-
+              </td>
+            </tr>
 
 
 
-              <tr style='background-color: white;'>
-                  <td><b>Club Bulletin Sticky Note</b></td>
-                  <td>Give your students a note that appears on the <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>" target="_blank">front page</a> in the form of a sticky note.
-                  </td>
-                  
 
-                  <td>
-                    <center>
 
-                      <label for="bio">
-                        <strong>Sticky Note Text</strong><br></label>
-                        
-                        <textarea rows="5" cols="33" name="sticky_note" maxlength="500" placeholder="This will show up on the front page for your students. (Max length of 500 characters)"><?php say(getClubStickyNote($link, $_SESSION['cid'])); ?></textarea>
+            <tr style='background-color: white;'>
+              <td><b>Club Bulletin Sticky Note</b></td>
+              <td>Give your students a note that appears on the <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>" target="_blank">front page</a> in the form of a sticky note.
+              </td>
 
-                    </center>
 
-                  </td>
-              </tr>
+              <td>
+                <center>
 
-              <tr style='background-color: lightgray'>
-                <td></td>
-                <td><b>Tutoring Settings</b></td>
-                <td></td>
+                  <label for="bio">
+                    <strong>Sticky Note Text</strong><br></label>
+
+                  <textarea rows="5" cols="33" name="sticky_note" maxlength="500" placeholder="This will show up on the front page for your students. (Max length of 500 characters)"><?php say(getClubStickyNote($link, $_SESSION['cid'])); ?></textarea>
+
+                </center>
+
+              </td>
+            </tr>
+
+            <tr style='background-color: lightgray'>
+              <td></td>
+              <td><b>Tutoring Settings</b></td>
+              <td></td>
             </tr>
 
             <tr style='background-color: white;'>
-                  <td><b>Whitelist Student Tutors</b></td>
-                  <td>As the club admin, you can choose who in your study club can tutor. (Ex. You can allow only NHS members to tutor.)
+              <td><b>Whitelist Student Tutors</b></td>
+              <td>As the club admin, you can choose who in your study club can tutor. (Ex. You can allow only NHS members to tutor.)
               </td>
-                  
-                  <td>
-                    <br>
-                    <center>
-                    <label class="switch" id='setting3'>
-                        <?php if(getWhiteListBool($link, $_SESSION['cid'])) { ?>
-                        <input type="checkbox" id="enable_whitelist" name="enable_whitelist" value="y" checked>
-                        <?php } else { ?>
-                        <input type="checkbox" id="enable_whitelist" name="enable_whitelist" value="y">
-                        <?php } ?>
-                        <span class="slider round"></span>
-                      </label>
 
-                    <br>
-                    <div id='show_whitelist'>
+              <td>
+                <br>
+                <center>
+                  <label class="switch" id='setting3'>
+                    <?php if (getWhiteListBool($link, $_SESSION['cid'])) { ?>
+                      <input type="checkbox" id="enable_whitelist" name="enable_whitelist" value="y" checked>
+                    <?php } else { ?>
+                      <input type="checkbox" id="enable_whitelist" name="enable_whitelist" value="y">
+                    <?php } ?>
+                    <span class="slider round"></span>
+                  </label>
 
-                      <?php if(getWhiteListBool($link, $_SESSION['cid'])) { ?>
+                  <br>
+                  <div id='show_whitelist'>
 
-                      <hr>
-                        <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/manage_whitelist" target="_blank">Manage Whitelist<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
-                      <hr>
-
-                      <?php } else { ?> 
+                    <?php if (getWhiteListBool($link, $_SESSION['cid'])) { ?>
 
                       <hr>
-                        <i style='color: red; font-size: 0.8em;'>Please save your settings to access the whitelist</i>
+                      <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/manage_whitelist" target="_blank">Manage Whitelist<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
                       <hr>
 
-                      <?php } ?>
+                    <?php } else { ?>
+
+                      <hr>
+                      <i style='color: red; font-size: 0.8em;'>Please save your club settings to access the whitelist</i>
+                      <hr>
+
+                    <?php } ?>
+
+                  </div>
 
 
 
-                    </div>
+
+                </center>
+              </td>
+            </tr>
+
+            <tr style='background-color: white;'>
+              <td><b>Enable Group SAT&reg; Tutoring Sessions</b></td>
+              <td>
+                Groups of 2-6 tutees are matched with one math tutor and one grammar tutor.
+                Every question the group goes over is automatically logged in every tutee's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/psp" target="_blank">personal study plan</a>.
+
+              </td>
+
+              <td>
+                <br>
+                <center>
+                  <!-- Rounded switch -->
+
+                  <label class="switch" id='setting3'>
+                    <?php if (getSEPsatBool($link, $_SESSION['cid'])) { ?>
+                      <input type="checkbox" id="enable_sat" name="enable_SAT" value="y" checked>
+                    <?php } else { ?>
+                      <input type="checkbox" id="enable_sat" name="enable_SAT" value="y">
+                    <?php } ?>
+                    <span class="slider round"></span>
+                  </label>
+
+                  <br>
 
 
+                  <div id='show_sat'>
 
+                    <?php if (getWhiteListBool($link, $_SESSION['cid'])) { ?>
 
-                    </center>
-                  </td>
-              </tr>
-
-              <tr style='background-color: white;'>
-                  <td><b>Enable Group SAT&reg; Tutoring Sessions</b></td>
-                  <td>
-                    Groups of 2-6 tutees are matched with one math tutor and one grammar tutor.
-                    Every question the group goes over is automatically logged in every tutee's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/psp" target="_blank">personal study plan</a>.
-
-                  </td>
-                  
-                  <td>
-                    <br>
-                    <center>
-                      <!-- Rounded switch -->
-
-                      <label class="switch" id='setting3'>
-                        <?php if(getSEPsatBool($link, $_SESSION['cid'])) { ?>
-                        <input type="checkbox" name="enable_SAT" value="y" checked>
-                        <?php } else { ?>
-                        <input type="checkbox" name="enable_SAT" value="y">
-                        <?php } ?>
-                        <span class="slider round"></span>
-                      </label>
-
-                    <br>
-                    <hr>
+                      <hr>
                       <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/sat_tutoring" target="_blank">SAT Tutoring Settings<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
-                    <hr>
+                      <hr>
+
+                    <?php } else { ?>
+
+                      <hr>
+                      <i style='color: red; font-size: 0.8em;'>Please save your club settings to access the SAT tutoring settings.</i>
+                      <hr>
+
+                    <?php } ?>
+
+                  </div>
+
+                </center>
+              </td>
+            </tr>
 
 
-                    </center>
-                  </td>
-              </tr>
-
-
-              <!--tr style='background-color: white;'>
+            <!--tr style='background-color: white;'>
                   <td><b>Enable Group ACT&reg; Tutoring Sessions</b></td>
                   <td>Groups of 2-6 tutees are matched with one math tutor and one grammar tutor.
                     Every question the group goes over is automatically logged in every tutee's <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/psp" target="_blank">personal study plan</a>
@@ -332,72 +435,88 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
 
-              <tr style='background-color: white;'>
-                  <td><b>Enable Subject Tutoring Sessions</b></td>
-                  <td>One-on-one tutoring sessions for specific school subjects.
+            <tr style='background-color: white;'>
+              <td><b>Enable Subject Tutoring Sessions</b></td>
+              <td>One-on-one tutoring sessions for specific school subjects.
 
               </td>
-                  
-                  <td>
+
+              <td>
+                <br>
+                <center>
+                  <!-- Rounded switch -->
+
+                  <label class="switch" id='setting5'>
+                    <?php if (getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
+                      <input type="checkbox" id="enable_subject" name="enable_subject" value="y" checked>
+                    <?php } else { ?>
+                      <input type="checkbox" id="enable_subject" name="enable_subject" value="y">
+                    <?php } ?>
+                    <span class="slider round"></span>
+                  </label>
+
+
+
+
                   <br>
-                    <center>
-                      <!-- Rounded switch -->
 
-                      <label class="switch" id='setting5'>
-                        <?php if(getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
-                        <input type="checkbox" name="enable_subject" value="y" checked>
-                        <?php } else { ?>
-                        <input type="checkbox" name="enable_subject" value="y">
-                        <?php } ?>
-                        <span class="slider round"></span>
-                      </label>
+                  <div id='show_subject'>
 
+                    <?php if (getWhiteListBool($link, $_SESSION['cid'])) { ?>
 
-
-
-                    <br>
-                    <hr>
+                      <hr>
                       <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/subject_tutoring" target="_blank">Subject Tutoring Settings<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
-                    <hr>
+                      <hr>
+
+                    <?php } else { ?>
+
+                      <hr>
+                      <i style='color: red; font-size: 0.8em;'>Please save your club settings to access the subject tutoring settings.</i>
+                      <hr>
+
+                    <?php } ?>
+
+                  </div>
 
 
-                    </center>
-                  </td>
-              </tr>
-
-
-
-              <?php $timeOutput = (getSEPmultiplier($link, $_SESSION['cid']) * getSessionLength($pdo, $_SESSION['cid'], "SAT"));
-                    $timeDifference = ($timeOutput - getSessionLength($pdo, $_SESSION['cid'], "SAT")); ?>
-              <tr style='background-color: white;'>
-                  <td><b>Community Service Time Multiplier</b></td>
-                  <td>Multiply the amount of time awarded per peer tutoring session <b>with a decimal multiplier</b>. We <b>strongly</b> recommend a <b style='color: blueviolet'>1.4</b>x multiplier for this value because 
-                  tutors are <u>required</u> to plan the meeting and pre-emptively review the personal study plans or classwork/homework of each peer tutee.<!--, and summarize the progress
-                  of their tutees in the post-session survey.-->
-                  <hr>
-                  For example, with your current multiplier, peer tutors are recieving <b style='color: black'><?php say($timeOutput); ?></b> minutes of community service for every 
-                  <?php say(getSessionLength($pdo, $_SESSION['cid'], "SAT")); ?>-minute SAT session tutored.
-                  <br>
-                  <br>
-                  This means that the current time multiplier is adding <b style='color: black'><?php say($timeDifference); ?></b> minutes of community service, which
-                  accounts for the estimated amount of time spent planning, reviewing, and communicating for the tutoring sessions.
-                  <br>
-                  <br>
-                  <!--b>This does not apply to subject tutoring.</b-->
+                </center>
               </td>
-                  
-                  <td>
-                    <center>
-                      <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="time_multiplier" placeholder="Time Multiplier" value="<?php say(getSEPmultiplier($link, $_SESSION['cid'])); ?>">
-                      <br>
-                    </center>
-                  </td>
-              </tr>
+            </tr>
+
+
+
+            <?php $timeOutput = (getSEPmultiplier($link, $_SESSION['cid']) * getSessionLength($pdo, $_SESSION['cid'], "SAT"));
+            $timeDifference = ($timeOutput - getSessionLength($pdo, $_SESSION['cid'], "SAT")); ?>
+            <tr style='background-color: white;'>
+              <td><b>Community Service Time Multiplier</b></td>
+              <td>Multiply the amount of time awarded per peer tutoring session <b>with a decimal multiplier</b>. We <b>strongly</b> recommend a <b style='color: blueviolet'>1.4</b>x multiplier for this value because
+                tutors are <u>required</u> to plan the meeting and pre-emptively review the personal study plans or classwork/homework of each peer tutee.
+                <!--, and summarize the progress
+                  of their tutees in the post-session survey.-->
+                <hr>
+                For example, with your current multiplier, peer tutors are recieving <b style='color: black'><?php say($timeOutput); ?></b> minutes of community service for every
+                <?php say(getSessionLength($pdo, $_SESSION['cid'], "SAT")); ?>-minute SAT session tutored.
+                <br>
+                <br>
+                This means that the current time multiplier is adding <b style='color: black'><?php say($timeDifference); ?></b> minutes of community service, which
+                accounts for the estimated amount of time spent planning, reviewing, and communicating for the tutoring sessions.
+                <br>
+                <br>
+                <!--b>This does not apply to subject tutoring.</b-->
+              </td>
+
+              <td>
+                <center>
+                  <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="time_multiplier" placeholder="Time Multiplier" value="<?php say(getSEPmultiplier($link, $_SESSION['cid'])); ?>">
+                  <br>
+                </center>
+              </td>
+            </tr>
 
 
 
 
-              <!--tr style='background-color: white;'>
+            <!--tr style='background-color: white;'>
                   <td><b>Multiplier Incentive</b></td>
                   <td>To incentivise tutors to continue tutoring and thus contribute more to the skill pool, a multiplier incentive can be used.
               </td>
@@ -418,18 +537,18 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
 
-              </form>
-            </table>
+          </form>
+        </table>
 
-          </div>
-
-          <br>
-        </div>
-
-        
       </div>
+
+      <br>
     </div>
-  </section>
+
+
+  </div>
+  </div>
+</section>
 
 <!--section class="site-section bg-light">
 <div class="container">
@@ -443,168 +562,192 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
 
 <script>
+  function checkWhitelist() {
 
+    //if enable_whitelist is checked
+    if (document.getElementById('enable_whitelist').checked) {
+      document.getElementById("show_whitelist").style.display = "block";
+    } else {
+      document.getElementById("show_whitelist").style.display = "none";
+    }
 
-//Check if the email address field is filled out
-function checkWhitelist() {
-
-  //if enable_whitelist is checked
-  if(document.getElementById('enable_whitelist').checked) {
-    document.getElementById("show_whitelist").style.display = "block";
-    //document.getElementById("show_whitelist").style.pointerEvents = "auto";
-  } else {     
-    document.getElementById("show_whitelist").style.display = "none";
-    //document.getElementById("show_whitelist").style.pointerEvents = "none";
   }
 
-}
+  function checkSAT() {
 
-setInterval(function() {
-  checkWhitelist();
-}, 100);
+    //if enable_whitelist is checked
+    if (document.getElementById('enable_sat').checked) {
+      document.getElementById("show_sat").style.display = "block";
+    } else {
+      document.getElementById("show_sat").style.display = "none";
+    }
+
+  }
+
+  function checkSubject() {
+
+    //if enable_whitelist is checked
+    if (document.getElementById('enable_subject').checked) {
+      document.getElementById("show_subject").style.display = "block";
+    } else {
+      document.getElementById("show_subject").style.display = "none";
+    }
+
+  }
 
 
 
-count = 0;
-
-<?php 
-
-for($i = 1; $i <= 2; $i++) { ?>
-
-  const <?php echo 'setting'.$i; ?> = document.getElementById('<?php echo 'setting'.$i; ?>');
-
-  <?php echo 'setting'.$i; ?>.addEventListener("click", () => {
-    getEventType();
-  });
-
-<?php } ?>
+  setInterval(function() {
+    checkWhitelist();
+    checkSAT();
+    checkSubject();
+  }, 100);
 
 
-function getEventType(event) {
-  if(count == 0) {
 
-    // Enable navigation prompt
-    window.onbeforeunload = function() {
+  count = 0;
+
+  <?php
+
+  for ($i = 1; $i <= 2; $i++) { ?>
+
+    const <?php echo 'setting' . $i; ?> = document.getElementById('<?php echo 'setting' . $i; ?>');
+
+    <?php echo 'setting' . $i; ?>.addEventListener("click", () => {
+      getEventType();
+    });
+
+  <?php } ?>
+
+
+  function getEventType(event) {
+    if (count == 0) {
+
+      // Enable navigation prompt
+      window.onbeforeunload = function() {
         return true;
-    };
+      };
 
-    var button = document.getElementById("submit_button");
-    button.classList.add("wobble-hor-bottom");
+      var button = document.getElementById("submit_button");
+      button.classList.add("wobble-hor-bottom");
 
-    $.toast({
+      $.toast({
         heading: 'Reminder',
         text: 'Please remember to save your settings using the "save" button at the top.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
         hideAfter: 12000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
+        textAlign: 'left', // Text alignment i.e. left, right or center
+        loader: true, // Whether to show loader or not. True by default
+      })
 
+    }
+    count++;
   }
-  count++;
-}
 
 
-document.addEventListener('keypress', getEventType, false); // second
+  document.addEventListener('keypress', getEventType, false); // second
 
 
-// Enable navigation prompt
-window.onbeforeunload = function() {
+  // Enable navigation prompt
+  window.onbeforeunload = function() {
     return true;
-};
-// Remove navigation prompt
-window.onbeforeunload = null;
+  };
+  // Remove navigation prompt
+  window.onbeforeunload = null;
 </script>
 
 
 
 
-<?php if($_SESSION['informationUpdated']=="true") { 
-$_SESSION['informationUpdated']="null";
-//Origin: saveclubsettings.php
+<?php if ($_SESSION['informationUpdated'] == "true") {
+  $_SESSION['informationUpdated'] = "null";
+  //Origin: saveclubsettings.php
 ?>
-<script>
-$.toast({
-text: "Information Updated", // Text that is to be shown in the toast
-heading: 'Success!', // Optional heading to be shown on the toast
-icon: 'success', // Type of toast icon
-showHideTransition: 'slide', // fade, slide or plain
-allowToastClose: true, // Boolean value true or false
-hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-textAlign: 'left',  // Text alignment i.e. left, right or center
-loader: true,  // Whether to show loader or not. True by default
-loaderBg: '#9ec600',  // Background color of the toast loader
-});
-</script>
-<?php } ?>
-
-
-
-
-
-<?php if($_SESSION['closingSAT'] == "true") { $_SESSION['closingSAT'] = "null";
-//Origin: saveclubsettings.php
-?>
-<script>
+  <script>
     $.toast({
-        heading: 'Notice',
-        text: 'Disabling SAT&reg; tutoring did NOT close currently active tutoring sessions or scheduled tutoring sessions. But it has set all awaiting tutees and tutors on standby.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-</script>
+      text: "Information Updated", // Text that is to be shown in the toast
+      heading: 'Success!', // Optional heading to be shown on the toast
+      icon: 'success', // Type of toast icon
+      showHideTransition: 'slide', // fade, slide or plain
+      allowToastClose: true, // Boolean value true or false
+      hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+      stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+      position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+      textAlign: 'left', // Text alignment i.e. left, right or center
+      loader: true, // Whether to show loader or not. True by default
+      loaderBg: '#9ec600', // Background color of the toast loader
+    });
+  </script>
 <?php } ?>
 
 
 
-<?php if($_SESSION['closingSubject'] == "true") { $_SESSION['closingSubject'] = "null";
-//Origin: saveclubsettings.php
+
+
+<?php if ($_SESSION['closingSAT'] == "true") {
+  $_SESSION['closingSAT'] = "null";
+  //Origin: saveclubsettings.php
 ?>
-<script>
+  <script>
     $.toast({
-        heading: 'Notice',
-        text: 'Disabling subject tutoring did NOT close currently active tutoring sessions or scheduled tutoring sessions. But it has set all awaiting tutees and tutors on standby.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
+      heading: 'Notice',
+      text: 'Disabling SAT&reg; tutoring did NOT close currently active tutoring sessions or scheduled tutoring sessions. But it has set all awaiting tutees and tutors on standby.',
+      icon: 'info',
+      showHideTransition: 'fade', // fade, slide or plain
+      allowToastClose: true, // Boolean value true or false
+      hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+      textAlign: 'left', // Text alignment i.e. left, right or center
+      loader: true, // Whether to show loader or not. True by default
     })
-</script>
+  </script>
 <?php } ?>
 
 
 
-
-
-
-
-
-
-
-<?php if($_SESSION['noteTrimmed'] == "true") { $_SESSION['noteTrimmed'] = "null";
-//Origin: saveclubsettings.php
+<?php if ($_SESSION['closingSubject'] == "true") {
+  $_SESSION['closingSubject'] = "null";
+  //Origin: saveclubsettings.php
 ?>
-<script>
+  <script>
     $.toast({
-        heading: 'Notice',
-        text: 'Sorry. Your note exceeded the maximum allowed number of characters. It has been trimmed to sit nicely in our database.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
+      heading: 'Notice',
+      text: 'Disabling subject tutoring did NOT close currently active tutoring sessions or scheduled tutoring sessions. But it has set all awaiting tutees and tutors on standby.',
+      icon: 'info',
+      showHideTransition: 'fade', // fade, slide or plain
+      allowToastClose: true, // Boolean value true or false
+      hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+      textAlign: 'left', // Text alignment i.e. left, right or center
+      loader: true, // Whether to show loader or not. True by default
     })
-</script>
+  </script>
 <?php } ?>
-<?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>
+
+
+
+
+
+
+
+
+
+
+<?php if ($_SESSION['noteTrimmed'] == "true") {
+  $_SESSION['noteTrimmed'] = "null";
+  //Origin: saveclubsettings.php
+?>
+  <script>
+    $.toast({
+      heading: 'Notice',
+      text: 'Sorry. Your note exceeded the maximum allowed number of characters. It has been trimmed to sit nicely in our database.',
+      icon: 'info',
+      showHideTransition: 'fade', // fade, slide or plain
+      allowToastClose: true, // Boolean value true or false
+      hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+      textAlign: 'left', // Text alignment i.e. left, right or center
+      loader: true, // Whether to show loader or not. True by default
+    })
+  </script>
+<?php } ?>
+<?php include($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>

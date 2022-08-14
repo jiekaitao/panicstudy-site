@@ -544,7 +544,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               match you into an optimal group session.
               <?php if($math_score >= 700) { ?>
                 <hr>
-                <span style='color: blue;'>Your SAT&reg; math score is already very high. Consider checking out our <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/endgame' target='_blank'>endgame program</a>.</span>
+                <span style='color: blue;'>Your SAT&reg; math score is already very high. <!--Consider checking out our <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/endgame' target='_blank'>endgame program</a>.--></span>
               <?php } ?>
           </td>
               
@@ -562,7 +562,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               match you into an optimal group session.
               <?php if($randg_score >= 700) { ?>
                 <hr>
-                <span style='color: blue;'>Your SAT&reg; reading & writing score is already very high. Consider checking out our <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/endgame' target='_blank'>endgame program</a>.</span>
+                <span style='color: blue;'>Your SAT&reg; reading & writing score is already very high. <!--Consider checking out our <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/endgame' target='_blank'>endgame program</a>.--></span>
               <?php } ?>
           </td>
               
