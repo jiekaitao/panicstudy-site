@@ -690,6 +690,9 @@ function getClubUserCount($link, $club_id)
 function getSessionLength($pdo, $club_id, $type)
 {
 
+    //NOTE club-defined subject length is deprecated as it is one-on-one tutoring. 
+    //Tutors and tutees agree on a length
+
     if ($type === "SAT") {
         $type_modifier = "SAT";
     } elseif ($type === "subject") {

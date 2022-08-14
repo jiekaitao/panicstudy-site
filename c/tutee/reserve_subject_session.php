@@ -1,21 +1,21 @@
-<?php 
+<?php
 session_start();
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tutorsData.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/SEPsession.php");
 checkLI("login");
 
-$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutee/manage_tutee_subject";
+$return_location = "https://" . $_SERVER["HTTP_HOST"] . "/c/tutee/manage_tutee_subject";
 
 $uid = $_SESSION['id'];
 $session_length = getSessionLength($pdo, $_SESSION['cid'], "subject");
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
-if(!isset($_GET['subject_id'])) {
+if (!isset($_GET['subject_id'])) {
     die("Error 664x - Failed to get subject_id from GET header.");
 } else {
     $_SESSION['subject_id'] = intval($_GET['subject_id']);
@@ -25,19 +25,19 @@ if(!isset($_GET['subject_id'])) {
 
 ////////////////// BEGIN TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
 
-if($tutee_code > 0) {
+if ($tutee_code > 0) {
     //Currently enlisted as tutee. Shouldn't be reserving subject sessions as a tutee.
     $_SESSION['red_general'] = "Sorry! You are already enlisted as a tutee of any type (SAT / ACT / subject). (Maybe you already registered for a subject tutoring session?)";
     header("Location: " . $return_location);
 }
 
-if($tutor_code > 0) {
+if ($tutor_code > 0) {
     //Currently enlisted as a tutor. Shouldn't be reserving subject sesisons as a tutee.
     $_SESSION['red_general'] = "Sorry! You can't reserve a subject tutoring session as a tutee because you are currently enlisted as a tutor.";
     header("Location: " . $return_location);
-} 
+}
 
-if(!getSEPsubjectBool($link, $_SESSION['cid'])) {
+if (!getSEPsubjectBool($link, $_SESSION['cid'])) {
     die("Error 993x.34 - Sorry. Your club admin has disabled subject tutoring.");
 }
 
@@ -49,7 +49,7 @@ if(!getSEPsubjectBool($link, $_SESSION['cid'])) {
 
 
 
-if(!getTuteePhoneNumber($link, $uid)) {
+if (!getTuteePhoneNumber($link, $uid)) {
     die('Error 75x - Tutee did not set their phone number yet tried to reserve a subject session.');
 }
 
@@ -69,161 +69,161 @@ $as = getSubjectsList($link, $_SESSION['cid']);
 //Tutors who are currently enlisted as subject tutors
 $arr_enlisted_tutors = getEnlistedTutors($pdo, $_SESSION['cid'], 3);
 
+
 //Combined tutor profile into an availability index (available tutorable subjects)
 $availability_index = array();
 
-for($i = 0; $i <= 46; $i++) {
+//Array of availability messages
+$availability_msg = array();
+
+for ($i = 0; $i < sizeof($as); $i++) {
     array_push($availability_index, 0);
 }
 
-foreach($arr_enlisted_tutors as $tutor) {
+foreach ($arr_enlisted_tutors as $tutor) {
+
     $tp = getTutorProfile($link, $tutor);
-    for($i = 0; $i <= 46; $i++) {
-        if(($tp[$i] >= 1) && ($availability_index[$i] == 0)) {
-            //Available
-            $availability_index[$i] = 1;
-        } elseif(($tp[$i] == 0) && ($availability_index[$i] == 0)) {
-            //Available
+    for ($i = 0; $i < sizeof($as); $i++) {
+        if (($tp[$i] >= 1) && ($as[$i]['A'] == 1) && ($availability_index[$i] == 0)) {
+            $availability_index[$i] =+ 1;
+        } elseif (($tp[$i] == 0) && ($as[$i]['A'] == 1) && ($availability_index[$i] == 0)) {
             $availability_index[$i] = 0;
         }
     }
 }
 
-if(!($availability_index[$_SESSION['subject_id']] >= 1)) {
+if (!($availability_index[$_SESSION['subject_id']] >= 1)) {
     $_SESSION['red_general'] = "Sorry! The subject you tried to reserve does not have any available tutors. This availability may have changed since the last time you refreshed the availability index.";
     header("Location: " . $return_location);
     exit();
 }
 
 
-if(getTuteeStatus($link, $uid) == false) {
+if (getTuteeStatus($link, $uid) == false) {
     addTutee($link, $uid);
 }
 
 
 $displayHeadFoot = false;
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 ?>
 
-    <!-- HOME -->
-    <section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg');" id="home-section">
-      <div class="container">
+<!-- HOME -->
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg');" id="home-section">
+    <div class="container">
         <div class="row">
-          <div class="col-md-7">
-          <h1 class="text-white font-weight-bold">Reserve a Subject Tutoring Session (Confirmation)</h1>
-            <div class="custom-breadcrumbs">
-            To cancel your session reservation, <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject"><b><u>click here.</b></u></a>
+            <div class="col-md-7">
+                <h1 class="text-white font-weight-bold">Reserve a Subject Tutoring Session (Confirmation)</h1>
+                <div class="custom-breadcrumbs">
+                    To cancel your session reservation, <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject"><b><u>click here.</b></u></a>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
-    </section>
+    </div>
+</section>
 <br>
 <br>
 <br>
 
 <section class="site-section pt-0">
-<br>
-  <div class="container">
-    <div class="row align-items-center">
-          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Sign up to get tutoring in <u style='color: blue;'><?php say($arr_course_name[$_SESSION['subject_id']]); ?></u></h2>
-            <p class="lead">
-              A few things to note: <br>
-
-             </p>
-
-        <ul>
-            <li>The session will last <b style='color: red;'><?php say(getSessionLength($pdo, $_SESSION['cid'], "subject")); ?> minutes</b>. </li>
-            <li>You and your tutor will coordinate through the <u>on-site chat</u> for a good time and location. (Virtual or Physical)</li>
-            <li>You will need to <i>upload a document for your tutor to look at <b>and/or</b> describe the topic</i> you would like tutoring in. You have to provide at least one; this will help gauge where you are at in the course.</li>
-       </ul>
-      </div>
-    </div>
-    <hr>
-    <b><span style='color: black;'>&#8595 Provide subject information and confirm your tutoring session reservation below.</span></b>
-    <hr>
     <br>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="mr-auto order-md-1  mb-5 mb-lg-0">
+                <h2 class="section-title mb-3">Sign up to get tutoring in <u style='color: blue;'><?php say($as[$_SESSION['subject_id']]['S']); ?></u></h2>
+                <p class="lead">
+                    A few things to note: <br>
 
-    <center>
-    <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc'>
-    
-        <div style='margin: 15px;'>
-        <b style='color: darkblue; font-size: 2em;'>Session Reservation Form</b>
-        <hr>
-            <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/reserve_subject_session.php" name="Form" id="Form" method="post" enctype="multipart/form-data">
+                </p>
 
-                <label for="description"><b>Description of Subject Material <i class="fa-solid fa-text-height"></i></b></label><br>
-                <textarea name="description" id="a" rows="6" cols="50" placeholder="Ex. I need some help with the Angle-Side-Angle postulate. (Max Length: 1000 Characters)" maxlength="1000"></textarea>
-                <br>
-                <br>
-                <br>
-                <b style='color: black'>AND / OR</b>
-                <br>
-                <br>
-                <p style='font-size: smaller; position: relative; top: 15px;'>.pdf files <u>only</u>. Maximum size 5 MB</p>
-                <label for="file"><b>Worksheet to go over <i class="fa-solid fa-file"></i></b></label><br>
-                <input name="fileToUpload" id="b" type="file" id="fileToUpload" style='position: relative; left: 50px;'>
-                <input name="subject_id" type="hidden" value="<?php say($_SESSION['subject_id']); ?>">
-            
-
-
-
-
-            <hr>
-            </form>
-            <button class="btn btn-primary btn-md text-white" onclick="validateForm()">Reserve Tutoring Session</button>
+                <ul>
+                    <li>You and your tutor will coordinate through the <u style='color: red;'>on-site chat</u> for a good time, session length, and location. (Virtual or Physical)</li>
+                    <li>You will need to <i style='color: black;'>upload a document for your tutor to look at <b>and/or</b> describe the topic</i> you would like tutoring in. You have to provide at least one; this will help gauge where you are at in the course.</li>
+                    <li><b style='color: red;'>WARNING:</b> This document is public and will be viewable to anyone.</li>
+                </ul>
+            </div>
         </div>
-    </div>
-    </center>
+        <hr>
+        <b><span style='color: black;'>&#8595 Provide subject information and confirm your tutoring session reservation below.</span></b>
+        <hr>
+        <br>
+
+        <center>
+            <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc'>
+
+                <div style='margin: 15px;'>
+                    <b style='color: darkblue; font-size: 2em;'>Session Reservation Form</b>
+                    <hr>
+                    <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/reserve_subject_session.php" name="Form" id="Form" method="post" enctype="multipart/form-data">
+
+                        <label for="description"><b>Description of Subject Material <i class="fa-solid fa-text-height"></i></b></label><br>
+                        <textarea name="description" id="a" rows="6" cols="50" placeholder="Ex. I need some help with the Angle-Side-Angle postulate. (Max Length: 1000 Characters)" maxlength="1000"></textarea>
+                        <br>
+                        <br>
+                        <br>
+                        <b style='color: black'>AND / OR</b>
+                        <br>
+                        <br>
+                        <p style='font-size: smaller; position: relative; top: 15px;'>.pdf files <u>only</u>. Maximum size 5 MB</p>
+                        <label for="file"><b>Worksheet to go over <i class="fa-solid fa-file"></i></b></label><br>
+                        <input name="fileToUpload" id="b" type="file" id="fileToUpload" style='position: relative; left: 50px;'>
+                        <input name="subject_id" type="hidden" value="<?php say($_SESSION['subject_id']); ?>">
+
+
+                        <hr>
+                    </form>
+                    <button class="btn btn-primary btn-md text-white" onclick="validateForm()">Reserve Tutoring Session</button>
+                </div>
+            </div>
+        </center>
 
 </section>
 
 
 
 <script>
-  function validateForm() {
-    var a = document.forms["Form"]["description"].value;
-    var b = document.forms["Form"]["fileToUpload"].value;
-    if ((a == null || a == "") && (b == null || b == "")) {
+    function validateForm() {
+        var a = document.forms["Form"]["description"].value;
+        var b = document.forms["Form"]["fileToUpload"].value;
+        if ((a == null || a == "") && (b == null || b == "")) {
 
-        $.toast({
-            text: "Please fill out either the description of the subject material you'd like to go over OR upload a worksheet to go over with your tutor.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 60000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-            
-            
-            
-            textAlign: 'left',  // Text alignment i.e. left, right or center
-            loader: true,  // Whether to show loader or not. True by default
-            loaderBg: '#9ec600',  // Background color of the toast loader
-        });
-        return false;
+            $.toast({
+                text: "Please fill out either the description of the subject material you'd like to go over OR upload a worksheet to go over with your tutor.", // Text that is to be shown in the toast
+                heading: 'Note', // Optional heading to be shown on the toast
+                icon: 'error', // Type of toast icon
+                showHideTransition: 'slide', // fade, slide or plain
+                allowToastClose: true, // Boolean value true or false
+                hideAfter: 60000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+                stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+                position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
 
-    } else {
-        $.toast({
-            text: "Success! Submitting form...", // Text that is to be shown in the toast
-            heading: 'Success', // Optional heading to be shown on the toast
-            icon: 'success', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-            textAlign: 'left',  // Text alignment i.e. left, right or center
-            loader: true,  // Whether to show loader or not. True by default
-            loaderBg: '#9ec600',  // Background color of the toast loader
-        });
 
-        document.getElementById("Form").submit();
+
+                textAlign: 'left', // Text alignment i.e. left, right or center
+                loader: true, // Whether to show loader or not. True by default
+                loaderBg: '#9ec600', // Background color of the toast loader
+            });
+            return false;
+
+        } else {
+            $.toast({
+                text: "Success! Submitting form...", // Text that is to be shown in the toast
+                heading: 'Success', // Optional heading to be shown on the toast
+                icon: 'success', // Type of toast icon
+                showHideTransition: 'slide', // fade, slide or plain
+                allowToastClose: true, // Boolean value true or false
+                hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+                stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
+                position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
+                textAlign: 'left', // Text alignment i.e. left, right or center
+                loader: true, // Whether to show loader or not. True by default
+                loaderBg: '#9ec600', // Background color of the toast loader
+            });
+
+            document.getElementById("Form").submit();
+        }
     }
-  }
 </script>
 
 
-<?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>
+<?php include($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>

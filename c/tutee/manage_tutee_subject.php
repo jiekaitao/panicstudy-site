@@ -573,45 +573,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           </tr>
           </form>
         </table>
-
-<?php
-//$as is array subjects
-//$tp is tutor profile
-$as = getSubjectsList($link, $_SESSION['cid']);
-
-//Tutors who are currently enlisted as subject tutors
-$arr_enlisted_tutors = getEnlistedTutors($pdo, $_SESSION['cid'], 3);
-
-
-//Combined tutor profile into an availability index (available tutorable subjects)
-$availability_index = array();
-
-//Array of availability messages
-$availability_msg = array();
-
-for($i = 0; $i <= 46; $i++) {
-    array_push($availability_index, 0);
-}
-
-foreach($arr_enlisted_tutors as $tutor) {
-    $tp = getTutorProfile($link, $tutor);
-    for($i = 0; $i <= 46; $i++) {
-        if(($tp[$i] >= 1) && ($availability_index[$i] == 0)) {
-            $availability_index[$i] = 1;
-            $availability_msg[$i] = "<b style='color: green'>&#11044;</b> There is an available tutor for this subject.";
-        } elseif(($tp[$i] == 0) && ($availability_index[$i] == 0)) {
-            $availability_index[$i] = 0;
-            $availability_msg[$i] = "<b style='color: darkred'>&#11044;</b> There are no available tutors for this subject.";
-            
-        }
-    }
-}
-
-
-
-
-
-?>
 <?php if(!getTuteePhoneNumber($link, $uid)) { ?>
 <hr>
 <div class="container groove" style='border-radius: 25px;'>

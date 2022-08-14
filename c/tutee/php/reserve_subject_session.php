@@ -73,6 +73,12 @@ self-reflected subject rating, then it's alright to pick a tutor with a lower co
 //$tp is tutor profile
 $as = getSubjectsList($link, $_SESSION['cid']);
 
+if($as[$_SESSION['subject_id']]['A'] == 0) {
+    toast("Error 423x234y3y - This subject ID was terminated", "red");
+    header("Location: " . $return_location);
+    exit();
+}
+
 //Tutors who are currently enlisted as subject tutors
 //This is ALREADY ORGANIZED BY TIME_ENLISTED!!
 $arr_enlisted_tutors = getEnlistedTutors($pdo, $_SESSION['cid'], 3);
@@ -206,7 +212,7 @@ updateLastSessionID($link, $session_id, $uid);
 
 //SEND AN EMAIL TO THE TUTOR AND TUTEE INDICATING SESSION CREATION!
 
-$subject_name = $arr_course_name[$_SESSION['subject_id']];
+$subject_name = $as[$_SESSION['subject_id']]['S'];
 
 $tutor_email = getEmail($pdo, $final_tutor);
 $tutor_name = getName($link, getEmail($pdo, $final_tutor));

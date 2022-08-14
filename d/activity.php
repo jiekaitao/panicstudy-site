@@ -8,6 +8,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 // Check if the user is logged in, if not then redirect to login page.
 checkLI("login");
 
+$as = getSubjectsList($link, $_SESSION['cid']);
+
 //Refresh data
 $_SESSION['page'] = 'Account Activity';
 $_SESSION['loginReqSource'] = "head";
@@ -379,7 +381,7 @@ if($row_cnt > 0) { ?>
                                 echo '<br>';
                                 echo '<br>';
                                 $subject_idv = getSubject($link, $sidv);
-                                $course_name = $arr_course_name[$subject_idv];
+                                $course_name = $as[$subject_idv]['S'];
                                 if(strlen($course_name) >= 23) { ?>
                                     <span style='font-size: 0.75em;'><?php say($course_name); ?></span>
                                 <?php } else { ?>

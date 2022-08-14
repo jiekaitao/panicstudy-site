@@ -18,6 +18,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
+$as = getSubjectsList($link, $_SESSION['cid']);
+
 $uidv = $_GET['id'];
 
 if(!checkLI()) {
@@ -433,7 +435,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                                 echo '<br>';
                                 echo '<br>';
                                 $subject_idv = getSubject($link, $last_session);
-                                $course_name = $arr_course_name[$subject_idv];
+                                $course_name = $as[$subject_idv]['S'];
                                 if(strlen($course_name) >= 23) { ?>
                                     <span style='font-size: 0.75em;'><?php say($course_name); ?></span>
                                 <?php } else { ?>
@@ -586,7 +588,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                                             echo '<br>';
                                             echo '<br>';
                                             $subject_idv = getSubject($link, $sidvv);
-                                            $course_name = $arr_course_name[$subject_idv];
+                                            $course_name = $as[$subject_idv]['S'];
                                             if(strlen($course_name) >= 23) { ?>
                                                 <span style='font-size: 0.75em;'><?php say($course_name); ?></span>
                                             <?php } else { ?>

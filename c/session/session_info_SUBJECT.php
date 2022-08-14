@@ -1,7 +1,6 @@
 <?php session_start();
 $_SESSION['page'] = "Subject Tutoring Session Info";
 
-
 function linkify($value, $protocols = array('http', 'mail'), array $attributes = array())
 {
   // Link attributes
@@ -65,6 +64,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 $domain = $_SESSION['domain'];
 $uid = $_SESSION['id'];
 $sid = getLastSessionID($link, $uid);
+$as = getSubjectsList($link, $cid);
 $_SESSION['SEP_session_id'] = $sid;
 $subject_id = getSubject($link, $sid);
 
@@ -285,7 +285,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
       </tr>
 
       <tr style='background-color: white;'>
-        <td><b><?php say($arr_course_name[$subject_id]); ?></b></td>
+        <td><b><?php say($as[$subject_id]['S']); ?></b></td>
         <td><b><?php say(getSubjectDesc($link, $sid)); ?></b></td>
         <td><a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/uploads/<?php echo $URL; ?>' target="_blank">Open File<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></a></b></td>
       </tr>
@@ -300,7 +300,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
       </tr>
 
       <tr style='background-color: white;'>
-      <td><b><?php say($arr_course_name[$subject_id]); ?></b></td>
+      <td><b><?php say($as[$subject_id]['S']); ?></b></td>
       <td><b><?php say(getSubjectDesc($link, $sid)); ?></b></td>
       </tr>
     </table>
@@ -319,7 +319,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
       </tr>
 
       <tr style='background-color: white;'>
-      <td><b><?php say($arr_course_name[$subject_id]); ?></b></td>
+      <td><b><?php say($as[$subject_id]['S']); ?></b></td>
       <td><a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/uploads/<?php echo $URL; ?>' target="_blank">Open File<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></a></b></td>
       </tr>
     </table>
