@@ -394,20 +394,19 @@ $availability_index = array();
 //Array of availability messages
 $availability_msg = array();
 
-for($i = 0; $i <= 46; $i++) {
+for($i = 0; $i < sizeof($as); $i++) {
     array_push($availability_index, 0);
 }
 
 foreach($arr_enlisted_tutors as $tutor) {
     $tp = getTutorProfile($link, $tutor);
-    for($i = 0; $i <= 46; $i++) {
-        if(($tp[$i] >= 1) && ($availability_index[$i] == 0)) {
+    for($i = 0; $i < sizeof($as); $i++) {
+        if(($tp[$i] >= 1) && ($as[$i]['A'] == 1) && ($availability_index[$i] == 0)) {
             $availability_index[$i] = 1;
             $availability_msg[$i] = "<b style='color: green'>&#11044;</b> There is an available tutor for this subject.";
-        } elseif(($tp[$i] == 0) && ($availability_index[$i] == 0)) {
+        } elseif(($tp[$i] == 0) && ($as[$i]['A'] == 1) && ($availability_index[$i] == 0)) {
             $availability_index[$i] = 0;
             $availability_msg[$i] = "<b style='color: darkred'>&#11044;</b> There are no available tutors for this subject.";
-            
         }
     }
 }
@@ -432,41 +431,7 @@ foreach($arr_enlisted_tutors as $tutor) {
 
             <?php 
             
-            for($i = 0; $i <= 46; $i++) {
-
-                if($i == 0) { ?>
-                    <tr style='background-color: darkblue;'>
-                        <td></td>
-                        <td style='color: white;'>Maths</td>
-                        <td></td>
-                    </tr>
-                <?php } ?>
-
-                <?php if($i == 10) { ?>
-                    <tr style='background-color: royalblue;'>
-                        <td></td>
-                        <td style='color: white;'>Language Arts</td>
-                        <td></td>
-                    </tr>
-                <?php } ?>
-
-                <?php if($i == 17) { ?>
-                    <tr style='background-color: darkslateblue;'>
-                        <td></td>
-                        <td style='color: white;'>Sciences</td>
-                        <td></td>
-                    </tr>
-                <?php } ?>
-
-
-
-                <?php if($i == 33) { ?>
-                    <tr style='background-color: darkblue;'>
-                        <td></td>
-                        <td style='color: white;'>Humanities / Social Sciences</td>
-                        <td></td>
-                    </tr>
-                <?php } ?>
+            for($i = 0; $i < sizeof($as); $i++) { ?>
 
 
                 <tr <?php if($availability_index[$i] == 0) {?>style='opacity: 0.55; pointer-events: none;'<?php } ?>>
