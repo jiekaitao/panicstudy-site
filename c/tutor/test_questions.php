@@ -54,12 +54,12 @@
          "category":"5.2",
          "type":"multiple",
          "difficulty":"hard",
-         "question":"Larry has been automatically assigned tutor 1 while you have been assigned tutor 2. What are your responsibilities during the meeting?",
-         "correct_answer":"Tutor 1 contacts missing attendees while tutor 2 reads the short script in the meantime.",
+         "question":"What should you be doing while your tutor counterpart is tutoring?",
+         "correct_answer":"Open up the next question and prepare to screenshare/show it.",
          "incorrect_answers":[
-            "Tutor 2 takes role by marking who is in the meeting while tutor 1 will read the short script in the meantime.",
-            "Tutor 1 is the math tutor while tutor 2 is the grammar tutor.",
-            "Tutor 1 is the grammar tutor while tutor 2 is the math tutor."
+            "Find another good question that best matches the test aptitude of your tutees.",
+            "Refresh the question pool.",
+            "Refresh the question pool and take a break."
          ]
       },
       {

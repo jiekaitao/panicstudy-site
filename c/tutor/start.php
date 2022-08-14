@@ -20,6 +20,12 @@
       exit();
     }
 
+    if (!((getWhiteListBool($link, $_SESSION['cid']) === 1 && in_array($_SESSION['id'], getWhitelistedTutors($pdo, $_SESSION['cid']))) || (getWhiteListBool($link, $_SESSION['domain']) === 0))) {
+      toast("Sorry! You don't have tutoring access", "red");
+      header('Location: '.$return_location.'');
+      exit();
+  }
+
     $_SESSION['page'] = "Getting Started as an SAT/ACT Tutor";
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 

@@ -9,6 +9,12 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 
+if (!((getWhiteListBool($link, $_SESSION['cid']) === 1 && in_array($_SESSION['id'], getWhitelistedTutors($pdo, $_SESSION['cid']))) || (getWhiteListBool($link, $_SESSION['domain']) === 0))) {
+  toast("Sorry! You don't have tutoring access", "red");
+  header('Location: '.$return_location.'');
+  exit();
+}
+
 
 $uid = $_SESSION['id'];
 $session_length = getSessionLength($pdo, $_SESSION['cid'], "SAT");
@@ -889,7 +895,7 @@ $timeDifference = ($timeOutput - getSessionLength($pdo, $_SESSION['cid'], "SAT")
             <p class="lead">When your tutees explain their answers to you, make sure you compliment where possible 
               and don't sharply intonate discouraging words like "no" or "that's wrong." 
               
-              Instead, try to ease into an explanation like "that's * so * close but..."</p>
+              Instead, try to ease into an explanation like "that's close but..."</p>
 
       </ul>
 
@@ -942,7 +948,7 @@ $timeDifference = ($timeOutput - getSessionLength($pdo, $_SESSION['cid'], "SAT")
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Personalised Study Plans? Sounds fancy.</h2>
+            <h2 class="section-title mb-3">Personal Study Plans? Sounds fancy.</h2>
             <p class="lead">You are currently viewing <b style='color: red;'>Step <?php say($step);?> / 6</b> of the training.<br>
             
         <p>In this part, we will fully go into the <b>personal study plans</b> you'll have to modify.</p>
@@ -973,7 +979,7 @@ $timeDifference = ($timeOutput - getSessionLength($pdo, $_SESSION['cid'], "SAT")
             <br>
             <li><b style='color: darkslategrey;'>Personal Study Plan (PSP)</b> - Profiles of each individual tutee containing <b>past questions</b> 
             that the tutee missed. They become accessible to you <b>as soon as</b> you get matched with your session's group. <b style="color: green;">This will be located 
-            in the portal. </b>You lose access to them <b>12 hours</b> after the tutoring session occured.</li>
+            in the portal. </b>You lose access to them <b>30 minutes</b> after the tutoring session ends.</li>
             <li><b style='color: darkslategrey;'>Session Group Chat</b> - This will also be found in the portal when you get matched with your session's group.</li>
             <!--li><b style='color: darkslategrey;'>Post-Session Progress Surveys</b> - A short questionnaire that you'll fill out for each tutee after the session.</li-->
             <li><b style='color: darkslategrey;'>Due Dates / Meeting's Question Pile</b> - These dates are found right beside every <b>past question</b> 
