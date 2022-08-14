@@ -997,7 +997,7 @@ function updateSATrandgMinimum($link, $newMinimum, $club_id)
 
 
 
-function getSEP_subjects_list($link, $club_id)
+function getSubjectsList($link, $club_id)
 {
     $sql = "SELECT sep_subjects_list FROM clubs WHERE club_id = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -1020,6 +1020,12 @@ function getSEP_subjects_list($link, $club_id)
             
         }
     }
+}
+
+function updateSubjectsList($pdo, $subjects_list_array, $club_id) {
+    $stmt = $pdo->prepare('UPDATE clubs SET sep_subjects_list = ? WHERE club_id = ?');
+    $stmt->execute([$subjects_list_array, $club_id]);
+    $stmt->closeCursor();
 }
 
 function showAdminsTable($pdo, $club_id)

@@ -19,7 +19,9 @@ if($_SESSION['id'] == $idv) {
 }
 
 if($_SESSION['status'] != "admin") {
+    toast("Error 97px.22 - User is NOT an administrator.", "red");
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+    exit();
 }
 
 if($_SESSION['admin_type'] == "HEAD") {

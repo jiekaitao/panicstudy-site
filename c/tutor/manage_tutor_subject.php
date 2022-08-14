@@ -248,6 +248,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     .pane {
       display: inline-block;
       overflow-y: scroll;
+      overflow-x: hidden;
       max-height: 600px;
       width: 1170px;
     }
@@ -560,9 +561,18 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               //$as is array subjects
               //$tp is tutor profile
               //$bp is bypass when $array_subjects is null b/c the clubsData function returns "ALL"
-              $as = getSEP_subjects_list($link, $_SESSION['cid']);
+              $as = getSubjectsList($link, $_SESSION['cid']);
               $tp = getTutorProfile($link, $uid);
 
+
+              $count_active = 0;
+              foreach($as as $subject_arr) {
+                if($subject_arr['A'] == 1) {
+                  $count_active++;
+                }
+              }
+              
+              if($count_active > 0) {
               $i = 0;
               foreach($as as $subject_arr) {
                 if($subject_arr['A'] == 1) { 
@@ -585,7 +595,10 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <?php 
               }
               $i++;  
-            }  ?>
+            }  
+          } else {
+            echo "<tr><td colspan='6'><center><span style='color: black;'>No Tutorable Subjects (Please contact your club administrator)</span></center></td></tr>";
+          } ?>
               
 
 

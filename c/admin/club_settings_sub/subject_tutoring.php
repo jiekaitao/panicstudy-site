@@ -23,136 +23,204 @@ $club_id = $_SESSION['cid'];
 ?>
 
 
-
-
-
-
-
-
 <style>
+  .wobble-hor-bottom {
+    -webkit-animation: wobble-hor-bottom .6s 1 both;
+    animation: wobble-hor-bottom .6s 1 both
+  }
 
-  .wobble-hor-bottom{-webkit-animation:wobble-hor-bottom .6s 1 both;animation:wobble-hor-bottom .6s 1 both}
-  @-webkit-keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}@keyframes wobble-hor-bottom{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);-webkit-transform-origin:50% 50%;transform-origin:50% 50%}15%{-webkit-transform:translateX(-30px) rotate(-6deg);transform:translateX(-30px) rotate(-6deg)}30%{-webkit-transform:translateX(15px) rotate(6deg);transform:translateX(15px) rotate(6deg)}45%{-webkit-transform:translateX(-15px) rotate(-3.6deg);transform:translateX(-15px) rotate(-3.6deg)}60%{-webkit-transform:translateX(9px) rotate(2.4deg);transform:translateX(9px) rotate(2.4deg)}75%{-webkit-transform:translateX(-6px) rotate(-1.2deg);transform:translateX(-6px) rotate(-1.2deg)}}
+  @-webkit-keyframes wobble-hor-bottom {
+
+    0%,
+    100% {
+      -webkit-transform: translateX(0);
+      transform: translateX(0);
+      -webkit-transform-origin: 50% 50%;
+      transform-origin: 50% 50%
+    }
+
+    15% {
+      -webkit-transform: translateX(-30px) rotate(-6deg);
+      transform: translateX(-30px) rotate(-6deg)
+    }
+
+    30% {
+      -webkit-transform: translateX(15px) rotate(6deg);
+      transform: translateX(15px) rotate(6deg)
+    }
+
+    45% {
+      -webkit-transform: translateX(-15px) rotate(-3.6deg);
+      transform: translateX(-15px) rotate(-3.6deg)
+    }
+
+    60% {
+      -webkit-transform: translateX(9px) rotate(2.4deg);
+      transform: translateX(9px) rotate(2.4deg)
+    }
+
+    75% {
+      -webkit-transform: translateX(-6px) rotate(-1.2deg);
+      transform: translateX(-6px) rotate(-1.2deg)
+    }
+  }
+
+  @keyframes wobble-hor-bottom {
+
+    0%,
+    100% {
+      -webkit-transform: translateX(0);
+      transform: translateX(0);
+      -webkit-transform-origin: 50% 50%;
+      transform-origin: 50% 50%
+    }
+
+    15% {
+      -webkit-transform: translateX(-30px) rotate(-6deg);
+      transform: translateX(-30px) rotate(-6deg)
+    }
+
+    30% {
+      -webkit-transform: translateX(15px) rotate(6deg);
+      transform: translateX(15px) rotate(6deg)
+    }
+
+    45% {
+      -webkit-transform: translateX(-15px) rotate(-3.6deg);
+      transform: translateX(-15px) rotate(-3.6deg)
+    }
+
+    60% {
+      -webkit-transform: translateX(9px) rotate(2.4deg);
+      transform: translateX(9px) rotate(2.4deg)
+    }
+
+    75% {
+      -webkit-transform: translateX(-6px) rotate(-1.2deg);
+      transform: translateX(-6px) rotate(-1.2deg)
+    }
+  }
 
 
 
-    .btn {
+  .btn {
     content: "";
     position: absolute;
     width: 50px;
     height: 50px;
     /*Other styles*/
-    }
+  }
 
-    table {
+  table {
     font-family: arial, sans-serif;
     border-collapse: collapse;
     width: 100%;
-    }
+  }
 
-    td, th {
+  td,
+  th {
     border: 1px solid #dddddd;
     text-align: left;
     padding: 8px;
-    }
+  }
 
-    tr:nth-child(even) {
+  tr:nth-child(even) {
     background-color: #dddddd;
-    }
+  }
 
-    select {
+  select {
 
-  /* styling */
-  background-color: white;
-  border: thin solid black;
-  border-radius: 4px;
-  display: inline-block;
-  font: inherit;
-  line-height: 1.5em;
-  padding: 0.5em 3.5em 0.5em 1em;
+    /* styling */
+    background-color: white;
+    border: thin solid black;
+    border-radius: 4px;
+    display: inline-block;
+    font: inherit;
+    line-height: 1.5em;
+    padding: 0.5em 3.5em 0.5em 1em;
 
-  /* reset */
+    /* reset */
 
-  margin: 0;      
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
-  box-sizing: border-box;
-  -webkit-appearance: none;
-  -moz-appearance: none;
+    margin: 0;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
   }
 
 
   /* arrows */
 
   select.classic {
-  background-image:
-    linear-gradient(45deg, transparent 50%, green 50%),
-    linear-gradient(135deg, green 50%, transparent 50%),
-    linear-gradient(to right, lime, lime);
-  background-position:
-    calc(100% - 20px) calc(1em + 2px),
-    calc(100% - 15px) calc(1em + 2px),
-    100% 0;
-  background-size:
-    5px 5px,
-    5px 5px,
-    2.5em 2.5em;
-  background-repeat: no-repeat;
+    background-image:
+      linear-gradient(45deg, transparent 50%, green 50%),
+      linear-gradient(135deg, green 50%, transparent 50%),
+      linear-gradient(to right, lime, lime);
+    background-position:
+      calc(100% - 20px) calc(1em + 2px),
+      calc(100% - 15px) calc(1em + 2px),
+      100% 0;
+    background-size:
+      5px 5px,
+      5px 5px,
+      2.5em 2.5em;
+    background-repeat: no-repeat;
   }
 
   select.classic:focus {
-  background-image:
-    linear-gradient(45deg, white 50%, transparent 50%),
-    linear-gradient(135deg, transparent 50%, white 50%),
-    linear-gradient(to right, gray, gray);
-  background-position:
-    calc(100% - 15px) 1em,
-    calc(100% - 20px) 1em,
-    100% 0;
-  background-size:
-    5px 5px,
-    5px 5px,
-    2.5em 2.5em;
-  background-repeat: no-repeat;
-  border-color: grey;
-  outline: 0;
+    background-image:
+      linear-gradient(45deg, white 50%, transparent 50%),
+      linear-gradient(135deg, transparent 50%, white 50%),
+      linear-gradient(to right, gray, gray);
+    background-position:
+      calc(100% - 15px) 1em,
+      calc(100% - 20px) 1em,
+      100% 0;
+    background-size:
+      5px 5px,
+      5px 5px,
+      2.5em 2.5em;
+    background-repeat: no-repeat;
+    border-color: grey;
+    outline: 0;
   }
 
 
 
 
   select.round {
-  background-image:
-    linear-gradient(45deg, transparent 50%, gray 50%),
-    linear-gradient(135deg, gray 50%, transparent 50%),
-    radial-gradient(#ddd 70%, transparent 72%);
-  background-position:
-    calc(100% - 20px) calc(1em + 2px),
-    calc(100% - 15px) calc(1em + 2px),
-    calc(100% - .5em) .5em;
-  background-size:
-    5px 5px,
-    5px 5px,
-    1.5em 1.5em;
-  background-repeat: no-repeat;
+    background-image:
+      linear-gradient(45deg, transparent 50%, gray 50%),
+      linear-gradient(135deg, gray 50%, transparent 50%),
+      radial-gradient(#ddd 70%, transparent 72%);
+    background-position:
+      calc(100% - 20px) calc(1em + 2px),
+      calc(100% - 15px) calc(1em + 2px),
+      calc(100% - .5em) .5em;
+    background-size:
+      5px 5px,
+      5px 5px,
+      1.5em 1.5em;
+    background-repeat: no-repeat;
   }
 
   select.round:focus {
-  background-image:
-    linear-gradient(45deg, white 50%, transparent 50%),
-    linear-gradient(135deg, transparent 50%, white 50%),
-    radial-gradient(gray 70%, transparent 72%);
-  background-position:
-    calc(100% - 15px) 1em,
-    calc(100% - 20px) 1em,
-    calc(100% - .5em) .5em;
-  background-size:
-    5px 5px,
-    5px 5px,
-    1.5em 1.5em;
-  background-repeat: no-repeat;
-  border-color: green;
-  outline: 0;
+    background-image:
+      linear-gradient(45deg, white 50%, transparent 50%),
+      linear-gradient(135deg, transparent 50%, white 50%),
+      radial-gradient(gray 70%, transparent 72%);
+    background-position:
+      calc(100% - 15px) 1em,
+      calc(100% - 20px) 1em,
+      calc(100% - .5em) .5em;
+    background-size:
+      5px 5px,
+      5px 5px,
+      1.5em 1.5em;
+    background-repeat: no-repeat;
+    border-color: green;
+    outline: 0;
   }
 
 
@@ -160,155 +228,151 @@ $club_id = $_SESSION['cid'];
 
 
   select.minimal {
-  background-image:
-    linear-gradient(45deg, transparent 50%, gray 50%),
-    linear-gradient(135deg, gray 50%, transparent 50%),
-    linear-gradient(to right, #ccc, #ccc);
-  background-position:
-    calc(100% - 20px) calc(1em + 2px),
-    calc(100% - 15px) calc(1em + 2px),
-    calc(100% - 2.5em) 0.5em;
-  background-size:
-    5px 5px,
-    5px 5px,
-    1px 1.5em;
-  background-repeat: no-repeat;
+    background-image:
+      linear-gradient(45deg, transparent 50%, gray 50%),
+      linear-gradient(135deg, gray 50%, transparent 50%),
+      linear-gradient(to right, #ccc, #ccc);
+    background-position:
+      calc(100% - 20px) calc(1em + 2px),
+      calc(100% - 15px) calc(1em + 2px),
+      calc(100% - 2.5em) 0.5em;
+    background-size:
+      5px 5px,
+      5px 5px,
+      1px 1.5em;
+    background-repeat: no-repeat;
   }
 
   select.minimal:focus {
-  background-image:
-    linear-gradient(45deg, green 50%, transparent 50%),
-    linear-gradient(135deg, transparent 50%, green 50%),
-    linear-gradient(to right, #ccc, #ccc);
-  background-position:
-    calc(100% - 15px) 1em,
-    calc(100% - 20px) 1em,
-    calc(100% - 2.5em) 0.5em;
-  background-size:
-    5px 5px,
-    5px 5px,
-    1px 1.5em;
-  background-repeat: no-repeat;
-  border-color: green;
-  outline: 0;
+    background-image:
+      linear-gradient(45deg, green 50%, transparent 50%),
+      linear-gradient(135deg, transparent 50%, green 50%),
+      linear-gradient(to right, #ccc, #ccc);
+    background-position:
+      calc(100% - 15px) 1em,
+      calc(100% - 20px) 1em,
+      calc(100% - 2.5em) 0.5em;
+    background-size:
+      5px 5px,
+      5px 5px,
+      1px 1.5em;
+    background-repeat: no-repeat;
+    border-color: green;
+    outline: 0;
   }
 
 
   select:-moz-focusring {
-  color: transparent;
-  text-shadow: 0 0 0 #000;
+    color: transparent;
+    text-shadow: 0 0 0 #000;
   }
 
   #myInput2 {
-    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
-    background-position: 10px 12px; /* Position the search icon */
-    background-repeat: no-repeat; /* Do not repeat the icon image */
-    width: 100%; /* Full-width */
-    font-size: 16px; /* Increase font-size */
-    padding: 12px 20px 12px 40px; /* Add some padding */
-    border: 1px solid #ddd; /* Add a grey border */
-    margin-bottom: 12px; /* Add some space below the input */
-    }
+    background-image: url('/css/searchicon.png');
+    /* Add a search icon to input */
+    background-position: 10px 12px;
+    /* Position the search icon */
+    background-repeat: no-repeat;
+    /* Do not repeat the icon image */
+    width: 100%;
+    /* Full-width */
+    font-size: 16px;
+    /* Increase font-size */
+    padding: 12px 20px 12px 40px;
+    /* Add some padding */
+    border: 1px solid #ddd;
+    /* Add a grey border */
+    margin-bottom: 12px;
+    /* Add some space below the input */
+  }
 
-    #myTable2 {
-    border-collapse: collapse; /* Collapse borders */
-    width: 100%; /* Full-width */
-    border: 1px solid #ddd; /* Add a grey border */
-    font-size: 18px; /* Increase font-size */
-    }
+  #myTable2 {
+    border-collapse: collapse;
+    /* Collapse borders */
+    width: 100%;
+    /* Full-width */
+    border: 1px solid #ddd;
+    /* Add a grey border */
+    font-size: 18px;
+    /* Increase font-size */
+  }
 
-    #myTable2 th, #myTable2 td {
-    text-align: left; /* Left-align text */
-    padding: 12px; /* Add padding */
-    }
+  #myTable2 th,
+  #myTable2 td {
+    text-align: left;
+    /* Left-align text */
+    padding: 12px;
+    /* Add padding */
+  }
 
-    #myTable2 tr {
+  #myTable2 tr {
     /* Add a bottom border to all table rows */
-    border-bottom: 1px solid #ddd; 
-    }
+    border-bottom: 1px solid #ddd;
+  }
 
-    #myTable2 tr.header, #myTable2 tr:hover {
+  #myTable2 tr.header,
+  #myTable2 tr:hover {
     /* Add a grey background color to the table header and on hover */
     background-color: #f1f1f1;
-    }
+  }
 
-    .pane {
-      display: inline-block;
-      overflow-y: scroll;
-      overflow-x: hidden;
-      max-height: 600px;
-      width: 1170px;
-    }
+  .pane {
+    display: inline-block;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    max-height: 600px;
+    width: 1170px;
+  }
 
-    #myInput {
-    background-image: url('/css/searchicon.png'); /* Add a search icon to input */
-    background-position: 10px 12px; /* Position the search icon */
-    background-repeat: no-repeat; /* Do not repeat the icon image */
-    width: 100%; /* Full-width */
-    font-size: 16px; /* Increase font-size */
-    padding: 12px 20px 12px 40px; /* Add some padding */
-    border: 1px solid #ddd; /* Add a grey border */
-    margin-bottom: 12px; /* Add some space below the input */
-    }
+  #myInput {
+    background-image: url('/css/searchicon.png');
+    /* Add a search icon to input */
+    background-position: 10px 12px;
+    /* Position the search icon */
+    background-repeat: no-repeat;
+    /* Do not repeat the icon image */
+    width: 100%;
+    /* Full-width */
+    font-size: 16px;
+    /* Increase font-size */
+    padding: 12px 20px 12px 40px;
+    /* Add some padding */
+    border: 1px solid #ddd;
+    /* Add a grey border */
+    margin-bottom: 12px;
+    /* Add some space below the input */
+  }
 
-    #myTable {
-    border-collapse: collapse; /* Collapse borders */
-    width: 100%; /* Full-width */
-    border: 1px solid #ddd; /* Add a grey border */
-    font-size: 18px; /* Increase font-size */
-    }
+  #myTable {
+    border-collapse: collapse;
+    /* Collapse borders */
+    width: 100%;
+    /* Full-width */
+    border: 1px solid #ddd;
+    /* Add a grey border */
+    font-size: 18px;
+    /* Increase font-size */
+  }
 
-    #myTable th, #myTable td {
-    text-align: left; /* Left-align text */
-    padding: 12px; /* Add padding */
-    }
+  #myTable th,
+  #myTable td {
+    text-align: left;
+    /* Left-align text */
+    padding: 12px;
+    /* Add padding */
+  }
 
-    #myTable tr {
+  #myTable tr {
     /* Add a bottom border to all table rows */
-    border-bottom: 1px solid #ddd; 
-    }
+    border-bottom: 1px solid #ddd;
+  }
 
-    #myTable tr.header, #myTable tr:hover {
+  #myTable tr.header,
+  #myTable tr:hover {
     /* Add a grey background color to the table header and on hover */
     background-color: #f1f1f1;
-    }
+  }
 
-    table {
-        font-family: arial, sans-serif;
-        border-collapse: collapse;
-        width: 100%;
-    }
-
-    td, th {
-        border: 1px solid #dddddd;
-        text-align: left;
-        padding: 8px;
-    }
-
-    tr:nth-child(even) {
-        background-color: #dddddd;
-    }
-
-
-
-</style>
-
-
-<!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-color: darkblue;" id="home-section">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Subject Tutoring Settings</h1>
-        <div class="custom-breadcrumbs">
-          This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
   table {
     font-family: arial, sans-serif;
     border-collapse: collapse;
@@ -328,14 +392,19 @@ $club_id = $_SESSION['cid'];
 </style>
 
 
-
-
-
-
-
-
-
-
+<!-- HOME -->
+<section class="section-hero overlay inner-page bg-image" style="background-color: darkblue;" id="home-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-7">
+        <h1 class="text-white font-weight-bold">Subject Tutoring Settings</h1>
+        <div class="custom-breadcrumbs">
+          This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 
 
@@ -358,11 +427,12 @@ $club_id = $_SESSION['cid'];
 
         <table id="myTable">
 
+
           <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveSubjectSettings.php" method="post">
 
             <!-- Special pencil button -->
             <div style='position: absolute;'>
-              <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;">
+              <button class="continue-application" id='submit_button' type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
                 <div>
                   <div class="pencil"></div>
                   <div class="folder">
@@ -378,95 +448,102 @@ $club_id = $_SESSION['cid'];
               </button>
             </div>
 
-        <!--input type="text" style='width: 94.75%;' id="myInput2" onkeyup="displayTable()" placeholder="Search for courses.."-->
+            <!--input type="text" style='width: 94.75%;' id="myInput2" onkeyup="displayTable()" placeholder="Search for courses.."-->
 
-        <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc' id='setting2'>
-          <table id="myTable2">
-            <tr class="header">
-              <th style="width:40%;">Course Name <span style='color: red;'>*</span></th>
-              <th style="width:40%;">Description</th>
-              <th style="width:20%;"></th>
-            </tr>
+            <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc' id='setting2'>
+              <table id="myTable2">
+                <tr class="header">
+                  <th style="width:40%;">Subject Name <span style='color: red;'>*</span></th>
+                  <th style="width:40%;">Description</th>
+                  <th style="width:20%;"></th>
+                </tr>
 
 
-            <?php
-            //$as is array subjects
-            $as = getSEP_subjects_list($link, $_SESSION['cid']);
+                <?php
+                //$as is array subjects
+                $as = getSubjectsList($link, $_SESSION['cid']);
 
-            $i = 0;
-            foreach ($as as $subject_arr) { 
-              if($subject_arr['A'] == 1) { ?>
+                $count_active = 0;
+                foreach($as as $subject_arr) {
+                  if($subject_arr['A'] == 1) {
+                    $count_active++;
+                  }
+                }
+                
+                if($count_active > 0) {
+                $i = 0;
+                foreach ($as as $subject_arr) {
+                  if ($subject_arr['A'] == 1) { ?>
 
-              <tr style='background-color: white;'>
-                <td><input type='text' style='margin: 15px; border-radius: 5px; border-width: 1px; width: 350px;' id="myInput1" name='<?php say($i.".S") ?>' value='<?php say($subject_arr['S']); ?>' placeholder='Ex. Algebra I (CP / H) (Required)'></td>
-                <td><textarea type='text' cols='50' style='margin: 15px; border-radius: 5px; border-width: 1px;' name='<?php say($i.".D") ?>' placeholder='Ex. Recommended good understanding of Algebra II. (Required)'><?php say($subject_arr['D']); ?></textarea></td>
-                <td><button type="button" class="btn" style="max-height: 80px; width: 120px; background-color: darkblue;"><span style='color: white;'>Unpause Listing</span></button></td>
-              </tr>
+                    <tr style='background-color: white;'>
 
-            <?php $i++;
-              }
-            }  ?>
+
+                      <td><input type='text' style='margin: 15px; padding: 10px; border-radius: 5px; border-width: 1px; border-style: solid; width: 350px;' id="<?php say($i . ".S") ?>" name='<?php say($i . "_S") ?>' value='<?php say($subject_arr['S']); ?>' placeholder='Ex. Algebra I (CP / H) (Required)'></td>
+                      <td>
+                        <textarea type='text' cols='50' style='margin: 15px; padding: 10px; border-radius: 5px; border-width: 1px;' name='<?php say($i . "_D") ?>' id="<?php say($i . ".D") ?>" placeholder='Ex. Recommended good understanding of Algebra II. (Required)'><?php say($subject_arr['D']); ?></textarea>
+                      </td>
+                      <td><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_subject?subject_id=<?php say($i); ?>"><button type="button" id='<?php say($i . '.delete_button'); ?>' class="btn" style="max-height: 80px; width: 90px; background-color: darkred; position: relative; left: 25px; bottom: 6px;"><span style='color: white;'>Delete</span></button></a></td>
+                    </tr>
+
+                <?php 
+                  }
+                  $i++;
+                }  
+              } else { 
+                echo "<tr><td colspan='6'><center><b style='color: black;'>No Tutorable Subjects</b></center></td></tr>";
+               } ?>
 
 
           </form>
-          </table>
+        </table>
 
 
-          <br>
+        <br>
         <div class="section full-height">
           <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn" />
-          <label for="modal-btn" style='width: 100.5%; background-color: #2cbe4e;'>ADD SUBJECT ( <i class="fa fa-plus"></i> )</label>
+          <label for="modal-btn" id='add_subject_button' style='width: 100%; background-color: #2cbe4e;'>ADD SUBJECT ( <i class="fa fa-plus"></i> )</label>
           <div class="modal">
             <div class="modal-wrap">
               <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn" />
               <div style='position: relative; top: 25px'>
                 <center>
-                  <h3>Add a Tutor</h3>
+                  <h3>Add a Tutorable Subject</h3>
                 </center>
-                <span style='position: relative; left: 20px;'>
-                  <br>
-                  <center><b style='position: relative; right: 20px;'>IMPORTANT</b></center>
-                  <ul>
-                    <li>Tutors WILL be notified by email ONLY if
-                      <br>they are registered and email-verified.
-                    </li>
-                  </ul>
-                </span>
                 <hr>
 
                 <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/add_subject" method="post">
                   <center>
                     <br>
                     <label for="subject">Subject Name & Levels <span style='color: red;'>*</span></label>
-                    <input type="text" id="subject" name="subject" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" Ex. Physics (CP / H)" maxlength='100' required>
+                    <input type="text" id="subject" name="subject" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" Ex. Physics (CP / H) (Max. 100 Characters)" maxlength='100' required>
                     <br>
                     <br>
-                    <label for="description">Subject Description / Recommendations <span style='color: red;'>*</span></label>
-                    <textarea type="text" id="description"  rows='4' name="description" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder='Ex. Recommended 93+ in Physics H or a 4+ in AP Physics. Must have a good understanding of kinematic equations and vector mathematics.' maxlength='500' required></textarea>
+                    <label for="description">Subject Description / Recommendations</label>
+                    <textarea type="text" id="description" rows='4' name="description" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder='Ex. Recommended 93+ in Physics H or a 4+ in AP Physics. Must have a good understanding of kinematic equations and vector mathematics. (Max. 500 Characters)' maxlength='500'></textarea>
                     <br>
                     <br>
-                    <input type="submit" value="ADD SUBJECT" style='height: 40px; width: 120px;' class="label bg-green text-uppercase">
+                    <input type="submit" value="ADD SUBJECT" style='height: 40px; width: 120px; border-radius: 8px; border-style: solid;' class="label bg-green text-uppercase">
                   </center>
                 </form>
-                <a href="#">
-                  <center><label for="modal-btn"><span style='height: 40px; width: 80px;' class="label bg-gray text-uppercase"><span style="position: relative; top: 12px;">CANCEL</span></span></label>
-                </a>
                 <br>
-                <br>
+
+                <center><label for="modal-btn"><span style='height: 40px; width: 80px; border-radius: 8px; border-style: solid; cursor:pointer;' class="label bg-gray text-uppercase"><span style='position: relative; top: 14px;'>CANCEL</span></span></label>
+                  <br>
+                  <br>
               </div>
             </div>
           </div>
 
 
-          </div>
-
         </div>
 
-        <br>
       </div>
 
-
+      <br>
     </div>
+
+
+  </div>
   </div>
 </section>
 
@@ -478,9 +555,7 @@ $club_id = $_SESSION['cid'];
 
 
 <script>
-
-
-/*
+  /*
 function displayTable() {
     // Declare variables 
     var input, filter, table, tr, td, i, txtValue;
@@ -503,16 +578,22 @@ function displayTable() {
     }
   }*/
 
-  
   count = 0;
 
   function getEventType(event) {
-    if (count == 0) {
+    if (count === 0) {
 
+      // Enable navigation prompt
+      window.onbeforeunload = function() {
+        return true;
+      };
+
+      var button = document.getElementById("submit_button");
+      button.classList.add("wobble-hor-bottom");
 
       $.toast({
-        heading: 'Reminder',
-        text: 'Please remember to save your settings using the "save" button at the top.',
+        heading: 'IMPORTANT',
+        text: 'Please save your settings before deleting or adding a subject.',
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
@@ -521,27 +602,30 @@ function displayTable() {
         loader: true, // Whether to show loader or not. True by default
       })
 
+      //Disable add_subject_button
+      document.getElementById("add_subject_button").disabled = true;
+      document.getElementById("add_subject_button").style.opacity = "0.3";
+      document.getElementById("add_subject_button").style.cursor = "not-allowed";
+      document.getElementById("add_subject_button").style.pointerEvents = "none";
 
-
-
-
+      <?php for ($n = 0; $n < $i; $n++) { ?>
+        document.getElementById("<?php say($n . ".delete_button"); ?>").disabled = true;
+        document.getElementById("<?php say($n . ".delete_button"); ?>").style.opacity = "0.3";
+        document.getElementById("<?php say($n . ".delete_button"); ?>").style.cursor = "not-allowed";
+        document.getElementById("<?php say($n . ".delete_button"); ?>").style.pointerEvents = "none";
+      <?php } ?>
 
     }
     count++;
+
   }
 
 
-  document.addEventListener('keypress', getEventType, false); // second
-
-
-
-
-  // Enable navigation prompt
-  window.onbeforeunload = function() {
-    return true;
-  };
-  // Remove navigation prompt
-  window.onbeforeunload = null;
+  //Listen for click in edit subjects fields
+  <?php for ($z = 0; $z < $i; $z++) { ?>
+    document.getElementById("<?php say($z); ?>.S").addEventListener("keypress", getEventType);
+    document.getElementById("<?php say($z); ?>.D").addEventListener("keypress", getEventType);
+  <?php } ?>
 </script>
 
 
@@ -551,7 +635,6 @@ function displayTable() {
 
 <?php if ($_SESSION['informationUpdated'] == "true") {
   $_SESSION['informationUpdated'] = "null";
-  //Origin: saveclubsettings.php
 ?>
   <script>
     $.toast({

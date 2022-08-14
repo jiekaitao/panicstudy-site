@@ -102,11 +102,6 @@ if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
 }
 
 
-
-
-
-
-
 PDO ROW WHILE LOOP
 $stmt = $pdo->prepare('SELECT name, email FROM users WHERE status="admin" AND domain = ?');
 $stmt->execute([$_SESSION['domain']]);
@@ -116,9 +111,6 @@ while ($row = $stmt->fetch()) {
 } 
 
 $stmt->closeCursor();
-
-
-
 
 
 

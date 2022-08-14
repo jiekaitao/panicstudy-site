@@ -84,7 +84,7 @@ if(isset($_POST['phone_num'])) {
 $arr_tp = array();
 
 //Subjects allowed by study club admins
-$arr_as = getSEP_subjects_list($link, $_SESSION['cid']);
+$arr_as = getSubjectsList($link, $_SESSION['cid']);
 
 $has_at_least_one_course = 0;
 

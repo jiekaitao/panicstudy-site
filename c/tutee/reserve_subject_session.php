@@ -64,7 +64,7 @@ self-reflected subject rating, then it's alright to pick a tutor with a higher c
 
 //$as is array subjects
 //$tp is tutor profile
-$as = getSEP_subjects_list($link, $_SESSION['cid']);
+$as = getSubjectsList($link, $_SESSION['cid']);
 
 //Tutors who are currently enlisted as subject tutors
 $arr_enlisted_tutors = getEnlistedTutors($pdo, $_SESSION['cid'], 3);

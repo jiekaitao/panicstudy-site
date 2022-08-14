@@ -243,13 +243,11 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                     <input type="text" id="job_title" name="job_title" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" Ex. NHS Student Board Member" required>
                     <br>
                     <br>
-                    <input type="submit" value="ADD ADMIN" style='height: 40px; width: 80px;' class="label bg-green text-uppercase">
-                  </center>
+                    <input type="submit" value="ADD TUTOR" style='height: 40px; width: 120px; border-radius: 8px; border-style: solid;' class="label bg-green text-uppercase">
                 </form>
-                <a href="#">
-                  <center><label for="modal-btn"><span style='height: 40px; width: 80px;' class="label bg-gray text-uppercase"><span style="position: relative; top: 12px;">CANCEL</span></span></label>
-                    <center>
-                </a>
+                <br>
+                <label for="modal-btn"><span style='height: 40px; width: 80px; border-radius: 8px; border-style: solid; cursor:pointer;' class="label bg-gray text-uppercase"><span style='position: relative; top: 14px;'>CANCEL</span></span></label>
+                <br>
                 <br>
               </div>
             </div>

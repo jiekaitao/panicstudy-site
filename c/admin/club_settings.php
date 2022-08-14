@@ -465,7 +465,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                     <?php if (getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
 
                       <hr>
-                      <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/subject_tutoring" target="_blank">Subject Tutoring Settings<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
+                      <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/subject_tutoring" target="_blank">Manage Tutorable Subjects<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
                       <hr>
 
                     <?php } else { ?>

@@ -173,24 +173,28 @@ function getTutorProfile($link, $user_id) {
     mysqli_stmt_store_result($stmt);
     mysqli_stmt_bind_result($stmt, $result);
     mysqli_stmt_fetch($stmt);
-    if(empty($result)) {
 
-        require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-        require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/imports/config_pdo.php");
+
+    if(empty($result)) {
 
         $array_data = array();
 
-        $subjectsCount = sizeof(getSEP_subjects_list($link, getClubIDfromUserID($link, $user_id)));
+        $subjectsCount = sizeof(getSubjectsList($link, getClubIDfromUserID($link, $user_id)));
         for($i = 0; $i < $subjectsCount; $i++) {
             array_push($array_data, 0);
         }
 
     } else {
 
-        if(mysqli_stmt_num_rows($stmt) == 1){
+        $array_data = json_decode($result, true);
 
-            $array_data = json_decode($result, true);
-        
+        if(sizeof(getSubjectsList($link, getClubIDfromUserID($link, $user_id))) !== sizeof($array_data)) {
+            //The admins added a subject and the user's profile is not up to date. Update the profile by pushing a confidence of 0 for each new subject.
+            for($i = (sizeof($array_data) - sizeof(getSubjectsList($link, getClubIDfromUserID($link, $user_id)))); $i < sizeof(getSubjectsList($link, getClubIDfromUserID($link, $user_id))); $i++) {
+                array_push($array_data, 0);
+            }
         }
 
     }
