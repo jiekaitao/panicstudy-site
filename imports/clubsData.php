@@ -1038,7 +1038,7 @@ function showAdminsTable($pdo, $club_id)
         #adminsTable {
             border-collapse: collapse;
             /* Collapse borders */
-            width: 100%;
+            width: 1125px;
             /* Full-width */
             border: 1px solid #ddd;
             /* Add a grey border */

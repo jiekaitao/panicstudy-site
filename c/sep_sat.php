@@ -263,7 +263,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         <hr>
         <h3 style='color: red;'><b>Important! </b><span style='color:#1e1e63;'> Your school has <u>temporarily disabled</u> SAT tutoring. Please contact your admins for more information.</span></h3>
         <br>
-        <?php showAdminsTable($pdo, $cid); ?>
+        <?php showAdminsTable($pdo, $_SESSION['cid']); ?>
 
 
         <hr>
