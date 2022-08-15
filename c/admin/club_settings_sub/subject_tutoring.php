@@ -490,6 +490,7 @@ $club_id = $_SESSION['cid'];
                     $i++;
                   }
                 } else {
+                  $i = 0;
                   echo "<tr><td colspan='6'><center>
                 <br>
                 <b style='color: black;'>Your club has no tutorable subjects...</b>
