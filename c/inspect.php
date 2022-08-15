@@ -175,7 +175,7 @@ $yearFounded = $date->format('Y');
 
 
             <table id="myTable">
-              <tr class="header">
+              <tr class="header" style='background-color: white;'>
                 <th style="width:50%;">Name</th>
                 <th style="width:50%;">Hours Tutored</th>
               </tr>
