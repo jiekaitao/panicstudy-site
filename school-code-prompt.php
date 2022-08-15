@@ -175,13 +175,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             <?php } ?>
             </table>
 
-        <br>
-        <hr>
-        <br>
-
-
-        <?php showAdminsTable($pdo, $cid); ?>
-
 
 
 

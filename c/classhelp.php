@@ -373,7 +373,7 @@ $uid = $_SESSION['id'];
   <div class="container">
     <b>Class Help Listings</b>
     <br>
-    <p>Teachers can request for class help. If you reserve a session, the teacher will be notified. You can only reserve a maximum of three sessions at a time.</p>
+    <p>Teachers can request for class help. If you reserve a session, the teacher will be notified.</p>
 
     <input type="text" style='width: 97.5%;' id="myInput" onkeyup="displayTable()" placeholder="Search for teachers..">
     <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc;'>
