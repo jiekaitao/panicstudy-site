@@ -306,7 +306,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
     <br>
     <br>
 
-    <?php showAdminsTable($pdo, $cid); ?>
+    <?php showAdminsTable($pdo, $_SESSION['cid']); ?>
 
     </div>
     </div>

@@ -367,7 +367,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <hr>
         <b><span style='color: red;'>&#8595 Scroll down to sign up for SAT tutoring.</span></b>
       <hr>
-    <?php showAdminsTable($pdo, $cid); ?>
+    <?php showAdminsTable($pdo, $_SESSION['cid']); ?>
     -->
 
 

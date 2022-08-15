@@ -176,7 +176,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">SEP Tutor Test </h1>
+            <h1 class="text-white font-weight-bold">SAT/ACT Tutor Test </h1>
             <div class="custom-breadcrumbs">
             You must finish the test to do anything on the site. <b>Good luck</b></a>
             </div>

@@ -266,7 +266,7 @@ $timeDifference = ($timeOutput - getSessionLength($pdo, $_SESSION['cid'], "SAT")
             </i>
         </ul>
         <hr>
-        <?php showAdminsTable($pdo, $cid); ?>
+        <?php showAdminsTable($pdo, $_SESSION['cid']); ?>
 
 
       </div>

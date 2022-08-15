@@ -80,7 +80,7 @@
          "type":"multiple",
          "difficulty":"easy",
          "question":"You've been matched with a tutoring session. What should you do before the session?",
-         "correct_answer":"Start a conversation in the session group chat. Arrange a good time for everybody. Figure out which tutor will create the Zoom meeting. Then, copy and paste the zoom link into the virtual meeting link box in the session editor.",
+         "correct_answer":"Start a conversation in the session group chat. Arrange a good time for everybody. Figure out the meeting location and copy and paste the zoom link into the virtual meeting link box in the session editor.",
          "incorrect_answers":[
             "Email your tutees and your peer tutor using their provided emails. Arrange a good time for everybody.",
             "Email your peer tutor for a common convenient time, then send the time to your tutees via the session group chat.",
