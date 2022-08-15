@@ -133,7 +133,7 @@ $max_step = 3;
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">SAT Squeezify Training</h1>
             <div class="custom-breadcrumbs">
-            To return to the test training navigation page,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/test_squeeze/navigation"><b><u>click here</u></b>.</a>
+            To return to the test training navigation page, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/test_squeeze/navigation"><b><u>click here</u></b>.</a>
             </div>
           </div>
         </div>

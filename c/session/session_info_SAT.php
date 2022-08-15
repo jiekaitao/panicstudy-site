@@ -140,9 +140,9 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">SAT Tutoring Session Information</h1>
+        <h1 class="text-white font-weight-bold">SAT Tutoring Session Info</h1>
         <div class="custom-breadcrumbs">
-        To return to the portal,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
+        To return to the portal, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
         </div>
       </div>
     </div>
@@ -306,43 +306,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
     <br>
     <br>
 
-    <details>
-      Have any problems?<br>
-          <summary>Chart Spoiler [Your Club's Admins]</summary>
-          <div>
-
-
-
-            <table id="myTable">
-              <tr class="header">
-                <th style="width:50%;">Name</th>
-                <th style="width:50%;">E-Mail</th>
-              </tr>
-        <?php 
-            $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'"';
-
-            $result=mysqli_query($link,$sql);
-            
-            while($row=mysqli_fetch_assoc($result)){
-            
-            $namev = $row['name'];
-            $emailv = $row['email'];
-
-        ?>
-            <tr style='background-color:antiquewhite;'>
-                <td><b><?php say($namev) ?></b></td>
-                <td><?php say($emailv) ?></td>
-              </tr>
-
-            <?php } ?>
-
-            </table>
-
-
-
-          </div>
-        </details>
-
+    <?php showAdminsTable($pdo, $cid); ?>
 
     </div>
     </div>

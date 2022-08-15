@@ -63,6 +63,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 $domain = $_SESSION['domain'];
 $uid = $_SESSION['id'];
+$cid = $_SESSION['cid'];
 $sid = getLastSessionID($link, $uid);
 $as = getSubjectsList($link, $cid);
 $_SESSION['SEP_session_id'] = $sid;
@@ -174,9 +175,9 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Subject Tutoring Session Information</h1>
+        <h1 class="text-white font-weight-bold">Subject Tutoring Session Info</h1>
         <div class="custom-breadcrumbs">
-          To return to the portal,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
+          To return to the portal, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
         </div>
       </div>
     </div>
@@ -257,7 +258,14 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
               say(date("F j, Y, g:i a", $agreed_time));
             }
             ?></td>
-        <td><?php say(getSessionLength($pdo, $_SESSION['cid'], "subject")); ?> Minutes</td>
+        <td><?php 
+        if(!empty(getAgreedLength($link, $sid))) { 
+          say(getAgreedLength($link, $sid)); ?> Minutes
+        <?php } else { ?>
+          <span style='color: black;'>n/a</span> (Not set yet)
+        </td>
+
+        <?php } ?>
         <td><b><?php say(getName($link, getUsername($link, $id_tutee))); ?></b></td>
         <td><b><?php say(getName($link, getUsername($link, $id_tutor))); ?></b></td>
       </tr>
@@ -332,41 +340,7 @@ $zoom_info = linkify(htmlspecialchars(getZoomInfo($link, $sid)));
 
 
 
-    <details>
-      <summary>Chart Spoiler [Your Club's Admins]</summary>
-      <div>
-
-
-
-        <table id="myTable">
-          <tr class="header">
-            <th style="width:50%;">Name</th>
-            <th style="width:50%;">E-Mail</th>
-          </tr>
-          <?php
-          $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "' . $_SESSION['domain'] . '"';
-
-          $result = mysqli_query($link, $sql);
-
-          while ($row = mysqli_fetch_assoc($result)) {
-
-            $namev = $row['name'];
-            $emailv = $row['email'];
-
-          ?>
-            <tr style='background-color:antiquewhite;'>
-              <td><b><?php say($namev) ?></b></td>
-              <td><?php say($emailv) ?></td>
-            </tr>
-
-          <?php } ?>
-
-        </table>
-
-
-
-      </div>
-    </details>
+    <?php showAdminsTable($pdo, $cid); ?>
 
 
   </div>

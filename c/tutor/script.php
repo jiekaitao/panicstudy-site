@@ -42,9 +42,9 @@ $grammarTutor = getName($link, getEmail($pdo, getSessionGrammarTutor($link, $sid
     <div class="container">
     <div class="row">
         <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">SEP - Tutor Script</h1>
+        <h1 class="text-white font-weight-bold">SAT Tutor Script</h1>
         <div class="custom-breadcrumbs">
-        To return to the tutor's manage session page,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SAT"><b><u>click here</u></b>.</a>
+        To return to the tutor's manage session page, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SAT"><b><u>click here</u></b>.</a>
         </div>
         </div>
     </div>

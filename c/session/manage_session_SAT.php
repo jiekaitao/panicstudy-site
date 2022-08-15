@@ -37,7 +37,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Manage SAT Tutoring Session</h1>
         <div class="custom-breadcrumbs">
-        To return to the portal,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
+        To return to the portal, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
         </div>
       </div>
     </div>

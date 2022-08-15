@@ -263,39 +263,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         <hr>
         <h3 style='color: red;'><b>Important! </b><span style='color:#1e1e63;'> Your school has <u>temporarily disabled</u> SAT tutoring. Please contact your admins for more information.</span></h3>
         <br>
-        <details>
-          <summary>Chart Spoiler [Your Club's Admins]</summary>
-          <div>
-
-            <table id="myTable">
-              <tr class="header">
-                <th style="width:50%;">Name</th>
-                <th style="width:50%;">E-Mail</th>
-              </tr>
-              <?php
-              $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "' . getDomain($link, $_SESSION['id']) . '"';
-
-              $result = mysqli_query($link, $sql);
-
-              while ($row = mysqli_fetch_assoc($result)) {
-
-                $namev = $row['name'];
-                $emailv = $row['email'];
-
-              ?>
-                <tr style='background-color:antiquewhite;'>
-                  <td><b><?php say($namev) ?></b></td>
-                  <td><?php say($emailv) ?></td>
-                </tr>
-
-              <?php } ?>
-
-            </table>
-
-
-
-          </div>
-        </details>
+        <?php showAdminsTable($pdo, $cid); ?>
 
 
         <hr>

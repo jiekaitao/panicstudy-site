@@ -145,7 +145,7 @@ tr:nth-child(even) {
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">SAT/ACT Tutor Training <?php if($completedTraining) {?> (Reviewing) <?php } ?></h1>
             <div class="custom-breadcrumbs">
-            To return to the tutor start page,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/tutor/start"><b><u>click here</u></b>.</a>
+            To return to the tutor start page, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/tutor/start"><b><u>click here</u></b>.</a>
         
 
             <?php if(!$completedTraining) { ?>
@@ -266,43 +266,7 @@ $timeDifference = ($timeOutput - getSessionLength($pdo, $_SESSION['cid'], "SAT")
             </i>
         </ul>
         <hr>
-
-
-        <details>
-          <summary>Chart Spoiler [Your Club's Admins]</summary>
-          <div>
-
-
-          <div class="pane">
-            <table id="myTable">
-              <tr class="header">
-                <th style="width:40%;">Name</th>
-                <th style="width:30%;">E-Mail</th>
-              </tr>
-        <?php 
-            $sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "'.$_SESSION['domain'].'"';
-
-            $result=mysqli_query($link,$sql);
-            
-            while($row=mysqli_fetch_assoc($result)){
-            
-            $namev = $row['name'];
-            $emailv = $row['email'];
-
-        ?>
-            <tr>
-                <td><b><?php say($namev) ?></b></td>
-                <td><?php say($emailv) ?></td>
-              </tr>
-
-            <?php } ?>
-
-            </table>
-        </div>
-
-
-          </div>
-        </details>
+        <?php showAdminsTable($pdo, $cid); ?>
 
 
       </div>

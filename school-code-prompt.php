@@ -180,43 +180,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         <br>
 
 
-
-        <details>
-          <summary>Chart Spoiler [Your Club's Admins]</summary>
-          <div>
-            <br>
-            <h5>
-              <b>Your club's administrators</b> (usually school counselors) have your school's code.
-            </h5>
-            <br>
-
-              <table>
-                <tr class="header">
-                  <th style="width:40%;">Name</th>
-                  <th style="width:30%;">E-Mail</th>
-                  <th style="width:30%;">Job Title</th>
-                </tr>
-
-
-                <?php
-                  $stmt = $pdo->prepare('SELECT name, email, job_title FROM users WHERE status="admin" AND domain = ?');
-                  $stmt->execute([$_SESSION['domain']]);
-                  while ($row = $stmt->fetch()) {
-                ?>
-
-
-                  <tr>
-                    <td><b><?php say($row['name']) ?></b></td>
-                    <td><?php say($row['email']) ?></td>
-                    <td><?php say($row['job_title']) ?></td>
-                  </tr>
-
-                <?php } ?>
-
-              </table>
-
-          </div>
-        </details>
+        <?php showAdminsTable($pdo, $cid); ?>
 
 
 

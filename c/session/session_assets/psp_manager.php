@@ -67,7 +67,7 @@ print_r(getGrammarQuestionsFromPool($question_pool));
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">PSP Manager / Question Pool</h1>
         <div class="custom-breadcrumbs">
-        To return to the session manager,</span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SAT"><b><u>click here</u></b>.</a>
+        To return to the session manager, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SAT"><b><u>click here</u></b>.</a>
         </div>
       </div>
     </div>

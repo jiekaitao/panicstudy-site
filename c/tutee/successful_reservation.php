@@ -1,6 +1,7 @@
 <?php 
 session_start();
 $displayHeadFoot = false;
+$_SESSION['page'] = "Successfully Reserved Session";
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 

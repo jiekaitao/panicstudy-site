@@ -360,7 +360,7 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
         <h1 style='color: white;'> Upcoming Peer Tutoring Session <i class="fa-solid fa-book"></i>
 
 
-          <?php if (getAgreedTime($link, $sid) != "") {
+          <?php if (getAgreedTime($link, $sid) !== 0) {
 
             $formattedDate = date("F j, Y", getAgreedTime($link, $sid));
             $formattedTime = date("g:i a", getAgreedTime($link, $sid));
