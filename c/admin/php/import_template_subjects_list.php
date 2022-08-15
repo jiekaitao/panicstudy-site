@@ -52,7 +52,7 @@ $template_list = [
     array("S" => "English Language and Composition (AP)", "D" => "", "A" => 1),
     array("S" => "English Literature and Composition (AP)", "D" => "", "A" => 1),
     array("S" => "Earth and Space Science (MS)", "D" => "", "A" => 1),
-    array("S" => "Life Science (MS)", "D" => "xxxxx", "A" => 1),
+    array("S" => "Life Science (MS)", "D" => "", "A" => 1),
     array("S" => "Physical Science (CP / H)", "D" => "", "A" => 1),
     array("S" => "Physics (CP / H)", "D" => "", "A" => 1),
     array("S" => "Physics I (AP)", "D" => "Recommended: Good understanding of Newtonian mechanics (kinematics), Kepler's laws of motion, and x/y vector math.", "A" => 1),
