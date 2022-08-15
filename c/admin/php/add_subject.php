@@ -14,6 +14,8 @@ $subject = substr($subject, 0, 100);
 $description = trim($_POST['description']);
 $description = substr($description, 0, 500);
 
+die($description);
+
 $cid = $_SESSION['cid'];
 
 if(empty($subject)) {
@@ -31,8 +33,6 @@ $subjects_list = getSubjectsList($link, $cid);
 array_push($subjects_list, array('S' => $subject, 'D' => $description, 'A' => 1));
 
 updateSubjectsList($pdo, json_encode($subjects_list), $cid);
-
-die(json_encode($subjects_list));
 
 toast("Successfully added subject \"".$subject."\"", "green");
 header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/club_settings_sub/subject_tutoring');
