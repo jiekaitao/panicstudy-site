@@ -464,33 +464,33 @@ $club_id = $_SESSION['cid'];
                 $as = getSubjectsList($link, $_SESSION['cid']);
 
                 $count_active = 0;
-                foreach($as as $subject_arr) {
-                  if($subject_arr['A'] == 1) {
+                foreach ($as as $subject_arr) {
+                  if ($subject_arr['A'] == 1) {
                     $count_active++;
                   }
                 }
-                
-                if($count_active > 0) {
-                $i = 0;
-                foreach ($as as $subject_arr) {
-                  if ($subject_arr['A'] == 1) { ?>
 
-                    <tr style='background-color: white;'>
+                if ($count_active > 0) {
+                  $i = 0;
+                  foreach ($as as $subject_arr) {
+                    if ($subject_arr['A'] == 1) { ?>
+
+                      <tr style='background-color: white;'>
 
 
-                      <td><input type='text' style='margin: 15px; padding: 10px; border-radius: 5px; border-width: 1px; border-style: solid; width: 350px;' id="<?php say($i . ".S") ?>" name='<?php say($i . "_S") ?>' value='<?php say($subject_arr['S']); ?>' placeholder='Ex. Algebra I (CP / H) (Required)'></td>
-                      <td>
-                        <textarea type='text' cols='50' style='margin: 15px; padding: 10px; border-radius: 5px; border-width: 1px;' name='<?php say($i . "_D") ?>' id="<?php say($i . ".D") ?>" placeholder='Ex. Recommended good understanding of Algebra II. (Required)'><?php say($subject_arr['D']); ?></textarea>
-                      </td>
-                      <td><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_subject?subject_id=<?php say($i); ?>"><button type="button" id='<?php say($i . '.delete_button'); ?>' class="btn" style="max-height: 80px; width: 90px; background-color: darkred; position: relative; left: 25px; bottom: 6px;"><span style='color: white;'>Delete</span></button></a></td>
-                    </tr>
+                        <td><input type='text' style='margin: 15px; padding: 10px; border-radius: 5px; border-width: 1px; border-style: solid; width: 350px;' id="<?php say($i . ".S") ?>" name='<?php say($i . "_S") ?>' value='<?php say($subject_arr['S']); ?>' placeholder='Ex. Algebra I (CP / H) (Required)'></td>
+                        <td>
+                          <textarea type='text' cols='50' style='margin: 15px; padding: 10px; border-radius: 5px; border-width: 1px;' name='<?php say($i . "_D") ?>' id="<?php say($i . ".D") ?>" placeholder='Ex. Recommended good understanding of Algebra II. (Required)'><?php say($subject_arr['D']); ?></textarea>
+                        </td>
+                        <td><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_subject?subject_id=<?php say($i); ?>"><button type="button" id='<?php say($i . '.delete_button'); ?>' class="btn" style="max-height: 80px; width: 90px; background-color: darkred; position: relative; left: 25px; bottom: 6px;"><span style='color: white;'>Delete</span></button></a></td>
+                      </tr>
 
-                <?php 
+                <?php
+                    }
+                    $i++;
                   }
-                  $i++;
-                }  
-              } else { 
-                echo "<tr><td colspan='6'><center>
+                } else {
+                  echo "<tr><td colspan='6'><center>
                 <br>
                 <b style='color: black;'>Your club has no tutorable subjects...</b>
                 <br>
@@ -503,9 +503,9 @@ $club_id = $_SESSION['cid'];
                 <a href='https://docs.google.com/document/d/1n13B2l4nP7DvyjQkbDHgqbUFKxKyYVKlEBYZ8NAG-Eg/edit?usp=sharing' target='_blank'>Click here to check our template list. <invisible style='opacity: 0;'>ff</invisible></u></a><i class='fa-solid fa-up-right-from-square'></i></a>
                 <br>
                 <br>
-                <a href='https://".$_SERVER['HTTP_HOST']."/c/admin/php/import_template_subjects_list'>Click here to import the list</a>
+                <a href='https://" . $_SERVER['HTTP_HOST'] . "/c/admin/php/import_template_subjects_list'>Click here to import the list</a>
                 </center></td></tr>";
-               } ?>
+                } ?>
 
 
           </form>
