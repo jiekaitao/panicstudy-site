@@ -219,14 +219,14 @@ $yearFounded = $date->format('Y');
             <p>Listed below all of the tutoring statistics for your club. </p>
             <br>
             <table>
-              <tr class="header">
-                <th style="width:50%; background-color: white;">Total Hours Tutored by Your Club</th>
-                <th style="width:50%; background-color: white;">Total Tutoring Sessions</th>
+              <tr class="header" style='background-color: white;'>
+                <th style="width:50%;">Total Hours Tutored by Your Club</th>
+                <th style="width:50%;">Total Tutoring Sessions</th>
               </tr>
 
               <tr>
-                <td><?php say(round($totalClubHours/60, 2)); ?></td>
-                <td><?php say($countSessions); ?></td>
+                <td style='background-color: white;'><?php say(round($totalClubHours/60, 2)); ?></td>
+                <td style='background-color: white;'><?php say($countSessions); ?></td>
               </tr>
             </table>
         <br>
