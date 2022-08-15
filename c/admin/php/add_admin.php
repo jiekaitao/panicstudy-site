@@ -18,8 +18,10 @@ if(empty($emailv) || empty($job_title)) {
     die('Error u70Dx33.22 - One or more fields were empty');
 }
 
-if($_SESSION['status'] != "admin") {
+if($_SESSION['status'] !== "admin") {
+    toast("Error 982347tgh - Not admin", "red");
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+    exit();
 }
 
 if($_SESSION['email'] == $emailv) {

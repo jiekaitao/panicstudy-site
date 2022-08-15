@@ -490,7 +490,21 @@ $club_id = $_SESSION['cid'];
                   $i++;
                 }  
               } else { 
-                echo "<tr><td colspan='6'><center><b style='color: black;'>No Tutorable Subjects</b></center></td></tr>";
+                echo "<tr><td colspan='6'><center>
+                <br>
+                <b style='color: black;'>Your club has no tutorable subjects...</b>
+                <br>
+                <i>You can add tutorable subjects by clicking the 'Add Subject' button below.</i>
+                <br>
+                <br>
+                <span>If you'd like, you can one-click import our template subject list. It contains most of the core classes found across high schools in America. </span>
+                <br>
+                <hr>
+                <a href='https://docs.google.com/document/d/1n13B2l4nP7DvyjQkbDHgqbUFKxKyYVKlEBYZ8NAG-Eg/edit?usp=sharing' target='_blank'>Click here to check our template list. <invisible style='opacity: 0;'>ff</invisible></u></a><i class='fa-solid fa-up-right-from-square'></i></a>
+                <br>
+                <br>
+                <a href='https://".$_SERVER['HTTP_HOST']."/c/admin/php/import_template_subjects_list'>Click here to import the list</a>
+                </center></td></tr>";
                } ?>
 
 

@@ -1029,6 +1029,7 @@ function updateSubjectsList($pdo, $subjects_list_array, $club_id) {
     $stmt = $pdo->prepare('UPDATE clubs SET sep_subjects_list = ? WHERE club_id = ?');
     $stmt->execute([$subjects_list_array, $club_id]);
     $stmt->closeCursor();
+    return true;
 }
 
 function showAdminsTable($pdo, $club_id)
