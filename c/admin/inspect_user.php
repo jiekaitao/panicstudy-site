@@ -10,7 +10,7 @@ if (isset($_GET['open'])) {
 
 $_SESSION['page'] = "Inspect Tutor Full View";
 $showLoader = true;
-
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/SEPsession.php");
