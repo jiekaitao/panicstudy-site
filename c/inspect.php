@@ -183,16 +183,14 @@ $yearFounded = $date->format('Y');
               <?php
 
                 if($_SESSION['status'] != "admin") {
-                  $sql = 'SELECT name, total_hours FROM users WHERE status="member" AND club_id = "'.$_SESSION['cid'].'" ORDER BY total_hours DESC';
+                  $stmt = $pdo->prepare('SELECT name, total_hours FROM users WHERE status="member" AND club_id = ? ORDER BY total_hours DESC');
                 } else {
-                  $sql = 'SELECT name, total_hours FROM users WHERE club_id = "'.$_SESSION['cid'].'" ORDER BY total_hours DESC';
+                  $stmt = $pdo->prepare('SELECT name, total_hours FROM users WHERE club_id = ? ORDER BY total_hours DESC');
                 }
 
+                $stmt->execute([$_SESSION['cid']]);
 
-                $result=mysqli_query($link,$sql);
-                
-                while($row=mysqli_fetch_assoc($result)){
-                
+                while ($row = $stmt->fetch()) {
                 $namev = $row['name'];
                 $total_hoursv = $row['total_hours'];
                 
@@ -202,8 +200,8 @@ $yearFounded = $date->format('Y');
 
 
               <tr>
-                <td><?php say($namev) ?></td>
-                <td><?php say(round($total_hoursv/60, 2)); ?></td>
+                <td style='background-color: white;'><?php say($namev) ?></td>
+                <td style='background-color: white;'><?php say(round($total_hoursv/60, 2)); ?></td>
               </tr>
 
             <?php } ?>
@@ -222,8 +220,8 @@ $yearFounded = $date->format('Y');
             <br>
             <table>
               <tr class="header">
-                <th style="width:50%;">Total Hours Tutored by Your Club</th>
-                <th style="width:50%;">Total Tutoring Sessions</th>
+                <th style="width:50%; background-color: white;">Total Hours Tutored by Your Club</th>
+                <th style="width:50%; background-color: white;">Total Tutoring Sessions</th>
               </tr>
 
               <tr>
