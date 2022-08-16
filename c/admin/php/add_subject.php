@@ -14,8 +14,6 @@ $subject = substr($subject, 0, 100);
 $description = trim($_POST['description']);
 $description = substr($description, 0, 500);
 
-die($subject);
-
 $cid = $_SESSION['cid'];
 
 if(empty($subject)) {
