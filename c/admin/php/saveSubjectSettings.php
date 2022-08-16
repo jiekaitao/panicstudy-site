@@ -20,7 +20,13 @@ $subjects_list = getSubjectsList($link, $cid);
 $new_array_subjects = array();
 
 for($i = 0; $i < sizeof($subjects_list); $i++) {
-    array_push($new_array_subjects, ['S' => substr(trim($_POST[$i.'_S']), 0, 100), 'D' => substr(trim($_POST[$i.'_D']), 0, 500), 'A' => 1]);
+    if($subjects_list[$i]['A'] == 1) {
+        array_push($new_array_subjects, ['S' => substr(trim($_POST[$i.'_S']), 0, 100), 'D' => substr(trim($_POST[$i.'_D']), 0, 500), 'A' => 1]);
+    } else {
+        array_push($new_array_subjects, $subjects_list[$i]);
+    }
+    
+
 }
 
 updateSubjectsList($pdo, json_encode($new_array_subjects), $cid);
