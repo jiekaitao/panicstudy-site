@@ -131,7 +131,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
     #myInput {
-        background-image: url('/css/searchicon.png');
+        background-image: url('https://www.w3schools.com/css/searchicon.png');
         /* Add a search icon to input */
         background-position: 10px 12px;
         /* Position the search icon */

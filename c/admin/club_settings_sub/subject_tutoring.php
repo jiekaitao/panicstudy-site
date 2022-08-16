@@ -268,7 +268,7 @@ $club_id = $_SESSION['cid'];
   }
 
   #myInput2 {
-    background-image: url('/css/searchicon.png');
+    background-image: url('https://www.w3schools.com/css/searchicon.png');
     /* Add a search icon to input */
     background-position: 10px 12px;
     /* Position the search icon */
@@ -325,7 +325,7 @@ $club_id = $_SESSION['cid'];
   }
 
   #myInput {
-    background-image: url('/css/searchicon.png');
+    background-image: url('https://www.w3schools.com/css/searchicon.png');
     /* Add a search icon to input */
     background-position: 10px 12px;
     /* Position the search icon */

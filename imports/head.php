@@ -146,10 +146,8 @@ if($_SESSION['loggedin']==true) {
 
 ?>
 
-<!-- JQuery -->
-<!--script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script-->
-<script src="https://code.jquery.com/jquery-3.6.0.slim.js" integrity="sha256-HwWONEZrpuoh951cQD1ov2HUK5zA5DwJ1DNUXaM6FsY=" crossorigin="anonymous"></script>
-<!--script src="https://code.jquery.com/jquery-3.6.0.slim.min.js" integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI=" crossorigin="anonymous"></script-->
+<!-- JQuery 3.5.1 Required for Toasts -->
+<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
 
 
