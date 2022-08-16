@@ -1,4 +1,5 @@
 <?php
+if($_SERVER['HTTP_HOST'] == "panicstudy.com") {die('Not in production server');}
 session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
