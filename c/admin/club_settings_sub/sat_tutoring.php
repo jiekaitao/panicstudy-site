@@ -176,7 +176,7 @@ $club_id = $_SESSION['cid'];
           <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveSATsettings.php" method="post">
             <!--input type="hidden" id="postType" name="postType" value="SAT"-->
 
-            <!-- Special pencil button -->
+            
             <div style='position: absolute;'>
               <button class="continue-application" type="submit" style="position: relative; left: 985px; bottom: 70px;">
                 <div>
@@ -239,14 +239,6 @@ $club_id = $_SESSION['cid'];
                 </center>
               </td>
             </tr>
-
-
-
-
-
-
-
-
 
           </form>
         </table>

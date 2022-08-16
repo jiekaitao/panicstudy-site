@@ -22,7 +22,7 @@ if (!getSEPsubjectBool($link, $_SESSION['cid'])) {
   exit();
 }
 
-if (!((getWhiteListBool($link, $_SESSION['cid']) === 1 && in_array($_SESSION['id'], getWhitelistedTutors($pdo, $_SESSION['cid']))) || (getWhiteListBool($link, $_SESSION['domain']) === 0))) {
+  if(checkAccess($pdo, 2, $uid)) {
   toast("Sorry! You don't have tutoring access", "red");
   header('Location: ' . $return_location . '');
   exit();
@@ -503,7 +503,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
           </tr>
 
           <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/php/manage_tutor_subject.php" method="post">
-            <!-- Special pencil button -->
+            
             <div style='position: absolute;'>
               <button class="continue-application" id='submit_button' type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
                 <div>

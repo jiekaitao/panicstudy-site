@@ -29,13 +29,19 @@ if($_SESSION['cid'] !== getUserClubID($link, getUserIDFromEmail($link, $emailv))
     exit();
 }
 
-$stmt = $pdo->prepare('SELECT tutor_access FROM users WHERE email = ? AND club_id = ?');
+if(getUserStatus($pdo, getUserIDFromEmail($link, $emailv)) === "admin") {
+    toast("Admins already have access to all services and do not need to be added to the whitelist.", "red");
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/club_settings_sub/manage_whitelist');
+    exit();
+}
+
+$stmt = $pdo->prepare('SELECT whitelist_access FROM users WHERE email = ? AND club_id = ?');
 $stmt->execute([$emailv, $_SESSION['cid']]);
 $row = $stmt->fetch();
 $stmt->closeCursor();
 
-if($row['tutor_access'] === 0) { 
-    $stmt = $pdo->prepare('UPDATE users SET tutor_access = 1 WHERE email = ? AND club_id = ?');
+if($row['whitelist_access'] === 0) { 
+    $stmt = $pdo->prepare('UPDATE users SET whitelist_access = 1 WHERE email = ? AND club_id = ?');
     $stmt->execute([$emailv, $_SESSION['cid']]);
     $row = $stmt->fetch();
     $stmt->closeCursor();

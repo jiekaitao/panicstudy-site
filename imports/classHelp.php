@@ -89,7 +89,7 @@ function getClassHelpRequesterID($link, $req_id) {
 function getReqIDsSignedUp($link, $pdo, $uid) {
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
-    $cid = getClubIDfromUserID($link, $uid);
+    $cid = getClubIDfromUserID($pdo, $uid);
 
     $stmt = $pdo->prepare('SELECT request_id, student_ids FROM class_help_requests WHERE club_id = ?');
     $stmt->execute([$cid]);

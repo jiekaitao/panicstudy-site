@@ -181,7 +181,7 @@ function getTutorProfile($link, $user_id) {
 
         $array_data = array();
 
-        $subjectsCount = sizeof(getSubjectsList($link, getClubIDfromUserID($link, $user_id)));
+        $subjectsCount = sizeof(getSubjectsList($link, getClubIDfromUserID($pdo, $user_id)));
         for($i = 0; $i < $subjectsCount; $i++) {
             array_push($array_data, 0);
         }
@@ -190,9 +190,9 @@ function getTutorProfile($link, $user_id) {
 
         $array_data = json_decode($result, true);
 
-        if(sizeof(getSubjectsList($link, getClubIDfromUserID($link, $user_id))) !== sizeof($array_data)) {
+        if(sizeof(getSubjectsList($link, getClubIDfromUserID($pdo, $user_id))) !== sizeof($array_data)) {
             //The admins added a subject and the user's profile is not up to date. Update the profile by pushing a confidence of 0 for each new subject.
-            for($i = (sizeof($array_data) - sizeof(getSubjectsList($link, getClubIDfromUserID($link, $user_id)))); $i < sizeof(getSubjectsList($link, getClubIDfromUserID($link, $user_id))); $i++) {
+            for($i = (sizeof($array_data) - sizeof(getSubjectsList($link, getClubIDfromUserID($pdo, $user_id)))); $i < sizeof(getSubjectsList($link, getClubIDfromUserID($pdo, $user_id))); $i++) {
                 array_push($array_data, 0);
             }
         }

@@ -509,7 +509,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           </tr>
 
         <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/manage_tutee_subject.php" method="post">
-        <!-- Special pencil button -->
+        
         <div style='position: absolute;'>
         <button class="continue-application" id='submit_button' type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
             <div>

@@ -215,7 +215,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
           </tr>
 
           <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveClubSettings" method="post">
-            <!-- Special pencil button -->
+
             <div style='position: absolute;'>
               <button class="continue-application" id='submit_button' type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
                 <div>
@@ -255,7 +255,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                     </label>
                     <br>
                   </center>
-
+                </div>
               </td>
             </tr>
 
@@ -287,7 +287,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                     </label>
                     <br>
                   </center>
-
+                </div>
               </td>
             </tr>
 
@@ -329,7 +329,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                 <br>
                 <center>
                   <label class="switch" id='setting3'>
-                    <?php if (getWhiteListBool($link, $_SESSION['cid'])) { ?>
+                    <?php if (getWhiteListBool($pdo, $_SESSION['cid'])) { ?>
                       <input type="checkbox" id="enable_whitelist" name="enable_whitelist" value="y" checked>
                     <?php } else { ?>
                       <input type="checkbox" id="enable_whitelist" name="enable_whitelist" value="y">
@@ -340,10 +340,12 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                   <br>
                   <div id='show_whitelist'>
 
-                    <?php if (getWhiteListBool($link, $_SESSION['cid'])) { ?>
+                    <?php if (getWhiteListBool($pdo, $_SESSION['cid'])) { ?>
 
                       <hr>
-                      <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/manage_whitelist" target="_blank">Manage Whitelist<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
+                      <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/whitelist" target="_blank">Whitelist Settings<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
+                      <br>
+                      <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/manage_whitelist" target="_blank">Edit Whitelist<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
                       <hr>
 
                     <?php } else { ?>

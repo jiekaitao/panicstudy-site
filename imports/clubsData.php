@@ -102,6 +102,66 @@ function getDomainSituation($link, $domain)
     }
 }
 
+function getIfServiceWhitelisted($pdo, $service_index, $club_id)
+{
+    //Index 0 = SAT
+    //Index 1 = ACT
+    //Index 2 = Subjects
+    //Index 3 = Class Help
+
+    $stmt = $pdo->prepare('SELECT whitelisted_services FROM clubs WHERE club_id = ?');
+    $stmt->execute([$club_id]);
+    $row = $stmt->fetch();
+    $stmt->closeCursor();
+
+    if (json_decode($row['whitelisted_services'])[$service_index] == 1) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+function checkAccess($pdo, $service_index, $user_id)
+{
+    //Index 0 = SAT
+    //Index 1 = ACT
+    //Index 2 = Subjects
+    //Index 3 = Class Help
+
+    require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
+    $cid = getClubIDfromUserID($pdo, $user_id);
+
+    if(getUserStatus($pdo, $user_id) === "admin"){
+        //Admins always have access
+        return true;
+    }
+
+    //First see if the whitelist is enabled
+    if (!getWhiteListBool($pdo, $cid)) {
+        //Whitelist is not enabled, so user automatically has access
+        return true;
+    }
+
+    //Check if the service is whitelisted
+    if (getIfServiceWhitelisted($pdo, $service_index, $cid)) {
+        //Service is whitelisted, check if the user has access
+
+        $stmt = $pdo->prepare('SELECT whitelist_access FROM users WHERE id = ?');
+        $stmt->execute([$user_id]);
+        $row = $stmt->fetch();
+        $stmt->closeCursor();
+
+        if ($row['whitelist_access'] == 1) {
+            return true;
+        } else {
+            return false;
+        }
+    } else {
+        //The service is not whitelisted, so user automatically has access
+        return true;
+    }
+}
+
 function getClubsCountWithDomain($link, $domain)
 {
     //This counts the number of sessions TAIGHT by a ENTIRE CLUB
@@ -164,23 +224,14 @@ function getClubID($link, $domain)
 }
 
 
-function getClubIDfromUserID($link, $uid)
+function getClubIDfromUserID($pdo, $uid)
 {
-    $sql = "SELECT club_id FROM users WHERE id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "i", $param);
-    $param = $uid;
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    if (mysqli_stmt_num_rows($stmt) == 1) {
-        mysqli_stmt_bind_result($stmt, $result);
-        mysqli_stmt_fetch($stmt);
-        mysqli_stmt_close($stmt);
-        return $result;
-    } else {
-        //0 or more than 1 row, which is impossible
-        return false;
-    }
+    $stmt = $pdo->prepare('SELECT club_id FROM users WHERE id = ?');
+    $stmt->execute([$uid]);
+    $row = $stmt->fetch();
+    $stmt->closeCursor();
+
+    return $row['club_id'];
 }
 
 function getClubIDfromSchoolCode($link, $school_code)
@@ -576,25 +627,14 @@ function getSEPsatBool($link, $domainORclubid)
 }
 
 
-function getWhiteListBool($link, $domain_or_clubid)
+function getWhiteListBool($pdo, $clubid)
 {
-    //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])
-    $sql = "SELECT tutor_whitelist FROM clubs WHERE domain = ? OR club_id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "si", $param_domain, $param_clubid);
-    $param_domain = $domain_or_clubid;
-    $param_clubid = $domain_or_clubid;
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    if (mysqli_stmt_num_rows($stmt) == 1) {
-        mysqli_stmt_bind_result($stmt, $output);
-        mysqli_stmt_fetch($stmt);
-        mysqli_stmt_close($stmt);
-        return $output;
-    } else {
-        //0 or more than 1 row, which is impossible
-        return false;
-    }
+    $stmt = $pdo->prepare('SELECT tutor_whitelist FROM clubs WHERE club_id = ?');
+    $stmt->execute([$clubid]);
+    $row = $stmt->fetch();
+    $stmt->closeCursor();
+
+    return $row['tutor_whitelist'];
 }
 
 
@@ -1018,12 +1058,12 @@ function getSubjectsList($link, $club_id)
 
             $array_data = json_decode($result, true);
             return ($array_data);
-            
         }
     }
 }
 
-function updateSubjectsList($pdo, $subjects_list_array, $club_id) {
+function updateSubjectsList($pdo, $subjects_list_array, $club_id)
+{
     $stmt = $pdo->prepare('UPDATE clubs SET sep_subjects_list = ? WHERE club_id = ?');
     $stmt->execute([$subjects_list_array, $club_id]);
     $stmt->closeCursor();
@@ -1121,12 +1161,12 @@ function showAdminsTable($pdo, $club_id)
 }
 
 
-function getWhitelistedTutors($pdo, $club_id)
+function getWhitelistedUsers($pdo, $club_id)
 {
 
     $list = array();
 
-    $stmt = $pdo->prepare('SELECT id FROM users WHERE tutor_access=1 AND club_id = ?');
+    $stmt = $pdo->prepare('SELECT id FROM users WHERE whitelist_access=1 AND club_id = ?');
     $stmt->execute([$club_id]);
     while ($row = $stmt->fetch()) {
         array_push($list, $row['id']);

@@ -99,7 +99,7 @@ $club_id = $_SESSION['cid'];
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Whitelisting Tutors</h1>
+        <h1 class="text-white font-weight-bold">Whitelisting Club Members</h1>
         <div class="custom-breadcrumbs">
           This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
         </div>
@@ -108,22 +108,21 @@ $club_id = $_SESSION['cid'];
   </div>
 </section>
 
-
-
-
 <section class="site-section" id="accordion">
   <div class="container">
 
     <div class="row accordion justify-content-center block__76208">
       <div class="col-lg-12 ml-auto">
-        <b>Manage Your Club's Tutors</b>
+        <b>Manage Access To SAT Tutoring, ACT Tutoring, and Class Help</b>
         <br>
         A few things to note...
         <br>
         <br>
         <ul>
-          <li>Tutors MUST BE registered on Panic Study.</li>
+          <li>Tutors MUST BE registered on Panic Study and in your club.</li>
+          <li>Tutors will be notified via email of their new tutoring permissions.</li>
           <li>Removing tutors from this list will NOT stop any active tutoring sessions they are involved in.</li>
+          <li style='color: red;'>Club Admins <u>automatically</u> have access to all services.</li>
         </ul>
         </p>
 
@@ -139,7 +138,7 @@ $club_id = $_SESSION['cid'];
           </tr>
 
           <?php
-          $whitelist = getWhitelistedTutors($pdo, $club_id);
+          $whitelist = getWhitelistedUsers($pdo, $club_id);
 
           if (!empty($whitelist)) {
             foreach ($whitelist as $tutor) { ?>
@@ -170,17 +169,6 @@ $club_id = $_SESSION['cid'];
                 <center>
                   <h3>Add a Tutor</h3>
                 </center>
-                <span style='position: relative; left: 20px;'>
-                  <br>
-                  <center><b style='position: relative; right: 20px;'>IMPORTANT</b></center>
-                  <ul>
-                    <li>Tutors WILL be notified by email ONLY if
-                      <br>they are registered and email-verified.
-                    </li>
-                  </ul>
-                </span>
-                <hr>
-
                 <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/add_tutor" method="post">
                   <center>
                     <br>
@@ -195,7 +183,7 @@ $club_id = $_SESSION['cid'];
                       });
                     </script>
                     <br>
-                    <br>
+                    <hr>
                     <input type="submit" value="ADD TUTOR" style='height: 40px; width: 120px; border-radius: 8px; border-style: solid;' class="label bg-green text-uppercase">
                 </form>
                 <br>

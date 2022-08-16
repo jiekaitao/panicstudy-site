@@ -20,13 +20,13 @@ if($_SESSION['status'] !== "admin") {
     exit();
 }
 
-$stmt = $pdo->prepare('SELECT tutor_access FROM users WHERE id = ?');
+$stmt = $pdo->prepare('SELECT whitelist_access FROM users WHERE id = ?');
 $stmt->execute([$idv]);
 $row = $stmt->fetch();
 $stmt->closeCursor();
 
-if($row['tutor_access'] === 1) {
-    $stmt = $pdo->prepare('UPDATE users SET tutor_access = 0 WHERE id = ?');
+if($row['whitelist_access'] === 1) {
+    $stmt = $pdo->prepare('UPDATE users SET whitelist_access = 0 WHERE id = ?');
     $stmt->execute([$idv]);
     $row = $stmt->fetch();
     $stmt->closeCursor();

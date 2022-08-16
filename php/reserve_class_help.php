@@ -17,6 +17,13 @@ if (getClassHelpBool($link, $_SESSION['cid']) == 0) {
     exit();
 }
 
+if(checkAccess($pdo, 3, $uid)) {
+  toast("Sorry! You are not allowed to participate in class help. Please contact your club administrators.", "red");
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+  exit();
+}
+
+
 $req_id = $_GET['req_id'];
 
 $array_students = @getClassHelpStudentIds($link, $req_id);

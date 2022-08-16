@@ -51,7 +51,7 @@ if($_POST['enable_whitelist'] == "y") {
     $newBool = 0;
 }
 
-$oldBool = getWhiteListBool($link, $_SESSION['cid']);
+$oldBool = getWhiteListBool($pdo, $_SESSION['cid']);
 if($newBool != $oldBool) {
 
     if(updateWhiteListBool($link, $newBool, $club_id)) {

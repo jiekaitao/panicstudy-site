@@ -430,7 +430,7 @@ $club_id = $_SESSION['cid'];
 
           <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveSubjectSettings.php" method="post">
 
-            <!-- Special pencil button -->
+            
             <div style='position: absolute;'>
               <button class="continue-application" id='submit_button' type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
                 <div>

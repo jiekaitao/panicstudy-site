@@ -38,7 +38,7 @@ if(getDomain($link, $uidv) == false) {
 }
 
 
-if(getUserStatus($link, $uidv) == "unverified") {
+if(getUserStatus($pdo, $uidv) == "unverified") {
     //Check if the user is verified
     $_SESSION['user_added'] = "no; user is not verified";
     header('Location: https://'.$_SERVER["HTTP_HOST"].'/c/admin/manage_admins');
@@ -61,7 +61,7 @@ if(getAdminType($link, $uidv) == "HEAD") {
 
 if(($_SESSION['admin_type'] == "HEAD" || "HELPER")) {
     //HEAD ADMIN PERMS
-    if((getUserStatus($link, getUserIDFromEmail($link, $emailv)) == ("member" || "banned"))) {
+    if((getUserStatus($pdo, getUserIDFromEmail($link, $emailv)) == ("member" || "banned"))) {
         //The user is in fact an addable admin
         if(updateUserStatus($link, "admin", getUserIDFromEmail($link, $emailv)) && updateJobTitle($link, $job_title, getUserIDFromEmail($link, $emailv))) {
             $_SESSION['user_added'] = "done";

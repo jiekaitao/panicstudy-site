@@ -240,7 +240,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                     <br>
                     <br>
                     <form action="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/classhelp_edit_save" method="post">
-                        <!-- Special pencil button -->
+                        
                         <div style='position: absolute;'>
                             <button class="continue-application" id='submit_button' type="submit" style="position: relative; bottom: 70px;" onclick="window.onbeforeunload = null;">
                                 <div>

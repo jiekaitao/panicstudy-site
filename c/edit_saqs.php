@@ -106,7 +106,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
       </tr>
 
     <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/save_specific_questions.php" method="post">
-    <!-- Special pencil button -->
+    
     <div style='position: absolute;'>
     <button class="continue-application" type="submit" style="position: relative; left: 885px; bottom: 70px;">
         <div>

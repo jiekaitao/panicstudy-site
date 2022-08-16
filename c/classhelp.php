@@ -12,15 +12,23 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/classHelp.php");
 
+$uid = $_SESSION['id'];
+
 if (getClassHelpBool($link, $_SESSION['cid']) == 0) {
   $_SESSION['admin_disabled'] = "class help";
   header('Location: https://' . $_SERVER["HTTP_HOST"] . '/portal');
   exit();
 }
 
+if(checkAccess($pdo, 3, $uid)) {
+  toast("Sorry! You are not allowed to participate in class help. Please contact your club administrators.", "red");
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+  exit();
+}
+
+
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
-$uid = $_SESSION['id'];
 
 ?>
 

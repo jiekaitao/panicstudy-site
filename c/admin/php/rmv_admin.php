@@ -26,7 +26,7 @@ if($_SESSION['status'] != "admin") {
 
 if($_SESSION['admin_type'] == "HEAD") {
     //HEAD ADMIN PERMS
-    if((getAdminType($link, $idv) == "HELPER") && (getUserStatus($link, $idv))) {
+    if((getAdminType($link, $idv) == "HELPER") && (getUserStatus($pdo, $idv))) {
         //The user is in fact a removable (helper) admin
         if(updateUserStatus($link, "member", $idv) && updateJobTitle($link, "", $idv)) {
             $_SESSION['user_removed'] = "done";
@@ -44,7 +44,7 @@ if($_SESSION['admin_type'] == "HEAD") {
 
 if($_SESSION['admin_type'] == "HELPER") {
     //HEAD ADMIN PERMS
-    if((getAdminType($link, $idv) == "HELPER") && (getUserStatus($link, $idv))) {
+    if((getAdminType($link, $idv) == "HELPER") && (getUserStatus($pdo, $idv))) {
         //The user is in fact a helper admin
         if(updateUserStatus($link, "member", $idv)) {
             $_SESSION['user_removed'] = "done";

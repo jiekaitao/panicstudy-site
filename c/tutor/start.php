@@ -20,7 +20,7 @@
       exit();
     }
 
-    if (!((getWhiteListBool($link, $_SESSION['cid']) === 1 && in_array($_SESSION['id'], getWhitelistedTutors($pdo, $_SESSION['cid']))) || (getWhiteListBool($link, $_SESSION['domain']) === 0))) {
+    if(checkAccess($pdo, 0, $uid)) {
       toast("Sorry! You don't have tutoring access", "red");
       header('Location: '.$return_location.'');
       exit();

@@ -1,15 +1,16 @@
 <?php
 
-function getUserIDFromEmail($link, $email) {
+function getUserIDFromEmail($link, $email)
+{
     $sql = "SELECT id FROM users WHERE email = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param_email);
     $param_email = $email;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -17,16 +18,17 @@ function getUserIDFromEmail($link, $email) {
     mysqli_stmt_close($stmt);
 }
 
-function getUserIDFromVerhash($link, $verhash) {
+function getUserIDFromVerhash($link, $verhash)
+{
     $sql = "SELECT id FROM users WHERE verhash = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param);
     $param = $verhash;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -36,16 +38,17 @@ function getUserIDFromVerhash($link, $verhash) {
 
 
 
-function getUserIDFromPassResetHash($link, $PassResetHash) {
+function getUserIDFromPassResetHash($link, $PassResetHash)
+{
     $sql = "SELECT id FROM users WHERE passresethash = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param);
     $param = $PassResetHash;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -53,16 +56,17 @@ function getUserIDFromPassResetHash($link, $PassResetHash) {
     mysqli_stmt_close($stmt);
 }
 
-function getTotalHours($link, $user_id) {
+function getTotalHours($link, $user_id)
+{
     $sql = "SELECT total_hours FROM users WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
     $param_id = $user_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -71,16 +75,17 @@ function getTotalHours($link, $user_id) {
 }
 
 
-function getUnredeemedHours($link, $user_id) {
+function getUnredeemedHours($link, $user_id)
+{
     $sql = "SELECT unredeemed_hours FROM users WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
     $param_id = $user_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -92,7 +97,8 @@ function getUnredeemedHours($link, $user_id) {
 
 
 
-function getBio($link, $usernameORuseremail) {
+function getBio($link, $usernameORuseremail)
+{
     $sql = "SELECT bio FROM users WHERE username = ? OR email = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ss", $param_username, $param_email);
@@ -100,9 +106,9 @@ function getBio($link, $usernameORuseremail) {
     $param_email = $usernameORuseremail;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -110,7 +116,8 @@ function getBio($link, $usernameORuseremail) {
     mysqli_stmt_close($stmt);
 }
 
-function getName($link, $username_email_OR_uid) {
+function getName($link, $username_email_OR_uid)
+{
     $sql = "SELECT name FROM users WHERE username = ? OR email = ? OR id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ssi", $param_username, $param_email, $param_uid);
@@ -119,9 +126,9 @@ function getName($link, $username_email_OR_uid) {
     $param_uid = $username_email_OR_uid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -129,16 +136,17 @@ function getName($link, $username_email_OR_uid) {
     mysqli_stmt_close($stmt);
 }
 
-function getUsername($link, $user_id) {
+function getUsername($link, $user_id)
+{
     $sql = "SELECT username FROM users WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
     $param_id = $user_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -146,25 +154,27 @@ function getUsername($link, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function getEmail($pdo, $user_id) {
+function getEmail($pdo, $user_id)
+{
     $stmt = $pdo->prepare('SELECT email FROM users WHERE id = ?');
     $stmt->execute([$user_id]);
     $row = $stmt->fetch();
     $stmt->closeCursor();
-    
+
     return $row['email'];
 }
 
-function getUserDomain($link, $user_id) {
+function getUserDomain($link, $user_id)
+{
     $sql = "SELECT domain FROM users WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
     $param_id = $user_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -172,16 +182,17 @@ function getUserDomain($link, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function getAdminType($link, $user_id) {
+function getAdminType($link, $user_id)
+{
     $sql = "SELECT admin_type FROM users WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
     $param_id = $user_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -189,16 +200,17 @@ function getAdminType($link, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function getJobTitle($link, $user_id) {
+function getJobTitle($link, $user_id)
+{
     $sql = "SELECT job_title FROM users WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
     $param_id = $user_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -206,34 +218,31 @@ function getJobTitle($link, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function getUserStatus($link, $user_id) {
-    $sql = "SELECT status FROM users WHERE id = ?";
-    $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "i", $param_id);
-    $param_id = $user_id;
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
-        mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
-        return $saved_result;
-    } else if (mysqli_stmt_num_rows($stmt) == 0) {
-        return false;
-    }
-    mysqli_stmt_close($stmt);
+function getUserStatus($pdo, $user_id)
+{
+
+    $stmt = $pdo->prepare('SELECT status FROM users WHERE id = ?');
+    $stmt->execute([$user_id]);
+    $row = $stmt->fetch();
+
+    $stmt->closeCursor();
+
+    return $row['status'];
+    
 }
 
 
-function getDomain($link, $user_id) {
+function getDomain($link, $user_id)
+{
     $sql = "SELECT domain FROM users WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
     $param_id = $user_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -242,16 +251,17 @@ function getDomain($link, $user_id) {
 }
 
 
-function getUserClubID($link, $user_id) {
+function getUserClubID($link, $user_id)
+{
     $sql = "SELECT club_id FROM users WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "i", $param_id);
     $param_id = $user_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -263,7 +273,8 @@ function getUserClubID($link, $user_id) {
 
 
 
-function getTimeAccountCreated($link, $user_id_OR_EMAIL) {
+function getTimeAccountCreated($link, $user_id_OR_EMAIL)
+{
     $sql = "SELECT created_at FROM users WHERE id = ? OR email = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "is", $param_id, $param_email);
@@ -271,9 +282,9 @@ function getTimeAccountCreated($link, $user_id_OR_EMAIL) {
     $param_id = $user_id_OR_EMAIL;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1){  
+    if (mysqli_stmt_num_rows($stmt) == 1) {
         mysqli_stmt_bind_result($stmt, $saved_result);
-        mysqli_stmt_fetch($stmt);     
+        mysqli_stmt_fetch($stmt);
         return $saved_result;
     } else if (mysqli_stmt_num_rows($stmt) == 0) {
         return false;
@@ -283,41 +294,37 @@ function getTimeAccountCreated($link, $user_id_OR_EMAIL) {
 
 
 
-function checkAdsEnabled($link, $user_id) {
-    
+function checkAdsEnabled($link, $user_id)
+{
+
     //check if user is an ad supporter
-    
+
     $sql = "SELECT user_id FROM supporters WHERE user_id = ?";
-    
-    if($stmt = mysqli_prepare($link, $sql)){
-            // Bind variables to the prepared statement as parameters
-            mysqli_stmt_bind_param($stmt, "s", $param_id);
-            
-            // Set parameters
-            $param_id = $user_id;
-    
-    
-            // Attempt to execute the prepared statement
-            if(mysqli_stmt_execute($stmt)){
+
+    if ($stmt = mysqli_prepare($link, $sql)) {
+        // Bind variables to the prepared statement as parameters
+        mysqli_stmt_bind_param($stmt, "s", $param_id);
+
+        // Set parameters
+        $param_id = $user_id;
+
+
+        // Attempt to execute the prepared statement
+        if (mysqli_stmt_execute($stmt)) {
             // Store result
             mysqli_stmt_store_result($stmt);
-            
+
             // Check if username exists, if yes then the user is an ad supporter
-            if(mysqli_stmt_num_rows($stmt) == 1){
+            if (mysqli_stmt_num_rows($stmt) == 1) {
                 return true;
-    
+
                 // Close statement
                 mysqli_stmt_close($stmt);
-    
             } else {
                 return false;
             }
-    
-    
         }
-    
     }
-    
 }
 
 
@@ -326,13 +333,14 @@ function checkAdsEnabled($link, $user_id) {
 
 
 
-function updateName($link, $newName, $email) {
+function updateName($link, $newName, $email)
+{
     $sql = "UPDATE users SET name = ? WHERE email = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ss", $param_name, $param_email);
     $param_name = $newName;
     $param_email = $email;
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -341,13 +349,14 @@ function updateName($link, $newName, $email) {
 }
 
 
-function updateTotalHours($link, $newHours, $user_id) {
+function updateTotalHours($link, $newHours, $user_id)
+{
     $sql = "UPDATE users SET total_hours = ? WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "di", $param_hours, $param_id);
     $param_hours = $newHours;
     $param_id = $user_id;
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -355,13 +364,14 @@ function updateTotalHours($link, $newHours, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function updateUnredeemedHours($link, $newHours, $user_id) {
+function updateUnredeemedHours($link, $newHours, $user_id)
+{
     $sql = "UPDATE users SET unredeemed_hours = ? WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "di", $param_hours, $param_id);
     $param_hours = $newHours;
     $param_id = $user_id;
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -369,13 +379,14 @@ function updateUnredeemedHours($link, $newHours, $user_id) {
     mysqli_stmt_close($stmt);
 }
 
-function updateBio($link, $newBio, $email) {
+function updateBio($link, $newBio, $email)
+{
     $sql = "UPDATE users SET bio = ? WHERE email = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "ss", $param_bio, $param_email);
     $param_bio = $newBio;
     $param_email = $email;
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -383,13 +394,14 @@ function updateBio($link, $newBio, $email) {
     mysqli_stmt_close($stmt);
 }
 
-function updateUserStatus($link, $newUserStatus, $id) {
+function updateUserStatus($link, $newUserStatus, $id)
+{
     $sql = "UPDATE users SET status = ? WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "si", $param_status, $param_id);
     $param_status = $newUserStatus;
     $param_id = $id;
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -397,13 +409,14 @@ function updateUserStatus($link, $newUserStatus, $id) {
     mysqli_stmt_close($stmt);
 }
 
-function updateAdminType($link, $newAdminType, $id) {
+function updateAdminType($link, $newAdminType, $id)
+{
     $sql = "UPDATE users SET admin_type = ? WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "si", $param_admintype, $param_id);
     $param_admintype = $newAdminType;
     $param_id = $id;
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -411,7 +424,8 @@ function updateAdminType($link, $newAdminType, $id) {
     mysqli_stmt_close($stmt);
 }
 
-function updatePassword($link, $newPassword, $user_id_OR_EMAIL) {
+function updatePassword($link, $newPassword, $user_id_OR_EMAIL)
+{
     //ASSUMES THAT PASSWORD IS HASHED!
     $sql = "UPDATE users SET password = ? WHERE id = ? OR email = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -420,7 +434,7 @@ function updatePassword($link, $newPassword, $user_id_OR_EMAIL) {
     $param_id = $user_id_OR_EMAIL;
     $param_email = $user_id_OR_EMAIL;
 
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -429,7 +443,8 @@ function updatePassword($link, $newPassword, $user_id_OR_EMAIL) {
 }
 
 
-function updateUserClubID($link, $newCID, $user_id_OR_EMAIL) {
+function updateUserClubID($link, $newCID, $user_id_OR_EMAIL)
+{
     //ASSUMES THAT PASSWORD IS HASHED!
     $sql = "UPDATE users SET club_id = ? WHERE id = ? OR email = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -438,7 +453,7 @@ function updateUserClubID($link, $newCID, $user_id_OR_EMAIL) {
     $param_id = $user_id_OR_EMAIL;
     $param_email = $user_id_OR_EMAIL;
 
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -446,13 +461,14 @@ function updateUserClubID($link, $newCID, $user_id_OR_EMAIL) {
     mysqli_stmt_close($stmt);
 }
 
-function updateJobTitle($link, $newJobTitle, $user_id) {
+function updateJobTitle($link, $newJobTitle, $user_id)
+{
     $sql = "UPDATE users SET job_title = ? WHERE id = ?";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "si", $param_admintype, $param_id);
     $param_admintype = $newJobTitle;
     $param_id = $user_id;
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         return true;
     } else {
         return false;
@@ -462,7 +478,8 @@ function updateJobTitle($link, $newJobTitle, $user_id) {
 
 
 
-function getTutorSessionsCount($link, $tutor_id) {
+function getTutorSessionsCount($link, $tutor_id)
+{
     //This counts the number of sessions taught by a ENTIRE CLUB
     $sql = "SELECT COUNT(*) FROM sessions WHERE id_tutor = ?";
     $stmt = mysqli_prepare($link, $sql);
@@ -470,14 +487,13 @@ function getTutorSessionsCount($link, $tutor_id) {
     $param_tutor_id = $tutor_id;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    if(mysqli_stmt_num_rows($stmt) == 1) {
-    mysqli_stmt_bind_result($stmt, $output);
-    mysqli_stmt_fetch($stmt);
-    mysqli_stmt_close($stmt);
-    return $output;
+    if (mysqli_stmt_num_rows($stmt) == 1) {
+        mysqli_stmt_bind_result($stmt, $output);
+        mysqli_stmt_fetch($stmt);
+        mysqli_stmt_close($stmt);
+        return $output;
     } else {
         //0 or more than 1 row, which is impossible
         return false;
     }
 }
-?>
