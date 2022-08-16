@@ -8,7 +8,7 @@ if($_SERVER["REQUEST_METHOD"] !== "POST") {
 }
 
 
-$subject = trim($_POST['subject']);
+$subject = trim($_POST['subject_name']);
 $subject = substr($subject, 0, 100);
 
 $description = trim($_POST['description']);

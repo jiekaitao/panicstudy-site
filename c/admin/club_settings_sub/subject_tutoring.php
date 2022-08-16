@@ -530,7 +530,7 @@ $club_id = $_SESSION['cid'];
                   <center>
                     <br>
                     <label for="subject">Subject Name & Levels <span style='color: red;'>*</span></label>
-                    <input type="text" id="subject" name="subject" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" Ex. Physics (CP / H) (Max. 100 Characters)" maxlength='100' required>
+                    <input type="text" id="subject" name="subject_name" style='width: 90%; border-width: 2px; border-radius: 8px; border-style: solid;' placeholder=" Ex. Physics (CP / H) (Max. 100 Characters)" maxlength='100' required>
                     <br>
                     <br>
                     <label for="description">Subject Description / Recommendations</label>
