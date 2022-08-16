@@ -14,15 +14,13 @@ $subject = substr($subject, 0, 100);
 $description = trim($_POST['description']);
 $description = substr($description, 0, 500);
 
-die($subject.' '.$description);
-
 $cid = $_SESSION['cid'];
 
 if(empty($subject)) {
-    die('Error u70Dx33.22 - One or more fields were empty');
+    die('Error u70Dx33.22 - Subject field is empty');
 }
 
-if($_SESSION['status'] != "admin") {
+if($_SESSION['status'] !== "admin") {
     toast("Error 426xt4 - You are not an admin", "error");
     header('Location: https://'.$_SERVER["HTTP_HOST"].'');
     exit();

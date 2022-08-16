@@ -1013,7 +1013,7 @@ function getSubjectsList($link, $club_id)
     if ($result == null) {
         //The subject array cannot be null
         //There msut be at least one tutorable subject in order for the school to enable subject tutoring.
-        return false;
+        return array();
     } else {
 
         if (mysqli_stmt_num_rows($stmt) == 1) {
