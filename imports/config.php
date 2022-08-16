@@ -1,5 +1,5 @@
 <?php
-
+header('Transfer-Encoding: gzip');
 date_default_timezone_set('America/New_York');
 $timezone = 'America/New_York';
 
