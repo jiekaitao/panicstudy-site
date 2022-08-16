@@ -463,12 +463,16 @@ $club_id = $_SESSION['cid'];
                 //$as is array subjects
                 $as = getSubjectsList($link, $_SESSION['cid']);
 
-                $count_active = 0;
+                $count_overall = 0;
+                $array_active_subjects = array();
                 foreach ($as as $subject_arr) {
                   if ($subject_arr['A'] == 1) {
-                    $count_active++;
+                    array_push($array_active_subjects, $count_overall);
                   }
+                  $count_overall++;
                 }
+                $count_active = sizeof($array_active_subjects);
+
 
                 if ($count_active > 0) {
                   $i = 0;
@@ -623,11 +627,11 @@ function displayTable() {
       document.getElementById("add_subject_button").style.cursor = "not-allowed";
       document.getElementById("add_subject_button").style.pointerEvents = "none";
 
-      <?php for ($n = 0; $n < $i; $n++) { ?>
-        document.getElementById("<?php say($n . ".delete_button"); ?>").disabled = true;
-        document.getElementById("<?php say($n . ".delete_button"); ?>").style.opacity = "0.3";
-        document.getElementById("<?php say($n . ".delete_button"); ?>").style.cursor = "not-allowed";
-        document.getElementById("<?php say($n . ".delete_button"); ?>").style.pointerEvents = "none";
+      <?php foreach ($array_active_subjects as $k) { ?>
+        document.getElementById("<?php say($k . ".delete_button"); ?>").disabled = true;
+        document.getElementById("<?php say($k . ".delete_button"); ?>").style.opacity = "0.3";
+        document.getElementById("<?php say($k . ".delete_button"); ?>").style.cursor = "not-allowed";
+        document.getElementById("<?php say($k . ".delete_button"); ?>").style.pointerEvents = "none";
       <?php } ?>
 
     }
@@ -637,9 +641,9 @@ function displayTable() {
 
 
   //Listen for click in edit subjects fields
-  <?php for ($z = 0; $z < $i; $z++) { ?>
-    document.getElementById("<?php say($z); ?>.S").addEventListener("keypress", getEventType);
-    document.getElementById("<?php say($z); ?>.D").addEventListener("keypress", getEventType);
+  <?php foreach ($array_active_subjects as $k) { ?>
+    document.getElementById("<?php say($k); ?>.S").addEventListener("keypress", getEventType);
+    document.getElementById("<?php say($k); ?>.D").addEventListener("keypress", getEventType);
   <?php } ?>
 </script>
 
