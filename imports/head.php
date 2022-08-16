@@ -4,7 +4,6 @@
 //header('Location: https://'.$_SERVER["HTTP_HOST"].'/development');
 //exit();
 
-
 if (!isset($_COOKIE['firsttime']))
 { 
   
@@ -13,8 +12,6 @@ $_SESSION['firsttime_msg'] = "y";
 
 }
 
-//HEAD ASSUMES THAT SESSION HAS ALREADY BEEN STARTED!
-// Include config file for refreshdata (inherited from imports/login.php)
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 
@@ -69,7 +66,6 @@ setNullBool('failResponse');
 setNullBool('avgTimeFail');
 setNullBool('passResponse');
 setNullBool('matchmake');
-
 setNull('directFullerViewForOwnClub');
 setNull('ver_err');
 setNull('NotLoggedIn');
@@ -151,7 +147,8 @@ if($_SESSION['loggedin']==true) {
 ?>
 
 <!-- JQuery -->
-<script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script>
+<!--script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.min.js"></script-->
+<script src="https://code.jquery.com/jquery-3.6.0.slim.js" integrity="sha256-HwWONEZrpuoh951cQD1ov2HUK5zA5DwJ1DNUXaM6FsY=" crossorigin="anonymous"></script>
 <!--script src="https://code.jquery.com/jquery-3.6.0.slim.min.js" integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI=" crossorigin="anonymous"></script-->
 <script src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/js/jquery.toast.js"></script>
 
