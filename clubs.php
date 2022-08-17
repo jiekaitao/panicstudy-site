@@ -55,7 +55,7 @@ if (checkLI()) {
       </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">What are online study clubs?</h2>
-            <p class="lead">Online study clubs are groups of users who share the same email domain. <br>
+            <p class="lead">Online study clubs are groups of students from organizations ranging from schools to orphanages. <br>
             
           <?php if ($_SESSION['loggedin']!=true) { ?>
           <i>(Ex. example@<b>domain.com</b>)</i><?php } else { ?>
@@ -65,9 +65,12 @@ if (checkLI()) {
         <p>So what exactly are they used for? </p>
         <br>
         <ul>
-            <li>Get your study club <b>connected</b> though this troubling time.</li>
-            <li>Engage your club in <b>a fun and competitive ranking system</b> by contributing and learning online. </li>
-            <li>Enable peer tutoring and earn community service hours online! 
+            
+            <li><b>Highly structured</b> SAT group tutoring with matchmaking.</li>
+            <li>Flexible <b>subject</b> tutoring.</li>
+            <li>Earn community <b>service hours</b> online with virtual tutoring sessions!</li>
+            <li>Participate in <b>class help listings</b> to aid teachers at your school.</li>
+            <li>Everything is free and ad-free.</li>
             <!--Plus get the <span class="label bg-orange text-uppercase">EDU</span> tag to accompany your profile!--></li>
             <!--li>Get the <strong class="State State--green State--small f6 text-capitalize v-align-middle" title="Student" style='opacity: 0.8;'>Student</strong> tag and <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/student-benefits" style='text-decoration: none;'><b>student benefits</b></a> to accompany your profiles.</li-->
       </ul>
