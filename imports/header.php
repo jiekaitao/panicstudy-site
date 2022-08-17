@@ -354,7 +354,7 @@ if($headerMode == 1) {
                     <li><hr></li>
                     <li><a href="verification">Email Verification</a></li>
                     <li><a href="psp">Personal Study Plans</a></li>
-                    <!--li><a href="student-educator-program">Student Educator Program</a></li>
+                    <!--li><a href="tutoring">Student Educator Program</a></li>
                     <li><a href="endgame">Endgame Program</a></li-->
                     <li><a href="about-domains">About Email Domains</a></li>
                     <li><a href="sat_practice_tests">SAT Practice Tests</a></li>

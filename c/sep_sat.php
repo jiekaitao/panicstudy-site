@@ -17,7 +17,7 @@ $user_id = $_SESSION['id'];
 
 if (!checkLI()) {
   $_SESSION['NotLoggedIn'] = "true";
-  header('Location: https://' . $_SERVER["HTTP_HOST"] . '/student-educator-program');
+  header('Location: https://' . $_SERVER["HTTP_HOST"] . '/tutoring');
   exit();
 }
 

@@ -214,7 +214,7 @@ strong{font-weight:bold;}
 
                                               <br>
                                               <br>
-                                              Your club now has access to the student-educator program. Your school can build a peer-education program! To learn more about your club's newly unlocked features, visit <a href='https://panicstudy.com/student-educator-program' style='text-decoration: none;'>panicstudy.com/student-educator-program</a>. </p></td> 
+                                              Your club now has access to the student-educator program. Your school can build a peer-education program! To learn more about your club's newly unlocked features, visit <a href='https://panicstudy.com/tutoring' style='text-decoration: none;'>panicstudy.com/tutoring</a>. </p></td> 
                                              </tr> 
                                              <tr style='border-collapse:collapse;'> 
                                               <td align='center' style='padding:0;Margin:0;padding-top:25px;padding-left:40px;padding-right:40px;'><p style='Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:16px;font-family:helvetica, "."helvetica neue".", arial, verdana, sans-serif;line-height:24px;color:#666666;'>

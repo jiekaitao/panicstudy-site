@@ -15,7 +15,7 @@
 
     if(!checkLI()) {
       $_SESSION['NotLoggedIn'] = "true";
-      header('Location: https://'.$_SERVER["HTTP_HOST"].'/student-educator-program');
+      header('Location: https://'.$_SERVER["HTTP_HOST"].'/tutoring');
       //Be sure to include exit, otherwise the new session variables don't save
       exit();
     }

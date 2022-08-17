@@ -15,11 +15,11 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">Student Educator Program</h1>
+        <h1 class="text-white font-weight-bold">Tutoring</h1>
         <div class="custom-breadcrumbs">
           <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> /</span>
           <span class="text-white"><a href="#">Misc.</a></span>/</span>
-          <span class="text-white"><strong>Student Educator Program</strong></span>
+          <span class="text-white"><strong>Tutoring</strong></span>
         </div>
       </div>
     </div>
@@ -38,8 +38,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
             </a>
           </div>
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0" style='text-align: left;'>
-            <h2 class="section-title mb-3">What is the student educator program?</h2>
-            <p class="lead">This click-to-deploy <b>peer tutoring</b> program makes free one-on-one subject and standardized test group tutoring possible! At the moment, we only support same-school tutoring.</p>
+            <h2 class="section-title mb-3">Click-To-Deploy Peer Tutoring</h2>
+            <p class="lead">Panic Study is a <b>peer tutoring</b> platform that facilitates free one-on-one subject and standardized test group tutoring possible!</p>
             <br>
             <br>
             <h5><a href='https://docs.google.com/document/d/1XKVz7mEPLtvhK2morDR9O_p1WVuUm5ihFJIuHVEP7tc/edit?usp=sharing' target='_blank'><b>( CLICK HERE )</b> to see a document with all of our functions and features! <i class="fa-solid fa-up-right-from-square"></i></a></h5>
