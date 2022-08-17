@@ -336,7 +336,7 @@ if($headerMode == 1) {
               <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
               <?php checkSetActive("index", "main", "Home"); ?>
               <?php checkSetActive("clubs", "clubs", "Clubs"); ?>
-              <?php checkSetActive("sep", "student Educator Program", "Tutoring"); ?>
+              <?php //checkSetActive("sep", "student Educator Program", "Tutoring"); ?>
                 <li class="has-children">
 
                 <?php checkMisc(); ?>
