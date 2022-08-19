@@ -15,8 +15,6 @@ if (getClassHelpBool($link, $_SESSION['cid']) === 0) {
     exit();
 }
 
-
-
 $req_id = $_GET['req_id'];
 
 if ($_SESSION['status'] !== 'admin') {
@@ -33,6 +31,12 @@ $stmt->closeCursor();
 
 if ($row['status'] === 3) {
     toast("Sorry! This class help listing has ended", "red");
+    header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp");
+    exit();
+}
+
+if ($row['requester_id'] !== $_SESSION['id']) {
+    toast("Error 3426x345 - You do not have permission to access this listing.", "red");
     header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/classhelp");
     exit();
 }
