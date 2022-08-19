@@ -353,7 +353,7 @@ function matchmake_sat($link, $pdo, $club_id) {
                     $email->setSubject("SAT Tutoring Match Found");
                     $email->addTo($emailv, getName($link, $emailv));
 
-                    //Document root required .php extension, interesting...
+                    //Document root requires .php extension
                     $email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/newSEPsession.php");
 
                     $email->addContent("text/html", $email_contents);
