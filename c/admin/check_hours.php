@@ -69,7 +69,7 @@ $countSessions = getClubSessionsTaughtCount($link, $_SESSION['cid']);
             <h1 class="text-white font-weight-bold">Check Club's Hours</h1>
             <div class="custom-breadcrumbs">
             <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> /</span>
-              <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span>/</span>
+              <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span> /</span>
               <span class="text-white"><strong>Check Hours</strong></span>
               
               <?php if(getClubStatus($link, $_SESSION['cid']) == 2) { 
