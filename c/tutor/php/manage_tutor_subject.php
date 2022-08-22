@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] != 'POST') {
 ////////////////// END TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
 
 
-if(checkAccess($pdo, 2, $uid)) {
+if(!checkAccess($pdo, 2, $uid)) {
     toast("Sorry! You don't have tutoring access", "red");
     header('Location: ' . $return_location . '');
     exit();

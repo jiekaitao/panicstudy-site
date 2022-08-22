@@ -20,7 +20,7 @@
       exit();
     }
 
-    if(checkAccess($pdo, 0, $uid)) {
+    if(!checkAccess($pdo, 0, $uid)) {
       toast("Sorry! You don't have tutoring access", "red");
       header('Location: '.$return_location.'');
       exit();

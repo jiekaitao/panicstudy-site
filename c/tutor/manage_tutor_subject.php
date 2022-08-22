@@ -22,7 +22,7 @@ if (!getSEPsubjectBool($link, $_SESSION['cid'])) {
   exit();
 }
 
-  if(checkAccess($pdo, 2, $uid)) {
+  if(!checkAccess($pdo, 2, $uid)) {
   toast("Sorry! You don't have tutoring access", "red");
   header('Location: ' . $return_location . '');
   exit();
