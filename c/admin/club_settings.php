@@ -205,7 +205,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
       <div class="col-lg-12 ml-auto">
         <b>Managing School's Study Club</b>
         <br>
-        <p>More settings are added on a weekly basis. (The website has a major update every Saturday at 12:00 AM) </p>
+        <p>Anything missing? Please contact us at support@panicstudy.com </p>
 
         <table id="myTable">
           <tr class="header">
