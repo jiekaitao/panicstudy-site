@@ -74,6 +74,7 @@ if (isset($_GET['verhash'])) {
                         if($_SESSION['skip_login']) {
                             $_SESSION['login_override'] = true;
                             $_SESSION['skip_login'] = false;
+                            $_SESSION['loginReqSource'] = "head";
                             require_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
                         }
 
