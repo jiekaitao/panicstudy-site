@@ -308,12 +308,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
                     $password = saltPassword($link, $password, $_SESSION["email"]);
                     updatePassword($link, password_hash($password, PASSWORD_DEFAULT), $_SESSION["email"]);
 
-
+                    //Email already in session variable
                     $_SESSION["toast_sign_up"] = "true";
                     //$_SESSION["successful_register"] = "true";
                     //$_SESSION['login_override'] = true;
                     //header('location: https://'.$_SERVER["HTTP_HOST"].'/php/login');
-                    header('location: https://'.$_SERVER["HTTP_HOST"].'');
+                    $_SESSION['skip_login'] = true;
+                    header('location: https://'.$_SERVER["HTTP_HOST"].'/new_account');
                     exit();
                 } else {
                     $_SESSION['email_err'] = "temp mail";
@@ -334,5 +335,3 @@ if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified']==true){
     header('location: https://'.$_SERVER["HTTP_HOST"].'');
     exit();
 }
-
-?>

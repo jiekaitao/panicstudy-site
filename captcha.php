@@ -353,7 +353,7 @@ if($_SESSION['captcha_req']==true) {
 <div class='slide-in-elliptic-top-fwd'>
 	<div class="g-recaptcha" data-callback="autoContinue" data-sitekey="6LfGplweAAAAAJvUg8NZnItn-abu_0k3AHw6ncE6"></div>
 	<br>
-	<input type="submit" name="submit" value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
+	<input type="submit" name="submit" id='submit_button' value="I solved it >>" class="btn btn-primary btn-md text-white"></input>
 	<i style='font-size: 0.6em;' onclick="window.location.href='https://panicstudy.com/captcha-help'" class="learn-more">Learn More</i>
 </div>
 </form>
@@ -369,12 +369,12 @@ if($_SESSION['captcha_req']==true) {
 <script>
 
 function autoContinue() {
-	document.getElementById("captchaForm").submit();
+	$('#submit_button').trigger('click');
 }
 
 setTimeout(function(){
 	alert("Error: Verification session expired (120s). Please retry action.");
-	window.location.replace("https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout");
+	window.location.replace("https://<?php echo $_SERVER['HTTP_HOST']; ?>/login");
 	}, 120000);
 </script>
 

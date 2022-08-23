@@ -69,8 +69,15 @@ if (isset($_GET['verhash'])) {
                             $_SESSION['club_created'] = true;
                         }
 
-                        $_SESSION['verified'] = "justdid";
-                        header('location: https://'.$_SERVER["HTTP_HOST"].'');
+                        toast("Success! Thanks for verifying.", "green");
+                        
+                        if($_SESSION['skip_login']) {
+                            $_SESSION['login_override'] = true;
+                            $_SESSION['skip_login'] = false;
+                            require_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
+                        }
+
+                        header('location: https://'.$_SERVER["HTTP_HOST"].'/welcome');
                         exit();
 
                     } else {
@@ -83,7 +90,6 @@ if (isset($_GET['verhash'])) {
                 
                 }
             } else {
-
                 $_SESSION['ver_err'] = "invalid hash";
                 header('location: https://'.$_SERVER["HTTP_HOST"].'');
                 exit();
