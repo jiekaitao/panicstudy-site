@@ -1,5 +1,4 @@
 <?php
-die('accessed');
 session_start();
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
@@ -45,12 +44,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                 <br>
                 <h5><b style='color: blue;'>Check out the portal to access your school's services.</b></h5>
                 <br>
-                <button class="learn-morej buttonj">
-                    <span class="circlej" aria-hidden="true">
-                        <span class="iconj arrowj"></span>
-                    </span>
-                    <span class="button-textj">Learn More</span>
-                </button>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkblue;"><span style='color: white;'>Visit Portal &#x2192;</span></button></a>
             </div>
         </div>
     </div>
