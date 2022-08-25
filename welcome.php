@@ -25,7 +25,11 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             <div class="col-md-7">
                 <h1 class="text-white font-weight-bold">Successfully Registered</h1>
                 <div class="custom-breadcrumbs">
+                <?php if (!checkLI()) { ?>
+                    To login to your account, </span><a href="https://<?php say($_SERVER['HTTP_HOST']); ?>/login?location=%2Fportal"><b><u>click here</u></b>.</a>
+                <?php } else { ?>
                     To access the portal, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
+                <?php } ?>
                 </div>
             </div>
         </div>
