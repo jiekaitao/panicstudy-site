@@ -25,7 +25,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             <div class="col-md-7">
                 <h1 class="text-white font-weight-bold">Successfully Registered</h1>
                 <div class="custom-breadcrumbs">
-                To access the portal, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
+                    To access the portal, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
                 </div>
             </div>
         </div>
@@ -35,16 +35,31 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 <br>
 <br>
 <br>
-<section class="site-section" id="accordion" style="position: relative; bottom: 100px; <?php if ($disabled) { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?> ">
+<section class="site-section" id="accordion" style="position: relative; bottom: 100px;">
     <div class="container">
         <div class="row accordion justify-content-center block__76208">
             <div class="col-lg-12 ml-auto">
                 <h2 class="section-title mb-3">Account Verified! <span style='color: green;'><i class="fa-solid fa-check"></i></span></h2>
                 <p class="lead">Welcome to Panic Study!</p>
                 <br>
-                <h5><b style='color: blue;'>Check out the portal to access your school's services.</b></h5>
-                <br>
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkblue;"><span style='color: white;'>Visit Portal &#x2192;</span></button></a>
+                <?php if (!checkLI()) { ?>
+                    <h5><b style='color: black;'>Remember to keep an eye out for notifications at the bottom right of your Panic Study browser tab.</b></h5>
+                    <br>
+                    <h5><b style='color: blue;'>Please log in and then check out to the portal to access your school's services.</b></h5>
+                    <br>
+                    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login?location=%2Fportal"><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: green;"><span style='color: white;'>Login &#x2192;</span></button></a>
+
+
+                <?php } else { ?>
+                    <h5><b style='color: black;'>Remember to keep an eye out for notifications at the bottom right of your Panic Study browser tab.</b></h5>
+                    <br>
+                    <h5><b style='color: blue;'>Check out the portal to access your school's services!</b></h5>
+                    <br>
+                    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkblue;"><span style='color: white;'>Visit Portal &#x2192;</span></button></a>
+
+
+                <?php } ?>
+
             </div>
         </div>
     </div>
