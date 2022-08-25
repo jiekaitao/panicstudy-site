@@ -600,8 +600,6 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
     <?php } else {$count++;} ?>
 
 
-    
-
     <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/inspect" style='opacity: 0.95; height: 50%;'>
       <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
       <div class="cardf__content">
