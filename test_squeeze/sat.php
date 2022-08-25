@@ -195,7 +195,7 @@ $max_step = 3;
             <h2 class="section-title mb-3">Who's Talking?</h2>
             <hr>
             <p class="lead">            
-            I am an outgoing high school Junior and I've taken the SAT <b style='color: black;'>6 times.</b>
+            I'm a current high school senior and I've taken the SAT <b style='color: black;'>9 times.</b>
             <br>
             <br>
             I won't share my scores because some people use the superficial numbers as a way to
@@ -212,7 +212,7 @@ $max_step = 3;
             <br>
             <br>
             <details>
-              <summary>Why did you take the SAT 6 times?</summary>
+              <summary>Why did you take the SAT 9 times?</summary>
               <div>Ever since I started Panic Study, I felt that retaking the test was something that could improve my understanding of the testing environment. Score improvements are great but I wanted to see <u>how much it takes</u> to improve my score past a certain number. Also, Collegeboard offered to give a free SAT test for taking a free digital SAT. This happened twice for me. Keep a lookout for their emails!</div>
             </details>
         </p>
@@ -231,7 +231,7 @@ $max_step = 3;
             <hr>
         <h5>
         The SAT rewards students who understand the material well; however, when we do come across a tough question, we can use our 
-        graphing calculators to squeeze out SAT points we would never have recieved. 
+        graphing calculators to squeeze out SAT points we would never have recieved. The SAT rewards time and effort. Over time, you will find your own tricks. They might be on the calculator or on the paper.
         <br>
         <br>
         Let's take a look at a few SAT questions and pretend we have absolutely no idea how to algebraically solve it but <u>we have some idea of the concepts.</u>
