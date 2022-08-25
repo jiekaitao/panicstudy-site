@@ -200,7 +200,7 @@ function checkClubMisc($link) { ?>
   
   $_SESSION['page']=='Introspect' || 
   $_SESSION['page']=='class Help Listings' || 
-  $_SESSION['page']=='clubspace') { ?>
+  $_SESSION['page']=='Club Space') { ?>
   
   <a href="#" class="active">Club</a><?php } else { ?>
   <a href="#">Club</a><?php } ?>
