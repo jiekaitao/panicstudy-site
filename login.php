@@ -481,7 +481,7 @@ $_SESSION['captcha-verified'] = false;
         <input type="email" placeholder="School Email" name="email" readonly="" onfocus="this.removeAttribute('readonly');" />
         <!--input type="password" id="password" placeholder="Password (min 6 chars)" name="password" minlength="8"/-->
         <br>
-        <span><u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/admin_reg">I'm a school administrator</a></u><i style='opacity: 0;'>fff</i><i class="fa-solid fa-arrow-pointer"></i> </span>
+        <span><u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/admin_reg">I'm looking to register a new school</a></u><i style='opacity: 0;'>fff</i><i class="fa-solid fa-arrow-pointer"></i> </span>
         <br>
         <button>Sign Up</button>
 
