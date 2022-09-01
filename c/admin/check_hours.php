@@ -1,22 +1,26 @@
-<!doctype html>
-<html lang="en">
-
 <?php 
 session_start();
-
-if($_SESSION['status'] != "admin") {
-  header('Location: https://'.$_SERVER["HTTP_HOST"].'');
-}
 
 $_SESSION['club_hours_count'] = 0;
 
 $_SESSION['page'] = "Check Hours Admin";
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+
+
+
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 
+checkLI("login");
+
+if($_SESSION['status'] !== "admin") {
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+}
+
 $totalClubHours = getClubTotalHours($pdo, $_SESSION['cid']);
 $countSessions = getClubSessionsTaughtCount($link, $_SESSION['cid']);
+
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 ?>
 
 

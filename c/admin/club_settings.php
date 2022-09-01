@@ -1,6 +1,3 @@
-<!doctype html>
-<html lang="en">
-
 <?php
 session_start();
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");

@@ -107,8 +107,8 @@ jQuery(function(e) {
     }, {
         offset: "95%"
     });
-    e(".selectpicker").selectpicker();
-    e(".single-carousel").owlCarousel({
+    //e(".selectpicker").selectpicker();
+    /*e(".single-carousel").owlCarousel({
         loop: !0,
         margin: 0,
         nav: !0,
@@ -116,7 +116,7 @@ jQuery(function(e) {
         items: 1,
         nav: !1,
         smartSpeed: 1e3
-    });
+    });*/
     var t;
     t = [["bold", "italic", "underline", "strike"], ["blockquote", "code-block"], [{
         header: 1
