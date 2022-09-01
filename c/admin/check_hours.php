@@ -180,7 +180,7 @@ $countSessions = getClubSessionsTaughtCount($link, $_SESSION['cid']);
 
             <b>Total Club Statistics</b>
             <br>
-            <p>Listed below all of the SEP statistics of your club. </p>
+            <p>Listed below is the overall tutoring engagement for your club.</p>
             <br>
             <table>
               <tr class="header">
