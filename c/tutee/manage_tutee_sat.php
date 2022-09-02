@@ -468,40 +468,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
     -->
 
 
-<?php
-$sql = 'SELECT name, email FROM users WHERE status="admin" AND domain = "' . $_SESSION['domain'] . '"';
-
-$result = mysqli_query($link, $sql);
-
-while ($row = mysqli_fetch_assoc($result)) {
-
-  $namev = $row['name'];
-  $emailv = $row['email'];
-
-?>
-
-
-  <tr>
-    <td><b><?php say($namev) ?></b></td>
-    <td><?php say($emailv) ?></td>
-  </tr>
-
-<?php } ?>
-
-</table>
-</div>
-</div>
-</details>
-<br>
-<details>
-  <summary>Text Spoiler [Who will see my SAT&reg; scores?] </summary>
-  <div style='color: red;'>The two peer tutors in your group session will see an <b>average SAT&reg; score</b> of all the tutees in the session. <br>Your study club's admins (usually your school's faculty) will be able to see your exact scores.</div>
-</details>
-</div>
-</section-->
-
-
-
 
 <section class="site-section" id="accordion" style="position: relative; bottom: 100px; <?php if ($blocksettings) { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?> ">
   <div class="container">
