@@ -421,7 +421,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
 
                             <span class="badge badge-success">COMPLETED <i class="fa-solid fa-check"></i></span>
                             <br>
-                            <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php say(round(((getHoursAwarded($link, $last_session) / 60)), 2)); ?> hrs.</b></span>
+                            <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php say(round(((getHoursAwarded($link, $last_session) / 60)), 2)); ?> hrs</b></span>
 
                         <?php } elseif (getSEPsessionStatus($link, $last_session) == "active") { ?>
 
@@ -574,7 +574,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
 
                                         <span class="badge badge-success">COMPLETED <i class="fa-solid fa-check"></i></span>
                                         <br>
-                                        <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php say(round(((getHoursAwarded($link, $sidvv) / 60)), 2)); ?> hrs.</b></span>
+                                        <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php say(round(((getHoursAwarded($link, $sidvv) / 60)), 2)); ?> hrs</b></span>
 
                                     <?php } elseif (getSEPsessionStatus($link, $sidvv) == "active") { ?>
 
@@ -626,7 +626,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
 
                                     <span class="badge badge-success">COMPLETED <i class="fa-solid fa-check"></i></span>
                                     <br>
-                                    <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b>0.5 hrs.</b></span>
+                                    <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b>0.5 hrs</b></span>
                                     <br>
                                     <br>
                                     <br>
