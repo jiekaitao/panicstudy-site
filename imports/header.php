@@ -501,7 +501,7 @@ if($headerMode == 2) {
                 if($_SESSION['status']=="admin") { ?>
 
                   <hr>
-                  <p style='text-align: left; position: relative; left: 10px;'>You are currently logged in as an administrative account for the study club belonging to <?php say($_SESSION['domain']); ?>.</p>
+                  <p style='text-align: left; position: relative; left: 10px;'>You are currently logged in as an administrative account for the study club belonging to <?php say($_SESSION['domain']); ?></p>
                   <hr>
 
                 <?php } ?>
