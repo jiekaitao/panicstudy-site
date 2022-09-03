@@ -77,21 +77,12 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
 
     /* DYNAMIC SCALING? */
-    <?php if(checkLI() && (getUserStatus($pdo, $uid) == "admin")) { ?>
-      position: relative;
-      bottom: 275px;
-      transform: scale(0.75);
-    <?php } elseif(checkLI() && getUserStatus($pdo, $uid) != "admin") { ?>
-      position: relative;
-      bottom: 50px;
+    <?php if (checkLI() && (getUserStatus($pdo, $uid) == "admin")) { ?>position: relative;
+    bottom: 275px;
+    transform: scale(0.75);
+    <?php } elseif (checkLI() && getUserStatus($pdo, $uid) != "admin") { ?>position: relative;
+    bottom: 50px;
     <?php } ?>
-
-
-
-
-
-
-
   }
 
   @media(min-width: 540px) {
@@ -316,7 +307,7 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
         <h1 style='color: white;'> Administrative Panel <i class="fa fa-user-tie"></i></h1>
 
 
-        <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/c/admin/check_hours" style='opacity: 1; height: 50%;' >
+        <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/c/admin/check_hours" style='opacity: 1; height: 50%;'>
           <div class="cardf__background" style="background-image: url(https://jiekaitao.github.io/assets/ps-img/admin_background.jpeg); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">Admin</p>
@@ -529,7 +520,7 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
 
   <?php
-  } ?>
+          } ?>
 
 
 
@@ -555,13 +546,65 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
       <h3 class="cardf__heading">Subject<br>Tutoring</h3>
     </div>
   </a>
-  <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">
-    <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
-    <div class="cardf__content">
-      <p class="cardf__category">General Academics</p>
-      <h3 class="cardf__heading">SAT&reg;/ACT&reg;<br> Tutoring</h3>
-    </div>
-  </a>
+
+  <?php if (checkLI()) {
+
+    if (getSEPsatBool($link, $_SESSION['cid'])) { ?>
+
+      <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">
+        <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
+        <div class="cardf__content">
+          <p class="cardf__category">General Academics</p>
+          <h3 class="cardf__heading">SAT&reg;<span style='opacity: 0;'>f</span>Group Tutoring</h3>
+        </div>
+      </a>
+
+    <?php } elseif (getSEPactBool($link, $_SESSION['cid'])) { ?>
+
+
+      <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">
+        <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
+        <div class="cardf__content">
+          <p class="cardf__category">General Academics</p>
+          <h3 class="cardf__heading">ACT&reg;<span style='opacity: 0;'>f</span>Group Tutoring</h3>
+        </div>
+      </a>
+
+    <?php } elseif (getSEPactBool($link, $_SESSION['cid']) && getSEPactBool($link, $_SESSION['cid'])) { ?>
+
+
+      <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">
+        <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
+        <div class="cardf__content">
+          <p class="cardf__category">General Academics</p>
+          <h3 class="cardf__heading">SAT&reg;/ACT&reg;<br> Group<span style='opacity: 0;'>f</span>Tutoring</h3>
+        </div>
+      </a>
+
+
+    <?php } else { ?>
+
+      <a class="cardf" href="#" style='opacity: 0;'>
+
+      </a>
+
+    <?php } ?>
+
+  <?php } else { ?>
+
+    <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">
+      <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
+      <div class="cardf__content">
+        <p class="cardf__category">General Academics</p>
+        <h3 class="cardf__heading">SAT&reg;/ACT&reg;<br> Group<span style='opacity: 0;'>f</span>Tutoring</h3>
+      </div>
+    </a>
+
+  <?php } ?>
+
+
+
+
 
 
 
@@ -576,7 +619,7 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
     $count = 0;
     //User is in club b/c verified email & logged in.
   ?>
-  
+
     <?php if (getClubSpaceBool($link, $_SESSION['cid']) == true) { ?>
       <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom" style='opacity: 0.95; height: 50%;'>
         <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
@@ -585,19 +628,23 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
           <h3 class="cardf__heading">Visit<span style='opacity: 0'>f</span>My Club<span style='opacity: 0'>f</span>Space</h3>
         </div>
       </a>
-    <?php } else {$count++;} ?>
+    <?php } else {
+      $count++;
+    } ?>
 
 
     <?php if ((getClassHelpBool($link, $_SESSION['cid']) == true) && (checkAccess($pdo, 3, $uid))) { ?>
-    <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/classhelp" style='opacity: 0.95; height: 50%;'>
-      <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
-      <div class="cardf__content">
-        <p class="cardf__category">Clubs</p>
-        <h3 class="cardf__heading">View<span style='opacity: 0'>f</span>Class Help<span style='opacity: 0'>f</span>Listings</h3>
-      </div>
-    </a>
+      <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/classhelp" style='opacity: 0.95; height: 50%;'>
+        <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
+        <div class="cardf__content">
+          <p class="cardf__category">Clubs</p>
+          <h3 class="cardf__heading">View<span style='opacity: 0'>f</span>Class Help<span style='opacity: 0'>f</span>Listings</h3>
+        </div>
+      </a>
 
-    <?php } else {$count++;} ?>
+    <?php } else {
+      $count++;
+    } ?>
 
 
     <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/inspect" style='opacity: 0.95; height: 50%;'>
@@ -610,15 +657,15 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
 
 
-    <?php for($i = 1; $i <= (4-$count); $i++) {?>
+    <?php for ($i = 1; $i <= (4 - $count); $i++) { ?>
 
-    <a class="cardf grid-container" href="#" style='opacity: 0; height: 50%;'>
-      <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
+      <a class="cardf grid-container" href="#" style='opacity: 0; height: 50%;'>
+        <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
         <div class="cardf__content">
           <p class="cardf__category">Clubs</p>
           <h3 class="cardf__heading">Get Clubs<span style='opacity: 0'>f</span>Support</h3>
-      </div>
-    </a>
+        </div>
+      </a>
 
     <?php } ?>
 

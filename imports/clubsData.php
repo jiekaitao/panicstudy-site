@@ -626,6 +626,11 @@ function getSEPsatBool($link, $domainORclubid)
     }
 }
 
+function getSEPactBool($link, $domainORclubid)
+{
+    //pass
+}
+
 
 function getWhiteListBool($pdo, $clubid)
 {
