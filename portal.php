@@ -1,6 +1,7 @@
 <?php
 session_start();
 $_SESSION["page"] = "portal";
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 $scenario = 0;
 $countSpaces = 0;
@@ -567,7 +568,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
   if ((getClassHelpBool($link, $_SESSION['cid'])) && (checkAccess($pdo, 3, $uid))) { ?>
 
-<a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/psp">
+    <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/psp">
       <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1518152006812-edab29b069ac?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80); opacity: 0.75;"></div>
       <div class="cardf__content">
         <p class="cardf__category">General Academics</p>
@@ -575,7 +576,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
       </div>
     </a>
 
-<?php } else {
+  <?php } else {
     $countSpaces++;
   }
 
@@ -653,25 +654,25 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
   <?php
 
-    $count = 0;
+  $count = 0;
 
   ?>
 
-    <?php if (getClubSpaceBool($link, $_SESSION['cid']) == true) { ?>
-      <!--a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom" style='opacity: 0.95; height: 50%;'>
+  <?php if (getClubSpaceBool($link, $_SESSION['cid']) == true) { ?>
+    <!--a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom" style='opacity: 0.95; height: 50%;'>
         <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
         <div class="cardf__content">
           <p class="cardf__category">Clubs</p>
           <h3 class="cardf__heading">Visit<span style='opacity: 0'>f</span>My Club<span style='opacity: 0'>f</span>Space</h3>
         </div>
       </a-->
-    <?php } else {
-      $count++;
-    } ?>
+  <?php } else {
+    $count++;
+  } ?>
 
 
-    
-      <!--a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/classhelp" style='opacity: 0.95; height: 50%;'>
+
+  <!--a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/classhelp" style='opacity: 0.95; height: 50%;'>
         <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
         <div class="cardf__content">
           <p class="cardf__category">Clubs</p>
@@ -680,7 +681,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
       </a-->
 
 
-    <!--a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/inspect" style='opacity: 0.95; height: 50%;'>
+  <!--a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/inspect" style='opacity: 0.95; height: 50%;'>
       <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.9;" id="stripes"></div>
       <div class="cardf__content">
         <p class="cardf__category">Clubs</p>
@@ -690,11 +691,11 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
 
-    <?php for ($i = 1; $i <= (4 - $count); $i++) { ?>
+  <?php for ($i = 1; $i <= (4 - $count); $i++) { ?>
 
-      <a class="cardf grid-container" href="#" style='opacity: 0; height: 50%;'></a>
+    <a class="cardf grid-container" href="#" style='opacity: 0; height: 50%;'></a>
 
-    <?php } ?>
+  <?php } ?>
 
 
 
