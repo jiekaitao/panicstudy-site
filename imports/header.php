@@ -338,9 +338,6 @@ if ($_SESSION['page'] == $page) { ?>
 
 if ($headerMode == 1) {
 
-//Embedded is a check for COVID-19 page so that it can be orange instead of white.
-//This was the hardest 16 lines of code I've ever written.
-
 ?>
 
 <!-- Header -->
@@ -422,7 +419,7 @@ checkPortal($headerMode);
 if ($_SESSION['status'] == "admin") { ?>
 
 <hr>
-<p style='text-align: left; position: relative; left: 10px;'>You are currently logged in as an administrative account for the study club belonging to <?php say($_SESSION['domain']); ?>.</p>
+<p style='text-align: left; position: relative; margin: 6px;'>You are currently logged in as an administrative account for the study club belonging to <?php say($_SESSION['domain']); ?></p>
 <hr>
 
 <?php } ?>
@@ -545,7 +542,7 @@ checkPortal($headerMode);
 if ($_SESSION['status'] == "admin") { ?>
 
 <hr>
-<p style='text-align: left; position: relative; left: 10px;'>You are currently logged in as an administrative account for the study club belonging to <?php say($_SESSION['domain']); ?></p>
+<p style='text-align: left; position: relative; margin: 6px;'>You are currently logged in as an administrative account for the study club belonging to <?php say($_SESSION['domain']); ?></p>
 <hr>
 
 <?php } ?>
