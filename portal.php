@@ -11,6 +11,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
+checkLI("login");
+
 $uid = $_SESSION['id'];
 $sid = getLastSessionID($link, $uid);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
