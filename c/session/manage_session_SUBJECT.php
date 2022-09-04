@@ -2,14 +2,14 @@
 $_SESSION['page'] = "Manage Subject Tutoring Session";
 
 //database config/password info
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tutorsData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/SEPsession.php");
 checkLI("login");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 $domain = $_SESSION['domain'];
 $uid = $_SESSION['id'];
@@ -19,13 +19,13 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 
 //check if active subject tutor 
-if(!($tutor_code == 103)) {
-  header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+if (!($tutor_code == 103)) {
+  header('Location: https://' . $_SERVER["HTTP_HOST"] . '');
   exit();
 }
 
 $displayHeadFoot = false;
-include($_SERVER['DOCUMENT_ROOT']."/imports/head.php"); 
+include($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 
@@ -37,7 +37,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Manage Subject Tutoring Session</h1>
         <div class="custom-breadcrumbs">
-        To return to the portal, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
+          To return to the portal, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
         </div>
       </div>
     </div>
@@ -45,179 +45,361 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 </section>
 
 
-
 <style>
-        table {
-          font-family: arial, sans-serif;
-          border-collapse: collapse;
-          width: 100%;
-        }
+  .wobble-hor-bottom {
+    -webkit-animation: wobble-hor-bottom .6s 1 both;
+    animation: wobble-hor-bottom .6s 1 both
+  }
 
-        td, th {
-          border: 1px solid #dddddd;
-          text-align: left;
-          padding: 8px;
-        }
+  @-webkit-keyframes wobble-hor-bottom {
 
-        tr:nth-child(even) {
-          background-color: #dddddd;
-        }
+    0%,
+    100% {
+      -webkit-transform: translateX(0);
+      transform: translateX(0);
+      -webkit-transform-origin: 50% 50%;
+      transform-origin: 50% 50%
+    }
 
-        .pane {
-          display: inline-block;
-          overflow-y: scroll;
-          max-height: 600px;
-          width: 1170px;
-        }
-        
-      </style>
-    </section>
+    15% {
+      -webkit-transform: translateX(-30px) rotate(-6deg);
+      transform: translateX(-30px) rotate(-6deg)
+    }
 
-    <center>
-    <div id="iframe" style='display: none; position: relative; top: 100px;'>
-    <h2>Session Editor</h2>
-      <hr>
-        <iframe id="frame" width="90%" height="78%" frameBorder="0" src="" scrolling="no" onload="resizeIframe(this)"></iframe>
-      <hr>
-    </div>
-    </center>
-    
+    30% {
+      -webkit-transform: translateX(15px) rotate(6deg);
+      transform: translateX(15px) rotate(6deg)
+    }
 
-<section class="site-section" id="accordion">
+    45% {
+      -webkit-transform: translateX(-15px) rotate(-3.6deg);
+      transform: translateX(-15px) rotate(-3.6deg)
+    }
+
+    60% {
+      -webkit-transform: translateX(9px) rotate(2.4deg);
+      transform: translateX(9px) rotate(2.4deg)
+    }
+
+    75% {
+      -webkit-transform: translateX(-6px) rotate(-1.2deg);
+      transform: translateX(-6px) rotate(-1.2deg)
+    }
+  }
+
+  @keyframes wobble-hor-bottom {
+
+    0%,
+    100% {
+      -webkit-transform: translateX(0);
+      transform: translateX(0);
+      -webkit-transform-origin: 50% 50%;
+      transform-origin: 50% 50%
+    }
+
+    15% {
+      -webkit-transform: translateX(-30px) rotate(-6deg);
+      transform: translateX(-30px) rotate(-6deg)
+    }
+
+    30% {
+      -webkit-transform: translateX(15px) rotate(6deg);
+      transform: translateX(15px) rotate(6deg)
+    }
+
+    45% {
+      -webkit-transform: translateX(-15px) rotate(-3.6deg);
+      transform: translateX(-15px) rotate(-3.6deg)
+    }
+
+    60% {
+      -webkit-transform: translateX(9px) rotate(2.4deg);
+      transform: translateX(9px) rotate(2.4deg)
+    }
+
+    75% {
+      -webkit-transform: translateX(-6px) rotate(-1.2deg);
+      transform: translateX(-6px) rotate(-1.2deg)
+    }
+  }
+
+
+
+
+  #myInput {
+    background-image: url('https://www.w3schools.com/css/searchicon.png');
+    /* Add a search icon to input */
+    background-position: 10px 12px;
+    /* Position the search icon */
+    background-repeat: no-repeat;
+    /* Do not repeat the icon image */
+    width: 100%;
+    /* Full-width */
+    font-size: 16px;
+    /* Increase font-size */
+    padding: 12px 20px 12px 40px;
+    /* Add some padding */
+    border: 1px solid #ddd;
+    /* Add a grey border */
+    margin-bottom: 12px;
+    /* Add some space below the input */
+  }
+
+  #myTable {
+    border-collapse: collapse;
+    /* Collapse borders */
+    width: 100%;
+    /* Full-width */
+    border: 1px solid #ddd;
+    /* Add a grey border */
+    font-size: 18px;
+    /* Increase font-size */
+  }
+
+  #myTable th,
+  #myTable td {
+    text-align: left;
+    /* Left-align text */
+    padding: 12px;
+    /* Add padding */
+  }
+
+  #myTable tr {
+    /* Add a bottom border to all table rows */
+    border-bottom: 1px solid #ddd;
+  }
+
+  #myTable tr.header,
+  #myTable tr:hover {
+    /* Add a grey background color to the table header and on hover */
+    background-color: #f1f1f1;
+  }
+
+
+
+
+  table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  td,
+  th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
+
+  tr:nth-child(even) {
+    background-color: #dddddd;
+  }
+
+  .column {
+    flex: 50%;
+  }
+
+  .row {
+    display: flex;
+  }
+</style>
+
+
+<br>
+
+
+
+<section class="site-section" id="next-section" style='position: relative; bottom: 100px;'>
   <div class="container">
-    
-    <div class="row accordion justify-content-center block__76208">
-      <div class="col-lg-12 ml-auto">
+    <div class="row">
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <div class="column">
+          <span><i class="fa-solid fa-triangle-exclamation" style='color: orange;'></i> Please <u>remember</u> to save the tutoring sessions's settings!</span>
+          <br>
+          <br>
+          <br>
+          <br>
+          <form action="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/classhelp_edit_save" method="post">
+
+            <div style='position: absolute;'>
+              <button class="continue-application" id='submit_button' type="submit" style="position: relative; bottom: 70px;" onclick="window.onbeforeunload = null;">
+                <div>
+                  <div class="pencil"></div>
+                  <div class="folder">
+                    <div class="top">
+                      <svg viewBox="0 0 24 27">
+                        <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
+                      </svg>
+                    </div>
+                    <div class="paper"></div>
+                  </div>
+                </div>
+                Save Listing
+              </button>
+              <br>
+            </div>
+
+
+
+            <div class="form-group">
+              <label for="location">Tutoring Session Location <span style='color: red;'>*</span></label>
+              <input type="text" class="form-control" style='width: 60%;' id="location" name="location" placeholder="Teacher's Name" value="<?php say($row['teacher_name']); ?>" maxlength="50" required>
+            </div>
+            <br>
+            <div class="form-group">
+              <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
+              <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" value="<?php say($row['location']); ?>" maxlength="100" required>
+            </div>
+            <div class="form-group">
+              <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
+              <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" value="<?php say($row['time']); ?>" required>
+            </div>
+            <div class="form-group">
+              <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
+              <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500" value="<?php say($row['description']); ?>" required>
+            </div>
+            <!--Select number of volunteers in form -->
+            <div class="form-group">
+              <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
+              <select class="form-control" style='width: 10%;' id="setting1" name="ch_volunteer_count" required>
+
+                <?php for ($i = 1; $i <= 50; $i++) { ?>
+
+                  <option value="<?php say($i); ?>" <?php if ($row['spots'] === $i) { ?>selected<?php } ?>><?php say($i); ?></option>
+
+                <?php } ?>
+
+              </select>
+            </div>
+
+
+            <div class="form-group">
+              <label for="ch_volunteer_count">Email me when someone signs up to help me or cancels their sign-up</label>
+              <div class="custom-control custom-checkbox">
+
+                <!-- Rounded switch -->
+                <label class="switch" style='position: relative; right: 22.5px;'>
+                  <input type="checkbox" name="notify_me" id='setting2' value="y" <?php if ($row['notify_new_signup'] === 1) { ?>checked<?php } ?>>
+                  <span class="slider round"></span>
+                </label>
+                <br>
+              </div>
+            </div>
+
+            <input type='hidden' name='req_id' value='<?php say($_GET['req_id']); ?>'>
+
+          </form>
+
+
+        </div>
+
         <br>
         <br>
-        <b>Session Settings</b>
         <br>
-        <p>Listed below are the available settings for your session. Click on the hyperlinks to expand them in the session editor.</p>
-
-
-        <table id="myTable">
-          <tr class="header">
-            <th style="width: 100%;">Session Setting</th>
-          </tr>
-
-
-          <tr>
-            <td>
-              <button class="buttonlink" onclick="displayiframe('checklist');">See Checklist</button>
-            </td>
-          </tr>
-
-
-          <tr>
-            <td>
-              <button class="buttonlink" onclick="displayiframe('zoom_info');">Modify Virtual Meeting Info or Indicate Physical Location</button>
-            </td>
-          </tr>
-
-
-          <tr>
-            <td>
-              <button class="buttonlink" onclick="displayiframe('session_time');">Modify Meeting Time</button>
-            </td>
-          </tr>
-
-
-
-          <tr>
-            <td>
-              <button class="buttonlink" onclick="displayiframe('session_length');">Modify Session Length</button>
-            </td>
-          </tr>
-
-
-        </table>
-
-
         <br>
-        <hr>
+        <br>
+        <br>
 
       </div>
 
-      
+
+      <div class='row'>
+        <div class="column" style='width: 300px; position: relative; left: 175px;'>
+
+          <div class="row form-group">
+            <div class="col-md-12">
+
+              <div style='padding: 15px; border: 1px dashed #ccc; border-radius: 15px;'>
+
+                <br>
+
+                <b style='color: black; padding: 84px;'>Session Checklist</b>
+                <br>
+                <br>
+                <i>Communicate with your tutees to arrange a good time & place.</i>
+                <br>
+                <br>
+                <hr>
+
+
+
+
+                <br>
+                <br>
+                <br>
+                <b>Communicate </b>
+                <br>
+                <br>
+                <br>
+                <br>
+                <hr>
+                <b style='color: black; padding: 59px;'>Cancel Tutoring Session</b>
+                <br>
+                <br>
+                <!-- Check a disclaimer button to unlock button -->
+                <div class="custom-control custom-checkbox">
+                  <input type="checkbox" class="custom-control-input" id="customCheck1" name="customCheck1">
+                  <label class="custom-control-label" for="customCheck1"><i style='color: gray;'>I understand that, by cancelling my tutoring session, I will not recieve any community service hours.</i></label>
+                </div>
+                <br>
+                <a id='close_listing' href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/admin/php/close_class_help_listing?req_id=<?php echo $_GET['req_id']; ?>'>
+                  <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: red;"><span style='color: white;'>Cancel Session</span></button></center>
+                </a>
+
+
+                <br>
+                <br>
+              </div>
+
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
-</section>
-
-
-
-<footer>
-<script>
-
-activated = 0;
-function displayiframe(setting_page) {
-
-  if(activated == 0) {
-
-    var x = document.getElementById("iframe");
-
-    if (x.style.display === "none") {
-      x.style.display = "block";
-      activated = 1;
-    } else {
-      //x.style.display = "none";
-    }
-
-    var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/" + setting_page;
-    document.getElementById('frame').src = link;
-
-  } else {
-
-    var x = document.getElementById("iframe");
-
-      x.style.display = "block";
-
-      var link = "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_assets/" + setting_page;
-    document.getElementById('frame').src = link;
-
-  }
-
-  document.getElementById('iframe').scrollIntoView();
-
-  $.toast({
-      heading: 'Note',
-      text: `Loading... Please allow up to 3 seconds.`,
-      icon: 'info',
-      showHideTransition: 'fade', // fade, slide or plain
-      allowToastClose: true, // Boolean value true or false
-      hideAfter: 3000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-      textAlign: 'left',  // Text alignment i.e. left, right or center
-      loader: true,  // Whether to show loader or not. True by default
-  })
-  
-}
-</script>
-</footer>
 
 
 
 
+  <script>
+    //Enable disable close button based on checkbox
+    $('#customCheck1').change(function() {
+      if ($(this).is(':checked')) {
+        $('#close_listing').css('opacity', '1');
+        $('#close_listing').css('pointer-events', 'auto');
+      } else {
+        //Make close_listing button unclickable
+        $('#close_listing').css('opacity', '0.3');
+        $('#close_listing').css('pointer-events', 'none');
+      }
+    }).change();
+
+
+
+    count = 0;
+  </script>
 
 
 
 
-
-
-<?php if (!$_SESSION['first_click']) {
-//If false, make "manage my tutoring session button" dance on portal
-$_SESSION['first_click'] = true;
-?>
-<script>
-    $.toast({
+  <?php if (!$_SESSION['first_click']) {
+    //If false, make "manage my tutoring session button" dance on portal
+    $_SESSION['first_click'] = true;
+  ?>
+    <script>
+      $.toast({
         heading: 'Reminder',
-        text: "If you haven't done so already, please make sure that you have communicated with your tutee. Set the agreed-upon time ASAP!",
+        text: "If you haven't done so already, please make sure that you have communicated with your tutees and tutor counterpart. Set the agreed-upon time ASAP!",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false
         hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-</script>
-<?php } ?>
-<?php require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); ?>
-
+        textAlign: 'left', // Text alignment i.e. left, right or center
+        loader: true, // Whether to show loader or not. True by default
+      })
+    </script>
+  <?php } ?>
+  <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>

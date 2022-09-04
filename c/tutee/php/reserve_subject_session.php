@@ -1,22 +1,22 @@
-<?php 
+<?php
 session_start();
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
-require_once $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tutorsData.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/SEPsession.php");
+require_once $_SERVER['DOCUMENT_ROOT'] . '/vendor/autoload.php';
 checkLI("login");
 
-$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/tutee/reserve_subject_session?subject_id=".$_SESSION['subject_id']."";
+$return_location = "https://" . $_SERVER["HTTP_HOST"] . "/c/tutee/reserve_subject_session?subject_id=" . $_SESSION['subject_id'] . "";
 
 $uid = $_SESSION['id'];
 $session_length = getSessionLength($pdo, $_SESSION['cid'], "subject");
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
-if(!isset($_SESSION['subject_id'])) {
+if (!isset($_SESSION['subject_id'])) {
     die("Error 665x - Failed to get subject_id from SESSION var.");
 }
 
@@ -24,19 +24,19 @@ if(!isset($_SESSION['subject_id'])) {
 
 ////////////////// BEGIN TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
 
-if($tutee_code > 0) {
+if ($tutee_code > 0) {
     //Currently enlisted as tutee. Shouldn't be reserving subject sessions as a tutee.
     $_SESSION['red_general'] = "Sorry! You are already enlisted as a tutee of any type (SAT / ACT / subject). (Maybe you already registered for a subject tutoring session?)";
     header("Location: " . $return_location);
 }
 
-if($tutor_code > 0) {
+if ($tutor_code > 0) {
     //Currently enlisted as a tutor. Shouldn't be reserving subject sesisons as a tutee.
     $_SESSION['red_general'] = "Sorry! You can't reserve a subject tutoring session as a tutee because you are currently enlisted as a tutor.";
     header("Location: " . $return_location);
-} 
+}
 
-if(!getSEPsubjectBool($link, $_SESSION['cid'])) {
+if (!getSEPsubjectBool($link, $_SESSION['cid'])) {
     die("Error 993x.34 - Sorry. Your club admin has disabled subject tutoring.");
 }
 
@@ -48,13 +48,13 @@ if ($_SERVER['REQUEST_METHOD'] != 'POST') {
 
 
 
-if(!getTuteePhoneNumber($link, $uid)) {
+if (!getTuteePhoneNumber($link, $uid)) {
     //Currently enlisted as a tutor. Shouldn't be reserving subject sesisons as a tutee.
     $_SESSION['red_general'] = "Error 75x - Tutee did not set their phone number yet tried to reserve a subject session.";
     header("Location: " . $return_location);
 }
 
-if(!isset($_POST['description']) && !isset($_POST['fileToUpload'])) {
+if (!isset($_POST['description']) && !isset($_POST['fileToUpload'])) {
     //Currently enlisted as a tutor. Shouldn't be reserving subject sesisons as a tutee.
     $_SESSION['red_general'] = "Error 33x - Both description and file to upload are blank. One needs to be POSTed";
     header("Location: " . $return_location);
@@ -73,7 +73,7 @@ self-reflected subject rating, then it's alright to pick a tutor with a lower co
 //$tp is tutor profile
 $as = getSubjectsList($link, $_SESSION['cid']);
 
-if($as[$_SESSION['subject_id']]['A'] == 0) {
+if ($as[$_SESSION['subject_id']]['A'] == 0) {
     toast("Error 423x234y3y - This subject ID was terminated", "red");
     header("Location: " . $return_location);
     exit();
@@ -87,14 +87,14 @@ $arr_enlisted_tutors = getEnlistedTutors($pdo, $_SESSION['cid'], 3);
 $tutors_very_confident = array();
 $tutors_confident = array();
 
-foreach($arr_enlisted_tutors as $tutor) {
+foreach ($arr_enlisted_tutors as $tutor) {
     $tp = getTutorProfile($link, $tutor);
 
-    if($tp[$_SESSION['subject_id']] >= 1) {
+    if ($tp[$_SESSION['subject_id']] >= 1) {
         //This tutor is the first (based on ascending time_enlisted) tutor to have availability.
         $available_tutor = true;
 
-        if($tp[$_SESSION['subject_id']] == 2) {
+        if ($tp[$_SESSION['subject_id']] == 2) {
             //Tutor is very confident in this subject
             array_push($tutors_very_confident, $tutor);
         } else {
@@ -105,20 +105,20 @@ foreach($arr_enlisted_tutors as $tutor) {
 }
 
 //Again, it is the first index BECAUSE getEnlistedTutors automatically orders by ascending enlisted time.
-if(!empty($tutors_very_confident)) {
+if (!empty($tutors_very_confident)) {
     $final_tutor = $tutors_very_confident[0];
 } else {
     $final_tutor = $tutors_confident[0];
 }
 
-if(!$available_tutor) {
+if (!$available_tutor) {
     $_SESSION['red_general'] = "Sorry! The subject you tried to reserve does not have any available tutors. This availability may have changed since the last time you refreshed the availability index.";
     header("Location: " . $return_location);
     exit();
 }
 
 /* Begin file handling */
-if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
+if (isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
     $currentDirectory = getcwd();
     $uploadDirectory = "/uploads/";
 
@@ -126,17 +126,17 @@ if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
 
     $fileExtensionsAllowed = ['pdf']; // These will be the only file extensions allowed 
 
-    $fileName = rand();
+    $fileName = $_FILES['fileToUpload']['name'];
     $fileSize = $_FILES['fileToUpload']['size'];
     $fileTmpName  = $_FILES['fileToUpload']['tmp_name'];
     $fileType = $_FILES['fileToUpload']['type'];
     $fileExtension = strtolower(end(explode('.', $fileName)));
 
-    $uploadPath = $currentDirectory . $uploadDirectory . basename($uid . "_" . $final_tutor . "_" . $fileName); 
+    $uploadPath = $currentDirectory . $uploadDirectory . basename($uid . "_" . $final_tutor . "_" . time());
 
 
 
-    if (! in_array($fileExtension,$fileExtensionsAllowed)) {
+    if (!in_array($fileExtension, $fileExtensionsAllowed)) {
 
         $_SESSION['red_general'] = "Sorry! We can only accept .pdf files.";
         header("Location: $return_location");
@@ -155,24 +155,24 @@ if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
     }
 
     //if (empty($errors)) {
-        $didUpload = move_uploaded_file($fileTmpName, $uploadPath);
+    $didUpload = move_uploaded_file($fileTmpName, $uploadPath);
 
-        if ($didUpload) {
-            //echo "The file " . basename($fileName) . " has been uploaded";
-        } else {
-            $_SESSION['red_general'] = "Error! File uploading is down. Please contact jietao@rivieraschools.com";
-            header("Location: $return_location");
-            exit();
-            //echo "An error occurred. Please contact jietao@rivieraschools.com";
-        }
+    if ($didUpload) {
+        //echo "The file " . basename($fileName) . " has been uploaded";
+    } else {
+        $_SESSION['red_general'] = "Error! File uploading is down. Please contact jietao@rivieraschools.com";
+        header("Location: $return_location");
+        exit();
+        //echo "An error occurred. Please contact jietao@rivieraschools.com";
+    }
     //} else {
-        /*foreach ($errors as $error) {
+    /*foreach ($errors as $error) {
             echo $error . "These are the errors" . "\n";
         }*/
     //    die("Error 55x: Java script terminated because there exists errors in file upload.");
     //}
 
-    
+
 } else {
     //echo "User chose not to upload file. Continuing...";
     $uploadPath = "none";
@@ -181,7 +181,7 @@ if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
 /* End file handling */
 
 
-if(!(isset($_POST['description']))) {
+if (!(isset($_POST['description']))) {
     $subject_desc = "none";
 } else {
     $subject_desc = trim($_POST['description']);
@@ -199,7 +199,7 @@ mysqli_stmt_execute($stmt);
 mysqli_stmt_store_result($stmt);
 mysqli_stmt_bind_result($stmt, $session_id);
 mysqli_stmt_fetch($stmt);
-mysqli_stmt_close($stmt); 
+mysqli_stmt_close($stmt);
 
 //Set status of tutee to active & add last SEP session ID
 updateTutorStatus($link, "tutoring", $final_tutor);
@@ -223,10 +223,10 @@ $tutee_email = $_SESSION['email'];
 //Tutor Email
 $email = new \SendGrid\Mail\Mail();
 $email->setFrom("no-reply@panicstudy.com", "Panic Study");
-$email->setSubject("New ".$subject_name." Session to Tutor");
+$email->setSubject("New " . $subject_name . " Session to Tutor");
 $email->addTo($tutor_email, $tutor_name);
 
-$email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/new_subject_session_tutor.php");
+$email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT'] . "/emails/new_subject_session_tutor.php");
 $email->addContent("text/html", $email_contents);
 
 $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
@@ -246,10 +246,10 @@ catch (Exception $e) {
 //Tutee Email
 $email = new \SendGrid\Mail\Mail();
 $email->setFrom("no-reply@panicstudy.com", "Panic Study");
-$email->setSubject("Successfully Reserved ".$subject_name." Session");
+$email->setSubject("Successfully Reserved " . $subject_name . " Session");
 $email->addTo($tutee_email, $tutee_name);
 
-$email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT']."/emails/new_subject_session_tutee.php");
+$email_contents = file_get_contents($_SERVER['DOCUMENT_ROOT'] . "/emails/new_subject_session_tutee.php");
 $email->addContent("text/html", $email_contents);
 $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
 
@@ -275,7 +275,6 @@ catch (Exception $e) {
 
 //Update tutee "enlisted" time but really the tutee already has the session reserved.
 updateTuteeEnlistedTime($link, $uid);
-$_SESSION['green_general'] = "All set! You've been matched with ".getName($link, getUsername($link, $final_tutor)).". You and your tutor will recieve an email with more information.";
-header("Location: https://".$_SERVER["HTTP_HOST"]."/c/tutee/successful_reservation.php");
+$_SESSION['green_general'] = "All set! You've been matched with " . getName($link, getUsername($link, $final_tutor)) . ". You and your tutor will recieve an email with more information.";
+header("Location: https://" . $_SERVER["HTTP_HOST"] . "/c/tutee/successful_reservation.php");
 exit();
-
