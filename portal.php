@@ -132,9 +132,10 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
     transform: scale(1.05) translateZ(0) !important;
   }
 
-  .cardf-grid:hover>.cardf:not(:hover) .cardf__background {
+  /*.cardf-grid:hover>.cardf:not(:hover) .cardf__background {
     filter: brightness(0.5) saturate(0) contrast(1.2) blur(20px) !important;
-  }
+    filter: brightness(0.9) contrast(1.1) blur(20px) !important;
+  }*/
 
   .cardf__content {
     left: 0 !important;
