@@ -569,7 +569,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
   if ((getClassHelpBool($link, $_SESSION['cid'])) && (checkAccess($pdo, 3, $uid))) { ?>
 
-    <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/psp">
+    <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/classhelp">
       <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1518152006812-edab29b069ac?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80); opacity: 0.75;"></div>
       <div class="cardf__content">
         <p class="cardf__category">General Academics</p>

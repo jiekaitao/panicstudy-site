@@ -1,5 +1,5 @@
 <?php session_start();
-$_SESSION['page'] = "Session Group Chat";
+$_SESSION['page'] = "Tutoring Session Chat";
 
 $_SESSION['username_chatroom'] = $_SESSION['username'];
 
@@ -220,7 +220,7 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$ses
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">SEP Session Group Chat</h1>
+        <h1 class="text-white font-weight-bold">Tutoring Session Chat</h1>
         <div class="custom-breadcrumbs">
         To return to the portal, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/portal"><b><u>click here</u></b>.</a>
         </div>

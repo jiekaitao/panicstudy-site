@@ -7,6 +7,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
 
 $return_location = "https://" . $_SERVER["HTTP_HOST"] . "/portal.php";
 
@@ -34,6 +35,12 @@ if (isset($_GET['sid'])) {
 //Check if session id from get variable is the same as $sid
 if ($sid_get != $sid) {
     toast("Error 33x - Session id from get variable is not the same as the last session id.", "red");
+    header("Location: " . $return_location);
+    exit();
+}
+
+if(getSEPsessionStatus($link, $sid) !== "active") {
+    toast("Error 33x - Session is not active / cancellable.", "red");
     header("Location: " . $return_location);
     exit();
 }

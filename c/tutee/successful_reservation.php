@@ -19,7 +19,7 @@ $uid = $_SESSION['id'];
           <div class="col-md-7">
             <h1 class="text-white font-weight-bold">Successful Reservation <i class="fa-solid fa-check" style='color: lime;'></i></h1>
             <div class="custom-breadcrumbs">
-            You've made a reservation. To communicate with your tutor, <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject"><b><u>click here.</b></u></a>
+            You've made a reservation. To communicate with your tutor, <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/session/session_group_chat"><b><u>click here.</b></u></a>
             </div>
           </div>
         </div>
