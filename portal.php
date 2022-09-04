@@ -79,10 +79,10 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
     /* DYNAMIC SCALING? */
-    <?php if (checkLI() && (getUserStatus($pdo, $uid) == "admin")) { ?>position: relative;
+    <?php if (((getUserStatus($pdo, $uid) === "admin") || ($tutor_code > 100) || ($tutee_code > 100))) { ?>position: relative;
     bottom: 275px;
     transform: scale(0.75);
-    <?php } elseif (checkLI() && getUserStatus($pdo, $uid) != "admin") { ?>position: relative;
+    <?php } else { ?>position: relative;
     bottom: 50px;
     <?php } ?>
   }
@@ -129,7 +129,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
   }
 
   .cardf:hover .cardf__background {
-    transform: scale(1.05) translateZ(0) !important;
+    transform: scale(1.10) translateZ(0) !important;
   }
 
   /*.cardf-grid:hover>.cardf:not(:hover) .cardf__background {
