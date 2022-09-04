@@ -1,13 +1,11 @@
-<html>
-<!DOCTYPE html>
-
-
 <?php
 session_start();
 $_SESSION["page"] = "portal";
 include($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 $scenario = 0;
+$countSpaces = 0;
+
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/SEPsession.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tuteesData.php");
@@ -525,31 +523,58 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 
 
 
-  <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/navigation">
+  <!--a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/navigation">
     <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1620207418302-439b387441b0?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3067&q=80); opacity: 0.95;"></div>
     <div class="cardf__content">
       <p class="cardf__category">General Academics</p>
       <h3 class="cardf__heading">Test Training <i class="fa-solid fa-arrow-left" style='color: lightblue; position: relative; top: 50px;'></i></h3>
     </div>
-  </a>
-  <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/psp">
-    <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1559721849-947ab8ad1ced?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
-    <div class="cardf__content">
-      <p class="cardf__category">General Academics</p>
-      <h3 class="cardf__heading">Personal<span style='opacity: 0'>f</span>Study Plan</h3>
-    </div>
-  </a>
-  <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subject">
-    <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1460518451285-97b6aa326961?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80); opacity: 0.95;"></div>
-    <div class="cardf__content">
-      <p class="cardf__category">General Academics</p>
-      <h3 class="cardf__heading">Subject<br>Tutoring</h3>
-    </div>
-  </a>
+  </a-->
+
 
   <?php if (checkLI()) {
 
-    if (getSEPsatBool($link, $_SESSION['cid'])) { ?>
+
+
+    if (getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
+
+      <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subject">
+        <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1460518451285-97b6aa326961?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80); opacity: 0.95;"></div>
+        <div class="cardf__content">
+          <p class="cardf__category">General Academics</p>
+          <h3 class="cardf__heading">Subject<br>Tutoring</h3>
+        </div>
+      </a>
+
+    <?php } else {$countSpaces++;} 
+
+
+    if (null !== getPSP($link, $_SESSION['id'])) { ?>
+
+      <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/psp">
+        <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1559721849-947ab8ad1ced?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
+        <div class="cardf__content">
+          <p class="cardf__category">General Academics</p>
+          <h3 class="cardf__heading">Personal<span style='opacity: 0'>f</span>Study Plan</h3>
+        </div>
+      </a>
+
+      <?php } else {$countSpaces++;} 
+
+
+    if ((getSEPactBool($link, $_SESSION['cid']) && getSEPactBool($link, $_SESSION['cid'])) || (checkEnlistedORActiveTutors($link, $_SESSION['id']) > 100) || ((checkEnlistedORActiveTutees($link, $_SESSION['id']) > 100))) { ?>
+
+
+      <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">
+        <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
+        <div class="cardf__content">
+          <p class="cardf__category">General Academics</p>
+          <h3 class="cardf__heading">SAT&reg;/ACT&reg;<br> Group<span style='opacity: 0;'>f</span>Tutoring</h3>
+        </div>
+      </a>
+
+
+    <?php } elseif (getSEPsatBool($link, $_SESSION['cid'])) { ?>
 
       <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">
         <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
@@ -570,28 +595,35 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
         </div>
       </a>
 
-    <?php } elseif (getSEPactBool($link, $_SESSION['cid']) && getSEPactBool($link, $_SESSION['cid'])) { ?>
+    <?php } else {$countSpaces++;} ?>
 
+    <?php 
+    //Temporary buffer b/c I removed the test training card
+    $countSpaces++;
+    ?>
 
-      <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">
-        <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
-        <div class="cardf__content">
-          <p class="cardf__category">General Academics</p>
-          <h3 class="cardf__heading">SAT&reg;/ACT&reg;<br> Group<span style='opacity: 0;'>f</span>Tutoring</h3>
-        </div>
-      </a>
-
-
-    <?php } else { ?>
-
-      <a class="cardf" href="#" style='opacity: 0;'>
-
-      </a>
-
+    <?php for($i = 0; $i < $countSpaces; $i++) { ?>
+        <a class="cardf" href="#" style='opacity: 0;'></a>
     <?php } ?>
 
-  <?php } else { ?>
 
+
+
+  <?php } else { ?>
+    <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/psp">
+      <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1559721849-947ab8ad1ced?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;"></div>
+      <div class="cardf__content">
+        <p class="cardf__category">General Academics</p>
+        <h3 class="cardf__heading">Personal<span style='opacity: 0'>f</span>Study Plan</h3>
+      </div>
+    </a>
+    <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subject">
+      <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1460518451285-97b6aa326961?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80); opacity: 0.95;"></div>
+      <div class="cardf__content">
+        <p class="cardf__category">General Academics</p>
+        <h3 class="cardf__heading">Subject<br>Tutoring</h3>
+      </div>
+    </a>
     <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">
       <div class="cardf__background" style="background-image: url(https://images.unsplash.com/photo-1586105073577-9eb4b70bdfe3?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60); opacity: 0.95;" id="stripes"></div>
       <div class="cardf__content">

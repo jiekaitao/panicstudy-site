@@ -182,9 +182,9 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
           <?php if (getClubStatus($link, $_SESSION['cid']) == 2) {
             //If club is validated by panic study, then they have a logo. 
           ?>
-            <div style='position: absolute'>
+            <!--div style='position: absolute'>
               <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php say(getClubLogo($link, $_SESSION['cid'])); ?>" alt="<?php say($club_name_temp); ?>" class="img-fluid rounded">
-            </div>
+            </div-->
           <?php } ?>
 
         </div>

@@ -76,12 +76,14 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span> /</span>
               <span class="text-white"><strong>Check Hours</strong></span>
               
-              <?php if(getClubStatus($link, $_SESSION['cid']) == 2) { 
-                //If club is validated by panic study, then they have a logo. ?>
-                <div style='position: absolute'>  
-                  <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php say(getClubLogo($link, $_SESSION['cid'])); ?>" alt="<?php say($club_name_temp); ?>" class="img-fluid rounded">
-                </div>
-              <?php } ?>
+              <?php if (getClubStatus($link, $_SESSION['cid']) == 2) {
+            //If club is validated by panic study, then they have a logo. 
+          ?>
+            <!--div style='position: absolute'>
+              <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php say(getClubLogo($link, $_SESSION['cid'])); ?>" alt="<?php say($club_name_temp); ?>" class="img-fluid rounded">
+            </div-->
+          <?php } ?>
+
             
             </div>
           </div>
