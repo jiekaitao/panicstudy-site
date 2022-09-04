@@ -582,7 +582,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
   }
 
 
-  if ((getSEPactBool($link, $_SESSION['cid']) && getSEPactBool($link, $_SESSION['cid'])) || (checkEnlistedORActiveTutors($link, $_SESSION['id']) > 100) || ((checkEnlistedORActiveTutees($link, $_SESSION['id']) > 100))) { ?>
+  if ((getSEPactBool($link, $_SESSION['cid']) && getSEPactBool($link, $_SESSION['cid'])) || ((checkEnlistedORActiveTutors($link, $_SESSION['id']) === 101) || checkEnlistedORActiveTutors($link, $_SESSION['id']) === 102) || ((checkEnlistedORActiveTutees($link, $_SESSION['id']) === 101) || (checkEnlistedORActiveTutees($link, $_SESSION['id']) === 102))) { ?>
 
 
     <a class="cardf" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat">
