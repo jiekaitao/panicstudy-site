@@ -1,7 +1,6 @@
 <?php
 session_start();
 $_SESSION["page"] = "portal";
-include($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 $scenario = 0;
 $countSpaces = 0;
@@ -17,6 +16,8 @@ $uid = $_SESSION['id'];
 $sid = getLastSessionID($link, $uid);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
+
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 ?>
 
