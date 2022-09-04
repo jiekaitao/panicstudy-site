@@ -1,4 +1,6 @@
-<?php session_start();
+<?php 
+die('disabled page');
+session_start();
 
 if(!isset($note)) {$note = "";}
 if(!isset($displayBadMessage)) {$displayBadMessage = false;}

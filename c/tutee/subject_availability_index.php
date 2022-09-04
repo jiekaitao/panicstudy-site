@@ -463,7 +463,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
     ?>
     <b>Reserve a Tutoring Session</b>
     <br>
-    <p>To reserve a session, search for the subject you would like tutoring in. There may not be availability for the subject or the subject may be disabled by your school's administrators.</p>
+    <p>To reserve a session, search for the subject you would like tutoring in. There may not be availability for the subject or the subject may not be available for your school.</p>
     <input type="text" style='width: 97.5%;' id="myInput2" onkeyup="displayTable()" placeholder="Search for courses..">
 
     <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc'>

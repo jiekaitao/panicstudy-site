@@ -1,4 +1,8 @@
-<?php session_start();
+<?php 
+
+die('disabled page');
+
+session_start();
 
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");

@@ -30,7 +30,7 @@ $displayHeadFoot = false;
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 //Two checks: For admin and for shared clubID
-if ($_SESSION['status'] != "admin") {
+if ($_SESSION['status'] !== "admin") {
     die("<b>Error 39rjcxx3</b> You are not an admin.");
 }
 

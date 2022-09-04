@@ -219,7 +219,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
           <br>
           <br>
           <br>
-          <form action="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/classhelp_edit_save" method="post">
+          <form action="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SUBJECT_save" method="post">
 
             <div style='position: absolute;'>
               <button class="continue-application" id='submit_button' type="submit" style="position: relative; bottom: 70px;" onclick="window.onbeforeunload = null;">
@@ -239,60 +239,44 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
               <br>
             </div>
 
+            <?php
+            $stmt = $pdo->prepare('SELECT agreed_time, length, zoom_info FROM sep_sessions WHERE session_id = ? AND club_id = ?');
+            $stmt->execute([$sid, $_SESSION['cid']]);
+            $row = $stmt->fetch();
+            $stmt->closeCursor();
+            ?>
 
+            <br>
 
             <div class="form-group">
-              <label for="location">Tutoring Session Location <span style='color: red;'>*</span></label>
-              <input type="text" class="form-control" style='width: 60%;' id="location" name="location" placeholder="Teacher's Name" value="<?php say($row['teacher_name']); ?>" maxlength="50" required>
+              <label for="location">Tutoring Session Location / Virtual Meeting Link <span style='color: red;'>*</span></label>
+              <textarea type="text" rows='2' class="form-control" style='width: 60%;' id="location" name="location" placeholder="Ex. At the library" maxlength="500" required><?php say($row['zoom_info']); ?></textarea>
             </div>
             <br>
-            <div class="form-group">
-              <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
-              <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" value="<?php say($row['location']); ?>" maxlength="100" required>
-            </div>
-            <div class="form-group">
-              <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
-              <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" value="<?php say($row['time']); ?>" required>
-            </div>
-            <div class="form-group">
-              <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
-              <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500" value="<?php say($row['description']); ?>" required>
-            </div>
-            <!--Select number of volunteers in form -->
-            <div class="form-group">
-              <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
-              <select class="form-control" style='width: 10%;' id="setting1" name="ch_volunteer_count" required>
-
-                <?php for ($i = 1; $i <= 50; $i++) { ?>
-
-                  <option value="<?php say($i); ?>" <?php if ($row['spots'] === $i) { ?>selected<?php } ?>><?php say($i); ?></option>
-
-                <?php } ?>
-
-              </select>
-            </div>
-
 
             <div class="form-group">
-              <label for="ch_volunteer_count">Email me when someone signs up to help me or cancels their sign-up</label>
-              <div class="custom-control custom-checkbox">
-
-                <!-- Rounded switch -->
-                <label class="switch" style='position: relative; right: 22.5px;'>
-                  <input type="checkbox" name="notify_me" id='setting2' value="y" <?php if ($row['notify_new_signup'] === 1) { ?>checked<?php } ?>>
-                  <span class="slider round"></span>
-                </label>
-                <br>
-              </div>
+              <label for="time">Date and Time <span style='color: red;'>*</span></label>
+              <br>
+              <input type="datetime-local" class="form-control" style='width: 60%;' id="meeting-time" name="time" value='<?php if(!empty($row['agreed_time'])) {say(date('Y-m-d', $row['agreed_time']) . 'T' . date('H:m', $row['agreed_time'])); }?>' min="<?php say(date('y-m-d h:i')); ?>" max="<?php say(strval(date('y')) + 1); ?>-<?php say(strval(date('m')) + 1); ?>-14T00:00" required>
+              <img src='./date-time-picker.png' style='z-index: -1; position: absolute; left: 290px; bottom: 130px; width: 500px; height: auto;'>
             </div>
+            <br>
 
-            <input type='hidden' name='req_id' value='<?php say($_GET['req_id']); ?>'>
+            <div class="form-group">
+              <label for="length">Session Length <span style='color: red;'>*</span></label>
+              <input maxlength='2' oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" type="text" class="form-control" style='width: 10%;' id="length" name="length" placeholder="Ex. 45" maxlength="100" value="<?php say($row['length']); ?>" required>
+              <h5 style='position: relative; bottom: 37.5px; left: 100px;'>Minutes</h5>
+            </div>
 
           </form>
 
 
         </div>
 
+        <br>
+        <br>
+        <br>
+        <br>
         <br>
         <br>
         <br>
@@ -311,30 +295,9 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 
               <div style='padding: 15px; border: 1px dashed #ccc; border-radius: 15px;'>
 
-                <br>
-
-                <b style='color: black; padding: 84px;'>Session Checklist</b>
-                <br>
-                <br>
-                <i>Communicate with your tutees to arrange a good time & place.</i>
-                <br>
-                <br>
-                <hr>
-
-
-
-
-                <br>
-                <br>
-                <br>
-                <b>Communicate </b>
-                <br>
-                <br>
-                <br>
-                <br>
                 <hr>
                 <b style='color: black; padding: 59px;'>Cancel Tutoring Session</b>
-                <br>
+                <hr>
                 <br>
                 <!-- Check a disclaimer button to unlock button -->
                 <div class="custom-control custom-checkbox">
@@ -342,10 +305,9 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
                   <label class="custom-control-label" for="customCheck1"><i style='color: gray;'>I understand that, by cancelling my tutoring session, I will not recieve any community service hours.</i></label>
                 </div>
                 <br>
-                <a id='close_listing' href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/admin/php/close_class_help_listing?req_id=<?php echo $_GET['req_id']; ?>'>
+                <a id='close_listing' href='https://<?php echo $_SERVER["HTTP_HOST"]; ?>/c/session/cancel_session_subject?sid=<?php say($sid); ?>'>
                   <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: red;"><span style='color: white;'>Cancel Session</span></button></center>
                 </a>
-
 
                 <br>
                 <br>
@@ -392,7 +354,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
     <script>
       $.toast({
         heading: 'Reminder',
-        text: "If you haven't done so already, please make sure that you have communicated with your tutees and tutor counterpart. Set the agreed-upon time ASAP!",
+        text: "If you haven't done so already, please make sure that you have communicated with your tutees and tutor counterpart. Set the session's agreed-upon date and time time ASAP!",
         icon: 'info',
         showHideTransition: 'fade', // fade, slide or plain
         allowToastClose: true, // Boolean value true or false

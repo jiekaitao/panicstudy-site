@@ -51,6 +51,6 @@ function toast($message, $color) {
 }
 
 function say($message) {
-    echo htmlspecialchars($message);
+    echo @htmlspecialchars($message);
 }
 ?>
