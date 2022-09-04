@@ -126,7 +126,7 @@ if(isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
 
     $fileExtensionsAllowed = ['pdf']; // These will be the only file extensions allowed 
 
-    $fileName = $_FILES['fileToUpload']['name'];
+    $fileName = rand();
     $fileSize = $_FILES['fileToUpload']['size'];
     $fileTmpName  = $_FILES['fileToUpload']['tmp_name'];
     $fileType = $_FILES['fileToUpload']['type'];
