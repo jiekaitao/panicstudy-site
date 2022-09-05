@@ -88,14 +88,46 @@ if(isset($_POST['phone_num'])) {
 }
 
 
+$stmt = $pdo->prepare('SELECT psat FROM tutees WHERE user_id = ?');
+$stmt->execute([$uid]);
+$row = $stmt->fetch();
+$stmt->closeCursor();
+
+if($row['psat'] == 1) {
+    $psat = "y";
+}
+
+if($_POST['psat'] !== $row['psat']) {
+    
+    $different_psat = true;
+
+    if($_POST['psat'] === 'y') {
+        $max_score = 760;
+        $min_score = 160;
+
+        $stmt = $pdo->prepare('UPDATE tutees SET psat = 1 WHERE user_id = ?');
+        $stmt->execute([$uid]);
+        $stmt->closeCursor();
+
+    } else {
+        $max_score = 800;
+        $min_score = 200;
+
+        $stmt = $pdo->prepare('UPDATE tutees SET psat = 0 WHERE user_id = ?');
+        $stmt->execute([$uid]);
+        $stmt->closeCursor();
+    }
+}
+
 
 if(isset($_POST['sat_math_score'])) {
 
-    if(trim($_POST['sat_math_score']) != getTuteeSATmathScore($link, $uid)) {
+    if((trim($_POST['sat_math_score']) != getTuteeSATmathScore($link, $uid)) || $different_psat) {
 
         //Trim only removes whitespace from both sides of string.
         $newScore = trim($_POST['sat_math_score']);
-        if(($newScore <= 800) && ($newScore >= 400)) {
+
+        if(($newScore <= $max_score) && ($newScore >= $min_score)) {
 
             if($newScore % 10 == 0) {
 
@@ -112,7 +144,11 @@ if(isset($_POST['sat_math_score'])) {
                 }
 
             } else {
-                $_SESSION['sat_score'] = "bad range";
+                if($_POST['psat'] === 'y') {
+                    toast('Sorry. Your new PSAT&reg; Reading & Grammar score was not saved because it was lower than 160 or higher than 760.', 'red');
+                } else {
+                    toast('Sorry. Your new SAT&reg; Reading & Grammar score was not saved because it was lower than 200 or higher than 800.', 'red');
+                }
             }
 
         }
@@ -125,11 +161,12 @@ if(isset($_POST['sat_math_score'])) {
 
 if(isset($_POST['sat_randg_score'])) {
 
-    if(trim($_POST['sat_randg_score']) != getTuteeRandgScore($link, $uid)) {
+    if((trim($_POST['sat_randg_score']) != getTuteeRandgScore($link, $uid)) || $different_psat) {
 
         //Trim only removes whitespace from both sides of string.
         $newScore = trim($_POST['sat_randg_score']);
-        if(($newScore <= 800) && ($newScore >= 400)) {
+        
+        if(($newScore <= $max_score) && ($newScore >= $min_score)) {
 
             if($newScore % 10 == 0) {
 
@@ -146,7 +183,11 @@ if(isset($_POST['sat_randg_score'])) {
                 }
 
             } else {
-                $_SESSION['sat_score'] = "bad range";
+                if($_POST['psat'] === 'y') {
+                    toast('Sorry. Your new PSAT&reg; Reading & Grammar score was not saved because it was lower than 160 or higher than 760.', 'red');
+                } else {
+                    toast('Sorry. Your new SAT&reg; Reading & Grammar score was not saved because it was lower than 200 or higher than 800.', 'red');
+                }
             }
 
         }

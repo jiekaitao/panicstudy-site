@@ -491,7 +491,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
           </tr>
 
           <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/manage_tutee_sat.php" method="post">
-            
+
             <div style='position: absolute;'>
               <button class="continue-application" id='submit_button' type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
                 <div>
@@ -596,49 +596,63 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
             <tr style='background-color: white;'>
-              <td><b>SAT Math Score <span style='color: red;'>*</span></b></td>
-              <td>Please write your combined SAT&reg; math calculator and math no calculator sections score. <span style='color:darkblue;'>(Out of 800)</span> This will help us
+              <td id='x1'><b>SAT Scores <span style='color: red;'>*</span></b></td>
+              <td>Please write your <span id='x2'>SAT</span>&reg; section scores. This will help us
                 match you into an optimal group session.
-                <?php if ($math_score >= 700) { ?>
-                  <hr>
-                  <span style='color: blue;'>Your SAT&reg; math score is already very high.
-                    <!--Consider checking out our <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/endgame' target='_blank'>endgame program</a>.-->
-                  </span>
-                <?php } ?>
               </td>
 
               <td>
-                <center>
-                  <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_math_score" placeholder="SAT Math Score" value="<?php say($math_score); ?>" required>
-                  <br>
-                </center>
-              </td>
-            </tr>
 
-            <tr style='background-color: white;'>
-              <td><b>SAT&reg; Tutoring Reading & Writing Score <span style='color: red;'>*</span></b></td>
-              <td>Please write your combined SAT&reg; reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> This will help us
-                match you into an optimal group session.
-                <?php if ($randg_score >= 700) { ?>
+
+                <center>
+
+                  <div style='display: flex; margin-left: 25px; margin-top: 25px;'>
+
+                    <span style='display: flex;'>I only have PSAT scores</span>
+
+                    <?php 
+                    $stmt = $pdo->prepare('SELECT psat FROM tutees WHERE user_id = ?');
+                    $stmt->execute([$uid]);
+                    $row = $stmt->fetch();
+                    $stmt->closeCursor();
+                    ?>
+
+                    <label class="switch" style='margin-left: 25px; bottom: 5px;'>
+                      <input type="checkbox" name="psat" id='setting2' value="y" <?php if ($row['psat'] == 1) { ?>checked<?php } ?>>
+                      <span class="slider round"></span>
+                    </label>
+
+                  </div>
+
                   <hr>
-                  <span style='color: blue;'>Your SAT&reg; reading & writing score is already very high.
-                    <!--Consider checking out our <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/endgame' target='_blank'>endgame program</a>.-->
-                  </span>
-                <?php } ?>
-              </td>
 
-              <td>
-                <center>
-                  <input type="text" maxlength="3" class="form-control" style='width: 80%;' name="sat_randg_score" placeholder="SAT Reading & Grammar Score" value="<?php say($randg_score); ?>" required>
+                  <div style='display: flex; margin-left: 25px; margin-top: 10px; text-align: left;'>
+                    <span style='display: flex; margin-top: 13px;'>Reading & Grammar Score</span>
+                    <input type="text" id='x3' maxlength="3" class="form-control" style='width: 40%;' name="sat_randg_score" placeholder="Out of 800" value="<?php say($randg_score); ?>" required>
+                    <br>
+                  </div>
+
                   <br>
+
+                  <div style='display: flex; margin-left: 25px; margin-top: 10px; text-align: left;'>
+                    <span style='display: flex; margin-top: 15px;'>Math Score</span>
+                    <input type="text" id='x4' maxlength="3" class="form-control" style='width: 40%; margin-left: 110px;' name="sat_math_score" placeholder="Out of 800" value="<?php say($math_score); ?>" required>
+                    <br>
+                  </div>
+
+                  <br>
+
+
+
                 </center>
               </td>
+
+
             </tr>
 
             <tr style='background-color: white;'>
               <td><b>Phone Number <span style='color: red;'>*</span></b></td>
-              <td>Your phone number will <u>only be accessible</u> to your school admin and Panic Study. It is only used in the event
-                that there are issues with the session group chat or email.
+              <td>Your phone number will <u>only be accessible</u> to your school admin and Panic Study. It is only used if are issues with the session group chat or email.
               </td>
 
               <td>
@@ -681,7 +695,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
   <?php if (!$blocksettings) { ?>
 
 
-    <?php for ($i = 1; $i <= 1; $i++) { ?>
+    <?php for ($i = 1; $i <= 2; $i++) { ?>
 
       const <?php echo 'setting' . $i; ?> = document.getElementById('<?php echo 'setting' . $i; ?>');
 
@@ -691,6 +705,29 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
     <?php } ?>
 
+    //constantly check if setting 2 is checked, change value of x1 and x2
+    function checkPSAT() {
+      if (setting2.checked) {
+        x1.innerHTML = "<b>PSAT Scores <span style='color: red;'>*</span></b>";
+        x2.innerHTML = "PSAT";
+        x3.placeholder = "Out of 760";
+        x4.placeholder = "Out of 760";
+      } else {
+        x1.innerHTML = "<b>SAT Scores <span style='color: red;'>*</span></b>";
+        x2.innerHTML = "SAT";
+        x3.placeholder = "Out of 800";
+        x4.placeholder = "Out of 800";
+      }
+
+      //Check if setting2 was clicked
+      setting2.addEventListener("click", () => {
+        x3.value = "";
+        x4.value = "";
+      });
+    }
+
+    //loop checkPSAT()
+    setInterval(checkPSAT, 100);
 
 
 
@@ -805,24 +842,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
     $.toast({
       heading: 'Notice',
       text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was not a multiple of 10.',
-      icon: 'info',
-      showHideTransition: 'fade', // fade, slide or plain
-      allowToastClose: true, // Boolean value true or false
-      hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-      textAlign: 'left', // Text alignment i.e. left, right or center
-      loader: true, // Whether to show loader or not. True by default
-    })
-  </script>
-<?php } ?>
-
-<?php if ($_SESSION['sat_score'] == "bad range") {
-  $_SESSION['sat_score'] = "null";
-  //Origin: php/manage_tutor.php
-?>
-  <script>
-    $.toast({
-      heading: 'Notice',
-      text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was lower than 400 or higher than 800.',
       icon: 'info',
       showHideTransition: 'fade', // fade, slide or plain
       allowToastClose: true, // Boolean value true or false
