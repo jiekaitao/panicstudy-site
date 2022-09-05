@@ -1,4 +1,5 @@
 <?php
+die('disabled page');
 $blocksettings = false;
 session_start();
 $_SESSION['page'] = "SAT Tutee Sign Up";

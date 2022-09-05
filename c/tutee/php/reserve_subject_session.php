@@ -132,7 +132,7 @@ if (isset($_FILES['fileToUpload']) && ($_FILES['fileToUpload']['size'] != 0)) {
     $fileType = $_FILES['fileToUpload']['type'];
     $fileExtension = strtolower(end(explode('.', $fileName)));
 
-    $uploadPath = $currentDirectory . $uploadDirectory . basename($uid . "_" . $final_tutor . "_" . time());
+    $uploadPath = $currentDirectory . $uploadDirectory . basename($uid . "_" . $final_tutor . "_" . time() . ".pdf");
 
 
 

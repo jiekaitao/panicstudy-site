@@ -19,8 +19,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 <link href="https://fonts.googleapis.com/css?family=Raleway:200,100,400" rel="stylesheet" type="text/css" />
 <link href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/stickyNote.css" rel="stylesheet" type="text/css" />
 <section class="home-section section-hero overlay bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/hero_1.jpg');" id="home-section">
-<br>
-<br>
+  <br>
+  <br>
   <div class="container">
     <div class="row align-items-center justify-content-center">
       <div class="col-md-12">
@@ -47,164 +47,165 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
             <div class="fade-in" style='animation-delay: 2.4s;'>
               <p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></a></p>
               <!--p style='position: relative; margin-top: -15px;'>Do you see a pricing page? No. We're free to use.</a></p-->
+            </div>
 
-              <div class="container bootstrap snippets bootdeys">
-                <div class="row">
+            <div class="container bootstrap snippets bootdeys">
+              <div class="row">
 
-                  <?php if ($_SESSION['status'] == "unverified") { ?>
-                    <div style='position: relative; left: -50px; bottom: 350px;'>
-                      <div class="content-card" style='position: absolute;'>
-                        <div class="card-big-shadow">
-                          <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
-                            <div class="content">
-                              <h6 class="category">SUGGESTED ACTION</h6>
-                              <hr>
-                              <h4 class="title" style="color: brown;">Verify</h4>
-                              <hr>
-                              <p class="description" style='width: 180px'>Hi there! Please <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification" style='color: blue'>verify your email</a></u> to access our services.</p>
-                            </div>
+                <?php if ($_SESSION['status'] == "unverified") { ?>
+                  <div style='position: relative; right: 90px; bottom: 350px;'>
+                    <div class="content-card" style='position: absolute;'>
+                      <div class="card-big-shadow">
+                        <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
+                          <div class="content">
+                            <h6 class="category">SUGGESTED ACTION</h6>
+                            <hr>
+                            <h4 class="title" style="color: brown;">Verify</h4>
+                            <hr>
+                            <p class="description" style='width: 180px'>Hi there! Please <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification" style='color: blue'>verify your email</a></u> to access our services.</p>
                           </div>
                         </div>
                       </div>
                     </div>
-                </div>
+                  </div>
               </div>
+
             <?php } ?>
 
-      <?php if ($_SESSION['loggedin'] == true) {
-        if (getTutorStatus($link, $_SESSION['id']) == "training") {
-      ?>
+            <?php if ($_SESSION['loggedin'] == true) {
+              if (getTutorStatus($link, $_SESSION['id']) == "training") {
+            ?>
 
-          <div style='position: absolute;'>
-            <div style='position: relative; left: 950px; bottom: 350px;'>
-              <div class="content-card" style='position: absolute;'>
-                <div class="card-big-shadow">
-                  <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
-                    <div class="content">
-                      <h6 class="category">SUGGESTED ACTION</h6>
-                      <hr>
-                      <h4 class="title" style="color: brown;">Continue Training</h4>
-                      <hr>
-                      <p class="description" style='width: 180px'>You are currently on step <b><?php say(getTrainingStep($link, $_SESSION['id'])); ?></b> of the training
-                        <br>
-                        <br>
-                        <u><b><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training" style='color: blue'>Click here</b></u> </a> to continue!
-                      </p>
+                <div style='position: absolute;'>
+                  <div style='position: relative; left: 950px; bottom: 350px;'>
+                    <div class="content-card" style='position: absolute;'>
+                      <div class="card-big-shadow">
+                        <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
+                          <div class="content">
+                            <h6 class="category">SUGGESTED ACTION</h6>
+                            <hr>
+                            <h4 class="title" style="color: brown;">Continue Training</h4>
+                            <hr>
+                            <p class="description" style='width: 180px'>You are currently on step <b><?php say(getTrainingStep($link, $_SESSION['id'])); ?></b> of the training
+                              <br>
+                              <br>
+                              <u><b><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training" style='color: blue'>Click here</b></u> </a> to continue!
+                            </p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
+                  </div>
+                </div>
+            </div>
+        <?php }
+            } ?>
+
+
+
+
+
+
+
+        <?php if ((getClubStickyNote($link, $_SESSION['cid']) != "") && (checkLI())) { ?>
+          <div style='position: relative; left: -50px; bottom: 350px;'>
+            <div class="content-card" style='position: absolute;'>
+              <div class="card-big-shadow">
+                <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
+                  <div class="content">
+                    <h6 class="category">CLUB NOTE</h6>
+                    <hr>
+                    <h4 class="title" style="color: brown;">Sent from your clubs' admins.</h4>
+                    <hr>
+                    <p class="description" style='width: 180px'><?php say(getClubStickyNote($link, $_SESSION['cid'])); ?></p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-    <?php }
-      } ?>
-
-
-
-
-
-
-
-    <?php if ((getClubStickyNote($link, $_SESSION['cid']) != "") && (checkLI())) { ?>
-      <div style='position: relative; left: -50px; bottom: 350px;'>
-        <div class="content-card" style='position: absolute;'>
-          <div class="card-big-shadow">
-            <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
-              <div class="content">
-                <h6 class="category">CLUB NOTE</h6>
-                <hr>
-                <h4 class="title" style="color: brown;">Sent from your clubs' admins.</h4>
-                <hr>
-                <p class="description" style='width: 180px'><?php say(getClubStickyNote($link, $_SESSION['cid'])); ?></p>
-              </div>
-            </div>
           </div>
         </div>
-      </div>
+      <?php } ?>
+
+
+
       </div>
     </div>
-  <?php } ?>
 
-
-
-  </div>
-  </div>
-
-  <script>
-    var TxtRotate = function(el, toRotate, period) {
-      this.toRotate = toRotate;
-      this.el = el;
-      this.loopNum = 0;
-      this.period = parseInt(period, 10) || 2000;
-      this.txt = '';
-      this.tick();
-      this.isDeleting = false;
-    };
-
-    TxtRotate.prototype.tick = function() {
-      var i = this.loopNum % this.toRotate.length;
-      var fullTxt = this.toRotate[i];
-
-      if (this.isDeleting) {
-        this.txt = fullTxt.substring(0, this.txt.length - 1);
-      } else {
-        this.txt = fullTxt.substring(0, this.txt.length + 1);
-      }
-
-      this.el.innerHTML = '<span class="wrap">' + this.txt + '</span>';
-
-      var that = this;
-      var delta = 100 - Math.random() * 30;
-
-      if (this.isDeleting) {
-        delta /= 2;
-      }
-
-      if (!this.isDeleting && this.txt === fullTxt) {
-        delta = this.period;
-        this.isDeleting = true;
-      } else if (this.isDeleting && this.txt === '') {
+    <script>
+      var TxtRotate = function(el, toRotate, period) {
+        this.toRotate = toRotate;
+        this.el = el;
+        this.loopNum = 0;
+        this.period = parseInt(period, 10) || 2000;
+        this.txt = '';
+        this.tick();
         this.isDeleting = false;
-        this.loopNum++;
-        delta = 500;
-      }
+      };
 
-      setTimeout(function() {
-        that.tick();
-      }, delta);
-    };
+      TxtRotate.prototype.tick = function() {
+        var i = this.loopNum % this.toRotate.length;
+        var fullTxt = this.toRotate[i];
 
-    window.onload = function() {
-      var elements = document.getElementsByClassName('txt-rotate');
-      for (var i = 0; i < elements.length; i++) {
-        var toRotate = elements[i].getAttribute('data-rotate');
-        var period = elements[i].getAttribute('data-period');
-        if (toRotate) {
-          new TxtRotate(elements[i], JSON.parse(toRotate), period);
+        if (this.isDeleting) {
+          this.txt = fullTxt.substring(0, this.txt.length - 1);
+        } else {
+          this.txt = fullTxt.substring(0, this.txt.length + 1);
         }
-      }
-      // INJECT CSS
-      var css = document.createElement("style");
-      css.type = "text/css";
-      css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
-      document.body.appendChild(css);
-    };
-  </script>
-  <br>
-  <br>
-  <div class="bodyj fade-in" style='animation-delay: 2.88s;'>
-    <div id="containerj">
-      <a href="./clubs">
-        <button class="learn-morej buttonj">
-          <span class="circlej" aria-hidden="true">
-            <span class="iconj arrowj"></span>
-          </span>
-          <span class="button-textj">Learn More</span>
-        </button>
-      </a>
+
+        this.el.innerHTML = '<span class="wrap">' + this.txt + '</span>';
+
+        var that = this;
+        var delta = 100 - Math.random() * 30;
+
+        if (this.isDeleting) {
+          delta /= 2;
+        }
+
+        if (!this.isDeleting && this.txt === fullTxt) {
+          delta = this.period;
+          this.isDeleting = true;
+        } else if (this.isDeleting && this.txt === '') {
+          this.isDeleting = false;
+          this.loopNum++;
+          delta = 500;
+        }
+
+        setTimeout(function() {
+          that.tick();
+        }, delta);
+      };
+
+      window.onload = function() {
+        var elements = document.getElementsByClassName('txt-rotate');
+        for (var i = 0; i < elements.length; i++) {
+          var toRotate = elements[i].getAttribute('data-rotate');
+          var period = elements[i].getAttribute('data-period');
+          if (toRotate) {
+            new TxtRotate(elements[i], JSON.parse(toRotate), period);
+          }
+        }
+        // INJECT CSS
+        var css = document.createElement("style");
+        css.type = "text/css";
+        css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
+        document.body.appendChild(css);
+      };
+    </script>
+    <br>
+    <br>
+    <div class="bodyj fade-in" style='animation-delay: 2.88s;'>
+      <div id="containerj">
+        <a href="./clubs">
+          <button class="learn-morej buttonj">
+            <span class="circlej" aria-hidden="true">
+              <span class="iconj arrowj"></span>
+            </span>
+            <span class="button-textj">Learn More</span>
+          </button>
+        </a>
+      </div>
     </div>
-  </div>
   </div>
   <!--form method="post" class="search-jobs-form">
               <div class="row mb-5">
@@ -582,8 +583,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
         </div>
         <div class="col-md-3 ml-auto">
           <a href="https://docs.google.com/document/d/1XKVz7mEPLtvhK2morDR9O_p1WVuUm5ihFJIuHVEP7tc/edit?usp=sharing" target='_blank' class="btn btn-warning btn-block btn-lg">
-          Learn More
-        </a>
+            Learn More
+          </a>
         </div>
       </div>
     </div>
@@ -648,7 +649,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
 
       <div class="row mb-5">
-        
+
         <div class="col-md-6 col-lg-4 mb-6">
           <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat"><img src="https://jiekaitao.github.io/assets/ps-img/index_subject.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
           <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat" class="text-black">Peer Subject Tutoring</a></h3>
@@ -660,16 +661,16 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
           <div>Portal <span class="mx-2">|</span> Peer Tutoring, Class Help Listings, and More!</div>
         </div>
 
-          <div class="col-md-6 col-lg-3 mb-6" style='width: 1000px; height: auto;'>
-            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/navigation"><img src="https://jiekaitao.github.io/assets/ps-img/index_sat_training.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
-            <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/navigation" class="text-black">SAT Tips</a></h3>
-            <div>How to <span class="mx-2">|</span> "Cheat" w/ Your Calculator!</div>
-          </div>
-
-
-
+        <div class="col-md-6 col-lg-3 mb-6" style='width: 1000px; height: auto;'>
+          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/navigation"><img src="https://jiekaitao.github.io/assets/ps-img/index_sat_training.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
+          <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/navigation" class="text-black">SAT Tips</a></h3>
+          <div>How to <span class="mx-2">|</span> "Cheat" w/ Your Calculator!</div>
         </div>
+
+
+
       </div>
+    </div>
   </section>
 
 
@@ -712,35 +713,35 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
     </section-->
 
 
-<?php if(!checkLI()) { ?>
-  <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
-          <h2 class="text-white">Introducing the Ambassador Program!</h2>
-          <p class="mb-5 lead text-white">
-            We are building a network of trusted schools and trusted peer tutors to help distribute socioeconomic academic advantages and we need your help!
+  <?php if (!checkLI()) { ?>
+    <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
+            <h2 class="text-white">Introducing the Ambassador Program!</h2>
+            <p class="mb-5 lead text-white">
+              We are building a network of trusted schools and trusted peer tutors to help distribute socioeconomic academic advantages and we need your help!
+              <br>
+              <br>
+              Help bring peer tutoring to your school and get your school involved!
+              <br>
+              <br>
+              Here's our <a href='https://discord.gg/286AvPhQaU' style='color: yellow;' target="_blank"><b>Discord Server</b> <i class="fa-solid fa-up-right-from-square"></i></a>
+              <br>
+              Or email us directly: <b>jietao@panicstudy.com</b>
+              <br>
+            </p>
+            <p class="mb-0">
+            </p>
+          </div>
+          <div class="col-md-6 ml-auto align-self-end">
+            <img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -475px; margin-left: 90px; width: 60%; height: auto;">
             <br>
             <br>
-            Help bring peer tutoring to your school and get your school involved!
-            <br>
-            <br>
-            Here's our <a href='https://discord.gg/286AvPhQaU' style='color: yellow;' target="_blank"><b>Discord Server</b> <i class="fa-solid fa-up-right-from-square"></i></a>
-            <br>
-            Or email us directly: <b>jietao@panicstudy.com</b>
-            <br>
-          </p>
-          <p class="mb-0">
-          </p>
-        </div>
-        <div class="col-md-6 ml-auto align-self-end">
-          <img src="images/online-study.png" alt="online-study.png" class="img-fluid" style="position: relative; margin-top: -475px; margin-left: 90px; width: 60%; height: auto;">
-          <br>
-          <br>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
   <?php } ?>
 
