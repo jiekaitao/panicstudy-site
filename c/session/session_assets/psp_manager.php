@@ -203,11 +203,11 @@ print_r(getGrammarQuestionsFromPool($question_pool));
     <br>
     <br>
     <br>
-    <br>
+    <!--br>
     Debug:
     <hr>
     <?php say(print_r($question_pool)); ?>
-    <br>
+    <br-->
     <br>
     <br>
     <br>
@@ -234,7 +234,7 @@ var w = $(window).width() / 2;
 
 <?php if(gettutor2($link, $sid) == $uid) { ?>
 
-<script>
+<!--script>
   $.toast({
   text: "<b>YOU ARE TUTOR #2</b> Please remember to read the <a target='_blank' href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/script'> script (click here).", // Text that is to be shown in the toast
   heading: 'Note', // Optional heading to be shown on the toast
@@ -248,12 +248,11 @@ var w = $(window).width() / 2;
   loader: true,  // Whether to show loader or not. True by default
   loaderBg: '#9ec600',  // Background color of the toast loader
 });
-
-</script>
+</script-->
 
 <?php } else { ?>
 
-  <script>
+  <!--script>
   $.toast({
   text: "<b>YOU ARE TUTOR #1</b> Please email / call missing tutees while your tutor counterpart is reading the script.", // Text that is to be shown in the toast
   heading: 'Note', // Optional heading to be shown on the toast
@@ -268,7 +267,7 @@ var w = $(window).width() / 2;
   loaderBg: '#9ec600',  // Background color of the toast loader
 });
 
-</script>
+</script-->
 
 <?php } ?>
 

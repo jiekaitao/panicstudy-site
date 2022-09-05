@@ -19,13 +19,13 @@ $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 
 //check if active subject tutor 
-if (!($tutor_code == 103)) {
+if (!($tutor_code === 103)) {
   header('Location: https://' . $_SERVER["HTTP_HOST"] . '');
   exit();
 }
 
 $displayHeadFoot = false;
-include($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 

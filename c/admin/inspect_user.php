@@ -513,7 +513,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                 <ul class="job-listings" style='width: 80%;'>
                     <?php
 
-                    $stmt = $pdo->prepare('SELECT session_id FROM sep_sessions WHERE id_tutor_math = ? OR id_tutor_grammar = ? OR id_tutor = ? ORDER BY time_stamp DESC');
+                    $stmt = $pdo->prepare('SELECT session_id FROM sep_sessions WHERE (id_tutor_math = ? OR id_tutor_grammar = ? OR id_tutor = ?) AND (status = "active" OR status = "completed") ORDER BY time_stamp DESC');
                     $stmt->execute([$uidv, $uidv, $uidv]);
                     $num_rows = $stmt->rowCount(); 
                     while ($row = $stmt->fetch()) {
