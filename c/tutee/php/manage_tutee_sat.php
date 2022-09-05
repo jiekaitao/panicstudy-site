@@ -145,9 +145,9 @@ if(isset($_POST['sat_math_score'])) {
 
             } else {
                 if($_POST['psat'] === 'y') {
-                    toast('Sorry. Your new PSAT&reg; Reading & Grammar score was not saved because it was lower than 160 or higher than 760.', 'red');
+                    toast('Sorry. Your new PSAT Math Section score was not saved because it was lower than 160 or higher than 760.', 'red');
                 } else {
-                    toast('Sorry. Your new SAT&reg; Reading & Grammar score was not saved because it was lower than 200 or higher than 800.', 'red');
+                    toast('Sorry. Your new SAT Math Section score was not saved because it was lower than 200 or higher than 800.', 'red');
                 }
             }
 
