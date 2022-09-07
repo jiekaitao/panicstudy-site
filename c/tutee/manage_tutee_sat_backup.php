@@ -598,7 +598,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
             <tr style='background-color: white;'>
               <td><b>SAT Math Score <span style='color: red;'>*</span></b></td>
-              <td>Please write your combined SAT&reg; math calculator and math no calculator sections score. <span style='color:darkblue;'>(Out of 800)</span> This will help us
+              <td>Please provide your combined SAT&reg; math calculator and math no calculator sections score. <span style='color:darkblue;'>(Out of 800)</span> This will help us
                 match you into an optimal group session.
                 <?php if ($math_score >= 700) { ?>
                   <hr>
@@ -630,7 +630,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
             <tr style='background-color: white;'>
               <td><b>SAT&reg; Tutoring Reading & Writing Score <span style='color: red;'>*</span></b></td>
-              <td>Please write your combined SAT&reg; reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> This will help us
+              <td>Please provide your combined SAT&reg; reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> This will help us
                 match you into an optimal group session.
 
                 <?php if ($randg_score >= 700) { ?>
