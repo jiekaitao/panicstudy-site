@@ -101,6 +101,7 @@ $_SESSION['page'] == 'security' ||
 $_SESSION['page'] == 'privacy' ||
 $_SESSION['page'] == 'manage-clubs' ||
 $_SESSION['page'] == 'verification' ||
+$_SESSION['page'] == 'cookies' ||
 $_SESSION['page'] == 'inviting' ||
 $_SESSION['page'] == 'about Domains' ||
 $_SESSION['page'] == 'SAT Practice Tests' ||
