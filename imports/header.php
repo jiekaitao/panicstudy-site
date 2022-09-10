@@ -98,6 +98,7 @@ $_SESSION['page'] == 'login' ||
 $_SESSION['page'] == 'captcha' ||
 $_SESSION['page'] == 'terms' ||
 $_SESSION['page'] == 'security' ||
+$_SESSION['page'] == 'privacy' ||
 $_SESSION['page'] == 'manage-clubs' ||
 $_SESSION['page'] == 'verification' ||
 $_SESSION['page'] == 'inviting' ||

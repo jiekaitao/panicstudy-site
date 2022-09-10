@@ -963,12 +963,6 @@
           <!--li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/faq">FAQ</a></li-->
         </ul>
       </div>
-      <!--div class="col-6 col-md-3 mb-4 mb-md-0">
-      <h3>Support</h3>
-      <ul class="list-unstyled">
-        <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Privacy / ToS</a></li>
-      </ul>
-    </div-->
       <div class="col-6 col-md-3 mb-4 mb-md-0">
         <h3>Support</h3>
         <ul class="list-unstyled">
@@ -976,8 +970,12 @@
           <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/contact">Contact / Team</a></li>
           <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/security">Security Statement</a></li>
           <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Terms of Service</a></li>
-          <li><a href="https://docs.google.com/document/d/1N9s3vZPfFu_bweETUvg3QBxASg4VYnuV0xgWdKip3Co/edit?usp=sharing" target='_blank'>Image Credits</a></li><br><br>
+          <li><a href="https://docs.google.com/document/d/1N9s3vZPfFu_bweETUvg3QBxASg4VYnuV0xgWdKip3Co/edit?usp=sharing" target='_blank'>Image Credits</a></li>
+          <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/privacy">Privacy</a></li><br><br>
+          
+          
           <!--li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/version_history">Version History</a><br><br></li-->
+          
           <p>support@panicstudy.com</p><br>
         </ul>
 
@@ -1001,6 +999,8 @@
   <center>
     <span style='color:gainsboro;'>
 
+      <br>
+      <p style='color: blue;'></p>
       <br>
       SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.<br><br>
       PSAT/NMSQT® is a registered trademark of the College Board and the National Merit Scholarship Corporation, which are not affiliated with, and do not endorse, this website.<br><br>

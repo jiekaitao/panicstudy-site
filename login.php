@@ -22,7 +22,7 @@ setNull('username-stored');
 setNull('password-stored');
 setNull('location');
 
-if(isset($_GET['location'])) {
+if (isset($_GET['location'])) {
   $url = $_GET['location'];
 }
 
@@ -575,6 +575,10 @@ $_SESSION['captcha-verified'] = false;
       </script> All rights reserved
       - By signing up you are agreeing to the <a target="_blank" href="<?php $_SERVER['HTTP_HOST'] ?>/privacy">privacy</a>
       and <a target="_blank" href="<?php $_SERVER['HTTP_HOST'] ?>/terms">legal</a> terms.
+      <br>
+    <div style='position: relative; margin: 5px;'>
+      - <b>COPPA</b> (Children's Online Privacy Protection Act) compliant.
+    </div>
     </p>
   </footer>
 
@@ -643,21 +647,6 @@ function onSignIn(googleUser) {
 }
 
 </script-->
-
-
-  <div style='position: relative; margin-top: -138px; opacity: 0.2; margin-bottom: 80px;'>
-    <!--div style='opacity: 0.2; margin-bottom: 80px; margin-left: 20px; left: 0; bottom: 0; position: absolute;'-->
-    <!-- SSL DATA -->
-    <script type="text/javascript">
-      //<![CDATA[
-      var tlJsHost = ((window.location.protocol == "https:") ? "https://secure.trust-provider.com/" : "http://www.trustlogo.com/");
-      document.write(unescape("%3Cscript src='" + tlJsHost + "trustlogo/javascript/trustlogo.js' type='text/javascript'%3E%3C/script%3E"));
-      //]]>
-    </script>
-    <script language="JavaScript" type="text/javascript">
-      TrustLogo("https://www.positivessl.com/images/seals/positivessl_trust_seal_lg_222x54.png", "POSDV", "none");
-    </script>
-  </div>
 
 
 
