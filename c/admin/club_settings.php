@@ -292,7 +292,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 
 
-            <tr style='background-color: white;'>
+            <!--tr style='background-color: white;'>
               <td><b>Club Bulletin Sticky Note</b></td>
               <td>Give your students a note that appears on the <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>" target="_blank">front page</a> in the form of a sticky note.
               </td>
@@ -309,7 +309,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                 </center>
 
               </td>
-            </tr>
+            </tr-->
 
             <tr style='background-color: lightgray'>
               <td></td>

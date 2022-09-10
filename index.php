@@ -17,7 +17,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 <!-- HOME -->
 
 <link href="https://fonts.googleapis.com/css?family=Raleway:200,100,400" rel="stylesheet" type="text/css" />
-<link href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/stickyNote.css" rel="stylesheet" type="text/css" />
+<!--link href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/stickyNote.css" rel="stylesheet" type="text/css" /-->
 <section class="home-section section-hero overlay bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/hero_1.jpg');" id="home-section">
   <br>
   <br>
@@ -107,8 +107,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
 
 
-        <?php if ((getClubStickyNote($link, $_SESSION['cid']) != "") && (checkLI())) { ?>
-          <div style='position: relative; left: -50px; bottom: 350px;'>
+        <?php // if ((getClubStickyNote($link, $_SESSION['cid']) != "") && (checkLI())) { ?>
+          <!--div style='position: relative; left: -50px; bottom: 350px;'>
             <div class="content-card" style='position: absolute;'>
               <div class="card-big-shadow">
                 <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
@@ -124,8 +124,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
             </div>
           </div>
           </div>
-        </div>
-      <?php } ?>
+        </div-->
+      <?php // } ?>
 
 
 
