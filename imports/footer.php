@@ -977,7 +977,7 @@
           
           <!--li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/version_history">Version History</a><br><br></li-->
           
-          <p>support@panicstudy.com</p><br>
+          <p>support@panicstudy.com</p>
         </ul>
 
         <div class="footer-social">
@@ -990,19 +990,18 @@
         </div>
 
       </div>
-
     </div>
-
   </div>
 
-  <hr>
+
+
+  <hr style='position: relative; top: 25px;'>
 
   <center>
     <span style='color:gainsboro;'>
 
       <br>
       <p style='color: blue;'></p>
-      <br>
       SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.<br><br>
       PSAT/NMSQT® is a registered trademark of the College Board and the National Merit Scholarship Corporation, which are not affiliated with, and do not endorse, this website.<br><br>
       AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.<br><br>
