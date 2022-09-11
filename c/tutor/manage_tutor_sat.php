@@ -520,7 +520,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                   </td>
               </tr>
 
-              <tr style='background-color: white;'>
+              <!--tr style='background-color: white;'>
                   <td><b>Phone Number <span style='color: red;'>*</span></b></td>
                   <td>Your phone number will <u>only be accessible</u> to your school admin and Panic Study. It is only used in the event 
                     that there are issues with the session group chat or email.
@@ -554,7 +554,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                       <br>
                     </center>
                   </td>
-              </tr>
+              </tr-->
 
 
 

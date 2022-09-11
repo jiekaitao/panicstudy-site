@@ -575,9 +575,6 @@ $_SESSION['captcha-verified'] = false;
       </script> All rights reserved
       - By signing up you are agreeing to the <a target="_blank" href="<?php $_SERVER['HTTP_HOST'] ?>/privacy">privacy</a>
       and <a target="_blank" href="<?php $_SERVER['HTTP_HOST'] ?>/terms">legal</a> terms.
-      <br>
-    <div style='position: relative; margin: 5px;'>
-      - <b>COPPA</b> (Children's Online Privacy Protection Act) compliant.
     </div>
     </p>
   </footer>

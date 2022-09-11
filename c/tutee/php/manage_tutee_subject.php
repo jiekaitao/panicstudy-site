@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] != 'POST') {
 
 
 
-
+/*
 function checkValidNumber($phone_num) {
 
     $number_only = preg_replace("/[^0-9]/", "", $phone_num);
@@ -70,7 +70,7 @@ if(isset($_POST['phone_num'])) {
         }
     }
 }
-
+*/
 
 
 

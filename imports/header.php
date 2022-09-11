@@ -223,7 +223,7 @@ $_SESSION['page'] == 'Club Space'
 
 
 <ul class="dropdown">
-<li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/inspect">Inspect My Club</a></li>
+<!--li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/inspect">Inspect My Club</a></li-->
 
 <?php if (getClubSpaceBool($link, $_SESSION['cid'])) { ?>
 <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatroom">Visit My Club Space</a></li>

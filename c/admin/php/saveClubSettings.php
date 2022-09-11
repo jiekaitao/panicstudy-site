@@ -120,7 +120,7 @@ if($newBool != $oldBool) {
 
 
     
-
+/*
 if(isset($_POST['sticky_note'])) {
 
     if(trim($_POST['sticky_note']) != getClubStickyNote($link, $_SESSION['cid'])) {
@@ -139,7 +139,7 @@ if(isset($_POST['sticky_note'])) {
         }
 
     }
-} 
+} */
     
     
     
