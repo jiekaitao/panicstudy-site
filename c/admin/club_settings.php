@@ -374,7 +374,9 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                       <hr>
                       <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/whitelist" target="_blank">Whitelist Settings<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
                       <br>
-                      <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/manage_whitelist" target="_blank">Edit Whitelist<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
+                      <div style='margin: 6px;'>
+                        <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/manage_whitelist" target="_blank">Edit Whitelist<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
+                      </div>
                       <hr>
 
                     <?php } else { ?>

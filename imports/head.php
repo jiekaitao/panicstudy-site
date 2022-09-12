@@ -22,7 +22,7 @@ if (($_SESSION['page'] != "SEP Test") && (checkLI())) {
   include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/pspData.php");
 
 
-  if (($_SESSION['status'] != "unverified") && !getUserClubID($link, $_SESSION['id'])) {
+  if (($_SESSION['status'] !== "unverified") && !getUserClubID($link, $_SESSION['id'])) {
 
     $suppress_redirect_to_school_prompt = ["Confirm School Code", "School Code Prompt"];
 
