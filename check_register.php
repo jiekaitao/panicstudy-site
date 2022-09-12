@@ -15,6 +15,12 @@ if (checkLI()) {
 
 $email = $_POST["email"];
 
+if (empty($email)) {
+    //Email is empty
+    header('location: ' . $return_location . '');
+    exit();
+}
+
 if (getName($link, $email)) {
     $_SESSION['email_err'] = "taken";
     header('Location: ' . $return_location . '');
@@ -150,6 +156,90 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                             <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/register.php" method="post">
                                 <div class="form-group"><label for="email"><strong>Email Address&nbsp;&#128274;</strong><br></label><input class="form-control disabled" name="email" type="email" value="<?php echo $email; ?>"></div>
 
+                                <br>
+
+
+                                <div class="form-group">
+                                    <label for="email">
+                                        <strong>Birthday</strong>
+
+                                        <style>
+                                            .hovertext {
+                                                position: relative;
+                                                border-bottom: 1px dotted black;
+                                            }
+
+                                            .hovertext:before {
+                                                content: attr(data-hover);
+                                                visibility: hidden;
+                                                opacity: 0;
+                                                width: 320px;
+                                                background-color: black;
+                                                color: #fff;
+                                                text-align: center;
+                                                border-radius: 5px;
+                                                padding: 5px 0;
+                                                transition: opacity 0.33s ease-in-out;
+
+                                                position: absolute;
+                                                z-index: 1;
+                                                left: 0;
+                                                top: 110%;
+                                            }
+
+                                            .hovertext:hover:before {
+                                                opacity: 1;
+                                                visibility: visible;
+                                            }
+                                        </style>
+
+
+                                        <span class="hovertext" data-hover="Providing your birthday allows us to keep minors under 13 safe. For more details, please visit our privacy policy page.">Why?</span>
+
+                                        <br>
+                                    </label>
+
+
+                                    <?php
+                                    $months = [
+                                        'month0',
+                                        'January',
+                                        'February',
+                                        'March',
+                                        'April',
+                                        'May',
+                                        'June',
+                                        'July',
+                                        'August',
+                                        'September',
+                                        'October',
+                                        'November',
+                                        'December'
+                                    ];
+                                    ?>
+                                    <div style='display: flex;'>
+                                        <select name='bd_month' class='minimal' style='margin: 5px; width: 168px;' required>
+                                            <option value=''>Month</option>
+                                            <?php for ($i = 1; $i <= 12; $i++) { ?>
+                                                <option value='<?php echo $i; ?>'><?php echo $months[$i]; ?></option>
+                                            <?php } ?>
+                                        </select>
+                                        <select name='bd_day' class='minimal' style='margin: 5px; width: 168px;' required>
+                                            <option value=''>Day</option>
+                                            <?php for ($i = 1; $i <= 31; $i++) { ?>
+                                                <option value='<?php echo $i; ?>'><?php echo $i; ?></option>
+                                            <?php } ?>
+                                        </select>
+                                        <select name='bd_year' class='minimal' style='margin: 5px; width: 168px;' required>
+                                            <option value=''>Year</option>
+                                            <?php for ($i = date("Y"); $i >= 1950; $i--) { ?>
+                                                <option value='<?php echo $i; ?>'><?php echo $i; ?></option>
+                                            <?php } ?>
+                                        </select>
+                                    </div>
+
+
+                                </div>
                                 <br>
                                 <div class="form-group"><label for="name"><strong>First Name & Last Name&nbsp;</strong><br></label><input class="form-control" type="name" placeholder='Ex. Benedict Cumberbatch' name="name" required></div>
                                 <br>
@@ -309,7 +399,9 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
                                 <tr>
-                                    <td style='background-color: white;'><center><?php say($school_name) ?></center></td>
+                                    <td style='background-color: white;'>
+                                        <center><?php say($school_name) ?></center>
+                                    </td>
 
                                 </tr>
 
@@ -319,7 +411,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                         <br>
                         <br>
                         <h5>
-                        <hr>
+                            <hr>
                             Don't see your school listed?
                         </h5>
                         <hr>
@@ -455,28 +547,27 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
 <script>
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#password');
 
-const togglePassword = document.querySelector('#togglePassword');
-const password = document.querySelector('#password');
-
-// 0 = Crossed Out 
-// 1 = Opened
-$eye_status = 0;
-togglePassword.addEventListener('click', function (e) {
-    // toggle the type attribute
-    const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
-    password.setAttribute('type', type);
-    // toggle the eye / eye slash icon
-    if($eye_status === 0) {
-        document.getElementById("togglePassword").classList.remove('fa-eye');
-        document.getElementById("togglePassword").classList.add('fa-eye-slash');
-        $eye_status = 1;
-    } else {
-        document.getElementById("togglePassword").classList.remove('fa-eye-slash');
-        document.getElementById("togglePassword").classList.add('fa-eye');
-        $eye_status = 0;
-    }
-});
+    // 0 = Crossed Out 
+    // 1 = Opened
+    $eye_status = 0;
+    togglePassword.addEventListener('click', function(e) {
+        // toggle the type attribute
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        // toggle the eye / eye slash icon
+        if ($eye_status === 0) {
+            document.getElementById("togglePassword").classList.remove('fa-eye');
+            document.getElementById("togglePassword").classList.add('fa-eye-slash');
+            $eye_status = 1;
+        } else {
+            document.getElementById("togglePassword").classList.remove('fa-eye-slash');
+            document.getElementById("togglePassword").classList.add('fa-eye');
+            $eye_status = 0;
+        }
+    });
 
 
 

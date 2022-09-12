@@ -26,11 +26,9 @@ $lastURLcomponentExplodedAgain = explode('.', $roomNumber);
 //55.php
 $roomNumber = $lastURLcomponentExplodedAgain[0];
 
-if($_SESSION['cid'] != $roomNumber) {die("Error 88x.1 - Attempted security breach?");} ?>
-
+if($_SESSION['cid'] != $roomNumber) {die("Error 88x.1 - Attempted security breach?");} 
+if($_SESSION['status'] !== "admin") {die("Error 88x.1 - Attempted security breach?");} ?>
 <html>
 <div style='color: red;'>
-THIS IS A TEMPORARY ARCHIVE OF THIS CHATROOM. THIS RESETS EVERY SUNDAY 
-<br>
-AT 12:00 PM WHEN THE SERVER RESETS.
+This temporary archive is only accessible to administrators from your study club.
 </div>

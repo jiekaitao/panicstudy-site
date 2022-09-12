@@ -13,8 +13,8 @@ $username = $_SESSION['username_chatroom'];
 
 if($text == "/clear") {
 
-    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.php', "a");
-    $txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.php');
+    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$_SESSION['clubidChat'].'.php', "a");
+    $txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php');
     fwrite($handle, $txt); 
     fclose($handle); 
 
@@ -26,10 +26,6 @@ if($text == "/clear") {
     fwrite($fp, $output);
     fclose($fp);
 
-} elseif($text == "/nick") {
-    
-    $_SESSION['username_chatroom'] = "test#3375";
-    
 } else {
 
 

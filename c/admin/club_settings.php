@@ -206,9 +206,9 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
         <table id="myTable">
           <tr class="header">
-            <th style="width:40%;">Setting</th>
-            <th style="width:40%;">Description</th>
-            <th style="width:20%;">Enable?</th>
+            <th style="width:28.25%;">Setting</th>
+            <th style="width:39.25%;">Description</th>
+            <th style="width:32.5%;">Option</th>
           </tr>
 
           <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveClubSettings" method="post">
@@ -231,9 +231,41 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
             </div>
 
             <tr style='background-color: white;'>
+              <td><b>Require Students To Have A Parents Account</b></td>
+              <td>In accordance with <b>COPPA</b> (Children's Online Privacy Protection Act), we require that students under 13 to have a parent account. You can require students under another age to have a parents account. </td>
+
+              <td>
+
+                <div class="custom-control custom-checkbox" id='setting6'>
+
+                  <div style='display: block; width: 300px; text-align: left;' id='require_age_prompt'>
+                    <span>Require students under</span>
+                    <select class="minimal" style='transform: scale(0.7); position: relative; right: 8px;' name="parental_age_prompt" id="parental_age_prompt" required>
+
+                      <?php for ($i = 13; $i <= 18; $i++) {
+                        if ($i == getParentAccountValue($pdo, $_SESSION['cid'])) {
+                          echo "<option value='$i' selected>$i</option>";
+                        } else {
+                          echo "<option value='$i'>$i</option>";
+                        }
+                      } ?>
+
+                    </select>
+                    <span>years old to have a parent account.</span>
+
+                  </div>
+                  <br>
+                </div>
+              </td>
+            </tr>
+
+            <tr style='background-color: white;'>
               <td><b>Club Space </b></td>
               <td>The club space is a chatroom that members of your school's study club can use. <b>Recommended for small organizations only.</b>
-                <?php if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/c/chatrooms/archive/ROOM_' . $_SESSION['cid'] . '')) { ?> Messages are archived and can be viewed <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/ROOM_<?php say(strval($_SESSION['cid'])); ?>">here</a>. <?php } ?>
+                <?php if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/c/chatrooms/archive/ROOM_' . $_SESSION['cid'] . '.php')) { ?>
+                  <br>
+                  <br>
+                  Messages are archived and can be viewed <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/ROOM_<?php say(strval($_SESSION['cid'])); ?>" target='_blank'>here</a>. <?php } ?>
                 <!--You can restrict writing rights to only administrators and use this space as a bulletin board.-->
               </td>
 
@@ -608,7 +640,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
   <?php
 
-  for ($i = 1; $i <= 5; $i++) { ?>
+  for ($i = 1; $i <= 6; $i++) { ?>
 
     const <?php echo 'setting' . $i; ?> = document.getElementById('<?php echo 'setting' . $i; ?>');
 

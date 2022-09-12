@@ -575,7 +575,7 @@ $_SESSION['captcha-verified'] = false;
       </script> All rights reserved
       - By signing up you are agreeing to the <a target="_blank" href="<?php $_SERVER['HTTP_HOST'] ?>/privacy">privacy</a>
       and <a target="_blank" href="<?php $_SERVER['HTTP_HOST'] ?>/terms">legal</a> terms.
-    </div>
+      </div>
     </p>
   </footer>
 
