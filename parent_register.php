@@ -45,11 +45,9 @@ if ((getClubsCountWithDomain($link, $domain) == 1) && (getDomainSituation($link,
     //If the user's domain is unique to an existing club, we know the club id
     //The user's club also CANNOT be district-wide.
     $club_id = getClubID($link, $domain);
-    $minAgeForParentalAccount = getParentAccountValue($pdo, $club_id);
-    $age_bound = $minAgeForParentalAccount * 31536000;
+    $age_bound = 13 * 31536000;
     //Otherwise, the domain is associated with a district-wide club, so we can't tell for sure what the min age for parental verification is.
 } else {
-    $minAgeForParentalAccount = 13;
     $age_bound = 13 * 31536000;
 }
 
@@ -121,7 +119,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             <div class="column" style='text-align: left; position: relative; right: 80px;'>
                 <div style='margin-left: 50px;'>
 
-                    <br>Because your child is under <?php say($minAgeForParentalAccount); ?>, you will need to create a parent's account.
+                    <br>Because your child is under 13, you will need to create a parent's account.
                     <br>
                     <br>You will be able to view your child's tutoring sessions, chat logs, and all of your child's data.
                     <br>
