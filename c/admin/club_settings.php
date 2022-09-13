@@ -4,7 +4,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 // Check if the user is logged in, if not then redirect to login page.
 checkLI("login");
 
-if ($_SESSION['status'] != "admin") {
+if ($_SESSION['status'] !== "admin") {
   header('Location: https://' . $_SERVER["HTTP_HOST"] . '');
 }
 
@@ -229,35 +229,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                 Save Settings
               </button>
             </div>
-
-            <tr style='background-color: white;'>
-              <td><b>Require Students To Have A Parents Account</b></td>
-              <td>In accordance with <b>COPPA</b> (Children's Online Privacy Protection Act), we require that students under 13 to have a parent account. You can require students under another age to have a parents account. </td>
-
-              <td>
-
-                <div class="custom-control custom-checkbox" id='setting6'>
-
-                  <div style='display: block; width: 300px; text-align: left;' id='require_age_prompt'>
-                    <span>Require students under</span>
-                    <select class="minimal" style='transform: scale(0.7); position: relative; right: 8px;' name="parental_age_prompt" id="parental_age_prompt" required>
-
-                      <?php for ($i = 13; $i <= 18; $i++) {
-                        if ($i == getParentAccountValue($pdo, $_SESSION['cid'])) {
-                          echo "<option value='$i' selected>$i</option>";
-                        } else {
-                          echo "<option value='$i'>$i</option>";
-                        }
-                      } ?>
-
-                    </select>
-                    <span>years old to have a parent account.</span>
-
-                  </div>
-                  <br>
-                </div>
-              </td>
-            </tr>
 
             <tr style='background-color: white;'>
               <td><b>Club Space </b></td>

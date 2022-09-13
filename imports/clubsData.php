@@ -604,22 +604,6 @@ function getClubSpaceBool($link, $domainORclubid)
     }
 }
 
-function getParentAccountValue($pdo, $clubid)
-{
-    $stmt = $pdo->prepare('SELECT require_parent FROM clubs WHERE club_id = ?');
-    $stmt->execute([$clubid]);
-    $row = $stmt->fetch(); 
-    $stmt->closeCursor();
-    return $row['require_parent'];
-}
-
-
-function updateParentAccountValue($pdo, $clubid, $new_age_min) {
-    $stmt = $pdo->prepare('UPDATE clubs SET require_parent = ? WHERE club_id = ?');
-    $stmt->execute([$new_age_min, $clubid]);
-    $stmt->closeCursor();
-}
-
 function getSEPsatBool($link, $domainORclubid)
 {
     //Suggested imput is $_SESSION['domain'] or getClubID($_SESSION['domain'])

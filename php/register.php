@@ -28,6 +28,9 @@ if (!$_SESSION['captcha-verified']) {
     $bd_month = $_SESSION['bd_month'];
     $bd_day = $_SESSION['bd_day'];
     $parent_email = $_SESSION['parent_email-stored'];
+    if (empty($parent_email)) {
+        $parent_email = $_SESSION['parent_email-stored'] = $_POST['parent_email'];
+    }
 }
 
 $name = ucwords($name);
@@ -105,8 +108,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified'] == tru
         //If the user's domain is unique to an existing club, we know the club id
         //The user's club also CANNOT be district-wide.
         $club_id = getClubID($link, $domain_name);
-        $minAgeForParentalAccount = getParentAccountValue($pdo, $club_id);
-        $age_bound = $minAgeForParentalAccount * 31536000;
+        $age_bound = 13 * 31536000;
         //Otherwise, the domain is associated with a district-wide club, so we can't tell for sure what the min age for parental verification is.
     }
 
@@ -263,12 +265,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified'] == tru
     $timee         = new Datetime("now");
     $timestamp     = $timee->format('U');
     if (empty($name_err) && empty($password_err) && empty($email_err)) {
-        $sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash, status, birthday) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash, status, birthday, parent_verhash, purge_date) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = mysqli_prepare($link, $sql);
 
 
         if ($stmt == true) {
-            mysqli_stmt_bind_param($stmt, "sssssssssi", $param_username, $param_password, $param_name, $param_email, $param_domain, $param_created_at, $param_verhash, $param_passresethash, $param_status, $param_birthday);
+            mysqli_stmt_bind_param($stmt, "sssssssssisi", $param_username, $param_password, $param_name, $param_email, $param_domain, $param_created_at, $param_verhash, $param_passresethash, $param_status, $param_birthday, $param_parental_verhash, $param_purgedate);
 
             $param_status = "unverified";
             $param_verhash       = $verhash;
@@ -280,7 +282,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified'] == tru
             $param_created_at    = $timestamp;
             $param_passresethash = $passresethash;
             $param_birthday =  $birthday;
-            $param_purgedate = time() + 604800;
+            $param_parental_verhash = $parent_verhash;
+
+            if ($send_parents_email) {
+                $param_purgedate = time() + 604800;                
+            } else {
+                $param_purgedate = null;
+            }
 
 
             // Attempt to execute the prepared statement
@@ -291,6 +299,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified'] == tru
                 $_SESSION["verhash"]  = $verhash;
 
                 if (checkdnsrr($domain_name, "MX")) {
+                    //Reset captcha verified flag
                     $_SESSION['captcha-verified'] = false;
                     // this is a valid email domain! 
 
@@ -298,9 +307,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified'] == tru
                         sendEmail($pdo, $parent_email, "" . $_SESSION['name'] . "'s Parent", "Parental Consent", "
                         Hello, <br><br> Your child, " . $_SESSION['name'] . ", has registered for an account on Panic Study. <br>
                         Panic Study is a peer-tutoring platform used by your child's school. <br>
-                        If you would like to give consent for them to use this account, you'll need to create an account.<br>
-                        If we don't recieve consent from you within 7 days, the account will be deleted.
-                         <br><br> <a href='https://" . $_SERVER["HTTP_HOST"] . "/parent_register?verhash=" . $parent_verhash . "'>Give Consent</a> 
+                        Because your child is under 13, you'll need to create a parent's account and give consent for data collection.<br>
+                        <br>
+                        <br>
+                        A parent's account can observe your child's tutoring sessions, chat logs, and data. We do <u>not</u> sell data. 
+                        <br>
+                        <span style='color: red;'>You're </span>
+                        <br>
+                        If we don't recieve consent from you within 14 days, your child's account will be deleted.
+                         <br><br><a href='https://" . $_SERVER["HTTP_HOST"] . "/parent_register?parent_hash=" . $parent_verhash . "'>Create a Parent's Account</a> 
                          <br><br> Thank You");
                     }
 
