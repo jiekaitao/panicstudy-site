@@ -153,7 +153,7 @@ if(isset($_POST['sat_randg_score'])) {
         }
 }
 
-if((getTutorSATmathScore($link, $uid) != "") && (getTutorRandgScore($link, $uid) != "") && (getTutorPhoneNumber($link, $uid) != "")) {
+if((getTutorSATmathScore($link, $uid) != "") && (getTutorRandgScore($link, $uid) != "") /*&& (getTutorPhoneNumber($link, $uid) != "")*/) {
     if($_POST['enlisted_as'] != getTutorEnlistedAs($link, $uid)) {
         
         $eas = $_POST['enlisted_as'];

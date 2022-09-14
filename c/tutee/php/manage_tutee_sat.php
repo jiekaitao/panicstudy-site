@@ -193,7 +193,7 @@ if(isset($_POST['sat_randg_score'])) {
         }
 }
 
-if((getTuteeSATmathScore($link, $uid) != "") && (getTuteeRandgScore($link, $uid) != "") && (getTuteePhoneNumber($link, $uid) != "")) {
+if((getTuteeSATmathScore($link, $uid) != "") && (getTuteeRandgScore($link, $uid) != "") /*&& (getTuteePhoneNumber($link, $uid) != "")*/) {
     if($_POST['tutee_status'] != getTuteeStatus($link, $uid)) {
         
         $eas = $_POST['tutee_status'];

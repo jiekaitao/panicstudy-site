@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] != 'POST') {
 ////////////////// END TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
 
 
-if(!checkAccess($pdo, 2, $uid)) {
+if (!checkAccess($pdo, 2, $uid)) {
     toast("Sorry! You don't have tutoring access", "red");
     header('Location: ' . $return_location . '');
     exit();
@@ -108,13 +108,11 @@ foreach ($arr_as as $subject_arr) {
         if ((null === $_POST[$i]) || !isset($_POST[$i])) {
             array_push($arr_tp, 0);
         }
-
     } else {
         array_push($arr_tp, 0);
     }
 
     $i++;
-    
 }
 
 
@@ -137,36 +135,36 @@ if ($arr_tp != getTutorProfile($link, $uid)) {
 
 
 
-if (getTutorPhoneNumber($link, $uid) != "") {
-    if ($_POST['enlisted_as'] != getTutorEnlistedAs($link, $uid)) {
+//if ((getTutorPhoneNumber($link, $uid) != "") || true) { 
+if ($_POST['enlisted_as'] != getTutorEnlistedAs($link, $uid)) {
 
-        $eas = $_POST['enlisted_as'];
+    $eas = $_POST['enlisted_as'];
 
-        if ($eas == "NULL") {
+    if ($eas == "NULL") {
 
+        //Put tutor on standby
+        updateTutorEnlistedTime($link, $uid);
+        updateTutorEnlistedAs($link, "NULL", $uid);
+        updateTutorStatus($link, "standby", $uid);
+        toast('Successfully put yourself on standby. You will can no longer be matched into a tutoring session.', 'green');
+    } elseif ($eas === "SUBJECT") {
+        if ($has_at_least_one_course === 1) {
+
+            updateTutorEnlistedTime($link, $uid);
+            updateTutorEnlistedAs($link, "SUBJECT", $uid);
+            updateTutorStatus($link, "enlisted", $uid);
+            toast('Successfully enlisted as a subject tutor. You can now be matched into a tutoring session.', 'green');
+        } else {
+
+            toast('Sorry! You must indicate that you can tutor (scroll down) at least one subject before enlisting as a subject tutor. You were automatically put on standby.', 'red');
             //Put tutor on standby
             updateTutorEnlistedTime($link, $uid);
             updateTutorEnlistedAs($link, "NULL", $uid);
             updateTutorStatus($link, "standby", $uid);
-            toast('Successfully put yourself on standby. You will can no longer be matched into a tutoring session.', 'green');
-        } elseif ($eas === "SUBJECT") {
-            if ($has_at_least_one_course === 1) {
-
-                updateTutorEnlistedTime($link, $uid);
-                updateTutorEnlistedAs($link, "SUBJECT", $uid);
-                updateTutorStatus($link, "enlisted", $uid);
-                toast('Successfully enlisted as a subject tutor. You can now be matched into a tutoring session.', 'green');
-            } else {
-
-                toast('Sorry! You must indicate that you can tutor (scroll down) at least one subject before enlisting as a subject tutor. You were automatically put on standby.', 'red');
-                //Put tutor on standby
-                updateTutorEnlistedTime($link, $uid);
-                updateTutorEnlistedAs($link, "NULL", $uid);
-                updateTutorStatus($link, "standby", $uid);
-            }
         }
     }
 }
+//}
 
 header('Location: ' . $return_location);
 exit();

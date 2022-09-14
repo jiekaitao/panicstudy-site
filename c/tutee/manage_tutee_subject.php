@@ -574,7 +574,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           
           </form>
         </table>
-<?php if(!getTuteePhoneNumber($link, $uid)) { ?>
+
+<?php //if(!getTuteePhoneNumber($link, $uid)) { ?>
 <hr>
 <div class="container groove" style='border-radius: 25px;'>
     <div class="row" style='margin-top: 15px;'>
@@ -586,7 +587,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     </div>
 </div>
 
-<?php } ?>
+<?php //} ?>
 
 </section>
 

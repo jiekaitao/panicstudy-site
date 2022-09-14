@@ -88,6 +88,35 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
     .column {
         flex: 50%;
     }
+
+
+    .hovertext {
+        position: relative;
+        border-bottom: 1px dotted black;
+    }
+
+    .hovertext:before {
+        content: attr(data-hover);
+        visibility: hidden;
+        opacity: 0;
+        width: 320px;
+        background-color: black;
+        color: #fff;
+        text-align: center;
+        border-radius: 5px;
+        padding: 5px 10px;
+        transition: opacity 0.33s ease-in-out;
+
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        top: 110%;
+    }
+
+    .hovertext:hover:before {
+        opacity: 1;
+        visibility: visible;
+    }
 </style>
 
 <!-- HOME -->
@@ -132,13 +161,15 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                         </div>
                         <br>
                         <div class="form-group"><label for="password"><strong>Password</strong> <span style='color: red;'>*</span><br></label>
-                        <input class="form-control" type="password" style='width: 75%;' id='password' placeholder='Min 8 Characters / Max 24 Characters' minlength="8" maxlength="24" name="password" required></div>
+                            <input class="form-control" type="password" style='width: 75%;' id='password' placeholder='Min 8 Characters / Max 24 Characters' minlength="8" maxlength="24" name="password" required>
+                        </div>
                         <i class="fa-solid fa-eye-slash" id="togglePassword" style="position: relative; left: 385px; bottom: 53px; cursor: pointer;"></i>
+                        <input type='hidden' name='parent_verhash' value='<?php say($parent_verhash); ?>'>
                         <br>
                         <?php include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
                         <br>
                         <br>
-                        <span style='color: darkred;'>By creating a parent's account, you are consenting to the collection of your child's data for the purposes of allowing us to provide your tutoring services. </span>
+                        <span style='color: darkred;'>By creating a parent's account, you are consenting to the collection of your child's data for the sole purposes of allowing us to provide your child tutoring services. </span>
                         <br>
                     </form>
 
@@ -157,9 +188,36 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
                     </ul>
                 </div>
+
+                <br>
+
+                <div class="bg-light p-3 border rounded mb-4">
+                    <h3 class="text-primary  mt-3 h5 pl-3 mb-3">What Data do We Collect From Your Child?</h3>
+                    <ul class="list-unstyled pl-3 mb-0">
+
+                        <li class="mb-2">
+
+                        <li>First & Last Names</li>
+                        <li>PSAT / SAT Scores</li>
+                        <li>E-Mail Address</li>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <br>
+
+                <div class="bg-light p-3 border rounded mb-4">
+                    <h3 class="text-primary  mt-3 h5 pl-3 mb-3">Who Will See My Child's Data?</h3>
+                    <ul class="list-unstyled pl-3 mb-0">
+
+                        <li class="mb-2">Your Child's School Administrators</li>
+                        <li class="mb-2">Your Child's Peer Tutors <span class="hovertext" data-hover="Your Child's Peer Tutors can only see your child's data if they are from the same school." style='color: black;'> <b>( ? )</b> </span></li>
+
+                    </ul>
+                </div>
+
             </div>
-
-
 
 
             <br>

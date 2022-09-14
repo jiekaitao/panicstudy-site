@@ -18,9 +18,11 @@ $tutor_code = checkEnlistedORActiveTutors($link, $uid);
 $tutee_code = checkEnlistedORActiveTutees($link, $uid);
 $tuteeStatus = getTuteeStatus($link, $uid);
 
+
+/*
 if (!getTuteePhoneNumber($link, $uid)) {
   die("Error 443x - Tutee did not input phone number");
-}
+}*/
 
 //If subject tutoring is disabled, then boot the user back to the info page
 if (!getSEPsubjectBool($link, $_SESSION['cid'])) {

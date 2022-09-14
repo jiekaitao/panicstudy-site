@@ -5,10 +5,15 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
 
-$_SESSION['page'] = "Account Successfully Verified!";
+$_SESSION['page'] = "Welcome to Panic Study";
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
+$code = @$_GET['code'];
+
+if(empty($code)) {
+    $code = "null";
+}
 ?>
 
 
@@ -47,6 +52,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                 <p class="lead">Welcome to Panic Study!</p>
                 <br>
                 <?php if (!checkLI()) { ?>
+
                     <h5><b style='color: black;'>Remember to keep an eye out for notifications at the bottom right of your Panic Study browser tab.</b></h5>
                     <br>
                     <h5><b style='color: blue;'>Please log in and then check out to the portal to access your school's services.</b></h5>
@@ -55,12 +61,18 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
                 <?php } else { ?>
+
                     <h5><b style='color: black;'>Remember to keep an eye out for notifications at the bottom right of your Panic Study browser tab.</b></h5>
                     <br>
-                    <h5><b style='color: blue;'>Check out the portal to access your school's services!</b></h5>
+
+                    <?php if($code == 'teacher') { ?>
+                        <h5><b style='color: blue;'>Check out the portal to control your child's data.</b></h5>
+                    <?php } else { ?>
+                        <h5><b style='color: blue;'>Check out the portal to access your school's services!</b></h5>
+                    <?php } ?>
+
                     <br>
                     <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: darkblue;"><span style='color: white;'>Visit Portal &#x2192;</span></button></a>
-
 
                 <?php } ?>
 

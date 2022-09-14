@@ -24,7 +24,28 @@ if (($_SESSION['page'] != "SEP Test") && (checkLI())) {
 
   if (($_SESSION['status'] !== "unverified") && !getUserClubID($link, $_SESSION['id'])) {
 
-    $suppress_redirect_to_school_prompt = ["Confirm School Code", "School Code Prompt"];
+    $suppress_redirect = ["Confirm School Code", "School Code Prompt", "Purge Date Notice"];
+
+    //Check if the acc is under 13 and doesn't have a parent
+    $stmt = $pdo->prepare('SELECT birthday FROM users WHERE id = ?');
+    $stmt->execute([$_SESSION['id']]);
+    $row = $stmt->fetch();
+    $stmt->closeCursor();
+
+    //Less than 13 yo
+    if (time() - $birthday < 409968000) {
+
+      if ((!empty($row['purge_date'])) && (!in_array($_SESSION['page'], $suppress_redirect))) {
+        //If purge date is not removed, then redirect the user
+        //The user is under 13 and does not have a parent's account
+        //The user cannot do anything.
+        header('Location: https://' . $_SERVER["HTTP_HOST"] . '/purge_date_notice?reason=under13');
+        exit();
+      }
+
+    }
+
+
 
     //The user is validated but not in a club
     require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
@@ -32,7 +53,7 @@ if (($_SESSION['page'] != "SEP Test") && (checkLI())) {
       //If the user's domain is unique to an existing club, join that club
       //The user's club also CANNOT be district-wide.
       updateUserClubID($link, getClubID($link, $_SESSION['domain']), $_SESSION['id']);
-    } elseif (!in_array($_SESSION['page'], $suppress_redirect_to_school_prompt)) {
+    } elseif (!in_array($_SESSION['page'], $suppress_redirect)) {
       //The domain must be associated as a district-wide email address.
       //If the user's domain belongs to a public school club, redirect to school code prompt
       header('location: https://' . $_SERVER["HTTP_HOST"] . '/school-code-prompt');
@@ -241,144 +262,145 @@ if (!isset($displayHeadFoot)) {
   <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
 
-  <style>  select {
+  <style>
+    select {
 
-/* styling */
-background-color: white;
-border: thin solid black;
-border-radius: 4px;
-display: inline-block;
-font: inherit;
-line-height: 1.5em;
-padding: 0.5em 3.5em 0.5em 1em;
+      /* styling */
+      background-color: white;
+      border: thin solid black;
+      border-radius: 4px;
+      display: inline-block;
+      font: inherit;
+      line-height: 1.5em;
+      padding: 0.5em 3.5em 0.5em 1em;
 
-/* reset */
+      /* reset */
 
-margin: 0;
--webkit-box-sizing: border-box;
--moz-box-sizing: border-box;
-box-sizing: border-box;
--webkit-appearance: none;
--moz-appearance: none;
-}
-
-
-/* arrows */
-
-select.classic {
-background-image:
-  linear-gradient(45deg, transparent 50%, green 50%),
-  linear-gradient(135deg, green 50%, transparent 50%),
-  linear-gradient(to right, lime, lime);
-background-position:
-  calc(100% - 20px) calc(1em + 2px),
-  calc(100% - 15px) calc(1em + 2px),
-  100% 0;
-background-size:
-  5px 5px,
-  5px 5px,
-  2.5em 2.5em;
-background-repeat: no-repeat;
-}
-
-select.classic:focus {
-background-image:
-  linear-gradient(45deg, white 50%, transparent 50%),
-  linear-gradient(135deg, transparent 50%, white 50%),
-  linear-gradient(to right, gray, gray);
-background-position:
-  calc(100% - 15px) 1em,
-  calc(100% - 20px) 1em,
-  100% 0;
-background-size:
-  5px 5px,
-  5px 5px,
-  2.5em 2.5em;
-background-repeat: no-repeat;
-border-color: grey;
-outline: 0;
-}
+      margin: 0;
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+      box-sizing: border-box;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+    }
 
 
+    /* arrows */
 
+    select.classic {
+      background-image:
+        linear-gradient(45deg, transparent 50%, green 50%),
+        linear-gradient(135deg, green 50%, transparent 50%),
+        linear-gradient(to right, lime, lime);
+      background-position:
+        calc(100% - 20px) calc(1em + 2px),
+        calc(100% - 15px) calc(1em + 2px),
+        100% 0;
+      background-size:
+        5px 5px,
+        5px 5px,
+        2.5em 2.5em;
+      background-repeat: no-repeat;
+    }
 
-select.round {
-background-image:
-  linear-gradient(45deg, transparent 50%, gray 50%),
-  linear-gradient(135deg, gray 50%, transparent 50%),
-  radial-gradient(#ddd 70%, transparent 72%);
-background-position:
-  calc(100% - 20px) calc(1em + 2px),
-  calc(100% - 15px) calc(1em + 2px),
-  calc(100% - .5em) .5em;
-background-size:
-  5px 5px,
-  5px 5px,
-  1.5em 1.5em;
-background-repeat: no-repeat;
-}
-
-select.round:focus {
-background-image:
-  linear-gradient(45deg, white 50%, transparent 50%),
-  linear-gradient(135deg, transparent 50%, white 50%),
-  radial-gradient(gray 70%, transparent 72%);
-background-position:
-  calc(100% - 15px) 1em,
-  calc(100% - 20px) 1em,
-  calc(100% - .5em) .5em;
-background-size:
-  5px 5px,
-  5px 5px,
-  1.5em 1.5em;
-background-repeat: no-repeat;
-border-color: green;
-outline: 0;
-}
+    select.classic:focus {
+      background-image:
+        linear-gradient(45deg, white 50%, transparent 50%),
+        linear-gradient(135deg, transparent 50%, white 50%),
+        linear-gradient(to right, gray, gray);
+      background-position:
+        calc(100% - 15px) 1em,
+        calc(100% - 20px) 1em,
+        100% 0;
+      background-size:
+        5px 5px,
+        5px 5px,
+        2.5em 2.5em;
+      background-repeat: no-repeat;
+      border-color: grey;
+      outline: 0;
+    }
 
 
 
 
+    select.round {
+      background-image:
+        linear-gradient(45deg, transparent 50%, gray 50%),
+        linear-gradient(135deg, gray 50%, transparent 50%),
+        radial-gradient(#ddd 70%, transparent 72%);
+      background-position:
+        calc(100% - 20px) calc(1em + 2px),
+        calc(100% - 15px) calc(1em + 2px),
+        calc(100% - .5em) .5em;
+      background-size:
+        5px 5px,
+        5px 5px,
+        1.5em 1.5em;
+      background-repeat: no-repeat;
+    }
 
-select.minimal {
-background-image:
-  linear-gradient(45deg, transparent 50%, gray 50%),
-  linear-gradient(135deg, gray 50%, transparent 50%),
-  linear-gradient(to right, #ccc, #ccc);
-background-position:
-  calc(100% - 20px) calc(1em + 2px),
-  calc(100% - 15px) calc(1em + 2px),
-  calc(100% - 2.5em) 0.5em;
-background-size:
-  5px 5px,
-  5px 5px,
-  1px 1.5em;
-background-repeat: no-repeat;
-}
-
-select.minimal:focus {
-background-image:
-  linear-gradient(45deg, green 50%, transparent 50%),
-  linear-gradient(135deg, transparent 50%, green 50%),
-  linear-gradient(to right, #ccc, #ccc);
-background-position:
-  calc(100% - 15px) 1em,
-  calc(100% - 20px) 1em,
-  calc(100% - 2.5em) 0.5em;
-background-size:
-  5px 5px,
-  5px 5px,
-  1px 1.5em;
-background-repeat: no-repeat;
-border-color: green;
-outline: 0;
-}
+    select.round:focus {
+      background-image:
+        linear-gradient(45deg, white 50%, transparent 50%),
+        linear-gradient(135deg, transparent 50%, white 50%),
+        radial-gradient(gray 70%, transparent 72%);
+      background-position:
+        calc(100% - 15px) 1em,
+        calc(100% - 20px) 1em,
+        calc(100% - .5em) .5em;
+      background-size:
+        5px 5px,
+        5px 5px,
+        1.5em 1.5em;
+      background-repeat: no-repeat;
+      border-color: green;
+      outline: 0;
+    }
 
 
-select:-moz-focusring {
-color: transparent;
-text-shadow: 0 0 0 #000;
-}
+
+
+
+    select.minimal {
+      background-image:
+        linear-gradient(45deg, transparent 50%, gray 50%),
+        linear-gradient(135deg, gray 50%, transparent 50%),
+        linear-gradient(to right, #ccc, #ccc);
+      background-position:
+        calc(100% - 20px) calc(1em + 2px),
+        calc(100% - 15px) calc(1em + 2px),
+        calc(100% - 2.5em) 0.5em;
+      background-size:
+        5px 5px,
+        5px 5px,
+        1px 1.5em;
+      background-repeat: no-repeat;
+    }
+
+    select.minimal:focus {
+      background-image:
+        linear-gradient(45deg, green 50%, transparent 50%),
+        linear-gradient(135deg, transparent 50%, green 50%),
+        linear-gradient(to right, #ccc, #ccc);
+      background-position:
+        calc(100% - 15px) 1em,
+        calc(100% - 20px) 1em,
+        calc(100% - 2.5em) 0.5em;
+      background-size:
+        5px 5px,
+        5px 5px,
+        1px 1.5em;
+      background-repeat: no-repeat;
+      border-color: green;
+      outline: 0;
+    }
+
+
+    select:-moz-focusring {
+      color: transparent;
+      text-shadow: 0 0 0 #000;
+    }
 
 
 

@@ -48,10 +48,10 @@ if (!getSEPsubjectBool($link, $_SESSION['cid'])) {
 ////////////////// END TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
 
 
-
+/*
 if (!getTuteePhoneNumber($link, $uid)) {
     die('Error 75x - Tutee did not set their phone number yet tried to reserve a subject session.');
-}
+}*/
 
 
 /* 

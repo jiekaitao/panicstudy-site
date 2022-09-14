@@ -47,12 +47,12 @@ if ($_SERVER['REQUEST_METHOD'] != 'POST') {
 ////////////////// END TUTEE/TUTOR CONFLICT CHECK, ADMIN CHECK, POST CHECK, AND ENROLLED CHECK
 
 
-
+/*
 if (!getTuteePhoneNumber($link, $uid)) {
-    //Currently enlisted as a tutor. Shouldn't be reserving subject sesisons as a tutee.
     $_SESSION['red_general'] = "Error 75x - Tutee did not set their phone number yet tried to reserve a subject session.";
     header("Location: " . $return_location);
 }
+*/
 
 if (!isset($_POST['description']) && !isset($_POST['fileToUpload'])) {
     //Currently enlisted as a tutor. Shouldn't be reserving subject sesisons as a tutee.

@@ -137,6 +137,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified'] == tru
         $send_parents_email = true;
     } else {
         $send_parents_email = false;
+        $parent_verhash = null;
     }
 
     function checkUniqueUsername($link, $generatedUN)
@@ -310,12 +311,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified'] == tru
                         Because your child is under 13, you'll need to create a parent's account and give consent for data collection.<br>
                         <br>
                         <br>
-                        A parent's account can observe your child's tutoring sessions, chat logs, and data. We do <u>not</u> sell data. 
+                        Your parent's account allows you to observe your child's tutoring sessions, chat logs, and data. We do <u>not</u> sell data. 
                         <br>
-                        <span style='color: red;'>You're </span>
+                        <span style='color: darkred;'>Your child's account will be auto-deleted if you don't create a parent's account within 14 days.</span>
                         <br>
-                        If we don't recieve consent from you within 14 days, your child's account will be deleted.
-                         <br><br><a href='https://" . $_SERVER["HTTP_HOST"] . "/parent_register?parent_hash=" . $parent_verhash . "'>Create a Parent's Account</a> 
+                        <br>
+                         <br><br><a href='https://" . $_SERVER["HTTP_HOST"] . "/parent_register?parent_verhash=" . $parent_verhash . "'>Create a Parent's Account</a> 
                          <br><br> Thank You");
                     }
 
