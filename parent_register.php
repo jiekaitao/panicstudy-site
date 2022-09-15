@@ -13,6 +13,8 @@ if (checkLI()) {
     exit();
 }
 
+$_SESSION['page'] = "Parent Registration";
+
 $parent_verhash = $_GET["parent_verhash"];
 
 if (empty($parent_verhash)) {
@@ -156,6 +158,10 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
                     <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/parent_register" method="post">
+                        <div class="form-group"><label for="email"><strong>Name</strong> <span style='color: red;'>*</span><br></label>
+                            <input class="form-control" style='width: 75%;' name="name" type="text" placeholder='Ex. John Doe'>
+                        </div>
+                        <br>
                         <div class="form-group"><label for="email"><strong>Email Address</strong> <span style='color: red;'>*</span><br></label>
                             <input class="form-control" style='width: 75%;' name="email" type="email" placeholder='Ex. example@gmail.com'>
                         </div>

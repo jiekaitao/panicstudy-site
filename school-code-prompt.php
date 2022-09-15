@@ -13,6 +13,12 @@ if (!checkLI()) {
   exit();
 }
 
+if($_SESSION['status'] === "parent") {
+  //User is a parent. Should not be here.
+  header('Location: https://' . $_SERVER["HTTP_HOST"] . '/');
+  exit();
+}
+
 if (($_SESSION['status'] != "unverified") && !getUserClubID($link, $_SESSION['id'])) {
   //The user is validated but not in a club
   require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");

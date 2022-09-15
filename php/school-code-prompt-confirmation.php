@@ -5,6 +5,14 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
 
+
+if($_SESSION['status'] === "parent") {
+  //User is a parent. Should not be here.
+  header('Location: https://' . $_SERVER["HTTP_HOST"] . '/');
+  exit();
+}
+
+
 if(!isset($_GET['school_code'])) {
     die('Error 83443x - School code is not set.');
 } else {

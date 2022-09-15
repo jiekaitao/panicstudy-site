@@ -27,13 +27,13 @@ if (($_SESSION['page'] != "SEP Test") && (checkLI())) {
     $suppress_redirect = ["Confirm School Code", "School Code Prompt", "Purge Date Notice"];
 
     //Check if the acc is under 13 and doesn't have a parent
-    $stmt = $pdo->prepare('SELECT birthday FROM users WHERE id = ?');
+    $stmt = $pdo->prepare('SELECT birthday, purge_date FROM users WHERE id = ? AND purge_date > 0');
     $stmt->execute([$_SESSION['id']]);
     $row = $stmt->fetch();
     $stmt->closeCursor();
 
     //Less than 13 yo
-    if (time() - $birthday < 409968000) {
+    if (isset($row['birthday']) && (time() - $birthday < 409968000)) {
 
       if ((!empty($row['purge_date'])) && (!in_array($_SESSION['page'], $suppress_redirect))) {
         //If purge date is not removed, then redirect the user
@@ -42,22 +42,30 @@ if (($_SESSION['page'] != "SEP Test") && (checkLI())) {
         header('Location: https://' . $_SERVER["HTTP_HOST"] . '/purge_date_notice?reason=under13');
         exit();
       }
-
     }
 
 
 
-    //The user is validated but not in a club
+    //The user is validated but not in a club AND is NOT a parent
     require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
-    if ((getClubsCountWithDomain($link, $_SESSION['domain']) == 1) && (getDomainSituation($link, $_SESSION['domain'])) == 0) {
-      //If the user's domain is unique to an existing club, join that club
-      //The user's club also CANNOT be district-wide.
-      updateUserClubID($link, getClubID($link, $_SESSION['domain']), $_SESSION['id']);
-    } elseif (!in_array($_SESSION['page'], $suppress_redirect)) {
-      //The domain must be associated as a district-wide email address.
-      //If the user's domain belongs to a public school club, redirect to school code prompt
-      header('location: https://' . $_SERVER["HTTP_HOST"] . '/school-code-prompt');
-      exit();
+
+    if ($_SESSION['status'] !== "parent") {
+      if ((getClubsCountWithDomain($link, $_SESSION['domain']) == 1) && (getDomainSituation($link, $_SESSION['domain'])) == 0) {
+        //If the user's domain is unique to an existing club, join that club
+        //The user's club also CANNOT be district-wide.
+        updateUserClubID($link, getClubID($link, $_SESSION['domain']), $_SESSION['id']);
+      } elseif (!in_array($_SESSION['page'], $suppress_redirect)) {
+        //The domain must be associated as a district-wide email address.
+        //If the user's domain belongs to a public school club, redirect to school code prompt
+        header('location: https://' . $_SERVER["HTTP_HOST"] . '/school-code-prompt');
+        exit();
+      }
+    } else {
+      //Redirect to parent's place
+      if ($_SESSION['page'] !== "Parent's Place") {
+        header('location: https://' . $_SERVER["HTTP_HOST"] . '/parents-place');
+        exit();
+      }
     }
   }
 

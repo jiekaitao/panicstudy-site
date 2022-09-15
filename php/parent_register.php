@@ -24,9 +24,12 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 
 $email = trim($_POST['email']);
 $password = trim($_POST['password']);
+$name = ucwords(trim($_POST['name']));
+
 
 $_SESSION['email'] = $email;
 $_SESSION['stored-password'] = $password;
+
 
 //Check if email or password is empty
 if (empty($email) || empty($password)) {
@@ -55,6 +58,7 @@ $created_at = time();
 
 $stmt = $pdo->prepare('SELECT id FROM users WHERE parent_verhash = ?');
 $stmt->execute([$parent_verhash]);
+$row = $stmt->fetch();
 $stmt->closeCursor();
 
 if(empty($row['id'])) {
@@ -74,7 +78,7 @@ $password = saltPassword($link, $password, $email, $created_at);
 $password = password_hash($password, PASSWORD_DEFAULT);
 
 $stmt = $pdo->prepare('INSERT INTO users (email, password, domain, status, created_at, verhash, passresethash, name, username, birthday, child_account, parent_verhash, club_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-$stmt->execute([$email, $password, "p", "parent", $created_at, md5(rand(0, 99192)), md5(rand(0, 99192)), "p", "p", 1, $row['id'], $new_parents_hash, 0]);
+$stmt->execute([$email, $password, "p", "parent", $created_at, md5(rand(0, 99192)), md5(rand(0, 99192)), $name, null, 1, $row['id'], $new_parents_hash, 0]);
 $stmt->closeCursor();
 
 toast("Successfully created account", "green");

@@ -136,7 +136,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
 
-                <div class="form-group"><button class="btn btn-primary btn-sm" type="submit" style='width: 150px; height: 50px;'>Proceed </button></div>
+                <div class="form-group"><button class="btn btn-primary btn-sm" type="submit" style='width: 150px; height: 50px;' onclick="window.onbeforeunload = null;">Proceed </button></div>
             </form>
 
 
