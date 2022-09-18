@@ -114,6 +114,14 @@ $stmt->closeCursor();
 
 
 
+try {
+    $stmt->execute([$temp['child_account']]);
+} catch (PDOException $e) {
+    //If it fails, redirect to the parent register page
+    toast("Error: " . $e->getMessage(), "red");
+    header("Location: $return_location");
+    exit();
+}
 
 
 

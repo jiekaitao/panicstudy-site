@@ -338,12 +338,10 @@ if ($_SESSION['page'] == $page) { ?>
 //                      Normal header for main page.                                                            //
 //-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
-if ($headerMode == 1) {
-
-?>
+if ($headerMode == 1) { ?>
 
 <!-- Header -->
-<header class="site-navbar mt-3">
+<header class="site-navbar mt-3" <?php if($_SESSION['page'] === 'Purge Date Notice') { ?>style='opacity: 0.3; pointer-events: none;'<?php } ?>>
 <div class="container-fluid">
 <div class="row align-items-center">
 <div class="site-logo col-6"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/index">Panic Study <span style='color: orange;'> !</a></span></div>
@@ -397,6 +395,8 @@ if ($headerMode == 1) {
 
 <div class="right-cta-menu text-right d-flex aligin-items-center col-6">
 <div class="ml-auto">
+
+
 <!-- THIS IS WHERE THE DYNAMIC ACCOUNT BUTTON STARTS -->
 <?php if ($_SESSION['loggedin'] == true) { ?>
 

@@ -232,7 +232,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                         </select>
                                         <select name='bd_year' class='minimal' style='margin: 5px; width: 168px;' required>
                                             <option value=''>Year</option>
-                                            <?php for ($i = date("Y"); $i >= 1950; $i--) { ?>
+                                            <?php for ($i = date("Y") - 6; $i >= 1950; $i--) { ?>
                                                 <option value='<?php echo $i; ?>'><?php echo $i; ?></option>
                                             <?php } ?>
                                         </select>

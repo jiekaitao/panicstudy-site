@@ -61,7 +61,9 @@ $stmt->execute([$parent_verhash]);
 $row = $stmt->fetch();
 $stmt->closeCursor();
 
-if(empty($row['id'])) {
+$student_id = $row['id'];
+
+if(empty($student_id)){
     //Redirect to return location
     toast("Error 94x4 - Sorry! Something went wrong. Please try again.", "red");
     header("Location: $return_location");
@@ -69,7 +71,7 @@ if(empty($row['id'])) {
 
 $new_parents_hash = md5(rand(0, 99192));
 
-//Change parent_verhash to null (for child)
+//Change parent_verhash to new identifier (for child) to prevent re-use 
 $stmt = $pdo->prepare('UPDATE users SET parent_verhash = ? WHERE parent_verhash = ?');
 $stmt->execute([$new_parents_hash, $parent_verhash]);
 $stmt->closeCursor();
@@ -78,7 +80,7 @@ $password = saltPassword($link, $password, $email, $created_at);
 $password = password_hash($password, PASSWORD_DEFAULT);
 
 $stmt = $pdo->prepare('INSERT INTO users (email, password, domain, status, created_at, verhash, passresethash, name, username, birthday, child_account, parent_verhash, club_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-$stmt->execute([$email, $password, "p", "parent", $created_at, md5(rand(0, 99192)), md5(rand(0, 99192)), $name, null, 1, $row['id'], $new_parents_hash, 0]);
+$stmt->execute([$email, $password, "p", "parent", $created_at, md5(rand(0, 99192)), md5(rand(0, 99192)), $name, md5(rand(0, 99192)), 1, $student_id, $new_parents_hash, 0]);
 $stmt->closeCursor();
 
 toast("Successfully created account", "green");

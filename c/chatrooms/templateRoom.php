@@ -24,8 +24,8 @@ $lastURLcomponentExplodedAgain = explode('.', $roomNumber);
 //55.php
 $roomNumber = $lastURLcomponentExplodedAgain[0];
 
-if($_SESSION['cid'] != $roomNumber) {die("Error 88x.1 - Attempted security breach?");} ?>
-
+if(($_SESSION['cid'] != $roomNumber) && (($_SESSION['status'] !== "admin") || ($_SESSION['status'] !== "parent"))) {die("Error 88x.1 - Attempted security breach?");} ?>
+<html>
 
 <center><div class='msgln'><b>Panic Study!</b><br></div><div class='msgln' style="color: red;">Do not share sensitive or forbidden content.<br></div><div class='msgln' style="color: gray;">Clubspace Chatroom<br>Do not use during class!</div><hr><br><br><br></center>
 

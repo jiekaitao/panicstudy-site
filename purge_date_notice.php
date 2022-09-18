@@ -1,23 +1,12 @@
 <?php
 session_start();
 $_SESSION['page'] = "Purge Date Notice";
-include($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 if ($_GET['reason'] == "under13") {
-    //Check if the acc is under 13 and doesn't have a parent
-    $stmt = $pdo->prepare('SELECT birthday FROM users WHERE id = ?');
-    $stmt->execute([$_SESSION['id']]);
-    $row = $stmt->fetch();
-    $stmt->closeCursor();
-
-    //Less than 13 yo
-    if (time() - $birthday < 409968000) {
-
-        $title = "Your Parent Needs To Create an Account";
-        $body = "Please ask your parent to create an account using the link we sent to his/her email address.<br><br>
+    $title = "Your Parent Needs To Create an Account";
+    $body = "Please ask your parent to create an account using the link we sent to his/her email address.<br><br>
         Because you are under 13, you will not be able to use Panic Study until your parent creates an account.";
-
-    }
 }
 ?>
 
@@ -28,7 +17,12 @@ if ($_GET['reason'] == "under13") {
             <div class="col-md-7">
                 <h1 class="text-white font-weight-bold">Your Account has an Issue</h1>
                 <div class="custom-breadcrumbs">
-                    <span style='color: blue;'>Until you resolve you account issue, you cannot access Panic Study</span>
+                    <span style='color: white;'><i style='color: orange;' class="fa-solid fa-triangle-exclamation"></i> Until you resolve you account issue, you cannot access Panic Study</span>
+                    <br>
+                    <hr style="display: block; height: 1px;
+    border: 0; border-top: 1px solid #ccc;
+    margin: 1em 0; padding: 0;">
+                    <span style='color: white;'><b><u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/">Click here</a></u></b> to return to the main page.</span>
                 </div>
             </div>
         </div>

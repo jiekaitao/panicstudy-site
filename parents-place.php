@@ -4,27 +4,38 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
-$return_location = "https://" . $_SERVER["HTTP_HOST"] . "/";
 
 $_SESSION['page'] = "Parent's Place";
 
-if ($_SESSION['status'] !== "parent") {
+if ($_SESSION['cid'] !== 0) {
     //User is not a parent. Should not be here.
     toast("Sorry! You are not logged in as a parent", "red");
     header('Location: https://' . $_SERVER["HTTP_HOST"] . '/');
     exit();
 }
 
+$stmt = $pdo->prepare('SELECT child_account FROM users WHERE id = ?');
+$stmt->execute([$_SESSION['id']]);
+$temp = $stmt->fetch();
+
+$parent_verhash = $temp['child_account'];
+
+$stmt->closeCursor();
 
 $stmt = $pdo->prepare('SELECT * FROM users WHERE id = ?');
-$stmt->execute([$_SESSION['id']]);
+$stmt->execute([$temp['child_account']]);
 $student = $stmt->fetch();
 $stmt->closeCursor();
 
-$stmt = $pdo->prepare('SELECT * FROM tutees WHERE id = ?');
-$stmt->execute([$_SESSION['id']]);
+$cid = $student['club_id'];
+//Parent inherits child's cid to access chat logs 
+$_SESSION['cid'] = $cid;
+$_SESSION['child_id'] = $student['id'];
+
+//Try to execute the stmt
+$stmt = $pdo->prepare('SELECT * FROM tutees WHERE user_id = ?');
+$stmt->execute([$temp['child_account']]);
 $tutee = $stmt->fetch();
-$stmt->closeCursor();
 
 $displayHeadFoot = false;
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
@@ -115,385 +126,160 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 <center>
 
 
-
     <br>
     <br>
 
     <div class="container">
-        <div class="row">
+
+        <?php
+
+        if (empty($cid)) { ?>
+
+            <br>
+            <br>
+            <h4><b><span style='color: darkred;'>Because your child has never signed into their account yet, we don't have any information to give you.</span></b></h4>
+
+        <?php
+        } else {
+        ?>
 
 
-            <div class="column" style='text-align: left; position: relative; right: 80px;'>
-                <div style='margin-left: 50px;'>
+            <div class="row">
 
-                    f
 
+                <div class="column" style='text-align: left; position: relative; right: 80px;'>
+                    <div style='margin-left: 50px;'>
+
+                        <?php
+
+                        $tutee_code = checkEnlistedORActiveTutees($link, $student['id']);
+                        $tutor_code = checkEnlistedORActiveTutors($link, $student['id']);
+
+
+                        if ($tutee_code > 100 || $tutor_code > 100) {
+                            $sid = getLastSessionID($link, $student['id']);
+
+
+                            if ($tutee_code === 101) { ?>
+                                <span style='color: purple;'>Your child is currently <u>getting tutored</u> in a group SAT tutoring session.</span>
+
+                                <br>
+                                <ul>
+                                    <li><b>Math Tutor</b> &mdash; <?php say(getName($link, getSessionMathTutor($link, $sid))); ?></li>
+                                    <li><b>Grammar Tutor</b> &mdash; <?php say(getName($link, getSessionGrammarTutor($link, $sid))); ?></li>
+                                    <?php if (!empty(getAgreedTime($link, $sid))) { ?>
+                                        <li><b>Agreed Time</b> &mdash; <?php say(date('l, F jS, Y \a\t g:i A', strtotime(getAgreedTime($link, $sid)))); ?></li>
+                                    <?php } else {  ?>
+                                        <li><b>Agreed Time</b> &mdash; <span style='color: gray;'>The group tutoring session has not agreed on a time yet. Your child will coordinate a time & place with their group in the session group chat.</span></li>
+                                    <?php } ?>
+                                </ul>
+                                <br>
+
+                            <?php
+                            } elseif ($tutee_code === 102) { //ACT 
+                            ?>
+
+
+                            <?php } elseif ($tutee_code === 103) { ?>
+
+                                <span style='color: purple;'>Your child is currently <u>getting tutored</u> in a one-on-one subject tutoring session.</span>
+
+                                <br>
+                                <ul>
+                                    <li><b>Tutor</b> &mdash; <?php say(getName($link, getTutorID($link, $sid))); ?></li>
+                                </ul>
+                                <br>
+
+
+                            <?php } elseif ($tutor_code === 101) { 
+                                ?>
+
+                                <span style='color: purple;'>Your child is currently serving as an SAT
+                                <?php if(getTutorEnlistedAs($link, $student['id']) === "SAT.MATH") { ?>
+                                    math tutor
+                                <?php } else { ?>
+                                    grammar tutor
+                                <?php } ?>.</span>
+                                
+                                <br>
+                                <br>
+                                <?php if (!empty(getAgreedTime($link, $sid))) { ?>
+                                        <li>The <b>agreed time</b> for the session has been set to <?php say(date('l, F jS, Y \a\t g:i A', strtotime(getAgreedTime($link, $sid)))); ?></li>
+                                    <?php } else {  ?>
+                                        <li>The <b>agreed time</b> for the session has not been set yet. Your child will coordinate a time & place with their group in the session group chat.</span></li>
+                                    <?php } ?>
+                                <br>
+                                <br>
+                                <span>You can access your child's tutoring session's chatroom logs</span>
+                                <br>
+                                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/SEP_ROOM_<?php say($sid); ?>"><b>Chatroom Log<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></b></a>
+                                <br>
+                                <br>
+                                <hr>
+                            <?php } ?>
+
+
+                            Who can see your child's information?
+                            <br>
+                            <ul>
+                                <li>Your child's tutors (from the same school) can see <b>name, email, and SAT score</b>.</li>
+                                <li>Your child's club administrators can see <b>name, email, SAT score, and service hours.</b></li>
+                            </ul>
+
+                    </div>
                 </div>
-            </div>
 
 
-            <div class="column" style='position: relative; left: 80px;'>
+                <div class="column" style='position: relative; left: 80px;'>
 
-                <div class="bg-light p-3 border rounded mb-4">
-                    <h3 class="text-primary  mt-3 h5 pl-3 mb-3">Your Child's Data</h3>
-                    <ul class="list-unstyled pl-3 mb-0" style='width: 300px; text-align: left;'>
+                    <div class="bg-light p-3 border rounded mb-4">
+                        <h3 class="text-primary  mt-3 h5 pl-3 mb-3">Your Child's Data</h3>
+                        <ul class="list-unstyled pl-3 mb-0" style='width: 300px; text-align: left;'>
 
-                        <li class="mb-2">Name: <?php say($student['name']); ?></li>
-                        <li class="mb-2">Email: <?php say($student['email']); ?></li>
-                        <?php if ($tutee['psat'] === 1) { ?>
-                            <li class="mb-2">PSAT Math Score: <?php say($tutee['sat_math_score']); ?></li>
-                            <li class="mb-2">PSAT Reading and Grammar Score: <?php say($tutee['sat_randg_score']); ?></li>
-                        <?php } else { ?>
-                            <li class="mb-2">SAT Math Score: <?php say($tutee['sat_math_score']); ?></li>
-                            <li class="mb-2">SAT Reading and Grammar Score: <?php say($tutee['sat_randg_score']); ?></li>
-                        <?php } ?>
+                            <li class="mb-2">Name: <?php say($student['name']); ?></li>
+                            <li class="mb-2">Email: <?php say($student['email']); ?></li>
+                            <li class="mb-2">Username: <?php say($student['username']); ?></li>
+                            <li class="mb-2">Total Service Hours: <?php say($student['total_hours']); ?></li>
+                            <br>
 
-                    </ul>
+                            <?php if (!empty($tutee)) { ?>
+                                <?php if ($tutee['psat'] === 1) { ?>
+                                    <li class="mb-2">PSAT Math Score: <?php say($tutee['sat_math_score']); ?></li>
+                                    <li class="mb-2">PSAT Reading and Grammar Score: <?php say($tutee['sat_randg_score']); ?></li>
+                                <?php } else { ?>
+                                    <li class="mb-2">SAT Math Score: <?php say($tutee['sat_math_score']); ?></li>
+                                    <li class="mb-2">SAT Reading and Grammar Score: <?php say($tutee['sat_randg_score']); ?></li>
+                                <?php } ?>
+                            <?php } ?>
+
+
+                        </ul>
+                    </div>
+
+                    <br>
+
+            <?php }
+                    } ?>
                 </div>
+
 
                 <br>
-
-            </div>
-
-
-            <br>
-            <br>
-            <br>
+                <br>
+                <br>
 
 </center>
 
-
-<script>
-    const togglePassword = document.querySelector('#togglePassword');
-    const password = document.querySelector('#password');
-
-    // 0 = Crossed Out 
-    // 1 = Opened
-    $eye_status = 0;
-    togglePassword.addEventListener('click', function(e) {
-        // toggle the type attribute
-        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
-        password.setAttribute('type', type);
-        // toggle the eye / eye slash icon
-        if ($eye_status === 0) {
-            document.getElementById("togglePassword").classList.remove('fa-eye');
-            document.getElementById("togglePassword").classList.add('fa-eye-slash');
-            $eye_status = 1;
-        } else {
-            document.getElementById("togglePassword").classList.remove('fa-eye-slash');
-            document.getElementById("togglePassword").classList.add('fa-eye');
-            $eye_status = 0;
-        }
-    });
-
-
-
-
-
-
-    grecaptcha.ready(function() {
-        // do request for recaptcha token
-        // response is promise with passed token
-        grecaptcha.execute('<?php echo getenv('captcha_key_v3'); ?>', {
-                action: 'validate_captcha'
-            })
-            .then(function(token) {
-                // add token value to form
-                console.log(token);
-                document.getElementById('g-recaptcha-response-login').value = token;
-                document.getElementById('g-recaptcha-response-signup').value = token;
-            });
-    });
-</script>
-
-<?php if ($_SESSION['email_err'] == "taken") {
-    $_SESSION['email_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Sorry! This email is already taken. Please sign in.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
-<?php } ?>
-
-<?php if ($_SESSION['email_err'] == "missing") {
-    $_SESSION['email_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Please enter an email.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
+<?php if (!empty($cid)) { ?>
+    <div style='position: relative; left: 300px;'>
+        <?php showAdminsTable($pdo, $cid); ?>
+    </div>
 <?php } ?>
 
 
-
-<?php if ($_SESSION['reg_err'] == "php error") {
-    $_SESSION['reg_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Sorry! Something went wrong. Please try again or contact us at support@panicstudy.com", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
-<?php } ?>
-
-<?php if ($_SESSION['psswd_err'] == "min8") {
-    $_SESSION['psswd_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Please use a password with a minimum of 8 characters.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
-<?php } ?>
-
-<?php if ($_SESSION['psswd_err'] == "max24") {
-    $_SESSION['psswd_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Please use a password with a maximum of 24 characters.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
-<?php } ?>
-
-<?php if ($_SESSION['psswd_err'] == "missing") {
-    $_SESSION['psswd_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Please input a password.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
-<?php } ?>
-
-<?php if ($_SESSION['psswd_err'] == "incorrect") {
-    $_SESSION['psswd_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Sorry! Invalid user ID or password.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
-<?php } ?>
-
-<?php if ($_SESSION['psswd_err'] == "account locked") {
-    $_SESSION['psswd_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Whoops! Your activity looks a little suspicious. For your security, the system has locked your account. Please secure your password by clicking the email link sent to your email. Sorry and thank you for your understanding.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
-<?php } ?>
-
-<?php if ($_SESSION['email_err'] == "temp mail") {
-    $_SESSION['email_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Sorry! We don't accept this email address.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
-<?php } ?>
-
-<?php if ($_SESSION['email_err'] == "missing") {
-    $_SESSION['reg_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Please input an email address.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
-<?php } ?>
-
-<?php if ($_SESSION['name_err'] == "missing") {
-    $_SESSION['reg_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Please input your first and last name.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
-<?php } ?>
-
-<?php if ($_SESSION['username_err'] == "missing") {
-    $_SESSION['username_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Please enter your username.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
-<?php } ?>
-
-<?php if ($_SESSION['username_err'] == "no result") {
-    $_SESSION['username_err'] = 'null'; ?>
-    <script>
-        $.toast({
-            text: "Sorry! Invalid user ID or password.", // Text that is to be shown in the toast
-            heading: 'Note', // Optional heading to be shown on the toast
-            icon: 'error', // Type of toast icon
-            showHideTransition: 'slide', // fade, slide or plain
-            allowToastClose: true, // Boolean value true or false
-            hideAfter: 7000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-            stack: 10, // false if there should be only one toast at a time or a number representing the maximum number of toasts to be shown at a time
-            position: 'bottom-left', // bottom-left or bottom-right or bottom-center or top-left or top-right or top-center or mid-center or an object representing the left, right, top, bottom values
-
-
-
-            textAlign: 'left', // Text alignment i.e. left, right or center
-            loader: true, // Whether to show loader or not. True by default
-            loaderBg: '#9ec600', // Background color of the toast loader
-        });
-    </script>
-<?php } ?>
-
+<br>
+<br>
+<br>
+<br>
 <br>
 <br>
 <br>

@@ -316,7 +316,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified'] == tru
                         <span style='color: darkred;'>Your child's account will be auto-deleted if you don't create a parent's account within 14 days.</span>
                         <br>
                         <br>
-                         <br><br><a href='https://" . $_SERVER["HTTP_HOST"] . "/parent_register?parent_verhash=" . $parent_verhash . "'>Create a Parent's Account</a> 
+                         <br><br><a href='https://" . $_SERVER["HTTP_HOST"] . "/parent_register?parent_verhash=" . $parent_verhash . "'>Consent and create a Parent's Account</a> 
                          <br><br> Thank You");
                     }
 
