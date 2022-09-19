@@ -570,10 +570,8 @@ $_SESSION['captcha-verified'] = false;
 
   <footer style='opacity: 0.9;'>
     <p>
-      Panic Study | &copy;<script type="text/javascript">
-        document.write(new Date().getFullYear());
-      </script> All rights reserved
-      - By signing up you are agreeing to the <a target="_blank" href="<?php $_SERVER['HTTP_HOST'] ?>/privacy">privacy</a>
+      COPPA (Children's Online Privacy Protection Act) Compliant |
+      </script> By signing up you are agreeing to the <a target="_blank" href="<?php $_SERVER['HTTP_HOST'] ?>/privacy">privacy</a>
       and <a target="_blank" href="<?php $_SERVER['HTTP_HOST'] ?>/terms">legal</a> terms.
       </div>
     </p>

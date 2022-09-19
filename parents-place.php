@@ -188,7 +188,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <br>
                                 <br>
                                 <ul>
-                                <li><b>Subject</b> &mdash; <?php say(getSubjectsList($link, $cid)[getSubject($link, $sid)]['S']); ?> </li>
+                                    <li><b>Subject</b> &mdash; <?php say(getSubjectsList($link, $cid)[getSubject($link, $sid)]['S']); ?> </li>
                                     <li><b>Tutor</b> &mdash; <?php say(getName($link, getTutorID($link, $sid))); ?></li>
                                 </ul>
                                 <br>
@@ -219,7 +219,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <br>
                                 <br>
                                 <hr>
-                                <?php } elseif ($tutor_code === 102) {
+                            <?php } elseif ($tutor_code === 102) {
                             ?>
 
                                 <span style='color: purple;'>Your child is currently serving as an ACT
@@ -244,7 +244,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <br>
                                 <br>
                                 <hr>
-                                <?php } elseif ($tutor_code === 103) {
+                            <?php } elseif ($tutor_code === 103) {
                             ?>
 
                                 <span style='color: purple;'>Your child is currently serving as a subject tutor.</span>
