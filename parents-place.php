@@ -191,23 +191,23 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <br>
 
 
-                            <?php } elseif ($tutor_code === 101) { 
-                                ?>
+                            <?php } elseif ($tutor_code === 101) {
+                            ?>
 
                                 <span style='color: purple;'>Your child is currently serving as an SAT
-                                <?php if(getTutorEnlistedAs($link, $student['id']) === "SAT.MATH") { ?>
-                                    math tutor
-                                <?php } else { ?>
-                                    grammar tutor
-                                <?php } ?>.</span>
-                                
+                                    <?php if (getTutorEnlistedAs($link, $student['id']) === "SAT.MATH") { ?>
+                                        math tutor
+                                    <?php } else { ?>
+                                        grammar tutor
+                                        <?php } ?>.</span>
+
                                 <br>
                                 <br>
                                 <?php if (!empty(getAgreedTime($link, $sid))) { ?>
-                                        <li>The <b>agreed time</b> for the session has been set to <?php say(date('l, F jS, Y \a\t g:i A', strtotime(getAgreedTime($link, $sid)))); ?></li>
-                                    <?php } else {  ?>
-                                        <li>The <b>agreed time</b> for the session has not been set yet. Your child will coordinate a time & place with their group in the session group chat.</span></li>
-                                    <?php } ?>
+                                    <li>The <b>agreed time</b> for the session has been set to <?php say(date('l, F jS, Y \a\t g:i A', strtotime(getAgreedTime($link, $sid)))); ?></li>
+                                <?php } else {  ?>
+                                    <li>The <b>agreed time</b> for the session has not been set yet. Your child will coordinate a time & place with their group in the session group chat.</span></li>
+                                <?php } ?>
                                 <br>
                                 <br>
                                 <span>You can access your child's tutoring session's chatroom logs</span>
@@ -216,15 +216,16 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <br>
                                 <br>
                                 <hr>
-                            <?php } ?>
+                        <?php }
+                        } ?>
 
 
-                            Who can see your child's information?
-                            <br>
-                            <ul>
-                                <li>Your child's tutors (from the same school) can see <b>name, email, and SAT score</b>.</li>
-                                <li>Your child's club administrators can see <b>name, email, SAT score, and service hours.</b></li>
-                            </ul>
+                        Who can see your child's information?
+                        <br>
+                        <ul>
+                            <li>Your child's tutors (from the same school) can see <b>name, email, and SAT score</b>.</li>
+                            <li>Your child's club administrators can see <b>name, email, SAT score, and service hours.</b></li>
+                        </ul>
 
                     </div>
                 </div>
@@ -258,8 +259,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
                     <br>
 
-            <?php }
-                    } ?>
+                <?php
+            } ?>
                 </div>
 
 
@@ -271,7 +272,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 <?php if (!empty($cid)) { ?>
     <div style='position: relative; left: 300px;'>
-        <?php showAdminsTable($pdo, $cid); ?>
+        <?php showAdminsTable($pdo, $cid, "Chart Spoiler [Your Child's Club Administrators]"); ?>
     </div>
 <?php } ?>
 

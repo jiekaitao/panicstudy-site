@@ -31,23 +31,6 @@ if ($newBool != $oldBool) {
 
 
 
-$oldParentAccountValue = getParentAccountValue($pdo, $club_id);
-
-//Check if parental_age_prompt is between 13 and 18
-$newParentAccountValue = (int)$_POST['parental_age_prompt'];
-
-if (($newParentAccountValue < 13 || $newParentAccountValue > 18) || (!is_numeric($newParentAccountValue))) {
-    $newParentAccountValue = 13;
-}
-
-if($newParentAccountValue != $oldParentAccountValue){
-    updateParentAccountValue($pdo, $club_id, $newParentAccountValue);
-    $_SESSION['informationUpdated'] = "true";
-}
-
-
-
-
 
 
 if ($_POST['enable_class_help'] == "y") {

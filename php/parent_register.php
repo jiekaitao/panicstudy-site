@@ -72,7 +72,7 @@ if(empty($student_id)){
 $new_parents_hash = md5(rand(0, 99192));
 
 //Change parent_verhash to new identifier (for child) to prevent re-use 
-$stmt = $pdo->prepare('UPDATE users SET parent_verhash = ? WHERE parent_verhash = ?');
+$stmt = $pdo->prepare('UPDATE users SET parent_verhash = ?, purge_date = null WHERE parent_verhash = ?');
 $stmt->execute([$new_parents_hash, $parent_verhash]);
 $stmt->closeCursor();
 

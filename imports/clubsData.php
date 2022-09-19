@@ -1074,7 +1074,7 @@ function updateSubjectsList($pdo, $subjects_list_array, $club_id)
     return true;
 }
 
-function showAdminsTable($pdo, $club_id)
+function showAdminsTable($pdo, $club_id, $desc = "Chart Spoiler [Your Club's Admins]")
 { ?>
     <style>
         #adminsTable {
@@ -1128,7 +1128,7 @@ function showAdminsTable($pdo, $club_id)
 
 
     <details>
-        <summary>Chart Spoiler [Your Club's Admins]</summary>
+        <summary><?php echo htmlspecialchars($desc); ?></summary>
         <div>
 
             <table id="adminsTable">
