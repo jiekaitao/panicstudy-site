@@ -164,6 +164,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <span style='color: purple;'>Your child is currently <u>getting tutored</u> in a group SAT tutoring session.</span>
 
                                 <br>
+                                <br>
                                 <ul>
                                     <li><b>Math Tutor</b> &mdash; <?php say(getName($link, getSessionMathTutor($link, $sid))); ?></li>
                                     <li><b>Grammar Tutor</b> &mdash; <?php say(getName($link, getSessionGrammarTutor($link, $sid))); ?></li>
@@ -185,7 +186,9 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <span style='color: purple;'>Your child is currently <u>getting tutored</u> in a one-on-one subject tutoring session.</span>
 
                                 <br>
+                                <br>
                                 <ul>
+                                <li><b>Subject</b> &mdash; <?php say(getSubjectsList($link, $cid)[getSubject($link, $sid)]['S']); ?> </li>
                                     <li><b>Tutor</b> &mdash; <?php say(getName($link, getTutorID($link, $sid))); ?></li>
                                 </ul>
                                 <br>
@@ -216,16 +219,54 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <br>
                                 <br>
                                 <hr>
+                                <?php } elseif ($tutor_code === 102) {
+                            ?>
+
+                                <span style='color: purple;'>Your child is currently serving as an ACT
+                                    <?php if (getTutorEnlistedAs($link, $student['id']) === "ACT.MATH") { ?>
+                                        math tutor
+                                    <?php } else { ?>
+                                        grammar tutor
+                                        <?php } ?>.</span>
+
+                                <br>
+                                <br>
+                                <?php if (!empty(getAgreedTime($link, $sid))) { ?>
+                                    <li>The <b>agreed time</b> for the session has been set to <?php say(date('l, F jS, Y \a\t g:i A', strtotime(getAgreedTime($link, $sid)))); ?></li>
+                                <?php } else {  ?>
+                                    <li>The <b>agreed time</b> for the session has not been set yet. Your child will coordinate a time & place with their group in the session group chat.</span></li>
+                                <?php } ?>
+                                <br>
+                                <br>
+                                <span>You can access your child's tutoring session's chatroom logs</span>
+                                <br>
+                                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/SEP_ROOM_<?php say($sid); ?>"><b>Chatroom Log<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></b></a>
+                                <br>
+                                <br>
+                                <hr>
+                                <?php } elseif ($tutor_code === 103) {
+                            ?>
+
+                                <span style='color: purple;'>Your child is currently serving as a subject tutor.</span>
+                                <br>
+                                <br>
+                                <li>The <b>subject</b> is <?php getSubjectsList($link, $cid)[getSubject($link, $sid)]; ?> </li>
+                                <br>
+                                <?php if (!empty(getAgreedTime($link, $sid))) { ?>
+                                    <li>The <b>agreed time</b> for the session has been set to <?php say(date('l, F jS, Y \a\t g:i A', strtotime(getAgreedTime($link, $sid)))); ?></li>
+                                <?php } else {  ?>
+                                    <li>The <b>agreed time</b> for the session has not been set yet. Your child will coordinate a time & place with their group in the session group chat.</span></li>
+                                <?php } ?>
+                                <br>
+                                <br>
+                                <span>You can access your child's tutoring session's chatroom logs</span>
+                                <br>
+                                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/SEP_ROOM_<?php say($sid); ?>"><b>Chatroom Log<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></b></a>
+                                <br>
+                                <br>
+                                <hr>
                         <?php }
                         } ?>
-
-
-                        Who can see your child's information?
-                        <br>
-                        <ul>
-                            <li>Your child's tutors (from the same school) can see <b>name, email, and SAT score</b>.</li>
-                            <li>Your child's club administrators can see <b>name, email, SAT score, and service hours.</b></li>
-                        </ul>
 
                     </div>
                 </div>
@@ -243,7 +284,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                             <li class="mb-2">Total Service Hours: <?php say($student['total_hours']); ?></li>
                             <br>
 
-                            <?php if (!empty($tutee)) { ?>
+                            <?php if (!empty($tutee) && !empty($tutee['sat_math_score'])) { ?>
                                 <?php if ($tutee['psat'] === 1) { ?>
                                     <li class="mb-2">PSAT Math Score: <?php say($tutee['sat_math_score']); ?></li>
                                     <li class="mb-2">PSAT Reading and Grammar Score: <?php say($tutee['sat_randg_score']); ?></li>
@@ -257,7 +298,16 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                         </ul>
                     </div>
 
+
                     <br>
+                    <div style='text-align: left;'>
+                        Who can see your child's information?
+                        <br>
+                        <ul>
+                            <li>Your child's tutors (from the same school) can see <b>name, email, and SAT score</b>.</li>
+                            <li>Your child's club administrators can see <b>name, email, SAT score, and service hours.</b></li>
+                        </ul>
+                    </div>
 
                 <?php
             } ?>
@@ -270,12 +320,23 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 </center>
 
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<hr>
+<br>
+<br>
 <?php if (!empty($cid)) { ?>
     <div style='position: relative; left: 300px;'>
         <?php showAdminsTable($pdo, $cid, "Chart Spoiler [Your Child's Club Administrators]"); ?>
     </div>
 <?php } ?>
-
+<br>
+<br>
+<hr>
 
 <br>
 <br>

@@ -489,137 +489,105 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 
-
-<section class="site-section" id="accordion" style="position: relative; bottom: 100px;<?php if($blocksettings) { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?>">
+<section class="site-section" id="accordion" style="position: relative; bottom: 100px; <?php if ($blocksettings) { ?>opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?> ">
   <div class="container">
+
+
+    <?php
+    //$as is array subjects
+    //$tp is tutor profile
+    $as = getSubjectsList($link, $_SESSION['cid']);
+
+    //Tutors who are currently enlisted as subject tutors
+    $arr_enlisted_tutors = getEnlistedTutors($pdo, $_SESSION['cid'], 3);
+
+
+    //Combined tutor profile into an availability index (available tutorable subjects)
+    $availability_index = array();
+
+    //Array of availability messages
+    $availability_msg = array();
+
+    for ($i = 0; $i < sizeof($as); $i++) {
+      array_push($availability_index, 0);
+    }
+
+    foreach ($arr_enlisted_tutors as $tutor) {
+      
+      $tp = getTutorProfile($link, $tutor);
+      for ($i = 0; $i < sizeof($as); $i++) {
+        if (($tp[$i] >= 1) && ($as[$i]['A'] == 1) && ($availability_index[$i] == 0)) {
+          $availability_index[$i] = 1;
+          $availability_msg[$i] = "<b style='color: green'>&#11044;</b> There is an available tutor for this subject.";
+        } elseif (($tp[$i] == 0) && ($as[$i]['A'] == 1) && ($availability_index[$i] == 0)) {
+          $availability_index[$i] = 0;
+          $availability_msg[$i] = "<b style='color: darkred'>&#11044;</b> There are no available tutors for this subject.";
+        }
+      }
+    }
+
+
     
-    <div class="row accordion justify-content-center block__76208">
-      <div class="col-lg-12 ml-auto">
-        <b>Subject Tutee Profile Information</b>
-        <br>
-        <p>Please ensure that this information is updated on the regular! Remember, you will have to
-            enlist again after each tutoring session.
-          </p>
-
-        <table id="myTable">
-          <tr class="header">
-            <th style="width:40%;">Setting</th>
-            <th style="width:40%;">Description</th>
-            <th style="width:20%;">Value</th>
-          </tr>
-
-        <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/php/manage_tutee_subject.php" method="post">
-        
-        <div style='position: absolute;'>
-        <button class="continue-application" id='submit_button' type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
-            <div>
-                <div class="pencil"></div>
-                <div class="folder">
-                    <div class="top">
-                        <svg viewBox="0 0 24 27">
-                            <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
-                        </svg>
-                    </div>
-                    <div class="paper"></div>
-                </div>
-            </div>
-            Save Settings
-        </button>
-        </div>
 
 
-        <tr style='background-color: white;<?php if(!getTuteePhoneNumber($link, $uid)) { ?> opacity: 0.3; pointer-events: none; cursor: not-allowed;<?php } ?>'>
-          <td><b>Reserve a Session</b></td>
-          <td>To reserve a session, access the subject availability index to view and select available subjects you would like tutoring in.</td>
-          <td><center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/subject_availability_index"><b> ( CLICK )</b><br>Availability Index</a></center></td>
+
+    ?>
+    <b>Reserve a Tutoring Session</b>
+    <br>
+    <p>To reserve a session, search for the subject you would like tutoring in. There may not be availability for the subject or the subject may not be available for your school.</p>
+    <input type="text" style='width: 97.5%;' id="myInput2" onkeyup="displayTable()" placeholder="Search for courses..">
+
+    <div class="pane" style='border: solid; border-radius: 7px; border-color: #ccc'>
+      <table id="myTable2">
+        <tr class="header">
+          <th style="width:40%;">Course Name</th>
+          <th style="width:40%;">Availability</th>
+          <th style="width:20%;">Reserve Session?</th>
         </tr>
 
+        <?php
 
-
-          <!--tr style='background-color: white;'>
-              <td><b>Phone Number <span style='color: red;'>*</span></b></td>
-              <td>Your phone number will <u>only be accessible</u> to your school admin and Panic Study. It is only used in the event 
-                that there are issues with the session group chat or email.
-          </td>
-              
+        for ($i = 0; $i < sizeof($as); $i++) {
+          if ($as[$i]['A'] == 1) { ?>
+            <tr <?php if ($availability_index[$i] == 0) { ?>style='opacity: 0.55; pointer-events: none;' <?php } ?>>
+              <td><?php say($as[$i]['S']); ?></td>
+              <td><?php echo $availability_msg[$i]; ?></td>
               <td>
+
                 <center>
-                  <input type="tel" class="form-control" style='width: 80%;' name="phone_num" placeholder="Phone #" onkeydown="phoneNumberFormatter()" id="phone-number" value="<?php say(getTuteePhoneNumber($link, $uid)); ?>" required>
+                  <?php if ($availability_index[$i] == 1) { ?>
+                    <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/reserve_subject_session?subject_id=<?php echo $i; ?>">
+                      <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: green;"><span style='color: white;'>Reserve Tutoring Session</span></button></center>
+                    </a>
+                  <?php } else { ?>
+                    <div style='pointer-events: none;'>
+                      <a href="#">
+                        <center><button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: black; cursor: not-allowed;"><span style='color: white;'>Unavailable</span></button></center>
+                      </a>
+                    </div>
+                  <?php } ?>
 
-                <script>
-                  function formatPhoneNumber(value) {
-                    if (!value) return value;
-                    const phoneNumber = value.replace(/[^\d]/g, '');
-                    const phoneNumberLength = phoneNumber.length;
-                    if (phoneNumberLength < 4) return phoneNumber;
-                    if (phoneNumberLength < 7) {
-                      return `(${phoneNumber.slice(0, 3)}) ${phoneNumber.slice(3)}`;
-                    }
-                    return `(${phoneNumber.slice(0, 3)}) ${phoneNumber.slice(
-                      3,
-                      6
-                    )}-${phoneNumber.slice(6, 9)}`;
-                  }
-
-                  function phoneNumberFormatter() {
-                    const inputField = document.getElementById('phone-number');
-                    const formattedInputValue = formatPhoneNumber(inputField.value);
-                    inputField.value = formattedInputValue;
-                  }
-                </script>
                   <br>
                 </center>
+
+
               </td>
-          </tr-->
-          
-          </form>
-        </table>
+            </tr>
+        <?php }
+        } ?>
 
-<?php //if(!getTuteePhoneNumber($link, $uid)) { ?>
-<hr>
-<div class="container groove" style='border-radius: 25px;'>
-    <div class="row" style='margin-top: 15px;'>
-        <div class="col-lg-6 mb-5 mb-lg-0">
-            <center>
-            <p style='color: black;'>To reserve a subject tutoring session, please input your phone number above.</p>
-            </center>
-        </div>
+
+      </table>
+
     </div>
-</div>
 
-<?php //} ?>
+
+
+    <br>
 
 </section>
 
 
-
-<?php if($tutee_code == 103) { ?>
-<!--br>
-<section class="site-section" id="accordion" style="position: relative; bottom: 325px;">
-  <div class="container">
-    <table id="myTable" style='opacity: 1;'>
-        <tr class="header">
-            <th style="width:40%;">Cancellation</th>
-            <th style="width:40%;"></th>
-            <th style="width:20%;"></th>
-        </tr>
-
-        <tr style='background-color: white;'>
-            <td><b><u>Cancel Tutoring Session</u></u></b></td>
-
-            <td>In extrenuous circumstances, you may cancel your tutoring session with <?php say(getName($link, getUsername($link, getTutorID($link, getLastSessionID($link, $uid))))); ?> Please note that you will have to select a reason for the cancellation.</td>
-            
-            <td>
-                <center>
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/cancel_subject_session"><center><button type="button" class="btn btn-danger" style="max-height: 80px; width: 120px; position: relative;">Cancel Tutoring Session</button></center></a>
-                <br>
-                </center>
-            </td>
-        </tr>
-    </table>
-  </div>
-</section-->
-<?php } ?>
 
 
 
@@ -672,40 +640,6 @@ window.onbeforeunload = null;
 
 
 
-<?php if($_SESSION['sat_math'] == "not high enough") { $_SESSION['sat_math'] = "null";
-//Origin: php/manage_tutor.php
-?>
-<script>
-    $.toast({
-        heading: 'Notice',
-        text: "Sorry. You do not meet your school's SAT&reg; math minimum of <?php say(getClubSATmathMinimum($link, $_SESSION['cid'])); ?> to enlist as a math tutor.",
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-</script>
-<?php } ?>
-
-<?php if($_SESSION['sat_randg'] == "not high enough") { $_SESSION['sat_randg'] = "null";
-//Origin: php/manage_tutor.php
-?>
-<script>
-    $.toast({
-        heading: 'Notice',
-        text: "Sorry. You do not meet your school's SAT&reg; reading & writing minimum of <?php say(getClubSATrandgMinimum($link, $_SESSION['cid'])); ?> to enlist as a grammar tutor.",
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-</script>
-<?php } ?>
-
 
 
 <?php if($_SESSION['informationUpdated']=="true") { 
@@ -729,54 +663,4 @@ loaderBg: '#9ec600',  // Background color of the toast loader
 </script>
 <?php } ?>
 
-<?php if($_SESSION['sat_score'] == "not multiple of 10") { $_SESSION['sat_score'] = "null";
-//Origin: php/manage_tutor.php
-?>
-<script>
-    $.toast({
-        heading: 'Notice',
-        text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was not a multiple of 10.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-</script>
-<?php } ?>
-
-<?php if($_SESSION['sat_score'] == "bad range") { $_SESSION['sat_score'] = "null";
-//Origin: php/manage_tutor.php
-?>
-<script>
-    $.toast({
-        heading: 'Notice',
-        text: 'Sorry. Your new SAT&reg; score minimum guideline was not saved because it was lower than 400 or higher than 800.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-</script>
-<?php } ?>
-
-<?php if($_SESSION['noteTrimmed'] == "true") { $_SESSION['noteTrimmed'] = "null";
-//Origin: php/manage_tutor.php
-?>
-<script>
-    $.toast({
-        heading: 'Notice',
-        text: 'Sorry. Your name exceeded the maximum allowed number of characters. It has been trimmed to sit nicely in our database.',
-        icon: 'info',
-        showHideTransition: 'fade', // fade, slide or plain
-        allowToastClose: true, // Boolean value true or false
-        hideAfter: 28000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-        textAlign: 'left',  // Text alignment i.e. left, right or center
-        loader: true,  // Whether to show loader or not. True by default
-    })
-</script>
-<?php } ?>
 <?php include($_SERVER['DOCUMENT_ROOT']."/imports/footer.php");?>
