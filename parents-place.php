@@ -266,7 +266,9 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <br>
                                 <hr>
                         <?php }
-                        } ?>
+                        } else { ?>
+                            <b>Information about your child's tutoring session information will appear here while your child is tutoring or getting tutored.</b>
+                        <?php } ?>
 
                     </div>
                 </div>
@@ -326,17 +328,21 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 <br>
 <br>
 <br>
-<hr>
-<br>
-<br>
+
 <?php if (!empty($cid)) { ?>
+
+    <hr>
+    <br>
+    <br>
     <div style='position: relative; left: 300px;'>
         <?php showAdminsTable($pdo, $cid, "Chart Spoiler [Your Child's Club Administrators]"); ?>
     </div>
+
+    <br>
+    <br>
+    <hr>
 <?php } ?>
-<br>
-<br>
-<hr>
+
 
 <br>
 <br>
