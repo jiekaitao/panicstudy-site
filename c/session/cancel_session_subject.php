@@ -1,13 +1,13 @@
 <?php
 session_start();
 //Include config
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/SEPsession.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tutorsData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/sendEmail.php");
 
 $return_location = "https://" . $_SERVER["HTTP_HOST"] . "/portal.php";
 
@@ -39,7 +39,7 @@ if ($sid_get != $sid) {
     exit();
 }
 
-if(getSEPsessionStatus($link, $sid) !== "active") {
+if (getSEPsessionStatus($link, $sid) !== "active") {
     toast("Error 33x - Session is not active / cancellable.", "red");
     header("Location: " . $return_location);
     exit();
@@ -57,7 +57,7 @@ $stmt = $pdo->prepare('SELECT session_id FROM sep_sessions WHERE (id_tutor=? OR 
 $stmt->execute([$uid, $uid, $uid]);
 $row = $stmt->fetch();
 
-if(!empty($row['session_id'])) {
+if (!empty($row['session_id'])) {
     updateLastSessionID($link, $row['session_id'], $uid);
 } else {
     updateLastSessionID($link, null, $uid);
@@ -77,16 +77,24 @@ updateLastSessionID($link, null, $tutee_id);
 updateTuteeStatus($link, "STANDBY", $tutee_id);
 updateTuteeEnlistedTime($link, $tutee_id);
 
-sendEmail($pdo, $_SESSION['email'], $_SESSION['name'], "Subject Tutoring Session Cancelled", 
-"Hi " . $_SESSION['name'] . ",<br><br>You successfully cancelled your subject tutoring session. You can now enlist as a tutor again.");
+sendEmail(
+    $pdo,
+    $_SESSION['email'],
+    $_SESSION['name'],
+    "Subject Tutoring Session Cancelled",
+    "Hi " . $_SESSION['name'] . ",<br><br>You successfully cancelled your subject tutoring session. You can now enlist as a tutor again."
+);
 
-sendEmail($pdo, getEmail($pdo, $tutee_id), getName($link, $tutee_id), "Subject Tutoring Session Cancelled", 
-"Hi " . getName($link, $tutee_id) . ",<br><br>Your tutor has cancelled your subject tutoring session. Please contact your club's admins if you think this was a mistake.");
+sendEmail(
+    $pdo,
+    getEmail($pdo, $tutee_id),
+    getName($link, $tutee_id),
+    "Subject Tutoring Session Cancelled",
+    "Hi " . getName($link, $tutee_id) . ",<br><br>Your tutor has cancelled your subject tutoring session. Please contact your club's admins if you think this was a mistake."
+);
 
 
 //Redirect and toast
 toast("Session successfully cancelled.", "green");
 header("Location: " . $return_location);
 exit();
-
-
