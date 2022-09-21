@@ -103,6 +103,7 @@ if (getTuteeStatus($link, $uid) == false) {
     addTutee($link, $uid);
 }
 
+$_SESSION['page'] = "reserve Subject Session";
 
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
