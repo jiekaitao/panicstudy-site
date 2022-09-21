@@ -138,6 +138,13 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             <br>
             <br>
             <h4><b><span style='color: darkred;'>Because your child has never signed into their account yet, we don't have any information to give you.</span></b></h4>
+            <?php if($student['status'] === "unverified") { ?>
+                <br>
+                <br>
+                <b style='color: purple;'>
+                    Your child has not verified their account yet. Please have them click the link in the email they received when they signed up.
+            </b>
+            <?php } ?>
 
         <?php
         } else {
