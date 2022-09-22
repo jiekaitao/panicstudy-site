@@ -1,8 +1,8 @@
 <?php session_start();
 
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/SEPsession.php");
 
 $protocol = ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
 
@@ -25,9 +25,35 @@ $lastURLcomponentExplodedAgain = explode('.', $roomNumber);
 //55.php
 $roomNumber = $lastURLcomponentExplodedAgain[0];
 
-if(($_SESSION['status'] !== "admin") || (getLastSessionID($link, $_SESSION['child_id']) != $roomNumber) || (getLastSessionID($link, $_SESSION['id']) != $roomNumber)) {die("Error 88x.1 - Attempted security breach?");} ?>
+$accessGranted = false;
 
+if ($_SESSION['status'] === "member") {
 
-<center><div class='msgln'><b>Tutoring Group Session Chatroom</b><br></div><div class='msgln' style="color: gray;">Tutoring Session ID: <b><?php say($roomNumber); ?></b></div><hr><br><br><br></center>
+    if (getLastSessionID($link, $_SESSION['id']) == $roomNumber) {
+        $accessGranted = true;
+    }
 
+} elseif ($_SESSION['status'] === "admin") {
 
+    if ($_SESSION['cid'] == getClubIDfromSessionID($link, $roomNumber)) {
+        $accessGranted = true;
+    }
+
+} elseif (getLastSessionID($link, $_SESSION['child_id']) == $roomNumber) {
+    //Parental access
+    $accessGranted = true;
+
+}
+
+if (!$accessGranted) {
+    die("error 430itx - Access denied");
+    exit();
+}
+
+?>
+
+<center>
+    <div class='msgln'><b>Tutoring Group Session Chatroom</b><br></div>
+    <div class='msgln' style="color: gray;">Tutoring Session ID: <b><?php say($roomNumber); ?></b></div>
+    <hr><br><br><br>
+</center>

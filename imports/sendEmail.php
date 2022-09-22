@@ -65,6 +65,10 @@ function sendEmail($pdo, $recipientEMAIL, $recipientNAME, $subject, $content, $s
     $email->addContent("text/html", $content);
     $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
 
+
+    $response = $sendgrid->send($email);
+
+    /*
     try {
         $response = $sendgrid->send($email);
         print $response->statusCode() . "\n";
@@ -73,7 +77,7 @@ function sendEmail($pdo, $recipientEMAIL, $recipientNAME, $subject, $content, $s
     } catch (Exception $e) {
         echo 'Caught exception: '.  $e->getMessage(). "\n";
     }
-
+    */
 
 }
 

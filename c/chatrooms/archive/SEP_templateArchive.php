@@ -25,7 +25,33 @@ $lastURLcomponentExplodedAgain = explode('.', $roomNumber);
 //55.php
 $roomNumber = $lastURLcomponentExplodedAgain[0];
 
-if(($_SESSION['status'] !== "admin") || (getLastSessionID($link, $_SESSION['child_id']) != $roomNumber)) {die("Error 88x.1 - Attempted security breach?");} ?>
+$accessGranted = false;
+
+if ($_SESSION['status'] === "member") {
+
+    if (getLastSessionID($link, $_SESSION['id']) == $roomNumber) {
+        $accessGranted = true;
+    }
+
+} elseif ($_SESSION['status'] === "admin") {
+
+    if ($_SESSION['cid'] == getClubIDfromSessionID($link, $roomNumber)) {
+        $accessGranted = true;
+    }
+
+} elseif (getLastSessionID($link, $_SESSION['child_id']) == $roomNumber) {
+    //Parental access
+    $accessGranted = true;
+
+}
+
+if (!$accessGranted) {
+    die("error 430itx - Access denied");
+    exit();
+}
+
+?>
+
 
 <br>
 <b>Current Chat Log</b>
