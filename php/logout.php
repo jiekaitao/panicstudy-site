@@ -12,13 +12,17 @@ session_destroy();
 
 $status = $_GET['status'];
 
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+
+
 session_start();
 if($status == 'passreset') {
     $_SESSION['passresetstatus'] = 'true';
+    toast('Your password was successfully reset. You may now sign in.', 'green');
 } elseif(isset($_GET['reason'])) {
-    $_SESSION['loggedout_toast'] = "inactivity";
+    toast('You were inactive for 60 minutes, so we signed you out of your account.', 'red');
 } else {
-    $_SESSION['loggedout_toast'] = "user";
+    toast("Successfully logged out", "green");
 }
 
 header('location: https://'.$_SERVER["HTTP_HOST"].'');

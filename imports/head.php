@@ -104,7 +104,6 @@ setNull('club_err');
 setNull('foundemail');
 setNull('pwdhash-expired');
 setNull('foundemail');
-setNull('passresetstatus');
 setNull('user_removed');
 setNull('user_added');
 setNull('contact');

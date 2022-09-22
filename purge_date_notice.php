@@ -17,7 +17,7 @@ if ($_GET['reason'] == "under13") {
             <div class="col-md-7">
                 <h1 class="text-white font-weight-bold">Your Account has an Issue</h1>
                 <div class="custom-breadcrumbs">
-                    <span style='color: white;'><i style='color: orange;' class="fa-solid fa-triangle-exclamation"></i> Until you resolve you account issue, you cannot access Panic Study</span>
+                    <span style='color: white;'><i style='color: orange;' class="fa-solid fa-triangle-exclamation"></i> Until you resolve your account issue, you cannot access Panic Study</span>
                     <br>
                     <hr style="display: block; height: 1px;
     border: 0; border-top: 1px solid #ccc;
