@@ -38,14 +38,14 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 //if not, create one
 $templateFile4 = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_templateRoom.php');
 
-if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php')) {
-    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php','w+');
+if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php')) {
+    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php','w+');
     fwrite($handle, $templateFile4); 
     fclose($handle); 
 
 
     $output = "<div class='msgln'>Use /clear when the chat gets crowded. <br><br></div>";
-    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php', 'a');
+    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php', 'a');
     fwrite($fp, $output);
     fclose($fp);
 }
@@ -243,9 +243,9 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$ses
 
 <div id="chatbox"><?php
     
-	if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php') > 0){
-		$handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php', "r");
-		$contents = fread($handle, filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php'));
+	if(file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php') && filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php') > 0){
+		$handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php', "r");
+		$contents = fread($handle, filesize($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php'));
 		fclose($handle);
 		
 		echo $contents;
@@ -326,7 +326,7 @@ $(document).ready(function(){
               }
           }
       }
-      xhr.open('GET', "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/SEP_ROOM_<?php echo $session_id; ?>.php");
+      xhr.open('GET', "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/rooms/SEP_ROOM_<?php echo $session_id; ?>.php");
       
       // Send the request
       xhr.send(); 

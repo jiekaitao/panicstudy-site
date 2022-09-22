@@ -20,15 +20,15 @@ if (strlen($text) > 650) {
 if($text == "/clear") {
 
     $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$session_id.'.php', "a");
-    $txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php');
+    $txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php');
     fwrite($handle, $txt); 
     fclose($handle); 
 
     $txt = file_get_contents($_SERVER['DOCUMENT_ROOT']."/c/chatrooms/SEP_templateRoom.php");
-    file_put_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php', $txt);
+    file_put_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php', $txt);
 
     $output = "(" . date("g:i A") . ") " . $username . " cleared the chat by typing /clear <hr>";
-    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php', 'a');
+    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php', 'a');
     fwrite($fp, $output);
     fclose($fp);
 
@@ -44,7 +44,7 @@ if($text == "/clear") {
         $output = "<div class='msgln'><span class='label bg-green text-uppercase'>tutee</span> <span title='User ID: " . $_SESSION['id'] . "'>(" . date("g:i A") . ")<b> " . htmlspecialchars($username) . ": </b>" . htmlspecialchars($text) . "</b></span> <br> </div>";
     }
     
-    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php', 'a');
+    $fp = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php', 'a');
     fwrite($fp, $output);
     fclose($fp);
 

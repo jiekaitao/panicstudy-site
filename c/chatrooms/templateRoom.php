@@ -5,7 +5,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
  
 $protocol = ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
 
-//https://DOMAIN/c/chatrooms/SEP_ROOM_333.php'
+//https://DOMAIN/c/chatrooms/rooms/SEP_ROOM_333.php'
 $url = $protocol . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
 $urlComponents = $headers = explode('/', $url);
 $urlSize = sizeof($urlComponents) - 1;
