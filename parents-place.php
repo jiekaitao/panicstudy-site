@@ -5,6 +5,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
 
+checkLI("login");
+
 $_SESSION['page'] = "Parent's Place";
 
 if ($_SESSION['cid'] !== 0) {
@@ -267,7 +269,6 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                             <?php } ?>
 
                             <?php if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/c/chatrooms/archive/SEP_ROOM_'.$sid.'.php')) { ?>
-                                <br>
                                 <br>
                                 <span>To access your child's tutoring session's chatroom logs, click </span>
                                 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/SEP_ROOM_<?php say($sid); ?>" target='_blank'><b>here<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></b></a>

@@ -27,6 +27,7 @@ if (empty($text)) {
 
     die("The user didn't send a message with content.");
     exit();
+    
 }
 
 $commandtest = substr($text, 0, 1); // returns "/" if its a command
