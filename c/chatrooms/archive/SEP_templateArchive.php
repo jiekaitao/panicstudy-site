@@ -58,8 +58,8 @@ if (!$accessGranted) {
 <hr>
 <?php 
 
-$txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php');
-echo $txt;
+echo file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$roomNumber.'.php');
+
 ?>
 <br>
 <hr>

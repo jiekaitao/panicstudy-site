@@ -269,9 +269,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                             <?php if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/c/chatrooms/archive/SEP_ROOM_'.$sid.'.php')) { ?>
                                 <br>
                                 <br>
-                                <span>You can access your child's tutoring session's chatroom logs</span>
-                                <br>
-                                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/SEP_ROOM_<?php say($sid); ?>"><b>Chatroom Log<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></b></a>
+                                <span>You can access your child's tutoring session's chatroom logs, by clicking </span>
+                                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/SEP_ROOM_<?php say($sid); ?>" target='_blank'><b>here<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></b></a>
                                 <br>
                                 <br>
                                 <hr>
