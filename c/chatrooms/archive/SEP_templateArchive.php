@@ -57,10 +57,9 @@ if (!$accessGranted) {
 <b>Current Chat Log</b>
 <hr>
 <?php 
-$handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$session_id.'.php', "a");
+
 $txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/SEP_ROOM_'.$session_id.'.php');
-fwrite($handle, $txt); 
-fclose($handle); 
+echo $txt;
 ?>
 <br>
 <hr>
