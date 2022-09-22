@@ -224,7 +224,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <br>
                                 <span>You can access your child's tutoring session's chatroom logs</span>
                                 <br>
-                                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/SEP_ROOM_<?php say($sid); ?>"><b>Chatroom Log<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></b></a>
+                                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archives/SEP_ROOM_<?php say($sid); ?>"><b>Chatroom Log<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></b></a>
                                 <br>
                                 <br>
                                 <hr>
@@ -249,7 +249,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <br>
                                 <span>You can access your child's tutoring session's chatroom logs</span>
                                 <br>
-                                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/SEP_ROOM_<?php say($sid); ?>"><b>Chatroom Log<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></b></a>
+                                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archives/SEP_ROOM_<?php say($sid); ?>"><b>Chatroom Log<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></b></a>
                                 <br>
                                 <br>
                                 <hr>
@@ -268,10 +268,10 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <?php } ?>
                             <?php } ?>
 
-                            <?php if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/c/chatrooms/archive/SEP_ROOM_'.$sid.'.php')) { ?>
+                            <?php if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/c/chatrooms/archives/SEP_ROOM_'.$sid.'.php')) { ?>
                                 <br>
                                 <span>To access your child's tutoring session's chatroom logs, click </span>
-                                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/SEP_ROOM_<?php say($sid); ?>" target='_blank'><b>here<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></b></a>
+                                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archives/SEP_ROOM_<?php say($sid); ?>" target='_blank'><b>here<invisible style='opacity: 0;'>f</invisible></u></a><i class="fa-solid fa-up-right-from-square"></i></b></a>
                                 <br>
                                 <br>
                                 <hr>

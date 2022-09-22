@@ -19,7 +19,7 @@ if (strlen($text) > 650) {
 
 if($text == "/clear") {
 
-    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/SEP_ROOM_'.$session_id.'.php', "a");
+    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archives/SEP_ROOM_'.$session_id.'.php', "a");
     $txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php');
     fwrite($handle, $txt); 
     fclose($handle); 

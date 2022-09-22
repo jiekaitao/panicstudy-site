@@ -197,7 +197,7 @@ if ($_SESSION['status_ads'] != "enabled") {
 if ($_SESSION['status_ads'] == "enabled") {
     if ($text == "/clear") {
 
-        $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.php', "a") or die("Unable to open file!");
+        $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archives/ROOM_'.$clubid.'.php', "a") or die("Unable to open file!");
         $txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.php');
         fwrite($handle, $txt); 
         fclose($handle); 

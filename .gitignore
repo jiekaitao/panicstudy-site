@@ -21,9 +21,9 @@ boto3/
 .DS_Store
 c/chatrooms/ROOM_1.php
 c/chatrooms/ROOM_3.php
-c/chatrooms/archive/ROOM_3.php
+c/chatrooms/archives/ROOM_3.php
 c/chatrooms/SEP_ROOM_394.php
 .idea/htdocs.iml
 .DS_Store
-c/chatrooms/archive/ROOM_2.php
+c/chatrooms/archives/ROOM_2.php
 c/chatrooms/ROOM_2.php

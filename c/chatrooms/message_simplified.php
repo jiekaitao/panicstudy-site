@@ -13,7 +13,7 @@ $username = $_SESSION['username_chatroom'];
 
 if($text == "/clear") {
 
-    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$_SESSION['clubidChat'].'.php', "a");
+    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archives/ROOM_'.$_SESSION['clubidChat'].'.php', "a");
     $txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$_SESSION['clubidChat'].'.php');
     fwrite($handle, $txt); 
     fclose($handle); 

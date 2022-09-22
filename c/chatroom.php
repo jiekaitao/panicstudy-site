@@ -61,8 +61,8 @@ if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/ROOM_'.$clubid.'.php'))
 //if not, create one
 $templateFile6 = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/templateArchive.php');
 
-if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.php')) {
-    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archive/ROOM_'.$clubid.'.php','w+');
+if (!file_exists($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archives/ROOM_'.$clubid.'.php')) {
+    $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archives/ROOM_'.$clubid.'.php','w+');
     fwrite($handle, $templateFile6); 
     fclose($handle); 
 }

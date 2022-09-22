@@ -233,10 +233,10 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
             <tr style='background-color: white;'>
               <td><b>Club Space </b></td>
               <td>The club space is a chatroom that members of your school's study club can use. <b>Recommended for small organizations only.</b>
-                <?php if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/c/chatrooms/archive/ROOM_' . $_SESSION['cid'] . '.php')) { ?>
+                <?php if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/c/chatrooms/archives/ROOM_' . $_SESSION['cid'] . '.php')) { ?>
                   <br>
                   <br>
-                  Messages are archived and can be viewed <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archive/ROOM_<?php say(strval($_SESSION['cid'])); ?>" target='_blank'>here</a>. <?php } ?>
+                  Messages are archived and can be viewed <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/chatrooms/archives/ROOM_<?php say(strval($_SESSION['cid'])); ?>" target='_blank'>here</a>. <?php } ?>
                 <!--You can restrict writing rights to only administrators and use this space as a bulletin board.-->
               </td>
 
