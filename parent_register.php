@@ -18,7 +18,7 @@ $_SESSION['page'] = "Parent Registration";
 $parent_verhash = $_GET["parent_verhash"];
 
 if (empty($parent_verhash)) {
-    toast("Error 88x.1g - The link you clicked on is no longer valid or you already created an account. Please contact us for assistance", "red");
+    toast("Error 88x.56g - The link you clicked on is no longer valid or you already created an account. Please contact us for assistance", "red");
     header('location: ' . $return_location);
     exit();
 }

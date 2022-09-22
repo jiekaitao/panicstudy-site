@@ -7,4 +7,4 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
 
-die($_SESSION['email'] . $_SESSION['password-stored']);
+die(getName($link, $tutee_id));

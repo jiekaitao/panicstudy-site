@@ -138,12 +138,12 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             <br>
             <br>
             <h4><b><span style='color: darkred;'>Because your child has never signed into their account yet, we don't have any information to give you.</span></b></h4>
-            <?php if($student['status'] === "unverified") { ?>
+            <?php if ($student['status'] === "unverified") { ?>
                 <br>
                 <br>
                 <b style='color: purple;'>
                     Your child has not verified their account yet. Please have them click the link in the email they received when they signed up.
-            </b>
+                </b>
             <?php } ?>
 
         <?php
@@ -264,6 +264,9 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <?php } else {  ?>
                                     <li>The <b>agreed time</b> for the session has not been set yet. Your child will coordinate a time & place with their group in the session group chat.</span></li>
                                 <?php } ?>
+                            <?php } ?>
+
+                            <?php if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/c/chatrooms/archive/SEP_ROOM_'.$sid.'.php')) { ?>
                                 <br>
                                 <br>
                                 <span>You can access your child's tutoring session's chatroom logs</span>
@@ -272,7 +275,9 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                 <br>
                                 <br>
                                 <hr>
-                        <?php }
+
+                            <?php }
+
                         } else { ?>
                             <b>Information about your child's tutoring session information will appear here while your child is tutoring or getting tutored.</b>
                         <?php } ?>
