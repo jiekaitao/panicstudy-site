@@ -15,7 +15,7 @@ if ($_GET['reason'] == "unverified") {
         You will not be able to use Panic Study until you verify your account.
         <br>
         <br>
-        If you need help on verifying your account, please <a 'https://".$_SERVER['HTTP_HOST']."/verification'> check out this article.</a>";
+        If you need help on verifying your account, please <a href='https://".$_SERVER['HTTP_HOST']."/verification'> check out this article.</a>";
 }
 
 
