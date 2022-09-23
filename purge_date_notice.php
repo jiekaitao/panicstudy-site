@@ -8,6 +8,14 @@ if ($_GET['reason'] == "under13") {
     $body = "Please ask your parent to create an account using the link we sent to his/her email address.<br><br>
         Because you are under 13, you will not be able to use Panic Study until your parent creates an account.";
 }
+
+if ($_GET['reason'] == "unverified") {
+    $title = "Your Account Needs to be Verified";
+    $body = "Please verify your account using the link we sent to your email address.<br><br>
+        You will not be able to use Panic Study until you verify your account.";
+}
+
+
 ?>
 
 <!-- HOME -->

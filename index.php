@@ -754,7 +754,4 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
   ?>
 
 
-
-
-
   <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>

@@ -112,15 +112,7 @@ if ($stmt = mysqli_prepare($link, $sql)) {
                 if ($refreshDataOverride || password_verify($password, $hashed_password)) {
 
                     if ($status == "unverified") {
-                        $_SESSION['red_general'] = "Sorry! You need to verify your account before you can log into your account. Please check your email or spam inbox for a link. Contact jietao@panicstudy.com if you are still having trouble.";
-
-                        $returnURL = $_SESSION['return-url'];
-
-                        if (isset($_SESSION['return-url'])) {
-                            header("Location: $returnURL");
-                        } else {
-                            header('location: https://' . $_SERVER["HTTP_HOST"] . '');
-                        }
+                        header('location: https://' . $_SERVER["HTTP_HOST"] . '/purge_date_notice?reason=unverified');
                         exit();
                     }
 
