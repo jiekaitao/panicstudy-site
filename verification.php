@@ -39,7 +39,7 @@ include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
           <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">How to Verify Your Account</h2>
             <br>
-            <p>You should see an email sent to your <b>inbox</b>. Since we are a small site, it might have landed in your <b>spam inbox.</b> Click on the link provided in the email. If you are having trouble verifying your account, please do not hesitate to <a href="contact" style='text-decoration: none;'>contact us</a> for account assistance. </p>
+            <p>You should see an email sent to your <b>inbox</b>. Please be sure to check your <b>spam inbox.</b> Click on the link provided in the email. If you are having trouble verifying your account, please do not hesitate to <a href="contact" style='text-decoration: none;'>contact us</a> for account assistance. </p>
             <br>
             <?php if ($_SESSION['loggedin']==true) { 
               if ($_SESSION['status']!="unverified") { ?>

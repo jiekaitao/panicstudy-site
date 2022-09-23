@@ -12,7 +12,10 @@ if ($_GET['reason'] == "under13") {
 if ($_GET['reason'] == "unverified") {
     $title = "Your Account Needs to be Verified";
     $body = "Please verify your account using the link we sent to your email address.<br><br>
-        You will not be able to use Panic Study until you verify your account.";
+        You will not be able to use Panic Study until you verify your account.
+        <br>
+        <br>
+        If you need help on verifying your account, please <a 'https://".$_SERVER['HTTP_HOST']."/verification'> check out this article.</a>";
 }
 
 
