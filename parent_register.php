@@ -171,10 +171,11 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                         <i class="fa-solid fa-eye-slash" id="togglePassword" style="position: relative; left: 385px; bottom: 50px; cursor: pointer;"></i>
                         <input type='hidden' name='parent_verhash' value='<?php say($parent_verhash); ?>'>
                         <br>
+                        <span style='color: darkred;'>By creating a parent's account, you are consenting to the collection of your child's data for the sole purposes of allowing us to provide your child tutoring services. </span>
+                        <br>
+                        <br>
                         <?php include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
                         <br>
-                        <br>
-                        <span style='color: darkred;'>By creating a parent's account, you are consenting to the collection of your child's data for the sole purposes of allowing us to provide your child tutoring services. </span>
                         <br>
                     </form>
 

@@ -120,15 +120,12 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 <center>
     <div class="container">
 
-
-
-            <h5><b style='color: black;'>Please provide us with your parent's email address.</b></h5>
-
+        <i>Because you are under 13, a parent/guardian will need to create an account.</i>
 
             <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/register.php" method="post">
                 <div class="form-group">
-
                     <br>
+                    <label for="parent_email" style='text-align: left;'><b>Parent's Email Address</b></label>
                     <input class="form-control" name="parent_email" type="email" placeholder='Ex. parent@gmail.com' style='width: 50%;'>
                 </div>
 
