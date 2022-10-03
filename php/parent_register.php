@@ -45,6 +45,18 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit();
 }
 
+//Check if email is already registered
+$stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
+$stmt->execute([$email]);
+$row = $stmt->fetch();
+$stmt->closeCursor();
+
+if(!empty($row)) {
+    toast("Sorry! That email is already registered", "red");
+    header("Location: $return_location");
+    exit();
+}
+
 //Check if password is between 8 and 24 characters
 if (strlen($password) < 8 || strlen($password) > 24) {
     toast("Password must be between 8 and 24 characters", "red");
