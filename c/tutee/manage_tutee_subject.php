@@ -761,7 +761,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
   <?php if (!$blocksettings) { ?>
-
+/*
 
     count = 0;
 
@@ -803,6 +803,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
   };
   // Remove navigation prompt
   window.onbeforeunload = null;
+  */
 </script>
 
 
