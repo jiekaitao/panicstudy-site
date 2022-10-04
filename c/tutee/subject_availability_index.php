@@ -1,4 +1,7 @@
 <?php
+
+die("Disabled page - 434tx");
+
 $blocksettings = false;
 session_start();
 $_SESSION['page'] = "Subject Tutee Sign Up";
