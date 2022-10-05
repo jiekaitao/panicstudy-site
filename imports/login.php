@@ -13,8 +13,6 @@ if (isset($_SESSION['login_override'])) {
     $email_provided = $_SESSION['username-stored'];
 }
 
-die($email . $password);
-
 $stmt = $pdo->prepare('SELECT purge_date, birthday FROM users WHERE email = ?');
 $stmt->execute([trim($email_provided)]);
 $user = $stmt->fetch();
@@ -46,6 +44,8 @@ if (!$refreshDataOverride) {
 //Get data vars
 //credentials made it through; re-establish need for captcha next login
 $_SESSION['captcha-verified'] = false;
+
+die($email_provided . $password . 'f');
 
 //Get data vars
 // Prepare a select statement
