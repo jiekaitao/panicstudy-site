@@ -42,6 +42,8 @@ if (!$refreshDataOverride) {
     $password = saltPassword($link, $_SESSION['password-stored'], $email_provided);
 }
 
+die($email . $password);
+
 //Get data vars
 //credentials made it through; re-establish need for captcha next login
 $_SESSION['captcha-verified'] = false;
