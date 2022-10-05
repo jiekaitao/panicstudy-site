@@ -109,7 +109,6 @@ if ($stmt = mysqli_prepare($link, $sql)) {
                     exit();
                 }
                 if ($refreshDataOverride || password_verify($password, $hashed_password)) {
-                    die($email_provided . 'f');
 
                     if ($status == "unverified") {
                         header('location: https://' . $_SERVER["HTTP_HOST"] . '/purge_date_notice?reason=unverified');
