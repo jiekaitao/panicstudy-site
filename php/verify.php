@@ -63,7 +63,6 @@ if (isset($_GET['verhash'])) {
                         toast("Success! Thanks for verifying.", "green");
                         
                         if($_SESSION['skip_login']) {
-                            die("test");
                             $_SESSION['login_override'] = true;
                             $_SESSION['skip_login'] = false;
                             $_SESSION['loginReqSource'] = "head";
