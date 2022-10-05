@@ -7,6 +7,13 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
 //require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
 
+
+
+$_SESSION["toast_sign_up"] = "true";
+$_SESSION['skip_login'] = true;
+
+
+
 if($_SESSION['skip_login']) {
     $_SESSION['login_override'] = true;
     $_SESSION['skip_login'] = false;
