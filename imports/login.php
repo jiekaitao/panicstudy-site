@@ -10,7 +10,6 @@ if ($_SESSION['loginReqSource'] == "head") {
 if (isset($_SESSION['login_override'])) {
     $email_provided = $_SESSION['email'];
     $suppress_toasts = true;
-    die($email_provided);
 } else {
     $email_provided = $_SESSION['username-stored'];
 }
