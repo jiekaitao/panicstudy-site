@@ -939,6 +939,17 @@ function endSEPsessionSAT($link, $session_id) {
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
+
+    try {
+        $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archives/SEP_ROOM_'.$session_id.'.php', "a");
+        $txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php');
+        fwrite($handle, $txt); 
+        fclose($handle); 
+    }
+    catch (exception $e) {
+        echo "Error: ".$e;
+    }
+
     
     $sid = $session_id;
     $cid = getClubIDfromSessionID($link, $session_id);
@@ -1046,7 +1057,17 @@ function endSEPsessionSUBJECT($pdo, $link, $session_id) {
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tuteesData.php");
-    
+
+    try {
+        $handle = fopen($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/archives/SEP_ROOM_'.$session_id.'.php', "a");
+        $txt = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/c/chatrooms/rooms/SEP_ROOM_'.$session_id.'.php');
+        fwrite($handle, $txt); 
+        fclose($handle); 
+    }
+    catch (exception $e) {
+        echo "Error: ".$e;
+    }
+
     $sid = $session_id;
     $cid = getClubIDfromSessionID($link, $sid);
 
