@@ -13,7 +13,8 @@ $current_time = time() - 2700;
 $time_limit = time() - 2592000;
 
 //Inputs are clean!
-$sql = 'SELECT club_id, session_id, survey_sent, agreed_time, time_stamp, id_tutee, id_tutor, tutee_survey_hash FROM sep_sessions WHERE agreed_time <= '.$current_time.' AND time_stamp > '.$time_limit.' AND status = "active" AND type = "SUBJECT"';
+//$sql = 'SELECT club_id, session_id, survey_sent, agreed_time, time_stamp, id_tutee, id_tutor, tutee_survey_hash FROM sep_sessions WHERE agreed_time <= '.$current_time.' AND time_stamp > '.$time_limit.' AND status = "active" AND type = "SUBJECT"';
+$sql = 'SELECT club_id, session_id, survey_sent, agreed_time, time_stamp, id_tutee, id_tutor, tutee_survey_hash FROM sep_sessions WHERE agreed_time <= '.$current_time.' AND status = "active" AND type = "SUBJECT"';
 
 $result = mysqli_query($link, $sql);
 
