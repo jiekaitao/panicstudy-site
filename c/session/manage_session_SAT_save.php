@@ -36,15 +36,6 @@ $old_row = $stmt->fetch();
 $stmt->closeCursor();
 
 
-//Check if $_POST['length'] is a two digit number and set $length to it
-if (isset($_POST['length']) && is_numeric($_POST['length']) && strlen($_POST['length']) === 2) {
-    $length = $_POST['length'];
-} else {
-    toast("Error 33x - Length is not a two digit number or not set", "red");
-    header("Location: " . $return_location);
-    exit();
-}
-
 //Check if location is set and trim to 500 characters
 if (isset($_POST['location'])) {
     $location = substr(trim($_POST['location']), 0, 500);
@@ -56,7 +47,6 @@ if (isset($_POST['location'])) {
 }
 
 //Check if time is set and interpret as unix time
-
 $time = strtotime(trim($_POST['time']));
 
 if(empty($time)) {
