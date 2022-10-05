@@ -219,7 +219,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
           <br>
           <br>
           <br>
-          <form action="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SUBJECT_save" method="post">
+          <form action="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/session/manage_session_SAT_save" method="post">
 
             <div style='position: absolute;'>
               <button class="continue-application" id='submit_button' type="submit" style="position: relative; bottom: 70px;" onclick="window.onbeforeunload = null;">
