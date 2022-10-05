@@ -8,7 +8,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
 
-$return_location = "https://" . $_SERVER["HTTP_HOST"] . "/c/session/manage_session_SUBJECT.php";
+$return_location = "https://" . $_SERVER["HTTP_HOST"] . "/c/session/manage_session_SAT.php";
 
 $uid = $_SESSION['id'];
 $sid = getLastSessionID($link, $uid);
