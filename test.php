@@ -12,6 +12,8 @@ if($_SESSION['skip_login']) {
     $_SESSION['skip_login'] = false;
     $_SESSION['loginReqSource'] = "head";
     require_once($_SERVER['DOCUMENT_ROOT']."/imports/login.php");
+} else {
+    die('fwreg');
 }
 
 header('location: https://'.$_SERVER["HTTP_HOST"].'/welcome');
