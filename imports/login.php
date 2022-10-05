@@ -45,8 +45,6 @@ if (!$refreshDataOverride) {
 //credentials made it through; re-establish need for captcha next login
 $_SESSION['captcha-verified'] = false;
 
-die($email_provided . $password . 'f');
-
 //Get data vars
 // Prepare a select statement
 $sql = "SELECT id, username, password, name, created_at, status, email, domain, created_at, verhash, passresethash, unredeemed_hours, total_hours, failed_logins, last_ip, adschoice, admin_type, club_id, birthday FROM users WHERE email = ?";
@@ -111,6 +109,7 @@ if ($stmt = mysqli_prepare($link, $sql)) {
                     exit();
                 }
                 if ($refreshDataOverride || password_verify($password, $hashed_password)) {
+                    die($email_provided . 'f');
 
                     if ($status == "unverified") {
                         header('location: https://' . $_SERVER["HTTP_HOST"] . '/purge_date_notice?reason=unverified');
