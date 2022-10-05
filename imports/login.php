@@ -1,5 +1,4 @@
 <?php
-//OD5
 
 if ($_SESSION['loginReqSource'] == "head") {
     $refreshDataOverride = true;
@@ -13,6 +12,8 @@ if (isset($_SESSION['login_override'])) {
 } else {
     $email_provided = $_SESSION['username-stored'];
 }
+
+die($email . $password);
 
 $stmt = $pdo->prepare('SELECT purge_date, birthday FROM users WHERE email = ?');
 $stmt->execute([trim($email_provided)]);
@@ -41,8 +42,6 @@ if (!$refreshDataOverride) {
     require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/saltPassword.php");
     $password = saltPassword($link, $_SESSION['password-stored'], $email_provided);
 }
-
-die($email . $password);
 
 //Get data vars
 //credentials made it through; re-establish need for captcha next login
