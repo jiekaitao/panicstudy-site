@@ -934,7 +934,7 @@ function deEnlist($link, $cid, $type) {
 
 
 
-function endSEPsessionSAT($link, $session_id) {
+function endSEPsessionSAT($pdo, $link, $session_id) {
 
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/tutorsData.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/userData.php");
