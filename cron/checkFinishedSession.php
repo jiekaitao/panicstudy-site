@@ -86,7 +86,7 @@ while($row = mysqli_fetch_assoc($result)){
 
     $session_idv = $row['session_id'];
 
-    endSEPsessionSAT($link, $session_idv);
+    endSEPsessionSAT($pdo, $link, $session_idv);
 
     echo "Ended an SAT session";
     echo "<br>";
