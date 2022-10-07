@@ -731,7 +731,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                   $stmt->execute([$_SESSION['cid']]);
 
                   $number_of_rows = $stmt->rowCount();
-                  if (false) {
+                  if ($number_of_rows !== 0) {
 
                     while ($row = $stmt->fetch()) { ?>
                       <tr>
