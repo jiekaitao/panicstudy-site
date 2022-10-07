@@ -15,7 +15,157 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 ?>
 
 
+<!-- MUST INCLUDE THESE EXTRA CDN IMPORTS FOR AUTOCOMPLETE -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.css" />
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
 <style>
+  .modal-btn:checked+label,
+  .modal-btn:not(:checked)+label {
+    position: relative;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 2;
+    height: 50px;
+    transition: all 200ms linear;
+    border-radius: 4px;
+    width: 240px;
+    letter-spacing: 1px;
+    display: -webkit-inline-flex;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    -webkit-align-items: center;
+    -moz-align-items: center;
+    -ms-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    -moz-justify-content: center;
+    -ms-justify-content: center;
+    justify-content: center;
+    -ms-flex-pack: center;
+    text-align: center;
+    -ms-flex-item-align: center;
+    align-self: center;
+    border: none;
+    cursor: pointer;
+    background-color: #102770;
+    color: #ffeba7;
+    box-shadow: 0 12px 35px 0 rgba(16, 39, 112, .25);
+  }
+
+  .modal-btn:not(:checked)+label:hover {
+    background-color: #ffeba7;
+    color: #102770;
+  }
+
+  .modal-btn:checked+label .uil,
+  .modal-btn:not(:checked)+label .uil {
+    margin-left: 10px;
+    font-size: 18px;
+  }
+
+  .modal-btn:checked+label:after,
+  .modal-btn:not(:checked)+label:after {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 110;
+    width: 120px;
+    border-radius: 3px;
+    height: 90px;
+    text-align: center;
+    line-height: 30px;
+    font-size: 18px;
+    background-color: #ffeba7;
+    color: #102770;
+    font-family: 'unicons';
+    /* content: ''; */
+    box-shadow: 0 12px 25px 0 rgba(16, 39, 112, .25);
+    transition: all 200ms linear;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+  }
+
+  .modal-btn:checked+label:hover:after,
+  .modal-btn:not(:checked)+label:hover:after {
+    background-color: #102770;
+    color: #ffeba7;
+  }
+
+  .modal-btn:checked+label:after {
+    transition: opacity 300ms 300ms ease, transform 300ms 300ms ease, background-color 250ms linear, color 250ms linear;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .modal {
+    position: fixed;
+    display: block;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -ms-flex-pack: center;
+    justify-content: center;
+    margin: 0 auto;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    overflow-x: hidden;
+    background-color: rgba(31, 32, 41, .75);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 250ms 700ms ease;
+  }
+
+  .modal-btn:checked~.modal {
+    pointer-events: auto;
+    opacity: 1;
+    transition: all 300ms ease-in-out;
+  }
+
+  .modal-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    background-color: #fff;
+    -ms-flex-item-align: center;
+    align-self: center;
+    box-shadow: 0 12px 25px 0 rgba(199, 175, 189, .25);
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 250ms 250ms ease, transform 300ms 250ms ease;
+    max-width: 1600px;
+  }
+
+  .modal-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .modal-wrap p {
+    padding: 20px 30px 0 30px;
+  }
+
+  .modal-btn:checked~.modal .modal-wrap {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 250ms 500ms ease, transform 350ms 500ms ease;
+  }
+
+
   .wobble-hor-bottom {
     -webkit-animation: wobble-hor-bottom .6s 1 both;
     animation: wobble-hor-bottom .6s 1 both
@@ -96,7 +246,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 
 
-  #myInput {
+  #myInput3 {
     background-image: url('https://www.w3schools.com/css/searchicon.png');
     /* Add a search icon to input */
     background-position: 10px 12px;
@@ -115,7 +265,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
     /* Add some space below the input */
   }
 
-  #myTable {
+  #myTable3 {
     border-collapse: collapse;
     /* Collapse borders */
     width: 100%;
@@ -126,21 +276,21 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
     /* Increase font-size */
   }
 
-  #myTable th,
-  #myTable td {
+  #myTable3 th,
+  #myTable3 td {
     text-align: left;
     /* Left-align text */
     padding: 12px;
     /* Add padding */
   }
 
-  #myTable tr {
+  #myTable3 tr {
     /* Add a bottom border to all table rows */
     border-bottom: 1px solid #ddd;
   }
 
-  #myTable tr.header,
-  #myTable tr:hover {
+  #myTable3 tr.header,
+  #myTable3 tr:hover {
     /* Add a grey background color to the table header and on hover */
     background-color: #f1f1f1;
   }
@@ -163,6 +313,13 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
   tr:nth-child(even) {
     background-color: #dddddd;
+  }
+
+  .pane {
+    display: inline-block;
+    overflow-y: scroll;
+    max-height: 600px;
+    width: 1170px;
   }
 </style>
 
@@ -319,6 +476,8 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
               <td><b>Tutoring Settings</b></td>
               <td></td>
             </tr>
+
+
 
             <tr style='background-color: white;'>
               <td><b>Whitelist Student Tutors</b></td>
@@ -544,15 +703,118 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
           </form>
         </table>
 
+        <br>
+
+
+        <div class="section full-height">
+          <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn" />
+          <label for="modal-btn" style='width: 100.5%; background-color: #2cbe4e;'>MANUALLY ADD, EDIT, OR DELETE TUTORING SESSIONS <span style='opacity: 0;'>ff</span><i class="fa-solid fa-gear"></i></label>
+          <div class="modal">
+            <div class="modal-wrap">
+              <div style='margin: 50px;'>
+                <input type="text" style='width: 94.75%;' id="myInput3" onkeyup="myFunction3()" placeholder="Search for names..">
+                <table id="myTable3">
+                  <tr class="header">
+                    <th style="width:32.5%;">Tutor(s)</th>
+                    <th style="width:32.5%;">Tutee(s)</th>
+                    <th style="width:17.5%;">Date Created</th>
+                    <th style="width:8.75%;">Type</th>
+                    <th style="width:8.75%;">Delete?</th>
+                  </tr>
+
+                  <br>
+                  <br>
+
+                  <?php
+
+                  $stmt = $pdo->prepare('SELECT session_id FROM sep_sessions WHERE status="active" AND club_id = ? ORDER BY time_stamp DESC');
+                  $stmt->execute([$_SESSION['cid']]);
+
+                  $number_of_rows = $stmt->rowCount();
+                  if ($number_of_rows === 0) {
+
+                    while ($row = $stmt->fetch()) { ?>
+                      <tr>
+                        <?php
+
+                        $sidv = $row['session_id'];
+                        $session_typev = getSessionType($link, $sidv);
+
+
+                        if (($session_typev == "SAT") || ($session_typev == "ACT")) {
+                          $math_tutor = getSessionMathTutor($link, $sidv);
+                          $grammar_tutor = getSessionGrammarTutor($link, $sidv);
+                          $tutee_id_arr = getTuteeIDarray($link, $sidv);
+
+                        ?>
+
+
+
+                          <td><?php say(getName($link, $math_tutor)); ?> (Math Tutor) and <?php say(getName($link, $grammar_tutor)); ?> (Grammar Tutor)</td>
+                          <td><?php
+                              foreach ($tutee_id_arr as $tutee_id) {
+                                say(getName($link, $tutee_id));
+                                echo "<br>";
+                              }
+                              ?></td>
+                          <td><?php say(date('m/d/Y', getSessionCreationTime($link, $sidv))); ?></td>
+                          <td>SAT</td>
+                          <td>
+                            <center><span style="position: relative; top: 12px;">DELETE</span></span></center></a>
+                          </td>
+
+
+
+                        <?php } elseif ($session_typev == "SUBJECT") {
+                          $tutor = getTutorID($link, $sidv);
+                          $tutee = getTuteeID($link, $sidv);
+                          $subject = getSubjectsList($link, $_SESSION['cid'])[getSubject($link, $sid)]['S'];
+                        ?>
+
+
+                          <td><?php say($tutor); ?></td>
+                          <td><?php say($tutee); ?></td>
+                          <td><?php say(date('m/d/Y', getSessionCreationTime($link, $sidv))); ?></td>
+                          <td>Subject <?php say($subject); ?></td>
+                          <td>
+                            <center><span style="position: relative; top: 12px;">DELETE</span></span></center></a>
+                          </td>
+
+
+
+
+                      <?php }
+                      } ?>
+
+                      </tr>
+
+                    <?php
+                  } else { ?>
+
+                      <tr>
+                        <td colspan='6'>
+                          <center>There are no active tutoring sessions</center>
+                        </td>
+                      </tr>
+
+                    <?php } ?>
+                </table>
+                <br>
+              </div>
+
+              <center>
+                <label for="modal-btn"><span style='height: 40px; width: 480px; border-radius: 8px; border-style: solid; cursor:pointer;' class="label bg-gray text-uppercase"><span style='position: relative; top: 14px;'>CLOSE</span></span></label>
+              </center>
+              <br>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <br>
     </div>
-
-
   </div>
   </div>
 </section>
+
 
 <!--section class="site-section bg-light">
 <div class="container">
@@ -566,6 +828,28 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 
 <script>
+  function myFunction3() {
+    // Declare variables 
+    var input, filter, table, tr, td, i, txtValue;
+    input = document.getElementById("myInput3");
+    filter = input.value.toUpperCase();
+    table = document.getElementById("myTable3");
+    tr = table.getElementsByTagName("tr");
+
+    // Loop through all table rows, and hide those who don't match the search query
+    for (i = 0; i < tr.length; i++) {
+      td = tr[i].getElementsByTagName("td")[0];
+      if (td) {
+        txtValue = td.textContent || td.innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+          tr[i].style.display = "";
+        } else {
+          tr[i].style.display = "none";
+        }
+      }
+    }
+  }
+
   function checkWhitelist() {
 
     //if enable_whitelist is checked

@@ -24,6 +24,154 @@ $club_id = $_SESSION['cid'];
 
 
 <style>
+  .modal-btn:checked+label,
+  .modal-btn:not(:checked)+label {
+    position: relative;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 2;
+    height: 50px;
+    transition: all 200ms linear;
+    border-radius: 4px;
+    width: 240px;
+    letter-spacing: 1px;
+    display: -webkit-inline-flex;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    -webkit-align-items: center;
+    -moz-align-items: center;
+    -ms-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    -moz-justify-content: center;
+    -ms-justify-content: center;
+    justify-content: center;
+    -ms-flex-pack: center;
+    text-align: center;
+    -ms-flex-item-align: center;
+    align-self: center;
+    border: none;
+    cursor: pointer;
+    background-color: #102770;
+    color: #ffeba7;
+    box-shadow: 0 12px 35px 0 rgba(16, 39, 112, .25);
+  }
+
+  .modal-btn:not(:checked)+label:hover {
+    background-color: #ffeba7;
+    color: #102770;
+  }
+
+  .modal-btn:checked+label .uil,
+  .modal-btn:not(:checked)+label .uil {
+    margin-left: 10px;
+    font-size: 18px;
+  }
+
+  .modal-btn:checked+label:after,
+  .modal-btn:not(:checked)+label:after {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 110;
+    width: 120px;
+    border-radius: 3px;
+    height: 90px;
+    text-align: center;
+    line-height: 30px;
+    font-size: 18px;
+    background-color: #ffeba7;
+    color: #102770;
+    font-family: 'unicons';
+    /* content: ''; */
+    box-shadow: 0 12px 25px 0 rgba(16, 39, 112, .25);
+    transition: all 200ms linear;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+  }
+
+  .modal-btn:checked+label:hover:after,
+  .modal-btn:not(:checked)+label:hover:after {
+    background-color: #102770;
+    color: #ffeba7;
+  }
+
+  .modal-btn:checked+label:after {
+    transition: opacity 300ms 300ms ease, transform 300ms 300ms ease, background-color 250ms linear, color 250ms linear;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .modal {
+    position: fixed;
+    display: block;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -ms-flex-pack: center;
+    justify-content: center;
+    margin: 0 auto;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    overflow-x: hidden;
+    background-color: rgba(31, 32, 41, .75);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 250ms 700ms ease;
+  }
+
+  .modal-btn:checked~.modal {
+    pointer-events: auto;
+    opacity: 1;
+    transition: all 300ms ease-in-out;
+  }
+
+  .modal-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    background-color: #fff;
+    -ms-flex-item-align: center;
+    align-self: center;
+    box-shadow: 0 12px 25px 0 rgba(199, 175, 189, .25);
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 250ms 250ms ease, transform 300ms 250ms ease;
+    max-width: 400px;
+
+  }
+
+  .modal-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .modal-wrap p {
+    padding: 20px 30px 0 30px;
+  }
+
+  .modal-btn:checked~.modal .modal-wrap {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 250ms 500ms ease, transform 350ms 500ms ease;
+  }
+
+
+
   .wobble-hor-bottom {
     -webkit-animation: wobble-hor-bottom .6s 1 both;
     animation: wobble-hor-bottom .6s 1 both
@@ -430,7 +578,7 @@ $club_id = $_SESSION['cid'];
 
           <form action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/saveSubjectSettings.php" method="post">
 
-            
+
             <div style='position: absolute;'>
               <button class="continue-application" id='submit_button' type="submit" style="position: relative; left: 985px; bottom: 70px;" onclick="window.onbeforeunload = null;">
                 <div>
