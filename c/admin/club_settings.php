@@ -709,6 +709,9 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
         <div class="section full-height">
           <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn" />
           <label for="modal-btn" style='width: 100.5%; background-color: #2cbe4e;'>MANUALLY ADD, EDIT, OR DELETE TUTORING SESSIONS <span style='opacity: 0;'>ff</span><i class="fa-solid fa-gear"></i></label>
+                      
+          <span id='modal-btn-notification'>Please save your current settings before managing your club's tutoring sessions.</span>
+
           <div class="modal">
             <div class="modal-wrap">
               <div style='margin: 50px;'>
@@ -777,7 +780,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                           <td><?php say(date('m/d/Y', getSessionCreationTime($link, $sidv))); ?></td>
                           <td>Subject Session <br><br><i><?php say($subject); ?></i></td>
                           <td>
-                          <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?id=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
+                            <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?id=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
                           </td>
 
 
@@ -828,6 +831,11 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 
 <script>
+
+//Hide modal-btn-notification
+document.getElementById("modal-btn-notification").style.display = "none";
+
+
   function myFunction3() {
     // Declare variables 
     var input, filter, table, tr, td, i, txtValue;
@@ -931,6 +939,16 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
       })
 
     }
+
+      //Disable modal_btn
+      document.getElementById("modal-btn").disabled = true;
+      document.getElementById("modal-btn").style.opacity = "0.3";
+      document.getElementById("modal-btn").style.cursor = "not-allowed";
+      document.getElementById("modal-btn").style.pointerEvents = "none";
+
+      //Show modal-btn-notification
+      document.getElementById("modal-btn-notification").style.display = "block";
+
     count++;
   }
 
@@ -942,6 +960,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
   window.onbeforeunload = function() {
     return true;
   };
+
   // Remove navigation prompt
   window.onbeforeunload = null;
 </script>
