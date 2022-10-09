@@ -734,7 +734,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                   if ($number_of_rows !== 0) {
 
                     while ($row = $stmt->fetch()) { ?>
-                      <tr>
+                      <tr style='background-color: white;'>
                         <?php
 
                         $sidv = $row['session_id'];
@@ -772,10 +772,10 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                         ?>
 
 
-                          <td><?php say($tutor); ?></td>
-                          <td><?php say($tutee); ?></td>
+                          <td><?php say(getName($link, $tutor)); ?></td>
+                          <td><?php say(getName($link, $tutee)); ?></td>
                           <td><?php say(date('m/d/Y', getSessionCreationTime($link, $sidv))); ?></td>
-                          <td>Subject <?php say($subject); ?></td>
+                          <td>Subject Session <br><br><i><?php say($subject); ?></i></td>
                           <td>
                             <center><span style="position: relative; top: 12px;">DELETE</span></span></center></a>
                           </td>
