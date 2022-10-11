@@ -6,3 +6,5 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/clubsData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/pspData.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/saltPassword.php");
+
+?>

@@ -632,7 +632,7 @@ $club_id = $_SESSION['cid'];
 
                         <td><input type='text' style='margin: 15px; padding: 10px; border-radius: 5px; border-width: 1px; border-style: solid; width: 350px;' id="<?php say($i . ".S") ?>" name='<?php say($i . "_S") ?>' value='<?php say($subject_arr['S']); ?>' placeholder='Ex. Algebra I (CP / H) (Required)'></td>
                         <td>
-                          <textarea type='text' cols='50' style='margin: 15px; padding: 10px; border-radius: 5px; border-width: 1px;' name='<?php say($i . "_D") ?>' id="<?php say($i . ".D") ?>" placeholder='Ex. Recommended good understanding of Algebra II. (Required)'><?php say($subject_arr['D']); ?></textarea>
+                          <textarea type='text' cols='50' style='margin: 15px; padding: 10px; border-radius: 5px; border-width: 1px;' name='<?php say($i . "_D") ?>' id="<?php say($i . ".D") ?>" placeholder='Ex. Recommended good understanding of Algebra II.'><?php say($subject_arr['D']); ?></textarea>
                         </td>
                         <td><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_subject?subject_id=<?php say($i); ?>"><button type="button" id='<?php say($i . '.delete_button'); ?>' class="btn" style="max-height: 80px; width: 90px; background-color: darkred; position: relative; left: 25px; bottom: 6px;"><span style='color: white;'>Delete</span></button></a></td>
                       </tr>

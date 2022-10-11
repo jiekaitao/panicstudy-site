@@ -137,7 +137,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
     margin-top: 20px;
     margin-bottom: 20px;
     border-radius: 4px;
-    overflow: hidden;
+    /*overflow: hidden;*/
     padding-bottom: 20px;
     background-color: #fff;
     -ms-flex-item-align: center;
@@ -146,7 +146,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
     opacity: 0;
     transform: scale(0.6);
     transition: opacity 250ms 250ms ease, transform 300ms 250ms ease;
-    max-width: 1600px;
+    max-width: 1500px;
   }
 
   .modal-wrap img {
@@ -318,7 +318,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
   .pane {
     display: inline-block;
     overflow-y: scroll;
-    max-height: 600px;
+    max-height: 400px;
     width: 1170px;
   }
 </style>
@@ -707,115 +707,217 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 
         <div class="section full-height">
-          <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn" />
-          <label for="modal-btn" style='width: 100.5%; background-color: #2cbe4e;'>MANUALLY ADD, EDIT, OR DELETE TUTORING SESSIONS <span style='opacity: 0;'>ff</span><i class="fa-solid fa-gear"></i></label>
-                      
-          <span id='modal-btn-notification'>Please save your current settings before managing your club's tutoring sessions.</span>
 
-          <div class="modal">
-            <div class="modal-wrap">
-              <div style='margin: 50px;'>
-                <input type="text" style='width: 94.75%;' id="myInput3" onkeyup="myFunction3()" placeholder="Search for names..">
-                <table id="myTable3">
-                  <tr class="header">
-                    <th style="width:32.5%;">Tutor(s)</th>
-                    <th style="width:32.5%;">Tutee(s)</th>
-                    <th style="width:17.5%;">Date Created</th>
-                    <th style="width:8.75%;">Type</th>
-                    <th style="width:8.75%;">Delete?</th>
-                  </tr>
+          <span style='color: darkred;' id='modal-btn-notification'>Please save your current settings before managing your club's tutoring sessions.
+            <br>
+            <br></span>
+
+          <div id='modal-open-btn'>
+            <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn" />
+            <label for="modal-btn" style='width: 100.5%; background-color: #2cbe4e;'>MANUALLY ADD, EDIT, OR DELETE TUTORING SESSIONS <span style='opacity: 0;'>ff</span><i class="fa-solid fa-gear"></i></label>
+
+            <div class="modal">
+              <div class="modal-wrap">
+                <div style='margin: 50px;'>
+                  <input type="text" style='width: 94.75%;' id="myInput3" onkeyup="myFunction3()" placeholder="Search for tutors..">
+                  <table id="myTable3">
+                    <tr class="header">
+                      <th style="width:25%;">Tutor(s)</th>
+                      <th style="width:25%;">Tutee(s)</th>
+                      <th style="width:15%;">Date Created</th>
+                      <th style="width:18%;">Type</th>
+                      <th style="width:17%;">Delete?</th>
+                    </tr>
+
+                    <br>
+                    <br>
+
+                    <?php
+
+                    $stmt = $pdo->prepare('SELECT session_id FROM sep_sessions WHERE status="active" AND club_id = ? ORDER BY time_stamp DESC');
+                    $stmt->execute([$_SESSION['cid']]);
+
+                    $number_of_rows = $stmt->rowCount();
+                    if ($number_of_rows !== 0) {
+
+                      while ($row = $stmt->fetch()) { ?>
+                        <tr style='background-color: white;'>
+                          <?php
+
+                          $sidv = $row['session_id'];
+                          $session_typev = getSessionType($link, $sidv);
+
+
+                          if (($session_typev == "SAT") || ($session_typev == "ACT")) {
+                            $math_tutor = getSessionMathTutor($link, $sidv);
+                            $grammar_tutor = getSessionGrammarTutor($link, $sidv);
+                            $tutee_id_arr = getTuteeIDarray($link, $sidv);
+
+                          ?>
+
+
+
+                            <td><?php say(getName($link, $math_tutor)); ?> (Math Tutor) and <?php say(getName($link, $grammar_tutor)); ?> (Grammar Tutor)</td>
+                            <td><?php
+                                foreach ($tutee_id_arr as $tutee_id) {
+                                  say(getName($link, $tutee_id));
+                                  echo "<br>";
+                                }
+                                ?></td>
+                            <td><?php say(date('m/d/Y', getSessionCreationTime($link, $sidv))); ?></td>
+                            <td>SAT</td>
+                            <td>
+                              <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?id=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
+                            </td>
+
+
+
+                          <?php } elseif ($session_typev == "SUBJECT") {
+                            $tutor = getTutorID($link, $sidv);
+                            $tutee = getTuteeID($link, $sidv);
+                            $subject = getSubjectsList($link, $_SESSION['cid'])[getSubject($link, $sid)]['S'];
+                          ?>
+
+
+                            <td><?php say(getName($link, $tutor)); ?></td>
+                            <td><?php say(getName($link, $tutee)); ?></td>
+                            <td><?php say(date('m/d/Y', getSessionCreationTime($link, $sidv))); ?></td>
+                            <td>Subject Session <br><br><i><?php say($subject); ?></i></td>
+                            <td>
+                              <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?id=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
+                            </td>
+
+
+
+
+                        <?php }
+                        } ?>
+
+                        </tr>
+
+                      <?php
+                    } else { ?>
+
+                        <tr>
+                          <td colspan='6'>
+                            <center>There are no active tutoring sessions</center>
+                          </td>
+                        </tr>
+
+                      <?php } ?>
+                  </table>
+                  <br>
+
 
                   <br>
                   <br>
 
                   <?php
+                  $as = getSubjectsList($link, $_SESSION['cid']);
+                  $count_active = 0;
+                  foreach ($as as $subject_arr) {
+                    if ($subject_arr['A'] == 1) {
+                      $count_active++;
+                    }
+                  }
 
-                  $stmt = $pdo->prepare('SELECT session_id FROM sep_sessions WHERE status="active" AND club_id = ? ORDER BY time_stamp DESC');
-                  $stmt->execute([$_SESSION['cid']]);
-
-                  $number_of_rows = $stmt->rowCount();
-                  if ($number_of_rows !== 0) {
-
-                    while ($row = $stmt->fetch()) { ?>
-                      <tr style='background-color: white;'>
-                        <?php
-
-                        $sidv = $row['session_id'];
-                        $session_typev = getSessionType($link, $sidv);
-
-
-                        if (($session_typev == "SAT") || ($session_typev == "ACT")) {
-                          $math_tutor = getSessionMathTutor($link, $sidv);
-                          $grammar_tutor = getSessionGrammarTutor($link, $sidv);
-                          $tutee_id_arr = getTuteeIDarray($link, $sidv);
-
-                        ?>
+                  if ($count_active > 0) { ?>
+                    <form>
+                      <hr>
+                      <span>Follow the form below to manually create a subject tutoring session.</span>
+                      <br>
+                      <span>Your tutor and tutee cannot be in an active session.</span>
+                      <hr>
+                      <br>
+                      <div style='display: flex; align-items: stretch;'>
 
 
 
-                          <td><?php say(getName($link, $math_tutor)); ?> (Math Tutor) and <?php say(getName($link, $grammar_tutor)); ?> (Grammar Tutor)</td>
-                          <td><?php
-                              foreach ($tutee_id_arr as $tutee_id) {
-                                say(getName($link, $tutee_id));
-                                echo "<br>";
+                        <div>
+                          <label for="tutor_email"><b>Tutor's Email</b> <span style='color: red;'>*</span></label>
+                          <input type='email' class="form-control" style='width: 350px;' id='tutor_email' name="tutor_email" placeholder="Tutor's Email"></a>
+
+                          <script type="text/javascript">
+                            $(function() {
+                              $("#tutor_email").autocomplete({
+                                source: "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/autocomplete_users.php",
+                              });
+                            });
+                          </script>
+
+
+                        </div>
+
+                        <div style='margin-left: 50px;'>
+                          <label for="tutee_email"><b>Tutee's Email</b> <span style='color: red;'>*</span></label>
+                          <input type='email' class="form-control" style='width: 350px;' id='tutee_email' name="tutee_email" placeholder="Tutee's Email"></a>
+
+                          <script type="text/javascript">
+                            $(function() {
+                              $("#tutee_email").autocomplete({
+                                source: "https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/autocomplete_users.php",
+                              });
+                            });
+                          </script>
+
+
+                        </div>
+
+                        <div style='margin-left: 50px;'>
+                          <label for="subject_select"><b>Subject</b> <span style='color: red;'>*</span></label>
+                          <br>
+                          <select class="minimal" name="subject" id='subject_select' style='max-width: 280px;'>
+                            <option value=''></option>
+                            <?php
+                            $i = 0;
+                            foreach ($as as $subject) {
+                              if ($subject['A'] == 1) { ?>
+                                <option value='<?php echo $i; ?>'><?php say($subject['S']); ?></option>
+                            <?php
                               }
-                              ?></td>
-                          <td><?php say(date('m/d/Y', getSessionCreationTime($link, $sidv))); ?></td>
-                          <td>SAT</td>
-                          <td>
-                            <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?id=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
-                          </td>
+                            }
+                            $i++; ?>
+                          </select>
+                        </div>
+
+                        <div style='margin-left: 50px; margin-top: 30px;'>
+                          <span style='height: 40px; width: 140px; border-radius: 8px; border-style: solid; cursor:pointer;' class="label text-uppercase" style='background-color: gray;' id='create-button'>
+                            <div style='margin: 10px;'>CREATE SESSION <i class="fa-solid fa-arrow-right"></i></div>
+                          </span>
+                        </div>
 
 
 
-                        <?php } elseif ($session_typev == "SUBJECT") {
-                          $tutor = getTutorID($link, $sidv);
-                          $tutee = getTuteeID($link, $sidv);
-                          $subject = getSubjectsList($link, $_SESSION['cid'])[getSubject($link, $sid)]['S'];
-                        ?>
+                      </div>
+                    </form>
 
-
-                          <td><?php say(getName($link, $tutor)); ?></td>
-                          <td><?php say(getName($link, $tutee)); ?></td>
-                          <td><?php say(date('m/d/Y', getSessionCreationTime($link, $sidv))); ?></td>
-                          <td>Subject Session <br><br><i><?php say($subject); ?></i></td>
-                          <td>
-                            <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?id=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
-                          </td>
+                  <?php } else { ?>
+                    <span style='color: red;'>Because your club does not have any tutorable subjects, you cannot manually create a subject session.</span>
+                  <?php } ?>
 
 
 
+                  <br>
+                  <br>
 
-                      <?php }
-                      } ?>
 
-                      </tr>
 
-                    <?php
-                  } else { ?>
+                </div>
 
-                      <tr>
-                        <td colspan='6'>
-                          <center>There are no active tutoring sessions</center>
-                        </td>
-                      </tr>
 
-                    <?php } ?>
-                </table>
+
+
+
+                <center>
+                  <label for="modal-btn"><span style='height: 40px; width: 480px; border-radius: 8px; border-style: solid; cursor:pointer;' class="label bg-gray text-uppercase"><span style='position: relative; top: 14px;'>CLOSE</span></span></label>
+                </center>
                 <br>
               </div>
-
-              <center>
-                <label for="modal-btn"><span style='height: 40px; width: 480px; border-radius: 8px; border-style: solid; cursor:pointer;' class="label bg-gray text-uppercase"><span style='position: relative; top: 14px;'>CLOSE</span></span></label>
-              </center>
-              <br>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-  </div>
 </section>
 
 
@@ -831,9 +933,21 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 
 <script>
+  //Function checkFilledOut Check if tutor_email and tutee_email and subject_select fields has text in it
+  function checkFilledOut() {
+    var tutor_email = document.getElementById('tutor_email').value;
+    var tutee_email = document.getElementById('tutee_email').value;
+    var subject_select = document.getElementById('subject_select').value;
 
-//Hide modal-btn-notification
-document.getElementById("modal-btn-notification").style.display = "none";
+    if (tutor_email == "" || tutee_email == "" || subject_select == "") {
+      document.getElementById('create-button').style.backgroundColor = '#d2d6de';
+    } else {
+      document.getElementById('create-button').style.backgroundColor = '#00a65a';
+    }
+  }
+
+  //Hide modal-btn-notification
+  document.getElementById("modal-btn-notification").style.display = "none";
 
 
   function myFunction3() {
@@ -897,6 +1011,7 @@ document.getElementById("modal-btn-notification").style.display = "none";
     checkWhitelist();
     checkSAT();
     checkSubject();
+    checkFilledOut();
   }, 300);
 
 
@@ -905,7 +1020,7 @@ document.getElementById("modal-btn-notification").style.display = "none";
 
   <?php
 
-  for ($i = 1; $i <= 6; $i++) { ?>
+  for ($i = 1; $i <= 5; $i++) { ?>
 
     const <?php echo 'setting' . $i; ?> = document.getElementById('<?php echo 'setting' . $i; ?>');
 
@@ -940,20 +1055,22 @@ document.getElementById("modal-btn-notification").style.display = "none";
 
     }
 
-      //Disable modal_btn
-      document.getElementById("modal-btn").disabled = true;
-      document.getElementById("modal-btn").style.opacity = "0.3";
-      document.getElementById("modal-btn").style.cursor = "not-allowed";
-      document.getElementById("modal-btn").style.pointerEvents = "none";
+    //Disable modal_btn
+    document.getElementById("modal-open-btn").disabled = true;
+    document.getElementById("modal-open-btn").style.opacity = "0.3";
+    document.getElementById("modal-open-btn").style.cursor = "not-allowed";
+    document.getElementById("modal-open-btn").style.pointerEvents = "none";
 
-      //Show modal-btn-notification
-      document.getElementById("modal-btn-notification").style.display = "block";
+    //Show modal-btn-notification and set opacity to 1
+    document.getElementById("modal-btn-notification").style.display = "block";
+    document.getElementById("modal-btn-notification").style.opacity = "1.0";
 
     count++;
   }
 
+  myTable = document.getElementById("myTable");
 
-  document.addEventListener('keypress', getEventType, false); // second
+  myTable.addEventListener('keypress', getEventType, false); // second
 
 
   // Enable navigation prompt

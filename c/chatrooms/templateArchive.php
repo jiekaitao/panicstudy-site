@@ -30,4 +30,6 @@ if(($_SESSION['cid'] != $roomNumber) && (($_SESSION['status'] !== "admin") || ($
 <html>
 <div style='color: red;'>
 This temporary archive is only accessible to administrators from your study club.
+
+If you see this, you have administrative privileges.
 </div>
