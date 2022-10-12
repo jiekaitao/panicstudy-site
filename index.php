@@ -651,20 +651,20 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
       <div class="row mb-5">
 
         <div class="col-md-6 col-lg-4 mb-6">
-          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat"><img src="https://jiekaitao.github.io/assets/ps-img/index_subject.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
-          <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat" class="text-black">Peer Subject Tutoring</a></h3>
-          <div>Peer Tutoring <span class="mx-2">|</span> Click-To-Deploy</div>
+          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subject"><img src="https://jiekaitao.github.io/assets/ps-img/index_subject.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
+          <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subject" class="text-black">Peer Subject Tutoring</a></h3>
+          <div>Peer Tutoring <span class="mx-2">|</span> One-on-one</div>
         </div>
         <div class="col-md-6 col-lg-4 mb-6">
           <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"><img src="https://jiekaitao.github.io/assets/ps-img/portal_demo.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
           <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="text-black">Visit the Portal</a></h3>
-          <div>Portal <span class="mx-2">|</span> Peer Tutoring, Class Help Listings, and More!</div>
+          <div>Portal <span class="mx-2">|</span> Peer Tutoring and Class Help Listings</div>
         </div>
 
         <div class="col-md-6 col-lg-3 mb-6" style='width: 1000px; height: auto;'>
-          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/navigation"><img src="https://jiekaitao.github.io/assets/ps-img/index_sat_training.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
-          <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/navigation" class="text-black">SAT Tips</a></h3>
-          <div>How to <span class="mx-2">|</span> "Cheat" w/ Your Calculator!</div>
+          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat"><img src="https://jiekaitao.github.io/assets/ps-img/index_sat_training.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
+          <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat" class="text-black">Peer SAT Tutoring</a></h3>
+          <div>Peer Tutoring <span class="mx-2">|</span> Group Sessions</div>
         </div>
 
 

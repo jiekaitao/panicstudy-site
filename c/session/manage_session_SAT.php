@@ -234,7 +234,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
                     <div class="paper"></div>
                   </div>
                 </div>
-                Save Listing
+                Save Information
               </button>
               <br>
             </div>

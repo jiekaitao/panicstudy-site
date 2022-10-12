@@ -43,6 +43,10 @@ $stmt = $pdo->prepare('DELETE FROM sep_sessions WHERE session_id = ? AND club_id
 $stmt->execute([$sid, $_SESSION['cid']]);
 $stmt->closeCursor();
 
+//Change everyone back to standby status
+
+
+
 
 toast("Session removed successfully.", "green");
 header("Location: $return_location");

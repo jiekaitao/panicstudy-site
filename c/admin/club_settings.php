@@ -787,9 +787,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                               <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?id=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
                             </td>
 
-
-
-
                         <?php }
                         } ?>
 
