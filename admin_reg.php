@@ -198,7 +198,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                                     </label>
                                     <br>
                                     <br>
-                                    <h4 style='color: gray;'>student@<h4><input class="form-control" style='max-width: 71%; position: absolute; left: 170px; bottom: 745px;' type="text" name="school_domain_difference_prompt_answer" id='school_domain_difference_prompt_answer'>
+                                    <h4 style='color: gray;'>student@<h4><input class="form-control" style='max-width: 71%; position: absolute; left: 170px; bottom: 758px;' type="text" name="school_domain_difference_prompt_answer" id='school_domain_difference_prompt_answer'>
                                             <br>
                                             <hr>
                                             <br>

@@ -107,8 +107,9 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
 
 
-        <?php // if ((getClubStickyNote($link, $_SESSION['cid']) != "") && (checkLI())) { ?>
-          <!--div style='position: relative; left: -50px; bottom: 350px;'>
+        <?php // if ((getClubStickyNote($link, $_SESSION['cid']) != "") && (checkLI())) { 
+        ?>
+        <!--div style='position: relative; left: -50px; bottom: 350px;'>
             <div class="content-card" style='position: absolute;'>
               <div class="card-big-shadow">
                 <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
@@ -125,89 +126,90 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
           </div>
           </div>
         </div-->
-      <?php // } ?>
+        <?php // } 
+        ?>
 
 
 
+          </div>
+        </div>
+
+        <script>
+          var TxtRotate = function(el, toRotate, period) {
+            this.toRotate = toRotate;
+            this.el = el;
+            this.loopNum = 0;
+            this.period = parseInt(period, 10) || 2000;
+            this.txt = '';
+            this.tick();
+            this.isDeleting = false;
+          };
+
+          TxtRotate.prototype.tick = function() {
+            var i = this.loopNum % this.toRotate.length;
+            var fullTxt = this.toRotate[i];
+
+            if (this.isDeleting) {
+              this.txt = fullTxt.substring(0, this.txt.length - 1);
+            } else {
+              this.txt = fullTxt.substring(0, this.txt.length + 1);
+            }
+
+            this.el.innerHTML = '<span class="wrap">' + this.txt + '</span>';
+
+            var that = this;
+            var delta = 100 - Math.random() * 30;
+
+            if (this.isDeleting) {
+              delta /= 2;
+            }
+
+            if (!this.isDeleting && this.txt === fullTxt) {
+              delta = this.period;
+              this.isDeleting = true;
+            } else if (this.isDeleting && this.txt === '') {
+              this.isDeleting = false;
+              this.loopNum++;
+              delta = 500;
+            }
+
+            setTimeout(function() {
+              that.tick();
+            }, delta);
+          };
+
+          window.onload = function() {
+            var elements = document.getElementsByClassName('txt-rotate');
+            for (var i = 0; i < elements.length; i++) {
+              var toRotate = elements[i].getAttribute('data-rotate');
+              var period = elements[i].getAttribute('data-period');
+              if (toRotate) {
+                new TxtRotate(elements[i], JSON.parse(toRotate), period);
+              }
+            }
+            // INJECT CSS
+            var css = document.createElement("style");
+            css.type = "text/css";
+            css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
+            document.body.appendChild(css);
+          };
+        </script>
+        <br>
+        <br>
+        <div class="bodyj fade-in" style='animation-delay: 2.88s;'>
+          <div id="containerj">
+            <a href="./clubs">
+              <button class="learn-morej buttonj">
+                <span class="circlej" aria-hidden="true">
+                  <span class="iconj arrowj"></span>
+                </span>
+                <span class="button-textj">Learn More</span>
+              </button>
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
-
-    <script>
-      var TxtRotate = function(el, toRotate, period) {
-        this.toRotate = toRotate;
-        this.el = el;
-        this.loopNum = 0;
-        this.period = parseInt(period, 10) || 2000;
-        this.txt = '';
-        this.tick();
-        this.isDeleting = false;
-      };
-
-      TxtRotate.prototype.tick = function() {
-        var i = this.loopNum % this.toRotate.length;
-        var fullTxt = this.toRotate[i];
-
-        if (this.isDeleting) {
-          this.txt = fullTxt.substring(0, this.txt.length - 1);
-        } else {
-          this.txt = fullTxt.substring(0, this.txt.length + 1);
-        }
-
-        this.el.innerHTML = '<span class="wrap">' + this.txt + '</span>';
-
-        var that = this;
-        var delta = 100 - Math.random() * 30;
-
-        if (this.isDeleting) {
-          delta /= 2;
-        }
-
-        if (!this.isDeleting && this.txt === fullTxt) {
-          delta = this.period;
-          this.isDeleting = true;
-        } else if (this.isDeleting && this.txt === '') {
-          this.isDeleting = false;
-          this.loopNum++;
-          delta = 500;
-        }
-
-        setTimeout(function() {
-          that.tick();
-        }, delta);
-      };
-
-      window.onload = function() {
-        var elements = document.getElementsByClassName('txt-rotate');
-        for (var i = 0; i < elements.length; i++) {
-          var toRotate = elements[i].getAttribute('data-rotate');
-          var period = elements[i].getAttribute('data-period');
-          if (toRotate) {
-            new TxtRotate(elements[i], JSON.parse(toRotate), period);
-          }
-        }
-        // INJECT CSS
-        var css = document.createElement("style");
-        css.type = "text/css";
-        css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
-        document.body.appendChild(css);
-      };
-    </script>
-    <br>
-    <br>
-    <div class="bodyj fade-in" style='animation-delay: 2.88s;'>
-      <div id="containerj">
-        <a href="./clubs">
-          <button class="learn-morej buttonj">
-            <span class="circlej" aria-hidden="true">
-              <span class="iconj arrowj"></span>
-            </span>
-            <span class="button-textj">Learn More</span>
-          </button>
-        </a>
-      </div>
-    </div>
-  </div>
-  <!--form method="post" class="search-jobs-form">
+      <!--form method="post" class="search-jobs-form">
               <div class="row mb-5">
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
                   <input type="text" class="form-control form-control-lg" placeholder="Study Club ID">
@@ -241,7 +243,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
                 </div>
               </div>
             </form-->
-  </div>
+    </div>
   </div>
   </div>
   <a href="#next" class="scroll-button smoothscroll">
