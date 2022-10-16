@@ -279,7 +279,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             </div>
             <center>
               <p>
-                <br>
+              samblock@panicstudy.com
               </p>
             </center>
           </div>
@@ -302,7 +302,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             </div>
             <center>
               <p>
-                <br>
+              maxwellblock@panicstudy.com
               </p>
             </center>
           </div>
