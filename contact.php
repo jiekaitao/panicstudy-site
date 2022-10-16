@@ -176,10 +176,15 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         </div>
       </div>
     </section>
+
+
+
     <center>
       <hr>
+      <h3>The Development Team</h3>
+      <h5>Some developers are also school ambassadors.</h5>
+      <hr>
     </center>
-
 
 
     <ul class="cards">
@@ -194,7 +199,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
               <img class="card__thumb" src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/bear.jpg" alt="" />
               <div class="card__header-text">
                 <h3 class="card__title">Jie Kai Tao</h3>
-                <span class="card__status">Website Developer</span>
+                <span class="card__status">Website Developer <br><span style='font-size: 10.4px; color: purple;'>Riviera Preparatory Ambassador</span></span>
               </div>
             </div>
             <center>
@@ -222,7 +227,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
               <img class="card__thumb" src="https://jiekaitao.github.io/assets/ps-img/front-page-logo.png" alt="" />
               <div class="card__header-text">
                 <h3 class="card__title">Ryan Phinney</h3>
-                <span class="card__status">User Experience Surveyor</span>
+                <span class="card__status">User Experience Surveyor <br><span style='font-size: 10.4px; color: purple;'>Riviera Preparatory Ambassador</span></span>
               </div>
             </div>
             <center>
@@ -248,7 +253,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
               <img class="card__thumb" src="https://freesvg.org/img/elder.png" alt="" />
               <div class="card__header-text">
                 <h3 class="card__title">Pedro De Castilho</h3>
-                <span class="card__status">User Experience Surveyor</span>
+                <span class="card__status">User Experience Surveyor <br><span style='font-size: 10.4px; color: purple;'>Riviera Preparatory Ambassador</span></span>
               </div>
             </div>
             <center>
@@ -279,7 +284,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             </div>
             <center>
               <p>
-              samblock@panicstudy.com
+                samblock@panicstudy.com
               </p>
             </center>
           </div>
@@ -302,7 +307,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             </div>
             <center>
               <p>
-              maxwellblock@panicstudy.com
+                maxwellblock@panicstudy.com
               </p>
             </center>
           </div>
@@ -311,6 +316,41 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
     </ul>
+
+    <br>
+    <br>
+
+    <center>
+      <hr>
+      <h3>School Ambassadors</h3>
+      <hr>
+    </center>
+
+    <ul class="cards" style='max-width: 320px;'>
+      <li>
+        <a href="#contacts" class="card">
+          <img src="https://images.unsplash.com/photo-1501975558162-0be7b8ca95ea?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1287&q=80" style='width: 1287px; height: 200px;' class="card__image" alt="" />
+          <div class="card__overlay">
+            <div class="card__header">
+              <svg class="card__arc" xmlns="http://www.w3.org/2000/svg">
+                <path />
+              </svg>
+              <div class="card__header-text">
+                <h3 class="card__title">Andrew Tamayo</h3>
+                <span class="card__status"><span style='font-size: 10.4px; color: purple;'>East Hickman High School</span></span>
+              </div>
+            </div>
+            <center>
+              <p>
+                <hr>
+                andrewtamayo@panicstudy.com<br>
+              </p>
+            </center>
+          </div>
+        </a>
+      </li>
+    </ul>
+
 </section>
 
 
