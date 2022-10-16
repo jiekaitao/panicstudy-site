@@ -1,7 +1,7 @@
 <?php
 session_start();
 $_SESSION["page"] = "contact";
-include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
+include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 ?>
 
 <style>
@@ -11,7 +11,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     width: 100%;
   }
 
-  td, th {
+  td,
+  th {
     border: 1px solid #dddddd;
     text-align: left;
     padding: 8px;
@@ -23,9 +24,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
   :root {
-  --surface-color: #fff;
-  --curve: 40;
-  } 
+    --surface-color: #fff;
+    --curve: 40;
+  }
 
 
   .cards {
@@ -40,13 +41,13 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   .card {
     position: relative;
     display: block;
-    height: 100%;  
+    height: 100%;
     border-radius: calc(var(--curve) * 1px);
     overflow: hidden;
     text-decoration: none;
   }
 
-  .card__image {      
+  .card__image {
     width: 100%;
     height: auto;
   }
@@ -56,9 +57,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 1;      
-    border-radius: calc(var(--curve) * 1px);    
-    background-color: var(--surface-color);      
+    z-index: 1;
+    border-radius: calc(var(--curve) * 1px);
+    background-color: var(--surface-color);
     transform: translateY(100%);
     transition: .2s ease-in-out;
   }
@@ -73,7 +74,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     align-items: center;
     gap: 2em;
     padding: 2em;
-    border-radius: calc(var(--curve) * 1px) 0 0 0;    
+    border-radius: calc(var(--curve) * 1px) 0 0 0;
     background-color: var(--surface-color);
     transform: translateY(-100%);
     transition: .2s ease-in-out;
@@ -84,14 +85,14 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     height: 80px;
     position: absolute;
     bottom: 100%;
-    right: 0;      
+    right: 0;
     z-index: 1;
   }
 
   .card__arc path {
     fill: var(--surface-color);
     d: path("M 40 80 c 22 0 40 -22 40 -40 v 40 Z");
-  }       
+  }
 
   .card:hover .card__header {
     transform: translateY(0);
@@ -100,8 +101,8 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   .card__thumb {
     flex-shrink: 0;
     width: 50px;
-    height: 50px;      
-    border-radius: 50%;      
+    height: 50px;
+    border-radius: 50%;
   }
 
   .card__title {
@@ -113,9 +114,9 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
   .card__tagline {
     display: block;
     margin: 1em 0;
-    font-family: "MockFlowFont";  
-    font-size: .8em; 
-    color: darkslategray;  
+    font-family: "MockFlowFont";
+    font-size: .8em;
+    color: darkslategray;
   }
 
   .card__status {
@@ -127,39 +128,38 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
     padding: 0 2em 2em;
     margin: 0;
     color: darkslategray;
-    font-family: "MockFlowFont";   
+    font-family: "MockFlowFont";
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     overflow: hidden;
-  }    
-
+  }
 </style>
 
-    <!-- HOME -->
-    <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">Contact</h1>
-            <div class="custom-breadcrumbs">
-            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> /</span>
-              <span class="text-white"><strong>Contact</strong></span>
-            </div>
-          </div>
+<!-- HOME -->
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-7">
+        <h1 class="text-white font-weight-bold">Contact</h1>
+        <div class="custom-breadcrumbs">
+          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Home</a> /</span>
+          <span class="text-white"><strong>Contact</strong></span>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="site-section" id="accordion">
-      <div class="container">
-      <section class="site-section pt-0">
+<section class="site-section" id="accordion">
+  <div class="container">
+    <section class="site-section pt-0">
       <br>
       <br>
       <div class="container">
         <div class="row align-items-center">
-        <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
-              <img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Image" class="img-fluid img-shadow">
+          <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
+            <img src="https://jiekaitao.github.io/assets/ps-img/panic_study_fancy_taran.jpeg" alt="Image" class="img-fluid img-shadow">
             </a>
           </div>
           <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
@@ -176,106 +176,162 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
         </div>
       </div>
     </section>
-    <center><hr></center>
+    <center>
+      <hr>
+    </center>
 
 
 
-<ul class="cards">
-  <li>
-    <a href="#contacts" class="card" id="contact">
-      <img src="https://images.unsplash.com/photo-1513624954087-ca7109c0f710?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3870&q=80" class="card__image" alt="" />
-      <div class="card__overlay">
-        <div class="card__header">
-          <svg class="card__arc" xmlns="http://www.w3.org/2000/svg"><path /></svg>                     
-          <img class="card__thumb" src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/bear.jpg" alt="" />
-          <div class="card__header-text">
-            <h3 class="card__title">Jie Kai Tao</h3>            
-            <span class="card__status">Website Developer</span>
+    <ul class="cards">
+      <li>
+        <a href="#contacts" class="card" id="contact">
+          <img src="https://images.unsplash.com/photo-1513624954087-ca7109c0f710?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3870&q=80" class="card__image" alt="" />
+          <div class="card__overlay">
+            <div class="card__header">
+              <svg class="card__arc" xmlns="http://www.w3.org/2000/svg">
+                <path />
+              </svg>
+              <img class="card__thumb" src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/bear.jpg" alt="" />
+              <div class="card__header-text">
+                <h3 class="card__title">Jie Kai Tao</h3>
+                <span class="card__status">Website Developer</span>
+              </div>
+            </div>
+            <center>
+              <p><b>Proud Stack Overflow Copy & Paster</b>
+                <br>
+                <i>Please contact me for issues, tutoring issues, and suggestions.</i>
+                <br>
+                <hr>
+                jietao@panicstudy.com<br>
+                +1 (754) 666-6333 <i style='font-size: smaller;'>(Text Only Please)</i><br>
+                <span onclick="window.open('https://reddit.com/u/Vegetable-Shake7567');" target="_blank"><b>Reddit</b> u/Vegetable-Shake7567 <i class="fa-solid fa-up-right-from-square"></i></span>
+              </p>
+            </center>
           </div>
-        </div>
-        <center>
-        <p><b>Proud Stack Overflow Copy & Paster</b>
-            <br>
-            <i>Please contact me for issues, tutoring issues, and suggestions.</i>
-            <br>
-            <hr>
-            jietao@panicstudy.com<br>
-            +1 (754) 666-6333 <i style='font-size: smaller;'>(Text Only Please)</i><br>
-            <span onclick="window.open('https://reddit.com/u/Vegetable-Shake7567');" target="_blank"><b>Reddit</b> u/Vegetable-Shake7567 <i class="fa-solid fa-up-right-from-square"></i></span>
-        </p>
-        </center>
-      </div>
-    </a>      
-  </li>
-  <li>
-    <a href="#contacts" class="card">
-      <img src="https://images.unsplash.com/photo-1523821741446-edb2b68bb7a0?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80" class="card__image" alt="" />
-      <div class="card__overlay">        
-        <div class="card__header">
-          <svg class="card__arc" xmlns="http://www.w3.org/2000/svg"><path /></svg>                 
-          <img class="card__thumb" src="https://jiekaitao.github.io/assets/ps-img/front-page-logo.png" alt="" />
-          <div class="card__header-text">
-            <h3 class="card__title">Ryan Phinney</h3>
-            <span class="card__status">User Experience Surveyor</span>
+        </a>
+      </li>
+      <li>
+        <a href="#contacts" class="card">
+          <img src="https://images.unsplash.com/photo-1523821741446-edb2b68bb7a0?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80" class="card__image" alt="" />
+          <div class="card__overlay">
+            <div class="card__header">
+              <svg class="card__arc" xmlns="http://www.w3.org/2000/svg">
+                <path />
+              </svg>
+              <img class="card__thumb" src="https://jiekaitao.github.io/assets/ps-img/front-page-logo.png" alt="" />
+              <div class="card__header-text">
+                <h3 class="card__title">Ryan Phinney</h3>
+                <span class="card__status">User Experience Surveyor</span>
+              </div>
+            </div>
+            <center>
+              <p>
+                <br>
+                <i>Please contact me for suggestions and feedback.</i>
+                <br>
+                <hr>
+                ryanphinney@panicstudy.com<br>
+              </p>
+            </center>
           </div>
-        </div>
-        <center>
-            <p>
-            <br>
-            <i>Please contact me for suggestions and feedback.</i>
-            <br>
-            <hr>
-            ryanphinney@panicstudy.com<br>
-        </p>
-        </center>
-      </div>
-    </a>
-  </li>
-  <li>
-    <a href="#contacts" class="card">
-      <img src="https://images.unsplash.com/photo-1554296048-b59c9fca4857?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2689&q=80" class="card__image" alt="" />
-      <div class="card__overlay">
-        <div class="card__header">
-          <svg class="card__arc" xmlns="http://www.w3.org/2000/svg"><path /></svg>                     
-          <img class="card__thumb" src="https://freesvg.org/img/elder.png" alt="" />
-          <div class="card__header-text">
-            <h3 class="card__title">Pedro De Castilho</h3>
-            <span class="card__status">User Experience Surveyor</span>            
+        </a>
+      </li>
+      <li>
+        <a href="#contacts" class="card">
+          <img src="https://images.unsplash.com/photo-1554296048-b59c9fca4857?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2689&q=80" class="card__image" alt="" />
+          <div class="card__overlay">
+            <div class="card__header">
+              <svg class="card__arc" xmlns="http://www.w3.org/2000/svg">
+                <path />
+              </svg>
+              <img class="card__thumb" src="https://freesvg.org/img/elder.png" alt="" />
+              <div class="card__header-text">
+                <h3 class="card__title">Pedro De Castilho</h3>
+                <span class="card__status">User Experience Surveyor</span>
+              </div>
+            </div>
+            <center>
+              <p>
+                <br>
+                <i>Please contact me for suggestions and feedback.</i>
+                <hr>
+                pedrodecastilho@panicstudy.com<br>
+              </p>
+            </center>
           </div>
-        </div>
-        <center>
-            <p>
-            <br>            
-            <i>Please contact me for suggestions and feedback.</i>
-            <hr>
-            pedrodecastilho@panicstudy.com<br>
-        </p>
-        </center>
-      </div>
-    </a>
-  </li>
-</ul>
+        </a>
+      </li>
+
+      <li>
+        <a href="#contacts" class="card">
+          <img src="https://images.unsplash.com/photo-1533122250115-6bb28e9a48c3?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1287&q=80" style='width: 1287px; height: 200px;' class="card__image" alt="" />
+          <div class="card__overlay">
+            <div class="card__header">
+              <svg class="card__arc" xmlns="http://www.w3.org/2000/svg">
+                <path />
+              </svg>
+              <img class="card__thumb" src="https://www.svgrepo.com/show/429255/backpack-bag-outline.svg" alt="" />
+              <div class="card__header-text">
+                <h3 class="card__title">Sam Block</h3>
+                <span class="card__status">Front-End App Developer <br><span style='font-size: 11px; color: purple;'>Miami Sr. High Ambassador</span></span>
+              </div>
+            </div>
+            <center>
+              <p>
+                <br>
+              </p>
+            </center>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a href="#contacts" class="card">
+          <img src="https://images.unsplash.com/photo-1561835476-95863b52c53f?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1287&q=80" style='width: 1287px; height: 200px;' class="card__image" alt="" />
+          <div class="card__overlay">
+            <div class="card__header">
+              <svg class="card__arc" xmlns="http://www.w3.org/2000/svg">
+                <path />
+              </svg>
+              <img class="card__thumb" src="https://www.svgrepo.com/show/429245/compas-outline-tourism.svg" alt="" />
+              <div class="card__header-text">
+                <h3 class="card__title">Max Block</h3>
+                <span class="card__status">Back-End App Developer <br><span style='font-size: 11px; color: purple;'>Miami Sr. High Ambassador</span></span>
+              </div>
+            </div>
+            <center>
+              <p>
+                <br>
+              </p>
+            </center>
+          </div>
+        </a>
+      </li>
+
+
+    </ul>
 </section>
 
 
 
 
-    <section class="site-section bg-light">
-      <div class="container">
-        <div class="row mb-5">
-          <div class="col-12 text-center" data-aos="fade">
-            <h2 class="section-title mb-3">Dedicated to the inspiring Ms. Davis, who linked everything from sentence clauses to people. <i class="fas fa-heart"></i></h2>
-     </div>
+<section class="site-section bg-light">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-12 text-center" data-aos="fade">
+        <h2 class="section-title mb-3">Dedicated to the inspiring Ms. Davis, who linked everything from sentence clauses to people. <i class="fas fa-heart"></i></h2>
+      </div>
     </div>
-   </div>
-  </section>
+  </div>
+</section>
 
 
 
 
 
-  
+
 
 <?php
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/footer.php"); 
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
 ?>
