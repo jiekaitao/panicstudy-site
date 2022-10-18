@@ -765,7 +765,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                                 }
                                 ?></td>
                             <td><?php say(date('m/d/Y', getSessionCreationTime($link, $sidv))); ?></td>
-                            <td>SAT</td>
+                            <td><b>SAT</b></td>
                             <td>
                               <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?sid=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
                             </td>
@@ -775,14 +775,14 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                           <?php } elseif ($session_typev == "SUBJECT") {
                             $tutor = getTutorID($link, $sidv);
                             $tutee = getTuteeID($link, $sidv);
-                            $subject = getSubjectsList($link, $_SESSION['cid'])[getSubject($link, $sid)]['S'];
+                            $subject = getSubjectsList($link, $_SESSION['cid'])[getSubject($link, $sidv)]['S'];
                           ?>
 
 
                             <td><?php say(getName($link, $tutor)); ?></td>
                             <td><?php say(getName($link, $tutee)); ?></td>
                             <td><?php say(date('m/d/Y', getSessionCreationTime($link, $sidv))); ?></td>
-                            <td>Subject Session <br><br><i><?php say($subject); ?></i></td>
+                            <td><b>Subject Session</b> <br><br><?php say($subject); ?></td>
                             <td>
                               <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?sid=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
                             </td>

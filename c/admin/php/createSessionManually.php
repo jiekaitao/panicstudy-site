@@ -3,6 +3,7 @@ session_start();
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
 
 $return_location = "https://".$_SERVER["HTTP_HOST"]."/c/admin/club_settings";
 
@@ -31,15 +32,9 @@ if(!filter_var($tutor_email, FILTER_VALIDATE_EMAIL) || !filter_var($tutee_email,
     exit();
 }
 
-if(!getUserIDFromEmail($link, $tutor_email) || !getUserIDFromEmail($link, $tutee_email)) {
-    toast("Either the tutor or tutee you entered does not belong to your club.", "red");
-    header("Location: $return_location");
-    exit();
-}
-
-
 /* Check if tutor is in an active session as a tutor or tutee */
 $tutor_id = getUserIDFromEmail($link, $tutor_email);
+$tutee_id = getUserIDFromEmail($link, $tutee_email);
 
 if($tutor_id === $tutee_id) {
     toast("Tutor and tutee cannot be the same person.", "red");
@@ -59,6 +54,7 @@ if(getClubIDfromUserID($pdo, $tutee_id) !== $_SESSION['cid']) {
     exit();
 }
 
+/* Check if tutee is in an active session as a tutor or tutee */
 if(checkEnlistedORActiveTutors($link, $tutor_id) > 100) {
     toast("The tutor you entered is already in an active session as a tutor.", "red");
     header("Location: $return_location");
@@ -72,8 +68,6 @@ if(checkEnlistedORActiveTutees($link, $tutor_email) > 100) {
 }
 
 /* Check if tutor is in an active session as a tutor or tutee */
-$tutee_id = getUserIDFromEmail($link, $tutee_email);
-
 if(checkEnlistedORActiveTutors($link, $tutee_id) > 100) {
     toast("The tutee you entered is already in an active session as a tutor.", "red");
     header("Location: $return_location");
