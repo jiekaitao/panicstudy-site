@@ -362,7 +362,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
         <p>Anything missing? Please contact us at support@panicstudy.com </p>
 
         <table id="myTable">
-          <tr class="header">
+          <tr class="header" style='background-color: f1f1f1;'>
             <th style="width:28.25%;">Setting</th>
             <th style="width:39.25%;">Description</th>
             <th style="width:32.5%;">Option</th>
@@ -767,7 +767,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                             <td><?php say(date('m/d/Y', getSessionCreationTime($link, $sidv))); ?></td>
                             <td>SAT</td>
                             <td>
-                              <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?id=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
+                              <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?sid=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
                             </td>
 
 
@@ -784,7 +784,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                             <td><?php say(date('m/d/Y', getSessionCreationTime($link, $sidv))); ?></td>
                             <td>Subject Session <br><br><i><?php say($subject); ?></i></td>
                             <td>
-                              <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?id=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
+                              <center><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/rmv_session?sid=<?php say($sidv); ?>"><span style='height: 40px; width: 80px;' class="label bg-orange text-uppercase"><span style="position: relative; top: 12px;">REMOVE</span></span></center></a>
                             </td>
 
                         <?php }
@@ -819,7 +819,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                   }
 
                   if ($count_active > 0) { ?>
-                    <form>
+                    <form action='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/createSessionManually.php' id='manuallyCreateSession'>
                       <hr>
                       <span>Follow the form below to manually create a subject tutoring session.</span>
                       <br>
@@ -832,7 +832,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
                         <div>
                           <label for="tutor_email"><b>Tutor's Email</b> <span style='color: red;'>*</span></label>
-                          <input type='email' class="form-control" style='width: 350px;' id='tutor_email' name="tutor_email" placeholder="Tutor's Email"></a>
+                          <input type='email' class="form-control" style='width: 350px;' id='tutor_email' name="tutor_email" placeholder="Tutor's Email" required>
 
                           <script type="text/javascript">
                             $(function() {
@@ -847,7 +847,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
                         <div style='margin-left: 50px;'>
                           <label for="tutee_email"><b>Tutee's Email</b> <span style='color: red;'>*</span></label>
-                          <input type='email' class="form-control" style='width: 350px;' id='tutee_email' name="tutee_email" placeholder="Tutee's Email"></a>
+                          <input type='email' class="form-control" style='width: 350px;' id='tutee_email' name="tutee_email" placeholder="Tutee's Email" required>
 
                           <script type="text/javascript">
                             $(function() {
@@ -863,7 +863,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                         <div style='margin-left: 50px;'>
                           <label for="subject_select"><b>Subject</b> <span style='color: red;'>*</span></label>
                           <br>
-                          <select class="minimal" name="subject" id='subject_select' style='max-width: 280px;'>
+                          <select class="minimal" name="subject" id='subject_select' style='max-width: 280px;' required>
                             <option value=''></option>
                             <?php
                             $i = 0;
@@ -879,7 +879,8 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
                         <div style='margin-left: 50px; margin-top: 30px;'>
                           <span style='height: 40px; width: 140px; border-radius: 8px; border-style: solid; cursor:pointer;' class="label text-uppercase" style='background-color: gray;' id='create-button'>
-                            <div style='margin: 10px;'>CREATE SESSION <i class="fa-solid fa-arrow-right"></i></div>
+                            
+                            <div id='createManualSessionBtn' style='margin: 10px;'>CREATE SESSION <i class="fa-solid fa-arrow-right"></i></div>
                           </span>
                         </div>
 
@@ -930,6 +931,17 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 
 <script>
+
+
+
+  //When createManualSessionBtn is clicked, submit manuallyCreateSession
+  $('#createManualSessionBtn').click(function() {
+    $('#manuallyCreateSession').submit();
+  });
+
+
+
+
   //Function checkFilledOut Check if tutor_email and tutee_email and subject_select fields has text in it
   function checkFilledOut() {
     var tutor_email = document.getElementById('tutor_email').value;

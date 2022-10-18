@@ -1,0 +1,81 @@
+<?php
+session_start();
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
+
+$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/admin/club_settings";
+
+if(!checkLI()) {
+    toast("Please login again. Your session has expired.", "red");
+    header("Location: $return_location");
+    exit();
+}
+
+if($_SESSION['status'] !== "admin") {die("Error 92px4245r.22 - User is not an admin");}
+
+$tutor_email = $_POST['tutor_email'];
+$tutee_email = $_POST['tutee_email'];
+$subject_select = $_POST['subject_select'];
+$as = getSubjectsList($link, $_SESSION['cid']);
+
+if(empty($tutor_email) || empty($tutee_email) || empty($subject_select)) {
+    toast("Please fill out all fields.", "red");
+    header("Location: $return_location");
+    exit();
+}
+
+if(!filter_var($tutor_email, FILTER_VALIDATE_EMAIL) || !filter_var($tutee_email, FILTER_VALIDATE_EMAIL)) {
+    toast("Please enter valid email addresses.", "red");
+    header("Location: $return_location");
+    exit();
+}
+
+if(!getUserIDFromEmail($link, $tutor_email) || !getUserIDFromEmail($link, $tutee_email)) {
+    toast("One or more of the emails you entered does not exist.", "red");
+    header("Location: $return_location");
+    exit();
+}
+
+
+/* Check if tutor is in an active session as a tutor or tutee */
+$tutor_id = getUserIDFromEmail($link, $tutor_email);
+
+if(checkEnlistedORActiveTutors($link, $tutor_id) > 100) {
+    toast("The tutor you entered is already in an active session as a tutor.", "red");
+    header("Location: $return_location");
+    exit();
+}
+
+if(checkEnlistedORActiveTutees($link, $tutor_email) > 100) {
+    toast("The tutor you entered is already in an active session as a tutee.", "red");
+    header("Location: $return_location");
+    exit();
+}
+
+/* Check if tutor is in an active session as a tutor or tutee */
+$tutee_id = getUserIDFromEmail($link, $tutee_email);
+
+if(checkEnlistedORActiveTutors($link, $tutee_id) > 100) {
+    toast("The tutee you entered is already in an active session as a tutor.", "red");
+    header("Location: $return_location");
+    exit();
+}
+
+if(checkEnlistedORActiveTutees($link, $tutee_id) > 100) {
+    toast("The tutee you entered is already in an active session as a tutee.", "red");
+    header("Location: $return_location");
+    exit();
+}
+
+//Create session
+addSEPsessionSUBJECT($link, $tutor_id, $tutee_id, time(), $_SESSION['cid'], "n/a", "none", $subject_select);
+
+//Send Emails
+sendEmail($pdo, $tutor_email, getName($link, $tutor_id), "Manually Paired Into a Subject Tutoring Session", "One of your club administrators manually paired you and ".getName($link, $tutee_email)." into a subject tutoring session. You will be tutoring $tutee_name in ".$as[$subject_select]['S']." You can view the session details at <a href='https://".$_SERVER["HTTP_HOST"]."/c/portal'>https://".$_SERVER["HTTP_HOST"]."/c/portal</a>");
+sendEmail($pdo, $tutee_email, getName($link, $tutee_id), "Manually Paired Into a Subject Tutoring Session", "One of your club administrators manually paired you and ".getName($link, $tutor_email)." into a subject tutoring session. $tutor_name will tutor you in ".$as[$subject_select]['S']." You can view the session details at <a href='https://".$_SERVER["HTTP_HOST"]."/c/portal'>https://".$_SERVER["HTTP_HOST"]."/c/portal</a>");
+
+
+toast("Session created successfully.", "green");
+header("Location: $return_location");
+exit();

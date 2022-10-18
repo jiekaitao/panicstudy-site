@@ -14,19 +14,18 @@ if(!checkLI()) {
 
 if($_SESSION['status'] !== "admin") {die("Error 92px4245r.22 - User is not an admin");}
 
-$sid = $_GET['id'];
+$sidv = $_GET['sid'];
 
-if(getClubIDfromSessionID($link, $sid) !== $_SESSION['cid']) {
+if(getClubIDfromSessionID($link, $sidv) !== $_SESSION['cid']) {
     die("Error 92px4r.22 - User is not an admin of the club that owns this session");
 }
 
 $stmt = $pdo->prepare('SELECT * FROM sep_sessions WHERE status="active" AND session_id = ?');
-$stmt->execute([$sid]);
+$stmt->execute([$sidv]);
 $row = $stmt->fetch();
 $stmt->closeCursor();
 
 $as = getSubjectsList($link, $_SESSION['cid']);
-
 
 $displayHeadFoot = false;
 $_SESSION['page'] = "Remove Tutoring Session Confirmation";
@@ -242,8 +241,6 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
               <br>
             <form method="post" action="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/confirm_rmv_session.php">
 
-              <input type='hidden' name='req_id' value='<?php say($req_id); ?>'>
-
               <br>
 
               <div class="row form-group">
@@ -256,7 +253,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                     <h5><b>Grammar Tutor:</b> <?php say(getName($link, $row['id_tutor_grammar'])); ?></h5><br>
                     <h5><b>Math Tutor:</b> <?php say(getName($link, $row['id_tutor_math'])); ?></h5><br>
                     <h5><b>Tutors:</b><?php 
-                    $tutees = getTuteeIDarray($link, $sid); 
+                    $tutees = getTuteeIDarray($link, $sidv); 
                     $i = 1;
                     foreach($tutees as $tutee => $score) {
                             echo getName($link, $tutee);
@@ -275,7 +272,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
                 <?php } ?> 
                 
                 <hr>
-                <input type='hidden' value='<?php echo $sid; ?>' name='sid'>
+                <input type='hidden' value='<?php say($sidv); ?>' name='sid'>
                 <input style='width: 150px; background-color: darkred;' type="submit" class="btn btn-primary btn-md text-white" name="submit" value="Confirm Deletion">
                 <br>
                 <br>
