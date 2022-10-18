@@ -819,7 +819,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                   }
 
                   if ($count_active > 0) { ?>
-                    <form action='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/createSessionManually.php' id='manuallyCreateSession'>
+                    <form action='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/php/createSessionManually.php' method='POST' id='manuallyCreateSession'>
                       <hr>
                       <span>Follow the form below to manually create a subject tutoring session.</span>
                       <br>

@@ -32,7 +32,7 @@ if(!filter_var($tutor_email, FILTER_VALIDATE_EMAIL) || !filter_var($tutee_email,
 }
 
 if(!getUserIDFromEmail($link, $tutor_email) || !getUserIDFromEmail($link, $tutee_email)) {
-    toast("One or more of the emails you entered does not exist.", "red");
+    toast("Either the tutor or tutee you entered does not belong to your club.", "red");
     header("Location: $return_location");
     exit();
 }
@@ -43,6 +43,18 @@ $tutor_id = getUserIDFromEmail($link, $tutor_email);
 
 if($tutor_id === $tutee_id) {
     toast("Tutor and tutee cannot be the same person.", "red");
+    header("Location: $return_location");
+    exit();
+}
+
+if(getClubIDfromUserID($pdo, $tutor_id) !== $_SESSION['cid']) {
+    toast("Either the tutor or tutee you entered does not belong to your club.", "red");
+    header("Location: $return_location");
+    exit();
+}
+
+if(getClubIDfromUserID($pdo, $tutee_id) !== $_SESSION['cid']) {
+    toast("Either the tutor or tutee you entered does not belong to your club.", "red");
     header("Location: $return_location");
     exit();
 }
