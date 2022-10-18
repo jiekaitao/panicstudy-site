@@ -41,6 +41,12 @@ if(!getUserIDFromEmail($link, $tutor_email) || !getUserIDFromEmail($link, $tutee
 /* Check if tutor is in an active session as a tutor or tutee */
 $tutor_id = getUserIDFromEmail($link, $tutor_email);
 
+if($tutor_id === $tutee_id) {
+    toast("Tutor and tutee cannot be the same person.", "red");
+    header("Location: $return_location");
+    exit();
+}
+
 if(checkEnlistedORActiveTutors($link, $tutor_id) > 100) {
     toast("The tutor you entered is already in an active session as a tutor.", "red");
     header("Location: $return_location");
@@ -76,6 +82,6 @@ sendEmail($pdo, $tutor_email, getName($link, $tutor_id), "Manually Paired Into a
 sendEmail($pdo, $tutee_email, getName($link, $tutee_id), "Manually Paired Into a Subject Tutoring Session", "One of your club administrators manually paired you and ".getName($link, $tutor_email)." into a subject tutoring session. $tutor_name will tutor you in ".$as[$subject_select]['S']." You can view the session details at <a href='https://".$_SERVER["HTTP_HOST"]."/c/portal'>https://".$_SERVER["HTTP_HOST"]."/c/portal</a>");
 
 
-toast("Session created successfully.", "green");
+toast("Session created successfully. An email had been sent to the tutor and tutee.", "green");
 header("Location: $return_location");
 exit();

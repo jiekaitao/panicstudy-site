@@ -863,7 +863,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                         <div style='margin-left: 50px;'>
                           <label for="subject_select"><b>Subject</b> <span style='color: red;'>*</span></label>
                           <br>
-                          <select class="minimal" name="subject" id='subject_select' style='max-width: 280px;' required>
+                          <select class="minimal" name="subject_select" id='subject_select' style='max-width: 280px;' required>
                             <option value=''></option>
                             <?php
                             $i = 0;
