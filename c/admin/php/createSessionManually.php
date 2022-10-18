@@ -19,7 +19,7 @@ $tutee_email = $_POST['tutee_email'];
 $subject_select = $_POST['subject_select'];
 $as = getSubjectsList($link, $_SESSION['cid']);
 
-if(empty($tutor_email) || empty($tutee_email) || empty($subject_select)) {
+if(empty($tutor_email) || empty($tutee_email) || (null == $subject_select)) {
     toast("Please fill out all fields.", "red");
     header("Location: $return_location");
     exit();

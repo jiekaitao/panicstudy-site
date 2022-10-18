@@ -872,14 +872,15 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
                                 <option value='<?php echo $i; ?>'><?php say($subject['S']); ?></option>
                             <?php
                               }
+                              $i++;
                             }
-                            $i++; ?>
+                            ?>
                           </select>
                         </div>
 
                         <div style='margin-left: 50px; margin-top: 30px;'>
                           <span style='height: 40px; width: 140px; border-radius: 8px; border-style: solid; cursor:pointer;' class="label text-uppercase" style='background-color: gray;' id='create-button'>
-                            
+
                             <div id='createManualSessionBtn' style='margin: 10px;'>CREATE SESSION <i class="fa-solid fa-arrow-right"></i></div>
                           </span>
                         </div>
@@ -931,9 +932,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 
 <script>
-
-
-
   //When createManualSessionBtn is clicked, submit manuallyCreateSession
   $('#createManualSessionBtn').click(function() {
     $('#manuallyCreateSession').submit();
