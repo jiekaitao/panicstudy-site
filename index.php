@@ -52,59 +52,6 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
             <div class="container bootstrap snippets bootdeys">
               <div class="row">
 
-                <?php if ($_SESSION['status'] == "unverified") { ?>
-                  <div style='position: relative; right: 90px; bottom: 350px;'>
-                    <div class="content-card" style='position: absolute;'>
-                      <div class="card-big-shadow">
-                        <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
-                          <div class="content">
-                            <h6 class="category">SUGGESTED ACTION</h6>
-                            <hr>
-                            <h4 class="title" style="color: brown;">Verify</h4>
-                            <hr>
-                            <p class="description" style='width: 180px'>Hi there! Please <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification" style='color: blue'>verify your email</a></u> to access our services.</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-              </div>
-
-            <?php } ?>
-
-            <?php if ($_SESSION['loggedin'] == true) {
-              if (getTutorStatus($link, $_SESSION['id']) == "training") {
-            ?>
-
-                <div style='position: absolute;'>
-                  <div style='position: relative; left: 950px; bottom: 350px;'>
-                    <div class="content-card" style='position: absolute;'>
-                      <div class="card-big-shadow">
-                        <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
-                          <div class="content">
-                            <h6 class="category">SUGGESTED ACTION</h6>
-                            <hr>
-                            <h4 class="title" style="color: brown;">Continue Training</h4>
-                            <hr>
-                            <p class="description" style='width: 180px'>You are currently on step <b><?php say(getTrainingStep($link, $_SESSION['id'])); ?></b> of the training
-                              <br>
-                              <br>
-                              <u><b><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/training" style='color: blue'>Click here</b></u> </a> to continue!
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-            </div>
-        <?php }
-            } ?>
-
-
-
-
-
 
 
         <?php // if ((getClubStickyNote($link, $_SESSION['cid']) != "") && (checkLI())) { 
