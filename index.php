@@ -1,24 +1,163 @@
-<!doctype html>
-<html lang="en">
-
-
 <?php
 session_start();
 $_SESSION["page"] = "main";
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/tutorsData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 ?>
 
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
 
 
+  * {
+    box-sizing: border-box;
+  }
 
-<!-- HOME -->
+  .reveal {
+    position: relative;
+    transform: translateY(150px);
+    opacity: 0;
+    transition: 2s all ease;
+  }
 
-<link href="https://fonts.googleapis.com/css?family=Raleway:200,100,400" rel="stylesheet" type="text/css" />
-<!--link href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/stickyNote.css" rel="stylesheet" type="text/css" /-->
-<section class="home-section section-hero overlay bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/hero_1.jpg');" id="home-section">
+  .reveal.active {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Create two equal columns that floats next to each other */
+  .column {
+    float: left;
+    width: 50%;
+  }
+
+  /* Clear floats after the columns */
+  .row:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+
+  /* Carousel */
+  .mySlides {
+    display: none
+  }
+
+  img {
+    vertical-align: middle;
+  }
+
+  /* Slideshow container */
+  .slideshow-container {
+    max-width: 1000px;
+    position: relative;
+    margin: auto;
+  }
+
+  /* Next & previous buttons */
+  .prev,
+  .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -22px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+  }
+
+  /* Position the "next button" to the right */
+  .next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+  }
+
+  /* On hover, add a black background color with a little bit see-through */
+  .prev:hover,
+  .next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+
+  /* Caption text */
+  .text {
+    color: #f2f2f2;
+    font-size: 15px;
+    padding: 8px 12px;
+    position: absolute;
+    bottom: 8px;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Number text (1/3 etc) */
+  .numbertext {
+    color: #f2f2f2;
+    font-size: 12px;
+    padding: 8px 12px;
+    position: absolute;
+    top: 0;
+  }
+
+  /* The dots/bullets/indicators */
+  .dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+  }
+
+  .active_c,
+  .dot:hover {
+    background-color: #717171;
+  }
+
+  /* Fading animation */
+  .fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+    /* Keep image w/ opacity 1 after animation*/
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: .4
+    }
+
+    to {
+      opacity: 1
+    }
+  }
+
+  /* On smaller screens, decrease text size */
+  @media only screen and (max-width: 300px) {
+
+    .prev,
+    .next,
+    .text {
+      font-size: 11px
+    }
+  }
+
+
+  /* End carousel code */
+</style>
+
+<!--section class="home-section section-hero bg-image" style="background-color: black; height: 112.5%; border-bottom-right-radius: 150px 150px; border-bottom-left-radius: 150px 150px;" id="home-section"-->
+<section class="home-section section-hero bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/hero_1_dark.jpg'); height: 112.5%; border-bottom-right-radius: 150px 150px; border-bottom-left-radius: 150px 150px;" id="home-section">
+
   <br>
   <br>
   <div class="container">
@@ -30,638 +169,192 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
               <img src='https://jiekaitao.github.io/assets/ps-img/front-page-logo.png' style="width: 30%; height: auto;"></img>
 
             </div>
-            <?php
-            if ($_SESSION["page"] == "main") {
-            ?>
-              <div class="fade-in" style='animation-delay: 1.5s;'>
-                <h1>
-                  <!--Make studying-->
-                  <span class="txt-rotate" data-period="4000" data-rotate='["Structured SAT&reg; Peer Tutoring.", "Click-to-Deploy Peer Tutoring.", "Community Service Hours for Peer Tutors."]'>
-                  </span>
-                </h1>
-              </div>
-
-            <?php } ?>
+            <div class="fade-in" style='animation-delay: 0.8s;'>
+              <h1>
+                <span class="txt-rotate" data-period="4000" data-rotate='["Structured SAT&reg; Peer Tutoring.", "Click-to-Deploy Peer Tutoring.", "Community Service Hours for Peer Tutors."]'>
+                </span>
+              </h1>
+            </div>
             <br>
 
             <div class="fade-in" style='animation-delay: 2.4s;'>
-              <p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></a></p>
-              <!--p style='position: relative; margin-top: -15px;'>Do you see a pricing page? No. We're free to use.</a></p-->
+              <!--p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></a></p-->
+              <p style='position: relative; margin-top: -25px;'>It's time for online study clubs.</p>
             </div>
 
-            <div class="container bootstrap snippets bootdeys">
-              <div class="row">
+            <script>
+              var TxtRotate = function(el, toRotate, period) {
+                this.toRotate = toRotate;
+                this.el = el;
+                this.loopNum = 0;
+                this.period = parseInt(period, 10) || 2000;
+                this.txt = '';
+                this.tick();
+                this.isDeleting = false;
+              };
 
+              TxtRotate.prototype.tick = function() {
+                var i = this.loopNum % this.toRotate.length;
+                var fullTxt = this.toRotate[i];
 
+                if (this.isDeleting) {
+                  this.txt = fullTxt.substring(0, this.txt.length - 1);
+                } else {
+                  this.txt = fullTxt.substring(0, this.txt.length + 1);
+                }
 
-        <?php // if ((getClubStickyNote($link, $_SESSION['cid']) != "") && (checkLI())) { 
-        ?>
-        <!--div style='position: relative; left: -50px; bottom: 350px;'>
-            <div class="content-card" style='position: absolute;'>
-              <div class="card-big-shadow">
-                <div class="card card-just-text" data-background="color" data-color="yellow" data-radius="none">
-                  <div class="content">
-                    <h6 class="category">CLUB NOTE</h6>
-                    <hr>
-                    <h4 class="title" style="color: brown;">Sent from your clubs' admins.</h4>
-                    <hr>
-                    <p class="description" style='width: 180px'><?php say(getClubStickyNote($link, $_SESSION['cid'])); ?></p>
-                  </div>
-                </div>
+                this.el.innerHTML = '<span class="wrap">' + this.txt + '</span>';
+
+                var that = this;
+                var delta = 100 - Math.random() * 30;
+
+                if (this.isDeleting) {
+                  delta /= 2;
+                }
+
+                if (!this.isDeleting && this.txt === fullTxt) {
+                  delta = this.period;
+                  this.isDeleting = true;
+                } else if (this.isDeleting && this.txt === '') {
+                  this.isDeleting = false;
+                  this.loopNum++;
+                  delta = 500;
+                }
+
+                setTimeout(function() {
+                  that.tick();
+                }, delta);
+              };
+
+              window.onload = function() {
+                var elements = document.getElementsByClassName('txt-rotate');
+                for (var i = 0; i < elements.length; i++) {
+                  var toRotate = elements[i].getAttribute('data-rotate');
+                  var period = elements[i].getAttribute('data-period');
+                  if (toRotate) {
+                    new TxtRotate(elements[i], JSON.parse(toRotate), period);
+                  }
+                }
+                // INJECT CSS
+                var css = document.createElement("style");
+                css.type = "text/css";
+                css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
+                document.body.appendChild(css);
+              };
+            </script>
+            <div class="bodyj fade-in" style='animation-delay: 2.88s;'>
+              <div id="containerj">
+                <a href="./clubs">
+                  <button class="learn-morej buttonj">
+                    <span class="circlej" aria-hidden="true" style='background-color: black;'>
+                      <span class="iconj arrowj"></span>
+                    </span>
+                    <span class="button-textj">Learn More</span>
+                  </button>
+                </a>
               </div>
             </div>
-          </div>
-          </div>
-        </div-->
-        <?php // } 
-        ?>
-
-
-
-          </div>
-        </div>
-
-        <script>
-          var TxtRotate = function(el, toRotate, period) {
-            this.toRotate = toRotate;
-            this.el = el;
-            this.loopNum = 0;
-            this.period = parseInt(period, 10) || 2000;
-            this.txt = '';
-            this.tick();
-            this.isDeleting = false;
-          };
-
-          TxtRotate.prototype.tick = function() {
-            var i = this.loopNum % this.toRotate.length;
-            var fullTxt = this.toRotate[i];
-
-            if (this.isDeleting) {
-              this.txt = fullTxt.substring(0, this.txt.length - 1);
-            } else {
-              this.txt = fullTxt.substring(0, this.txt.length + 1);
-            }
-
-            this.el.innerHTML = '<span class="wrap">' + this.txt + '</span>';
-
-            var that = this;
-            var delta = 100 - Math.random() * 30;
-
-            if (this.isDeleting) {
-              delta /= 2;
-            }
-
-            if (!this.isDeleting && this.txt === fullTxt) {
-              delta = this.period;
-              this.isDeleting = true;
-            } else if (this.isDeleting && this.txt === '') {
-              this.isDeleting = false;
-              this.loopNum++;
-              delta = 500;
-            }
-
-            setTimeout(function() {
-              that.tick();
-            }, delta);
-          };
-
-          window.onload = function() {
-            var elements = document.getElementsByClassName('txt-rotate');
-            for (var i = 0; i < elements.length; i++) {
-              var toRotate = elements[i].getAttribute('data-rotate');
-              var period = elements[i].getAttribute('data-period');
-              if (toRotate) {
-                new TxtRotate(elements[i], JSON.parse(toRotate), period);
-              }
-            }
-            // INJECT CSS
-            var css = document.createElement("style");
-            css.type = "text/css";
-            css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
-            document.body.appendChild(css);
-          };
-        </script>
-        <br>
-        <br>
-        <div class="bodyj fade-in" style='animation-delay: 2.88s;'>
-          <div id="containerj">
-            <a href="./clubs">
-              <button class="learn-morej buttonj">
-                <span class="circlej" aria-hidden="true">
-                  <span class="iconj arrowj"></span>
-                </span>
-                <span class="button-textj">Learn More</span>
-              </button>
-            </a>
           </div>
         </div>
       </div>
-      <!--form method="post" class="search-jobs-form">
-              <div class="row mb-5">
-                <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <input type="text" class="form-control form-control-lg" placeholder="Study Club ID">
-                </div>
-                <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select School" onchange="javascript:location.href = this.value;">
-                    <option value="#">Riviera Prepratory School</option>
-                    <option disabled></option>
-                    <option disabled>Don't see your school?</option>
-                    <option value="https://panicstudy.com/school-invite">Click here</option>
-                  </select>
-                </div>
-                <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select Job Type">
-                    <option>Part Time</option>
-                    <option>Full Time</option>
-                  </select>
-                </div>
-                <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <button type="submit" class="btn btn-primary btn-lg btn-block text-white btn-search"><span class="icon-search icon mr-2"></span>Search Clubs</button>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-md-12 popular-keywords">
-                  <h3>Trending Keywords:</h3>
-                  <ul class="keywords list-unstyled m-0 p-0">
-                    <li><a href="#" class="">UI Designer</a></li>
-                    <li><a href="#" class="">Python</a></li>
-                    <li><a href="#" class="">Developer</a></li>
-                  </ul>
-                </div>
-              </div>
-            </form-->
     </div>
-  </div>
-  </div>
-  <a href="#next" class="scroll-button smoothscroll">
-    <span class=" icon-keyboard_arrow_down"></span>
-  </a>
+    <a href="#next" class="scroll-button smoothscroll">
+      <span class=" icon-keyboard_arrow_down"></span>
+    </a>
 
 </section>
 
 <p id="next"></p>
-<!--section class="py-5 bg-image overlay-primary fixed overlay" id="next" style="background-image: url('images/hero_1.jpg');">
-      <div class="container">
-        <div class="row mb-5 justify-content-center">
-          <div class="col-md-7 text-center">
-            <h2 class="section-title mb-2 text-white">Panic Study Cumulative Stats</h2>
-            <p class="lead text-white">Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita unde officiis recusandae sequi excepturi corrupti.</p>
-          </div>
-        </div>
-        <div class="row pb-0 block__19738 section-counter">
+<section style='padding-top: 120px; padding-left: 200px;'>
+  <div class="container reveal row">
+    <div class="text-container column">
+      <div class="text-box">
+        <h3 style='color: darkblue;'><b>Structured Group SAT Tutoring</b></h3>
+        <p class='lead'>
 
-          <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
-            <div class="d-flex align-items-center justify-content-center mb-2">
-              <strong class="number" data-number="1930">0</strong>
-            </div>
-            <span class="caption">Candidates</span>
-          </div>
+          Fortify SAT skills by <mark>spaced repetition</mark>.
 
-          <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
-            <div class="d-flex align-items-center justify-content-center mb-2">
-              <strong class="number" data-number="54">0</strong>
-            </div>
-            <span class="caption">Jobs Posted</span>
-          </div>
-
-          <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
-            <div class="d-flex align-items-center justify-content-center mb-2">
-              <strong class="number" data-number="120">0</strong>
-            </div>
-            <span class="caption">Jobs Filled</span>
-          </div>
-
-          <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
-            <div class="d-flex align-items-center justify-content-center mb-2">
-              <strong class="number" data-number="550">0</strong>
-            </div>
-            <span class="caption">Companies</span>
-          </div>
-
-
-        </div>
+        </p>
       </div>
-    </section-->
-
-<!--button onclick="snackbar()">Server Announcement Example</button>
-    <div id="snackbar">testing testing 123</div-->
-
-
-<!--section class="site-section">
-      <div class="container">
-
-        <div class="row mb-5 justify-content-center">
-          <div class="col-md-7 text-center">
-            <?php
-
-            $stmt = "SELECT club_id FROM clubs";
-
-            // Execute the query and store the result set
-            $result = mysqli_query($link, $stmt);
-
-            if ($result) {
-              // it return number of rows in the table.
-              $row_cnt = mysqli_num_rows($result);
-            }
-
-            ?>
-            <h2 class="section-title mb-2">There are currently <?php say($row_cnt); ?> study clubs</h2>
-          </div>
-        </div>
-
-        <ul class="job-listings mb-5">
-
-
-
-
-
-
-
-
-
-
-
-          <?php
-          for ($club_ascending_id = 1; $club_ascending_id <= 3; $club_ascending_id++) {
-            $sql = "SELECT club_id, club_school, status, domain, created_at, school_state FROM clubs WHERE club_id = ?";
-            $stmt = mysqli_prepare($link, $sql);
-            mysqli_stmt_bind_param($stmt, "i", $param_id);
-            mysqli_stmt_execute($stmt);
-            $param_id = $club_ascending_id;
-            mysqli_stmt_store_result($stmt);
-            mysqli_stmt_bind_result($stmt, $club_id_temp, $club_school_temp, $status_temp, $domain_temp, $created_at, $school_state);
-            mysqli_stmt_fetch($stmt);
-            $statev = $us_state_names[$school_state];
-
-          ?>
-            <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/club?club=<?php echo $domain_temp; ?>"></a>
-            <div class="job-listing-logo">
-
-
-            <?php if (getClubLogo($link, $domain_temp) == "f") { ?>
-              <img src="images/school-png.png" alt="<?php say($club_name_temp); ?>" class="img-fluid">
-              <?php } else { ?>
-                <img src="<?php say(getClubLogo($link, $domain_temp)); ?>" alt="<?php say($club_school_temp); ?>" class="img-fluid">
-              <?php } ?>
-            </div>
-
-            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2><?php say($club_school_temp) ?></h2>
-                <strong>Year Joined</strong> <?php echo gmdate("Y", $created_at); ?>
-              </div>
-              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <?php if ($school_state == 51) { ?><i class="fa-solid fa-globe"></i> <?php } else { ?><span class="icon-room"></span><?php } ?> <?php say(ucfirst(strtolower($statev))); ?>
-              </div>
-              <div class="job-listing-meta">
-                <?php if ($status_temp != "unverified") { ?><span class="badge badge-success">VERIFIED ✓ <span style='font-size: 8px;'>( ID: <?php say($club_ascending_id) ?> )</span></span> <?php } else { ?>
-                <span class="badge badge-danger">VERIFIED ✖ <span style='font-size: 8px;'>( ID: <?php say($club_ascending_id) ?> )</span></span><?php } ?>
-              </div>
-            </div>
-
-          </li>
-
-
-          <?php
-            // close the result. (I commented this out because it's causing an unecessary error)
-            //mysqli_free_result($result);
-            // Close statement
-            mysqli_stmt_close($stmt);
-          }
-
-          ?>
-
-
-
-
-          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <a href="job-single.html"></a>
-            <div class="job-listing-logo">
-              <img src="images/job_logo_1.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
-            </div>
-
-            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Product Designer</h2>
-                <strong>Adidas</strong>
-              </div>
-              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> New York, New York
-              </div>
-              <div class="job-listing-meta">
-                <span class="badge badge-danger">Part Time</span>
-              </div>
-            </div>
-
-          </li>
-          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <a href="job-single.html"></a>
-            <div class="job-listing-logo">
-              <img src="images/job_logo_2.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
-            </div>
-
-            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Digital Marketing Director</h2>
-                <strong>Sprint</strong>
-              </div>
-              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> Overland Park, Kansas
-              </div>
-              <div class="job-listing-meta">
-                <span class="badge badge-success">Full Time</span>
-              </div>
-            </div>
-          </li>
-
-          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <a href="job-single.html"></a>
-            <div class="job-listing-logo">
-              <img src="images/job_logo_3.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
-            </div>
-
-            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Back-end Engineer (Python)</h2>
-                <strong>Amazon</strong>
-              </div>
-              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> Overland Park, Kansas
-              </div>
-              <div class="job-listing-meta">
-                <span class="badge badge-success">Full Time</span>
-              </div>
-            </div>
-          </li>
-
-          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <a href="job-single.html"></a>
-            <div class="job-listing-logo">
-              <img src="images/job_logo_4.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
-            </div>
-
-            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Senior Art Director</h2>
-                <strong>Microsoft</strong>
-              </div>
-              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> Anywhere
-              </div>
-              <div class="job-listing-meta">
-                <span class="badge badge-success">Full Time</span>
-              </div>
-            </div>
-          </li>
-
-          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <a href="job-single.html"></a>
-            <div class="job-listing-logo">
-              <img src="images/job_logo_5.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
-            </div>
-
-            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Product Designer</h2>
-                <strong>Puma</strong>
-              </div>
-              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> San Mateo, CA
-              </div>
-              <div class="job-listing-meta">
-                <span class="badge badge-success">Full Time</span>
-              </div>
-            </div>
-          </li>
-          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <a href="job-single.html"></a>
-            <div class="job-listing-logo">
-              <img src="images/job_logo_1.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
-            </div>
-
-            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Product Designer</h2>
-                <strong>Adidas</strong>
-              </div>
-              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> New York, New York
-              </div>
-              <div class="job-listing-meta">
-                <span class="badge badge-danger">Part Time</span>
-              </div>
-            </div>
-
-          </li>
-          <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <a href="job-single.html"></a>
-            <div class="job-listing-logo">
-              <img src="images/job_logo_2.jpg" alt="Free Website Template by Free-Template.co" class="img-fluid">
-            </div>
-
-            <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Digital Marketing Director</h2>
-                <strong>Sprint</strong>
-              </div>
-              <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span class="icon-room"></span> Overland Park, Kansas
-              </div>
-              <div class="job-listing-meta">
-                <span class="badge badge-success">Full Time</span>
-              </div>
-            </div>
-          </li>
-
-
-
-
-        </ul>
-
-        <div class="row pagination-wrap">
-          <div class="col-md-6 text-center text-md-left mb-4 mb-md-0">
-            <span>Showing 1-3 Of <?php say($row_cnt); ?> Online Study Clubs</span>
-          </div>
-          <div class="col-md-6 text-center text-md-right">
-            <div class="custom-pagination ml-auto">
-              <a href="#" class="prev">Prev</a>
-              <div class="d-inline-block">
-              <a href="#" class="active">1</a>
-              <a href="#">2</a>
-              <a href="#">3</a>
-              <a href="#">4</a>
-              </div>
-              <a href="#" class="next">Next</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-          <br>
-          <br>
-          <br>
-          <div style="transform: scale(0.75);">
-            <?php // require_once($_SERVER['DOCUMENT_ROOT']."/imports/ads/rectangle.php"); 
-            ?>
-          </div>
-          <br>
-          <br>
-          <br>
-
-    </section-->
-
-<body id="next">
-  <section class="py-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg'); position: relative; bottom: 16px;">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-8">
-          <h2 class="text-white">Introducing Click-to-Deploy Peer Tutoring</h2>
-          <p class="mb-0 text-white lead">
-            It takes on average 3 minutes for school admins to create a study club!
-            <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0;'>
-          <ul>
-            <li style='color: white;'><b>SAT&reg; Tutoring</b> but without the $200/hour charge!</li>
-            <li style='color: white;'><b>Subject Tutoring</b> with easy and fast set-up!</li>
-            <li style='color: white;'><b>Community Service Hours</b> available for peer tutors.</li>
-            <li style='color: white;'><b>Group Sessions</b> available for high-demand subjects.</li>
-            <li style='color: white;'><b>Everything</b> is carefully made by high school students!</li>
-          </ul>
-
-          </p>
-        </div>
-        <div class="col-md-3 ml-auto">
-          <a href="https://docs.google.com/document/d/1XKVz7mEPLtvhK2morDR9O_p1WVuUm5ihFJIuHVEP7tc/edit?usp=sharing" target='_blank' class="btn btn-warning btn-block btn-lg">
-            Learn More
-          </a>
-        </div>
+      <div class="text-box">
+        <h3></h3>
+        <p>
+          Past questions are stored in Personal Study Plans (PSPs). SAT group sessions generate questions that are based off the group's combined strengths and weaknesses.
+        </p>
       </div>
     </div>
-  </section>
 
 
-  <!--section class="site-section py-4">
-    <div class="container">
+    <div class='column'>
+      <div class="text-container" style='position: relative; left: 80px; bottom: 50px;'>
 
-      <div class="row align-items-center">
-        <div class="col-12 text-center mt-4 mb-5">
-          <div class="row justify-content-center">
-            <div class="col-md-7">
-              <h2 class="section-title mb-2">What are Study Clubs?</h2>
-              <h5 class="lead" style='text-align: left;'>
-              <hr>
-              School admins can create an online study club for your school to access subject and SAT peer tutoring. 
-              <br>
-              <br>
-              Once the club is created, all students from your school can sign up for a Panic Study account.
-              <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/clubs">Read more about it here <i class="fa-solid fa-up-right-from-square"></i> </a>
-              <hr>
-        </h5>
-            </div>
+
+
+
+
+
+
+
+
+
+
+        <div class="slideshow-container">
+
+          <div class="mySlides fade">
+            <div class="numbertext">1 / 3</div>
+            <img src="https://llandscapes-10674.kxcdn.com/wp-content/uploads/2019/07/lighting.jpg" style="position: relative; width:850px; height: 400px; border-radius: 25px;">
+            <div class="text" style='position: absolute;'>Caption Text</div>
           </div>
+
+          <div class="mySlides fade">
+            <div class="numbertext">2 / 3</div>
+            <img src="https://cdn.pixabay.com/photo/2012/08/27/14/19/mountains-55067__340.png" style="position: relative; width:850px; height: 400px; border-radius: 25px;">
+            <div class="text">Caption Two</div>
+          </div>
+
+          <div class="mySlides fade">
+            <div class="numbertext">3 / 3</div>
+            <img src="https://iso.500px.com/wp-content/uploads/2014/07/big-one.jpg" style="position: relative; width:850px; height: 400px; border-radius: 25px;">
+            <div class="text">Caption Three</div>
+          </div>
+
+          <a style='position: relative; right: 50px; bottom: 160px;' class="prev" onclick="plusSlides(-1)">❮</a>
+          <a style='position: relative; left: 465px; bottom: 160px;' class="next" onclick="plusSlides(1)">❯</a>
+
+
+
         </div>
-        <div class="col-6 col-lg-3 col-md-6 text-center">
-            <img src="images/logo_mailchimp.svg" alt="Image" class="img-fluid logo-1">
-          </div>
-          <div class="col-6 col-lg-3 col-md-6 text-center">
-            <img src="images/logo_paypal.svg" alt="Image" class="img-fluid logo-2">
-          </div>
-          <div class="col-6 col-lg-3 col-md-6 text-center">
-            <img src="images/logo_stripe.svg" alt="Image" class="img-fluid logo-3">
-          </div>
-          <div class="col-6 col-lg-3 col-md-6 text-center">
-            <img src="images/logo_visa.svg" alt="Image" class="img-fluid logo-4">
-          </div>
-
-          <div class="col-6 col-lg-3 col-md-6 text-center">
-            <img src="images/logo_apple.svg" alt="Image" class="img-fluid logo-5">
-          </div>
-          <div class="col-6 col-lg-3 col-md-6 text-center">
-            <img src="images/logo_tinder.svg" alt="Image" class="img-fluid logo-6">
-          </div>
-          <div class="col-6 col-lg-3 col-md-6 text-center">
-            <img src="images/logo_sony.svg" alt="Image" class="img-fluid logo-7">
-          </div>
-          <div class="col-6 col-lg-3 col-md-6 text-center">
-            <img src="images/logo_airbnb.svg" alt="Image" class="img-fluid logo-8">
-          </div>
-
-      </div>
-    </div>
-  </section-->
-
-
-
-  <section class="site-section">
-    <div class="container">
-
-
-
-      <div class="row mb-5">
-
-        <div class="col-md-6 col-lg-4 mb-6">
-          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subject"><img src="https://jiekaitao.github.io/assets/ps-img/index_subject.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
-          <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_subject" class="text-black">Peer Subject Tutoring</a></h3>
-          <div>Peer Tutoring <span class="mx-2">|</span> One-on-one</div>
-        </div>
-        <div class="col-md-6 col-lg-4 mb-6">
-          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal"><img src="https://jiekaitao.github.io/assets/ps-img/portal_demo.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
-          <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal" class="text-black">Visit the Portal</a></h3>
-          <div>Portal <span class="mx-2">|</span> Peer Tutoring and Class Help Listings</div>
+        <br>
+        <div style="text-align:center">
+          <span class="dot" onclick="currentSlide(1)"></span>
+          <span class="dot" onclick="currentSlide(2)"></span>
+          <span class="dot" onclick="currentSlide(3)"></span>
         </div>
 
-        <div class="col-md-6 col-lg-3 mb-6" style='width: 1000px; height: auto;'>
-          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat"><img src="https://jiekaitao.github.io/assets/ps-img/index_sat_training.png" alt="Image" class="img-fluid rounded mb-4" style='border-radius: 50px;'></a>
-          <h3><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/sep_sat" class="text-black">Peer SAT Tutoring</a></h3>
-          <div>Peer Tutoring <span class="mx-2">|</span> Group Sessions</div>
-        </div>
+
+
+
+
+
+
+
+
+
+
+
 
 
 
       </div>
-    </div>
-  </section>
+</section>
 
 
 
-  <!--section class="bg-light pt-5 testimony-full">
-
-        <div class="owl-carousel single-carousel">
 
 
-          <div class="container">
-            <div class="row">
-              <div class="col-lg-6 align-self-center text-center text-lg-left">
-                <blockquote>
-                  <p>&ldquo;Soluta quasi cum delectus eum facilis recusandae nesciunt molestias accusantium libero dolores repellat id in dolorem laborum ad modi qui at quas dolorum voluptatem voluptatum repudiandae.&rdquo;</p>
-                  <p><cite> &mdash; Corey Woods, @Dribbble</cite></p>
-                </blockquote>
-              </div>
-              <div class="col-lg-6 align-self-end text-center text-lg-right">
-                <img src="images/person_transparent_2.png" alt="Image" class="img-fluid mb-0">
-              </div>
-            </div>
-          </div>
-
-          <div class="container">
-            <div class="row">
-              <div class="col-lg-6 align-self-center text-center text-lg-left">
-                <blockquote>
-                  <p>&ldquo;Soluta quasi cum delectus eum facilis recusandae nesciunt molestias accusantium libero dolores repellat id in dolorem laborum ad modi qui at quas dolorum voluptatem voluptatum repudiandae.&rdquo;</p>
-                  <p><cite> &mdash; Chris Peters, @Google</cite></p>
-                </blockquote>
-              </div>
-              <div class="col-lg-6 align-self-end text-center text-lg-right">
-                <img src="images/person_transparent.png" alt="Image" class="img-fluid mb-0">
-              </div>
-            </div>
-          </div>
-
-      </div>
-
-    </section-->
 
 
+<div style='position: relative; top: 500px;'>
   <?php if (!checkLI()) { ?>
     <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
       <div class="container">
@@ -695,12 +388,60 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
   <?php } ?>
 
 
-  <?php
-  // Close statement
-  //mysqli_stmt_close($stmt);
-  // Close connection
-  mysqli_close($link);
-  ?>
-
-
   <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>
+</div>
+
+<script>
+  let slideIndex = 1;
+  showSlides(slideIndex);
+
+  function plusSlides(n) {
+    showSlides(slideIndex += n);
+  }
+
+  function currentSlide(n) {
+    showSlides(slideIndex = n);
+  }
+
+  function showSlides(n) {
+    let i;
+    let slides = document.getElementsByClassName("mySlides");
+    let dots = document.getElementsByClassName("dot");
+    if (n > slides.length) {
+      slideIndex = 1
+    }
+    if (n < 1) {
+      slideIndex = slides.length
+    }
+    for (i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";
+    }
+    for (i = 0; i < dots.length; i++) {
+      dots[i].className = dots[i].className.replace(" active_c", "");
+    }
+    slides[slideIndex - 1].style.display = "block";
+    dots[slideIndex - 1].className += " active_c";
+  }
+
+
+
+
+
+  function reveal() {
+    var reveals = document.querySelectorAll(".reveal");
+
+    for (var i = 0; i < reveals.length; i++) {
+      var windowHeight = window.innerHeight;
+      var elementTop = reveals[i].getBoundingClientRect().top;
+      var elementVisible = 150;
+
+      if (elementTop < windowHeight - elementVisible) {
+        reveals[i].classList.add("active");
+      } else {
+        reveals[i].classList.remove("active");
+      }
+    }
+  }
+
+  window.addEventListener("scroll", reveal);
+</script>

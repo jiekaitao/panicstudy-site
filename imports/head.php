@@ -252,6 +252,36 @@ if (!isset($displayHeadFoot)) {
   <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
 
   <style>
+
+mark {
+    -webkit-animation: 1.5s highlight 1.5s 1 normal forwards;
+    animation: 1.5s highlight 1.5s 1 normal forwards;
+    background-color: none;
+
+    background-size: 200% 100%;
+    background-position: 100% 0;
+
+    transform: rotate(2deg);
+    border-radius: 20% 25% 20% 24%;
+    padding: 2px 3px 3px 1px;
+
+    background: linear-gradient(90deg, #FFFF00 50%, rgba(255, 255, 255, 0) 50%);
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    opacity: 0.8;
+  }
+
+  @-webkit-keyframes highlight {
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  @keyframes highlight {
+    to {
+      background-position: 0 0;
+    }
+  }
     select {
 
       /* styling */

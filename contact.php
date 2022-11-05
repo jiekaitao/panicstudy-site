@@ -137,7 +137,9 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 </style>
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+<!--section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section"-->
+<!--section class="section-hero inner-page bg-image" style="background-color: black; border-bottom-right-radius: 120px 120px; border-bottom-left-radius: 120px 120px;" id="home-section"-->
+<section class="section-hero inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/hero_1_dark.jpg'); border-bottom-right-radius: 120px 120px; border-bottom-left-radius: 120px 120px;" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">

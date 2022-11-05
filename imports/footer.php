@@ -1,4 +1,4 @@
-<footer class="site-footer">
+<footer class="site-footer" style='border-top-right-radius: 50px 50px; border-top-left-radius: 50px 50px;'>
 
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
@@ -986,40 +986,6 @@
 
 <script src="https://apis.google.com/js/platform.js" async defer></script>
 
-<script>
-  function signOut() {
-    var auth2 = gapi.auth2.getAuthInstance();
-    auth2.signOut().then(function() {
-      console.log('User signed out.');
-    });
-  }
-
-  function onSignIn(googleUser) {
-    var profile = googleUser.getBasicProfile();
-    console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
-    console.log('Name: ' + profile.getName());
-    console.log('Image URL: ' + profile.getImageUrl());
-    console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
-  }
-
-  /*
-  if( typeof console === 'object' ) {
-      console.log(
-          '\n' +
-          'Hi there! Thanks for visiting Panic Study!\n' +
-          'I am looking for Riviera Students willing to help take \n' +
-          'this website further. If you are interested, please     ("`-’-/").___..--’’"`-._\n' +
-          'contact me with the email below. Thanks for your        `6_ 6  )   `-.  (     ).`-.__.‘)\n' +
-          'time!                                                    (_Y_.)’  ._   )  `._ `. ``-..-’\n' +
-          '                                                        _..`--’_..-_/  /--’_.’ ,’\n' +
-          '                                                      (il),-’‘  (li),’  ((!.-‘\n' +
-          'Email: jietao@rivieraschools.com \n' +
-          '\n' +
-          'Have a great rest of your day!\n'
-      );
-  }
-  */
-</script>
 
 </body>
 
