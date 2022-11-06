@@ -282,7 +282,11 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
 <!-- HOME -->
-<section class="section-hero inner-page bg-image" style="background-image: url('/images/portal-bottom-row-bg.jpeg');" id="home-section">
+<section class="section-hero inner-page bg-image" style="background-image: url('/images/portal-bottom-row-bg.jpeg');
+background-color: #48494a;
+background-blend-mode: multiply;
+border-bottom-right-radius: 120px 120px;
+border-bottom-left-radius: 120px 120px;" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">
