@@ -257,7 +257,7 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
             <div class="form-group">
               <label for="time">Date and Time <span style='color: red;'>*</span></label>
               <br>
-              <input type="datetime-local" class="form-control" style='width: 60%;' id="meeting-time" name="time" value='<?php if(!empty($row['agreed_time'])) {say(date('Y-m-d', $row['agreed_time']) . 'T' . date('H:m', $row['agreed_time'])); }?>' min="<?php say(date('y-m-d h:i')); ?>" max="<?php say(strval(date('y')) + 1); ?>-<?php say(strval(date('m')) + 1); ?>-14T00:00" required>
+              <input type="datetime-local" class="form-control" style='width: 60%;' id="meeting-time" name="time" value='<?php if(!empty($row['agreed_time'])) {say(date('Y-m-d', $row['agreed_time']) . 'T' . date('H:i', $row['agreed_time'])); }?>' min="<?php say(date('y-m-d h:i')); ?>" max="<?php say(strval(date('y')) + 1); ?>-<?php say(strval(date('m')) + 1); ?>-14T00:00" required>
               <img src='./date-time-picker.png' style='z-index: -1; position: absolute; left: 300px; bottom: 30px; width: 500px; height: auto;'>
             </div>
             <br>

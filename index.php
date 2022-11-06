@@ -39,6 +39,107 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
     display: table;
     clear: both;
   }
+
+  @media (max-width: 1660px) { 
+    .column {
+      transform: scale(0.95);
+      position: relative;
+    }
+
+    .row {
+      right: 100px;
+    }
+  }
+
+  @media (max-width: 1600px) { 
+    .column {
+      transform: scale(0.9);
+      position: relative;
+    }
+    .row {
+      right: 120px;
+    }
+  }
+
+  @media (max-width: 1550px) { 
+    .column {
+      transform: scale(0.85);
+      position: relative;
+    }
+    .row {
+      right: 130px;
+    }
+  }
+
+  @media (max-width: 1500px) { 
+    .column {
+      transform: scale(0.8);
+      position: relative;
+    }
+    .row {
+      right: 115px;
+    }
+  }
+
+  @media (max-width: 1450px) { 
+    .column {
+      transform: scale(0.75);
+      position: relative;
+    }
+    .row {
+      right: 120px;
+    }
+  }
+
+  @media (max-width: 1400px) { 
+    .column {
+      transform: scale(0.7);
+      position: relative;
+    }
+    .row { 
+      right: 125px;
+    }
+  }
+
+  @media (max-width: 1350px) { 
+    .column {
+      transform: scale(0.65);
+      position: relative;
+    }
+    .row {
+      right: 130px;
+    }
+  }
+
+  @media (max-width: 1300px) { 
+    .column {
+      transform: scale(0.5);
+      position: relative;
+    }
+    .row {
+      right: 135px;
+    }
+  }
+
+  @media (max-width: 1250px) { 
+    .column {
+      transform: scale(0.45);
+      position: relative;
+    }
+    .row {
+      right: 140px;
+    }
+  }
+
+  @media (max-width: 1200px) { 
+    .column {
+      transform: scale(0.4);
+      position: relative;
+    }
+    .row {
+      right: 145px;
+    }
+  }
 </style>
 
 <!--section class="home-section section-hero bg-image" style="background-color: black; height: 112.5%; border-bottom-right-radius: 150px 150px; border-bottom-left-radius: 150px 150px;" id="home-section"-->
