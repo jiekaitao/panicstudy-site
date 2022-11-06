@@ -1,4 +1,4 @@
-<footer class="site-footer" style='border-top-right-radius: 50px 50px; border-top-left-radius: 50px 50px;'>
+<footer class="site-footer" <?php if($_SESSION['page']!=="portal") { ?>style='border-top-right-radius: 50px 50px; border-top-left-radius: 50px 50px;'<?php } ?>>
 
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 

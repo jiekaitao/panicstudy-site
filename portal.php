@@ -775,7 +775,5 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
 
-
 <?php include($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>
-
 </html>
