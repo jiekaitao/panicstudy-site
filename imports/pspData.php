@@ -64,7 +64,7 @@ function formQuestionPool($link, $id_tutee_array) {
 
     foreach($duplicateQuestionsCount as $key => $value) {
         if($value === 1) {
-            echo "Single question: " . $key . " found " . $value . " times<br>";
+            //echo "Single question: " . $key . " found " . $value . " times<br>";
             if (($key = array_search($key, $duplicateQuestions)) !== false) {
                 unset($duplicateQuestions[$key]);
             }
