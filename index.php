@@ -358,10 +358,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
   <div class="container reveal row">
     <div class="text-container">
       <div class="text-box">
-        <h3 style='color: darkblue;'><b>Class Help Listings</b></h3>
+        <h3 style='color: darkblue;'><b>The Ambassador Program</b></h3>
         <p class='lead'>
-
-        <h2>Introducing the Ambassador Program!</h2>
         <p class="mb-5 lead">
           We are building a network of trusted schools and trusted peer tutors to help distribute socioeconomic academic advantages and we need your help!
           <br>
