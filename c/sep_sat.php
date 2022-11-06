@@ -25,13 +25,12 @@ if (!checkLI()) {
 $_SESSION['page'] = "SAT/ACT Tutoring";
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
-
-
 ?>
 
 <!DOCTYPE html>
 
 <style>
+
   .container {
     position: relative;
   }
@@ -329,7 +328,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         </div>
       </div>
 
-      <div style='position: absolute;'>
+      <!--div style='position: absolute;'>
         <div class="container" style='position: relative; left: 560px; bottom: 907px; pointer-events: none; opacity: 0.7;' disabled>
           <div class="card" style='width: 550px;'>
             <div class="imgBx">
@@ -353,7 +352,12 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
           </div>
         </div>
-      </div>
+      </div-->
+
+
+      <br>
+      <br>
+      <br>
 
       <?php
       if (checkAccess($pdo, 0, $uid)) {
@@ -364,23 +368,19 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         }
       ?>
 
-        <br>
-        <br>
-        <br>
-
-        <div class="container" style='position: relative; left: 105px; <?php if (!$passedTutorQuiz) { ?>bottom: 250px;<?php } else { ?>bottom: 150px;<?php } ?> width: 1200px;'>
+        <div class="container" style='position: relative; left: 600px; bottom: 760px; width: 1200px;'>
           <div class="row align-items-center">
             <div style='position: absolute;'>
-              <div class="card" style='width: 850px;'>
+              <div class="card" style='width: 550px;'>
                 <div class="imgBx">
                   <img src='https://jiekaitao.github.io/assets/ps-img/become_pse.gif' style='scale: 0.6'>
                 </div>
                 <div class="contentBx" style='background-color: #1e1e63;'>
                   <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
                   <?php if (!$passedTutorQuiz) { ?>
-                    <h2>Become an SAT/ACT Tutor</h2>
+                    <h2>Become an SAT Tutor</h2>
                   <?php } else { ?>
-                    <h2>Enlist/Standby as an SAT/ACT Tutor</h2>
+                    <h2>Enlist/Standby as an SAT Tutor</h2>
                   <?php } ?>
 
                   <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
@@ -399,12 +399,6 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                           <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_sat`;">Manage Settings</span>
                         <?php } ?>
                       </div>
-
-                      <!--hr>
-            <span style='width: 215px; opacity: 0.3;'>ACT</span>
-            <hr>
-            <span style='width: 204px; opacity: 0.3;'>SUBJECTS</span>
-            <hr-->
                       <span style='width: 204px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Review Training</span>
 
 
@@ -443,28 +437,31 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
   <?php } else { ?>
 
-    <div style='position: relative; bottom: 380px;'>
-        <hr>
-        <b>How can I tutor?</b>
-        <br>
-        At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admin to learn more.
-        <br>
-        <br>
-        <?php showAdminsTable($pdo, $_SESSION['cid']); ?>
-        <hr>
+
+    <div class="container" style='position: relative; left: 600px; bottom: 760px; width: 1200px;'>
+      <div class="row align-items-center">
+        <div style='position: absolute;'>
+          <div style='width: 550px; height: 450px; border-radius: 25px; border-style: dashed;'>
+            <div style='margin: 25px;'>
+              <hr>
+              <b>How can I tutor?</b>
+              <br>
+              At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admins to learn more.
+              <br>
+              <?php //showAdminsTable($pdo, $_SESSION['cid']); ?>
+              <hr>
+            </div>
+          </div>
+        </div>
       </div>
-      <br>
-      <br>
-      <br>
-      <br>
-  <?php } ?>
+    <?php } ?>
 
-  </div>
+    </div>
 
 
-  
-  <div style='position: relative; top: 250px;'>
-    <?php
-    require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
-    ?>
-  </div>
+
+    <div style='position: relative; top: 250px;'>
+      <?php
+      require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
+      ?>
+    </div>

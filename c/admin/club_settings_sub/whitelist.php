@@ -193,7 +193,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
         <div class="row accordion justify-content-center block__76208">
             <div class="col-lg-12 ml-auto">
                 <b>Whitelist Settings</b>
-                <p>More settings are added on a weekly basis. (The website has a major update every Saturday at 12:00 AM) </p>
+                <p>More settings are added on a weekly basis. Please contact us if you feel something is missing.</p>
 
                 <table id="myTable">
                     <tr class="header">

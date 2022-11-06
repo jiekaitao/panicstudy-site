@@ -281,8 +281,8 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
     <div class="container">
       <div class="row align-items-center">
         <div style='position: relative;'>
-          <div class="container" style='position: relative; left: 150px;'>
-            <div class="card" style='width: 750px;'>
+          <div class="container" style='position: relative; right: 50px; bottom: 12.5px; width: 1200px;'>
+            <div class="card" style='width: 600px;'>
               <div class="imgBx">
                 <img src='https://jiekaitao.github.io/assets/ps-img/subject_gif.gif' style='scale: 0.6'>
               </div>
@@ -322,20 +322,11 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
     <?php if(checkAccess($pdo, 2, $uid)) { ?>
 
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
 
-      <div class="container" style='position: relative; left: 105px; width: 1200px;'>
+      <div class="container" style='position: relative; left: 600px; bottom: 235px; width: 1200px;'>
         <div class="row align-items-center">
           <div style='position: absolute;'>
-            <div class="card" style='width: 850px;'>
+            <div class="card" style='width: 600px;'>
               <div class="imgBx">
                 <img src='https://jiekaitao.github.io/assets/ps-img/become_pse.gif' style='scale: 0.6'>
               </div>
@@ -396,24 +387,26 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
     <?php } else { ?>
 
-      <div class="container">
-        <hr>
-        <b>How can I tutor?</b>
-        <br>
-        At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admin to learn more.
-        <br>
-        <br>
-        <?php showAdminsTable($pdo, $_SESSION['cid']); ?>
-        <hr>
+      <div class="container" style='position: relative; left: 600px; bottom: 350px; width: 1200px;'>
+      <div class="row align-items-center">
+        <div style='position: absolute;'>
+          <div style='width: 550px; height: 450px; border-radius: 25px; border-style: dashed;'>
+            <div style='margin: 25px;'>
+              <hr>
+              <b>How can I tutor?</b>
+              <br>
+              At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admins to learn more.
+              <br>
+              <?php //showAdminsTable($pdo, $_SESSION['cid']); ?>
+              <hr>
+            </div>
+          </div>
+        </div>
       </div>
-      <br>
-      <br>
-      <br>
-      <br>
-      
 
     <?php } ?>
     
+    </div>
 
 
 <div style='position: relative; top: 50px;'>
