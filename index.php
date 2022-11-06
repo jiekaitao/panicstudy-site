@@ -179,13 +179,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
       </div>
 </section>
 
-
-
 <hr class='reveal'>
-
-
-
-
 
 <section style='padding-top: 120px; padding-left: 200px;'>
   <div class="container reveal row">
@@ -219,20 +213,78 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 </section>
 
 
+<hr class='reveal'>
+
+
+<section style='padding-top: 120px; padding-left: 200px;'>
+  <div class="container reveal row">
+    <div class="text-container column">
+      <div class="text-box">
+        <h3 style='color: darkblue;'><b>Class Help Listings</b></h3>
+        <p class='lead'>
+
+          List your <mark>volunteer help</mark> needs here.
+
+        </p>
+      </div>
+      <div class="text-box" style='max-width: 500px;'>
+        <p>
+          No more need for google sign-up forms. Teachers can <u>post</u> their help needs on Panic Study, and students can <u>sign up</u> to help. Convenient and flexible.
+        </p>
+      </div>
+    </div>
+
+
+    <div class='column'>
+      <div class="text-container" style='position: relative; left: 30px; bottom: 50px;'>
+
+        <div class="text-container" style='position: relative; left: 30px; bottom: 50px;'>
+
+          <iframe src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/carousels/carousel2.php" style="border: none; overflow: hidden; width: 850px; height: 470px;" scrolling="no" frameborder="0" allowTransparency="true" allow="encrypted-media"></iframe>
+
+        </div>
+
+      </div>
+</section>
+
+
+
+
+<hr class='reveal'>
+
+
+<section style='padding-top: 120px; padding-left: 200px;'>
+  <div class="container reveal row">
+    <div class="text-container">
+      <div class="text-box">
+        <h3 style='color: darkblue;'><b>Class Help Listings</b></h3>
+        <p class='lead'>
+
+        <h2>Introducing the Ambassador Program!</h2>
+        <p class="mb-5 lead">
+          We are building a network of trusted schools and trusted peer tutors to help distribute socioeconomic academic advantages and we need your help!
+          <br>
+          <br>
+          Help bring peer tutoring to your school and get your school involved!
+          <br>
+          <br>
+          Here's our <a href='https://discord.gg/286AvPhQaU' style='color: darkblue;' target="_blank"><b>Discord Server</b> <i class="fa-solid fa-up-right-from-square"></i></a>
+          <br>
+          Or email us directly: <b>jietao@panicstudy.com</b>
+          <br>
+
+        </p>
+      </div>
+    </div>
+
+</section>
 
 
 
 
 
 
-
-<div style='position: relative; top: 500px;'>
-  <?php if (!checkLI()) { ?>
-
-
-  <?php } ?>
-
-
+<div style='position: relative; top: 200px;'>
   <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>
 </div>
 
