@@ -83,11 +83,18 @@ if(checkEnlistedORActiveTutees($link, $tutee_id) > 100) {
 //Create session
 addSEPsessionSUBJECT($link, $tutor_id, $tutee_id, time(), $_SESSION['cid'], "n/a", "none", $subject_select);
 
+//Set tutor to active
+updateTutorStatus($link, "tutoring", $tutor_id);
+updateTutorEnlistedAs($link, "SUBJECT", $tutor_id);
+
+//Set tutee to active
+updateTuteeStatus($link, "SUBJECT.active", $tutee_id);
+
 //Send Emails
-sendEmail($pdo, $tutor_email, getName($link, $tutor_id), "Manually Paired Into a Subject Tutoring Session", "One of your club administrators manually paired you and ".getName($link, $tutee_email)." into a subject tutoring session. You will be tutoring $tutee_name in ".$as[$subject_select]['S'].". You can view the session details at <a href='https://".$_SERVER["HTTP_HOST"]."/c/portal'>https://".$_SERVER["HTTP_HOST"]."/c/portal</a>");
-sendEmail($pdo, $tutee_email, getName($link, $tutee_id), "Manually Paired Into a Subject Tutoring Session", "One of your club administrators manually paired you and ".getName($link, $tutor_email)." into a subject tutoring session. $tutor_name will tutor you in ".$as[$subject_select]['S'].". You can view the session details at <a href='https://".$_SERVER["HTTP_HOST"]."/c/portal'>https://".$_SERVER["HTTP_HOST"]."/c/portal</a>");
+sendEmail($pdo, $tutor_email, getName($link, $tutor_id), "Manually Paired Into a Subject Tutoring Session", "One of your club administrators manually paired you and ".getName($link, $tutee_email)." into a subject tutoring session. You will be tutoring $tutee_name in ".$as[$subject_select]['S'].". You can view the session details at <a href='https://".$_SERVER["HTTP_HOST"]."/portal'>https://".$_SERVER["HTTP_HOST"]."/portal</a>");
+sendEmail($pdo, $tutee_email, getName($link, $tutee_id), "Manually Paired Into a Subject Tutoring Session", "One of your club administrators manually paired you and ".getName($link, $tutor_email)." into a subject tutoring session. $tutor_name will tutor you in ".$as[$subject_select]['S'].". You can view the session details at <a href='https://".$_SERVER["HTTP_HOST"]."/portal'>https://".$_SERVER["HTTP_HOST"]."/portal</a>");
 
 
-toast("Session created successfully. An email had been sent to the tutor and tutee.", "green");
+toast("Session created successfully. Emails have been sent to the tutor and tutee.", "green");
 header("Location: $return_location");
 exit();

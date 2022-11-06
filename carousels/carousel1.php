@@ -137,8 +137,8 @@
 
           <div class="mySlides fade">
             <div class="numbertext">3 / 3</div>
-            <img src="https://jiekaitao.github.io/assets/index_img/index_1_3.png" style="position: relative; width:850px; height: 400px; border-radius: 25px;">
-            <div class="text" style='position:absolute; bottom: 50px; right: 350px;'>Caption Three</div>
+            <img src="https://jiekaitao.github.io/assets/index_img/index_1_3.png" style="position: relative; width:850px; height: 400px; border-radius: 25px; border-style:dashed;">
+            <div class="text" style='position:absolute; bottom: -30px; right: 220px;'><i>An SAT tutor mid-training.</i> <img src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/arrow-up.png" style='position: absolute; width: 95px; height: auto; bottom: 12px;'></div>
           </div>
 
           <a style='position: relative; bottom: 200px;' class="prev" onclick="plusSlides(-1)">❮</a>
