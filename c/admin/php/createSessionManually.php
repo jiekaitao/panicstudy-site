@@ -83,12 +83,21 @@ if(checkEnlistedORActiveTutees($link, $tutee_id) > 100) {
 //Create session
 addSEPsessionSUBJECT($link, $tutor_id, $tutee_id, time(), $_SESSION['cid'], "n/a", "none", $subject_select);
 
+$stmt = $pdo->prepare('SELECT session_id FROM sep_sessions WHERE type = "SUBJECT" AND id_tutee=? AND id_tutor = ? AND status = "active"');
+$stmt->execute([$tutee_id, $tutor_id]);
+$row = $stmt->fetch();
+$stmt->closeCursor();
+
 //Set tutor to active
 updateTutorStatus($link, "tutoring", $tutor_id);
 updateTutorEnlistedAs($link, "SUBJECT", $tutor_id);
 
 //Set tutee to active
 updateTuteeStatus($link, "SUBJECT.active", $tutee_id);
+
+//Set last_sep_session_id
+updateLastSessionID($link, $row['session_id'], $tutor_id);
+updateLastSessionID($link, $row['session_id'], $tutee_id);
 
 //Send Emails
 sendEmail($pdo, $tutor_email, getName($link, $tutor_id), "Manually Paired Into a Subject Tutoring Session", "One of your club administrators manually paired you and ".getName($link, $tutee_email)." into a subject tutoring session. You will be tutoring $tutee_name in ".$as[$subject_select]['S'].". You can view the session details at <a href='https://".$_SERVER["HTTP_HOST"]."/portal'>https://".$_SERVER["HTTP_HOST"]."/portal</a>");
