@@ -77,7 +77,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/dark_bg.jpg');
+<section class="section-hero inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/dark_bg.jpg');
     background-color: grey;
 background-blend-mode: multiply;
 border-bottom-right-radius: 120px 120px;

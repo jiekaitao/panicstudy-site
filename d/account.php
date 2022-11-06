@@ -75,7 +75,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-color: black;" id="home-section">
+<section class="section-hero inner-page bg-image" style="background-color: black;" id="home-section">
     <div class="container">
     <div class="row">
         <div class="col-md-7">

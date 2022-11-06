@@ -215,7 +215,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: linear-gradient(black, darkred);" id="home-section">
+<section class="section-hero inner-page bg-image" style="background-image: linear-gradient(black, darkred);" id="home-section">
     <div class="container">
     <div class="row">
         <div class="col-md-7">

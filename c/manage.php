@@ -49,7 +49,7 @@
       padding: var(--spacing-xxl) var(--spacing-l) !important;
     }
 </style>
-<section class="section-hero overlay inner-page bg-image" id="home-section">
+<section class="section-hero inner-page bg-image" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">
