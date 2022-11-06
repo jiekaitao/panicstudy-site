@@ -50,8 +50,9 @@
 
     /* Caption text */
     .text {
-        color: #f2f2f2;
+        color: darkblue;
         font-size: 15px;
+        opacity: 0.75;
         padding: 8px 12px;
         position: absolute;
         bottom: 8px;
