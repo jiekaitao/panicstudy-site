@@ -28,6 +28,12 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 <!DOCTYPE html>
 
 <style>
+  html {
+    overflow-x: hidden;
+    overflow-y: scroll;
+  }
+
+
   .container {
     position: relative;
   }
@@ -320,7 +326,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
     </div>
 
 
-    <?php if(checkAccess($pdo, 2, $uid)) { ?>
+    <?php if (checkAccess($pdo, 2, $uid)) { ?>
 
 
       <div class="container" style='position: relative; left: 600px; bottom: 235px; width: 1200px;'>
@@ -333,38 +339,38 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               <div class="contentBx" style='background-color: #1e1e63;'>
                 <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
 
-                  <h2>Enlist/Standby as a Subject Tutor</h2>
+                <h2>Enlist/Standby as a Subject Tutor</h2>
 
                 <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
                 <div class="size">
 
-                    <h3>Tutor</h3>
+                  <h3>Tutor</h3>
 
-                    <div <?php if (!getSEPsubjectBool($link, $_SESSION['cid'])) { ?> style='pointer-events: none; opacity: 0.3' <?php } ?>>
+                  <div <?php if (!getSEPsubjectBool($link, $_SESSION['cid'])) { ?> style='pointer-events: none; opacity: 0.3' <?php } ?>>
 
-                      <?php
-                      $logic = getTutorStatus($link, $_SESSION['id']);
+                    <?php
+                    $logic = getTutorStatus($link, $_SESSION['id']);
 
-                      if ($logic == "standby") { ?>
-                        <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
-                      <?php } elseif ($logic == "enlisted") { ?>
-                        <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
-                      <?php } elseif ($logic == "tutoring") { ?>
-                        <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
-                      <?php } ?>
+                    if ($logic == "standby") { ?>
+                      <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
+                    <?php } elseif ($logic == "enlisted") { ?>
+                      <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
+                    <?php } elseif ($logic == "tutoring") { ?>
+                      <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
+                    <?php } ?>
 
-                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
 
-              <hr>
-              <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring (SAT / ACT / Subject)<br>
-              <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
-              <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
-              <i>Hover over the card that pertains to you. Click on "Manage Settings" to enlist / standby.</i>
-              <hr>
+            <hr>
+            <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring (SAT / ACT / Subject)<br>
+            <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
+            <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
+            <i>Hover over the card that pertains to you. Click on "Manage Settings" to enlist / standby.</i>
+            <hr>
 
 
           </div>
@@ -388,29 +394,30 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
     <?php } else { ?>
 
       <div class="container" style='position: relative; left: 600px; bottom: 350px; width: 1200px;'>
-      <div class="row align-items-center">
-        <div style='position: absolute;'>
-          <div style='width: 550px; height: 450px; border-radius: 25px; border-style: dashed;'>
-            <div style='margin: 25px;'>
-              <hr>
-              <b>How can I tutor?</b>
-              <br>
-              At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admins to learn more.
-              <br>
-              <?php //showAdminsTable($pdo, $_SESSION['cid']); ?>
-              <hr>
+        <div class="row align-items-center">
+          <div style='position: absolute;'>
+            <div style='width: 550px; height: 450px; border-radius: 25px; border-style: dashed;'>
+              <div style='margin: 25px;'>
+                <hr>
+                <b>How can I tutor?</b>
+                <br>
+                At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admins to learn more.
+                <br>
+                <?php //showAdminsTable($pdo, $_SESSION['cid']); 
+                ?>
+                <hr>
+              </div>
             </div>
           </div>
         </div>
+
+      <?php } ?>
+
       </div>
 
-    <?php } ?>
-    
-    </div>
 
-
-<div style='position: relative; top: 50px;'>
-  <?php
-  require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
-  ?>
-</div>
+      <div style='position: relative; top: 50px;'>
+        <?php
+        require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
+        ?>
+      </div>

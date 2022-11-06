@@ -31,6 +31,11 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 <style>
 
+  html {
+    overflow-x: hidden;
+    overflow-y:scroll;
+  }
+
   .container {
     position: relative;
   }
@@ -274,29 +279,10 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
     <?php } ?>
 
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-
 
     <div class="container">
       <div class="row align-items-center">
-        <div class="container" style='position: relative; bottom: 455px; right: 30px;'>
+        <div class="container" style='position: relative; top: 30px; right: 30px;'>
           <div class="card" style='width: 550px;'>
             <div class="imgBx">
               <img src="https://jiekaitao.github.io/assets/ps-img/sep_sat_less.gif" style='position: relative; bottom: 250px; left: 305px;'>
@@ -355,9 +341,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
       </div-->
 
 
-      <br>
-      <br>
-      <br>
+
 
       <?php
       if (checkAccess($pdo, 0, $uid)) {
@@ -368,7 +352,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         }
       ?>
 
-        <div class="container" style='position: relative; left: 600px; bottom: 760px; width: 1200px;'>
+        <div class="container" style='position: relative; left: 600px; bottom: 195px; width: 1200px;'>
           <div class="row align-items-center">
             <div style='position: absolute;'>
               <div class="card" style='width: 550px;'>
