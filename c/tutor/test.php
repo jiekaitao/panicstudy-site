@@ -173,7 +173,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
     <!-- HOME -->
     <section class="section-hero inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/portal-top-row-bg.jpeg'); 
-background-color: grey;
+background-color: #48494a;
 background-blend-mode: multiply;
 border-bottom-right-radius: 120px 120px;
 border-bottom-left-radius: 120px 120px;" id="home-section">
