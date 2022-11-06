@@ -55,8 +55,12 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 </style>
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://images.unsplash.com/photo-1609083590460-7b8cc0ca65f8?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1287&q=80');" id="home-section">
-    <span style='position: absolute; right: 15; bottom: 0;'>Credit: Pawel Czerwinski (Unsplash)</span>
+<section class="section-hero inner-page bg-image" style="background-image: url('https://images.unsplash.com/photo-1609083590460-7b8cc0ca65f8?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1287&q=80');
+background-color: grey;
+background-blend-mode: multiply;
+border-bottom-right-radius: 120px 120px;
+border-bottom-left-radius: 120px 120px;" id="home-section">
+    <span style='position: absolute; right: 15; top: 0;'>Credit: Pawel Czerwinski (Unsplash)</span>
     <div class="container">
         <div class="row">
             <div class="col-md-7">
@@ -239,36 +243,36 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
         <div class="column" style='position: relative; left: 70px;'>
             <div style='border-style: solid; border-radius: 25px;'>
-
-                <br>
-                <b>IMPORTANT</b>
-                <br>
-                Please Read!
-                <hr>
-                <ul style='text-align: left;'>
-                <li>The <b>Children's Online Privacy and Protection Act (“COPPA”)</b> requires that online service providers such as Panic Study obtain clear and verifiable parental consent before collecting and using personal information from children under 13. </li>
-                <br>
-                    <li>If you are an Institution or an Instructor from an Institution, you <b>represent and warrant that you have the authority to 
-                        provide consent on behalf of parents</b>, for us to collect and use information from 
-                        students for the purpose of providing the Platform to you as described in these 
-                        Terms and our Privacy Policy <u>before allowing children under 13 to access the Platform.</u>
-                        You are expected to maintain these records independently. </li>
+                <div style='margin-right: 20px;'>
+                    <br>
+                    <b>IMPORTANT</b>
+                    <br>
+                    Please Read!
+                    <hr>
+                    <ul style='text-align: left;'>
+                        <li>The <b>Children's Online Privacy and Protection Act (“COPPA”)</b> requires that online service providers such as Panic Study obtain clear and verifiable parental consent before collecting and using personal information from children under 13. </li>
                         <br>
-                    <li>Panic Study <b><u>DOES NOT</u></b> award/sign community service hours.
-                        We will provide in-depth information about all the tutoring sessions carried out in your school.
-                        You must be capable of signing hours.</li>
-                    <br>
-                    <li>Your students can register only after you verify your email address. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification" target='_blank'>( ? )</a></li>
-                    <br>
-                    <!--li>You must have the same email domain <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains" target='_blank'>( ? )</a> as your students.</li>
+                        <li>If you are an Institution or an Instructor from an Institution, you <b>represent and warrant that you have the authority to
+                                provide consent on behalf of parents</b>, for us to collect and use information from
+                            students for the purpose of providing the Platform to you as described in these
+                            Terms and our Privacy Policy <u>before allowing children under 13 to access the Platform.</u>
+                            You are expected to maintain these records independently. </li>
+                        <br>
+                        <li>Panic Study <b><u>DOES NOT</u></b> award/sign community service hours.
+                            We will provide in-depth information about all the tutoring sessions carried out in your school.
+                            You must be capable of signing hours.</li>
+                        <br>
+                        <li>Your students can register only after you verify your email address. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/verification" target='_blank'>( ? )</a></li>
+                        <br>
+                        <!--li>You must have the same email domain <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-domains" target='_blank'>( ? )</a> as your students.</li>
             <br-->
-                    <li>Future admins have to sign-up as regular users. You will be able to mark them as "Helper Admins."</li>
-                    <br>
-                    <li>Your club must be verified in order to participate in study pacts. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-pacts" target='_blank'>( ? )</a> Please allow up to two business days for us to verify your new study club.</li>
-                    <br>
-                    <li><a href='https://docs.google.com/document/d/1XKVz7mEPLtvhK2morDR9O_p1WVuUm5ihFJIuHVEP7tc/edit?usp=sharing' target='_blank'>Click Here <i class="fa-solid fa-up-right-from-square"></i></a> to access a document about our features.</li>
-                </ul>
-
+                        <li>Future admins have to sign-up as regular users. You will be able to mark them as "Helper Admins."</li>
+                        <br>
+                        <li>Your club must be verified in order to participate in study pacts. <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/about-pacts" target='_blank'>( ? )</a> Please allow up to two business days for us to verify your new study club.</li>
+                        <br>
+                        <li><a href='https://docs.google.com/document/d/1XKVz7mEPLtvhK2morDR9O_p1WVuUm5ihFJIuHVEP7tc/edit?usp=sharing' target='_blank'>Click Here <i class="fa-solid fa-up-right-from-square"></i></a> to access a document about our features.</li>
+                    </ul>
+                </div>
 
             </div>
         </div>

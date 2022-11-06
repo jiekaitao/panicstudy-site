@@ -31,7 +31,11 @@ $id_tutee_array = getTuteeIDarray($link, $sid); ?>
 
 
 <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://images.unsplash.com/photo-1567360425618-1594206637d2?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1136&q=80');" id="home-section">
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('https://images.unsplash.com/photo-1567360425618-1594206637d2?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1136&q=80');
+background-color: grey;
+background-blend-mode: multiply;
+border-bottom-right-radius: 120px 120px;
+border-bottom-left-radius: 120px 120px;" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">
