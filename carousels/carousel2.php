@@ -50,7 +50,7 @@
 
     /* Caption text */
     .text {
-        color: darkblue;
+        color: darkslategray;
         font-size: 15px;
         opacity: 0.75;
         padding: 8px 12px;
@@ -125,20 +125,20 @@
 
           <div class="mySlides fade">
             <div class="numbertext">1 / 3</div>
-            <img src="https://llandscapes-10674.kxcdn.com/wp-content/uploads/2019/07/lighting.jpg" style="position: relative; width:850px; height: 400px; border-radius: 25px;">
-            <div class="text" style='position:absolute; bottom: 50px; right: 350px;'>Caption Text</div>
+            <img src="https://jiekaitao.github.io/assets/index_img/index_2_1.png" style="position: relative; width:850px; height: 400px; border-radius: 25px; border-style:dashed;">
+            <div class="text" style='position:absolute; bottom: -30px; right: 280px;'><i>Managing a subject session's time & place.</i> <img src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/arrow-up.png" style='position: absolute; width: 95px; height: auto; bottom: 12px;'></div>
           </div>
 
           <div class="mySlides fade">
             <div class="numbertext">2 / 3</div>
-            <img src="https://cdn.pixabay.com/photo/2012/08/27/14/19/mountains-55067__340.png" style="position: relative; width:850px; height: 400px; border-radius: 25px;">
-            <div class="text" style='position:absolute; bottom: 50px; right: 350px;'>Caption Two</div>
+            <img src="https://jiekaitao.github.io/assets/index_img/index_2_2.png" style="position: relative; width:850px; height: 400px; border-radius: 25px; border-style:dashed;">
+            <div class="text" style='position:absolute; bottom: -30px; right: 280px;'><i>A tutor managing their tutoring profile.</i> <img src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/arrow-up.png" style='position: absolute; width: 95px; height: auto; bottom: 12px;'></div>
           </div>
 
           <div class="mySlides fade">
             <div class="numbertext">3 / 3</div>
-            <img src="https://iso.500px.com/wp-content/uploads/2014/07/big-one.jpg" style="position: relative; width:850px; height: 400px; border-radius: 25px;">
-            <div class="text" style='position:absolute; bottom: 50px; right: 350px;'>Caption Three</div>
+            <img src="https://jiekaitao.github.io/assets/index_img/index_2_3.png" style="position: relative; width:850px; height: 400px; border-radius: 25px; border-style:dashed;">
+            <div class="text" style='position:absolute; bottom: -30px; right: 270px;'><i>A tutee in the process of reserving a session.</i> <img src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/arrow-up.png" style='position: absolute; width: 95px; height: auto; bottom: 12px;'></div>
           </div>
 
           <a style='position: relative; bottom: 200px;' class="prev" onclick="plusSlides(-1)">❮</a>

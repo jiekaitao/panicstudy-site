@@ -20,6 +20,13 @@ if (checkLI()) {
 //^ Everything is much more simplified. Users HAVE to be verified to even log into the site.
 ?>
 
+<style>
+  html {
+    overflow-x: hidden;
+    overflow-y: scroll;
+  }
+</style>
+
 <!doctype html>
 <html lang="en">
 <!--section class="section-hero inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section"-->
@@ -58,18 +65,18 @@ if (checkLI()) {
 
 
           <br>
-          <ul style='font-size: larger; color: black;'> 
-            <li>Structured Group SAT</li>
-            <li>One-on-one Subject Tutoring</li>
-            <!--li>Group Subject Tutoring</li-->
-            <li>Class Help Listings</li>
-          </ul>
-          <br>
-          <b>
+        <ul style='font-size: larger; color: black;'>
+          <li>Structured Group SAT</li>
+          <li>One-on-one Subject Tutoring</li>
+          <!--li>Group Subject Tutoring</li-->
+          <li>Class Help Listings</li>
+        </ul>
+        <br>
+        <b>
 
-          <img src='https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/clubs_video.png' style='position: absolute; width: 320px; height: auto; left: 1150px; bottom: 20px;'>
+          <img src='https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/clubs_video.png' style='position: absolute; width: 220px; height: auto; left: 1150px; bottom: 20px;'>
 
-        </p>
+          </p>
       </div>
     </div>
   </div>
