@@ -306,7 +306,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
         <div class="text-container" style='position: relative; left: 30px; bottom: 50px;'>
 
-          <iframe src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/carousels/carousel2.php" style="border: none; overflow: hidden; width: 850px; height: 470px;" scrolling="no" frameborder="0" allowTransparency="true" allow="encrypted-media"></iframe>
+          <iframe src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/carousels/carousel2.php" style="border: none; overflow: hidden; width: 850px; height: 470px; position: relative; right: 25px;" scrolling="no" frameborder="0" allowTransparency="true" allow="encrypted-media"></iframe>
 
         </div>
 
@@ -341,7 +341,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
         <div class="text-container" style='position: relative; left: 30px; bottom: 50px;'>
 
-          <iframe src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/carousels/carousel3.php" style="border: none; overflow: hidden; width: 850px; height: 470px;" scrolling="no" frameborder="0" allowTransparency="true" allow="encrypted-media"></iframe>
+          <iframe src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/carousels/carousel3.php" style="border: none; overflow: hidden; width: 850px; height: 470px; position: relative; right: 25px;" scrolling="no" frameborder="0" allowTransparency="true" allow="encrypted-media"></iframe>
 
         </div>
 
