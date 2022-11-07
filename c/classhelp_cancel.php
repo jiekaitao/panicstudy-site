@@ -103,7 +103,11 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 
 <!-- HOME -->
-<section class="section-hero inner-page bg-image" style="background-image: linear-gradient(pink, violet);" id="home-section">
+<section class="section-hero inner-page bg-image" style="background-image: linear-gradient(pink, violet);
+background-color: #48494a;
+background-blend-mode: multiply;
+border-bottom-right-radius: 120px 120px;
+border-bottom-left-radius: 120px 120px;" id="home-section">
     <div class="container">
         <div class="row">
             <div class="col-md-7">
