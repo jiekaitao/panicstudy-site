@@ -74,7 +74,7 @@ if (checkLI()) {
         <br>
         <b>
 
-          <img src='https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/clubs_video.png' style='position: absolute; width: 220px; height: auto; left: 1150px; bottom: 20px;'>
+          <!--img src='https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/clubs_video.png' style='position: absolute; width: 220px; height: auto; left: 1150px; bottom: 20px;'-->
 
           </p>
       </div>
