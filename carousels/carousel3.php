@@ -125,20 +125,20 @@
 
           <div class="mySlides fade">
             <div class="numbertext">1 / 3</div>
-            <img src="https://jiekaitao.github.io/assets/index_img/index_3_1.png" style="position: relative; width:850px; height: 400px; border-radius: 25px; border-style:dashed;">
-            <div class="text" style='position:absolute; bottom: -30px; right: 256px;'><i>A student helper checks out the class help listings.</i> <img src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/arrow-up.png" style='position: absolute; width: 85px; height: auto; bottom: 12px;'></div>
-          </div>
-
-          <div class="mySlides fade">
-            <div class="numbertext">2 / 3</div>
             <img src="https://jiekaitao.github.io/assets/index_img/index_3_2.png" style="position: relative; width:850px; height: 400px; border-radius: 25px; border-style:dashed;">
             <div class="text" style='position:absolute; bottom: -30px; right: 260px;'><i>A student helper signs up to help package food.</i> <img src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/arrow-up.png" style='position: absolute; width: 95px; height: auto; bottom: 12px;'></div>
           </div>
 
           <div class="mySlides fade">
-            <div class="numbertext">3 / 3</div>
+            <div class="numbertext">2 / 3</div>
             <img src="https://jiekaitao.github.io/assets/index_img/index_3_3.png" style="position: relative; width:850px; height: 400px; border-radius: 25px; border-style:dashed;">
             <div class="text" style='position:absolute; bottom: -30px; right: 270px;'><i>A student helper cancels their signup.</i> <img src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/arrow-up.png" style='position: absolute; width: 95px; height: auto; bottom: 12px;'></div>
+          </div>
+
+          <div class="mySlides fade">
+            <div class="numbertext">3 / 3</div>
+            <img src="https://jiekaitao.github.io/assets/index_img/index_3_1.png" style="position: relative; width:850px; height: 400px; border-radius: 25px; border-style:dashed;">
+            <div class="text" style='position:absolute; bottom: -30px; right: 256px;'><i>A student helper checks out the class help listings.</i> <img src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/arrow-up.png" style='position: absolute; width: 85px; height: auto; bottom: 12px;'></div>
           </div>
 
           <a style='position: relative; bottom: 200px;' class="prev" onclick="plusSlides(-1)">❮</a>
