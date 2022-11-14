@@ -291,155 +291,116 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
     <?php } ?>
 
 
-        <div class='rowx container' style='position: relative; left: 65px; max-width: 1300px;'>
-          <div class="container column" style='width: 550px;'>
-            <div class="row align-items-center">
-              <div class="card" style='width: 550px;'>
-                <div class="imgBx">
-                  <img src="https://jiekaitao.github.io/assets/ps-img/subject_gif.gif" style='position: relative; bottom: 250px; left: 305px;'>
+    <div class='rowx container' style='position: relative; left: 65px; max-width: 1300px;'>
+      <div class="container column" style='width: 550px;'>
+        <div class="row align-items-center">
+          <div class="card" style='width: 550px;'>
+            <div class="imgBx">
+              <img src="https://jiekaitao.github.io/assets/ps-img/subject_gif.gif" style='position: relative; bottom: 250px; left: 305px;'>
+            </div>
+            <div class="contentBx">
+              <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
+              <h2>Get Subject Tutoring</h2>
+              <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
+              <div class="size">
+                <h3>START</h3>
+
+
+                <div <?php if (!getSEPsubjectBool($link, $_SESSION['cid'])) { ?> style='pointer-events: none; opacity: 0.3' <?php } ?>>
+
+
+                  <?php
+                  $logic = getTuteeStatus($link, $uid);
+                  if ($logic == "STANDBY") { ?>
+                    <span style='width: 208px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
+                  <?php } elseif ($logic == "SUBJECT.waiting") { ?>
+                    <span style='width: 208px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
+                  <?php } elseif ($logic == "SUBJECT.active") { ?>
+                    <span style='width: 208px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
+                  <?php } else { ?>
+                    <span style='width: 208px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
+                  <?php } ?>
+
+
                 </div>
-                <div class="contentBx">
-                  <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
-                  <h2>Get Subject Tutoring</h2>
-                  <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
-                  <div class="size">
-                    <h3>START</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <?php
+      if (checkAccess($pdo, 2, $uid)) {
+
+      ?>
+        <div class="container column" style='width: 550px;'>
+          <div class="row align-items-center">
+            <div class="card" style='width: 550px;'>
+              <div class="imgBx">
+                <img src='https://jiekaitao.github.io/assets/ps-img/become_pse.gif' style='scale: 0.6'>
+              </div>
+              <div class="contentBx" style='background-color: #1e1e63;'>
+                <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
+                <h2>Enlist/Standby as a Subject Tutor</h2>
+
+                <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
+                <div class="size">
+
+                  <h3>Tutor</h3>
+
+                  <div <?php if (!getSEPsubjectBool($link, $_SESSION['cid'])) { ?> style='pointer-events: none; opacity: 0.3' <?php } ?>>
+
+                    <?php
+                    $logic = getTutorStatus($link, $_SESSION['id']);
+
+                    if ($logic == "standby") { ?>
+                      <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
+                    <?php } elseif ($logic == "enlisted") { ?>
+                      <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
+                    <?php } elseif ($logic == "tutoring") { ?>
+                      <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
+                    <?php } ?>
 
 
-                    <div <?php if (!getSEPsubjectBool($link, $_SESSION['cid'])) { ?> style='pointer-events: none; opacity: 0.3' <?php } ?>>
-
-
-                      <?php
-                      $logic = getTuteeStatus($link, $uid);
-                      if ($logic == "STANDBY") { ?>
-                        <span style='width: 208px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
-                      <?php } elseif ($logic == "SUBJECT.waiting") { ?>
-                        <span style='width: 208px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
-                      <?php } elseif ($logic == "SUBJECT.active") { ?>
-                        <span style='width: 208px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
-                      <?php } else { ?>
-                        <span style='width: 208px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_subject`;">Manage Settings</span>
-                      <?php } ?>
-
-
-                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <?php
-          if (checkAccess($pdo, 2, $uid)) {
-            $passedTutorQuiz = false;
-
-          ?>
-            <div class="container column" style='width: 550px;'>
-              <div class="row align-items-center">
-                <div class="card" style='width: 550px;'>
-                  <div class="imgBx">
-                    <img src='https://jiekaitao.github.io/assets/ps-img/become_pse.gif' style='scale: 0.6'>
-                  </div>
-                  <div class="contentBx" style='background-color: #1e1e63;'>
-                    <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
-                    <h2>Enlist/Standby as a Subject Tutor</h2>
-
-                    <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
-                    <div class="size">
-
-                      <h3>Tutor</h3>
-
-                      <div <?php if (!getSEPsubjectBool($link, $_SESSION['cid'])) { ?> style='pointer-events: none; opacity: 0.3' <?php } ?>>
-
-                        <?php
-                        $logic = getTutorStatus($link, $_SESSION['id']);
-
-                        if ($logic == "standby") { ?>
-                          <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
-                        <?php } elseif ($logic == "enlisted") { ?>
-                          <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
-                        <?php } elseif ($logic == "tutoring") { ?>
-                          <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_subject`;">Manage Settings</span>
-                        <?php } ?>
+          <hr>
+          <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring (SAT / ACT / Subject)<br>
+          <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
+          <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
+          <i>Hover over the card that pertains to you. Click on "Manage Settings" to enlist or standby.</i>
+          <hr>
 
 
-                      </div>
-                    </div>
-                  </div>
+
+        <?php } else { ?>
+
+
+          <div class="container column" style='width: 550px;'>
+            <div class="row align-items-center">
+              <div style='height: 450px; border-radius: 25px; border-style: dashed;'>
+                <div style='margin: 25px;'>
+
+                  <b>How can I tutor?</b>
+                  <br>
+                  At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admins to learn more.
+                  <br>
+
                 </div>
-                <?php if ($passedTutorQuiz) { ?>
-                  <hr>
-                  <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring (SAT / ACT / Subject)<br>
-                  <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
-                  <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
-                  <i>Hover over the card that pertains to you. Click on "Manage Settings" to enlist / standby.</i>
-                  <hr>
-                <?php } ?>
-
-
-
-
-              <?php } else { ?>
-
-
-                <div class="container column" style='width: 550px;'>
-                  <div class="row align-items-center">
-                    <div style='height: 450px; border-radius: 25px; border-style: dashed;'>
-                      <div style='margin: 25px;'>
-
-                        <b>How can I tutor?</b>
-                        <br>
-                        At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admins to learn more.
-                        <br>
-
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-              <?php } ?>
               </div>
             </div>
-
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
+          </div>
+        <?php } ?>
         </div>
+    </div>
+
+    <br>
+    <br>
+    </div>
 
 
 
@@ -451,6 +412,6 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
 
 
-<?php
-require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
-?>
+    <?php
+    require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
+    ?>
