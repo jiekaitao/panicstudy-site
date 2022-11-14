@@ -30,12 +30,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 <!DOCTYPE html>
 
 <style>
-
-  html {
-    overflow-x: hidden;
-    overflow-y:scroll;
-  }
-
   .container {
     position: relative;
   }
@@ -209,6 +203,20 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
     transition-delay: 0.75s;
 
   }
+
+
+  /* Create two equal columns that floats next to each other */
+  .column {
+    float: left;
+    width: 50%;
+  }
+
+  /* Clear floats after the columns */
+  .rowx:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
 </style>
 
 
@@ -223,17 +231,22 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">SAT / ACT Peer Tutoring</h1>
+        <h1 class="text-white font-weight-bold">Group SAT Peer Tutoring</h1>
         <div class="custom-breadcrumbs">
           <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> /</span>
-          <span class="text-white"><strong>SAT&reg; / ACT&reg; Peer Tutoring</strong></span>
+          <span class="text-white"><strong>Group SAT&reg; Peer Tutoring</strong></span>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+
+
+
+
+
 <section class="form" style="background-color: #ffffff;" id="form-section">
-  <br>
   <br>
   <br>
 
@@ -246,7 +259,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
           </a>
         </div>
         <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-          <h2 class="section-title mb-3">SAT / ACT Peer Tutoring</h2>
+          <h2 class="section-title mb-3">Group SAT Peer Tutoring</h2>
           <p>Become a peer tutor to get community service hours signed by your school.</p>
           <br>
           <ul>
@@ -261,6 +274,8 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         </div>
       </div>
     </div>
+    <br>
+    <br>
 
 
 
@@ -279,10 +294,9 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
     <?php } ?>
 
-
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="container" style='position: relative; top: 30px; right: 30px;'>
+    <div class='rowx container' style='position: relative; left: 78px; max-width: 1300px;'>
+      <div class="container column" style='width: 550px;'>
+        <div class="row align-items-center">
           <div class="card" style='width: 550px;'>
             <div class="imgBx">
               <img src="https://jiekaitao.github.io/assets/ps-img/sep_sat_less.gif" style='position: relative; bottom: 250px; left: 305px;'>
@@ -306,42 +320,11 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                     <span style='width: 208px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_sat`;">Manage Settings</span>
                   <?php } ?>
                 </div>
-
-                <!--span onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutee/manage_tutee_sat`;" style='width: 208px;'>Math ( <i class="fa-solid fa-calculator"></i> / <i class="fa-solid fa-calculator" style='opacity: 0.2;'></i> ) & Grammar</span-->
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <!--div style='position: absolute;'>
-        <div class="container" style='position: relative; left: 560px; bottom: 907px; pointer-events: none; opacity: 0.7;' disabled>
-          <div class="card" style='width: 550px;'>
-            <div class="imgBx">
-              <img src='https://jiekaitao.github.io/assets/ps-img/sep_act.png'>
-            </div>
-            <div class="contentBx">
-              <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
-              <h2>Get ACT&reg; Tutoring</h2>
-              <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
-              <div class="size">
-                <h3>Section</h3>
-                <span style='width: 63px;'>Math</span>
-                <hr>
-                <span style='width: 85px;'>Grammar</span>
-                <hr>
-                <span style='width: 68px;'>Science</span>
-              </div>
-            </div>
-
-            <span style='position: relative; left: 15px; top: 8px;'><i style='color: white;'>Coming soon...</i></span>
-
-          </div>
-        </div>
-      </div-->
-
-
-
 
       <?php
       if (checkAccess($pdo, 0, $uid)) {
@@ -351,101 +334,125 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
           $passedTutorQuiz = true;
         }
       ?>
-
-        <div class="container" style='position: relative; left: 600px; bottom: 195px; width: 1200px;'>
+        <div class="container column" style='width: 550px;'>
           <div class="row align-items-center">
-            <div style='position: absolute;'>
-              <div class="card" style='width: 550px;'>
-                <div class="imgBx">
-                  <img src='https://jiekaitao.github.io/assets/ps-img/become_pse.gif' style='scale: 0.6'>
-                </div>
-                <div class="contentBx" style='background-color: #1e1e63;'>
-                  <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
-                  <?php if (!$passedTutorQuiz) { ?>
-                    <h2>Become an SAT Tutor</h2>
+            <div class="card" style='width: 550px;'>
+              <div class="imgBx">
+                <img src='https://jiekaitao.github.io/assets/ps-img/become_pse.gif' style='scale: 0.6'>
+              </div>
+              <div class="contentBx" style='background-color: #1e1e63;'>
+                <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.5;'>
+                <?php if (!$passedTutorQuiz) { ?>
+                  <h2>Become an SAT Tutor</h2>
+                <?php } else { ?>
+                  <h2>Enlist/Standby as an SAT Tutor</h2>
+                <?php } ?>
+
+                <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
+                <div class="size">
+
+                  <?php if ($passedTutorQuiz) { ?>
+                    <h3>Tutor</h3>
+
+                    <div <?php if (!getSEPsatBool($link, $_SESSION['cid'])) { ?> style='pointer-events: none; opacity: 0.3' <?php } ?>>
+
+                      <?php if (getTutorStatus($link, $_SESSION['id']) == "standby") { ?>
+                        <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_sat`;">Manage Settings</span>
+                      <?php } elseif (getTutorStatus($link, $_SESSION['id']) == "enlisted") { ?>
+                        <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_sat`;">Manage Settings</span>
+                      <?php } elseif (getTutorStatus($link, $_SESSION['id']) == "tutoring") { ?>
+                        <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_sat`;">Manage Settings</span>
+                      <?php } ?>
+                    </div>
+                    <span style='width: 204px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Review Training</span>
+
+
                   <?php } else { ?>
-                    <h2>Enlist/Standby as an SAT Tutor</h2>
+
+                    <h3>Peer Tutor Training</h3>
+
+                    <span style='width: 708px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Find Out More</span>
+
                   <?php } ?>
 
-                  <hr style='display: block; height: 1px; border: 0; border-top: 1px solid #ffffff; margin: 1em 0; padding: 0; opacity: 0.4;'>
-                  <div class="size">
-
-                    <?php if ($passedTutorQuiz) { ?>
-                      <h3>Tutor</h3>
-
-                      <div <?php if (!getSEPsatBool($link, $_SESSION['cid'])) { ?> style='pointer-events: none; opacity: 0.3' <?php } ?>>
-
-                        <?php if (getTutorStatus($link, $_SESSION['id']) == "standby") { ?>
-                          <span style='width: 189px; background-color: tomato;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_sat`;">Manage Settings</span>
-                        <?php } elseif (getTutorStatus($link, $_SESSION['id']) == "enlisted") { ?>
-                          <span style='width: 189px; background-color: lime;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_sat`;">Manage Settings</span>
-                        <?php } elseif (getTutorStatus($link, $_SESSION['id']) == "tutoring") { ?>
-                          <span style='width: 189px; background-color: violet;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/manage_tutor_sat`;">Manage Settings</span>
-                        <?php } ?>
-                      </div>
-                      <span style='width: 204px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Review Training</span>
-
-
-
-
-
-                    <?php } else { ?>
-
-                      <h3>Peer Tutor Training</h3>
-
-                      <span style='width: 708px;' onclick="location.href = `https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/tutor/start`;">Find Out More</span>
-
-                    <?php } ?>
-
-                  </div>
                 </div>
               </div>
-
-
-
-              <?php if ($passedTutorQuiz) { ?>
-                <hr>
-                <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring (SAT / ACT / Subject)<br>
-                <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
-                <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
-                <i>Hover over the card that pertains to you. Click on "Manage Settings" to enlist / standby.</i>
-                <hr>
-              <?php } ?>
-
-
-
             </div>
           </div>
-        </div>
-    </div>
+          <?php if ($passedTutorQuiz) { ?>
+            <hr>
+            <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring (SAT / ACT / Subject)<br>
+            <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
+            <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
+            <i>Hover over the card that pertains to you. Click on "Manage Settings" to enlist / standby.</i>
+            <hr>
+          <?php } ?>
 
-  <?php } else { ?>
 
 
-    <div class="container" style='position: relative; left: 600px; bottom: 760px; width: 1200px;'>
-      <div class="row align-items-center">
-        <div style='position: absolute;'>
-          <div style='width: 550px; height: 450px; border-radius: 25px; border-style: dashed;'>
-            <div style='margin: 25px;'>
-              <hr>
-              <b>How can I tutor?</b>
-              <br>
-              At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admins to learn more.
-              <br>
-              <?php //showAdminsTable($pdo, $_SESSION['cid']); ?>
-              <hr>
+
+        <?php } else { ?>
+
+
+          <div class="container column" style='width: 550px;'>
+            <div class="row align-items-center">
+              <div style='height: 450px; border-radius: 25px; border-style: dashed;'>
+                <div style='margin: 25px;'>
+                  <hr>
+                  <b>How can I tutor?</b>
+                  <br>
+                  At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admins to learn more.
+                  <br>
+                  <hr>
+                </div>
+              </div>
             </div>
           </div>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+        <?php } ?>
         </div>
-      </div>
-    <?php } ?>
+        </div>
 
-    </div>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
 
-
-
-    <div style='position: relative; top: 250px;'>
-      <?php
-      require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
-      ?>
-    </div>
+        <?php
+        require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
+        ?>
