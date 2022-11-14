@@ -88,6 +88,28 @@ if ($newBool != $oldBool) {
         if ($newBool == 0) {
             $_SESSION['closingSAT'] = "true";
         }
+
+        //Get every user enlisted as an SAT tutor or tutee, and set them to standby
+        $stmt = $pdo->prepare('SELECT user_id FROM tutees INNER JOIN users ON tutees.user_id = users.id WHERE status="SAT.waiting" AND users.club_id = ?');
+        $stmt->execute([$_SESSION['cid']]);
+        $number_of_rows = $stmt->rowCount();
+        while ($row = $stmt->fetch()) {
+            $uidv = $row['user_id'];
+            updateTuteeStatus($link, "STANDBY", $uidv);
+        }
+        $stmt->closeCursor();
+
+
+        //Get every user enlisted as an SAT tutor or tutee, and set them to standby
+        $stmt = $pdo->prepare('SELECT user_id FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE status="enlisted" AND (enlisted_as = "SAT.MATH" OR enlisted_as = "SAT.GRAMMAR") AND users.club_id = ?');
+        $stmt->execute([$_SESSION['cid']]);
+        $number_of_rows = $stmt->rowCount();
+        while ($row = $stmt->fetch()) {
+            $uidv = $row['user_id'];
+            updateTutorStatus($link, "STANDBY", $uidv);
+            updateTutorEnlistedAs($link, "NULL", $uidv);
+        }
+        $stmt->closeCursor();
     }
 }
 
@@ -113,6 +135,28 @@ if ($newBool != $oldBool) {
         if ($newBool == 0) {
             $_SESSION['closingSubject'] = "true";
         }
+
+        //Get every user enlisted as an SAT tutor or tutee, and set them to standby
+        $stmt = $pdo->prepare('SELECT user_id FROM tutees INNER JOIN users ON tutees.user_id = users.id WHERE status="SUBJECT.waiting" AND users.club_id = ?');
+        $stmt->execute([$_SESSION['cid']]);
+        $number_of_rows = $stmt->rowCount();
+        while ($row = $stmt->fetch()) {
+            $uidv = $row['user_id'];
+            updateTuteeStatus($link, "STANDBY", $uidv);
+        }
+        $stmt->closeCursor();
+
+
+        //Get every user enlisted as an SAT tutor or tutee, and set them to standby
+        $stmt = $pdo->prepare('SELECT user_id FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE status="enlisted" AND enlisted_as = "SUBJECT" AND users.club_id = ?');
+        $stmt->execute([$_SESSION['cid']]);
+        $number_of_rows = $stmt->rowCount();
+        while ($row = $stmt->fetch()) {
+            $uidv = $row['user_id'];
+            updateTutorStatus($link, "STANDBY", $uidv);
+            updateTutorEnlistedAs($link, "NULL", $uidv);
+        }
+        $stmt->closeCursor();
     }
 }
 
