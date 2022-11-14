@@ -258,7 +258,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
           <img src="https://jiekaitao.github.io/assets/ps-img/sep_page.jpeg" alt="Image" class="img-fluid img-shadow" alt="animated" />
           </a>
         </div>
-        <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
+        <div class="col-lg-5 mr-auto order-md-1 mb-5 mb-lg-0">
           <h2 class="section-title mb-3">Group SAT Peer Tutoring</h2>
           <p>Become a peer tutor to get community service hours signed by your school.</p>
           <br>
@@ -294,7 +294,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
     <?php } ?>
 
-    <div class='rowx container' style='position: relative; left: 78px; max-width: 1300px;'>
+    <div class='rowx container' style='position: relative; left: 65px; max-width: 1300px;'>
       <div class="container column" style='width: 550px;'>
         <div class="row align-items-center">
           <div class="card" style='width: 550px;'>
@@ -398,12 +398,12 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
             <div class="row align-items-center">
               <div style='height: 450px; border-radius: 25px; border-style: dashed;'>
                 <div style='margin: 25px;'>
-                  <hr>
+
                   <b>How can I tutor?</b>
                   <br>
                   At the moment, your club admins have limited tutoring abilities to a list of students. Please contact your club admins to learn more.
                   <br>
-                  <hr>
+
                 </div>
               </div>
             </div>
@@ -436,23 +436,23 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
           <br>
         <?php } ?>
         </div>
-        </div>
+    </div>
 
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        </div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
 
-        <?php
-        require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
-        ?>
+    <?php
+    require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php");
+    ?>
