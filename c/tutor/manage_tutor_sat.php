@@ -441,7 +441,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
 
             <tr style='background-color: white;'>
-              <td><b>SAT&reg; Tutoring Math Score <span style='color: red;'>*</span></b></td>
+              <td><b>SAT&reg; Math Score <span style='color: red;'>*</span></b></td>
               <td>Please write your combined SAT&reg; math calculator and math no calculator sections score. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
                 for the section that you will tutor. Please remember that your school's administrators may verify these scores on their end.
                 <hr>
@@ -461,7 +461,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
             </tr>
 
             <tr style='background-color: white;'>
-              <td><b>SAT&reg; Tutoring Reading & Writing Score <span style='color: red;'>*</span></b></td>
+              <td><b>SAT&reg; Reading & Writing Score <span style='color: red;'>*</span></b></td>
               <td>Please write your combined SAT&reg; reading and grammar scores. <span style='color:darkblue;'>(Out of 800)</span> You only need a high enough score
                 for the section that you will tutor. Please remember that your school's administrators may verify these scores on their end.
                 <hr>
