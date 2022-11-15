@@ -100,6 +100,9 @@ if($_SERVER['HTTP_HOST'] != "127.0.0.1") {
     }
 }
 
+MYSQL JOIN
+$stmt = $pdo->prepare('SELECT user_id FROM tutors INNER JOIN users ON tutors.user_id = users.id WHERE tutors.status="enlisted" AND enlisted_as = "SUBJECT" AND users.club_id = ?');
+
 
 PDO ROW WHILE LOOP
 $stmt = $pdo->prepare('SELECT name, email FROM users WHERE status="admin" AND domain = ?');
@@ -133,6 +136,18 @@ HORIZONTAL FLEX
 
 
 
+  /* Create two equal columns that floats next to each other */
+  .column {
+    float: left;
+    width: 50%;
+  }
+
+  /* Clear floats after the columns */
+  .row:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
 
 
 

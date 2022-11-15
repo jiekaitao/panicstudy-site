@@ -319,11 +319,11 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         </a>
 
 
-        <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/c/admin/manage_admins" style='opacity: 1; height: 50%;'>
+        <a class="cardf grid-container" href="https://<?php echo $_SERVER['HTTP_HOST'] ?>/c/admin/manage_sessions" style='opacity: 1; height: 50%;'>
           <div class="cardf__background" style="background-image: url(https://jiekaitao.github.io/assets/ps-img/admin_background.jpeg); opacity: 0.9;" id="stripes"></div>
           <div class="cardf__content">
             <p class="cardf__category">Admin</p>
-            <h3 class="cardf__heading">Manage<span style='opacity: 0'>f</span>My Club's<span style='opacity: 0'>f</span>Admins </h3>
+            <h3 class="cardf__heading">Manage<span style='opacity: 0'>f</span>Tutoring Sessions</h3>
           </div>
         </a>
 
