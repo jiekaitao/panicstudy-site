@@ -51,7 +51,6 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
         cursor: pointer;
         background-color: #102770;
         color: #ffeba7;
-        box-shadow: 0 12px 35px 0 rgba(16, 39, 112, .25);
     }
 
     .modal-btn:not(:checked)+label:hover {
@@ -363,7 +362,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
         <div id='modal-open-btn'>
             <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn" />
-            <label for="modal-btn" style='width: 100.5%; background-color: #2cbe4e;'>MANUALLY ADD, EDIT, OR DELETE TUTORING SESSIONS <span style='opacity: 0;'>ff</span><i class="fa-solid fa-gear"></i></label>
+            <label for="modal-btn" style='width: 92.5%; background-color: #2cbe4e;'>MANUALLY ADD, EDIT, OR DELETE TUTORING SESSIONS <span style='opacity: 0;'>ff</span><i class="fa-solid fa-gear"></i></label>
 
             <div class="modal">
                 <div class="modal-wrap">
