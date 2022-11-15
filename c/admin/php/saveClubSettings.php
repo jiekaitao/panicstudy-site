@@ -106,7 +106,7 @@ if ($newBool != $oldBool) {
         $number_of_rows = $stmt->rowCount();
         while ($row = $stmt->fetch()) {
             $uidv = $row['user_id'];
-            updateTutorStatus($link, "STANDBY", $uidv);
+            updateTutorStatus($link, "standby", $uidv);
             updateTutorEnlistedAs($link, "NULL", $uidv);
         }
         $stmt->closeCursor();
@@ -153,7 +153,7 @@ if ($newBool != $oldBool) {
         $number_of_rows = $stmt->rowCount();
         while ($row = $stmt->fetch()) {
             $uidv = $row['user_id'];
-            updateTutorStatus($link, "STANDBY", $uidv);
+            updateTutorStatus($link, "standby", $uidv);
             updateTutorEnlistedAs($link, "NULL", $uidv);
         }
         $stmt->closeCursor();

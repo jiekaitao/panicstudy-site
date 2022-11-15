@@ -530,7 +530,7 @@ checkPortal($headerMode);
 
 <a href="portal" style='visibility: hidden;'> .</a>
 <div class="dropdownf" style="float:right;">
-<a href="./d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" <?php if ($_SESSION['status'] == "admin") { ?>style='background-color: #C41E3A; border-color: #8A2232' <?php } else { ?>style='background-color: royalblue; border-color: #3454B4' <?php } ?>><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php say($displayUN); ?> </a>
+<a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/account" class="btn btn-primary border-width-2 d-none d-lg-inline-block dropdown" <?php if ($_SESSION['status'] == "admin") { ?>style='background-color: #C41E3A; border-color: #8A2232' <?php } else { ?>style='background-color: royalblue; border-color: #3454B4' <?php } ?>><span class="mr-2 icon-person_outline"></span><span style='opacity: 0'>f</span> <?php say($displayUN); ?> </a>
 <div class="dropdownf-content">
 <a href="#" style="visibility: hidden; max-height: 10px; background-color: transparent;"></a>
 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/account"><span><b>Manage Account</b></span></a>
