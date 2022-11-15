@@ -238,39 +238,8 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
   </div>
 </section>
 <section class="form" style="background-color: #ffffff;" id="form-section">
-  <br>
-  <br>
-
   <section class="site-section pt-0">
     <br>
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
-          <img src="https://jiekaitao.github.io/assets/ps-img/sep_page.jpeg" alt="Image" class="img-fluid img-shadow" alt="animated" />
-          </a>
-        </div>
-        <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-          <h2 class="section-title mb-3">Subject Tutoring</h2>
-          <?php if (getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
-            <p class="lead">Your school has subject tutoring enabled.<br>
-            <?php } else { ?>
-            <p class="lead">Your school has disabled subject tutoring.<br>
-            <?php } ?>
-
-            <p>Become a peer tutor to get community service hours signed by your school.</p>
-            <br>
-            <ul>
-              <li>Work through hard problems from your classes with your tutor!</li>
-              <li><b>Flexible scheduling</b> for both tutors and tutees. Use our on-site chatrooms to arrange a good time. </li>
-              <li>To ensure the session quality, we use a <b>matching algorithm</b> to balance tutors and tutees.</li>
-            </ul>
-            <br>
-            <b style='color: red;'> Hover over the cards for more options. </b>
-            <hr>
-        </div>
-      </div>
-    </div>
-
     <br>
     <br>
 
@@ -368,12 +337,12 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
             </div>
           </div>
 
-          <hr>
+          <!--hr>
           <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring (SAT / ACT / Subject)<br>
           <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
           <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
           <i>Hover over the card that pertains to you. Click on "Manage Settings" to enlist or standby.</i>
-          <hr>
+          <hr-->
 
 
 
@@ -397,16 +366,41 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         <?php } ?>
         </div>
     </div>
-
-    <br>
-    <br>
     </div>
 
 
 
 
 
+    <div class="container" style='margin-top: 60px;'>
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
+          <img src="https://jiekaitao.github.io/assets/ps-img/sep_page.jpeg" alt="Image" class="img-fluid img-shadow" alt="animated" />
+          </a>
+        </div>
+        <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
+          <h2 class="section-title mb-3">Subject Tutoring</h2>
+          <?php if (getSEPsubjectBool($link, $_SESSION['cid'])) { ?>
+            <p class="lead">Your school has subject tutoring enabled.<br>
+            <?php } else { ?>
+            <p class="lead">Your school has disabled subject tutoring.<br>
+            <?php } ?>
 
+            <p>Become a peer tutor to get community service hours signed by your school.</p>
+            <br>
+            <ul>
+              <li>Work through hard problems from your classes with your tutor!</li>
+              <li><b>Flexible scheduling</b> for both tutors and tutees. Use our on-site chatrooms to arrange a good time. </li>
+              <li>To ensure the session quality, we use a <b>matching algorithm</b> to balance tutors and tutees.</li>
+            </ul>
+        </div>
+      </div>
+    </div>
+
+    <br>
+    <br>
+    <br>
+    <br>
 
 
 

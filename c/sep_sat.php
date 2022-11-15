@@ -249,34 +249,9 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 <section class="form" style="background-color: #ffffff;" id="form-section">
   <br>
   <br>
+  <br>
 
   <section class="site-section pt-0">
-    <br>
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
-          <img src="https://jiekaitao.github.io/assets/ps-img/sep_page.jpeg" alt="Image" class="img-fluid img-shadow" alt="animated" />
-          </a>
-        </div>
-        <div class="col-lg-5 mr-auto order-md-1 mb-5 mb-lg-0">
-          <h2 class="section-title mb-3">Group SAT Peer Tutoring</h2>
-          <p>Become a peer tutor to get community service hours signed by your school.</p>
-          <br>
-          <ul>
-            <li>Work through hard <b>SAT&reg; Grammar/Math</b> (Calc | No Calc) problems with your tutor(s)!</li>
-            <li><b>Flexible scheduling</b> for both tutors and tutees. Use our on-site chatrooms to arrange a good time. </li>
-            <li>To ensure the session quality, we use a <b>matching algorithm</b> to balance tutors and tutees.</li>
-            <li>Tutors edit and go over past-missed questions stored in your <b><a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/psp' target='_blank'>personal study plan <i class="fa-solid fa-up-right-from-square"></i></a></b></li>
-          </ul>
-          <br>
-          <b style='color: red;'> Hover over the cards for more options. </b>
-          <hr>
-        </div>
-      </div>
-    </div>
-    <br>
-    <br>
-
 
 
     <?php if (!getSEPsatBool($link, $_SESSION['cid'])) { ?>
@@ -380,12 +355,12 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
             </div>
           </div>
           <?php if ($passedTutorQuiz) { ?>
-            <hr>
+            <!--hr>
             <b style='color: lime'>&#11044;</b> - Enlisted For Tutoring (SAT / ACT / Subject)<br>
             <b style='color: tomato'>&#11044;</b> - On Standby<br><br>
             <b style='color: violet'>&#11044;</b> - Actively Tutoring<br><br>
             <i>Hover over the card that pertains to you. Click on "Manage Settings" to enlist / standby.</i>
-            <hr>
+            <hr-->
           <?php } ?>
 
 
@@ -409,8 +384,36 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
             </div>
           </div>
         <?php } ?>
+
         </div>
     </div>
+
+
+
+      <div class="container" style='margin-top: 175px;'>
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
+          <img src="https://jiekaitao.github.io/assets/ps-img/sep_page.jpeg" alt="Image" class="img-fluid img-shadow" alt="animated" />
+          </a>
+        </div>
+        <div class="col-lg-5 mr-auto order-md-1 mb-5 mb-lg-0">
+          <h2 class="section-title mb-3">Group SAT Peer Tutoring</h2>
+          <p>Become a peer tutor to get community service hours signed by your school.</p>
+          <br>
+          <ul>
+            <li>Work through hard <b>SAT&reg; Grammar/Math</b> (Calc | No Calc) problems with your tutor(s)!</li>
+            <li><b>Flexible scheduling</b> for both tutors and tutees. Use our on-site chatrooms to arrange a good time. </li>
+            <li>To ensure the session quality, we use a <b>matching algorithm</b> to balance tutors and tutees.</li>
+            <li>Tutors edit and go over past-missed questions stored in your <b><a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/psp' target='_blank'>personal study plan <i class="fa-solid fa-up-right-from-square"></i></a></b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <br>
+    <br>
+
+
+    
 
     <br>
     <br>
