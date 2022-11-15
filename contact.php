@@ -281,7 +281,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
               <img class="card__thumb" src="https://www.svgrepo.com/show/429255/backpack-bag-outline.svg" alt="" />
               <div class="card__header-text">
                 <h3 class="card__title">Sam Block</h3>
-                <span class="card__status">Front-End App Developer <br><span style='font-size: 10.4px; color: purple;'>Coral Reef Sr. High Ambassador</span></span>
+                <span class="card__status">Mobile App Developer <br><span style='font-size: 10.4px; color: purple;'>Coral Reef Sr. High Ambassador</span></span>
               </div>
             </div>
             <center>
@@ -304,7 +304,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
               <img class="card__thumb" src="https://www.svgrepo.com/show/429245/compas-outline-tourism.svg" alt="" />
               <div class="card__header-text">
                 <h3 class="card__title">Max Block</h3>
-                <span class="card__status">Back-End App Developer <br><span style='font-size: 10.4px; color: purple;'>Coral Reef Sr. High Ambassador</span></span>
+                <span class="card__status">Mobile App Developer <br><span style='font-size: 10.4px; color: purple;'>Coral Reef Sr. High Ambassador</span></span>
               </div>
             </div>
             <center>
