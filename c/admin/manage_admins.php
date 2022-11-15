@@ -9,6 +9,7 @@ if ($_SESSION['status'] != "admin") {
 }
 
 $_SESSION['page'] = "Manage Admins";
+$displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
