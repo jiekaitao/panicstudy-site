@@ -22,7 +22,7 @@ $as = getSubjectsList($link, $_SESSION['cid']);
 
 $uidv = $_GET['id'];
 
-if(!checkLI()) {
+if (!checkLI()) {
     die("<b>Sorry!</b> You were signed out to prevent someone else from using your account. (Inactivity)");
 }
 
@@ -342,8 +342,8 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
             <?php } else { ?>
 
                 <?php
-                    $session_typevv = getSessionType($link, $last_session);
-                    
+                $session_typevv = getSessionType($link, $last_session);
+
                 ?>
 
 
@@ -351,102 +351,102 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                 Last Tutoring Session<br><br>
 
                 <ul class="job-listings" style='width: 80%;'>
-                <li class="job-listing align-items-center">
+                    <li class="job-listing align-items-center">
 
-                <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-                    <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                        <br>
-                        <h5>Session ID: <?php say($last_session); ?></h5>
-                        <h2>Agreed Upon Date: <?php
-                        $agreed_upon_date = getAgreedTime($link, $last_session);
-                        
-                        if($agreed_upon_date !== 0) {
-                            $formattedDate = date("F j, Y", $agreed_upon_date);
-                        } else {
-                            $formattedDate = "Not Set Yet";
-                        }
-                        
-                        say($formattedDate); ?></h2>
+                        <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+                            <div class="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+                                <br>
+                                <h5>Session ID: <?php say($last_session); ?></h5>
+                                <h2>Agreed Upon Date: <?php
+                                                        $agreed_upon_date = getAgreedTime($link, $last_session);
+
+                                                        if ($agreed_upon_date !== 0) {
+                                                            $formattedDate = date("F j, Y", $agreed_upon_date);
+                                                        } else {
+                                                            $formattedDate = "Not Set Yet";
+                                                        }
+
+                                                        say($formattedDate); ?></h2>
 
 
-                        <?php if($session_typevv != "SUBJECT") { ?>
+                                <?php if ($session_typevv != "SUBJECT") { ?>
 
-                        <!--u><strong style='color: darkblue;'>Math Tutor</strong></u> <br> <?php
-                        print(getName($link, getEmail($pdo, getSessionMathTutor($link, $last_session))));
-                        ?>
+                                    <!--u><strong style='color: darkblue;'>Math Tutor</strong></u> <br> <?php
+                                                                                                        print(getName($link, getEmail($pdo, getSessionMathTutor($link, $last_session))));
+                                                                                                        ?>
                         </strong>
 
                         <br>
 
                         <u><strong style='color: darkblue;'>Grammar Tutor</strong></u> <br> <?php
-                        print(getName($link, getEmail($pdo, getSessionGrammarTutor($link, $last_session))));
-                        ?>
+                                                                                            print(getName($link, getEmail($pdo, getSessionGrammarTutor($link, $last_session))));
+                                                                                            ?>
                         </strong-->
 
-                        <br>
+                                    <br>
 
 
-                        <u><strong style='color: darkcyan;'>Tutees</strong></u> <?php
-                        $tutee_list = getTuteeIDarray($link, $last_session);
-                        print('<br>');
-                        foreach ($tutee_list as $tutee => $score) {
-                            print("- " . htmlspecialchars(getName($link, getUsername($link, $tutee))));
-                            print('<br>');
-                        } ?>
-                        </strong>
-
-
-
-                        <?php } else { ?>
-
-                        <br>
-
-                        <u><strong style='color: darkcyan;'>Tutee</strong></u> <?php
-                        $tutee = getTuteeID($link, $last_session);
-                        $namev = getName($link, getUsername($link, $tutee));
-                        print('<br>');
-                        print("- " . htmlspecialchars($namev));
-                        print('<br>'); ?>
-                        </strong>
-
-                        <?php } ?>
+                                    <u><strong style='color: darkcyan;'>Tutees</strong></u> <?php
+                                                                                            $tutee_list = getTuteeIDarray($link, $last_session);
+                                                                                            print('<br>');
+                                                                                            foreach ($tutee_list as $tutee => $score) {
+                                                                                                print("- " . htmlspecialchars(getName($link, getUsername($link, $tutee))));
+                                                                                                print('<br>');
+                                                                                            } ?>
+                                    </strong>
 
 
 
-                    </div>
-                    <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                    </div>
-                    <div class="job-listing-meta" style='position: relative; right: 50px; top: 35px;'>
-                        <?php if (getSEPsessionStatus($link, $last_session) == "completed") { ?>
-
-                            <span class="badge badge-success">COMPLETED <i class="fa-solid fa-check"></i></span>
-                            <br>
-                            <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php say(round(((getHoursAwarded($link, $last_session) / 60)), 2)); ?> hrs</b></span>
-
-                        <?php } elseif (getSEPsessionStatus($link, $last_session) == "active") { ?>
-
-                            <span class="badge badge-info">IN PROGRESS</span>
-
-                        <?php } ?>
-                        <hr>
-                        <span class="badge badge-info" style='background-color: darkslategray;'>
-                            Session Type - <?php say($session_typevv); ?>
-                            <?php if($session_typevv == "SUBJECT") { 
-                                echo '<br>';
-                                echo '<br>';
-                                $subject_idv = getSubject($link, $last_session);
-                                $course_name = $as[$subject_idv]['S'];
-                                if(strlen($course_name) >= 23) { ?>
-                                    <span style='font-size: 0.75em;'><?php say($course_name); ?></span>
                                 <?php } else { ?>
-                                    <span><?php say($course_name); ?></span>
+
+                                    <br>
+
+                                    <u><strong style='color: darkcyan;'>Tutee</strong></u> <?php
+                                                                                            $tutee = getTuteeID($link, $last_session);
+                                                                                            $namev = getName($link, getUsername($link, $tutee));
+                                                                                            print('<br>');
+                                                                                            print("- " . htmlspecialchars($namev));
+                                                                                            print('<br>'); ?>
+                                    </strong>
+
                                 <?php } ?>
-                            <?php } ?>
-                        </span>
-                    </div>
-                </div>
-                <br>
-                </li>
+
+
+
+                            </div>
+                            <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+                            </div>
+                            <div class="job-listing-meta" style='position: relative; right: 50px; top: 35px;'>
+                                <?php if (getSEPsessionStatus($link, $last_session) == "completed") { ?>
+
+                                    <span class="badge badge-success">COMPLETED <i class="fa-solid fa-check"></i></span>
+                                    <br>
+                                    <span class="badge" style='background-color:cornflowerblue;'>HOURS AWARDED | <b><?php say(round(((getHoursAwarded($link, $last_session) / 60)), 2)); ?> hrs</b></span>
+
+                                <?php } elseif (getSEPsessionStatus($link, $last_session) == "active") { ?>
+
+                                    <span class="badge badge-info">IN PROGRESS</span>
+
+                                <?php } ?>
+                                <hr>
+                                <span class="badge badge-info" style='background-color: darkslategray;'>
+                                    Session Type - <?php say($session_typevv); ?>
+                                    <?php if ($session_typevv == "SUBJECT") {
+                                        echo '<br>';
+                                        echo '<br>';
+                                        $subject_idv = getSubject($link, $last_session);
+                                        $course_name = $as[$subject_idv]['S'];
+                                        if (strlen($course_name) >= 23) { ?>
+                                            <span style='font-size: 0.75em;'><?php say($course_name); ?></span>
+                                        <?php } else { ?>
+                                            <span><?php say($course_name); ?></span>
+                                        <?php } ?>
+                                    <?php } ?>
+                                </span>
+                            </div>
+                        </div>
+                        <br>
+                    </li>
                 </ul>
             <?php } ?>
 
@@ -515,11 +515,11 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
 
                     $stmt = $pdo->prepare('SELECT session_id FROM sep_sessions WHERE (id_tutor_math = ? OR id_tutor_grammar = ? OR id_tutor = ?) AND (status = "active" OR status = "completed") ORDER BY time_stamp DESC');
                     $stmt->execute([$uidv, $uidv, $uidv]);
-                    $num_rows = $stmt->rowCount(); 
+                    $num_rows = $stmt->rowCount();
                     while ($row = $stmt->fetch()) {
 
-                    $sidvv = $row['session_id'];
-                    $session_typevv = getSessionType($link, $sidvv);
+                        $sidvv = $row['session_id'];
+                        $session_typevv = getSessionType($link, $sidvv);
                     ?>
 
                         <li class="job-listing align-items-center">
@@ -528,39 +528,39 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                                     <br>
                                     <h5>Session ID: <?php say($sidvv); ?></h5>
                                     <h2>Agreed Upon Date: <?php
-                                    $agreed_upon_date = getAgreedTime($link, $sidvv);
-                                    
-                                    if($agreed_upon_date !== 0) {
-                                        $formattedDate = date("F j, Y", $agreed_upon_date);
-                                    } else {
-                                        $formattedDate = "Not Set Yet";
-                                    }
-                                    
-                                    say($formattedDate); ?></h2>
+                                                            $agreed_upon_date = getAgreedTime($link, $sidvv);
+
+                                                            if ($agreed_upon_date !== 0) {
+                                                                $formattedDate = date("F j, Y", $agreed_upon_date);
+                                                            } else {
+                                                                $formattedDate = "Not Set Yet";
+                                                            }
+
+                                                            say($formattedDate); ?></h2>
 
                                     <br>
 
-                                    <?php if($session_typevv != "SUBJECT") { ?>
-                                    <u><strong style='color: darkcyan;'>Tutees</strong></u> <?php
-                                    $tutee_list = getTuteeIDarray($link, $sidvv);
-                                    print('<br>');
-                                    foreach ($tutee_list as $tutee => $score) {
-                                        print("- " . htmlspecialchars(getName($link, getUsername($link, $tutee))));
-                                        print('<br>');
-                                    } ?>
-                                    </strong>
+                                    <?php if ($session_typevv != "SUBJECT") { ?>
+                                        <u><strong style='color: darkcyan;'>Tutees</strong></u> <?php
+                                                                                                $tutee_list = getTuteeIDarray($link, $sidvv);
+                                                                                                print('<br>');
+                                                                                                foreach ($tutee_list as $tutee => $score) {
+                                                                                                    print("- " . htmlspecialchars(getName($link, getUsername($link, $tutee))));
+                                                                                                    print('<br>');
+                                                                                                } ?>
+                                        </strong>
 
                                     <?php } else { ?>
 
-                                    <br>
+                                        <br>
 
-                                    <u><strong style='color: darkcyan;'>Tutee</strong></u> <?php
-                                    $tutee = getTuteeID($link, $sidvv);
-                                    $namev = getName($link, getUsername($link, $tutee));
-                                    print('<br>');
-                                    print("- " . htmlspecialchars($namev));
-                                    print('<br>'); ?>
-                                    </strong>
+                                        <u><strong style='color: darkcyan;'>Tutee</strong></u> <?php
+                                                                                                $tutee = getTuteeID($link, $sidvv);
+                                                                                                $namev = getName($link, getUsername($link, $tutee));
+                                                                                                print('<br>');
+                                                                                                print("- " . htmlspecialchars($namev));
+                                                                                                print('<br>'); ?>
+                                        </strong>
 
                                     <?php } ?>
 
@@ -584,12 +584,12 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
                                     <hr>
                                     <span class="badge badge-info" style='background-color: darkslategray;'>
                                         Session Type - <?php say($session_typevv); ?>
-                                        <?php if($session_typevv == "SUBJECT") { 
+                                        <?php if ($session_typevv == "SUBJECT") {
                                             echo '<br>';
                                             echo '<br>';
                                             $subject_idv = getSubject($link, $sidvv);
                                             $course_name = $as[$subject_idv]['S'];
-                                            if(strlen($course_name) >= 23) { ?>
+                                            if (strlen($course_name) >= 23) { ?>
                                                 <span style='font-size: 0.75em;'><?php say($course_name); ?></span>
                                             <?php } else { ?>
                                                 <span><?php say($course_name); ?></span>
@@ -649,7 +649,7 @@ if ($_SESSION['cid'] !== getUserClubID($link, $uidv)) {
 
 
 
-                
+
 
 
 

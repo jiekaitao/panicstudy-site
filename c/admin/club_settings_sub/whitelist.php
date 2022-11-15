@@ -172,11 +172,13 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 
 <!-- HOME -->
-<section class="section-hero inner-page bg-image" style="background-color: black;" id="home-section">
+<section class="section-hero inner-page bg-image" style="background-color: black;
+border-bottom-right-radius: 120px 120px;
+border-bottom-left-radius: 120px 120px;" id="home-section">
     <div class="container">
         <div class="row">
             <div class="col-md-7">
-                <h1 class="text-white font-weight-bold">Manage School Study Club</h1>
+                <h1 class="text-white font-weight-bold">Manage Whitelist Settings</h1>
                 <div class="custom-breadcrumbs">
                     This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
                 </div>

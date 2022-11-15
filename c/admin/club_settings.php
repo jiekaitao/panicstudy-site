@@ -314,7 +314,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               <td>
                 <center>
                   <hr>
-                  <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings_sub/sat_tutoring" target="_blank">Manage Club Admins<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
+                  <u><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_admins" target="_blank">Manage Club Admins<invisible style='opacity: 0;'>fff</invisible></u></a><i class="fa-solid fa-up-right-from-square" style='color: green;'></i></a></u>
                   <hr>
                 </center>
               </td>

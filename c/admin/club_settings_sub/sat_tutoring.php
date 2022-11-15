@@ -82,7 +82,9 @@ $club_id = $_SESSION['cid'];
 
 
 <!-- HOME -->
-<section class="section-hero inner-page bg-image" style="background-color:darkslategrey;" id="home-section">
+<section class="section-hero inner-page bg-image" style="background-color: black;
+border-bottom-right-radius: 120px 120px;
+border-bottom-left-radius: 120px 120px;" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">

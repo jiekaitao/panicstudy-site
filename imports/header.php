@@ -29,6 +29,7 @@ $_SESSION['page'] == 'Club Space' ||
 $_SESSION['page'] == 'Personal Study Plan' ||
 $_SESSION['page'] == 'Student Educator Program' ||
 $_SESSION['page'] == 'Manage Admins' ||
+$_SESSION['page'] == 'Manage Sessions' ||
 $_SESSION['page'] == 'Manage Club' ||
 $_SESSION['page'] == 'SAT/ACT Tutoring' ||
 $_SESSION['page'] == 'class Help Listings' ||
@@ -252,7 +253,7 @@ function checkAdminMisc()
 if (
 
 $_SESSION['page'] == 'Check Hours Admin' ||
-$_SESSION['page'] == 'Manage Admins' ||
+$_SESSION['page'] == 'Manage Sessions' ||
 $_SESSION['page'] == 'Manage Club'
 ) { ?>
 
@@ -268,7 +269,7 @@ $_SESSION['page'] == 'Manage Club'
 <hr>
 </li>
 <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/check_hours.php">Check Hours</a></li>
-<li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_admins.php">Manage Admins</a></li>
+<li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_sessions.php">Manage Sessions</a></li>
 <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings.php">Manage Club</a></li>
 <li><br></li>
 </ul>

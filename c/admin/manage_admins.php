@@ -218,38 +218,20 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 </style>
 
 <!-- HOME -->
-<section class="section-hero inner-page bg-image" style="background-image: url('https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/dark_bg.jpg');
-    background-color: #48494a;
-background-blend-mode: multiply;
+<section class="section-hero inner-page bg-image" style="background-color: black;
 border-bottom-right-radius: 120px 120px;
 border-bottom-left-radius: 120px 120px;" id="home-section">
-  <span style='position: absolute; right: 15px; bottom: 0;'>Credit: Prairat Fhunta (Unsplash)</span>
   <div class="container">
     <div class="row">
       <div class="col-md-7">
         <h1 class="text-white font-weight-bold">Manage Admins</h1>
         <div class="custom-breadcrumbs">
-          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>">Portal</a> /</span>
-          <span class="text-white"><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/portal">Admin</a></span> /</span>
-          <span class="text-white"><strong>Manage Admins</strong></span>
-
-
-          <?php if (getClubStatus($link, $_SESSION['cid']) == 2) {
-            //If club is validated by panic study, then they have a logo. 
-          ?>
-            <!--div style='position: absolute'>
-              <img style='position: relative; right: -800px; bottom: 120px; width: 180px; height: auto' src="<?php say(getClubLogo($link, $_SESSION['cid'])); ?>" alt="<?php say($club_name_temp); ?>" class="img-fluid rounded">
-            </div-->
-          <?php } ?>
-
-
-
-
+          This page was opened in a separate tab. To return to the club's settings, <span style='color: lightblue;'>close this page.</span></a>
         </div>
       </div>
     </div>
   </div>
-
+</section>
   <style>
     table {
       font-family: arial, sans-serif;

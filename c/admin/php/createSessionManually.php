@@ -5,7 +5,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/SEPsession.php");
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
 
-$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/admin/club_settings";
+$return_location = "https://".$_SERVER["HTTP_HOST"]."/c/admin/manage_sessions";
 
 if(!checkLI()) {
     toast("Please login again. Your session has expired.", "red");
