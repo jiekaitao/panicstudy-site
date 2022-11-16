@@ -34,7 +34,6 @@ if (!$_SESSION['captcha-verified']) {
 }
 
 $name = ucwords($name);
-$email = strtolower($email);
 
 // split on @ and return last value of array (the domain)
 $explode = explode('@', $email);
@@ -278,7 +277,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION['captcha-verified'] == tru
             $param_verhash       = $verhash;
             $param_username      = $username;
             $param_password      = "f";
-            $param_email         = trim($email);
+            $param_email         = strtolower(trim($email));
             $param_name          = trim($name);
             $param_domain        = $domain;
             $param_created_at    = $timestamp;
