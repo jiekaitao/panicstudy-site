@@ -34,6 +34,7 @@ if (!$_SESSION['captcha-verified']) {
 }
 
 $name = ucwords($name);
+$email = strtolower($email);
 
 // split on @ and return last value of array (the domain)
 $explode = explode('@', $email);
