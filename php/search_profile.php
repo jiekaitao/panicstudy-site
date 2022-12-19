@@ -50,8 +50,8 @@ while ($sessions = $stmt->fetch()) {
 
 $row['cnt_sat'] = $cnt_sat;
 $row['cnt_subject'] = $cnt_subject;
-$row['cnt_sat_30'] = 1;
-$row['cnt_subject_30'] = 1;
+$row['cnt_sat_30'] = $cnt_sat_30;
+$row['cnt_subject_30'] = $cnt_subject_30;
 $row['row_cnt'] = $number_of_rows;
 
 $stmt->closeCursor();
