@@ -205,13 +205,13 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
               </div>
             </div>
             <center>
-              <p><b>Proud Stack Overflow Copy & Paster</b>
+              <p><b>Cup Noodle & Green Onion Fanatic</b>
                 <br>
-                <i>Please contact me for issues, tutoring issues, and suggestions.</i>
+                <i>Please contact me for website issues or ambassador topics.</i>
                 <br>
                 <hr>
                 jietao@panicstudy.com<br>
-                +1 (754) 666-6333 <i style='font-size: smaller;'>(Text Only Please)</i><br>
+                +1 (305) 565-5641 <i style='font-size: smaller;'>(Text Only Line)</i><br>
                 <span onclick="window.open('https://reddit.com/u/Vegetable-Shake7567');" target="_blank"><b>Reddit</b> u/Vegetable-Shake7567 <i class="fa-solid fa-up-right-from-square"></i></span>
               </p>
             </center>
@@ -270,7 +270,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         </a>
       </li>
 
-      <li>
+      <!--li>
         <a href="#contacts" class="card">
           <img src="https://images.unsplash.com/photo-1533122250115-6bb28e9a48c3?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1287&q=80" style='width: 1287px; height: 200px;' class="card__image" alt="" />
           <div class="card__overlay">
@@ -314,7 +314,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             </center>
           </div>
         </a>
-      </li>
+      </li-->
 
 
     </ul>

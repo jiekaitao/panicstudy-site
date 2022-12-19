@@ -206,7 +206,7 @@ if ($scenario == 1) {
   </section>
 <?php } ?>
 
-
+</b>
 
 <br>
 <br>

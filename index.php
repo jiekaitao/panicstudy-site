@@ -361,10 +361,10 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
         <h3 style='color: darkblue;'><b>The Ambassador Program</b></h3>
         <p class='lead'>
         <p class="mb-5 lead">
-          We are building a network of trusted schools and trusted peer tutors to help distribute socioeconomic academic advantages and we need your help!
+          We are building a network of trusted schools and trusted peer tutors and we need your help!
           <br>
           <br>
-          Help bring peer tutoring to your school and get your school involved!
+          Bring peer tutoring to your school and get your school involved.
           <br>
           <br>
           Here's our <a href='https://discord.gg/286AvPhQaU' style='color: darkblue;' target="_blank"><b>Discord Server</b> <i class="fa-solid fa-up-right-from-square"></i></a>
@@ -381,11 +381,14 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
 
 
+<br>
+<br>
+<br>
+<br>
 
 
-<div style='position: relative; top: 200px;'>
-  <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>
-</div>
+<?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>
+
 
 <script>
   function reveal() {

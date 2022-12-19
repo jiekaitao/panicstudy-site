@@ -108,7 +108,7 @@ $_SESSION['page'] == 'about Domains' ||
 $_SESSION['page'] == 'SAT Practice Tests' ||
 $_SESSION['page'] == 'faq' ||
 $_SESSION['page'] == 'reset Password' ||
-$_SESSION['page'] == 'check Hours' ||
+$_SESSION['page'] == 'check Profile' ||
 $_SESSION['page'] == 'about Club Types' ||
 $_SESSION['page'] == 'Search Club' ||
 $_SESSION['page'] == 'credits' ||
@@ -268,7 +268,7 @@ $_SESSION['page'] == 'Manage Club'
 <li>
 <hr>
 </li>
-<li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/check_hours.php">Check Hours</a></li>
+<li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/profile.php">Check Profile</a></li>
 <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/manage_sessions.php">Manage Sessions</a></li>
 <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/admin/club_settings.php">Manage Club</a></li>
 <li><br></li>
@@ -360,7 +360,7 @@ if ($headerMode == 1) { ?>
 <ul class="dropdown">
 <?php if (!checkLI()) { ?><li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/login.php?location=<?php say(urlencode($_SERVER['REQUEST_URI'])); ?>">Login/Signup</a></li><?php } ?>
 <li><a href="portal">Portal</a></li>
-<li><a href="check-hours">Check Hours</a></li>
+<li><a href="profile">Check Hours</a></li>
 <!--li><a href="club">Inspect Club</a></li-->
 
 <li><span style='opacity: 0'>f</span></li>

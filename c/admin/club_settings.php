@@ -396,6 +396,35 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               </td>
             </tr>
 
+
+            <tr style='background-color: white;'>
+              <td><b>Class Help Listings</b></td>
+              <td>Club admins can create class help listings. <br>(Eg. Help with lab cleanup)
+                <br>
+                <br>
+                Class help listings are displayed by time-priority. (Oldest listings are displayed first)
+              </td>
+
+
+              <td>
+                <div class="custom-control custom-checkbox" id='setting2'>
+                  <center>
+                    <!-- Rounded switch -->
+                    <label class="switch">
+                      <?php if (getClassHelpBool($link, $_SESSION['cid'])) { ?>
+                        <input type="checkbox" name="enable_class_help" value="y" checked>
+                      <?php } else { ?>
+                        <input type="checkbox" name="enable_class_help" value="y">
+                      <?php } ?>
+                      <span class="slider round"></span>
+                    </label>
+                    <br>
+                  </center>
+                </div>
+              </td>
+            </tr>
+
+
             <tr style='background-color: white;'>
               <td><b>Enable Group SAT&reg; Tutoring Sessions</b></td>
               <td>
