@@ -351,7 +351,58 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
           </div>
         </a>
       </li>
+
+
+      <li>
+        <a href="#contacts" class="card">
+          <img src="https://images.unsplash.com/photo-1501975558162-0be7b8ca95ea?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1287&q=80" style='width: 1287px; height: 200px;' class="card__image" alt="" />
+          <div class="card__overlay">
+            <div class="card__header">
+              <svg class="card__arc" xmlns="http://www.w3.org/2000/svg">
+                <path />
+              </svg>
+              <div class="card__header-text">
+                <h3 class="card__title">Sam Block</h3>
+                <span class="card__status"><span style='font-size: 10.4px; color: purple;'>Coral Reef Sr. High</span></span>
+              </div>
+            </div>
+            <center>
+              <p>
+                <hr>
+                samblock@panicstudy.com<br>
+              </p>
+            </center>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a href="#contacts" class="card">
+          <img src="https://images.unsplash.com/photo-1501975558162-0be7b8ca95ea?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1287&q=80" style='width: 1287px; height: 200px;' class="card__image" alt="" />
+          <div class="card__overlay">
+            <div class="card__header">
+              <svg class="card__arc" xmlns="http://www.w3.org/2000/svg">
+                <path />
+              </svg>
+              <div class="card__header-text">
+                <h3 class="card__title">Max Block</h3>
+                <span class="card__status"><span style='font-size: 10.4px; color: purple;'>Coral Reef Sr. High</span></span>
+              </div>
+            </div>
+            <center>
+              <p>
+                <hr>
+                maxblock@panicstudy.com<br>
+              </p>
+            </center>
+          </div>
+        </a>
+      </li>
+
     </ul>
+
+
+
 
 </section>
 
