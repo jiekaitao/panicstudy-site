@@ -328,7 +328,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
       <hr>
     </center>
 
-    <ul class="cards" style='max-width: 320px;'>
+    <ul class="cards" style='max-width: 1320px;'>
       <li>
         <a href="#contacts" class="card">
           <img src="https://images.unsplash.com/photo-1501975558162-0be7b8ca95ea?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1287&q=80" style='width: 1287px; height: 200px;' class="card__image" alt="" />
