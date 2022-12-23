@@ -178,10 +178,10 @@ $passresethash = md5(rand(0, 99192));
 $timee         = new Datetime("now");
 $timestamp     = $timee->format('U');
 
-$sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash, status, job_title) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+$sql = "INSERT INTO users (username, password, name, email, domain, created_at, verhash, passresethash, status, job_title, birthday) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 $stmt = mysqli_prepare($link, $sql);
 
-mysqli_stmt_bind_param($stmt, "ssssssssss", $param_username, $param_password, $param_name, $param_email, $param_domain, $param_created_at, $param_verhash, $param_passresethash, $param_status, $param_job_title);
+mysqli_stmt_bind_param($stmt, "ssssssssssi", $param_username, $param_password, $param_name, $param_email, $param_domain, $param_created_at, $param_verhash, $param_passresethash, $param_status, $param_job_title, $param_birthday);
 
 $param_verhash       = $verhash;
 $param_username      = $username;
@@ -193,6 +193,7 @@ $param_created_at    = $timestamp;
 $param_passresethash = $passresethash;
 $param_status = "unverified";
 $param_job_title = $job_title;
+$param_birthday = 0;
 
 // Attempt to execute the prepared statement
 if (mysqli_stmt_execute($stmt)) {
