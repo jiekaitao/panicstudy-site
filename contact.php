@@ -315,9 +315,8 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
           </div>
         </a>
       </li-->
-
-
     </ul>
+
 
     <br>
     <br>
@@ -401,6 +400,91 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
     </ul>
 
+    <br>
+    <br>
+
+    <center>
+      <hr>
+      <h3>Testimonies</h3>
+      <h5>Feel free to contact the attestants about any questions.</h5>
+      <hr>
+    </center>
+
+    <ul class="cards" style='max-width: 1320px;'>
+      <li>
+        <span href="#contacts" class="card">
+          <!-- Make a black img -->
+          <div class="card__image" style='margin: 15px;'>
+            <br>
+            <i>
+              <span style='font-size: 3em;'>"</span>
+              <span style='color: black;'>Panic Study has helped me prepare for the SAT early and develop study skills crucial to navigating the grammar section.</span>
+            </i>
+            <br>
+            <br>
+            <br>
+            <br>
+          </div>
+          <div class="card__overlay">
+            <div class="card__header">
+              <svg class="card__arc" xmlns="http://www.w3.org/2000/svg">
+                <path />
+              </svg>
+              <img class="card__thumb" src="https://www.svgrepo.com/show/51954/microphone.svg" alt="" />
+              <div class="card__header-text">
+                <h3 class="card__title"></h3>
+                <span class="card__status">Sirikorn Unsri <br><span style='font-size: 10.4px; color: purple;'>Riviera Preparatory Schools</span></span>
+              </div>
+            </div>
+            <center>
+              <p>
+                sirikornunsri@rivieraschools.com
+              </p>
+            </center>
+          </div>
+        </span>
+      </li>
+            </ul>
+            <ul class="cards" style='max-width: 1320px;'>
+      <li>
+        <span href="#contacts" class="card">
+          <!-- Make a black img -->
+          <div class="card__image" style='margin: 15px;'>
+            <br>
+            <i>
+              <span style='font-size: 3em;'>"</span>
+              <span style='color: black;'>Panic Study has allowed me to help my peers by tutoring them and has made tutoring much easier and streamlined.</span>
+            </i>
+            <br>
+            <br>
+            <br>
+            <br>
+          </div>
+          <div class="card__overlay">
+            <div class="card__header">
+              <svg class="card__arc" xmlns="http://www.w3.org/2000/svg">
+                <path />
+              </svg>
+              <img class="card__thumb" src="https://www.svgrepo.com/show/51954/microphone.svg" alt="" />
+              <div class="card__header-text">
+                <h3 class="card__title"></h3>
+                <span class="card__status">Santiago Lardiez <br><span style='font-size: 10.4px; color: purple;'>Riviera Preparatory Schools</span></span>
+              </div>
+            </div>
+            <center>
+              <p>
+                santiagolardiez@rivieraschools.com
+              </p>
+            </center>
+          </div>
+        </span>
+      </li>
+
+
+
+
+
+    </ul>
 
 
 

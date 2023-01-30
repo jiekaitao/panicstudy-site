@@ -17,7 +17,7 @@ $stmt = $pdo->prepare('SELECT purge_date, birthday FROM users WHERE email = ?');
 $stmt->execute([trim($email_provided)]);
 $user = $stmt->fetch();
 
-//Less than 13 yo and without an account
+//Less than 13 yo and without a parental account or parental waiver
 if ((time() - $user['birthday'] < 409968000) && (!empty($user['purge_date']))) {
     // Unset all of the session variables
     $_SESSION = array();

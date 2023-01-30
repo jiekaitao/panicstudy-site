@@ -7,7 +7,7 @@ if ($_GET['reason'] == "under13") {
     $title = "Your Parent Needs To Create an Account";
     $body = "Please ask your parent to create an account using the link we sent to his/her email address.
     <br><br>
-    Because you are under 13, you will not be able to use Panic Study until your parent creates an account.
+    Because you are under 13, you will not be able to use Panic Study until your parent provides data collection consent. They can do this by either visiting the verification link sent to their email address or by creating a parental account.
     <br>
     <br>
     Once your parent creates an account, please <b><a href='https://".$_SERVER['HTTP_HOST']."/login'>sign in here.</a></b>";
