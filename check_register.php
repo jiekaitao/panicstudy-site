@@ -282,7 +282,7 @@ border-bottom-left-radius: 120px 120px;"
                             <ul class="list-unstyled pl-3 mb-0">
 
                                 <li class="mb-2"><strong class="text-black">Year Founded:</strong> <?php say($date->format('Y') . "\n"); ?></li>
-                                <li class="mb-2"><strong class="text-black">Member Count:</strong> <?php say(getClubUserCount($link, getClubID($link, $domain))); ?></li>
+                                <!--li class="mb-2"><strong class="text-black">Member Count:</strong> <?php say(getClubUserCount($link, getClubID($link, $domain))); ?></li-->
                             </ul>
                         </div>
 

@@ -1,7 +1,7 @@
 <?php
 $step = 0;
 session_start();
-$_SESSION['page'] = "SAT/ACT Tutor Training";
+$_SESSION['page'] = "SAT Tutor Training";
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 checkLI("login");
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
@@ -148,7 +148,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">
-        <h1 class="text-white font-weight-bold">SAT/ACT Tutor Training <?php if ($completedTraining) { ?> (Reviewing) <?php } ?></h1>
+        <h1 class="text-white font-weight-bold">SAT Tutor Training <?php if ($completedTraining) { ?> (Reviewing) <?php } ?></h1>
         <div class="custom-breadcrumbs">
           To return to the tutor start page, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/tutor/start"><b><u>click here</u></b>.</a>
 
@@ -211,7 +211,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
     <div class="container">
       <div class="row align-items-center">
         <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-          <h2 class="section-title mb-3">Welcome to the SAT/ACT Peer Tutor Training!</h2>
+          <h2 class="section-title mb-3">Welcome to the SAT Peer Tutor Training!</h2>
           <p class="lead">You are currently viewing <b style='color: red;'>Step <?php say($step); ?> / 6</b> of the training.<br>
           <br>
           <span> This 30-minute training will consist of <b>6 parts</b>. You can <u>leave and continue at any time</u>. Your progress will be saved.
@@ -388,7 +388,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
             <li><b>Important things</b> to note about the matching algorithm:
               <ul>
-                <li>The algorithm will try to group tutees of <b>similar SAT/ACT scores</b>.</li>
+                <li>The algorithm will try to group tutees of <b>similar SAT scores</b>.</li>
                 <li>The algorithm will present you an average <b>score difference </b> of your tutee group. </li>
                 <li>The algorithm will try to group tutees with <b>similar study plans</b>. (That is, similar strengths and weaknesses of
                   various standardized test topics.)</li>
@@ -1160,7 +1160,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               <ul>
                 <li><b>Community Service Hours</b> - You will recieve the session's time multiplied by your admin's time multiplier.</li>
                 <li><b>General Meeting Details</b> - There will always be a math tutor and a grammar tutor alternating between sharing questions from their
-                  question pools. There will be 2-6 tutees (of similar SAT/ACT scores) in the tutoring session. Please be reliable! Double-check your schedules and only
+                  question pools. There will be 2-6 tutees (of similar SAT scores) in the tutoring session. Please be reliable! Double-check your schedules and only
                   cancel when there is an emergency. We have to manually replace absent tutors in the database and this takes
                   a while!</li>
                 <li><b>Tutoring</b> - You will need to do the following before, during, and after you tutor each session:
@@ -1174,7 +1174,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                       <li><b>Tutor 2</b> will read the short script sent via email in the meantime.</li-->
                     <li><b>When the tutoring starts</b>, you and your partner tutor will alternate between
                       tutoring and updating your tutees' PSPs.</li>
-                    <li><b>When you are the active tutor</b>, share your screen containing the SAT/ACT question
+                    <li><b>When you are the active tutor</b>, share your screen containing the SAT question
                       that is highlighted from the question pool. Give your tutees some time to answer the question.
                       Your tutees will private chat you their answer. Pick someone who got the question right to explain
                       his/her thought process. (Promoting Active Studying and the Feynman technique.) </li>
