@@ -122,7 +122,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 <br>
 
 <center>
-    <div class="container">
+    <div class="container" style='text-align: left;'>
 
         <i>Because you are under 13, a parent/guardian will need to create an account.</i>
 
