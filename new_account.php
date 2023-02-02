@@ -47,7 +47,7 @@ id="home-section">
           <br>
           <h5><b style='color: red;'>You can only access your account once you verify your E-Mail.</b></h5>
           <br>
-          <h5><b style='color: red;'>Tell your parent to create a parent account using the link we sent to their inbox. </b></h5>
+          <h5><b style='color: red;'>Tell your parent to check their email's inbox to provide data collection consent. </b></h5>
           <br>
           <h5>We just sent you an email with a verification link for you to click.
             <br>
