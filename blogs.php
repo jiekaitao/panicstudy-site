@@ -491,6 +491,9 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                 });
 
                 //When no longer hovering, fade out
+                
+
+
               </script>
 
 
