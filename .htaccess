@@ -16,6 +16,14 @@ RewriteCond %{HTTPS} !=on
 # Redirect to https version
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+#Remove uneccessary forward slash at the end of the link
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+#Interpret /blogs/entry/blog-title as /blogs.php?entry=blog-title
+RewriteRule ^blogs/entry/([^/]+)/?$ blogs.php?entry=$1 [L,QSA]
+
 Header append X-FRAME-OPTIONS "SAMEORIGIN"
 
 # Put the rest of your rewrite rules here

@@ -1,0 +1,661 @@
+<?php
+session_start();
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
+
+
+if (!isset($_GET['entry'])) {
+
+  $_SESSION['page'] = "Blogs";
+  $mode = 0;
+} else {
+
+  $blog = trim($_GET['entry']);
+
+  $blog = str_replace('-', ' ', $blog);
+
+  $stmt = $pdo->prepare('SELECT poster_id, post_name, post_content, post_times FROM blogs WHERE post_name=? AND status = 1 OR status = 2');
+  $stmt->execute([$blog]);
+
+  $row = $stmt->fetch();
+
+  if (($stmt->rowCount() < 1)) {
+    toast("You visited a blog that was not found publicly available. We've redirected you to the blog's homepage.", "red");
+    header("Location: https://$_SERVER[HTTP_HOST]/blogs");
+    exit();
+  }
+
+
+  $stmt->closeCursor();
+
+  $poster_id = $row['poster_id'];
+  $post_name = $row['post_name'];
+  $post_content = $row['post_content'];
+  $post_times = json_decode($row['post_times']);
+
+
+  $_SESSION['blog_post'] = true;
+  $_SESSION['page'] = "$blog";
+
+  //Calculate a number from 0 to 5 from the blog name
+  $blog_num = 0;
+  for ($i = 0; $i < strlen($blog); $i++) {
+    $blog_num += ord($blog[$i]);
+  }
+  $blog_num = $blog_num % 6;
+
+
+  $arr_backgrounds = [
+    ['https://images.unsplash.com/photo-1602464729960-f95937746b68?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=927&q=80', 'Jené Stephaniuk'],
+    ['https://images.unsplash.com/photo-1608501821300-4f99e58bba77?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1287&q=80', 'Pawel Czerwinski'],
+    ['https://images.unsplash.com/photo-1563089145-599997674d42?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2340&q=80', 'Jr Korpa'],
+    ['https://images.unsplash.com/photo-1541512416146-3cf58d6b27cc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1337&q=80', 'Steve Johnson'],
+    ['https://images.unsplash.com/photo-1602532305019-3dbbd482dae9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3024&q=80', 'Jené Stephaniuk'],
+    ['https://images.unsplash.com/photo-1533050401931-2900b7627a11?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2180&q=80', 'Steve Johnson']
+  ];
+
+  $background_url = $arr_backgrounds[$blog_num][0];
+  $background_credit = $arr_backgrounds[$blog_num][1];
+
+  $mode = 1;
+}
+
+
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
+
+
+?>
+
+<script>
+  var TxtRotate = function(el, toRotate, period) {
+    this.toRotate = toRotate;
+    this.el = el;
+    this.loopNum = 0;
+    this.period = parseInt(period, 10) || 2000;
+    this.txt = '';
+    this.tick();
+    this.isDeleting = false;
+  };
+
+  TxtRotate.prototype.tick = function() {
+    var i = this.loopNum % this.toRotate.length;
+    var fullTxt = this.toRotate[i];
+
+    if (this.isDeleting) {
+      this.txt = fullTxt.substring(0, this.txt.length - 1);
+    } else {
+      this.txt = fullTxt.substring(0, this.txt.length + 1);
+    }
+
+    this.el.innerHTML = '<span class="wrap">' + this.txt + '</span>';
+
+    var that = this;
+    var delta = 100 - Math.random() * 30;
+
+    if (this.isDeleting) {
+      delta /= 2;
+    }
+
+    if (!this.isDeleting && this.txt === fullTxt) {
+      delta = this.period;
+      this.isDeleting = true;
+    } else if (this.isDeleting && this.txt === '') {
+      this.isDeleting = false;
+      this.loopNum++;
+      delta = 500;
+    }
+
+    setTimeout(function() {
+      that.tick();
+    }, delta);
+  };
+
+  window.onload = function() {
+    var elements = document.getElementsByClassName('txt-rotate');
+    for (var i = 0; i < elements.length; i++) {
+      var toRotate = elements[i].getAttribute('data-rotate');
+      if (toRotate) {
+        new TxtRotate(elements[i], JSON.parse(toRotate), period);
+      }
+    }
+    // INJECT CSS
+    var css = document.createElement("style");
+    css.type = "text/css";
+    css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
+    document.body.appendChild(css);
+  };
+</script>
+
+<style>
+  /* Create two equal columns that floats next to each other */
+  .column {
+    float: left;
+    width: 50%;
+  }
+
+  /* Clear floats after the columns */
+  .row:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+</style>
+
+<?php if ($mode == 0) { ?>
+
+  <!-- MUST INCLUDE THESE EXTRA CDN IMPORTS FOR AUTOCOMPLETE -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.css" />
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+  <style>
+    .gradient {
+      align-items: flex-start !important;
+      /*background-image: linear-gradient(15deg, #23153c 0%, #bd1e76 150%) !important;*/
+
+      /*background-image: linear-gradient(15deg, #c41f78 0%, #301c43 75%) !important;*/
+      background: linear-gradient(-45deg, #301c43, #bc699a, #533a7a, #853378);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      height: 100vh;
+
+
+
+
+      display: flex !important;
+      min-height: 30% !important;
+      justify-content: center !important;
+      padding: var(--spacing-xxl) var(--spacing-l) !important;
+    }
+
+    @keyframes gradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+  </style>
+
+  <!-- HOME -->
+  <section class="section-hero inner-page gradient" style="
+background-color: #545353;
+background-blend-mode: multiply;
+border-bottom-right-radius: 120px 120px;
+border-bottom-left-radius: 120px 120px;" id="home-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="custom-breadcrumbs mb-0" style='margin-top: 40px;'>
+
+            <h1 class="text-white font-weight-bold">Blogs</h1>
+
+            <div class="custom-breadcrumbs">
+              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color: #525252;'>Home</a> /</span>
+              <span style='color: #525252;'><strong>Blogs</strong></span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="site-section" id="next-section">
+
+
+    <div class="container" style='position: relative; bottom: 70px; max-width: 1400px;'>
+
+      <style>
+        #search {
+          background-image: url('https://www.w3schools.com/css/searchicon.png');
+          /* Add a search icon to input */
+          background-position: 10px 12px;
+          /* Position the search icon */
+          background-repeat: no-repeat;
+          /* Do not repeat the icon image */
+          width: 100%;
+          /* Full-width */
+          font-size: 16px;
+          /* Increase font-size */
+          padding: 12px 20px 12px 40px;
+          /* Add some padding */
+          border: 3px solid #ddd;
+          border-radius: 5px;
+          /* Add a grey border */
+          margin-bottom: 12px;
+          /* Add some space below the input */
+        }
+
+
+
+        ul.ui-autocomplete.ui-menu {
+          width: 400px
+        }
+
+        /* 
+    targets the first result's <a> element, 
+    remove the a at the end to target the li itself 
+*/
+        ul.ui-autocomplete.ui-menu li:first-child a {
+          color: black;
+        }
+      </style>
+
+      <form action='https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/redirect_to_searched_blog' method='POST'>
+
+        <div class="carousel">
+
+          <?php if (checkLI()) { ?>
+            <!-- Give three selectable buttons that filter by categories. Onclick, run filterPosts(); -->
+            <div class="btn-group" id='btn-group' role="group">
+              <button type="button" class="btn btn-secondary" onclick="filterPosts('global')">Global</button>
+              <button type="button" class="btn btn-secondary" onclick="filterPosts('school')"> <?php say(getClubSchool($link, $_SESSION['cid'])); ?> </button>
+            </div>
+            <br>
+            <br>
+          <?php } ?>
+
+          <div style='display: flex; align-items: center;'>
+            <input type="text" style='width: 91.75%;' id="search" placeholder="Search for blogs..." name='blog_search'>
+            <input type="submit" class='btn btn-dark btn-md px-4' style='display: none; height: 80%; margin-bottom: 15px; margin-left: 60px; width: 300px;' id="search-button" value="Search">
+          </div>
+
+          <br>
+          <br>
+
+          <script type="text/javascript">
+            $(function() {
+              setTimeout(function() {
+                $("#search").autocomplete({
+                  source: "https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs_search.php",
+                });
+              }, 170);
+            });
+
+            var activated = false;
+
+            //event listener if the user's cursor is in the search bar, animateSearch
+            $("#search").focus(function() {
+              animateSearch();
+            });
+
+            //event listener if the user's cursor is not in the search bar, undoAnimation
+            $("#search").focusout(function() {
+              undoAnimation();
+            });
+
+            function animateSearch() {
+
+
+              $("#search").animate({
+                width: "60%"
+              }, 200);
+
+              setTimeout(function() {
+                $("#search-button").fadeIn(500);
+              }, 200);
+
+              //Slowly blur and make gray everything but #search and #search-button
+              $(".row").animate({
+                opacity: 0.05
+              }, 200);
+
+
+              $(".btn-group").animate({
+                opacity: 0.05
+              }, 200);
+
+              //Animate .gradient to be darker and slightly blurry
+              $(".gradient").animate({
+                filter: "blur(2px)"
+              }, 200);
+
+            }
+
+            function undoAnimation() {
+
+              $("#search-button").fadeOut(300);
+
+              //Delay #search animate by 300ms so it doesn't animate before #search-button is gone.
+              setTimeout(function() {
+                $("#search").animate({
+                  width: "91.75%"
+                }, 300);
+              }, 400);
+
+              //Slowly blur and make gray everything but #search and #search-button
+              $(".row").animate({
+                opacity: 1
+              }, 300);
+
+              //Animate .gradient to be darker and slightly blurry
+              $(".gradient").animate({
+                filter: "blur(0px)"
+              }, 300);
+
+              $(".btn-group").animate({
+                opacity: 1
+              }, 300);
+
+              activated = false;
+
+            }
+
+            //Check if the user clicks on .container while the search bar is activated. If so, unactivate the focus
+            $(".container").click(function() {
+              if (activated) {
+                //Delay #search animate by 300ms so it doesn't animate before #search-button is gone.
+                setTimeout(function() {
+                  $("#search").animate({
+                    width: "94.75%"
+                  }, 300);
+                }, 400);
+
+                //Slowly blur and make gray everything but #search and #search-button
+                $(".row").animate({
+                  opacity: 1
+                }, 300);
+
+                //Animate .gradient to be darker and slightly blurry
+                $(".gradient").animate({
+                  filter: "blur(0px)"
+                }, 300);
+
+                activated = false;
+              }
+            });
+
+            /*
+            $(".container").click(function() {
+              if (activated) {
+                //wiggle the search bar and search button and pulse red
+                $("#search").effect("shake", {
+                  times: 1
+                }, 600);
+
+                $("#search-button").effect("shake", {
+                  times: 1
+                }, 600);
+                
+                console.log("clicked");
+                $.toast({
+                  heading: 'Note', // Optional heading to be shown on the toast
+                  text: "test", // Text that is to be shown in the toast
+                  icon: 'info',
+                  showHideTransition: 'fade', // fade, slide or plain
+                  allowToastClose: true, // Boolean value true or false
+                  hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
+                  textAlign: 'left', // Text alignment i.e. left, right or center
+                  loader: true, // Whether to show loader or not. True by default
+                });
+              }
+            });
+            */
+          </script>
+
+      </form>
+
+      <style>
+        .boxes-section {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .card {
+          scroll-snap-align: center;
+          flex-shrink: 0;
+          background-color: #fff;
+          border-radius: 10px;
+          box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+          width: 600px;
+          height: 200px;
+          margin-right: 20px;
+          display: flex;
+          align-items: left;
+          justify-content: left;
+          font-size: 18px;
+          margin-bottom: 15px;
+        }
+      </style>
+
+      <br>
+
+      <div class='row'>
+
+        <div class='column'>
+
+
+          <div class="boxes-section">
+
+            <div class="carousel">
+
+              <b style='color: black; font-size: 2em;'>
+                <!-- Do not delete the T -->
+                T<span class="txt-rotate" data-period="999999999" data-rotate='["he latest blogs..."]'></span>
+              </b>
+
+              <?php
+
+              $stmt = $pdo->prepare('SELECT post_name, poster_id, subtitle, post_times FROM blogs ORDER BY post_id DESC LIMIT 20');
+              $stmt->execute();
+              $number_of_rows = $stmt->rowCount();
+              $iteration = 0;
+              while ($row = $stmt->fetch()) {
+                //$post_name_link is $row['post_name'] but with spaces replaced with dashes and all lowercase
+                $post_name_link = str_replace(' ', '-', strtolower($row['post_name']));
+              ?>
+
+                <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs/entry/<?php say($post_name_link); ?>' style='text-decoration: none; color: black;<?php if ($iteration === 0) { ?>background-color: #fff;<?php } ?>'>
+                  <div class="card" style='border-width: 0;'>
+
+                    <span style='margin: 15px; color: gray;'>
+                      <b style='font-size: 1.6em; color: black;'><?php say($row['post_name']); ?></b>
+                      <br>
+                      <b style='font-size: 1.6em;'><?php say($row['subtitle']); ?></b>
+                      <br>
+                      <br>
+                      <span>by <span style='color: black;'><?php say(getName($link, $row['poster_id'])); ?></span> &bullet; <?php say(date('F j, Y', json_decode($row['post_times'])[0])); ?></span>
+                      <br>
+                      <br>
+
+                    </span>
+
+                    <div style='position: absolute; bottom: 15px; right: 15px; opacity: 0;' class='instructions-hover'>
+                      <i>READ MORE</i> <i class="fa-solid fa-angles-right"></i>
+                    </div>
+
+                  </div>
+                </a>
+
+              <?php $iteration++;
+              }
+              $stmt->closeCursor(); ?>
+
+              <script>
+                //Listen for event: if hover on instructions-hover, slowly fade in
+                $(".instructions-hover").hover(function() {
+                  $(this).animate({
+                    opacity: 1
+                  }, 300);
+                }, function() {
+                  $(this).animate({
+                    opacity: 0.8
+                  }, 300);
+                });
+
+                //When no longer hovering, fade out
+              </script>
+
+
+            </div>
+          </div>
+
+        </div>
+
+        <div class='column'>
+          <div class="card" style='border-style: none; height: 500px;'>
+            <div style='margin: 15px;'>
+
+              <span style='color: black; font-size: 1.3em;'> Welcome to PS Blogs!</span>
+
+              <hr>
+
+              <b style='color: black;'>Registering to Post</b>
+              <br>
+              <span>Posting is in a closed beta state for now. If you're interested in posting, (which we find awesome!) please email <u>jietao@panicstudy.com</u> for early access.</span>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+
+  </section>
+
+
+
+
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+
+
+
+
+
+
+
+
+
+
+
+<?php } elseif ($mode == 1) { ?>
+  <!-- HOME -->
+  <section class="section-hero inner-page bg-image" style="background-image: url('<?php echo $background_url; ?>');
+background-color: #48494a;
+background-blend-mode: multiply;
+border-bottom-right-radius: 120px 120px;
+border-bottom-left-radius: 120px 120px;" id="home-section">
+    <span style='position: absolute; right: 120; top: 400; color: white; opacity: 0.7;'>Credit: <?php echo $background_credit; ?> (Unsplash)</span>
+    <div class="container">
+
+      <h1 class="text-white"><span class="txt-rotate" data-period="999999999" data-rotate='["<?php say($post_name); ?>"]'></span></h1>
+
+      <br>
+      <span class="slash">A blog post by</span><span style='color: white'> <?php say(getName($link, $poster_id)); ?></span>
+      <span class="mx-2 slash">&bullet;</span>
+      <span class="text-white"><?php say(date('F j, Y', $post_times[0])); ?></span>
+
+      <br>
+      <div class="custom-breadcrumbs">
+        <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color:#525252;'>Home</a> /</span>
+        <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/blogs" style='color:#525252;'>Blogs</a> /</span>
+        <span class="text-white"><strong style='color:#525252;'><?php say($post_name); ?></strong></span>
+      </div>
+
+    </div>
+  </section>
+
+  <br>
+
+
+  <div class='container'>
+
+    <div class="column">
+
+      <div class="row">
+        <?php echo $post_content; ?>
+      </div>
+
+
+
+
+
+      <div class="row">
+        <span>(About the Author)</span>
+      </div>
+
+
+
+    </div>
+  </div>
+  <span class="slash" style='color: darkyellow; opacity: 0.7;'><?php say(getClubSchool($link, getClubIDfromUserID($pdo, $poster_id))); ?></span>
+
+
+  
+
+
+<?php } ?>
+
+
+<script>
+  window.onload = function() {
+    var elements = document.getElementsByClassName('txt-rotate');
+    for (var i = 0; i < elements.length; i++) {
+      var toRotate = elements[i].getAttribute('data-rotate');
+      var period = elements[i].getAttribute('data-period');
+      if (toRotate) {
+        new TxtRotate(elements[i], JSON.parse(toRotate), period);
+      }
+    }
+    // INJECT CSS
+    var css = document.createElement("style");
+    css.type = "text/css";
+    css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
+
+
+    setTimeout(function() {
+      css.innerHTML = "";
+    }, 5000);
+
+    document.body.appendChild(css);
+  };
+</script>
+
+
+
+
+<?php
+unset($_SESSION['blog_post']);
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>

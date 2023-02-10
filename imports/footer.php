@@ -909,11 +909,11 @@
           <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/terms">Terms of Service</a></li>
           <li><a href="https://docs.google.com/document/d/1N9s3vZPfFu_bweETUvg3QBxASg4VYnuV0xgWdKip3Co/edit?usp=sharing" target='_blank'>Image Credits</a></li>
           <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/cookies">Cookie Policy</a></li>
-          <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/privacy">Privacy</a></li><br><br>
+          <li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/privacy">Privacy</a></li><br>
           
           
           <!--li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/version_history">Version History</a><br><br></li-->
-          
+
           <p>support@panicstudy.com</p>
         </ul>
 

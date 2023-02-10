@@ -124,6 +124,23 @@ $_SESSION['page'] == 'commands'
 }
 
 
+function checkBlog()
+{
+
+
+    if(($_SESSION['page'] === "Blogs") || (isset($_SESSION['blog_post']))) { ?>
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs" class="active">Blogs</a>
+        
+    <?php } else { ?>
+
+        <li>
+        <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs">Blogs</a>
+    </li>
+    <?php }
+
+
+}
+
 
 
 
@@ -350,11 +367,11 @@ if ($headerMode == 1) { ?>
 <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
 <?php checkSetActive("index", "main", "Home"); ?>
 <?php checkSetActive("clubs", "clubs", "Clubs"); ?>
-<?php //checkSetActive("sep", "student Educator Program", "Tutoring"); 
-?>
+<?php checkBlog(); ?>
 <li class="has-children">
 
 <?php checkMisc(); ?>
+
 
 
 <ul class="dropdown">
