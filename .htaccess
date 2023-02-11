@@ -1,6 +1,5 @@
 RewriteEngine On
 
-
 #php_value upload_max_filesize 20M
 #php_value post_max_size 20M
 #php_value max_execution_time 300
@@ -24,6 +23,9 @@ RewriteRule ^(.*)/$ /$1 [L,R=301]
 #Interpret /blogs/entry/blog-title as /blogs.php?entry=blog-title
 RewriteRule ^blogs/entry/([^/]+)/?$ blogs.php?entry=$1 [L,QSA]
 RewriteRule ^blogs/action/([^/]+)/?$ blogs.php?action=$1 [L,QSA]
+
+#Interpret /blogs/action/edit/blog-title as /blogs.php?action=edit&entry=blog-title
+RewriteRule ^blogs/action/([^/]+)/([^/]+)/?$ blogs.php?action=$1&entry=$2 [L,QSA]
 
 Header append X-FRAME-OPTIONS "SAMEORIGIN"
 

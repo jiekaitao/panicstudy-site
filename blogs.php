@@ -5,21 +5,21 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
+if (checkLI()) {
+  $stmt = $pdo->prepare('SELECT blogging_perms_public, blogging_perms_school FROM users WHERE id=?');
+  $stmt->execute([$_SESSION['id']]);
+  $row = $stmt->fetch();
+  $stmt->closeCursor();
+  $bp_public = $row['blogging_perms_public'];
+  $bp_school = $row['blogging_perms_school'];
+}
 
-if (!isset($_GET['entry'])) {
 
-  $_SESSION['page'] = "Blogs";
-  $mode = 0;
 
-  if (checkLI()) {
-    $stmt = $pdo->prepare('SELECT blogging_perms_public, blogging_perms_school FROM users WHERE id=?');
-    $stmt->execute([$_SESSION['id']]);
-    $row = $stmt->fetch();
-    $stmt->closeCursor();
-    $bp_public = $row['blogging_perms_public'];
-    $bp_school = $row['blogging_perms_school'];
-  }
-} else {
+$_SESSION['page'] = "Blogs";
+$mode = 0;
+
+if (isset($_GET['entry'])) {
 
   $blog = trim($_GET['entry']);
 
@@ -70,6 +70,12 @@ if (!isset($_GET['entry'])) {
   $background_credit = $arr_backgrounds[$blog_num][1];
 
   $mode = 1;
+} elseif (isset($_GET['action']) && checkLI() && (($bp_public === 1) || ($bp_school === 1))) {
+  if ($_GET['action'] == "post") {
+    $mode = 2;
+  } elseif ($_GET['action'] == "edit") {
+    $mode = 3;
+  }
 }
 
 
@@ -510,25 +516,19 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
           <?php if (checklI() && (($bp_public === 1) || ($bp_school === 1))) {
           ?>
-            <div class="card" style='border-style: dashed; border-width: 3px; height: 200px; animation-duration: 1s;'>
+            <div class="card" style='border-style: dashed; border-width: 3px; height: 150px; animation-duration: 1s;'>
               <div style='margin: 15px;'>
 
                 <span style='color: black; font-size: 1.3em;'>You are a blog contributor</span>
 
                 <hr>
-                <b style='color: black;'>You have <?php if ($bp_public === 1) {say('global'); if ($bp_school === 1) { say(' and '); } } ?> <?php if ($bp_school === 1) { say('school-level'); } ?> posting access </b>
-                <br>
-              <span>
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs/action/post"><button type="button" class="btn" style="max-height: 80px; width: 180px; position: relative; background-color: darkgreen;"><span style='color: white;'>Create New Post &plus;</span></button></a>
-                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs/action/manager"><button type="button" class="btn" style="max-height: 80px; width: 180px; position: relative; background-color: #1354bd;"><span style='color: white;'>Go to Post Manager &rarr;</span></button></a>
-            </span>
-                <br>
-                <br>
-                <!--b style='color: black;'>Featured Author</b-->
-
-
+                <span>
+                  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs/action/post"><button type="button" class="btn" style="max-height: 80px; width: 180px; position: relative; background-color: darkgreen;"><span style='color: white;'>Create New Post &plus;</span></button></a>
+                  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs/action/manager"><button type="button" class="btn" style="max-height: 80px; width: 180px; position: relative; background-color: #1354bd;"><span style='color: white;'>Go to Post Manager &rarr;</span></button></a>
+                </span>
               </div>
             </div>
+            <br>
           <?php } ?>
 
           <div class="card" style='border-style: none; height: 500px; animation-duration: 1s;'>
@@ -639,7 +639,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         </div>
 
         <div class="column" style='width: 5%; position: relative; bottom: 60px;'>
-      </div>
+        </div>
 
 
         <div class="column" style='width: 35%; position: relative; bottom: 60px;'>
@@ -662,13 +662,13 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               <?php
               $bio = getBio($link, $poster_id);
               if ($bio != "") { ?>
-                <span><?php 
-                $bio = str_replace("\n", "}}}", $bio);
-                $bio = htmlspecialchars($bio);
-                $bio = str_replace("}}}", "<br>", $bio);
-                echo($bio);
+                <span><?php
+                      $bio = str_replace("\n", "}}}", $bio);
+                      $bio = htmlspecialchars($bio);
+                      $bio = str_replace("}}}", "<br>", $bio);
+                      echo ($bio);
 
-                ?></span>
+                      ?></span>
                 <br>
                 <br>
               <?php } ?>
@@ -687,7 +687,212 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
   <br>
 
 
-<?php } ?>
+<?php } elseif ($mode == 2) { //Post new blog post 
+?>
+
+  <style>
+    .gradient {
+      align-items: flex-start !important;
+      /*background-image: linear-gradient(15deg, #23153c 0%, #bd1e76 150%) !important;*/
+
+      /*background-image: linear-gradient(15deg, #c41f78 0%, #301c43 75%) !important;*/
+      background: linear-gradient(-45deg, #301c43, #bc699a, #533a7a, #853378);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      height: 100vh;
+
+
+
+
+      display: flex !important;
+      min-height: 30% !important;
+      justify-content: center !important;
+      padding: var(--spacing-xxl) var(--spacing-l) !important;
+    }
+
+    @keyframes gradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+  </style>
+
+  <!-- HOME -->
+  <section class="section-hero inner-page gradient" style="
+background-color: #545353;
+background-blend-mode: multiply;
+border-bottom-right-radius: 120px 120px;
+border-bottom-left-radius: 120px 120px;" id="home-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="custom-breadcrumbs mb-0" style='margin-top: 40px;'>
+
+            <h1 class="text-white font-weight-bold">Blogs</h1>
+
+            <div class="custom-breadcrumbs">
+              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color: #525252;'>Home</a> /</span>
+              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color: #525252;'>Blogs</a> /</span>
+              <span style='color: #525252;'><strong>Create New Post</strong></span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+  </section>
+
+
+
+  <section class="site-section" id="next-section">
+    <div class="container" style='width: 1800px;'>
+
+      <div class="row animate__animated animate__fadeInUp">
+
+        <div class="column" style='font-size: 1.2em; width: 60%;'>
+          <div class="container" style='border-radius: 15px; border-style: dashed; border-width: 1px; position: relative; bottom: 55px;'>
+            <div style='margin: 15px;'>
+
+              <form action="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/admin/php/class_help_submit" method="post">
+                <div class="form-group">
+                  <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
+                  <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Ex. Mister Schoifet" value="<?php say($_SESSION['name']); ?>" maxlength="50" required>
+                </div>
+                <div class="form-group">
+                  <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
+                  <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" maxlength="100" required>
+                </div>
+                <div class="form-group">
+                  <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
+                  <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" required>
+                </div>
+                <div class="form-group">
+                  <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
+                  <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500" required>
+                </div>
+                <!--Select number of volunteers in form -->
+                <div class="form-group">
+                  <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
+                  <select class="form-control" style='width: 10%;' id="ch_volunteer_count" name="ch_volunteer_count" required>
+                    <option value="">(Select)</option>
+
+                    <?php for ($i = 1; $i <= 50; $i++) { ?>
+                      <option value="<?php say($i); ?>"><?php say($i); ?></option>
+                    <?php } ?>
+
+                  </select>
+                </div>
+
+
+                <div class="form-group">
+                  <label for="ch_volunteer_count">Publish to <b><?php say(getClubSchool($link, $_SESSION['cid'])); ?></b></label>
+                  <div class="custom-control custom-checkbox">
+                    <!-- Rounded switch -->
+                    <label class="switch" style='position: relative; right: 22.5px;'>
+                      <input type="checkbox" name="notify_me" value="y" checked>
+                      <span class="slider round"></span>
+                    </label>
+                    <br>
+                  </div>
+                </div>
+
+                <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
+
+              </form>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="column" style='width: 5%; position: relative; bottom: 60px;'></div>
+
+
+        <div class="column" style='width: 35%; position: relative; bottom: 60px;'>
+
+          <div style='font-size: 0.9em'>
+            <?php if ($bp_public == 1) { ?>
+              <div class="card" style='border-style: solid; max-height: 2000px; border-radius: 25px; border-width: 3px; margin-left: 25px;'>
+                <div style='margin: 23px;'>
+
+                  <span style='color: black; font-size: 1.3em;'>
+                    <center><i class="fa-solid fa-triangle-exclamation" style='color:darkgoldenrod; transform: scale(1.1);'></i><br>
+                      Global Blogging Rules
+                  </span>
+                  </center>
+                  <hr>
+
+                  <i class="fa-solid fa-xmark" style='color: red;'></i> <span style='margin-left: 6px;'>Derogatory Terms</span><br>
+                  <i class="fa-solid fa-xmark" style='color: red;'></i> <span style='margin-left: 6px;'>Commercialization (eg. affiliate links)<br>
+
+                </div>
+              </div>
+            <?php } ?>
+
+            <?php if (($bp_public == 1) && ($bp_school == 1)) { ?>
+              <br>
+            <?php } ?>
+
+            <?php if ($bp_school == 1) {
+
+              $stmt = $pdo->prepare('SELECT blog_guidelines FROM clubs WHERE club_id = ?');
+              $stmt->execute([$_SESSION['cid']]);
+              $row = $stmt->fetch();
+
+            ?>
+              <div class="card" style='border-style: solid; max-height: 2000px; border-radius: 25px; border-width: 3px; margin-left: 25px;'>
+                <div style='margin: 23px;'>
+
+                  <span style='color: black; font-size: 1.3em;'>
+                    <center>School Blog Guidelines</center>
+                    <hr>
+                    <?php
+
+                    if ($row['blog_guidelines'] != "") {
+                      say($row['blog_guidelines']);
+                    } else {
+                      say("No guidelines have been set by your school.");
+                    }
+                    ?>
+
+
+                </div>
+              </div>
+            <?php } ?>
+          </div>
+
+
+        </div>
+      </div>
+  </section>
+
+  <br>
+
+
+
+
+
+<?php } elseif ($mode == 3) {
+  $blog = trim($_GET['entry']);
+
+  $sql = "SELECT * FROM blog_posts WHERE id = :id";
+  $stmt = $pdo->prepare($sql);
+  $stmt->execute(['id' => $blog]);
+  $blog_post = $stmt->fetch();
+
+  $post_name = $blog_post['name'];
+  $subtitle = $blog_post['subtitle'];
+  $poster_id = $blog_post['poster_id'];
+  $post_content = $blog_post['post_content'];
+  $post_times = json_decode($row['times']);
+} //End mode 3 (edit) 
+?>
 
 
 <script>
