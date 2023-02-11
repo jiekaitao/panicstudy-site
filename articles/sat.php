@@ -32,8 +32,7 @@ if(isset($_GET['step'])) {
 
   if($_GET['step'] == "up") {
 
-    //CHANGE NUMBER OF TRAINING STEPS!
-    if($_SESSION['sat_step'] != 3) {
+    if($_SESSION['sat_step'] != 2) {
       $_SESSION['sat_step'] = $_SESSION['sat_step'] + 1;
     }
     
@@ -49,7 +48,7 @@ if(isset($_GET['step'])) {
     updateSATstep($link, $_SESSION['sat_step'], $uid);
   }
 
-  header('Location: https://'.$_SERVER["HTTP_HOST"].'/test_squeeze/sat');
+  header('Location: https://'.$_SERVER["HTTP_HOST"].'/articles/sat');
   exit();
 
 }
@@ -66,7 +65,7 @@ $step = $_SESSION['sat_step'];
 $displayHeadFoot = false;
 include_once($_SERVER['DOCUMENT_ROOT']."/imports/head.php");
 
-$max_step = 3;
+$max_step = 2;
 
 ?>
 
@@ -135,9 +134,9 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
     <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">SAT Squeezify Training</h1>
+            <h1 class="text-white font-weight-bold">SAT Tips and Tricks</h1>
             <div class="custom-breadcrumbs">
-            To return to the test training navigation page, </span><a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/test_squeeze/navigation"><b><u>click here</u></b>.</a>
+            This page was opened in a separate tab.
             </div>
           </div>
         </div>
@@ -150,88 +149,14 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
 
 
+
 <?php if($step == 1) { ?>
-<section class="site-section pt-0">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-      <h2 class="section-title mb-3">How to Take the SAT?</h2>
-      <p class="lead">You are currently viewing <b style='color: red;'>Step <?php say($step);?> / <?php say($max_step); ?></b> of the training.<br></p>
-      <i>This article has <?php say(getStat($link, "sat_test_squeeze")); ?> unique views.</i>
-      <hr>
-      <span>You studied the material. But did you study <u>the test?</u> </span>
-      <br>
-      <p>In general, students who come from higher income families are better prepared for the SAT. Usually as a result of greater educational opportunities and conditions: expensive tutors, financial stability, and/or better teachers.
-      <br>
-      <br>
-      <a href='https://www.vox.com/videos/2019/7/12/20690615/sat-score-measures-video' target='_blank'>I suggest you check out this video from Vox to learn more.</a>
-      <br>
-      <br>
-      <br>
-      <span>The SAT is designed to be intensive and time-sensitive. To score high, you need to squeeze every point you can.
-         By the end of reading this 30-minute guide, you will develop a good understanding of the <b style='color: red;'>POINT SQUEEZIFICATION</b> techniques that 
-            high SAT scorers and professionally-tutored students benefit from. <br>
-            <ul>
-              <li>I am NOT going to tell you basic tips such as "pace yourself." </li>
-              <li>I WILL tell you how to take advantage of your calculator like a modern student.</li>
-              <li>I WILL tell you about important test structure information. </li>
-              <li>I WILL help you squeeze out every possible point from your test attempts.</li>
-            </ul>
-            <b>My main focus here
-            concerns everything from the start of your SAT test to the end of your SAT test. </b>
-
-          </span>
-      <br>
-      <br>
-      
-
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="site-section pt-0">
-<br>
-  <div class="container">
-    <div class="row align-items-center">
-          <div class="mr-auto order-md-1  mb-5 mb-lg-0">
-            <h2 class="section-title mb-3">Who's Talking?</h2>
-            <hr>
-            <p class="lead">            
-            I'm a current high school senior and I've taken the SAT <b style='color: black;'>9 times.</b>
-            <br>
-            <br>
-            I won't share my scores because some people use the superficial numbers as a way to
-            check if my tips apply to their current SAT performance. Whether you have a 1060 or a 1560, the concepts and tips I'll 
-            offer to you <b>still apply</b>.
-            <br>
-            <br>
-            Click the "next" button found at the bottom of the page to continue to the "calculator hacks" section.
-            <?php if(checkLI()) { ?>
-            <br>
-            <br>
-            Since you're logged in, I'll save your progress for you.
-            <?php } ?>
-            <br>
-            <br>
-            <details>
-              <summary>Why did you take the SAT 9 times?</summary>
-              <div>Ever since I started Panic Study, I felt that retaking the test was something that could improve my understanding of the testing environment. Score improvements are great but I wanted to see <u>how much it takes</u> to improve my score past a certain number. Also, Collegeboard offered to give a free SAT test for taking a free digital SAT. This happened twice for me. Keep a lookout for their emails!</div>
-            </details>
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<?php } elseif($step == 2) { ?>
 <section class="site-section pt-0">
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Graphing Calculator Hacks</h2>
-            <p class="lead">You are currently viewing <b style='color: red;'>Step <?php say($step);?> / <?php say($max_step); ?></b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: red;'>Page <?php say($step);?> / <?php say($max_step); ?></b>.<br>
             <hr>
         <h5>
         The SAT rewards students who understand the material well; however, when we do come across a tough question, we can use our 
@@ -492,14 +417,14 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
 
 
-<?php } elseif($step == 3) { ?>
+<?php } elseif($step == 2) { ?>
 
   <section class="site-section pt-0">
   <div class="container">
     <div class="row align-items-center">
           <div class="mr-auto order-md-1  mb-5 mb-lg-0">
             <h2 class="section-title mb-3">Become Unmistakable</h2>
-            <p class="lead">You are currently viewing <b style='color: black;'>Step <?php say($step);?> / <?php say($max_step); ?></b> of the training.<br>
+            <p class="lead">You are currently viewing <b style='color: black;'>Page <?php say($step);?> / <?php say($max_step); ?></b>.<br>
           <hr>
           <p class="lead">
       I will share what works for me but it's <u>extremely</u> important that you recognize the key ideas behind effective studying methods. 
@@ -535,7 +460,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
             <div class="container" style='width: 56em; font-size: larger;'>
               <div class="row">
                 <div class="column">
-                  <b style='color: purple;'>I hate the SAT...</b> <span style='color: black;'>I used to be stuck within a certain score range. Pain stakingly keeping a log of every question I missed was the key to finally improving.</span>
+                  <b style='color: purple;'>I hate the SAT...</b> <span style='color: black;'>I used to be stuck within a certain score range. Personally, keeping a log of every question I missed was the key to finally improving.</span>
                   <br>
                   <br>
                   <ol>
@@ -658,14 +583,14 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
           <span style="position: relative; bottom: 35px; left: 65px;"><i>Back</i></span>
         </div>
       <?php } ?>
-      <button onclick="window.location.href = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/sat?step=down'" id="step-down-btn" class="step-down-btn btn btn-dark btn-md px-4 border-width-2"><i class="fa-solid fa-arrow-left"></i></button>
+      <button onclick="window.location.href = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/articles/sat?step=down'" id="step-down-btn" class="step-down-btn btn btn-dark btn-md px-4 border-width-2"><i class="fa-solid fa-arrow-left"></i></button>
     </div>
     
 
 
-      <?php if($step != 3) { ?>
+      <?php if($step != $max_step) { ?>
       <div style="position: absolute;"><span style="position: relative; bottom: 35px;"><i>Next</i></span></div>
-      <button onclick="window.location.href = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/test_squeeze/sat?step=up'" id="step-up-btn" class="step-up-btn btn btn-dark btn-md px-4 border-width-2"><i class="fa-solid fa-arrow-right"></i></button>
+      <button onclick="window.location.href = 'https://<?php echo $_SERVER['HTTP_HOST']; ?>/articles/sat?step=up'" id="step-up-btn" class="step-up-btn btn btn-dark btn-md px-4 border-width-2"><i class="fa-solid fa-arrow-right"></i></button>
 
       
       <?php } ?>

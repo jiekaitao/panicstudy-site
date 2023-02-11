@@ -31,16 +31,16 @@ if (($_SESSION['page'] !== "SEP Test") && (checkLI())) {
     require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
     if ($_SESSION['status'] !== "parent") {
-        if ((getClubsCountWithDomain($link, $_SESSION['domain']) == 1) && (getDomainSituation($link, $_SESSION['domain'])) == 0) {
-          //If the user's domain is unique to an existing club, join that club
-          //The user's club also CANNOT be district-wide.
-          updateUserClubID($link, getClubID($link, $_SESSION['domain']), $_SESSION['id']);
-        } elseif (!in_array($_SESSION['page'], $suppress_redirect)) {
-          //The domain must be associated as a district-wide email address.
-          //If the user's domain belongs to a public school club, redirect to school code prompt
-          header('location: https://' . $_SERVER["HTTP_HOST"] . '/school-code-prompt');
-          exit();
-        }
+      if ((getClubsCountWithDomain($link, $_SESSION['domain']) == 1) && (getDomainSituation($link, $_SESSION['domain'])) == 0) {
+        //If the user's domain is unique to an existing club, join that club
+        //The user's club also CANNOT be district-wide.
+        updateUserClubID($link, getClubID($link, $_SESSION['domain']), $_SESSION['id']);
+      } elseif (!in_array($_SESSION['page'], $suppress_redirect)) {
+        //The domain must be associated as a district-wide email address.
+        //If the user's domain belongs to a public school club, redirect to school code prompt
+        header('location: https://' . $_SERVER["HTTP_HOST"] . '/school-code-prompt');
+        exit();
+      }
     } else {
       //Redirect to parent's place
       if ($_SESSION['page'] !== "Parent's Place") {
@@ -247,41 +247,43 @@ if (!isset($displayHeadFoot)) {
   <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/owl.carousel.min.css">
   <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.toast.css">
   <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    
   <!-- Navbar jQuery Workaround -->
   <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
 
   <style>
+    mark {
+      -webkit-animation: 1.5s highlight 1.5s 1 normal forwards;
+      animation: 1.5s highlight 1.5s 1 normal forwards;
+      background-color: none;
 
-mark {
-    -webkit-animation: 1.5s highlight 1.5s 1 normal forwards;
-    animation: 1.5s highlight 1.5s 1 normal forwards;
-    background-color: none;
+      background-size: 200% 100%;
+      background-position: 100% 0;
 
-    background-size: 200% 100%;
-    background-position: 100% 0;
+      transform: rotate(2deg);
+      border-radius: 20% 25% 20% 24%;
+      padding: 2px 3px 3px 1px;
 
-    transform: rotate(2deg);
-    border-radius: 20% 25% 20% 24%;
-    padding: 2px 3px 3px 1px;
-
-    background: linear-gradient(90deg, #FFFF00 50%, rgba(255, 255, 255, 0) 50%);
-    background-size: 200% 100%;
-    background-position: 100% 0;
-    opacity: 0.8;
-  }
-
-  @-webkit-keyframes highlight {
-    to {
-      background-position: 0 0;
+      background: linear-gradient(90deg, #FFFF00 50%, rgba(255, 255, 255, 0) 50%);
+      background-size: 200% 100%;
+      background-position: 100% 0;
+      opacity: 0.8;
     }
-  }
 
-  @keyframes highlight {
-    to {
-      background-position: 0 0;
+    @-webkit-keyframes highlight {
+      to {
+        background-position: 0 0;
+      }
     }
-  }
+
+    @keyframes highlight {
+      to {
+        background-position: 0 0;
+      }
+    }
+
     select {
 
       /* styling */
@@ -950,7 +952,7 @@ mark {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         grid-gap: 0.625rem;
-        grid-template-areas: ". main main ."". main main .";
+        grid-template-areas: ". main main ." ". main main .";
       }
 
       #containerj {

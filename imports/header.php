@@ -129,7 +129,9 @@ function checkBlog()
 
 
     if(($_SESSION['page'] === "Blogs") || (isset($_SESSION['blog_post']))) { ?>
+    <li>
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs" class="active">Blogs</a>
+    </li>
         
     <?php } else { ?>
 
@@ -366,8 +368,8 @@ if ($headerMode == 1) { ?>
 <nav class="mx-auto site-navigation">
 <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
 <?php checkSetActive("index", "main", "Home"); ?>
-<?php checkSetActive("clubs", "clubs", "Clubs"); ?>
 <?php checkBlog(); ?>
+<?php checkSetActive("clubs", "clubs", "Clubs"); ?>
 <li class="has-children">
 
 <?php checkMisc(); ?>
@@ -554,7 +556,6 @@ checkPortal($headerMode);
 <hr>
 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/d/activity"><span><b>View My <br>Activity</b></span></a>
 <hr>
-<!--a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/c/coming_soon" style='opacity: 0.2;'><span><b>Manage Clubs</b disabled></a><hr-->
 <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/logout">
 <center><button id="aightimaheadout" type="button" class="btn btn-danger" style="text-align: center; margin: 0 auto; max-height: 35px;">Log Out</button></center>
 </a>

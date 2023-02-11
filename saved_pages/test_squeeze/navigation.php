@@ -3,6 +3,8 @@
 
 
 <?php
+
+die('Disabled page');
 session_start();
 $_SESSION["page"] = "Test Training Navigation";
 $displayHeadFoot = false;

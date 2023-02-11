@@ -15,7 +15,7 @@ if (!isset($_GET['entry'])) {
 
   $blog = str_replace('-', ' ', $blog);
 
-  $stmt = $pdo->prepare('SELECT poster_id, post_name, post_content, post_times FROM blogs WHERE post_name=? AND status = 1 OR status = 2');
+  $stmt = $pdo->prepare('SELECT poster_id, post_name, post_content, post_times, subtitle FROM blogs WHERE post_name=? AND status = 1 OR status = 2');
   $stmt->execute([$blog]);
 
   $row = $stmt->fetch();
@@ -30,6 +30,7 @@ if (!isset($_GET['entry'])) {
   $stmt->closeCursor();
 
   $poster_id = $row['poster_id'];
+  $subtitle = $row['subtitle'];
   $post_name = $row['post_name'];
   $post_content = $row['post_content'];
   $post_times = json_decode($row['post_times']);
@@ -140,6 +141,13 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
     display: table;
     clear: both;
   }
+
+  /* Responsive layout - makes the two columns stack on top of each other instead of next to each other */
+  @media screen and (max-width: 1000px) {
+    .column {
+      width: 100%;
+    }
+  }
 </style>
 
 <?php if ($mode == 0) { ?>
@@ -239,9 +247,9 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         }
 
         /* 
-    targets the first result's <a> element, 
-    remove the a at the end to target the li itself 
-*/
+            targets the first result's <a> element, 
+            remove the a at the end to target the li itself 
+        */
         ul.ui-autocomplete.ui-menu li:first-child a {
           color: black;
         }
@@ -249,7 +257,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
       <form action='https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/redirect_to_searched_blog' method='POST'>
 
-        <div class="carousel">
+        <div class="carousel animate__animated animate__fadeInUp">
 
           <?php if (checkLI()) { ?>
             <!-- Give three selectable buttons that filter by categories. Onclick, run filterPosts(); -->
@@ -283,6 +291,8 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
             //event listener if the user's cursor is in the search bar, animateSearch
             $("#search").focus(function() {
               animateSearch();
+              //Remove aanimate__animated and animate__fadeInUp classes from remove_classes_target
+              $("#remove_classes_target").removeClass("animate__animated animate__fadeInUp");
             });
 
             //event listener if the user's cursor is not in the search bar, undoAnimation
@@ -370,33 +380,6 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                 activated = false;
               }
             });
-
-            /*
-            $(".container").click(function() {
-              if (activated) {
-                //wiggle the search bar and search button and pulse red
-                $("#search").effect("shake", {
-                  times: 1
-                }, 600);
-
-                $("#search-button").effect("shake", {
-                  times: 1
-                }, 600);
-                
-                console.log("clicked");
-                $.toast({
-                  heading: 'Note', // Optional heading to be shown on the toast
-                  text: "test", // Text that is to be shown in the toast
-                  icon: 'info',
-                  showHideTransition: 'fade', // fade, slide or plain
-                  allowToastClose: true, // Boolean value true or false
-                  hideAfter: 30000, // false to make it sticky or number representing the miliseconds as time after which toast needs to be hidden
-                  textAlign: 'left', // Text alignment i.e. left, right or center
-                  loader: true, // Whether to show loader or not. True by default
-                });
-              }
-            });
-            */
           </script>
 
       </form>
@@ -427,7 +410,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
       <br>
 
-      <div class='row'>
+      <div class='row animate__animated animate__fadeInUp' id='remove_classes_target'>
 
         <div class='column'>
 
@@ -453,12 +436,12 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               ?>
 
                 <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs/entry/<?php say($post_name_link); ?>' style='text-decoration: none; color: black;<?php if ($iteration === 0) { ?>background-color: #fff;<?php } ?>'>
-                  <div class="card" style='border-width: 0;'>
+                  <div class="card" id='card-<?php say($iteration); ?>' style='border-width: 0;'>
 
                     <span style='margin: 15px; color: gray;'>
-                      <b style='font-size: 1.6em; color: black;'><?php say($row['post_name']); ?></b>
+                      <b style='font-size: 1.3em; color: black;'><?php say($row['post_name']); ?></b>
                       <br>
-                      <b style='font-size: 1.6em;'><?php say($row['subtitle']); ?></b>
+                      <span style='font-size: 1.3em;'><?php say($row['subtitle']); ?></span>
                       <br>
                       <br>
                       <span>by <span style='color: black;'><?php say(getName($link, $row['poster_id'])); ?></span> &bullet; <?php say(date('F j, Y', json_decode($row['post_times'])[0])); ?></span>
@@ -467,9 +450,25 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
                     </span>
 
-                    <div style='position: absolute; bottom: 15px; right: 15px; opacity: 0;' class='instructions-hover'>
+                    <div style='position: absolute; bottom: 15px; right: 15px; opacity: 0;' id='instructions-hover-<?php say($iteration); ?>'>
                       <i>READ MORE</i> <i class="fa-solid fa-angles-right"></i>
                     </div>
+
+                    <script>
+                      //Listen for event: if hover on instructions-hover, slowly fade in
+                      $("#card-<?php say($iteration); ?>").hover(function() {
+                        $("#instructions-hover-<?php say($iteration); ?>").animate({
+                          opacity: 1
+                        }, 200);
+                      });
+
+                      //When no longer hovering, fade out
+                      $("#card-<?php say($iteration); ?>").mouseleave(function() {
+                        $("#instructions-hover-<?php say($iteration); ?>").animate({
+                          opacity: 0
+                        }, 200);
+                      });
+                    </script>
 
                   </div>
                 </a>
@@ -478,24 +477,6 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               }
               $stmt->closeCursor(); ?>
 
-              <script>
-                //Listen for event: if hover on instructions-hover, slowly fade in
-                $(".instructions-hover").hover(function() {
-                  $(this).animate({
-                    opacity: 1
-                  }, 300);
-                }, function() {
-                  $(this).animate({
-                    opacity: 0.8
-                  }, 300);
-                });
-
-                //When no longer hovering, fade out
-                
-
-
-              </script>
-
 
             </div>
           </div>
@@ -503,7 +484,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         </div>
 
         <div class='column'>
-          <div class="card" style='border-style: none; height: 500px;'>
+          <div class="card" style='border-style: none; height: 500px; animation-duration: 1s;'>
             <div style='margin: 15px;'>
 
               <span style='color: black; font-size: 1.3em;'> Welcome to PS Blogs!</span>
@@ -512,7 +493,11 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
               <b style='color: black;'>Registering to Post</b>
               <br>
-              <span>Posting is in a closed beta state for now. If you're interested in posting, (which we find awesome!) please email <u>jietao@panicstudy.com</u> for early access.</span>
+              <span>Posting is in a closed beta state for now. If you're interested in posting, (which we would love!) please email <u>jietao@panicstudy.com</u> for early access.</span>
+              <br>
+              <br>
+              <!--b style='color: black;'>Featured Author</b-->
+
 
             </div>
           </div>
@@ -525,8 +510,6 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
   </section>
 
 
-
-
   <br>
   <br>
   <br>
@@ -537,96 +520,109 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
   <br>
   <br>
   <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-
-
-
-
-
-
-
-
 
 
 
 <?php } elseif ($mode == 1) { ?>
   <!-- HOME -->
   <section class="section-hero inner-page bg-image" style="background-image: url('<?php echo $background_url; ?>');
-background-color: #48494a;
+background-color: #303030;
 background-blend-mode: multiply;
 border-bottom-right-radius: 120px 120px;
 border-bottom-left-radius: 120px 120px;" id="home-section">
     <span style='position: absolute; right: 120; top: 400; color: white; opacity: 0.7;'>Credit: <?php echo $background_credit; ?> (Unsplash)</span>
     <div class="container">
-
-      <h1 class="text-white"><span class="txt-rotate" data-period="999999999" data-rotate='["<?php say($post_name); ?>"]'></span></h1>
-
       <br>
-      <span class="slash">A blog post by</span><span style='color: white'> <?php say(getName($link, $poster_id)); ?></span>
-      <span class="mx-2 slash">&bullet;</span>
-      <span class="text-white"><?php say(date('F j, Y', $post_times[0])); ?></span>
-
       <br>
-      <div class="custom-breadcrumbs">
-        <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color:#525252;'>Home</a> /</span>
-        <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/blogs" style='color:#525252;'>Blogs</a> /</span>
-        <span class="text-white"><strong style='color:#525252;'><?php say($post_name); ?></strong></span>
+
+      <?php
+      $first_char_title = substr($post_name, 0, 1);
+      $rest_of_title = substr($post_name, 1);
+
+      $first_char_subtitle = substr($subtitle, 0, 1);
+      $rest_of_subtitle = substr($subtitle, 1);
+      ?>
+
+      <h1 class="text-white"><?php say($first_char_title); ?><span class="txt-rotate" data-period="999999999" data-rotate='["<?php say($rest_of_title); ?>"]'></span></h1>
+      <span style='font-size: 1.5em; color: white;'><?php say($first_char_subtitle); ?><span class="txt-rotate" data-period="999999999" data-rotate='["<?php say($rest_of_subtitle); ?>"]'></span></span>
+      <br>
+
+      <div id='fadein' style='opacity: 0;'>
+        <br>
+        <!-- Move a blog post by and date to about the author-->
+        <span class="slash" style='color: #a1a1a1;'>A blog post by</span><span style='color: white'> <?php say(getName($link, $poster_id)); ?></span>
+        <span class="mx-2 slash">&bullet;</span>
+        <span class="text-white"><?php say(date('F j, Y', $post_times[0])); ?></span>
+
       </div>
+      <script>
+        //Slowly fade in #fadein
+        $(document).ready(function() {
+          $("#fadein").animate({
+            opacity: 1
+          }, 5000);
+        });
+      </script>
 
     </div>
   </section>
 
+  <section class="site-section" id="next-section">
+
+
+    <div class="container animate__animated animate__fadeInUp" style='position: relative; bottom: 70px; max-width: 1125px;'>
+      <div style='position: relative; right: 15px; font-size: 1.2em;'>
+        <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color:#636363;'>Home</a> <b style='color: orange;'>/ </b>
+        <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/blogs" style='color:#636363;'>Blogs</a>
+        <hr style='position: absolute; left: 0px; width: 50%; height: 1px; background-color: #a1a1a1; opacity: 0.5;'>
+        <br>
+        <br>
+      </div>
+
+      <div class="row animate__animated animate__fadeInUp">
+
+        <div class="column" style='font-size: 1.2em;'>
+
+          <?php echo $post_content; ?>
+
+        </div>
+
+
+        <div class="column">
+
+          <div class="card" style='border-style: dashed; height: 500px; border-radius: 25px; border-width: 3px; margin-left: 25px;'>
+            <div style='margin: 23px;'>
+
+              <span style='color: black; font-size: 1.3em;'>About the Author</span>
+
+              <hr>
+
+
+              <br>
+
+              <?php
+              $bio = getBio($link, $poster_id);
+              if ($bio != "") { ?>
+                <span><?php say($bio); ?></span>
+              <?php } ?>
+
+              <br>
+              <br>
+              <br>
+              <br>
+
+              <i style='color: gray;'><?php say(getName($link, $poster_id)); ?> currently attends <b><span style='color: #8B4000;'><?php say(getClubSchool($link, getClubIDfromUserID($pdo, $poster_id))); ?>.</span></b></i>
+
+            </div>
+          </div>
+
+
+
+        </div>
+      </div>
+  </section>
+
   <br>
-
-
-  <div class='container'>
-
-    <div class="column">
-
-      <div class="row">
-        <?php echo $post_content; ?>
-      </div>
-
-
-
-
-
-      <div class="row">
-        <span>(About the Author)</span>
-      </div>
-
-
-
-    </div>
-  </div>
-  <span class="slash" style='color: darkyellow; opacity: 0.7;'><?php say(getClubSchool($link, getClubIDfromUserID($pdo, $poster_id))); ?></span>
-
-
-  
 
 
 <?php } ?>
@@ -655,8 +651,6 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
     document.body.appendChild(css);
   };
 </script>
-
-
 
 
 <?php
