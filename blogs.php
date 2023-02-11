@@ -227,7 +227,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
   <section class="site-section" id="next-section">
 
 
-    <div class="container" style='position: relative; bottom: 70px; max-width: 1400px;'>
+    <div class="container" style='position: relative; bottom: 70px; left: 50px; max-width: 1400px;'>
 
       <style>
         #search {
@@ -471,6 +471,12 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                         $("#instructions-hover-<?php say($iteration); ?>").animate({
                           opacity: 1
                         }, 200);
+                        //Also add change background color of the card to a light blue gradient with an animated transition
+                        $("#card-<?php say($iteration); ?>").animate({
+                          backgroundColor: "#f2f2ff"
+                        }, 100);
+
+
                       });
 
                       //When no longer hovering, fade out
@@ -478,6 +484,11 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                         $("#instructions-hover-<?php say($iteration); ?>").animate({
                           opacity: 0
                         }, 200);
+                        //Also change background color back to white
+                        $("#card-<?php say($iteration); ?>").animate({
+                          backgroundColor: "#fff"
+                        }, 400);
+
                       });
                     </script>
 
@@ -497,17 +508,20 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         <div class='column'>
 
 
-          <?php if (checklI() && (($bp_public === 1) || ($bp_school === 1))) { ?>
-            <div class="card" style='border-style: dashed; border-width: 3px; height: 500px; animation-duration: 1s;'>
+          <?php if (checklI() && (($bp_public === 1) || ($bp_school === 1))) {
+          ?>
+            <div class="card" style='border-style: dashed; border-width: 3px; height: 200px; animation-duration: 1s;'>
               <div style='margin: 15px;'>
 
-                <span style='color: black; font-size: 1.3em;'>You are a <mark>blog contributor</mark> <i class="fa-solid fa-heart-circle-plus"></i></span>
+                <span style='color: black; font-size: 1.3em;'>You are a blog contributor</span>
 
                 <hr>
-
-                <b style='color: black;'>You have global <?php say("and school-level"); ?> posting access </b>
+                <b style='color: black;'>You have <?php if ($bp_public === 1) {say('global'); if ($bp_school === 1) { say(' and '); } } ?> <?php if ($bp_school === 1) { say('school-level'); } ?> posting access </b>
                 <br>
-                <span>Posting is in a closed beta state for now. If you're interested in posting, (which we would love!) please email <u>jietao@panicstudy.com</u> for early access.</span>
+              <span>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs/action/post"><button type="button" class="btn" style="max-height: 80px; width: 180px; position: relative; background-color: darkgreen;"><span style='color: white;'>Create New Post &plus;</span></button></a>
+                <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs/action/manager"><button type="button" class="btn" style="max-height: 80px; width: 180px; position: relative; background-color: #1354bd;"><span style='color: white;'>Go to Post Manager &rarr;</span></button></a>
+            </span>
                 <br>
                 <br>
                 <!--b style='color: black;'>Featured Author</b-->
@@ -587,7 +601,6 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
       <div id='fadein' style='opacity: 0;'>
         <br>
-        <!-- Move a blog post by and date to about the author-->
         <span class="slash" style='color: #a1a1a1;'>A blog post by</span><span style='color: white'> <?php say(getName($link, $poster_id)); ?></span>
         <span class="mx-2 slash">&bullet;</span>
         <span class="text-white"><?php say(date('F j, Y', $post_times[0])); ?></span>
@@ -628,7 +641,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
         <div class="column" style='width: 35%; position: relative; bottom: 60px;'>
 
-          <div class="card" style='border-style: dashed; height: 500px; border-radius: 25px; border-width: 3px; margin-left: 25px;'>
+          <div class="card" style='border-style: dashed; max-height: 2000px; border-radius: 25px; border-width: 3px; margin-left: 25px;'>
             <div style='margin: 23px;'>
 
               <span style='color: black; font-size: 1.3em;'>About <?php
@@ -647,7 +660,12 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               <?php
               $bio = getBio($link, $poster_id);
               if ($bio != "") { ?>
-                <span><?php say($bio); ?></span>
+                <span><?php 
+                //Print $bio but make sure to consider \n
+                $bio = str_replace("\n", "<br>", $bio);
+                say($bio);
+
+                ?></span>
                 <br>
                 <br>
               <?php } ?>

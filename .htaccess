@@ -23,6 +23,7 @@ RewriteRule ^(.*)/$ /$1 [L,R=301]
 
 #Interpret /blogs/entry/blog-title as /blogs.php?entry=blog-title
 RewriteRule ^blogs/entry/([^/]+)/?$ blogs.php?entry=$1 [L,QSA]
+RewriteRule ^blogs/action/([^/]+)/?$ blogs.php?action=$1 [L,QSA]
 
 Header append X-FRAME-OPTIONS "SAMEORIGIN"
 

@@ -156,7 +156,8 @@ HORIZONTAL FLEX
 
 
 
-
+STANDARD BUTTON
+<button type="button" class="btn" style="max-height: 80px; width: 120px; position: relative; background-color: #1354bd;"><span style='color: white;'>Edit Listing</span></button>
 
 
 

@@ -97,13 +97,14 @@ function getUnredeemedHours($link, $user_id)
 
 
 
-function getBio($link, $usernameORuseremail)
+function getBio($link, $username_email_OR_uid)
 {
-    $sql = "SELECT bio FROM users WHERE username = ? OR email = ?";
+    $sql = "SELECT bio FROM users WHERE username = ? OR email = ? OR id = ?";
     $stmt = mysqli_prepare($link, $sql);
-    mysqli_stmt_bind_param($stmt, "ss", $param_username, $param_email);
-    $param_username = $usernameORuseremail;
-    $param_email = $usernameORuseremail;
+    mysqli_stmt_bind_param($stmt, "ssi", $param_username, $param_email, $param_uid);
+    $param_username = $username_email_OR_uid;
+    $param_email = $username_email_OR_uid;
+    $param_uid = $username_email_OR_uid;
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     if (mysqli_stmt_num_rows($stmt) == 1) {
