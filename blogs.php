@@ -625,18 +625,21 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
       <div style='position: relative; right: 15px; font-size: 1.2em;'>
         <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color:#636363;'>Home</a> <b style='color: orange;'>/ </b>
         <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/blogs" style='color:#636363;'>Blogs</a>
-        <hr style='position: absolute; left: 0px; width: 65%; height: 1px; background-color: #a1a1a1; opacity: 0.5;'>
+        <hr style='position: absolute; left: 0px; width: 60%; height: 1px; background-color: #a1a1a1; opacity: 0.5;'>
         <br>
         <br>
       </div>
 
       <div class="row animate__animated animate__fadeInUp">
 
-        <div class="column" style='font-size: 1.2em; width: 65%;'>
+        <div class="column" style='font-size: 1.2em; width: 60%;'>
 
           <?php echo $post_content; ?>
 
         </div>
+
+        <div class="column" style='width: 5%; position: relative; bottom: 60px;'>
+      </div>
 
 
         <div class="column" style='width: 35%; position: relative; bottom: 60px;'>
@@ -670,7 +673,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                 <br>
               <?php } ?>
 
-              <i style='color: gray;'><?php say(getName($link, $poster_id)); ?> currently attends <span style='color: #8B4000;'><?php say(getClubSchool($link, getClubIDfromUserID($pdo, $poster_id))); ?> <b>'23</b></span></i>
+              <i style='color: gray;'><span style='color: #8B4000;'><?php say(getClubSchool($link, getClubIDfromUserID($pdo, $poster_id))); ?> <b>'23</b></span></i>
 
             </div>
           </div>
