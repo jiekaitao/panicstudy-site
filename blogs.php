@@ -583,7 +583,7 @@ background-blend-mode: multiply;
 border-bottom-right-radius: 120px 120px;
 border-bottom-left-radius: 120px 120px;" id="home-section">
     <span style='position: absolute; right: 120; top: 400; color: white; opacity: 0.7;'>Credit: <?php echo $background_credit; ?> (Unsplash)</span>
-    <div class="container">
+    <div class="container" style='position: relative; right: 100px;'>
       <br>
       <br>
 
@@ -621,7 +621,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
   <section class="site-section" id="next-section">
 
 
-    <div class="container animate__animated animate__fadeInUp" style='position: relative; bottom: 70px; max-width: 1125px;'>
+    <div class="container animate__animated animate__fadeInUp" style='position: relative; bottom: 70px; max-width: 1310px;'>
       <div style='position: relative; right: 15px; font-size: 1.2em;'>
         <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color:#636363;'>Home</a> <b style='color: orange;'>/ </b>
         <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/blogs" style='color:#636363;'>Blogs</a>
@@ -655,15 +655,15 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               <hr>
 
 
-              <br>
 
               <?php
               $bio = getBio($link, $poster_id);
               if ($bio != "") { ?>
                 <span><?php 
-                //Print $bio but make sure to consider \n
-                $bio = str_replace("\n", "<br>", $bio);
-                say($bio);
+                $bio = str_replace("\n", "}}}", $bio);
+                $bio = htmlspecialchars($bio);
+                $bio = str_replace("}}}", "<br>", $bio);
+                echo($bio);
 
                 ?></span>
                 <br>
