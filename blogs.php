@@ -2,6 +2,7 @@
 session_start();
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/userData.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/clubsData.php");
 
 
@@ -9,6 +10,15 @@ if (!isset($_GET['entry'])) {
 
   $_SESSION['page'] = "Blogs";
   $mode = 0;
+
+  if (checkLI()) {
+    $stmt = $pdo->prepare('SELECT blogging_perms_public, blogging_perms_school FROM users WHERE id=?');
+    $stmt->execute([$_SESSION['id']]);
+    $row = $stmt->fetch();
+    $stmt->closeCursor();
+    $bp_public = $row['blogging_perms_public'];
+    $bp_school = $row['blogging_perms_school'];
+  }
 } else {
 
   $blog = trim($_GET['entry']);
@@ -259,16 +269,6 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
         <div class="carousel animate__animated animate__fadeInUp">
 
-          <?php if (checkLI()) { ?>
-            <!-- Give three selectable buttons that filter by categories. Onclick, run filterPosts(); -->
-            <div class="btn-group" id='btn-group' role="group">
-              <button type="button" class="btn btn-secondary" onclick="filterPosts('global')">Global</button>
-              <button type="button" class="btn btn-secondary" onclick="filterPosts('school')"> <?php say(getClubSchool($link, $_SESSION['cid'])); ?> </button>
-            </div>
-            <br>
-            <br>
-          <?php } ?>
-
           <div style='display: flex; align-items: center;'>
             <input type="text" style='width: 91.75%;' id="search" placeholder="Search for blogs..." name='blog_search'>
             <input type="submit" class='btn btn-dark btn-md px-4' style='display: none; height: 80%; margin-bottom: 15px; margin-left: 60px; width: 300px;' id="search-button" value="Search">
@@ -408,16 +408,27 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         }
       </style>
 
-      <br>
 
       <div class='row animate__animated animate__fadeInUp' id='remove_classes_target'>
 
         <div class='column'>
 
 
+
           <div class="boxes-section">
 
             <div class="carousel">
+
+              <?php if (checkLI()) { ?>
+                <!-- Give three selectable buttons that filter by categories. Backgroud color #404040. Onclick, run filterPosts(); -->
+                <div class="btn-group" id='btn-group' role="group">
+                  <i style='margin-right: 25px; transform: scale(1.5); position: relative; top: 15px;' class="fa-solid fa-filter"></i>
+                  <button type="button" class="btn btn-secondary" style='background-color: #404040;' onclick="filterPosts('global')">Global</button>
+                  <button type="button" class="btn btn-secondary" style='background-color: #404040;' onclick="filterPosts('school')"> <?php say(getClubSchool($link, $_SESSION['cid'])); ?> </button>
+                </div>
+                <br>
+                <br>
+              <?php } ?>
 
               <b style='color: black; font-size: 2em;'>
                 <!-- Do not delete the T -->
@@ -484,6 +495,28 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         </div>
 
         <div class='column'>
+
+
+          <?php if (checklI() && (($bp_public === 1) || ($bp_school === 1))) { ?>
+            <div class="card" style='border-style: dashed; border-width: 3px; height: 500px; animation-duration: 1s;'>
+              <div style='margin: 15px;'>
+
+                <span style='color: black; font-size: 1.3em;'>You are a <mark>blog contributor</mark> <i class="fa-solid fa-heart-circle-plus"></i></span>
+
+                <hr>
+
+                <b style='color: black;'>You have global <?php say("and school-level"); ?> posting access </b>
+                <br>
+                <span>Posting is in a closed beta state for now. If you're interested in posting, (which we would love!) please email <u>jietao@panicstudy.com</u> for early access.</span>
+                <br>
+                <br>
+                <!--b style='color: black;'>Featured Author</b-->
+
+
+              </div>
+            </div>
+          <?php } ?>
+
           <div class="card" style='border-style: none; height: 500px; animation-duration: 1s;'>
             <div style='margin: 15px;'>
 
@@ -501,6 +534,11 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
             </div>
           </div>
+
+
+
+
+
         </div>
 
       </div>
@@ -574,26 +612,32 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
       <div style='position: relative; right: 15px; font-size: 1.2em;'>
         <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color:#636363;'>Home</a> <b style='color: orange;'>/ </b>
         <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/blogs" style='color:#636363;'>Blogs</a>
-        <hr style='position: absolute; left: 0px; width: 50%; height: 1px; background-color: #a1a1a1; opacity: 0.5;'>
+        <hr style='position: absolute; left: 0px; width: 65%; height: 1px; background-color: #a1a1a1; opacity: 0.5;'>
         <br>
         <br>
       </div>
 
       <div class="row animate__animated animate__fadeInUp">
 
-        <div class="column" style='font-size: 1.2em;'>
+        <div class="column" style='font-size: 1.2em; width: 65%;'>
 
           <?php echo $post_content; ?>
 
         </div>
 
 
-        <div class="column">
+        <div class="column" style='width: 35%; position: relative; bottom: 60px;'>
 
           <div class="card" style='border-style: dashed; height: 500px; border-radius: 25px; border-width: 3px; margin-left: 25px;'>
             <div style='margin: 23px;'>
 
-              <span style='color: black; font-size: 1.3em;'>About the Author</span>
+              <span style='color: black; font-size: 1.3em;'>About <?php
+                                                                  //say the author's first name
+                                                                  $name = getName($link, $poster_id);
+                                                                  $first_space = strpos($name, " ");
+                                                                  $first_name = substr($name, 0, $first_space);
+                                                                  say($first_name);
+                                                                  ?></span>
 
               <hr>
 
@@ -604,14 +648,11 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               $bio = getBio($link, $poster_id);
               if ($bio != "") { ?>
                 <span><?php say($bio); ?></span>
+                <br>
+                <br>
               <?php } ?>
 
-              <br>
-              <br>
-              <br>
-              <br>
-
-              <i style='color: gray;'><?php say(getName($link, $poster_id)); ?> currently attends <b><span style='color: #8B4000;'><?php say(getClubSchool($link, getClubIDfromUserID($pdo, $poster_id))); ?>.</span></b></i>
+              <i style='color: gray;'><?php say(getName($link, $poster_id)); ?> currently attends <span style='color: #8B4000;'><?php say(getClubSchool($link, getClubIDfromUserID($pdo, $poster_id))); ?> <b>'23</b></span></i>
 
             </div>
           </div>

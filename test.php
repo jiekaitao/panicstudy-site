@@ -10,33 +10,51 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
 <br>
 <br>
-
-
-<h5>
-  The SAT rewards students who understand the material well; however, when we do come across a tough question, we can use our
-  graphing calculators to squeeze out SAT points we would never have recieved. The SAT rewards time and effort. Over time, you will find your own tricks. They might be on the calculator or on the paper.
-  <br>
-  <br>
-  Let's take a look at a few SAT questions and pretend we have absolutely no idea how to algebraically solve it but <u>we have some idea of the concepts.</u>
-  <br>
-  <br>
-  Do we give up? Of course not! Like squeezing that extra bit at the end of your tube of toothpaste, pulling out your calculator and
-  punching in numbers like a madman may save you in the long-run.
-  <br>
-  <br>
-  If you're a high math scorer (770+), consider using these quick calculator tricks to sanity-check your answer.
-  <br>
-  <b>Please note that this is a guide on how to think in terms of calculators, not how to cheat on these specific types of problems.</b>
-</h5>
+<br>
+<br>
+<br>
 <br>
 
 
-<h5><a target='_blank' href='https://panicstudy.com/articles/sat'>https://panicstudy.com/articles/sat</a></h5>
+<div id="editor" style='width: 50%; height: 50%'></div>
+
+  
+<!-- Create a button that posts the content of #editor -->
+<button id="submit">Submit</button>
+<script>
+  document.getElementById('submit').addEventListener('click', function() {
+    var content = quill.root.innerHTML;
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'test2.php';
+    var hiddenField = document.createElement('input');
+    hiddenField.type = 'hidden';
+    hiddenField.name = 'post_content';
+    hiddenField.value = content;
+    form.appendChild(hiddenField);
+    document.body.appendChild(form);
+    form.submit();
+  });
+</script>
 
 
-
-
-<i style='color: black;'><?php say(getName($link, $poster_id)); ?> is from <?php say(getClubSchool($link, getClubIDfromUserID($pdo, $poster_id))); ?>.</i>
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<script>
+  var quill = new Quill('#editor', {
+    modules: {
+      toolbar: [
+        [{
+          header: [1, 2, false]
+        }],
+        ['bold', 'italic', 'underline'],
+        ['image', 'code-block']
+      ]
+    },
+    placeholder: 'Compose an epic...',
+    theme: 'snow' // or 'bubble'
+  });
+</script>
 
 
 <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>
