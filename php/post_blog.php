@@ -4,6 +4,19 @@ require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
 
+$stmt = $pdo->prepare('SELECT blogging_perms_public, blogging_perms_school FROM users WHERE id=?');
+$stmt->execute([$_SESSION['id']]);
+$row = $stmt->fetch();
+$stmt->closeCursor();
+$bp_public = $row['blogging_perms_public'];
+$bp_school = $row['blogging_perms_school'];
+
+if($bp_public !== 1) {
+    toast("Sorry! You don't have permission to post a blog.", "red");
+    header('Location: https://'.$_SERVER["HTTP_HOST"].'/blogs/action/post');
+    exit();
+}
+
 //if not logged in
 if (!isset($_SESSION['loggedin'])) {
     toast("Sorry! You need to be logged in to post a blog.", "red");
@@ -67,6 +80,9 @@ $dirty_post = preg_replace('/<style\b[^>]*>(.*?)<\//is', "", $dirty_post);
 
 //Remove any javascript tags
 $dirty_post = preg_replace('/<script\b[^>]*>(.*?)<\//is', "", $dirty_post);
+
+//Replace "<img " with "<img style='max-width: 800px;'"
+$dirty_post = preg_replace('/<img\b/', "<img style='max-width: 800px;' ", $dirty_post);
 
 
 // Remove dangerous elements and attributes

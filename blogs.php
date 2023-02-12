@@ -443,7 +443,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
               <?php
 
-              $stmt = $pdo->prepare('SELECT post_name, poster_id, subtitle, post_times FROM blogs ORDER BY post_id DESC LIMIT 20');
+              $stmt = $pdo->prepare('SELECT post_name, poster_id, subtitle, post_times FROM blogs WHERE status=1 ORDER BY post_id DESC LIMIT 20');
               $stmt->execute();
               $number_of_rows = $stmt->rowCount();
               $iteration = 0;
