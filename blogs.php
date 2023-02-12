@@ -221,8 +221,8 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
             <h1 class="text-white font-weight-bold">Blogs</h1>
 
             <div class="custom-breadcrumbs">
-              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color: #525252;'>Home</a> /</span>
-              <span style='color: #525252;'><strong>Blogs</strong></span>
+              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color: gray;'>Home</a> /</span>
+              <span style='color: gray;'><strong>Blogs</strong></span>
             </div>
 
           </div>
@@ -456,9 +456,22 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                   <div class="card" id='card-<?php say($iteration); ?>' style='border-width: 0;'>
 
                     <span style='margin: 15px; color: gray;'>
-                      <b style='font-size: 1.3em; color: black;'><?php say($row['post_name']); ?></b>
+                      <b style='font-size: 1.3em; color: black;'><?php
+                                                                  //If $row['post_name'] is longer than 30 characters, cut it off and add "..."
+                                                                  if (strlen($row['post_name']) > 47) {
+                                                                    say(substr($row['post_name'], 0, 44) . '...');
+                                                                  } else {
+                                                                    say($row['post_name']);
+                                                                  }
+                                                                  ?></b>
                       <br>
-                      <span style='font-size: 1.3em;'><?php say($row['subtitle']); ?></span>
+                      <span style='font-size: 1.3em;'><?php
+                                                      //If $row['subtitle'] is longer than 30 characters, cut it off and add "..."
+                                                      if (strlen($row['subtitle']) > 47) {
+                                                        say(substr($row['subtitle'], 0, 44) . '...');
+                                                      } else {
+                                                        say($row['subtitle']);
+                                                      } ?></span>
                       <br>
                       <br>
                       <span>by <span style='color: black;'><?php say(getName($link, $row['poster_id'])); ?></span> &bullet; <?php say(date('F j, Y', json_decode($row['post_times'])[0])); ?></span>
@@ -632,7 +645,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
       <div class="row animate__animated animate__fadeInUp">
 
-        <div class="column" style='font-size: 1.2em; width: 60%;'>
+        <div class="column" style='font-size: 1.2em; width: 60%; color: black;'>
 
           <?php echo $post_content; ?>
 
@@ -644,7 +657,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
         <div class="column" style='width: 35%; position: relative; bottom: 60px;'>
 
-          <div class="card" style='border-style: dashed; max-height: 2000px; border-radius: 25px; border-width: 3px; margin-left: 25px;'>
+          <div class="card" style='border-style: dashed; max-height: 2000px; border-radius: 25px; border-width: 3px; margin-left: 25px; position: sticky;'>
             <div style='margin: 23px;'>
 
               <span style='color: black; font-size: 1.3em;'>About <?php
@@ -654,6 +667,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                                                                   $first_name = substr($name, 0, $first_space);
                                                                   say($first_name);
                                                                   ?></span>
+
 
               <hr>
 
@@ -723,6 +737,35 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         background-position: 0% 50%;
       }
     }
+
+
+    .hovertext {
+      position: relative;
+      border-bottom: 1px dotted black;
+    }
+
+    .hovertext:before {
+      content: attr(data-hover);
+      visibility: hidden;
+      opacity: 0;
+      width: 320px;
+      background-color: black;
+      color: #fff;
+      text-align: center;
+      border-radius: 5px;
+      padding: 5px 0;
+      transition: opacity 0.33s ease-in-out;
+
+      position: absolute;
+      z-index: 1;
+      left: 0;
+      top: 110%;
+    }
+
+    .hovertext:hover:before {
+      opacity: 1;
+      visibility: visible;
+    }
   </style>
 
   <!-- HOME -->
@@ -739,9 +782,9 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
             <h1 class="text-white font-weight-bold">Blogs</h1>
 
             <div class="custom-breadcrumbs">
-              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color: #525252;'>Home</a> /</span>
-              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color: #525252;'>Blogs</a> /</span>
-              <span style='color: #525252;'><strong>Create New Post</strong></span>
+              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color: gray;'>Home</a> /</span>
+              <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/blogs" style='color: gray;'>Blogs</a> /</span>
+              <span style='color: gray;'><strong>Create New Post</strong></span>
             </div>
 
           </div>
@@ -760,52 +803,87 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
           <div class="container" style='border-radius: 15px; border-style: dashed; border-width: 1px; position: relative; bottom: 55px;'>
             <div style='margin: 15px;'>
 
-              <form action="https://<?php say($_SERVER["HTTP_HOST"]); ?>/c/admin/php/class_help_submit" method="post">
+              <form id='blog_form' method='post' action='https://<?php say($_SERVER["HTTP_HOST"]); ?>/php/post_blog.php' enctype='multipart/form-data'>
                 <div class="form-group">
-                  <label for="ch_teacher_name">Teacher's Name <span style='color: red;'>*</span></label>
-                  <input type="text" class="form-control" style='width: 60%;' id="ch_teacher_name" name="ch_teacher_name" placeholder="Ex. Mister Schoifet" value="<?php say($_SESSION['name']); ?>" maxlength="50" required>
-                </div>
-                <div class="form-group">
-                  <label for="ch_request_location">Location <span style='color: red;'>*</span></label>
-                  <input type="text" class="form-control" style='width: 60%;' id="ch_request_location" name="ch_request_location" placeholder="Ex. Room 207" maxlength="100" required>
-                </div>
-                <div class="form-group">
-                  <label for="ch_request_time">Time <span style='color: red;'>*</span></label>
-                  <input type="text" class="form-control" style='width: 60%;' id="ch_request_time" name="ch_request_time" placeholder="Ex. 3:30 PM after school" maxlength="100" required>
-                </div>
-                <div class="form-group">
-                  <label for="ch_request_description">Request Description <span style='color: red;'>*</span></label>
-                  <input type="text" class="form-control" style='width: 60%;' id="ch_request_description" name="ch_request_description" placeholder="Ex. Need help with titration lab cleanup." maxlength="500" required>
-                </div>
-                <!--Select number of volunteers in form -->
-                <div class="form-group">
-                  <label for="ch_volunteer_count">How Many Volunteers? <span style='color: red;'>*</span></label>
-                  <select class="form-control" style='width: 10%;' id="ch_volunteer_count" name="ch_volunteer_count" required>
-                    <option value="">(Select)</option>
+                  <label for="blog_subtitle">Blog Name <span style='color: red;'>*</span></label>
 
-                    <?php for ($i = 1; $i <= 50; $i++) { ?>
-                      <option value="<?php say($i); ?>"><?php say($i); ?></option>
-                    <?php } ?>
+                  <!-- Add a small character counter at the bottom right of blog_name -->
+                  <input type="text" class="form-control" style='width: 60%;' id="blog_name" name="blog_name" placeholder="Ex. How to cheat on the SAT" maxlength="60" required>
+                  <span id="chars-1" style='position: absolute; font-size: 0.8em;'></span>
 
-                  </select>
+                  <!-- Add a small character counter at the bottom right of blog_name -->
+                  <script>
+                    var maxLength = 60;
+                    $('#blog_name').keydown(function() {
+                      var length = $(this).val().length;
+                      var length = maxLength - length;
+                      $('#chars-1').text(length + " characters left");
+                    });
+                  </script>
+                </div>
+                <br>
+                <div class="form-group">
+                  <label for="blog_subtitle">Blog Subtitle <span style='color: red;'>*</span></label>
+
+                  <!-- Add a small character counter at the bottom right of blog_subtitle -->
+                  <input type="text" class="form-control" style='width: 60%;' id="blog_subtitle" name="blog_subtitle" placeholder="Ex. legally... of course" maxlength="60" required>
+                  <span id="chars-2" style='position: absolute; font-size: 0.8em;'></span>
+
+                  <!-- Add a small character counter at the bottom right of blog_subtitle -->
+                  <script>
+                    var maxLength = 60;
+                    $('#blog_subtitle').keydown(function() {
+                      var length = $(this).val().length;
+                      var length = maxLength - length;
+                      $('#chars-2').text(length + " characters left");
+                    });
+                  </script>
+                </div>
+                <br>
+                <div class="form-group">
+                  <label for="ch_request_description">Blog Content <span style='color: red;'>*</span></label>
+
+                  <!-- Form for creating and editing blog posts -->
+                  <!-- Create a textarea element that will be replaced by CKEditor -->
+                  <script src="https://cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+                  <textarea name="blog_content" id="content"></textarea>
+
+
+                  <!-- Initialize CKEditor on the textarea element -->
+                  <script>
+                    CKEDITOR.replace('content');
+                  </script>
                 </div>
 
 
-                <div class="form-group">
-                  <label for="ch_volunteer_count">Publish to <b><?php say(getClubSchool($link, $_SESSION['cid'])); ?></b></label>
+                <!--div class="form-group">
+                  <label for="ch_volunteer_count">Publish to <b><?php say(getClubSchool($link, $_SESSION['cid'])); ?></b> <span class="hovertext" data-hover="If you select this option, only students from your study club can view your blog post.">( ? )</span></label>
                   <div class="custom-control custom-checkbox">
-                    <!-- Rounded switch -->
                     <label class="switch" style='position: relative; right: 22.5px;'>
-                      <input type="checkbox" name="notify_me" value="y" checked>
+                      <input type="checkbox" name="school_post" value="y" checked>
                       <span class="slider round"></span>
                     </label>
                     <br>
                   </div>
                 </div>
 
-                <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
+                <br>
 
+                <div class="form-group">
+                  <label for="ch_volunteer_count">Publish <b>globally</b> <span class="hovertext" data-hover="Global posts can be accessed by anyone on the internet.">( ? )</span></label>
+                  <div class="custom-control custom-checkbox">
+                    <label class="switch" style='position: relative; right: 22.5px;'>
+                      <input type="checkbox" name="global_post" value="y" checked>
+                      <span class="slider round"></span>
+                    </label>
+                    <br>
+                  </div>
+                </div-->
+
+
+                <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-front.php"); ?>
               </form>
+
             </div>
           </div>
         </div>
@@ -823,13 +901,22 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
                   <span style='color: black; font-size: 1.3em;'>
                     <center><i class="fa-solid fa-triangle-exclamation" style='color:darkgoldenrod; transform: scale(1.1);'></i><br>
-                      Global Blogging Rules
+                      Global Blogging Guidelines
                   </span>
                   </center>
                   <hr>
 
-                  <i class="fa-solid fa-xmark" style='color: red;'></i> <span style='margin-left: 6px;'>Derogatory Terms</span><br>
-                  <i class="fa-solid fa-xmark" style='color: red;'></i> <span style='margin-left: 6px;'>Commercialization (eg. affiliate links)<br>
+                  <i class="fa-solid fa-xmark" style='color: red;'></i> <span style='margin-left: 6px;'>No Derogatory Terms</span><br>
+                  <i class="fa-solid fa-xmark" style='color: red;'></i> <span style='margin-left: 6px;'>No Explicit Content<br>
+                    <i class="fa-solid fa-xmark" style='color: red;'></i> <span style='margin-left: 6px;'>No Commercialization (eg. affiliate links)<br>
+                      <br>
+                      <br>
+                      We suggest you work on your blog on a Google Docs or Word document and then copy + paste it here...
+                      <br>
+                      <br>
+                      (Text + Images 5 MB max)
+
+
 
                 </div>
               </div>
@@ -846,7 +933,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               $row = $stmt->fetch();
 
             ?>
-              <div class="card" style='border-style: solid; max-height: 2000px; border-radius: 25px; border-width: 3px; margin-left: 25px;'>
+              <!--div class="card" style='border-style: solid; max-height: 2000px; border-radius: 25px; border-width: 3px; margin-left: 25px;'>
                 <div style='margin: 23px;'>
 
                   <span style='color: black; font-size: 1.3em;'>
@@ -863,7 +950,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
 
                 </div>
-              </div>
+              </div-->
             <?php } ?>
           </div>
 
@@ -873,6 +960,16 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
   </section>
 
   <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+
 
 
 
