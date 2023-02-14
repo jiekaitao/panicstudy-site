@@ -275,13 +275,13 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
         <div class="carousel animate__animated animate__fadeInUp">
 
-          <div style='display: none; align-items: center;'>
+          <!--div style='align-items: center;'>
             <input type="text" style='width: 91.75%;' id="search" placeholder="Search for blogs..." name='blog_search'>
             <input type="submit" class='btn btn-dark btn-md px-4' style='display: none; height: 80%; margin-bottom: 15px; margin-left: 60px; width: 300px;' id="search-button" value="Search">
           </div>
 
           <br>
-          <br>
+          <br-->
 
           <script type="text/javascript">
             $(function() {
