@@ -49,8 +49,9 @@ if (empty($blog_subtitle) || empty($blog_title) || empty($dirty_post)) {
 }
 
 //Check if blog name already exists not case sensitive
-$stmt = $pdo->prepare('SELECT post_name FROM blogs WHERE post_name COLLATE utf8_general_ci = ? COLLATE utf8_general_ci');
-$stmt->execute([$blog_title, $blog_title]);
+$stmt = $pdo->prepare('SELECT post_name FROM blogs WHERE post_name = ?');
+$stmt->execute([$blog_title]);
+
 if ($stmt->rowCount() > 0) {
     toast("Sorry! A blog post with the same name already exists.", "red");
     header('Location: https://' . $_SERVER["HTTP_HOST"] . '/blogs/action/post');
