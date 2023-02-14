@@ -887,7 +887,7 @@
     <div class="row mb-5">
       <div class="col-6 col-md-3 mb-4 mb-md-0">
         <div style='position: absolute;'>
-          <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/"><img src="https://jiekaitao.github.io/assets/ps-img/front-page-logo.png" style='width: 250px; height: auto; position: relative; right: 80px; bottom: 30px;'></img></a>
+          <a class='rmv_zoomed' href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/"><img src="https://jiekaitao.github.io/assets/ps-img/front-page-logo.png" style='width: 250px; height: auto; position: relative; right: 80px; bottom: 30px;'></img></a>
         </div>
 
       </div>
@@ -914,7 +914,7 @@
           
           <!--li><a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/version_history">Version History</a><br><br></li-->
 
-          <p>support@panicstudy.com</p>
+          <p class='rmv_zoomed'>support@panicstudy.com</p>
         </ul>
 
         <div class="footer-social">

@@ -101,43 +101,43 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
     }
   }
 
-  @media (max-width: 1350px) { 
-    .column {
-      transform: scale(0.65);
-      position: relative;
-    }
-    .row {
-      right: 130px;
-    }
-  }
-
   @media (max-width: 1300px) { 
     .column {
-      transform: scale(0.5);
+      transform: scale(0.8);
       position: relative;
     }
     .row {
-      right: 135px;
-    }
-  }
-
-  @media (max-width: 1250px) { 
-    .column {
-      transform: scale(0.45);
-      position: relative;
-    }
-    .row {
-      right: 140px;
+      right: 180px;
     }
   }
 
   @media (max-width: 1200px) { 
     .column {
-      transform: scale(0.4);
+      transform: scale(0.64);
       position: relative;
     }
     .row {
-      right: 145px;
+      right: 240px;
+    }
+  }
+
+  @media (max-width: 1100px) { 
+    .column {
+      transform: scale(0.57);
+      position: relative;
+    }
+    .row {
+      right: 240px;
+    }
+  }
+
+  @media (max-width: 1000px) { 
+    .column {
+      transform: scale(0.57);
+      position: relative;
+    }
+    .row {
+      right: 240px;
     }
   }
 </style>

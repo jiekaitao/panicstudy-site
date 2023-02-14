@@ -1,8 +1,8 @@
 <?php
 session_start();
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");
-require_once($_SERVER['DOCUMENT_ROOT']."/imports/checkLI.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/g-recaptcha-back.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
 $stmt = $pdo->prepare('SELECT blogging_perms_public, blogging_perms_school FROM users WHERE id=?');
 $stmt->execute([$_SESSION['id']]);
@@ -11,23 +11,23 @@ $stmt->closeCursor();
 $bp_public = $row['blogging_perms_public'];
 $bp_school = $row['blogging_perms_school'];
 
-if($bp_public !== 1) {
+if ($bp_public !== 1) {
     toast("Sorry! You don't have permission to post a blog.", "red");
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/blogs/action/post');
+    header('Location: https://' . $_SERVER["HTTP_HOST"] . '/blogs/action/post');
     exit();
 }
 
 //if not logged in
 if (!isset($_SESSION['loggedin'])) {
     toast("Sorry! You need to be logged in to post a blog.", "red");
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/blogs/action/post');
+    header('Location: https://' . $_SERVER["HTTP_HOST"] . '/blogs/action/post');
     exit();
 }
 
 //if method not post
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     toast("Sorry! Post error (did you skip the form?)", "red");
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/blogs/action/post');
+    header('Location: https://' . $_SERVER["HTTP_HOST"] . '/blogs/action/post');
     exit();
 }
 
@@ -44,25 +44,26 @@ $dirty_post = trim($_POST['blog_content']);
 //Check if anything is empty
 if (empty($blog_subtitle) || empty($blog_title) || empty($dirty_post)) {
     toast("Sorry! You cannot leave any fields empty.", "red");
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/blogs/action/post');
+    header('Location: https://' . $_SERVER["HTTP_HOST"] . '/blogs/action/post');
     exit();
 }
 
-//Check if blog name already exists
-$stmt = $pdo->prepare('SELECT post_name FROM blogs WHERE post_name = ?');
+//Check if blog name already exists not case sensitive
+$stmt = $pdo->prepare('SELECT post_name FROM blogs WHERE post_name COLLATE utf8_general_ci = ? COLLATE utf8_general_ci');
 $stmt->execute([$blog_title]);
 if ($stmt->rowCount() > 0) {
     toast("Sorry! A blog post with the same name already exists.", "red");
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/blogs/action/post');
+    header('Location: https://' . $_SERVER["HTTP_HOST"] . '/blogs/action/post');
     exit();
 }
+
 
 //Get the size of the post in MB
 //ask for posts smaller than 5
 $size = strlen($dirty_post) / 1024 / 1024;
 if ($size >= 6) {
     toast("Sorry! Your post is larger than 5 MB and it could not be processed. (Please try compressing your images)", "red");
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/blogs/action/post');
+    header('Location: https://' . $_SERVER["HTTP_HOST"] . '/blogs/action/post');
     exit();
 }
 
@@ -113,10 +114,10 @@ $stmt->execute([$_SESSION['id'], $blog_title, $blog_subtitle, "[" . time() . "]"
 if ($stmt->rowCount() > 0) {
     toast("Your post has been successfully posted.", "green");
     $name_url = str_replace(" ", "-", $blog_title);
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/blogs/entry/'.$name_url);
+    header('Location: https://' . $_SERVER["HTTP_HOST"] . '/blogs/entry/' . $name_url);
 } else {
     toast("Sorry! Your post could not be processed. Please contact jietao@panicstudy.com", "red");
-    header('Location: https://'.$_SERVER["HTTP_HOST"].'/blogs/action/post');
+    header('Location: https://' . $_SERVER["HTTP_HOST"] . '/blogs/action/post');
 }
 
 exit();

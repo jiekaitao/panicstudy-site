@@ -247,13 +247,98 @@ if (!isset($displayHeadFoot)) {
   <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/owl.carousel.min.css">
   <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/jquery.toast.css">
   <link rel="stylesheet" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/css/animate.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-    
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
   <!-- Navbar jQuery Workaround -->
   <link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Shadows+Into+Light+Two' rel='stylesheet' type='text/css'>
 
   <style>
+    /* Responsive layout - makes the two columns stack on top of each other instead of next to each other */
+    @media screen and (max-width: 1400px) {
+      .column {
+        width: 100%;
+      }
+
+      .container {
+        margin-left: 10px !important;
+        margin-right: 10px !important;
+        padding-right: 50px;
+        padding-left: 50px;
+      }
+
+      .section-hero {
+        /* Unround corners */
+        border-bottom-right-radius: 25px !important;
+        border-bottom-left-radius: 25px !important;
+
+      }
+
+      .site-footer {
+        /* Unround corners */
+        border-top-right-radius: 10px !important;
+        border-top-right-radius: 10px !important;
+      }
+
+      .rmv_zoomed {
+        display: none !important;
+      }
+
+    }
+
+    @media screen and (max-width: 1300px) {
+      .column {
+        width: 100%;
+      }
+
+      .container {
+        margin-left: 0px !important;
+        margin-right: 0px !important;
+        padding-right: 0px;
+        padding-left: 0px;
+        transform: scale(0.9);
+      }
+
+    }
+
+    @media screen and (max-width: 1200px) {
+      .column {
+        width: 100%;
+      }
+
+      .container {
+        margin-left: 0px !important;
+        margin-right: 0px !important;
+        padding-right: 0px;
+        padding-left: 0px;
+        transform: scale(0.8);
+      }
+
+    }
+
+    @media screen and (max-width: 1100px) {
+      .column {
+        width: 100%;
+      }
+
+      .container {
+        margin-left: 0px !important;
+        margin-right: 0px !important;
+        padding-right: 0px;
+        padding-left: 0px;
+        transform: scale(0.75);
+        padding: 0 !important;
+      }
+
+    }
+
+
+    @media screen and (max-width: 1000px) {
+        .rmv_zoomed_mobile {
+          display: none !important;
+        }
+      }
+
     mark {
       -webkit-animation: 1.5s highlight 1.5s 1 normal forwards;
       animation: 1.5s highlight 1.5s 1 normal forwards;

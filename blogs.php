@@ -233,7 +233,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
   <section class="site-section" id="next-section">
 
 
-    <div class="container" style='position: relative; bottom: 70px; left: 50px; max-width: 1400px;'>
+    <div class="container" style='min-width: 1100px; position: relative; bottom: 70px;'>
 
       <style>
         #search {
@@ -275,7 +275,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
         <div class="carousel animate__animated animate__fadeInUp">
 
-          <div style='display: flex; align-items: center;'>
+          <div style='display: none; align-items: center;'>
             <input type="text" style='width: 91.75%;' id="search" placeholder="Search for blogs..." name='blog_search'>
             <input type="submit" class='btn btn-dark btn-md px-4' style='display: none; height: 80%; margin-bottom: 15px; margin-left: 60px; width: 300px;' id="search-button" value="Search">
           </div>
@@ -417,7 +417,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
       <div class='row animate__animated animate__fadeInUp' id='remove_classes_target'>
 
-        <div class='column'>
+      <div class='column' style='width: 48.5%'>
 
 
 
@@ -427,13 +427,13 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
               <?php if (checkLI()) { ?>
                 <!-- Give three selectable buttons that filter by categories. Backgroud color #404040. Onclick, run filterPosts(); -->
-                <div class="btn-group" id='btn-group' role="group">
+                <!--div class="btn-group" id='btn-group' role="group">
                   <i style='margin-right: 25px; transform: scale(1.5); position: relative; top: 15px;' class="fa-solid fa-filter"></i>
                   <button type="button" class="btn btn-secondary" style='background-color: #404040;' onclick="filterPosts('global')">Global</button>
                   <button type="button" class="btn btn-secondary" style='background-color: #404040;' onclick="filterPosts('school')"> <?php say(getClubSchool($link, $_SESSION['cid'])); ?> </button>
                 </div>
                 <br>
-                <br>
+                <br-->
               <?php } ?>
 
               <b style='color: black; font-size: 2em;'>
@@ -524,7 +524,9 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
         </div>
 
-        <div class='column'>
+        <div class='column' style='width: 3%'></div>
+
+        <div class='column' style='width: 48.5%'>
 
 
           <?php if (checklI() && (($bp_public === 1) || ($bp_school === 1))) {
@@ -537,7 +539,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                 <hr>
                 <span>
                   <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs/action/post"><button type="button" class="btn" style="max-height: 80px; width: 180px; position: relative; background-color: darkgreen;"><span style='color: white;'>Create New Post &plus;</span></button></a>
-                  <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs/action/manager"><button type="button" class="btn" style="max-height: 80px; width: 180px; position: relative; background-color: #1354bd;"><span style='color: white;'>Go to Post Manager &rarr;</span></button></a>
+                  <!--a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs/action/manager"><button type="button" class="btn" style="max-height: 80px; width: 180px; position: relative; background-color: #1354bd;"><span style='color: white;'>Go to Post Manager &rarr;</span></button></a-->
                 </span>
               </div>
             </div>
