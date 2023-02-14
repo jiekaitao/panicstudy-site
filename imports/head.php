@@ -260,12 +260,12 @@ if (!isset($displayHeadFoot)) {
         width: 100%;
       }
 
-      .container {
-        margin-left: 10px !important;
-        margin-right: 10px !important;
-        padding-right: 50px;
-        padding-left: 50px;
-      }
+      .col-md-12 {
+        margin-left: 0px !important;
+        margin-right: 0px !important;
+        padding-right: 0px;
+        padding-left: 0px;
+      } 
 
       .section-hero {
         /* Unround corners */
