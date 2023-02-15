@@ -205,6 +205,64 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
         background-position: 0% 50%;
       }
     }
+
+
+    #search {
+      background-image: url('https://www.w3schools.com/css/searchicon.png');
+      /* Add a search icon to input */
+      background-position: 10px 12px;
+      /* Position the search icon */
+      background-repeat: no-repeat;
+      /* Do not repeat the icon image */
+      width: 100%;
+      /* Full-width */
+      font-size: 16px;
+      /* Increase font-size */
+      padding: 12px 20px 12px 40px;
+      /* Add some padding */
+      border: 3px solid #ddd;
+      border-radius: 5px;
+      /* Add a grey border */
+      margin-bottom: 12px;
+      /* Add some space below the input */
+      opacity: 1 !important;
+    }
+
+
+
+    ul.ui-autocomplete.ui-menu {
+      width: 400px
+    }
+
+    /* 
+            targets the first result's <a> element, 
+            remove the a at the end to target the li itself 
+        */
+    ul.ui-autocomplete.ui-menu li:first-child a {
+      color: black;
+    }
+
+    .boxes-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      scroll-snap-align: center;
+      flex-shrink: 0;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 600px;
+      height: 200px;
+      margin-right: 20px;
+      display: flex;
+      align-items: left;
+      justify-content: left;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
   </style>
 
   <!-- HOME -->
@@ -225,6 +283,115 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               <span style='color: gray;'><strong>Blogs</strong></span>
             </div>
 
+            <br>
+
+            <form action='https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/redirect_to_searched_blog' method='POST'>
+
+              <div class="carousel animate__animated animate__fadeInUp">
+
+                <div style='align-items: center; display: flex;'>
+                  <input type="text" style='width: 91.75%;' id="search" placeholder="Search for blogs..." name='blog_search'>
+                  <input type="submit" class='btn btn-dark btn-md px-4' style='display: none; height: 80%; margin-bottom: 15px; margin-left: 60px; width: 300px; background-color:seagreen;' id="search-button" value="Search">
+                </div>
+
+                <script type="text/javascript">
+                  $(function() {
+                    setTimeout(function() {
+                      $("#search").autocomplete({
+                        source: "https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs_search.php",
+                      });
+                    }, 170);
+                  });
+
+                  var activated = false;
+
+                  //event listener if the user's cursor is in the search bar, animateSearch
+                  $("#search").focus(function() {
+                    animateSearch();
+                    //Remove aanimate__animated and animate__fadeInUp classes from remove_classes_target
+                    $("#remove_classes_target").removeClass("animate__animated animate__fadeInUp");
+                  });
+
+                  //event listener if the user's cursor is not in the search bar, undoAnimation
+                  $("#search").focusout(function() {
+                    undoAnimation();
+                  });
+
+                  function animateSearch() {
+
+
+                    $("#search").animate({
+                      width: "60%"
+                    }, 200);
+
+                    setTimeout(function() {
+                      $("#search-button").fadeIn(500);
+                    }, 200);
+
+                    //Slowly blur and make gray everything but #search and #search-button
+                    $(".row").animate({
+                      opacity: 0.05
+                    }, 200);
+
+                    /* $(".btn-group").animate({
+                      opacity: 0.05
+                    }, 200); 
+                    */
+
+                  }
+
+                  function undoAnimation() {
+
+                    $("#search-button").fadeOut(300);
+
+                    //Delay #search animate by 300ms so it doesn't animate before #search-button is gone.
+                    setTimeout(function() {
+                      $("#search").animate({
+                        width: "91.75%"
+                      }, 300);
+                    }, 400);
+
+                    //Slowly blur and make gray everything but #search and #search-button
+                    $(".row").animate({
+                      opacity: 1
+                    }, 300);
+
+
+                    /* $(".btn-group").animate({
+                      opacity: 1
+                    }, 300); */
+
+                    activated = false;
+
+                  }
+
+                  //Check if the user clicks on .container while the search bar is activated. If so, unactivate the focus
+                  $(".container").click(function() {
+                    if (activated) {
+                      //Delay #search animate by 300ms so it doesn't animate before #search-button is gone.
+                      setTimeout(function() {
+                        $("#search").animate({
+                          width: "94.75%"
+                        }, 300);
+                      }, 400);
+
+                      //Slowly blur and make gray everything but #search and #search-button
+                      $(".row").animate({
+                        opacity: 1
+                      }, 300);
+
+                      //Animate .gradient to be darker and slightly blurry
+                      $(".gradient").animate({
+                        filter: "blur(0px)"
+                      }, 300);
+
+                      activated = false;
+                    }
+                  });
+                </script>
+
+            </form>
+
           </div>
         </div>
       </div>
@@ -235,189 +402,11 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
     <div class="container" style='min-width: 1100px; position: relative; bottom: 70px;'>
 
-      <style>
-        #search {
-          background-image: url('https://www.w3schools.com/css/searchicon.png');
-          /* Add a search icon to input */
-          background-position: 10px 12px;
-          /* Position the search icon */
-          background-repeat: no-repeat;
-          /* Do not repeat the icon image */
-          width: 100%;
-          /* Full-width */
-          font-size: 16px;
-          /* Increase font-size */
-          padding: 12px 20px 12px 40px;
-          /* Add some padding */
-          border: 3px solid #ddd;
-          border-radius: 5px;
-          /* Add a grey border */
-          margin-bottom: 12px;
-          /* Add some space below the input */
-        }
-
-
-
-        ul.ui-autocomplete.ui-menu {
-          width: 400px
-        }
-
-        /* 
-            targets the first result's <a> element, 
-            remove the a at the end to target the li itself 
-        */
-        ul.ui-autocomplete.ui-menu li:first-child a {
-          color: black;
-        }
-      </style>
-
-      <form action='https://<?php echo $_SERVER['HTTP_HOST']; ?>/php/redirect_to_searched_blog' method='POST'>
-
-        <div class="carousel animate__animated animate__fadeInUp">
-
-          <!--div style='align-items: center;'>
-            <input type="text" style='width: 91.75%;' id="search" placeholder="Search for blogs..." name='blog_search'>
-            <input type="submit" class='btn btn-dark btn-md px-4' style='display: none; height: 80%; margin-bottom: 15px; margin-left: 60px; width: 300px;' id="search-button" value="Search">
-          </div>
-
-          <br>
-          <br-->
-
-          <script type="text/javascript">
-            $(function() {
-              setTimeout(function() {
-                $("#search").autocomplete({
-                  source: "https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs_search.php",
-                });
-              }, 170);
-            });
-
-            var activated = false;
-
-            //event listener if the user's cursor is in the search bar, animateSearch
-            $("#search").focus(function() {
-              animateSearch();
-              //Remove aanimate__animated and animate__fadeInUp classes from remove_classes_target
-              $("#remove_classes_target").removeClass("animate__animated animate__fadeInUp");
-            });
-
-            //event listener if the user's cursor is not in the search bar, undoAnimation
-            $("#search").focusout(function() {
-              undoAnimation();
-            });
-
-            function animateSearch() {
-
-
-              $("#search").animate({
-                width: "60%"
-              }, 200);
-
-              setTimeout(function() {
-                $("#search-button").fadeIn(500);
-              }, 200);
-
-              //Slowly blur and make gray everything but #search and #search-button
-              $(".row").animate({
-                opacity: 0.05
-              }, 200);
-
-
-              $(".btn-group").animate({
-                opacity: 0.05
-              }, 200);
-
-              //Animate .gradient to be darker and slightly blurry
-              $(".gradient").animate({
-                filter: "blur(2px)"
-              }, 200);
-
-            }
-
-            function undoAnimation() {
-
-              $("#search-button").fadeOut(300);
-
-              //Delay #search animate by 300ms so it doesn't animate before #search-button is gone.
-              setTimeout(function() {
-                $("#search").animate({
-                  width: "91.75%"
-                }, 300);
-              }, 400);
-
-              //Slowly blur and make gray everything but #search and #search-button
-              $(".row").animate({
-                opacity: 1
-              }, 300);
-
-              //Animate .gradient to be darker and slightly blurry
-              $(".gradient").animate({
-                filter: "blur(0px)"
-              }, 300);
-
-              $(".btn-group").animate({
-                opacity: 1
-              }, 300);
-
-              activated = false;
-
-            }
-
-            //Check if the user clicks on .container while the search bar is activated. If so, unactivate the focus
-            $(".container").click(function() {
-              if (activated) {
-                //Delay #search animate by 300ms so it doesn't animate before #search-button is gone.
-                setTimeout(function() {
-                  $("#search").animate({
-                    width: "94.75%"
-                  }, 300);
-                }, 400);
-
-                //Slowly blur and make gray everything but #search and #search-button
-                $(".row").animate({
-                  opacity: 1
-                }, 300);
-
-                //Animate .gradient to be darker and slightly blurry
-                $(".gradient").animate({
-                  filter: "blur(0px)"
-                }, 300);
-
-                activated = false;
-              }
-            });
-          </script>
-
-      </form>
-
-      <style>
-        .boxes-section {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .card {
-          scroll-snap-align: center;
-          flex-shrink: 0;
-          background-color: #fff;
-          border-radius: 10px;
-          box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-          width: 600px;
-          height: 200px;
-          margin-right: 20px;
-          display: flex;
-          align-items: left;
-          justify-content: left;
-          font-size: 18px;
-          margin-bottom: 15px;
-        }
-      </style>
 
 
       <div class='row animate__animated animate__fadeInUp' id='remove_classes_target'>
 
-      <div class='column' style='width: 48.5%'>
+        <div class='column' style='width: 48.5%'>
 
 
 
