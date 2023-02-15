@@ -76,7 +76,7 @@ if (isset($_GET['entry'])) {
   } elseif ($_GET['action'] == "edit") {
     $mode = 3;
   }
-} elseif (($_GET['action'] == "search") && (isset($_GET['query']))) {
+} elseif (@($_GET['action'] == "search") && (isset($_GET['query']))) {
   $query = $_GET['query'];
   $mode = 4;
 }
@@ -1071,7 +1071,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
       border-radius: 10px;
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
       width: 700px;
-      height: 200px;
+      height: 330px;
       margin-right: 20px;
       display: flex;
       align-items: left;
@@ -1212,8 +1212,8 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
           <?php
 
-          $stmt = $pdo->prepare('SELECT post_name, poster_id, subtitle, post_times FROM blogs WHERE status=1 AND post_name like ? ORDER BY post_id DESC LIMIT 20');
-          $stmt->execute([[$query] . '%']);
+          $stmt = $pdo->prepare('SELECT post_name, poster_id, subtitle, post_times, post_content FROM blogs WHERE status=1 AND post_name like ? ORDER BY post_id DESC LIMIT 20');
+          $stmt->execute([$query . '%']);
           $number_of_rows = $stmt->rowCount();
 
           if ($number_of_rows === 0) { ?>
@@ -1229,13 +1229,17 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
               </div>
             </div>
 
-            <?php } else {
-
-            $iteration = 0;
+          <?php } else { ?>
+            <br>
+            <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs"><button type="button" class="btn" style="max-height: 80px; width: 180px; position: relative; background-color: darkgreen;"><span style='color: white;'>Return To Blogs &leftarrow;</span></button></a>
+            <br>
+            <br>
+            <?php $iteration = 0;
             while ($row = $stmt->fetch()) {
               //$post_name_link is $row['post_name'] but with spaces replaced with dashes and all lowercase
               $post_name_link = str_replace(' ', '-', strtolower($row['post_name']));
             ?>
+
 
               <a href='https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs/entry/<?php say($post_name_link); ?>' style='text-decoration: none; color: black;<?php if ($iteration === 0) { ?>background-color: #fff;<?php } ?>'>
                 <div class="card" id='card-<?php say($iteration); ?>' style='border-width: 0;'>
@@ -1257,11 +1261,18 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                                                     } else {
                                                       say($row['subtitle']);
                                                     } ?></span>
-                    <br>
-                    <br>
-                    <span>by <span style='color: black;'><?php say(getName($link, $row['poster_id'])); ?></span> &bullet; <?php say(date('F j, Y', json_decode($row['post_times'])[0])); ?></span>
-                    <br>
-                    <br>
+                    <hr>
+                    <i><span><?php
+                              //If $row['post_content'] is longer than 30 characters, cut it off and add "..."
+                              //Also, remove all of the HTML tags
+                              //Also replace all the &....; tags with their actual characters
+                              if (strlen(strip_tags(str_replace('&nbsp;', ' ', str_replace('&amp;', '&', str_replace('&quot;', '"', str_replace('&lt;', '<', str_replace('&gt;', '>', $row['post_content']))))))) > 300) {
+                                say(substr(strip_tags(str_replace('&nbsp;', ' ', str_replace('&amp;', '&', str_replace('&quot;', '"', str_replace('&lt;', '<', str_replace('&gt;', '>', $row['post_content'])))))), 0, 297) . '...');
+                              } else {
+                                say(strip_tags(str_replace('&nbsp;', ' ', str_replace('&amp;', '&', str_replace('&quot;', '"', str_replace('&lt;', '<', str_replace('&gt;', '>', $row['post_content'])))))));
+                              }
+                              ?></span></i>
+                    <span style='position: absolute; bottom: 25px; left: 15px;'>by <span style='color: black;'><?php say(getName($link, $row['poster_id'])); ?></span> &bullet; <?php say(date('F j, Y', json_decode($row['post_times'])[0])); ?></span>
 
                   </span>
 
@@ -1277,7 +1288,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                       }, 200);
                       //Also add change background color of the card to a light blue gradient with an animated transition
                       $("#card-<?php say($iteration); ?>").animate({
-                        backgroundColor: "#ea94ff"
+                        backgroundColor: "#f5cfff"
                       }, 100);
 
 
