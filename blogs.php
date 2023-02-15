@@ -1266,10 +1266,11 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                               //If $row['post_content'] is longer than 30 characters, cut it off and add "..."
                               //Also, remove all of the HTML tags
                               //Also replace all the &....; tags with their actual characters
-                              if (strlen(strip_tags(str_replace('&nbsp;', ' ', str_replace('&amp;', '&', str_replace('&quot;', '"', str_replace('&lt;', '<', str_replace('&gt;', '>', $row['post_content']))))))) > 300) {
-                                say(substr(strip_tags(str_replace('&nbsp;', ' ', str_replace('&amp;', '&', str_replace('&quot;', '"', str_replace('&lt;', '<', str_replace('&gt;', '>', $row['post_content'])))))), 0, 297) . '...');
+                              $fixed_content = str_replace('&nbsp;', ' ', str_replace('&amp;', '&', str_replace('&quot;', '"', str_replace('&lt;', '<', str_replace('&gt;', '>', str_replace('&rsquo;', "'", strip_tags($row['post_content'])))))));
+                              if (strlen($fixed_content) > 300) {
+                                say(substr($fixed_content, 0, 297) . '...');
                               } else {
-                                say(strip_tags(str_replace('&nbsp;', ' ', str_replace('&amp;', '&', str_replace('&quot;', '"', str_replace('&lt;', '<', str_replace('&gt;', '>', $row['post_content'])))))));
+                                say($fixed_content);
                               }
                               ?></span></i>
                     <span style='position: absolute; bottom: 25px; left: 15px;'>by <span style='color: black;'><?php say(getName($link, $row['poster_id'])); ?></span> &bullet; <?php say(date('F j, Y', json_decode($row['post_times'])[0])); ?></span>
