@@ -629,7 +629,16 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
 
     <div class="container animate__animated animate__fadeInUp" style='position: relative; bottom: 70px; max-width: 1310px;'>
-      <div style='position: relative; right: 15px; font-size: 1.2em;'>
+
+      <style>
+        /* When media width under 800 px, remove right: 25px from #fix1445 */
+        @media only screen and (max-width: 1100px) {
+          #fix1445 {
+            right: 25px !important;
+          }
+        }
+      </style>
+      <div style='font-size: 1.2em; margin-left: auto; position: relative; right: 15px;' id='fix1445'>
         <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>" style='color:#636363;'>Home</a> <b style='color: orange;'>/ </b>
         <a href="https://<?php say($_SERVER["HTTP_HOST"]); ?>/blogs" style='color:#636363;'>Blogs</a>
         <hr style='position: absolute; left: 0px; width: 60%; height: 1px; background-color: #a1a1a1; opacity: 0.5;'>
@@ -637,19 +646,21 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
         <br>
       </div>
 
+
       <div class="row animate__animated animate__fadeInUp">
 
-        <div class="column" style='font-size: 1.2em; width: 60%; color: black;'>
+        <div class="column" style='font-size: 1.2em; width: 60%; color: black; margin-left: auto;'>
 
           <?php echo $post_content; ?>
 
         </div>
 
-        <div class="column" style='width: 5%; position: relative; bottom: 60px;'>
+
+        <div class="column rmv_zoomed" style='width: 5%; position: relative; bottom: 60px;'>
         </div>
 
 
-        <div class="column" style='width: 35%; position: relative; bottom: 60px;'>
+        <div class="column" style='width: 35%; position: relative; bottom: 60px; margin-right: auto;'>
 
           <div class="card" style='border-style: dashed; max-height: 2000px; border-radius: 25px; border-width: 3px; margin-left: 25px; position: sticky;'>
             <div style='margin: 23px;'>
