@@ -89,7 +89,7 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
 
 <center>
     <section class="site-section pt-0">
-    <div class="container">
+        <div class="container">
 
             <br>
             <br>
@@ -102,7 +102,66 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                 <div class="form-group"><label for="emailf"><strong>Username&nbsp;</strong>&#x1F512;<br></label><input class="form-control" type="emailf" placeholder="<?php say($_SESSION["username"]); ?>" name="emailf" disabled></div>
                 <div class="form-group"><label for="emailf"><strong>Email Address&nbsp;</strong>&#x1F512;<br></label><input class="form-control" type="emailf" placeholder="<?php say($_SESSION["email"]); ?>" name="emailf" disabled></div>
                 <div class="form-group"><label for="name"><strong>Name</strong></label><input class="form-control" type="text" placeholder="Name" name="name" value="<?php say(getName($link, $_SESSION["email"])); ?>"></input></div>
-                <div class="form-group"><label for="bio"><strong>Bio</strong> (Shown in Blog Posts)<br></label><textarea class="form-control" rows="4" name="bio" maxlength="500" placeholder="Max length 500 characters"><?php say(getBio($link, $_SESSION['email'])); ?></textarea></div>
+                <div class="form-group"><label for="bio"><strong>Bio</strong> (Shown in Blog Posts)<br></label><textarea class="form-control" rows="4" name="bio" maxlength="1000" placeholder="Max length 1000 characters"><?php say(getBio($link, $_SESSION['email'])); ?></textarea></div>
+                <!-- Input to upload profile picture and preview picture -->
+
+                <div class="form-group">
+                    <label for="profile_picture">Profile Picture</label>
+                    <input type="file" class="form-control-file" id="profile_picture" name="profile_picture">
+                    <div class="image-preview">
+                        <img id="preview" src="#" alt="Preview Image">
+                        <div class="image-cropper">
+                            <img id="cropped-image" src="#" alt="Cropped Image">
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    // Preview the selected image
+                    const fileInput = document.querySelector("#profile_picture");
+                    const preview = document.querySelector("#preview");
+                    fileInput.addEventListener("change", function() {
+                        const file = this.files[0];
+                        const reader = new FileReader();
+
+                        reader.addEventListener("load", function() {
+                            preview.src = reader.result;
+                        });
+
+                        if (file) {
+                            reader.readAsDataURL(file);
+                        }
+                    });
+
+                    // Crop the image to a circular area
+                    const imageCropper = document.querySelector(".image-cropper");
+                    imageCropper.style.clipPath = "circle(50% at 50% 50%)";
+                    imageCropper.style.WebkitClipPath = "circle(50% at 50% 50%)";
+                </script>
+
+                <style>
+                    .image-preview {
+                        position: relative;
+                        display: inline-block;
+                    }
+
+                    .image-cropper {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                    }
+
+                    #preview {
+                        width: 200px;
+                        height: 200px;
+                        object-fit: cover;
+                    }
+                </style>
+
+
+
                 <div class="form-group"><button class="btn btn-primary btn-sm" type="submit" style='width: 150px; height: auto;'>Save Settings</button></div>
 
                 <br>
@@ -113,16 +172,16 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
                 <br>
 
             </form>
-            </div>
-            </div>
-            </div>
-            </div>
-            </div>
-            </div>
-            </div>
-            </div>
-            </div>
-            </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
     </section>
 </center>
 </container>

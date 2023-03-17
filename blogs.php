@@ -1228,6 +1228,8 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
           $number_of_rows = $stmt->rowCount();
 
           if ($number_of_rows === 0) { ?>
+          <br>
+          <br>
             <div class="card" style='border-width: 2px; border-style: dashed;'>
               <div style='margin: 15px;'>
                 <h5><b style='color: black;'>No results found for <span style='color: #5A5A5A;'><?php say($query); ?><span>...</b></h5>
