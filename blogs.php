@@ -409,24 +409,11 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
       <div class='row animate__animated animate__fadeInUp' id='remove_classes_target'>
 
-        <div class='column' style='width: 48.5%'>
-
-
+        <div class='column' style='width: 50%'>
 
           <div class="boxes-section">
 
             <div class="carousel">
-
-              <?php if (checkLI()) { ?>
-                <!-- Give three selectable buttons that filter by categories. Backgroud color #404040. Onclick, run filterPosts(); -->
-                <!--div class="btn-group" id='btn-group' role="group">
-                  <i style='margin-right: 25px; transform: scale(1.5); position: relative; top: 15px;' class="fa-solid fa-filter"></i>
-                  <button type="button" class="btn btn-secondary" style='background-color: #404040;' onclick="filterPosts('global')">Global</button>
-                  <button type="button" class="btn btn-secondary" style='background-color: #404040;' onclick="filterPosts('school')"> <?php say(getClubSchool($link, $_SESSION['cid'])); ?> </button>
-                </div>
-                <br>
-                <br-->
-              <?php } ?>
 
               <b style='color: black; font-size: 2em;'>
                 <!-- Do not delete the T -->
@@ -518,7 +505,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
         <div class='column' style='width: 3%'></div>
 
-        <div class='column translucent' style='width: 48.5%'>
+        <div class='column translucent' style='width: 28%'>
 
 
           <?php if (checklI() && (($bp_public === 1) || ($bp_school === 1))) {
@@ -538,19 +525,30 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             <br>
           <?php } ?>
 
+          <!--div style='border-width: 2px; border-radius: 5px; border-style: dashed;'>
+          <div class="btn-group" id='btn-group' role="group" style='margin: 15px;'>
+                <i style='margin-right: 25px; transform: scale(1.5); position: relative; top: 15px;' class="fa-solid fa-filter"></i>
+                <button type="button" class="btn btn-secondary" style='background-color: #404040;' onclick="filterPosts('global')">Global</button>
+                <button type="button" class="btn btn-secondary" style='background-color: #404040;' onclick="filterPosts('school')"> ff </button>
+              </div>
+          </div>
+          <br-->
+
           <div class="card" style='border-style: none; height: 500px; animation-duration: 1s;'>
             <div style='margin: 15px;'>
 
               <span style='color: black; font-size: 1.3em;'> Welcome to PS Blogs!</span>
+              <br>
+              College Admissions / Study Tips / School Life / and more!
 
               <hr>
 
               <b style='color: black;'>Registering to Post</b>
               <br>
-              <span>Posting is in a closed beta state for now. If you're interested in posting school and study related-content, please email <u>jietao@panicstudy.com</u> for early access <3 </span>
-                  <br>
-                  <br>
-                  <!--b style='color: black;'>Featured Author</b-->
+              <span>Posting is in a closed beta state for now. If you're interested in posting school and study related-content, please email <u>jietao@panicstudy.com</u> for early access</span>
+              <br>
+              <br>
+              <!--b style='color: black;'>Featured Author</b-->
 
 
             </div>
@@ -1228,8 +1226,8 @@ border-bottom-left-radius: 120px 120px;" id="home-section">
           $number_of_rows = $stmt->rowCount();
 
           if ($number_of_rows === 0) { ?>
-          <br>
-          <br>
+            <br>
+            <br>
             <div class="card" style='border-width: 2px; border-style: dashed;'>
               <div style='margin: 15px;'>
                 <h5><b style='color: black;'>No results found for <span style='color: #5A5A5A;'><?php say($query); ?><span>...</b></h5>

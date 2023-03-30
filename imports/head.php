@@ -67,61 +67,37 @@ if (isset($_SESSION['loggedin']) == false) {
   $_SESSION['loggedin'] = false;
 }
 
-//Most of these are toasts
-//sql_err is an exception as the $_SESSION variable itself is the error message.
-setNullBool('failResponse');
-setNullBool('avgTimeFail');
-setNullBool('passResponse');
-setNullBool('matchmake');
-setNull('directFullerViewForOwnClub');
-setNull('ver_err');
-setNull('NotLoggedIn');
-setNull('informationUpdated');
-setNull('sat_randg');
-setNull('loggedout_toast');
-setNull('posted_psp_update');
-setNull('firsttime_msg');
-setNull('sat_math');
-setNull('closingSAT');
-setNull('closingSubject');
-setNull('toast_survey');
-setNull('redeemed_hours_id_undo_success');
-setNull('redeemed_hours');
-setNull('domain');
-setNull('status_ads');
-setNull('id');
-setNull('sat_score');
-setNull('training_step_toast');
-setNull('email_err');
-setNull('noteTrimmed');
-setNull('NoticeNotEnrolled');
-setNull('not_enrolled');
-setNull('lastname');
-setNull('admin_disabled');
-setNull('clubs');
-setNull('php_err');
-setNull('club_err');
-setNull('foundemail');
-setNull('pwdhash-expired');
-setNull('foundemail');
-setNull('user_removed');
-setNull('user_added');
-setNull('contact');
-setNull('status');
-setNull('toast_login');
-setNull('toast_sign_up');
-setNull('toast_need');
-setNull('verified');
-setNull('captcha_err');
-setNull('clubQuery');
-setNull('ads-choice');
-setNull('debugLine');
-setNull('foundClub');
-setNull('clubEnroll');
-setNull('primaryClubAlreadyEnrolled');
-setNull('clubs');
-setNull('SEP_status_conflict');
-setNull('justValidated1');
+$sessionNullVars = ['failResponse', 'avgTimeFail', 'passResponse', 'matchmake'];
+
+foreach ($sessionNullVars as $var) {
+  setNullBool($var);
+}
+
+$sessionVars = ['directFullerViewForOwnClub', 'ver_err', 'NotLoggedIn', 'informationUpdated', 'sat_randg', 'loggedout_toast', 'posted_psp_update', 'firsttime_msg', 'sat_math', 'closingSAT', 'closingSubject', 'toast_survey','redeemed_hours_id_undo_success','redeemed_hours','domain','status_ads','id','sat_score','training_step_toast','email_err','noteTrimmed','NoticeNotEnrolled','not_enrolled','lastname','admin_disabled','clubs','php_err','club_err','foundemail',
+'pwdhash-expired',
+'foundemail',
+'user_removed',
+'user_added',
+'contact',
+'status',
+'toast_login',
+'toast_sign_up',
+'toast_need',
+'verified',
+'captcha_err',
+'clubQuery',
+'ads-choice',
+'debugLine',
+'foundClub',
+'clubEnroll',
+'primaryClubAlreadyEnrolled'
+,'clubs'
+,'SEP_status_conflict'
+,'justValidated1'];
+
+foreach ($sessionVars as $var) {
+    setNull($var);
+}
 
 if (!isset($displayHeadFoot)) {
   $displayHeadFoot = true;
@@ -172,10 +148,6 @@ if (!isset($displayHeadFoot)) {
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="language" content="English">
   <link rel="shortcut icon" href="ftco-32x32.png">
-  <!--script data-ad-client="ca-pub-8825503060131060" async src="https://pagead2.googlesyndication.com/pagead adsbygoogle.js?client=ca-pub-8825503060131060"
-     crossorigin="anonymous"></script-->
-
-  <!-- favicons -->
   <link rel="apple-touch-icon" sizes="180x180" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/images/favicon-16x16.png">
