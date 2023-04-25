@@ -40,7 +40,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
     clear: both;
   }
 
-  @media (max-width: 1660px) { 
+  @media (max-width: 1660px) {
     .column {
       transform: scale(0.95);
       position: relative;
@@ -51,91 +51,100 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
     }
   }
 
-  @media (max-width: 1600px) { 
+  @media (max-width: 1600px) {
     .column {
       transform: scale(0.9);
       position: relative;
     }
+
     .row {
       right: 120px;
     }
   }
 
-  @media (max-width: 1550px) { 
+  @media (max-width: 1550px) {
     .column {
       transform: scale(0.85);
       position: relative;
     }
+
     .row {
       right: 130px;
     }
   }
 
-  @media (max-width: 1500px) { 
+  @media (max-width: 1500px) {
     .column {
       transform: scale(0.8);
       position: relative;
     }
+
     .row {
       right: 115px;
     }
   }
 
-  @media (max-width: 1450px) { 
+  @media (max-width: 1450px) {
     .column {
       transform: scale(0.75);
       position: relative;
     }
+
     .row {
       right: 120px;
     }
   }
 
-  @media (max-width: 1400px) { 
+  @media (max-width: 1400px) {
     .column {
       transform: scale(0.7);
       position: relative;
     }
-    .row { 
+
+    .row {
       right: 125px;
     }
   }
 
-  @media (max-width: 1300px) { 
+  @media (max-width: 1300px) {
     .column {
       transform: scale(0.8);
       position: relative;
     }
+
     .row {
       right: 180px;
     }
   }
 
-  @media (max-width: 1200px) { 
+  @media (max-width: 1200px) {
     .column {
       transform: scale(0.64);
       position: relative;
     }
+
     .row {
       right: 240px;
     }
   }
 
-  @media (max-width: 1100px) { 
+  @media (max-width: 1100px) {
     .column {
       transform: scale(0.57);
       position: relative;
     }
+
     .row {
       right: 240px;
     }
   }
 
-  @media (max-width: 1000px) { 
+  @media (max-width: 1000px) {
     .column {
       transform: scale(0.57);
       position: relative;
     }
+
     .row {
       right: 240px;
     }
@@ -352,60 +361,75 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 
 
 <hr class='reveal'>
+<div class='column'>
+  <section style='padding-top: 120px; padding-left: 200px;'>
+    <div class="container reveal row">
+      <div class="text-container">
+        <div class="text-box">
+          <h3 style='color: darkblue;'><b>The Ambassador Program</b></h3>
+          <p class='lead'>
+          <p class="mb-5 lead">
+            We are building a network of trusted schools and trusted peer tutors and we need your help!
+            <br>
+            <br>
+            Bring peer tutoring to your school and get your school involved.
+            <br>
+            <br>
+            Here's our <a href='https://discord.gg/286AvPhQaU' style='color: darkblue;' target="_blank"><b>Discord Server</b> <i class="fa-solid fa-up-right-from-square"></i></a>
+            <br>
+            Or email us directly: <b>jietao@panicstudy.com</b>
+            <br>
 
-
-<section style='padding-top: 120px; padding-left: 200px;'>
-  <div class="container reveal row">
-    <div class="text-container">
-      <div class="text-box">
-        <h3 style='color: darkblue;'><b>The Ambassador Program</b></h3>
-        <p class='lead'>
-        <p class="mb-5 lead">
-          We are building a network of trusted schools and trusted peer tutors and we need your help!
-          <br>
-          <br>
-          Bring peer tutoring to your school and get your school involved.
-          <br>
-          <br>
-          Here's our <a href='https://discord.gg/286AvPhQaU' style='color: darkblue;' target="_blank"><b>Discord Server</b> <i class="fa-solid fa-up-right-from-square"></i></a>
-          <br>
-          Or email us directly: <b>jietao@panicstudy.com</b>
-          <br>
-
-        </p>
+          </p>
+        </div>
       </div>
-    </div>
-
-</section>
-
-
+    
+  </section>
+  </div>
 
 
-<br>
-<br>
-<br>
-<br>
+
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
 
 
-<?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>
+  <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>
 
 
-<script>
-  function reveal() {
-    var reveals = document.querySelectorAll(".reveal");
+  <script>
+    function reveal() {
+      var reveals = document.querySelectorAll(".reveal");
 
-    for (var i = 0; i < reveals.length; i++) {
-      var windowHeight = window.innerHeight;
-      var elementTop = reveals[i].getBoundingClientRect().top;
-      var elementVisible = 150;
+      for (var i = 0; i < reveals.length; i++) {
+        var windowHeight = window.innerHeight;
+        var elementTop = reveals[i].getBoundingClientRect().top;
+        var elementVisible = 150;
 
-      if (elementTop < windowHeight - elementVisible) {
-        reveals[i].classList.add("active");
-      } else {
-        reveals[i].classList.remove("active");
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add("active");
+        } else {
+          reveals[i].classList.remove("active");
+        }
       }
     }
-  }
 
-  window.addEventListener("scroll", reveal);
-</script>
+    window.addEventListener("scroll", reveal);
+  </script>
