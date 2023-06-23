@@ -129,15 +129,15 @@ function checkBlog()
 
 
     if(($_SESSION['page'] === "Blogs") || (isset($_SESSION['blog_post']))) { ?>
-    <li>
+    <!--li>
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs" class="active">Blogs</a>
-    </li>
+    </li-->
         
     <?php } else { ?>
 
-        <li>
+    <!--li>
         <a href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/blogs">Blogs</a>
-    </li>
+    </li-->
     <?php }
 
 
