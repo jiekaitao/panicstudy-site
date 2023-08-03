@@ -2,7 +2,7 @@
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
 
-if($_GET['f'] != "OIWUEFHIVEIWRUG") {
+if($_GET['f'] != "OIWUEFHwrgwergIVEIWRUG") {
     die("Access denied");
 }
 
