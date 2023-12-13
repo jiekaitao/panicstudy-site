@@ -108,6 +108,7 @@ if (!isset($displayHeadFoot)) {
 
 
 <head>
+  <div style='display: none;'>
   <?php
 
 
@@ -1685,3 +1686,6 @@ if (!isset($displayHeadFoot)) {
     </script>
 
     </header>
+
+    </div>
+    </div>
