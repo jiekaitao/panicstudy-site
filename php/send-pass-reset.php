@@ -1,0 +1,110 @@
+<?php
+// Initialize the session
+session_start();
+
+
+
+// Include config file
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/imports/g-recaptcha-back.php");
+
+// Define variables and initialize with empty values
+$username     = $password = "";
+$username_err = $password_err = "";
+
+    $form = True;
+
+        if($_SERVER["REQUEST_METHOD"] == "POST"){
+
+            $passresethash = md5(rand(0, 99192));
+            $timee         = new Datetime("now");
+            $timestamp     = $timee->format('U');
+
+
+            // Validate email
+            if(empty(trim($_POST["email"]))){
+                die('Please enter an email address. (Did $_POST fail?)');
+            } else {
+                // Prepare a select statement
+                $sql = "SELECT username FROM users WHERE email = ?";
+                $stmt = mysqli_prepare($link, $sql);
+                    // Bind variables to the prepared statement as parameters
+                    mysqli_stmt_bind_param($stmt, "s", $param_email);
+
+
+
+                    // Set parameters
+                    $param_email = trim($_POST["email"]);
+                    $sendemail = $param_email;
+                    // Attempt to execute the prepared statement
+                    if(mysqli_stmt_execute($stmt)){
+                        /* store result */
+                        mysqli_stmt_store_result($stmt);
+                        if(mysqli_stmt_num_rows($stmt) == 1){
+                            mysqli_stmt_bind_result($stmt, $username);
+                            mysqli_stmt_fetch($stmt);
+
+                            $_SESSION['untemp12'] = $username;
+
+                            //email found send hash
+                        $passresethash = md5(rand(0,99192));
+                        // Close statement.
+                        mysqli_stmt_close($stmt);
+
+                        $sql = "UPDATE users SET passresethash = ?, hashtime = ? WHERE email = ?";
+
+                        $stmt = mysqli_prepare($link, $sql);
+                        // Bind variables to the prepared statement as parameters
+                        mysqli_stmt_bind_param($stmt, "sis", $param_hash, $param_hashtime, $param_email);
+
+                        // Set parameters
+                        $param_hash = $passresethash;
+                        $param_hashtime = $timestamp;
+                        $param_email = $sendemail;
+
+                        // Attempt to execute the prepared statement
+                        mysqli_stmt_execute($stmt);
+                        require_once($_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php');
+                            $email = new \SendGrid\Mail\Mail();
+                            $email->setFrom("support@panicstudy.com", "Panic Study!");
+                            $email->setSubject("Panic Study Password Reset for ".$_SESSION['untemp12']."");
+                            $email->addTo($sendemail, "");
+                            $email->addContent(
+                                "text/html", "
+
+                                To reset your password, please click here: <a href='https://".$_SERVER["HTTP_HOST"]."/php/action-reset-pass?h=".$passresethash."'>https://panicstudy.com/php/action-reset-pass?h=".$passresethash."</a>
+
+                                "
+                                );
+
+                            $sendgrid = new \SendGrid(getenv('SENDGRID_API_KEY'));
+                            try {
+                                $response = $sendgrid->send($email);
+                            } catch (Exception $e) {
+                                echo 'Caught exception: ',  $e->getMessage(), "\n";
+                            }
+
+
+
+                            $_SESSION['foundemail'] = "true";
+                            header('location: https://'.$_SERVER["HTTP_HOST"].'/index');
+                            exit();
+
+                        } else{
+                            $_SESSION['foundemail'] = "false";
+                            header('location: https://'.$_SERVER["HTTP_HOST"].'/reset-password');
+                            exit();
+                        }
+                    } else{
+                        echo "Sorry. A technical error has occured. Please try again later";
+                        exit();
+                    }
+
+
+                mysqli_stmt_close($stmt);
+            }
+mysqli_close($link);
+}
+
+
+?>

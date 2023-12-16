@@ -2,6 +2,7 @@
 session_start();
 $_SESSION["page"] = "main";
 include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/checkLI.php");
 ?>
 
 <style>
@@ -166,7 +167,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
             </div>
             <div class="fade-in" style='animation-delay: 0.8s;'>
               <h1>
-                <span class="txt-rotate" data-period="60000" data-rotate='["Panic Study is Under Renovation!"]'>
+                <span class="txt-rotate" data-period="4000" data-rotate='["Structured SAT&reg; Peer Tutoring.", "Click-to-Deploy Peer Tutoring.", "Community Service Hours for Peer Tutors."]'>
                 </span>
               </h1>
             </div>
@@ -174,7 +175,7 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
 
             <div class="fade-in" style='animation-delay: 2.4s;'>
               <!--p style='position: relative; margin-top: -25px;'>It's time for <a href='clubs'><u>online study clubs.</u></a></p-->
-              <p style='position: relative; margin-top: -25px;'>Please pardon our rust... we'll be back in time for the Spring Semester</p>
+              <p style='position: relative; margin-top: -25px;'>It's time for online study clubs.</p>
             </div>
 
             <script>
@@ -237,12 +238,182 @@ include_once($_SERVER['DOCUMENT_ROOT'] . "/imports/head.php");
                 document.body.appendChild(css);
               };
             </script>
+            <div class="bodyj fade-in" style='animation-delay: 2.88s;'>
+              <div id="containerj">
+                <a href="./clubs">
+                  <button class="learn-morej buttonj">
+                    <span class="circlej" aria-hidden="true" style='background-color: black;'>
+                      <span class="iconj arrowj"></span>
+                    </span>
+                    <span class="button-textj">Learn More</span>
+                  </button>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+    <a href="#next" class="scroll-button smoothscroll">
+      <span class=" icon-keyboard_arrow_down"></span>
+    </a>
 
 </section>
+
+<p id="next"></p>
+<section style='padding-top: 120px; padding-left: 200px;'>
+  <div class="container reveal row">
+    <div class="text-container column">
+      <div class="text-box">
+        <h3 style='color: darkblue;'><b>Structured Group SAT Tutoring</b></h3>
+        <p class='lead'>
+
+          Fortify SAT skills by <mark>spaced repetition</mark>.
+
+        </p>
+      </div>
+      <div class="text-box">
+        <h3></h3>
+        <p>
+          Past questions are stored in <u>Personal Study Plans (PSPs)</u>. SAT group sessions generate questions that are based off the group's combined <u>strengths and weaknesses.</u>
+        </p>
+      </div>
+    </div>
+
+
+    <div class='column'>
+      <div class="text-container" style='position: relative; left: 30px; bottom: 50px;'>
+
+        <iframe src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/carousels/carousel1.php" style="border: none; overflow: hidden; width: 850px; height: 470px;" scrolling="no" frameborder="0" allowTransparency="true" allow="encrypted-media"></iframe>
+
+      </div>
+</section>
+
+<hr class='reveal'>
+
+<section style='padding-top: 120px; padding-left: 200px;'>
+  <div class="container reveal row">
+    <div class="text-container column">
+      <div class="text-box">
+        <h3 style='color: darkblue;'><b>One-on-One Subject Tutoring</b></h3>
+        <p class='lead'>
+
+          Peer subject tutoring ready to go in <mark>one click.</mark>
+
+        </p>
+      </div>
+      <div class="text-box" style='max-width: 500px;'>
+        <p>
+          When students request a tutor for a specific subject, we will <u>automatically match</u> them with a tutor who is available in their school. Tutors and tutees have <u>flexibility</u>: meetings can be scheduled at any time, at any place, and for any length of time.
+        </p>
+      </div>
+    </div>
+
+
+    <div class='column'>
+      <div class="text-container" style='position: relative; left: 30px; bottom: 50px;'>
+
+        <div class="text-container" style='position: relative; left: 30px; bottom: 50px;'>
+
+          <iframe src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/carousels/carousel2.php" style="border: none; overflow: hidden; width: 850px; height: 470px; position: relative; right: 25px;" scrolling="no" frameborder="0" allowTransparency="true" allow="encrypted-media"></iframe>
+
+        </div>
+
+      </div>
+</section>
+
+
+<hr class='reveal'>
+
+
+<section style='padding-top: 120px; padding-left: 200px;'>
+  <div class="container reveal row">
+    <div class="text-container column">
+      <div class="text-box">
+        <h3 style='color: darkblue;'><b>Class Help Listings</b></h3>
+        <p class='lead'>
+
+          List your <mark>volunteer help</mark> needs here.
+
+        </p>
+      </div>
+      <div class="text-box" style='max-width: 500px;'>
+        <p>
+          No more need for google sign-up forms. Teachers can <u>post</u> their help needs on Panic Study, and students can <u>sign up</u> to help. Convenient and flexible.
+        </p>
+      </div>
+    </div>
+
+
+    <div class='column'>
+      <div class="text-container" style='position: relative; left: 30px; bottom: 50px;'>
+
+        <div class="text-container" style='position: relative; left: 30px; bottom: 50px;'>
+
+          <iframe src="https://<?php echo $_SERVER['HTTP_HOST']; ?>/carousels/carousel3.php" style="border: none; overflow: hidden; width: 850px; height: 470px; position: relative; right: 25px;" scrolling="no" frameborder="0" allowTransparency="true" allow="encrypted-media"></iframe>
+
+        </div>
+
+      </div>
+</section>
+
+
+
+
+<hr class='reveal'>
+<div class='column'>
+  <section style='padding-top: 120px; padding-left: 200px;'>
+    <div class="container reveal row">
+      <div class="text-container">
+        <div class="text-box">
+          <h3 style='color: darkblue;'><b>The Ambassador Program</b></h3>
+          <p class='lead'>
+          <p class="mb-5 lead">
+            We are building a network of trusted schools and trusted peer tutors and we need your help!
+            <br>
+            <br>
+            Bring peer tutoring to your school and get your school involved.
+            <br>
+            <br>
+            Here's our <a href='https://discord.gg/286AvPhQaU' style='color: darkblue;' target="_blank"><b>Discord Server</b> <i class="fa-solid fa-up-right-from-square"></i></a>
+            <br>
+            Or email us directly: <b>jietao@panicstudy.com</b>
+            <br>
+
+          </p>
+        </div>
+      </div>
+    
+  </section>
+  </div>
+
+
+
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+
+
+  <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/imports/footer.php"); ?>
+
+
   <script>
     function reveal() {
       var reveals = document.querySelectorAll(".reveal");
