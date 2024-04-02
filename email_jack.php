@@ -43,9 +43,9 @@ if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
     
     $old_cnt = getLaptopCount($link);
     $new_cnt = $_GET['cnt'];
-    print("Old Count: " + $old_cnt);
+    print("Old Count: " . $old_cnt);
     print("<br>");
-    print("New Count: " + $new_cnt);
+    print("New Count: " . $new_cnt);
     print("<br>");
 
     if($new_cnt > $old_cnt) {
