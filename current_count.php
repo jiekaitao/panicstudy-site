@@ -22,4 +22,6 @@ function getLaptopCount($link)
 
 print_r(getLaptopCount($link));
 
+print(getLaptopCount($link));
+
 ?>
