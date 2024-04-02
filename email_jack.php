@@ -51,6 +51,7 @@ if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
     if($new_cnt > $old_cnt) {
         print("New cnt > old cnt... Sending Emails...");
         print('<br>');
+        updateCount($link, $new_cnt);
         //sendEmail($pdo, "lwzhang27@gmail.com", "Lin Wei Zhang", "MacBook Available", "There is a new Macbook found on the apple refurb store. Now there are <b>" . $newCount . " macbooks</b> that are either M1 Pro, M2 Pro, or M3 Pro variety. Love ya :3");
         //sendEmail($pdo, "taojiekai@icloud.com", "Jie Kai Tao", "MacBook Available", "There is a new Macbook found on the apple refurb store. Now there are <b>" . $newCount . " macbooks</b> that are either M1 Pro, M2 Pro, or M3 Pro variety.");
     } else if (($new_cnt < $old_cnt) && ($new_cnt != 0)) {
