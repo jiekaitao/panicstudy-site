@@ -7,7 +7,7 @@ if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
     include_once($_SERVER['DOCUMENT_ROOT']."/current_count.php");
 
     // lwzhang27@gmail.com
-    sendEmail($pdo, "taojiekai@icloud.com", "Jie Kai Tao", "MacBook Available", "There is a new Macbook found on the apple refurb store");
+    //sendEmail($pdo, "taojiekai@icloud.com", "Jie Kai Tao", "MacBook Available", "There is a new Macbook found on the apple refurb store");
 
     echo "Email Sent";
     //header('Location: https://'.$_SERVER["HTTP_HOST"].'');
