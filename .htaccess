@@ -85,7 +85,7 @@ SetEnv SALT_24 "u46"
 SetEnv SALT_25 "&9A"
 SetEnv SALT_26 "3u1"
 
-SetEnv SENDGRID_API_KEY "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"
+SetEnv SENDGRID_API_KEY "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"
 
 <IfModule mod_deflate.c>
          AddOutputFilterByType DEFLATE application/javascript
