@@ -1,6 +1,8 @@
 <?php
 if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
 
+    say("Activated<br>");
+
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
 
