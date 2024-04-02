@@ -13,10 +13,10 @@ if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
     // lwzhang27@gmail.com
     sendEmail($pdo, "taojiekai@icloud.com", "Jie Kai Tao", "MacBook Available", "There is a new Macbook found on the apple refurb store. Now there are "+$newCount+" macbooks that are either M2 Pro or M3 Pro variety. Love ya :3");
 
-    say("Email Sent<br>");
+    print("Email Sent<br>");
     echo "<br>";
 
-    say("New Count" + $newCount);
+    print("New Count" + $newCount);
     echo "<br>";
 
     //header('Location: https://'.$_SERVER["HTTP_HOST"].'');
