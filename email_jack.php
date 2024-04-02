@@ -4,18 +4,21 @@ if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
 
-    include_once($_SERVER['DOCUMENT_ROOT']."/current_count.php");
+    say("Activated");
+    echo "<br>";
 
-    say("Activated<br>");
 
-    
     $newCount = $_GET['cnt'];
 
     // lwzhang27@gmail.com
-    sendEmail($pdo, "taojiekai@icloud.com", "Jie Kai Tao", "MacBook Available", "There is a new Macbook found on the apple refurb store. Now there are "+$newCount+" macbooks that are either M2 Pro or M3 Pro variety. I love you :3");
+    sendEmail($pdo, "taojiekai@icloud.com", "Jie Kai Tao", "MacBook Available", "There is a new Macbook found on the apple refurb store. Now there are "+$newCount+" macbooks that are either M2 Pro or M3 Pro variety. Love ya :3");
 
     say("Email Sent<br>");
-    say("New Count" + $_GET['cnt'] + "<br>");
+    echo "<br>";
+
+    say("New Count" + $newCount);
+    echo "<br>";
+
     //header('Location: https://'.$_SERVER["HTTP_HOST"].'');
 
     function updateCount($link, $newCount)
