@@ -6,15 +6,14 @@ if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
 
     include_once($_SERVER['DOCUMENT_ROOT']."/current_count.php");
 
+    $newCount = $_GET['cnt'];
+
     // lwzhang27@gmail.com
-    sendEmail($pdo, "lwzhang27@gmail.com", "Linwei Zhang", "MacBook Available", "There is a new Macbook found on the apple refurb store. I love you :3");
+    sendEmail($pdo, "lwzhang27@gmail.com", "Linwei Zhang", "MacBook Available", "There is a new Macbook found on the apple refurb store. Now there are "+$newCount+" macbooks that are either M2 Pro or M3 Pro variety. I love you :3");
 
     say("Email Sent");
     say($_GET['cnt']);
     //header('Location: https://'.$_SERVER["HTTP_HOST"].'');
-
-
-    $newCount = $_GET['cnt'];
 
     function updateCount($link, $newCount)
     {
