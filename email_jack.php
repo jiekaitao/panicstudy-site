@@ -17,7 +17,7 @@ if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
 
     function updateCount($link, $newCount)
     {
-        $sql = "UPDATE stats SET value = ?";
+        $sql = "UPDATE stats SET value = ? WHERE name = 'num_laptops'";
         $stmt = mysqli_prepare($link, $sql);
         mysqli_stmt_bind_param($stmt, "i", $param_newCount);
         $param_newCount = $newCount;
