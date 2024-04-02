@@ -9,7 +9,8 @@ if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
     // lwzhang27@gmail.com
     //sendEmail($pdo, "taojiekai@icloud.com", "Jie Kai Tao", "MacBook Available", "There is a new Macbook found on the apple refurb store");
 
-    echo "Email Sent";
+    say("Email Sent");
+    say($_GET['cnt']);
     //header('Location: https://'.$_SERVER["HTTP_HOST"].'');
 
 
