@@ -20,7 +20,6 @@ function getLaptopCount($link)
     mysqli_stmt_close($stmt);
 }
 
-echo getLaptopCount($link) + "laptops found";
-
+print_r(getLaptopCount($link));
 
 ?>
