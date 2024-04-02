@@ -20,6 +20,8 @@ function getLaptopCount($link)
     mysqli_stmt_close($stmt);
 }
 
+say(gettype(getLaptopCount($link)) . " is the type");
+
 say(getLaptopCount($link) . " laptops found");
 
 ?>
