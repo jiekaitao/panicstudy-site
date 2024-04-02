@@ -30,6 +30,8 @@ if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
         mysqli_stmt_close($stmt);
     }
 
+    updateCount($link, $newCount);
+
 } else {
     echo "Invalid Key";
 }
