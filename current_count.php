@@ -4,7 +4,7 @@ include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
 
 function getLaptopCount($link)
 {
-    $sql = "SELECT value FROM stats WHERE name = ?";
+    $sql = "SELECT value FROM stats";
     $stmt = mysqli_prepare($link, $sql);
     mysqli_stmt_bind_param($stmt, "s", $param_name);
     $param_username = "num_laptops";
