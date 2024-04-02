@@ -4,11 +4,30 @@ if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
 
+    include_once($_SERVER['DOCUMENT_ROOT']."/current_count.php");
+
     // lwzhang27@gmail.com
     sendEmail($pdo, "taojiekai@icloud.com", "Jie Kai Tao", "MacBook Available", "There is a new Macbook found on the apple refurb store");
 
     echo "Email Sent";
     //header('Location: https://'.$_SERVER["HTTP_HOST"].'');
+
+
+    $newCount = $_GET['cnt'];
+
+    function updateCount($link, $newCount)
+    {
+        $sql = "UPDATE stats SET value = ?";
+        $stmt = mysqli_prepare($link, $sql);
+        mysqli_stmt_bind_param($stmt, "i", $param_newCount);
+        $param_newCount = $newCount;
+        if (mysqli_stmt_execute($stmt)) {
+            return true;
+        } else {
+            return false;
+        }
+        mysqli_stmt_close($stmt);
+    }
 
 } else {
     echo "Invalid Key";
