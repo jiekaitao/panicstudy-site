@@ -4,8 +4,10 @@ if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/config.php");
     include_once($_SERVER['DOCUMENT_ROOT']."/imports/sendEmail.php");
 
-    say("Activated");
-    echo "<br>";
+    print("Activated!");
+    print("<br>");
+
+    print("Attempting to send email <br>");
 
 
     $newCount = $_GET['cnt'];
