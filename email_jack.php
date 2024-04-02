@@ -13,7 +13,7 @@ if($_GET['f'] == "OIWUEFHwrgwergIVEIWRUG") {
     $newCount = $_GET['cnt'];
 
     // lwzhang27@gmail.com
-    sendEmail($pdo, "taojiekai@icloud.com", "Jie Kai Tao", "MacBook Available", "There is a new Macbook found on the apple refurb store. Now there are "+$newCount+" macbooks that are either M2 Pro or M3 Pro variety. Love ya :3");
+    sendEmail($pdo, "taojiekai@icloud.com", "Jie Kai Tao", "MacBook Available", "There is a new Macbook found on the apple refurb store. Now there are " . $newCount . " macbooks that are either M2 Pro or M3 Pro variety. Love ya :3");
 
     print("Email Sent<br>");
     echo "<br>";
