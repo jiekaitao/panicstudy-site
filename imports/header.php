@@ -126,7 +126,8 @@ $_SESSION['page'] == 'commands'
 
 function checkBlog()
 {
-
+    // effectively disables the blog link
+    return;
 
     if(($_SESSION['page'] === "Blogs") || (isset($_SESSION['blog_post']))) { ?>
     <li>
