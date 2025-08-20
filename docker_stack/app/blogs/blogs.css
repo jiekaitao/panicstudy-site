@@ -1,0 +1,94 @@
+/* Create two equal columns that floats next to each other */
+.column {
+  float: left;
+  width: 50%;
+}
+
+/* Clear floats after the columns */
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Responsive layout - makes the two columns stack on top of each other instead of next to each other */
+@media screen and (max-width: 1000px) {
+  .column {
+    width: 100%;
+  }
+}
+
+.gradient {
+  align-items: flex-start !important;
+  background: linear-gradient(-45deg, #301c43, #bc699a, #533a7a, #853378);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  height: 100vh;
+  display: flex !important;
+  min-height: 30% !important;
+  justify-content: center !important;
+  padding: var(--spacing-xxl) var(--spacing-l) !important;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+#search {
+  background-image: url('https://www.w3schools.com/css/searchicon.png');
+  background-position: 10px 12px;
+  background-repeat: no-repeat;
+  width: 100%;
+  font-size: 16px;
+  padding: 12px 20px 12px 40px;
+  border: 3px solid #ddd;
+  border-radius: 5px;
+  margin-bottom: 12px;
+}
+
+ul.ui-autocomplete.ui-menu {
+  width: 400px;
+}
+
+ul.ui-autocomplete.ui-menu li:first-child a {
+  color: black;
+}
+
+.boxes-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  scroll-snap-align: center;
+  flex-shrink: 0;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 600px;
+  height: 200px;
+  margin-right: 20px;
+  display: flex;
+  align-items: left;
+  justify-content: left;
+  font-size: 18px;
+  margin-bottom: 15px;
+  transition: background-color 0.4s;
+}
+
+.card:hover {
+  background-color: #f2f2ff;
+}
+
+.txt-rotate > .wrap {
+  border-right: 0.08em solid #666;
+}

@@ -1,0 +1,121 @@
+.container {
+  padding: 16px;
+  background: white;
+  border-top: 1px solid #dee2e6;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.commandIndicator {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font-size: 0.75rem;
+  color: #007bff;
+  font-weight: 600;
+}
+
+.input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 24px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+.commandInput {
+  border-color: #007bff;
+  background: #f0f8ff;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.charCount {
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
+.commandButton {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #ced4da;
+  background: white;
+  color: #6c757d;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.commandButton:hover {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.commandButton.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.sendButton {
+  padding: 8px 20px;
+  background: #20b2aa;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sendButton:hover:not(:disabled) {
+  background: #1a9a92;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.sendButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.commandHint {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 12px;
+  }
+
+  .input {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  .charCount {
+    display: none;
+  }
+}

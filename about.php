@@ -1,9 +1,8 @@
-<?php die('Disabled page'); ?>
 <!doctype html>
 <html lang="en">
 
 
-<?php 
+<?php
 session_start();
 $_SESSION['page'] = "about";
 include($_SERVER['DOCUMENT_ROOT']."/imports/head.php");

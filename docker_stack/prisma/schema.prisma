@@ -1,0 +1,465 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User model - Core user table for the PanicStudy platform
+model User {
+  id                Int       @id @default(autoincrement())
+  username          String    @unique
+  email             String    @unique
+  password          String    // Hashed with custom salt
+  name              String
+  domain            String    // Email domain for club association
+  status            String    @default("unverified") // unverified, verified, etc.
+  clubId            Int?      @map("club_id")
+  adminType         String?   @map("admin_type") // Type of admin privileges
+  birthday          Int       // Unix timestamp
+  parentId          Int?      @map("parent_id")
+  parentEmail       String?   @map("parent_email")
+  parentVerhash     String?   @map("parent_verhash")
+  verhash           String?   // Email verification hash
+  passresethash     String?   // Password reset hash
+  unredeemed_hours  Float     @default(0)
+  total_hours       Float     @default(0)
+  failed_logins     Int       @default(0)
+  last_ip           String?
+  adschoice         String?   // Ad preferences
+  purge_date        Int?      // Unix timestamp for data purge
+  bio               String?   @db.Text // User bio
+  blogging_perms_public   Boolean @default(false) // Can create public blog posts
+  blogging_perms_school   Boolean @default(false) // Can create school blog posts
+  created_at        Int       // Unix timestamp
+  updated_at        Int?      // Unix timestamp
+
+  // Relations
+  club              Club?     @relation(fields: [clubId], references: [id])
+  tutorProfile      Tutor?
+  tuteeProfile      Tutee?
+  parent            User?     @relation("ParentChildren", fields: [parentId], references: [id])
+  children          User[]    @relation("ParentChildren")
+  sessionsAsTutor1  SepSession[] @relation("TutorMathSessions")
+  sessionsAsTutor2  SepSession[] @relation("TutorGrammarSessions")
+  sessionsAsTutor   SepSession[] @relation("TutorSessions")
+  sessionsAsTutee   SepSession[] @relation("TuteeSessions")
+  classHelpRequests ClassHelpRequest[]
+  supportTickets    Support[]
+  blogs             Blog[]
+  createdClubs      Club[]    @relation("ClubCreator")
+  createdChatRooms  ChatRoom[] @relation("ChatRoomCreator")
+  chatMessages      ChatMessage[]
+  chatParticipants  ChatParticipant[]
+  chatCommands      ChatCommand[]
+  reportsMade       ChatReport[] @relation("ReportedBy")
+  reportsReceived   ChatReport[] @relation("ReportedUser")
+  reportsResolved   ChatReport[] @relation("ResolvedBy")
+  hoursRedeemed     HoursRedemption[] @relation("HoursRedeemedBy")
+  hoursRedemptions  HoursRedemption[] @relation("HoursRedeemedFor")
+  whitelist         ClubWhitelist[]
+
+  @@map("users")
+}
+
+// Tutor model - Tutor-specific data
+model Tutor {
+  id               Int      @id @default(autoincrement())
+  userId           Int      @unique @map("user_id")
+  user             User     @relation(fields: [userId], references: [id])
+  status           String   @default("inactive") // inactive, active, suspended
+  enlistedAs       String?  @map("enlisted_as") // SAT, ACT, SUBJECT
+  satMathScore     Int?     @map("sat_math_score")
+  satRandgScore    Int?     @map("sat_randg_score") // Reading and Grammar
+  timeEnlisted     Int?     @map("time_enlisted") // Unix timestamp
+  phoneNum         String?  @map("phone_num")
+  training         String   @default("incomplete") // incomplete, complete
+  trainingStep     Int      @default(0) @map("training_step")
+  tutorProfile     String?  @map("tutor_profile") @db.Text // JSON array of subject confidences
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  @@map("tutors")
+}
+
+// Tutee model - Student-specific data
+model Tutee {
+  id             Int      @id @default(autoincrement())
+  userId         Int      @unique @map("user_id")
+  user           User     @relation(fields: [userId], references: [id])
+  status         String   @default("inactive") // inactive, active, suspended
+  satMathScore   Int?     @map("sat_math_score")
+  satRandgScore  Int?     @map("sat_randg_score")
+  timeEnlisted   Int?     @map("time_enlisted") // Unix timestamp
+  phoneNum       String?  @map("phone_num")
+  psp            String   @default("") @db.Text // PSP (Personal Study Plan) data
+  psat           Boolean  @default(false) // True if scores are PSAT scores
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  @@map("tutees")
+}
+
+// Club model - School/organization info
+model Club {
+  id                  Int      @id @default(autoincrement()) @map("club_id")
+  clubSchool          String   @map("club_school")
+  domain              String   @unique
+  status              String   @default("unverified") // unverified, lvl1, lvl2
+  createdAt           Int      @map("created_at") // Unix timestamp
+  createdBy           Int      @map("created_by")
+  schoolState         String?  @map("school_state")
+  schoolType          String?  @map("school_type") // high_school, middle_school, etc.
+  logo                String?  @db.Text
+  clubLogo            String?  @map("club_logo") @db.Text
+  districtWideEmail   String?  @map("district_wide_email")
+  schoolCode          String?  @map("school_code")
+  supporterEndDate    Int?     @map("supporter_end_date") // Unix timestamp
+  supporterStartDate  Int?     @map("supporter_start_date") // Unix timestamp
+  sepEnabled          Boolean  @default(false) @map("sep_enabled")
+  subjectsList        String?  @map("subjects_list") @db.Text // JSON array of subjects
+  clubspaceEnabled    Boolean  @default(false) @map("clubspace_enabled")
+  classhelpEnabled    Boolean  @default(false) @map("classhelp_enabled")
+  whitelistEnabled    Boolean  @default(false) @map("whitelist_enabled")
+  sepSatEnabled       Boolean  @default(false) @map("sep_sat_enabled")
+  sepSubjectEnabled   Boolean  @default(false) @map("sep_subject_enabled")
+  timeMultiplier      Float    @default(1.4) @map("time_multiplier")
+  satMathMinimum      Int      @default(750) @map("sat_math_minimum")
+  satRandgMinimum     Int      @default(740) @map("sat_randg_minimum")
+  sessionLengthSat    Int      @default(40) @map("session_length_sat")
+  sessionLengthSubject Int     @default(40) @map("session_length_subject")
+  logoUrl             String?  @map("logo_url")
+  updated_at          DateTime @updatedAt
+
+  // Relations
+  users               User[]
+  creator             User     @relation("ClubCreator", fields: [createdBy], references: [id])
+  sessions            SepSession[]
+  classHelpRequests   ClassHelpRequest[]
+  supporters          Supporter[]
+  chatRoom            ChatRoom?
+  whitelist           ClubWhitelist[]
+  whitelistSettings   ClubWhitelistSettings?
+  subjects            ClubSubjects[]
+
+  @@map("clubs")
+}
+
+// SepSession model - Tutoring sessions (SEP = Student Educator Program)
+model SepSession {
+  sessionId            Int      @id @default(autoincrement()) @map("session_id")
+  type                 String   // SAT, SUBJECT
+  idTutorMath          Int?     @map("id_tutor_math")
+  idTutorGrammar       Int?     @map("id_tutor_grammar")
+  idTutor              Int?     @map("id_tutor") // For subject tutoring
+  idTutee              Int      @map("id_tutee")
+  idTuteeArray         String?  @map("id_tutee_array") @db.Text // JSON array for SAT sessions
+  timeStamp            Int      @map("time_stamp") // Unix timestamp
+  mathTutorRating      Int?     @map("math_tutor_rating")
+  grammarTutorRating   Int?     @map("grammar_tutor_rating")
+  clubId               Int      @map("club_id")
+  length               Int?     // Session length in minutes
+  subject              String?  // For subject tutoring
+  subjectDesc          String?  @map("subject_desc") @db.Text
+  subjectFile          String?  @map("subject_file")
+  tuteeSurveyHash      String?  @map("tutee_survey_hash")
+  tutorSurveyHash      String?  @map("tutor_survey_hash")
+  zoomMeetingId        String?  @map("zoom_meeting_id")
+  zoomJoinUrl          String?  @map("zoom_join_url")
+  zoomStartUrl         String?  @map("zoom_start_url")
+  zoomInfo             String?  @map("zoom_info") @db.Text
+  difficultyFactor     Int?     @map("difficulty_factor") // 1-5
+  status               String   @default("pending") // pending, active, completed, cancelled
+  agreedTime           Int?     @map("agreed_time") // Unix timestamp of agreed session time
+  agreedLength         Int?     @map("agreed_length") // Agreed session length in minutes
+  tutor1               Int?     // Alternative tutor ID field
+  tutor2               Int?     // Alternative tutor ID field
+  created_at           DateTime @default(now())
+  updated_at           DateTime @updatedAt
+
+  // Relations
+  tutorMath            User?    @relation("TutorMathSessions", fields: [idTutorMath], references: [id])
+  tutorGrammar         User?    @relation("TutorGrammarSessions", fields: [idTutorGrammar], references: [id])
+  tutor                User?    @relation("TutorSessions", fields: [idTutor], references: [id])
+  tutee                User     @relation("TuteeSessions", fields: [idTutee], references: [id])
+  club                 Club     @relation(fields: [clubId], references: [id])
+  chatRoom             ChatRoom?
+
+  @@map("sep_sessions")
+}
+
+// ClassHelpRequest model - Study group requests
+model ClassHelpRequest {
+  id               Int      @id @default(autoincrement())
+  userId           Int      @map("user_id")
+  clubId           Int      @map("club_id")
+  subject          String
+  description      String   @db.Text
+  preferredTime    String?  @map("preferred_time")
+  status           String   @default("open") // open, matched, completed
+  matchedTutorId   Int?     @map("matched_tutor_id")
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  // Relations
+  user             User     @relation(fields: [userId], references: [id])
+  club             Club     @relation(fields: [clubId], references: [id])
+
+  @@map("class_help_requests")
+}
+
+// Supporter model - Ad supporter tracking
+model Supporter {
+  id               Int      @id @default(autoincrement())
+  clubId           Int      @map("club_id")
+  supporterEmail   String   @map("supporter_email")
+  amountDonated    Float    @map("amount_donated")
+  startDate        Int      @map("start_date") // Unix timestamp
+  endDate          Int      @map("end_date") // Unix timestamp
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  // Relations
+  club             Club     @relation(fields: [clubId], references: [id])
+
+  @@map("supporters")
+}
+
+// Stats model - System statistics
+model Stats {
+  id               Int      @id @default(autoincrement())
+  statName         String   @unique @map("stat_name")
+  statValue        String   @map("stat_value")
+  lastUpdated      Int      @map("last_updated") // Unix timestamp
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  @@map("stats")
+}
+
+// Support model - Support tickets
+model Support {
+  id               Int      @id @default(autoincrement())
+  userId           Int      @map("user_id")
+  ticketType       String   @map("ticket_type")
+  subject          String
+  message          String   @db.Text
+  status           String   @default("open") // open, in_progress, resolved, closed
+  priority         String   @default("normal") // low, normal, high, urgent
+  assignedTo       Int?     @map("assigned_to")
+  resolution       String?  @db.Text
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  // Relations
+  user             User     @relation(fields: [userId], references: [id])
+
+  @@map("supports")
+}
+
+// Blog model - Blog posts
+model Blog {
+  id               Int      @id @default(autoincrement())
+  authorId         Int      @map("author_id")
+  title            String
+  slug             String   @unique
+  content          String   @db.Text
+  excerpt          String?
+  featuredImage    String?  @map("featured_image")
+  category         String?
+  tags             String?  @db.Text // JSON array of tags
+  status           String   @default("draft") // draft, published, archived
+  viewCount        Int      @default(0) @map("view_count")
+  publishedAt      DateTime? @map("published_at")
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  // Relations
+  author           User     @relation(fields: [authorId], references: [id])
+
+  @@map("blogs")
+}
+
+// ChatRoom model - Real-time chat rooms
+model ChatRoom {
+  id               Int      @id @default(autoincrement())
+  roomType         String   @map("room_type") // session, club, general
+  roomName         String   @map("room_name")
+  sessionId        Int?     @unique @map("session_id")
+  clubId           Int?     @unique @map("club_id")
+  isActive         Boolean  @default(true) @map("is_active")
+  createdBy        Int?     @map("created_by")
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  // Relations
+  session          SepSession? @relation(fields: [sessionId], references: [sessionId])
+  club             Club?       @relation(fields: [clubId], references: [id])
+  creator          User?       @relation("ChatRoomCreator", fields: [createdBy], references: [id])
+  messages         ChatMessage[]
+  participants     ChatParticipant[]
+  commands         ChatCommand[]
+  reports          ChatReport[]
+
+  @@map("chat_rooms")
+}
+
+// ChatMessage model - Individual chat messages
+model ChatMessage {
+  id               Int      @id @default(autoincrement())
+  roomId           Int      @map("room_id")
+  userId           Int      @map("user_id")
+  message          String   @db.Text
+  messageType      String   @default("text") @map("message_type") // text, command, system, announcement
+  isEdited         Boolean  @default(false) @map("is_edited")
+  editedAt         DateTime? @map("edited_at")
+  isDeleted        Boolean  @default(false) @map("is_deleted")
+  deletedAt        DateTime? @map("deleted_at")
+  metadata         Json?    // For storing command results, file info, etc.
+  created_at       DateTime @default(now())
+
+  // Relations
+  room             ChatRoom    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user             User        @relation(fields: [userId], references: [id])
+  reports          ChatReport[]
+
+  @@index([roomId, created_at(sort: Desc)])
+  @@map("chat_messages")
+}
+
+// ChatParticipant model - Users in chat rooms
+model ChatParticipant {
+  id               Int      @id @default(autoincrement())
+  roomId           Int      @map("room_id")
+  userId           Int      @map("user_id")
+  role             String   @default("member") // admin, moderator, member
+  isOnline         Boolean  @default(false) @map("is_online")
+  lastSeen         DateTime @default(now()) @map("last_seen")
+  isMuted          Boolean  @default(false) @map("is_muted")
+  mutedUntil       DateTime? @map("muted_until")
+  nickname         String?
+  color            String?
+  joinedAt         DateTime @default(now()) @map("joined_at")
+  leftAt           DateTime? @map("left_at")
+
+  // Relations
+  room             ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user             User     @relation(fields: [userId], references: [id])
+
+  @@unique([roomId, userId])
+  @@index([roomId, isOnline])
+  @@index([userId])
+  @@map("chat_participants")
+}
+
+// ChatCommand model - Command history
+model ChatCommand {
+  id               Int      @id @default(autoincrement())
+  roomId           Int      @map("room_id")
+  userId           Int      @map("user_id")
+  command          String
+  arguments        String?  @db.Text
+  result           String?  @db.Text
+  executedAt       DateTime @default(now()) @map("executed_at")
+
+  // Relations
+  room             ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user             User     @relation(fields: [userId], references: [id])
+
+  @@index([roomId, executedAt(sort: Desc)])
+  @@map("chat_commands")
+}
+
+// ChatReport model - Report system
+model ChatReport {
+  id                 Int      @id @default(autoincrement())
+  roomId             Int      @map("room_id")
+  reporterId         Int      @map("reporter_id")
+  reportedUserId     Int?     @map("reported_user_id")
+  reportedMessageId  Int?     @map("reported_message_id")
+  reason             String   @db.Text
+  status             String   @default("pending") // pending, reviewed, resolved, dismissed
+  adminNotes         String?  @map("admin_notes") @db.Text
+  resolvedBy         Int?     @map("resolved_by")
+  resolvedAt         DateTime? @map("resolved_at")
+  created_at         DateTime @default(now())
+
+  // Relations
+  room               ChatRoom     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  reporter           User         @relation("ReportedBy", fields: [reporterId], references: [id])
+  reportedUser       User?        @relation("ReportedUser", fields: [reportedUserId], references: [id])
+  reportedMessage    ChatMessage? @relation(fields: [reportedMessageId], references: [id])
+  resolver           User?        @relation("ResolvedBy", fields: [resolvedBy], references: [id])
+
+  @@index([status])
+  @@map("chat_reports")
+}
+
+// HoursRedemption model - Track redeemed community service hours
+model HoursRedemption {
+  id               Int      @id @default(autoincrement())
+  userId           Int      @map("user_id")
+  adminId          Int      @map("admin_id")
+  hoursRedeemed    Float    @map("hours_redeemed")
+  redeemedAt       DateTime @map("redeemed_at")
+  
+  // Relations
+  user             User     @relation("HoursRedeemedBy", fields: [userId], references: [id])
+  admin            User     @relation("HoursRedeemedFor", fields: [adminId], references: [id])
+  
+  @@index([userId])
+  @@index([redeemedAt])
+  @@map("hours_redemption")
+}
+
+// ClubWhitelist model - Whitelisted tutors per club
+model ClubWhitelist {
+  id               Int      @id @default(autoincrement())
+  clubId           Int      @map("club_id")
+  userId           Int      @map("user_id")
+  created_at       DateTime @default(now())
+  
+  // Relations
+  club             Club     @relation(fields: [clubId], references: [id])
+  user             User     @relation(fields: [userId], references: [id])
+  
+  @@unique([clubId, userId])
+  @@index([clubId])
+  @@map("club_whitelist")
+}
+
+// ClubWhitelistSettings model - Service-specific whitelist settings
+model ClubWhitelistSettings {
+  clubId           Int      @id @map("club_id")
+  whitelistSat     Boolean  @default(false) @map("whitelist_sat")
+  whitelistAct     Boolean  @default(false) @map("whitelist_act")
+  whitelistSubject Boolean  @default(false) @map("whitelist_subject")
+  whitelistClasshelp Boolean @default(false) @map("whitelist_classhelp")
+  
+  // Relations
+  club             Club     @relation(fields: [clubId], references: [id])
+  
+  @@map("club_whitelist_settings")
+}
+
+// ClubSubjects model - Available subjects per club
+model ClubSubjects {
+  id               Int      @id @default(autoincrement())
+  clubId           Int      @map("club_id")
+  subjectName      String   @map("subject_name") @db.VarChar(100)
+  description      String?  @db.Text
+  active           Boolean  @default(true)
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+  
+  // Relations
+  club             Club     @relation(fields: [clubId], references: [id])
+  
+  @@index([clubId, active])
+  @@map("club_subjects")
+}

@@ -1,0 +1,97 @@
+# Disable HTTPS redirect for local development
+RewriteEngine On
+
+#php_value upload_max_filesize 20M
+#php_value post_max_size 20M
+#php_value max_execution_time 300
+#php_value max_input_time 300
+
+#Remove uneccessary forward slash at the end of the link
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+#Interpret /blogs/entry/blog-title as /blogs.php?entry=blog-title
+RewriteRule ^blogs/entry/([^/]+)/?$ blogs.php?entry=$1 [L,QSA]
+RewriteRule ^blogs/action/([^/]+)/?$ blogs.php?action=$1 [L,QSA]
+
+#Interpret /blogs/action/edit/blog-title as /blogs.php?action=edit&entry=blog-title
+RewriteRule ^blogs/action/([^/]+)/([^/]+)/?$ blogs.php?action=$1&entry=$2 [L,QSA]
+
+Header append X-FRAME-OPTIONS "SAMEORIGIN"
+
+# Put the rest of your rewrite rules here
+
+DirectoryIndex index.php
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+ErrorDocument 404 /404.php
+
+#SetEnv is also included in httpd.conf
+
+SetEnv captcha-filter-strength "0.8"
+SetEnv captcha_key "6LfGplweAAAAAJvUg8NZnItn-abu_0k3AHw6ncE6"
+SetEnv captcha_key_challenge "6LfGplweAAAAAC0zoslPaG_jvAwU2oAole24uCIa"
+SetEnv captcha_key_v3 "6LcVsFweAAAAAIjyaG9Lphno6h4e8--rziZJjfgc"
+SetEnv captcha_key_challenge_v3 "6LcVsFweAAAAAIKQynmynmDBnbvTuzMgTcu07jKs"
+
+#DOCKER ENVIRONMENT
+SetEnv DB_HOST "mysql"
+SetEnv DB_NAME "panicstudy"
+SetEnv DB_PASSWORD "password"
+SetEnv DB_USER "ps_host"
+
+SetEnv SALT_1 "341"
+SetEnv SALT_2 "07f"
+SetEnv SALT_3 "o4M"
+SetEnv SALT_4 "o4N"
+SetEnv SALT_5 "7@K"
+SetEnv SALT_6 "yR!"
+SetEnv SALT_7 "I&9"
+SetEnv SALT_8 "1!3"
+SetEnv SALT_9 "41!"
+SetEnv SALT_10 "!16"
+SetEnv SALT_11 "27&"
+SetEnv SALT_12 "407"
+SetEnv SALT_13 "1@T"
+SetEnv SALT_14 "b&1"
+SetEnv SALT_15 "1!4"
+SetEnv SALT_16 "&2j"
+SetEnv SALT_17 "eN8"
+SetEnv SALT_18 "#89"
+SetEnv SALT_19 "kV4"
+SetEnv SALT_20 "tL5"
+SetEnv SALT_21 "s1R"
+SetEnv SALT_22 "71("
+SetEnv SALT_23 "7B$"
+SetEnv SALT_24 "u46"
+SetEnv SALT_25 "&9A"
+SetEnv SALT_26 "3u1"
+
+SetEnv SENDGRID_API_KEY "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"
+
+<IfModule mod_deflate.c>
+         AddOutputFilterByType DEFLATE application/javascript
+         AddOutputFilterByType DEFLATE application/rss+xml
+         AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
+         AddOutputFilterByType DEFLATE application/x-font
+         AddOutputFilterByType DEFLATE application/x-font-opentype
+         AddOutputFilterByType DEFLATE application/x-font-otf
+         AddOutputFilterByType DEFLATE application/x-font-truetype
+         AddOutputFilterByType DEFLATE application/x-font-ttf
+         AddOutputFilterByType DEFLATE application/x-javascript
+         AddOutputFilterByType DEFLATE application/xhtml+xml
+         AddOutputFilterByType DEFLATE application/xml
+         AddOutputFilterByType DEFLATE font/opentype
+         AddOutputFilterByType DEFLATE font/otf
+         AddOutputFilterByType DEFLATE font/ttf
+         AddOutputFilterByType DEFLATE image/svg+xml
+         AddOutputFilterByType DEFLATE image/x-icon
+         AddOutputFilterByType DEFLATE text/css
+         AddOutputFilterByType DEFLATE text/html
+         AddOutputFilterByType DEFLATE text/javascript
+         AddOutputFilterByType DEFLATE text/plain
+          AddOutputFilterByType DEFLATE text/xml
+</IfModule>
